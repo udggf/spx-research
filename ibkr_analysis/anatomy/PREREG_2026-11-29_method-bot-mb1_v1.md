@@ -54,3 +54,17 @@ Decision minutes 10:00-15:00, every minute.
    - MB1 is "better than him at applying his method" only if it passes TEST AND the option check is positive. His own real entries over the
      same months are shown beside it, on SPY move, from the laptop only.
 4. If nothing passes CONFIRM, MB1 stops there and TEST stays closed.
+
+## RESULT (2026-11-29 ~16:50 AEST; Colab L4 (no A100 free); results in colab_kit/method_bot_mb1/results/mb1_find_confirm.csv)
+- **0 of the top 50 passed CONFIRM, so under the registered rule MB1 stops and TEST stays closed.** The binding condition was Holm: the best
+  CONFIRM p was 0.0068, against a first Holm step of 0.05 / 50 = 0.001.
+- What the search found is one consistent family, his REVERSAL setup:
+  - higher frames stretched: at least 3 of 15m / 1h / 4h / D at or below the lower band (th1 1.0, k 3);
+  - 1m reclaims its middle line within 3 bars;
+  - a solid candle (body >= 50% of range, >= the median body);
+  - lower lows stopped over 5 bars;
+  - E2 exit.
+- Best member: FIND 2017-21 +0.071% a trade (272 trades, t 2.39); CONFIRM 2022-24 +0.074% (135 trades, t 2.47); above random timing in
+  100% of 2,000 draws (random mean -0.020%).
+- The same size of effect appears in both periods. Many of the 50 are duplicates: the gap and pullback-dip numbers do not change a
+  reversal rule, so the real number of distinct tests is nearer 15-20.

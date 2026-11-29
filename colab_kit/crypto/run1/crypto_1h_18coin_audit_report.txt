@@ -1,0 +1,63 @@
+===========================================================================================================================================================
+CRYPTO 18-COIN 1H PERPS + FUNDING + DERIBIT DVOL AUDIT (STRICTLY OOS: 2023-01-01 .. 2026-10-31, 1400 DAYS)
+===========================================================================================================================================================
+
+--- SECTION 1: ENGINE 0 BENCHMARK (3-PILLAR CTA: 4 COINS vs 18 COINS, REAL FUNDING + 10bps RT FEES) ---
+  Benchmark: BTC Buy & Hold             : CAGR= +49.7% Vol=45.7% SR=+1.11 MaxDD= -53.0% Cal=+0.94 ex2=+173.0% rBTC=+1.00 | 2023:+154.9% 2024:+123.3% 2025: -5.9% 2026:-12.1%
+  0A) 4-Coin 3-Pillar CTA (Baseline)    : CAGR= +12.2% Vol=18.6% SR=+0.71 MaxDD= -18.7% Cal=+0.65 ex2= +35.4% rBTC=-0.01 | 2023:+24.9% 2024:+16.8% 2025: -4.7% 2026:+11.8% | P(SR>0)= 90.7% CI=[-0.33,+1.69]
+  0B) 18-Coin Expanded 3-Pillar CTA     : CAGR= +13.5% Vol=33.1% SR=+0.54 MaxDD= -33.1% Cal=+0.41 ex2= +42.4% rBTC=-0.15 | 2023:+22.0% 2024:+34.6% 2025:-18.3% 2026:+21.1% | P(SR>0)= 86.2% CI=[-0.45,+1.52]
+  0B-Stress) 18-Coin CTA (2x Fees 20bps): CAGR=  +3.4% Vol=33.1% SR=+0.26 MaxDD= -35.6% Cal=+0.09 ex2=  +6.6% rBTC=-0.15 | 2023: +9.8% 2024:+24.4% 2025:-24.9% 2026:+10.5%
+  0B-Delay)  18-Coin CTA (+4H Delay)    : CAGR= +16.1% Vol=32.0% SR=+0.62 MaxDD= -36.9% Cal=+0.44 ex2= +50.9% rBTC=-0.17 | 2023:+31.6% 2024:+49.8% 2025:-22.7% 2026:+16.3%
+
+--- SECTION 2: ENGINE 1 (EVERY-HOUR 4-FAMILY GPU SUPER-ENSEMBLE: LGB+XGB+CB+QNET) ---
+  1A) ML Directional 1H (turn=2.86x/d)  : CAGR= -38.7% Vol=58.6% SR=-0.54 MaxDD= -86.2% Cal=-0.45 ex2=-155.9% rBTC=-0.19 | 2023:-47.4% 2024:-33.9% 2025: -9.4% 2026:-51.3% | P(SR>0)= 14.9% CI=[-1.49,+0.49]
+  1A-Stress) ML Directional (2x Fees)   : CAGR= -63.7% Vol=58.6% SR=-1.43 MaxDD= -98.0% Cal=-0.65 ex2=-356.0% rBTC=-0.19 | 2023:-63.8% 2024:-66.1% 2025:-41.9% 2026:-71.0%
+  1A-Delay)  ML Directional (+1H Delay) : CAGR= -46.5% Vol=58.4% SR=-0.78 MaxDD= -91.3% Cal=-0.51 ex2=-211.5% rBTC=-0.18 | 2023:-56.6% 2024:-42.2% 2025:-14.8% 2026:-57.6%
+  1B) ML Market-Neutral L/S (t=10.96x/d): CAGR= -83.4% Vol=15.1% SR=-11.79 MaxDD= -99.9% Cal=-0.83 ex2=-688.0% rBTC=+0.02 | 2023:-82.2% 2024:-82.4% 2025:-84.9% 2026:-78.2% | P(SR>0)=  0.0% CI=[-13.21,-10.61]
+  1B-Stress) ML Market-Neutral (2x Fees): CAGR= -97.8% Vol=15.5% SR=-24.43 MaxDD=-100.0% Cal=-0.98 ex2=-1453.8% rBTC=+0.03 | 2023:-97.6% 2024:-97.7% 2025:-97.8% 2026:-96.2%
+
+--- SECTION 3: ENGINE 2 (TRUE HOURLY DYNAMIC EXIT — ZERO HARDCODED TP/SL) ---
+  2A) Q-Continuation Dynamic Exit/Flip  : CAGR= -46.5% Vol=74.9% SR=-0.45 MaxDD= -92.4% Cal=-0.50 ex2=-168.9% rBTC=-0.17 | 2023:-62.2% 2024:-40.4% 2025:-24.3% 2026:-46.8% | P(SR>0)= 19.0% CI=[-1.41,+0.59]
+  2B) GPU Neural ExitNet (n=88723,3.4h) : CAGR= -97.3% Vol=97.5% SR=-3.17 MaxDD=-100.0% Cal=-0.97 ex2=-1231.7% rBTC=-0.17 | 2023:-100.0% 2024:-70.7% 2025:-73.1% 2026:-92.2% | P(SR>0)=  0.0% CI=[-4.15,-2.17]
+
+--- SECTION 4: ENGINE 3 (MULTI-SLEEVE PORTFOLIO BLEND: 50% 18-COIN CTA + 25% ML DIR + 25% ML NEUTRAL) ---
+  3A) Raw Blend (50% CTA + 25% Dir + 25% MN): CAGR= -36.5% Vol=20.4% SR=-2.12 MaxDD= -82.4% Cal=-0.44 ex2=-182.5% rBTC=-0.26 | 2023:-35.0% 2024:-29.5% 2025:-42.0% 2026:-34.1% | P(SR>0)=  0.0% CI=[-3.32,-0.97]
+  3A-Stress) Raw Blend (2x Fees 20bps RT): CAGR= -67.8% Vol=20.4% SR=-5.44 MaxDD= -98.7% Cal=-0.69 ex2=-441.8% rBTC=-0.25 | 2023:-66.0% 2024:-65.4% 2025:-69.1% 2026:-64.2%
+  3B) Blend Scaled to 25% Target Vol    : CAGR= -43.0% Vol=25.0% SR=-2.12 MaxDD= -88.4% Cal=-0.49 ex2=-223.7% rBTC=-0.26 | 2023:-41.5% 2024:-35.1% 2025:-49.0% 2026:-40.3%
+  3C) Blend Scaled to 35% Target Vol    : CAGR= -55.3% Vol=35.0% SR=-2.12 MaxDD= -95.4% Cal=-0.58 ex2=-313.2% rBTC=-0.26 | 2023:-54.0% 2024:-45.9% 2025:-61.8% 2026:-52.0%
+  3D) Blend Scaled to 45% Target Vol    : CAGR= -65.2% Vol=45.0% SR=-2.12 MaxDD= -98.2% Cal=-0.66 ex2=-402.7% rBTC=-0.26 | 2023:-64.3% 2024:-55.2% 2025:-71.6% 2026:-61.7%
+
+--- SLEEVE DAILY CORRELATION MATRIX (OOS 2023-2026) ---
+           BTC  CTA18  ML_Dir  ML_Neut  DynExit
+BTC      1.000 -0.155  -0.187    0.025   -0.173
+CTA18   -0.155  1.000  -0.158   -0.132   -0.194
+ML_Dir  -0.187 -0.158   1.000    0.060    0.962
+ML_Neut  0.025 -0.132   0.060    1.000    0.069
+DynExit -0.173 -0.194   0.962    0.069    1.000
+
+--- TOP 25 MOST IMPORTANT FEATURES ACROSS ALL 1H CRYPTO MODELS ---
+  dvol_eth                  : imp=4584
+  crypto_vrp                : imp=4558
+  dvol_eth_btc_ratio        : imp=4311
+  dvol_btc                  : imp=4293
+  btc_ret_72h               : imp=3791
+  btc_rv_24h                : imp=3592
+  dvol_btc_chg72            : imp=3009
+  btc_ret_24h               : imp=2565
+  dow                       : imp=2553
+  mkt_disp_24h              : imp=2323
+  dvol_btc_chg24            : imp=2087
+  mkt_breadth_168h          : imp=1974
+  hod                       : imp=1705
+  btc_ret_6h                : imp=1670
+  btc_r1                    : imp=1024
+  mkt_breadth_24h           : imp=894
+  zret_24h                  : imp=621
+  zret_336h                 : imp=579
+  fund_sum_72h              : imp=566
+  ret_24h                   : imp=471
+  vol_comp_24_168           : imp=416
+  ret_336h                  : imp=395
+  fund_sum_24h              : imp=352
+  ret_3h                    : imp=346
+  fund_z_30d                : imp=279

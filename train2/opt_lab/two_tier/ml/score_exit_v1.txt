@@ -1,0 +1,238 @@
+MODEL PICKS x EXIT POLICY (v1): 192 pick rules x 12 exits; one contract, one position at a time, after costs
+after May 2022: results 2032, positive 41%, t>=2: 2 (chance ~47), t>=3: 0; pass (t>=3, max_dd<500): 0
+
+CALLS, whole test period: average over models -- dollars per trade by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore           -10.9 -10.0  -8.1   4.7
+ema                  -6.7 -17.4  -3.0 -11.1
+hold                 -0.3  10.8   8.4  22.1
+nextclose           -35.2 -47.9 -30.3 -25.1
+spy05                -3.5 -22.2   1.5   4.0
+stop50               -5.8 -15.2  -3.6  12.4
+stop50_spy05         -7.1 -27.0   1.6   0.7
+tp100_stop50        -21.4 -20.0 -22.6  -8.2
+tp200_trail30_spy05   8.9  -8.6  14.1  13.8
+trail30               1.8 -19.3  -2.1   1.6
+trail30_2d            2.2 -20.5   4.2   5.5
+ylow                 -5.5  -8.4  -2.4   0.3
+
+CALLS, whole test period: average max drawdown by exit and selectivity
+top                     10%      2%     20%      5%
+exit                                               
+daybefore            4367.0  3163.0  5174.0  3441.0
+ema                  1740.0  1155.0  2168.0  1445.0
+hold                 4470.0  3128.0  4709.0  3491.0
+nextclose            4186.0  2815.0  5410.0  3306.0
+spy05                4300.0  3190.0  5314.0  3389.0
+stop50               4996.0  3593.0  5989.0  3749.0
+stop50_spy05         4444.0  3253.0  5200.0  3488.0
+tp100_stop50         4336.0  2971.0  5521.0  3279.0
+tp200_trail30_spy05  2850.0  2186.0  3226.0  2399.0
+trail30              3629.0  2592.0  4835.0  3107.0
+trail30_2d           2860.0  2319.0  3482.0  2624.0
+ylow                 3165.0  2373.0  3916.0  2787.0
+
+CALLS, whole test period: average t by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore           -0.20 -0.29 -0.17  0.03
+ema                 -0.59 -1.56 -0.32 -1.06
+hold                -0.04  0.03  0.09  0.14
+nextclose           -0.90 -0.83 -0.98 -0.58
+spy05               -0.10 -0.44  0.01  0.04
+stop50              -0.13 -0.29 -0.11  0.15
+stop50_spy05        -0.19 -0.55  0.01 -0.02
+tp100_stop50        -0.50 -0.38 -0.67 -0.17
+tp200_trail30_spy05  0.23 -0.33  0.50  0.24
+trail30              0.02 -0.28 -0.05 -0.01
+trail30_2d           0.04 -0.40  0.12  0.06
+ylow                -0.25 -0.47 -0.13 -0.07
+
+CALLS, after May 2022: average over models -- dollars per trade by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore            19.5  12.8  27.2  44.6
+ema                  -6.5 -21.8  -2.4 -12.4
+hold                 -7.8  30.4  22.0  19.7
+nextclose           -33.9 -22.8 -18.1 -26.8
+spy05                12.4  30.8  21.4  37.9
+stop50                0.7  17.7   4.8  31.5
+stop50_spy05          3.4   9.8  19.7  25.8
+tp100_stop50        -22.4 -18.7 -18.4  -6.1
+tp200_trail30_spy05  13.4   6.5  19.7  19.7
+trail30              -1.3   8.8  -5.9  -2.0
+trail30_2d            3.4  -2.9  10.0   0.9
+ylow                 24.1  28.7  24.2  38.1
+
+CALLS, after May 2022: average max drawdown by exit and selectivity
+top                     10%      2%     20%      5%
+exit                                               
+daybefore            2071.0  1640.0  2298.0  1527.0
+ema                  1087.0   728.0  1347.0   845.0
+hold                 2862.0  1908.0  3076.0  2182.0
+nextclose            2340.0  1532.0  2865.0  1829.0
+spy05                2377.0  1316.0  2940.0  1632.0
+stop50               3235.0  1880.0  3727.0  2207.0
+stop50_spy05         2639.0  1551.0  2943.0  1904.0
+tp100_stop50         2480.0  1584.0  3012.0  1854.0
+tp200_trail30_spy05  1674.0  1095.0  2007.0  1330.0
+trail30              2297.0  1564.0  2948.0  1969.0
+trail30_2d           1813.0  1404.0  2119.0  1788.0
+ylow                 1738.0  1185.0  2082.0  1378.0
+
+CALLS, after May 2022: average t by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore            0.26 -0.06  0.44  0.41
+ema                 -0.54 -1.67 -0.19 -1.19
+hold                -0.15  0.14  0.25  0.02
+nextclose           -0.72 -0.36 -0.49 -0.48
+spy05                0.16  0.18  0.39  0.49
+stop50              -0.03  0.03  0.05  0.31
+stop50_spy05         0.00 -0.18  0.36  0.32
+tp100_stop50        -0.44 -0.36 -0.45 -0.18
+tp200_trail30_spy05  0.21 -0.17  0.50  0.26
+trail30             -0.08 -0.05 -0.16 -0.06
+trail30_2d           0.03 -0.15  0.19 -0.08
+ylow                 0.42  0.20  0.57  0.57
+
+TOP 15 CALL by t after May 2022:
+hold target    fs model top                exit  n   mean    t  total  win  worst  max_dd  wo_best2 halves_pos
+ exp    ret no_ta    m1  2%                hold 18 304.38 2.22   5479 0.67   -545     545    168.93        2/2
+  d1    ret no_ta    m1 10%                ylow 63 122.38 2.05   7710 0.32   -278    1741     70.68        4/4
+ exp    ret no_ta    m1  2%               spy05 24 154.30 1.96   3703 0.50   -281     547     78.65        2/2
+ exp    ret no_ta    m0  2%        stop50_spy05 20 210.01 1.83   4200 0.40   -253     393     99.29        2/2
+ exp    ret no_ta    m0  2%              stop50 17 268.20 1.77   4559 0.53   -523     764    118.90        2/2
+ exp    ret no_ta    m0  2%               spy05 20 203.51 1.76   4070 0.40   -253     458     92.07        2/2
+ exp    ret no_ta    m1  2%        stop50_spy05 24 141.42 1.76   3394 0.46   -266     752     64.60        2/2
+  d1    ret no_ta    m1 10%        stop50_spy05 62 110.80 1.74   6870 0.31   -320    1784     57.87        4/4
+  on    ret   all    m1 20% tp200_trail30_spy05 76  70.78 1.72   5379 0.34   -253    1807     43.52        4/4
+  d1    ret no_ta    m1  5%                ylow 48 103.93 1.72   4989 0.33   -278    1500     47.23        4/4
+  on    ret no_ta    m1 20%           daybefore 56 104.03 1.69   5826 0.46   -550    1474     66.36        4/4
+ exp    ret   all    m1  5%                hold 24 225.36 1.62   5409 0.50   -604    1088     89.35        2/3
+  d1    ret no_ta    m1 10%               spy05 62 101.79 1.59   6311 0.32   -371    2283     48.55        4/4
+  d1    ret   all    m1  5%                ylow 45 110.57 1.59   4976 0.33   -268    1410     33.49        4/4
+  d2    ret   all    m0 20%           daybefore 44 105.92 1.56   4660 0.52   -572    1920     55.44        4/4
+
+PUTS, whole test period: average over models -- dollars per trade by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore             9.7  73.4 -24.5  21.0
+ema                  -9.0 -14.5  -9.0 -17.9
+hold                  0.6  61.1 -35.8  -3.7
+nextclose           -15.8  14.0 -38.5 -26.1
+spy05               -19.3 -29.5 -25.6 -32.5
+stop50              -23.0  -5.5 -34.3 -42.6
+stop50_spy05        -13.9 -28.7 -20.8 -27.1
+tp100_stop50        -21.0  23.0 -26.4 -29.9
+tp200_trail30_spy05 -16.8 -36.2 -25.4 -26.4
+trail30             -14.6 -33.2 -39.2 -32.5
+trail30_2d          -22.6 -32.0 -38.3 -37.6
+ylow                -13.8 -52.3 -13.3 -43.8
+
+PUTS, whole test period: average max drawdown by exit and selectivity
+top                     10%      2%     20%      5%
+exit                                               
+daybefore            3263.0  1369.0  5763.0  2452.0
+ema                  2203.0   690.0  4195.0  1520.0
+hold                 4400.0  1911.0  6718.0  3452.0
+nextclose            3498.0  1343.0  7206.0  2923.0
+spy05                4790.0  2039.0  6394.0  3490.0
+stop50               4650.0  2005.0  7263.0  3729.0
+stop50_spy05         4636.0  1969.0  5935.0  3316.0
+tp100_stop50         3715.0  1415.0  6846.0  2860.0
+tp200_trail30_spy05  3453.0  1582.0  6557.0  2400.0
+trail30              4113.0  1756.0  6955.0  3325.0
+trail30_2d           3951.0  1682.0  7153.0  3143.0
+ylow                 3305.0  1619.0  5209.0  2877.0
+
+PUTS, whole test period: average t by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore            0.05  0.60 -0.67  0.01
+ema                 -0.86 -1.20 -0.95 -1.47
+hold                -0.13  0.38 -0.68 -0.16
+nextclose           -0.42  0.14 -1.46 -0.60
+spy05               -0.58 -0.99 -0.80 -0.79
+stop50              -0.56 -0.27 -0.91 -0.86
+stop50_spy05        -0.48 -1.17 -0.67 -0.79
+tp100_stop50        -0.58  0.25 -0.94 -0.67
+tp200_trail30_spy05 -0.77 -1.46 -1.46 -1.06
+trail30             -0.51 -0.76 -1.29 -0.91
+trail30_2d          -0.73 -0.69 -1.48 -1.01
+ylow                -0.51 -1.54 -0.56 -1.37
+
+PUTS, after May 2022: average over models -- dollars per trade by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore            25.2  45.1 -20.5  49.5
+ema                 -18.1 -24.4 -20.9 -25.0
+hold                 -2.4  34.1 -52.7   3.5
+nextclose           -10.5  18.9 -43.2 -13.1
+spy05               -10.1  -3.0 -28.8  -3.6
+stop50               -4.8  25.5 -39.9  -0.5
+stop50_spy05         -2.9  -0.0 -23.9   5.1
+tp100_stop50        -20.4  17.5 -45.6  -6.2
+tp200_trail30_spy05 -15.2 -20.3 -30.8 -15.4
+trail30              -6.2 -13.3 -47.0 -15.2
+trail30_2d          -12.3  -9.2 -38.4 -18.9
+ylow                -23.8 -47.8 -27.4 -41.7
+
+PUTS, after May 2022: average max drawdown by exit and selectivity
+top                     10%      2%     20%      5%
+exit                                               
+daybefore            2791.0  1582.0  5346.0  2093.0
+ema                  2046.0   764.0  4185.0  1485.0
+hold                 3762.0  1881.0  6268.0  2854.0
+nextclose            2682.0  1279.0  5930.0  2429.0
+spy05                3888.0  1820.0  5565.0  2740.0
+stop50               3590.0  1862.0  6406.0  2669.0
+stop50_spy05         3664.0  1752.0  5255.0  2554.0
+tp100_stop50         3131.0  1362.0  6557.0  2282.0
+tp200_trail30_spy05  2845.0  1331.0  5914.0  1836.0
+trail30              3265.0  1501.0  6251.0  2449.0
+trail30_2d           3022.0  1299.0  5932.0  2158.0
+ylow                 2933.0  1568.0  4825.0  2450.0
+
+PUTS, after May 2022: average t by exit and selectivity
+top                   10%    2%   20%    5%
+exit                                       
+daybefore            0.29  0.39 -0.46  0.31
+ema                 -1.68 -1.94 -2.44 -1.97
+hold                -0.15  0.22 -0.85 -0.17
+nextclose           -0.24  0.19 -1.47 -0.32
+spy05               -0.34 -0.34 -0.76 -0.37
+stop50              -0.23  0.10 -0.95 -0.37
+stop50_spy05        -0.22 -0.31 -0.66 -0.29
+tp100_stop50        -0.52  0.22 -1.47 -0.30
+tp200_trail30_spy05 -0.73 -0.69 -1.67 -0.59
+trail30             -0.32 -0.36 -1.32 -0.51
+trail30_2d          -0.43 -0.29 -1.27 -0.55
+ylow                -0.73 -1.34 -0.97 -1.26
+
+TOP 15 PUT by t after May 2022:
+hold target    fs model top         exit  n   mean    t  total  win  worst  max_dd  wo_best2 halves_pos
+  d2    ret   all    m0  5%    daybefore 19 313.85 1.81   5963 0.58   -451     696    116.13        4/4
+  d2    ret  base    m1 10%    daybefore 33 151.86 1.72   5011 0.48   -414     966     74.66        4/4
+  d1    ret no_ta    m1  2%    nextclose 23 107.20 1.51   2466 0.52   -499     809     38.35        3/4
+  d2    ret no_ta    m1  5%    daybefore 20 198.08 1.48   3962 0.55   -497     853     63.09        4/4
+  d2    ret no_ta    m1  5%    nextclose 22 110.24 1.46   2425 0.64   -497     763     51.15        2/4
+  d1    ret no_ta    m0  2%    daybefore 20 208.07 1.46   4161 0.50   -462    1179     38.23        4/4
+  d1    ret   all    m1  5%    daybefore 35 138.79 1.45   4858 0.46   -600    1009     26.33        4/4
+  d2    ret   all    m1  5%    daybefore 20 246.05 1.42   4921 0.60   -661    1155     51.78        2/4
+  d2    ret  base    m1 10%         hold 29 157.75 1.41   4575 0.55   -544    1467     61.81        3/4
+  d2    ret  base    m0 10%      trail30 32  97.10 1.40   3107 0.59   -468     925     22.06        4/4
+  d2    ret no_ta    m1  5% tp100_stop50 23 121.83 1.40   2802 0.48   -457     990     63.40        3/4
+  d1    ret   all    m0  2% tp100_stop50 18 114.61 1.35   2063 0.44   -285    1009     36.08        3/4
+  d2    ret   all    m0  5% tp100_stop50 21 124.40 1.35   2612 0.48   -419     666     45.08        3/4
+ exp    ret no_ta    m0  2%         hold 27 124.89 1.33   3372 0.59   -468     925     30.36        4/4
+  d2    ret   all    m0  5% stop50_spy05 22 187.02 1.30   4114 0.27   -305    1150     22.53        3/4
+
+by model hold target (calls, after May 2022), average $ per trade by exit:
+exit  daybefore   ema  hold  nextclose  spy05  stop50  stop50_spy05  tp100_stop50  tp200_trail30_spy05  trail30  trail30_2d  ylow
+hold                                                                                                                             
+d1         14.2  -8.4  30.8      -16.2   30.0    19.6          21.8         -22.9                 11.3      7.6         4.7  41.9
+d2         24.9  -5.3   2.5       -9.7   18.4    14.9          -0.9           3.7                 19.0    -19.3        10.2  18.2
+exp        33.2  -3.0  66.8      -16.1   22.6    28.8          13.6          10.1                  4.6      8.2         3.7  38.6
+on         39.9 -24.5 -61.2      -63.2   30.0   -11.4          25.3         -57.2                 26.7     -1.1        -6.3  16.5

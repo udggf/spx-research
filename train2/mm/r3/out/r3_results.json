@@ -1,0 +1,3788 @@
+{
+ "results": {
+  "CARTER-01 opening gap fade": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 609,
+    "mean": -0.99,
+    "hit": 0.539,
+    "t": -0.6
+   },
+   "p2023": {
+    "n": 659,
+    "mean": 0.01,
+    "hit": 0.552,
+    "t": 0.0
+   },
+   "p1623": {
+    "n": 1268,
+    "mean": -0.47,
+    "hit": 0.546,
+    "t": -0.3
+   },
+   "p2425": {
+    "n": 273,
+    "mean": 0.5,
+    "hit": 0.557,
+    "t": 0.16
+   },
+   "total": 1541
+  },
+  "CARTER-03 pivot trend-day pullback": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 898,
+    "mean": -1.4,
+    "hit": 0.386,
+    "t": -2.26
+   },
+   "p2023": {
+    "n": 1359,
+    "mean": -1.38,
+    "hit": 0.359,
+    "t": -2.27
+   },
+   "p1623": {
+    "n": 2257,
+    "mean": -1.39,
+    "hit": 0.37,
+    "t": -3.15
+   },
+   "p2425": {
+    "n": 398,
+    "mean": -1.6,
+    "hit": 0.374,
+    "t": -1.33
+   },
+   "total": 2655
+  },
+  "CARTER-04 pivot choppy-day fade": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 1720,
+    "mean": -0.9,
+    "hit": 0.658,
+    "t": -3.45
+   },
+   "p2023": {
+    "n": 2037,
+    "mean": -1.13,
+    "hit": 0.662,
+    "t": -4.31
+   },
+   "p1623": {
+    "n": 3757,
+    "mean": -1.03,
+    "hit": 0.66,
+    "t": -5.53
+   },
+   "p2425": {
+    "n": 1398,
+    "mean": -1.62,
+    "hit": 0.638,
+    "t": -5.26
+   },
+   "total": 5155
+  },
+  "CARTER-05A central pivot first-test fade": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 420,
+    "mean": -0.77,
+    "hit": 0.667,
+    "t": -1.36
+   },
+   "p2023": {
+    "n": 476,
+    "mean": 1.09,
+    "hit": 0.651,
+    "t": 1.12
+   },
+   "p1623": {
+    "n": 896,
+    "mean": 0.22,
+    "hit": 0.658,
+    "t": 0.37
+   },
+   "p2425": {
+    "n": 229,
+    "mean": -0.78,
+    "hit": 0.629,
+    "t": -0.64
+   },
+   "total": 1125
+  },
+  "CARTER-05B R3/S3 exhaustion fade": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 91,
+    "mean": -1.72,
+    "hit": 0.626,
+    "t": -1.54
+   },
+   "p2023": {
+    "n": 74,
+    "mean": 3.56,
+    "hit": 0.662,
+    "t": 0.97
+   },
+   "p1623": {
+    "n": 165,
+    "mean": 0.65,
+    "hit": 0.642,
+    "t": 0.36
+   },
+   "p2425": {
+    "n": 46,
+    "mean": -2.99,
+    "hit": 0.565,
+    "t": -1.75
+   },
+   "total": 211
+  },
+  "CARTER-11 VIX upper-band panic long": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 31,
+    "mean": -1.78,
+    "hit": 0.581,
+    "t": -0.04
+   },
+   "p2023": {
+    "n": 38,
+    "mean": -82.89,
+    "hit": 0.5,
+    "t": -1.35
+   },
+   "p1623": {
+    "n": 69,
+    "mean": -46.45,
+    "hit": 0.536,
+    "t": -1.21
+   },
+   "p2425": {
+    "n": 18,
+    "mean": 69.53,
+    "hit": 0.778,
+    "t": 1.21
+   },
+   "total": 87
+  },
+  "CARTER-12 RTM Keltner mean pullback": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 95,
+    "mean": -8.45,
+    "hit": 0.589,
+    "t": -0.57
+   },
+   "p2023": {
+    "n": 108,
+    "mean": -29.4,
+    "hit": 0.519,
+    "t": -1.42
+   },
+   "p1623": {
+    "n": 203,
+    "mean": -19.6,
+    "hit": 0.552,
+    "t": -1.51
+   },
+   "p2425": {
+    "n": 54,
+    "mean": 2.8,
+    "hit": 0.611,
+    "t": 0.12
+   },
+   "total": 257
+  },
+  "CARTER-13 squeeze intraday 5m ES": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 2318,
+    "mean": -1.38,
+    "hit": 0.306,
+    "t": -8.61
+   },
+   "p2023": {
+    "n": 2340,
+    "mean": -1.4,
+    "hit": 0.35,
+    "t": -6.07
+   },
+   "p1623": {
+    "n": 4658,
+    "mean": -1.39,
+    "hit": 0.328,
+    "t": -9.87
+   },
+   "p2425": {
+    "n": 1092,
+    "mean": -0.77,
+    "hit": 0.374,
+    "t": -2.54
+   },
+   "total": 5750
+  },
+  "CARTER-14 squeeze daily swing": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 20,
+    "mean": -1.3,
+    "hit": 0.4,
+    "t": -0.08
+   },
+   "p2023": {
+    "n": 23,
+    "mean": -18.5,
+    "hit": 0.478,
+    "t": -0.89
+   },
+   "p1623": {
+    "n": 43,
+    "mean": -10.5,
+    "hit": 0.442,
+    "t": -0.78
+   },
+   "p2425": {
+    "n": 8,
+    "mean": 52.2,
+    "hit": 0.625,
+    "t": 1.27
+   },
+   "total": 51
+  },
+  "CARTER-15 scalper alert 5m ES (SAR)": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 1836,
+    "mean": -1.28,
+    "hit": 0.385,
+    "t": -1.67
+   },
+   "p2023": {
+    "n": 2609,
+    "mean": -0.57,
+    "hit": 0.405,
+    "t": -0.62
+   },
+   "p1623": {
+    "n": 4445,
+    "mean": -0.86,
+    "hit": 0.397,
+    "t": -1.38
+   },
+   "p2425": {
+    "n": 1171,
+    "mean": 2.58,
+    "hit": 0.433,
+    "t": 1.98
+   },
+   "total": 5616
+  },
+  "CARTER-15 scalper alert daily": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 36,
+    "mean": -21.95,
+    "hit": 0.361,
+    "t": -0.52
+   },
+   "p2023": {
+    "n": 48,
+    "mean": -86.19,
+    "hit": 0.208,
+    "t": -1.8
+   },
+   "p1623": {
+    "n": 84,
+    "mean": -58.66,
+    "hit": 0.274,
+    "t": -1.8
+   },
+   "p2425": {
+    "n": 22,
+    "mean": 57.2,
+    "hit": 0.318,
+    "t": 0.76
+   },
+   "total": 106
+  },
+  "CARTER-16 brick reversal 5m ES": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 3285,
+    "mean": -1.68,
+    "hit": 0.41,
+    "t": -7.07
+   },
+   "p2023": {
+    "n": 4483,
+    "mean": -1.03,
+    "hit": 0.375,
+    "t": -4.19
+   },
+   "p1623": {
+    "n": 7768,
+    "mean": -1.31,
+    "hit": 0.39,
+    "t": -7.5
+   },
+   "p2425": {
+    "n": 2186,
+    "mean": -0.92,
+    "hit": 0.419,
+    "t": -2.93
+   },
+   "total": 9954
+  },
+  "CARTER-17 ping-pong fade 2m ES": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 1917,
+    "mean": -1.59,
+    "hit": 0.717,
+    "t": -3.36
+   },
+   "p2023": {
+    "n": 2089,
+    "mean": -1.7,
+    "hit": 0.747,
+    "t": -2.47
+   },
+   "p1623": {
+    "n": 4006,
+    "mean": -1.65,
+    "hit": 0.733,
+    "t": -3.88
+   },
+   "p2425": {
+    "n": 992,
+    "mean": -1.06,
+    "hit": 0.748,
+    "t": -1.48
+   },
+   "total": 4998
+  },
+  "CARTER-17 ping-pong momentum 2m ES": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 2699,
+    "mean": -1.79,
+    "hit": 0.664,
+    "t": -4.8
+   },
+   "p2023": {
+    "n": 2808,
+    "mean": -0.92,
+    "hit": 0.718,
+    "t": -1.7
+   },
+   "p1623": {
+    "n": 5507,
+    "mean": -1.35,
+    "hit": 0.691,
+    "t": -4.06
+   },
+   "p2425": {
+    "n": 1391,
+    "mean": -1.69,
+    "hit": 0.696,
+    "t": -2.81
+   },
+   "total": 6898
+  },
+  "CARTER-18 3:52 play": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 490,
+    "mean": -0.69,
+    "hit": 0.427,
+    "t": -1.29
+   },
+   "p2023": {
+    "n": 644,
+    "mean": -1.56,
+    "hit": 0.394,
+    "t": -2.22
+   },
+   "p1623": {
+    "n": 1134,
+    "mean": -1.19,
+    "hit": 0.408,
+    "t": -2.57
+   },
+   "p2425": {
+    "n": 247,
+    "mean": -1.59,
+    "hit": 0.433,
+    "t": -1.93
+   },
+   "total": 1381
+  },
+  "CARTER-20 HOLP/LOHP daily": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 69,
+    "mean": -16.55,
+    "hit": 0.261,
+    "t": -0.73
+   },
+   "p2023": {
+    "n": 85,
+    "mean": -23.99,
+    "hit": 0.306,
+    "t": -0.63
+   },
+   "p1623": {
+    "n": 154,
+    "mean": -20.66,
+    "hit": 0.286,
+    "t": -0.88
+   },
+   "p2425": {
+    "n": 35,
+    "mean": -39.76,
+    "hit": 0.257,
+    "t": -1.14
+   },
+   "total": 189
+  },
+  "CARTER-25 propulsion 8/21 EMA daily": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 129,
+    "mean": 4.48,
+    "hit": 0.426,
+    "t": 0.56
+   },
+   "p2023": {
+    "n": 153,
+    "mean": -4.07,
+    "hit": 0.471,
+    "t": -0.44
+   },
+   "p1623": {
+    "n": 282,
+    "mean": -0.16,
+    "hit": 0.45,
+    "t": -0.03
+   },
+   "p2425": {
+    "n": 70,
+    "mean": 20.89,
+    "hit": 0.557,
+    "t": 1.61
+   },
+   "total": 352
+  },
+  "FISHER-ACD-01 Point A ORB (15m OR, A 0.167%, Point B stop)": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 730,
+    "mean": -0.59,
+    "hit": 0.263,
+    "t": -0.44
+   },
+   "p2023": {
+    "n": 862,
+    "mean": 0.69,
+    "hit": 0.297,
+    "t": 0.37
+   },
+   "p1623": {
+    "n": 1592,
+    "mean": 0.1,
+    "hit": 0.281,
+    "t": 0.09
+   },
+   "p2425": {
+    "n": 389,
+    "mean": -0.96,
+    "hit": 0.321,
+    "t": -0.46
+   },
+   "total": 1981
+  },
+  "FISHER-ACD-02 Point C reversal (C 0.125%, Point D stop)": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 66,
+    "mean": 3.97,
+    "hit": 0.348,
+    "t": 0.66
+   },
+   "p2023": {
+    "n": 119,
+    "mean": -6.24,
+    "hit": 0.319,
+    "t": -1.3
+   },
+   "p1623": {
+    "n": 185,
+    "mean": -2.6,
+    "hit": 0.33,
+    "t": -0.69
+   },
+   "p2425": {
+    "n": 41,
+    "mean": 6.91,
+    "hit": 0.341,
+    "t": 0.59
+   },
+   "total": 226
+  },
+  "FISHER-ACD-03 failed Point A rubber band": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 815,
+    "mean": -1.38,
+    "hit": 0.085,
+    "t": -4.07
+   },
+   "p2023": {
+    "n": 883,
+    "mean": -0.84,
+    "hit": 0.07,
+    "t": -1.29
+   },
+   "p1623": {
+    "n": 1698,
+    "mean": -1.1,
+    "hit": 0.077,
+    "t": -2.94
+   },
+   "p2425": {
+    "n": 399,
+    "mean": -1.35,
+    "hit": 0.083,
+    "t": -2.66
+   },
+   "total": 2097
+  },
+  "FISHER-ACD-04 Point A pullback bounce": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 568,
+    "mean": -1.86,
+    "hit": 0.415,
+    "t": -0.98
+   },
+   "p2023": {
+    "n": 639,
+    "mean": -2.29,
+    "hit": 0.462,
+    "t": -0.89
+   },
+   "p1623": {
+    "n": 1207,
+    "mean": -2.09,
+    "hit": 0.44,
+    "t": -1.28
+   },
+   "p2425": {
+    "n": 287,
+    "mean": 0.04,
+    "hit": 0.477,
+    "t": 0.02
+   },
+   "total": 1494
+  },
+  "FISHER-ACD-05 failed Point C fade": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 83,
+    "mean": -1.96,
+    "hit": 0.096,
+    "t": -1.57
+   },
+   "p2023": {
+    "n": 175,
+    "mean": -4.08,
+    "hit": 0.074,
+    "t": -2.51
+   },
+   "p1623": {
+    "n": 258,
+    "mean": -3.4,
+    "hit": 0.081,
+    "t": -2.9
+   },
+   "p2425": {
+    "n": 66,
+    "mean": -4.3,
+    "hit": 0.045,
+    "t": -8.27
+   },
+   "total": 324
+  },
+  "FISHER-ACD-06 daily pivot range bounce": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 274,
+    "mean": -0.7,
+    "hit": 0.325,
+    "t": -0.34
+   },
+   "p2023": {
+    "n": 244,
+    "mean": -2.16,
+    "hit": 0.307,
+    "t": -0.7
+   },
+   "p1623": {
+    "n": 518,
+    "mean": -1.38,
+    "hit": 0.317,
+    "t": -0.77
+   },
+   "p2425": {
+    "n": 119,
+    "mean": -6.54,
+    "hit": 0.261,
+    "t": -1.82
+   },
+   "total": 637
+  },
+  "FISHER-ACD-07 daily pivot range breakout": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 311,
+    "mean": -2.03,
+    "hit": 0.199,
+    "t": -1.04
+   },
+   "p2023": {
+    "n": 356,
+    "mean": -6.64,
+    "hit": 0.25,
+    "t": -2.24
+   },
+   "p1623": {
+    "n": 667,
+    "mean": -4.49,
+    "hit": 0.226,
+    "t": -2.46
+   },
+   "p2425": {
+    "n": 165,
+    "mean": -3.06,
+    "hit": 0.2,
+    "t": -0.55
+   },
+   "total": 832
+  },
+  "FISHER-ACD-08 narrow pivot range + Point A": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 133,
+    "mean": 1.15,
+    "hit": 0.293,
+    "t": 0.4
+   },
+   "p2023": {
+    "n": 110,
+    "mean": -7.11,
+    "hit": 0.236,
+    "t": -1.47
+   },
+   "p1623": {
+    "n": 243,
+    "mean": -2.59,
+    "hit": 0.267,
+    "t": -0.96
+   },
+   "p2425": {
+    "n": 55,
+    "mean": 2.08,
+    "hit": 0.364,
+    "t": 0.32
+   },
+   "total": 298
+  },
+  "FISHER-ACD-09 pivot on gap day retest fade": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 169,
+    "mean": -0.69,
+    "hit": 0.272,
+    "t": -0.25
+   },
+   "p2023": {
+    "n": 180,
+    "mean": -0.52,
+    "hit": 0.283,
+    "t": -0.12
+   },
+   "p1623": {
+    "n": 349,
+    "mean": -0.6,
+    "hit": 0.278,
+    "t": -0.23
+   },
+   "p2425": {
+    "n": 80,
+    "mean": -0.83,
+    "hit": 0.25,
+    "t": -0.19
+   },
+   "total": 429
+  },
+  "FISHER-ACD-10 3-day rolling pivot breakout, RPR trail": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 374,
+    "mean": -0.54,
+    "hit": 0.283,
+    "t": -0.12
+   },
+   "p2023": {
+    "n": 361,
+    "mean": -0.57,
+    "hit": 0.305,
+    "t": -0.07
+   },
+   "p1623": {
+    "n": 735,
+    "mean": -0.56,
+    "hit": 0.294,
+    "t": -0.12
+   },
+   "p2425": {
+    "n": 165,
+    "mean": -2.88,
+    "hit": 0.285,
+    "t": -0.34
+   },
+   "total": 900
+  },
+  "FISHER-ACD-11 plus/minus day 30 days back, OR aligned": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 30,
+    "mean": 6.09,
+    "hit": 0.633,
+    "t": 0.95
+   },
+   "p2023": {
+    "n": 39,
+    "mean": 10.17,
+    "hit": 0.538,
+    "t": 0.77
+   },
+   "p1623": {
+    "n": 69,
+    "mean": 8.4,
+    "hit": 0.58,
+    "t": 1.06
+   },
+   "p2425": {
+    "n": 29,
+    "mean": -4.79,
+    "hit": 0.414,
+    "t": -0.58
+   },
+   "total": 98
+  },
+  "FISHER-ACD-12 half-year 2-week pivot breakout": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 8,
+    "mean": 65.05,
+    "hit": 0.25,
+    "t": 0.32
+   },
+   "p2023": {
+    "n": 8,
+    "mean": 12.61,
+    "hit": 0.125,
+    "t": 0.05
+   },
+   "p1623": {
+    "n": 16,
+    "mean": 38.83,
+    "hit": 0.188,
+    "t": 0.25
+   },
+   "p2425": null,
+   "total": 20
+  },
+  "FISHER-ACD-13 good Point A through the pivot": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 210,
+    "mean": -1.08,
+    "hit": 0.2,
+    "t": -0.44
+   },
+   "p2023": {
+    "n": 235,
+    "mean": -0.38,
+    "hit": 0.221,
+    "t": -0.11
+   },
+   "p1623": {
+    "n": 445,
+    "mean": -0.71,
+    "hit": 0.211,
+    "t": -0.32
+   },
+   "p2425": {
+    "n": 118,
+    "mean": -2.96,
+    "hit": 0.254,
+    "t": -0.85
+   },
+   "total": 563
+  },
+  "FISHER-ACD-14 failed Point A within the pivot": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 86,
+    "mean": 3.25,
+    "hit": 0.337,
+    "t": 0.82
+   },
+   "p2023": {
+    "n": 116,
+    "mean": 1.4,
+    "hit": 0.224,
+    "t": 0.25
+   },
+   "p1623": {
+    "n": 202,
+    "mean": 2.19,
+    "hit": 0.272,
+    "t": 0.59
+   },
+   "p2425": {
+    "n": 53,
+    "mean": -0.71,
+    "hit": 0.208,
+    "t": -0.11
+   },
+   "total": 255
+  },
+  "FISHER-ACD-15 Point C through the pivot": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 11,
+    "mean": 9.92,
+    "hit": 0.364,
+    "t": 0.91
+   },
+   "p2023": {
+    "n": 23,
+    "mean": -5.93,
+    "hit": 0.348,
+    "t": -0.61
+   },
+   "p1623": {
+    "n": 34,
+    "mean": -0.8,
+    "hit": 0.353,
+    "t": -0.11
+   },
+   "p2425": {
+    "n": 13,
+    "mean": -16.95,
+    "hit": 0.154,
+    "t": -3.65
+   },
+   "total": 47
+  },
+  "FISHER-ACD-16 late-day Point C pivot, overnight carry": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": null,
+   "p2023": {
+    "n": 6,
+    "mean": 3.56,
+    "hit": 0.333,
+    "t": 0.23
+   },
+   "p1623": {
+    "n": 10,
+    "mean": 0.74,
+    "hit": 0.3,
+    "t": 0.08
+   },
+   "p2425": null,
+   "total": 14
+  },
+  "FISHER-ACD-17 pivot first-hour high/low": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 10,
+    "mean": -5.56,
+    "hit": 0.1,
+    "t": -0.39
+   },
+   "p2023": {
+    "n": 24,
+    "mean": -14.27,
+    "hit": 0.208,
+    "t": -1.3
+   },
+   "p1623": {
+    "n": 34,
+    "mean": -11.71,
+    "hit": 0.176,
+    "t": -1.35
+   },
+   "p2425": null,
+   "total": 37
+  },
+  "FISHER-ACD-20 Macro ACD number line +-9 two days": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 17,
+    "mean": 108.76,
+    "hit": 0.412,
+    "t": 1.33
+   },
+   "p2023": {
+    "n": 19,
+    "mean": 15.02,
+    "hit": 0.211,
+    "t": 0.11
+   },
+   "p1623": {
+    "n": 36,
+    "mean": 59.28,
+    "hit": 0.306,
+    "t": 0.75
+   },
+   "p2425": {
+    "n": 8,
+    "mean": 68.18,
+    "hit": 0.25,
+    "t": 0.53
+   },
+   "total": 44
+  },
+  "FISHER-ACD-21 PMA 14/30/50 slope alignment": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 54,
+    "mean": 0.7,
+    "hit": 0.333,
+    "t": 0.02
+   },
+   "p2023": {
+    "n": 53,
+    "mean": 32.93,
+    "hit": 0.377,
+    "t": 0.65
+   },
+   "p1623": {
+    "n": 107,
+    "mean": 16.67,
+    "hit": 0.355,
+    "t": 0.56
+   },
+   "p2425": {
+    "n": 23,
+    "mean": 57.77,
+    "hit": 0.435,
+    "t": 1.1
+   },
+   "total": 130
+  },
+  "FISHER-ACD-22 moving average fake-out": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 11,
+    "mean": 21.88,
+    "hit": 0.273,
+    "t": 0.21
+   },
+   "p2023": {
+    "n": 8,
+    "mean": -97.16,
+    "hit": 0.125,
+    "t": -2.77
+   },
+   "p1623": {
+    "n": 19,
+    "mean": -28.24,
+    "hit": 0.211,
+    "t": -0.45
+   },
+   "p2425": {
+    "n": 10,
+    "mean": 27.56,
+    "hit": 0.5,
+    "t": 0.38
+   },
+   "total": 29
+  },
+  "FISHER-ACD-23 island reversal + ACD signal, PMAs confused": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": null,
+   "p2023": {
+    "n": 6,
+    "mean": 51.89,
+    "hit": 0.833,
+    "t": 1.75
+   },
+   "p1623": {
+    "n": 7,
+    "mean": 36.46,
+    "hit": 0.714,
+    "t": 1.24
+   },
+   "p2425": null,
+   "total": 8
+  },
+  "FISHER-ACD-25 ACD reversal trade": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 29,
+    "mean": -16.49,
+    "hit": 0.414,
+    "t": -0.92
+   },
+   "p2023": {
+    "n": 31,
+    "mean": 44.79,
+    "hit": 0.645,
+    "t": 1.83
+   },
+   "p1623": {
+    "n": 60,
+    "mean": 15.17,
+    "hit": 0.533,
+    "t": 0.97
+   },
+   "p2425": {
+    "n": 12,
+    "mean": -0.96,
+    "hit": 0.417,
+    "t": -0.04
+   },
+   "total": 72
+  },
+  "FISHER-ACD-27 trend reversal trade (walk around the block)": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": null,
+   "p2023": null,
+   "p1623": null,
+   "p2425": null,
+   "total": 3
+  },
+  "FISHER-ACD-28 MAH post-holiday, pure gap-into-prior-range": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": null,
+   "p2023": null,
+   "p1623": null,
+   "p2425": null,
+   "total": 4
+  },
+  "FISHER-ACD-29 sushi roll 10-minute bars": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 544,
+    "mean": -0.05,
+    "hit": 0.438,
+    "t": -0.03
+   },
+   "p2023": {
+    "n": 589,
+    "mean": -0.03,
+    "hit": 0.504,
+    "t": -0.01
+   },
+   "p1623": {
+    "n": 1133,
+    "mean": -0.04,
+    "hit": 0.472,
+    "t": -0.03
+   },
+   "p2425": {
+    "n": 275,
+    "mean": 0.89,
+    "hit": 0.444,
+    "t": 0.23
+   },
+   "total": 1408
+  },
+  "FISHER-ACD-30 outside reversal month": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": null,
+   "p2023": null,
+   "p1623": {
+    "n": 7,
+    "mean": -255.04,
+    "hit": 0.143,
+    "t": -0.53
+   },
+   "p2425": null,
+   "total": 7
+  },
+  "FISHER-ACD-30 outside reversal week": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": {
+    "n": 12,
+    "mean": -149.16,
+    "hit": 0.167,
+    "t": -1.24
+   },
+   "p2023": {
+    "n": 13,
+    "mean": -223.27,
+    "hit": 0.154,
+    "t": -1.45
+   },
+   "p1623": {
+    "n": 25,
+    "mean": -187.7,
+    "hit": 0.16,
+    "t": -1.94
+   },
+   "p2425": {
+    "n": 7,
+    "mean": 5.83,
+    "hit": 0.429,
+    "t": 0.03
+   },
+   "total": 32
+  },
+  "FISHER-ACD-31 market misses the overnight ES call": {
+   "source": "r3_fisher",
+   "passes": false,
+   "p1619": null,
+   "p2023": null,
+   "p1623": null,
+   "p2425": null,
+   "total": 1
+  },
+  "PAPER-ON-01a OD long ES 02:00-03:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 858,
+    "mean": -0.38,
+    "hit": 0.434,
+    "t": -0.96
+   },
+   "p2023": {
+    "n": 962,
+    "mean": -0.56,
+    "hit": 0.47,
+    "t": -0.91
+   },
+   "p1623": {
+    "n": 1820,
+    "mean": -0.47,
+    "hit": 0.453,
+    "t": -1.27
+   },
+   "p2425": {
+    "n": 445,
+    "mean": -1.05,
+    "hit": 0.443,
+    "t": -1.72
+   },
+   "total": 2265
+  },
+  "PAPER-ON-01b OD+ long ES 01:30-03:30": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 858,
+    "mean": 0.2,
+    "hit": 0.492,
+    "t": 0.33
+   },
+   "p2023": {
+    "n": 962,
+    "mean": -0.58,
+    "hit": 0.51,
+    "t": -0.63
+   },
+   "p1623": {
+    "n": 1820,
+    "mean": -0.21,
+    "hit": 0.502,
+    "t": -0.37
+   },
+   "p2425": {
+    "n": 445,
+    "mean": -0.33,
+    "hit": 0.481,
+    "t": -0.32
+   },
+   "total": 2265
+  },
+  "PAPER-ON-05a OR short ES 09:00-10:00 all days": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 886,
+    "mean": -1.82,
+    "hit": 0.463,
+    "t": -2.23
+   },
+   "p2023": {
+    "n": 993,
+    "mean": -1.7,
+    "hit": 0.448,
+    "t": -1.28
+   },
+   "p1623": {
+    "n": 1879,
+    "mean": -1.76,
+    "hit": 0.455,
+    "t": -2.2
+   },
+   "p2425": {
+    "n": 452,
+    "mean": -0.74,
+    "hit": 0.465,
+    "t": -0.59
+   },
+   "total": 2331
+  },
+  "PAPER-ON-05b OR short ES 09:00-10:00 Thu+Fri": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 359,
+    "mean": -1.02,
+    "hit": 0.465,
+    "t": -0.85
+   },
+   "p2023": {
+    "n": 400,
+    "mean": -2.92,
+    "hit": 0.443,
+    "t": -1.43
+   },
+   "p1623": {
+    "n": 759,
+    "mean": -2.02,
+    "hit": 0.453,
+    "t": -1.66
+   },
+   "p2425": {
+    "n": 181,
+    "mean": 0.1,
+    "hit": 0.425,
+    "t": 0.05
+   },
+   "total": 940
+  },
+  "PAPER-ON-05d Fri long SPY 15:00-16:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 199,
+    "mean": 0.69,
+    "hit": 0.563,
+    "t": 0.37
+   },
+   "p2023": {
+    "n": 197,
+    "mean": 6.44,
+    "hit": 0.518,
+    "t": 1.54
+   },
+   "p1623": {
+    "n": 396,
+    "mean": 3.55,
+    "hit": 0.54,
+    "t": 1.56
+   },
+   "p2425": {
+    "n": 91,
+    "mean": -0.6,
+    "hit": 0.407,
+    "t": -0.23
+   },
+   "total": 487
+  },
+  "PAPER-ON-05e Monday 18-19 short (Fri close -> Sun 19:00)": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 161,
+    "mean": -4.25,
+    "hit": 0.404,
+    "t": -1.61
+   },
+   "p2023": {
+    "n": 169,
+    "mean": 4.98,
+    "hit": 0.497,
+    "t": 1.33
+   },
+   "p1623": {
+    "n": 330,
+    "mean": 0.47,
+    "hit": 0.452,
+    "t": 0.21
+   },
+   "p2425": {
+    "n": 78,
+    "mean": -1.19,
+    "hit": 0.295,
+    "t": -0.18
+   },
+   "total": 408
+  },
+  "PAPER-ON-05f Friday-session short ES Thu 19:00-21:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 155,
+    "mean": -1.42,
+    "hit": 0.452,
+    "t": -1.06
+   },
+   "p2023": {
+    "n": 181,
+    "mean": 0.88,
+    "hit": 0.497,
+    "t": 0.57
+   },
+   "p1623": {
+    "n": 336,
+    "mean": -0.18,
+    "hit": 0.476,
+    "t": -0.17
+   },
+   "p2425": {
+    "n": 91,
+    "mean": 1.63,
+    "hit": 0.418,
+    "t": 0.6
+   },
+   "total": 427
+  },
+  "PAPER-ON-06a CTO long ES 16:15 -> 09:30": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 858,
+    "mean": 2.11,
+    "hit": 0.542,
+    "t": 1.41
+   },
+   "p2023": {
+    "n": 962,
+    "mean": 2.58,
+    "hit": 0.541,
+    "t": 1.03
+   },
+   "p1623": {
+    "n": 1820,
+    "mean": 2.36,
+    "hit": 0.541,
+    "t": 1.57
+   },
+   "p2425": {
+    "n": 445,
+    "mean": 3.18,
+    "hit": 0.587,
+    "t": 1.03
+   },
+   "total": 2265
+  },
+  "PAPER-ON-06b OTC long ES 09:30 -> 16:15": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 886,
+    "mean": 0.91,
+    "hit": 0.54,
+    "t": 0.41
+   },
+   "p2023": {
+    "n": 994,
+    "mean": 1.23,
+    "hit": 0.548,
+    "t": 0.38
+   },
+   "p1623": {
+    "n": 1880,
+    "mean": 1.08,
+    "hit": 0.544,
+    "t": 0.54
+   },
+   "p2425": {
+    "n": 452,
+    "mean": 0.89,
+    "hit": 0.509,
+    "t": 0.21
+   },
+   "total": 2332
+  },
+  "PAPER-ON-06c maintenance short ES 17:00 -> 18:00 reopen": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 670,
+    "mean": 0.5,
+    "hit": 0.501,
+    "t": 2.07
+   },
+   "p2023": {
+    "n": 766,
+    "mean": -1.35,
+    "hit": 0.322,
+    "t": -4.11
+   },
+   "p1623": {
+    "n": 1436,
+    "mean": -0.48,
+    "hit": 0.406,
+    "t": -2.31
+   },
+   "p2425": {
+    "n": 354,
+    "mean": -1.04,
+    "hit": 0.274,
+    "t": -2.06
+   },
+   "total": 1790
+  },
+  "PAPER-ON-07c FOMC-day long ES 04:00-05:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 29,
+    "mean": -0.82,
+    "hit": 0.586,
+    "t": -0.53
+   },
+   "p2023": {
+    "n": 31,
+    "mean": 3.29,
+    "hit": 0.581,
+    "t": 1.27
+   },
+   "p1623": {
+    "n": 60,
+    "mean": 1.3,
+    "hit": 0.583,
+    "t": 0.84
+   },
+   "p2425": {
+    "n": 15,
+    "mean": -1.25,
+    "hit": 0.467,
+    "t": -0.54
+   },
+   "total": 75
+  },
+  "PAPER-ON-09 EU-open long ES 23:30-03:30": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 858,
+    "mean": 0.4,
+    "hit": 0.5,
+    "t": 0.6
+   },
+   "p2023": {
+    "n": 962,
+    "mean": -0.24,
+    "hit": 0.507,
+    "t": -0.25
+   },
+   "p1623": {
+    "n": 1820,
+    "mean": 0.06,
+    "hit": 0.504,
+    "t": 0.1
+   },
+   "p2425": {
+    "n": 445,
+    "mean": -0.99,
+    "hit": 0.497,
+    "t": -0.88
+   },
+   "total": 2265
+  },
+  "PAPER-ON-10a EU-open long, forecast top 50% (US ret, VIX shock, Asia volume)": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 431,
+    "mean": 0.39,
+    "hit": 0.52,
+    "t": 0.38
+   },
+   "p2023": {
+    "n": 553,
+    "mean": 0.15,
+    "hit": 0.528,
+    "t": 0.1
+   },
+   "p1623": {
+    "n": 984,
+    "mean": 0.26,
+    "hit": 0.524,
+    "t": 0.27
+   },
+   "p2425": {
+    "n": 183,
+    "mean": -0.57,
+    "hit": 0.497,
+    "t": -0.24
+   },
+   "total": 1167
+  },
+  "PAPER-ON-10b EU-open long, forecast top 30% (Asia vol, Asia volume, US ret)": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 328,
+    "mean": 0.72,
+    "hit": 0.53,
+    "t": 0.58
+   },
+   "p2023": {
+    "n": 370,
+    "mean": 0.81,
+    "hit": 0.516,
+    "t": 0.39
+   },
+   "p1623": {
+    "n": 698,
+    "mean": 0.77,
+    "hit": 0.523,
+    "t": 0.61
+   },
+   "p2425": {
+    "n": 76,
+    "mean": -1.51,
+    "hit": 0.474,
+    "t": -0.28
+   },
+   "total": 774
+  },
+  "PAPER-ON-11a pre-close surge long ES 14:00-16:15": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 886,
+    "mean": -0.19,
+    "hit": 0.535,
+    "t": -0.14
+   },
+   "p2023": {
+    "n": 994,
+    "mean": 0.2,
+    "hit": 0.539,
+    "t": 0.1
+   },
+   "p1623": {
+    "n": 1880,
+    "mean": 0.01,
+    "hit": 0.537,
+    "t": 0.01
+   },
+   "p2425": {
+    "n": 453,
+    "mean": -0.79,
+    "hit": 0.506,
+    "t": -0.42
+   },
+   "total": 2333
+  },
+  "PAPER-ON-11b post-close reversal short ES 16:15 -> 18:00 reopen": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 670,
+    "mean": 0.89,
+    "hit": 0.521,
+    "t": 2.14
+   },
+   "p2023": {
+    "n": 766,
+    "mean": -2.61,
+    "hit": 0.392,
+    "t": -4.17
+   },
+   "p1623": {
+    "n": 1436,
+    "mean": -0.98,
+    "hit": 0.452,
+    "t": -2.52
+   },
+   "p2425": {
+    "n": 354,
+    "mean": -1.39,
+    "hit": 0.367,
+    "t": -1.15
+   },
+   "total": 1790
+  },
+  "PAPER-ON-13 overnight long ES 16:00 -> 09:30-10:00 VWAP": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 858,
+    "mean": 3.6,
+    "hit": 0.537,
+    "t": 2.27
+   },
+   "p2023": {
+    "n": 962,
+    "mean": 3.27,
+    "hit": 0.538,
+    "t": 1.26
+   },
+   "p1623": {
+    "n": 1820,
+    "mean": 3.42,
+    "hit": 0.538,
+    "t": 2.19
+   },
+   "p2425": {
+    "n": 445,
+    "mean": 2.1,
+    "hit": 0.569,
+    "t": 0.67
+   },
+   "total": 2265
+  },
+  "PAPER-ON-14 TSMOM 12m sign, overnight only (ES VWAP close -> VWAP open)": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 696,
+    "mean": 3.48,
+    "hit": 0.556,
+    "t": 2.06
+   },
+   "p2023": {
+    "n": 962,
+    "mean": 2.62,
+    "hit": 0.537,
+    "t": 1.03
+   },
+   "p1623": {
+    "n": 1658,
+    "mean": 2.98,
+    "hit": 0.545,
+    "t": 1.83
+   },
+   "p2425": {
+    "n": 445,
+    "mean": 2.69,
+    "hit": 0.591,
+    "t": 0.87
+   },
+   "total": 2103
+  },
+  "PAPER-ON-20a pre-FOMC long ES 13:45 T-1 -> 13:45 T": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 29,
+    "mean": 6.91,
+    "hit": 0.517,
+    "t": 1.09
+   },
+   "p2023": {
+    "n": 31,
+    "mean": 34.61,
+    "hit": 0.677,
+    "t": 2.38
+   },
+   "p1623": {
+    "n": 60,
+    "mean": 21.22,
+    "hit": 0.6,
+    "t": 2.57
+   },
+   "p2425": {
+    "n": 15,
+    "mean": 17.78,
+    "hit": 0.667,
+    "t": 1.03
+   },
+   "total": 75
+  },
+  "PAPER-ON-20b pre-FOMC long ES 16:00 T-1 -> 13:45 T": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 29,
+    "mean": 1.73,
+    "hit": 0.552,
+    "t": 0.28
+   },
+   "p2023": {
+    "n": 31,
+    "mean": 32.71,
+    "hit": 0.613,
+    "t": 2.14
+   },
+   "p1623": {
+    "n": 60,
+    "mean": 17.74,
+    "hit": 0.583,
+    "t": 2.06
+   },
+   "p2425": {
+    "n": 15,
+    "mean": 15.98,
+    "hit": 0.667,
+    "t": 1.15
+   },
+   "total": 75
+  },
+  "PAPER-ON-21a pre-FOMC 24h if VIX(T-2) > 252d mean": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 7,
+    "mean": 33.87,
+    "hit": 0.857,
+    "t": 2.5
+   },
+   "p2023": {
+    "n": 15,
+    "mean": 72.23,
+    "hit": 0.733,
+    "t": 3.29
+   },
+   "p1623": {
+    "n": 22,
+    "mean": 60.03,
+    "hit": 0.773,
+    "t": 3.79
+   },
+   "p2425": {
+    "n": 7,
+    "mean": 40.33,
+    "hit": 0.857,
+    "t": 1.81
+   },
+   "total": 29
+  },
+  "PAPER-ON-21b pre-FOMC 24h if MA8 of past pre-FOMC > 0": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 21,
+    "mean": 6.07,
+    "hit": 0.571,
+    "t": 0.8
+   },
+   "p2023": {
+    "n": 24,
+    "mean": 23.41,
+    "hit": 0.625,
+    "t": 1.42
+   },
+   "p1623": {
+    "n": 45,
+    "mean": 15.32,
+    "hit": 0.6,
+    "t": 1.62
+   },
+   "p2425": {
+    "n": 14,
+    "mean": 9.19,
+    "hit": 0.643,
+    "t": 0.57
+   },
+   "total": 59
+  },
+  "PAPER-ON-22a LH momentum sign(r_ROD) SPY 15:30-16:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 985,
+    "mean": -0.98,
+    "hit": 0.453,
+    "t": -1.47
+   },
+   "p2023": {
+    "n": 994,
+    "mean": 1.71,
+    "hit": 0.513,
+    "t": 1.27
+   },
+   "p1623": {
+    "n": 1979,
+    "mean": 0.37,
+    "hit": 0.483,
+    "t": 0.49
+   },
+   "p2425": {
+    "n": 453,
+    "mean": -3.25,
+    "hit": 0.45,
+    "t": -2.83
+   },
+   "total": 2432
+  },
+  "PAPER-ON-22b LH momentum sign(r_ONFH)=sign(r_ROD) SPY 15:30-16:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 745,
+    "mean": -1.44,
+    "hit": 0.455,
+    "t": -1.85
+   },
+   "p2023": {
+    "n": 742,
+    "mean": 0.75,
+    "hit": 0.485,
+    "t": 0.47
+   },
+   "p1623": {
+    "n": 1487,
+    "mean": -0.35,
+    "hit": 0.47,
+    "t": -0.39
+   },
+   "p2425": {
+    "n": 318,
+    "mean": -2.54,
+    "hit": 0.478,
+    "t": -1.88
+   },
+   "total": 1805
+  },
+  "PAPER-ON-23a jump continuation, post-jump -> 16:00 SPY": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 220,
+    "mean": 5.04,
+    "hit": 0.509,
+    "t": 0.92
+   },
+   "p2023": {
+    "n": 402,
+    "mean": 11.12,
+    "hit": 0.572,
+    "t": 2.04
+   },
+   "p1623": {
+    "n": 622,
+    "mean": 8.97,
+    "hit": 0.55,
+    "t": 2.23
+   },
+   "p2425": {
+    "n": 98,
+    "mean": -0.66,
+    "hit": 0.48,
+    "t": -0.06
+   },
+   "total": 720
+  },
+  "PAPER-ON-23b jump continuation, 15:30-16:00 SPY": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 220,
+    "mean": 0.16,
+    "hit": 0.495,
+    "t": 0.07
+   },
+   "p2023": {
+    "n": 402,
+    "mean": 0.84,
+    "hit": 0.485,
+    "t": 0.28
+   },
+   "p1623": {
+    "n": 622,
+    "mean": 0.6,
+    "hit": 0.489,
+    "t": 0.29
+   },
+   "p2425": {
+    "n": 98,
+    "mean": -5.0,
+    "hit": 0.439,
+    "t": -1.36
+   },
+   "total": 720
+  },
+  "PAPER-ON-24a LH fade, ES 16:00 t -> 16:00 t+1": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 840,
+    "mean": -5.97,
+    "hit": 0.48,
+    "t": -2.25
+   },
+   "p2023": {
+    "n": 951,
+    "mean": 2.09,
+    "hit": 0.504,
+    "t": 0.5
+   },
+   "p1623": {
+    "n": 1791,
+    "mean": -1.69,
+    "hit": 0.492,
+    "t": -0.66
+   },
+   "p2425": {
+    "n": 438,
+    "mean": 4.17,
+    "hit": 0.491,
+    "t": 0.84
+   },
+   "total": 2229
+  },
+  "PAPER-ON-24b LH fade next day SPY 15:30-16:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 976,
+    "mean": -2.05,
+    "hit": 0.432,
+    "t": -3.09
+   },
+   "p2023": {
+    "n": 989,
+    "mean": 0.54,
+    "hit": 0.461,
+    "t": 0.4
+   },
+   "p1623": {
+    "n": 1965,
+    "mean": -0.75,
+    "hit": 0.447,
+    "t": -0.99
+   },
+   "p2425": {
+    "n": 451,
+    "mean": -0.49,
+    "hit": 0.461,
+    "t": -0.42
+   },
+   "total": 2416
+  },
+  "PAPER-ON-28a OV long ES 16:00 -> 09:35": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 858,
+    "mean": 3.78,
+    "hit": 0.556,
+    "t": 2.47
+   },
+   "p2023": {
+    "n": 962,
+    "mean": 3.6,
+    "hit": 0.525,
+    "t": 1.41
+   },
+   "p1623": {
+    "n": 1820,
+    "mean": 3.68,
+    "hit": 0.54,
+    "t": 2.41
+   },
+   "p2425": {
+    "n": 445,
+    "mean": 2.82,
+    "hit": 0.578,
+    "t": 0.92
+   },
+   "total": 2265
+  },
+  "PAPER-ON-28b long SPY 14:30-15:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 988,
+    "mean": -1.06,
+    "hit": 0.48,
+    "t": -1.92
+   },
+   "p2023": {
+    "n": 994,
+    "mean": 1.06,
+    "hit": 0.54,
+    "t": 1.26
+   },
+   "p1623": {
+    "n": 1982,
+    "mean": 0.0,
+    "hit": 0.51,
+    "t": 0.0
+   },
+   "p2425": {
+    "n": 453,
+    "mean": -1.11,
+    "hit": 0.51,
+    "t": -1.37
+   },
+   "total": 2435
+  },
+  "PAPER-ON-28c FOMC-day OV long ES 16:00 -> 09:35": {
+   "source": "r3_papers",
+   "passes": true,
+   "p1619": {
+    "n": 29,
+    "mean": 7.82,
+    "hit": 0.69,
+    "t": 1.79
+   },
+   "p2023": {
+    "n": 31,
+    "mean": 21.99,
+    "hit": 0.645,
+    "t": 1.92
+   },
+   "p1623": {
+    "n": 60,
+    "mean": 15.14,
+    "hit": 0.667,
+    "t": 2.41
+   },
+   "p2425": {
+    "n": 15,
+    "mean": 13.01,
+    "hit": 0.533,
+    "t": 1.29
+   },
+   "total": 75
+  },
+  "PAPER-ON-28d FOMC-day long SPY 13:30-14:00": {
+   "source": "r3_papers",
+   "passes": false,
+   "p1619": {
+    "n": 32,
+    "mean": 3.8,
+    "hit": 0.625,
+    "t": 1.6
+   },
+   "p2023": {
+    "n": 31,
+    "mean": 2.32,
+    "hit": 0.516,
+    "t": 1.05
+   },
+   "p1623": {
+    "n": 63,
+    "mean": 3.07,
+    "hit": 0.571,
+    "t": 1.9
+   },
+   "p2425": {
+    "n": 15,
+    "mean": -2.19,
+    "hit": 0.533,
+    "t": -0.7
+   },
+   "total": 78
+  },
+  "RASCHKE-TS-01 3/10 divergence 8-12 bars": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 6,
+    "mean": 72.18,
+    "hit": 0.5,
+    "t": 0.58
+   },
+   "p2023": null,
+   "p1623": {
+    "n": 9,
+    "mean": 13.84,
+    "hit": 0.333,
+    "t": 0.16
+   },
+   "p2425": null,
+   "total": 9
+  },
+  "RASCHKE-TS-08 Burning Dog gap fade": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 671,
+    "mean": -1.79,
+    "hit": 0.687,
+    "t": -1.74
+   },
+   "p2023": {
+    "n": 798,
+    "mean": -0.04,
+    "hit": 0.811,
+    "t": -0.03
+   },
+   "p1623": {
+    "n": 1469,
+    "mean": -0.84,
+    "hit": 0.754,
+    "t": -1.07
+   },
+   "p2425": {
+    "n": 318,
+    "mean": 0.04,
+    "hit": 0.77,
+    "t": 0.02
+   },
+   "total": 1787
+  },
+  "RASCHKE-TS-09 unfilled gap noon continuation": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 228,
+    "mean": -1.4,
+    "hit": 0.487,
+    "t": -0.57
+   },
+   "p2023": {
+    "n": 155,
+    "mean": 2.88,
+    "hit": 0.561,
+    "t": 0.67
+   },
+   "p1623": {
+    "n": 383,
+    "mean": 0.33,
+    "hit": 0.517,
+    "t": 0.15
+   },
+   "p2425": {
+    "n": 75,
+    "mean": -2.53,
+    "hit": 0.507,
+    "t": -0.6
+   },
+   "total": 458
+  },
+  "RASCHKE-TS-10a 15m opening bar breakout, exit 10:00": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 787,
+    "mean": -1.32,
+    "hit": 0.46,
+    "t": -2.93
+   },
+   "p2023": {
+    "n": 808,
+    "mean": -1.63,
+    "hit": 0.475,
+    "t": -2.22
+   },
+   "p1623": {
+    "n": 1595,
+    "mean": -1.48,
+    "hit": 0.468,
+    "t": -3.41
+   },
+   "p2425": {
+    "n": 375,
+    "mean": -0.82,
+    "hit": 0.477,
+    "t": -1.01
+   },
+   "total": 1970
+  },
+  "RASCHKE-TS-10b 15m opening bar breakout, exit +1h": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 986,
+    "mean": -1.42,
+    "hit": 0.481,
+    "t": -1.64
+   },
+   "p2023": {
+    "n": 991,
+    "mean": -0.85,
+    "hit": 0.496,
+    "t": -0.6
+   },
+   "p1623": {
+    "n": 1977,
+    "mean": -1.13,
+    "hit": 0.489,
+    "t": -1.37
+   },
+   "p2425": {
+    "n": 452,
+    "mean": -0.59,
+    "hit": 0.491,
+    "t": -0.34
+   },
+   "total": 2429
+  },
+  "RASCHKE-TS-11 pre-last-hour 15m breakout to MOC": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 984,
+    "mean": -1.16,
+    "hit": 0.455,
+    "t": -1.41
+   },
+   "p2023": {
+    "n": 991,
+    "mean": 0.18,
+    "hit": 0.492,
+    "t": 0.11
+   },
+   "p1623": {
+    "n": 1975,
+    "mean": -0.49,
+    "hit": 0.474,
+    "t": -0.54
+   },
+   "p2425": {
+    "n": 452,
+    "mean": -2.54,
+    "hit": 0.454,
+    "t": -1.78
+   },
+   "total": 2427
+  },
+  "RASCHKE-TS-13 midday 5m Bollinger fade": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 1127,
+    "mean": 1.01,
+    "hit": 0.642,
+    "t": 1.48
+   },
+   "p2023": {
+    "n": 1096,
+    "mean": -1.79,
+    "hit": 0.62,
+    "t": -1.57
+   },
+   "p1623": {
+    "n": 2223,
+    "mean": -0.37,
+    "hit": 0.632,
+    "t": -0.56
+   },
+   "p2425": {
+    "n": 492,
+    "mean": -4.54,
+    "hit": 0.587,
+    "t": -2.7
+   },
+   "total": 2715
+  },
+  "RASCHKE-TS-14 morning 5m MACD cross": {
+   "source": "r3_carter",
+   "passes": false,
+   "p1619": {
+    "n": 903,
+    "mean": -1.57,
+    "hit": 0.377,
+    "t": -1.54
+   },
+   "p2023": {
+    "n": 901,
+    "mean": -1.5,
+    "hit": 0.403,
+    "t": -0.89
+   },
+   "p1623": {
+    "n": 1804,
+    "mean": -1.53,
+    "hit": 0.39,
+    "t": -1.56
+   },
+   "p2425": {
+    "n": 401,
+    "mean": -2.16,
+    "hit": 0.387,
+    "t": -1.14
+   },
+   "total": 2205
+  },
+  "WILLIAMS-01 swing-point trend change SAR": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 112,
+    "mean": -2.06,
+    "hit": 0.33,
+    "t": -0.1
+   },
+   "p2023": {
+    "n": 110,
+    "mean": 19.68,
+    "hit": 0.4,
+    "t": 0.59
+   },
+   "p1623": {
+    "n": 222,
+    "mean": 8.71,
+    "hit": 0.365,
+    "t": 0.45
+   },
+   "p2425": {
+    "n": 37,
+    "mean": 47.23,
+    "hit": 0.486,
+    "t": 1.03
+   },
+   "total": 259
+  },
+  "WILLIAMS-02 Monday lower open buy": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 78,
+    "mean": -8.07,
+    "hit": 0.5,
+    "t": -1.09
+   },
+   "p2023": {
+    "n": 84,
+    "mean": 7.4,
+    "hit": 0.607,
+    "t": 0.83
+   },
+   "p1623": {
+    "n": 162,
+    "mean": -0.05,
+    "hit": 0.556,
+    "t": -0.01
+   },
+   "p2425": {
+    "n": 28,
+    "mean": 19.79,
+    "hit": 0.643,
+    "t": 1.43
+   },
+   "total": 190
+  },
+  "WILLIAMS-03 always-in O+-50% range SAR": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 460,
+    "mean": -1.5,
+    "hit": 0.387,
+    "t": -0.29
+   },
+   "p2023": {
+    "n": 497,
+    "mean": 1.58,
+    "hit": 0.427,
+    "t": 0.21
+   },
+   "p1623": {
+    "n": 957,
+    "mean": 0.1,
+    "hit": 0.408,
+    "t": 0.02
+   },
+   "p2425": {
+    "n": 238,
+    "mean": -5.96,
+    "hit": 0.416,
+    "t": -0.71
+   },
+   "total": 1195
+  },
+  "WILLIAMS-04 TDW vol breakout 40/200": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 291,
+    "mean": 3.53,
+    "hit": 0.632,
+    "t": 0.98
+   },
+   "p2023": {
+    "n": 308,
+    "mean": 3.94,
+    "hit": 0.519,
+    "t": 0.79
+   },
+   "p1623": {
+    "n": 599,
+    "mean": 3.74,
+    "hit": 0.574,
+    "t": 1.2
+   },
+   "p2425": {
+    "n": 145,
+    "mean": 2.77,
+    "hit": 0.593,
+    "t": 0.41
+   },
+   "total": 744
+  },
+  "WILLIAMS-04 TDW vol breakout 50/50": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 386,
+    "mean": -1.71,
+    "hit": 0.56,
+    "t": -0.54
+   },
+   "p2023": {
+    "n": 403,
+    "mean": 1.61,
+    "hit": 0.474,
+    "t": 0.37
+   },
+   "p1623": {
+    "n": 789,
+    "mean": -0.01,
+    "hit": 0.516,
+    "t": -0.0
+   },
+   "p2425": {
+    "n": 179,
+    "mean": 6.09,
+    "hit": 0.575,
+    "t": 1.01
+   },
+   "total": 968
+  },
+  "WILLIAMS-05 3-day swing vol breakout": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 105,
+    "mean": 6.52,
+    "hit": 0.667,
+    "t": 1.1
+   },
+   "p2023": {
+    "n": 93,
+    "mean": -1.96,
+    "hit": 0.559,
+    "t": -0.21
+   },
+   "p1623": {
+    "n": 198,
+    "mean": 2.54,
+    "hit": 0.616,
+    "t": 0.48
+   },
+   "p2425": {
+    "n": 32,
+    "mean": 9.22,
+    "hit": 0.625,
+    "t": 0.69
+   },
+   "total": 230
+  },
+  "WILLIAMS-07 Monday 3-day hold": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 182,
+    "mean": 12.46,
+    "hit": 0.577,
+    "t": 1.14
+   },
+   "p2023": {
+    "n": 179,
+    "mean": 29.14,
+    "hit": 0.57,
+    "t": 1.6
+   },
+   "p1623": {
+    "n": 361,
+    "mean": 20.73,
+    "hit": 0.573,
+    "t": 1.96
+   },
+   "p2425": {
+    "n": 85,
+    "mean": 31.97,
+    "hit": 0.624,
+    "t": 1.59
+   },
+   "total": 446
+  },
+  "WILLIAMS-07 Monday open-to-close": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 182,
+    "mean": -3.72,
+    "hit": 0.511,
+    "t": -0.84
+   },
+   "p2023": {
+    "n": 179,
+    "mean": 15.81,
+    "hit": 0.654,
+    "t": 2.42
+   },
+   "p1623": {
+    "n": 361,
+    "mean": 5.97,
+    "hit": 0.582,
+    "t": 1.51
+   },
+   "p2425": {
+    "n": 85,
+    "mean": 11.8,
+    "hit": 0.529,
+    "t": 1.54
+   },
+   "total": 446
+  },
+  "WILLIAMS-08 Monday O+5% Fri range": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 171,
+    "mean": -3.76,
+    "hit": 0.503,
+    "t": -0.96
+   },
+   "p2023": {
+    "n": 173,
+    "mean": 4.44,
+    "hit": 0.566,
+    "t": 0.76
+   },
+   "p1623": {
+    "n": 344,
+    "mean": 0.36,
+    "hit": 0.535,
+    "t": 0.1
+   },
+   "p2425": {
+    "n": 79,
+    "mean": 12.73,
+    "hit": 0.519,
+    "t": 1.78
+   },
+   "total": 423
+  },
+  "WILLIAMS-09 TDM 6-8/19-22 3-day hold": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 271,
+    "mean": 14.62,
+    "hit": 0.506,
+    "t": 2.02
+   },
+   "p2023": {
+    "n": 273,
+    "mean": 6.0,
+    "hit": 0.429,
+    "t": 0.53
+   },
+   "p1623": {
+    "n": 544,
+    "mean": 10.3,
+    "hit": 0.467,
+    "t": 1.53
+   },
+   "p2425": {
+    "n": 124,
+    "mean": 2.22,
+    "hit": 0.395,
+    "t": 0.15
+   },
+   "total": 668
+  },
+  "WILLIAMS-10 after 1 down close": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 322,
+    "mean": 2.54,
+    "hit": 0.5,
+    "t": 0.47
+   },
+   "p2023": {
+    "n": 350,
+    "mean": 7.63,
+    "hit": 0.506,
+    "t": 0.94
+   },
+   "p1623": {
+    "n": 672,
+    "mean": 5.19,
+    "hit": 0.503,
+    "t": 1.05
+   },
+   "p2425": {
+    "n": 144,
+    "mean": 9.44,
+    "hit": 0.521,
+    "t": 0.95
+   },
+   "total": 816
+  },
+  "WILLIAMS-10 after 3 down closes": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 59,
+    "mean": -17.55,
+    "hit": 0.424,
+    "t": -1.25
+   },
+   "p2023": {
+    "n": 71,
+    "mean": 36.43,
+    "hit": 0.521,
+    "t": 1.69
+   },
+   "p1623": {
+    "n": 130,
+    "mean": 11.93,
+    "hit": 0.477,
+    "t": 0.88
+   },
+   "p2425": {
+    "n": 27,
+    "mean": 35.12,
+    "hit": 0.556,
+    "t": 1.13
+   },
+   "total": 157
+  },
+  "WILLIAMS-11 30d up 9d pullback": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 97,
+    "mean": -2.83,
+    "hit": 0.557,
+    "t": -0.33
+   },
+   "p2023": {
+    "n": 106,
+    "mean": 8.41,
+    "hit": 0.509,
+    "t": 0.6
+   },
+   "p1623": {
+    "n": 203,
+    "mean": 3.04,
+    "hit": 0.532,
+    "t": 0.37
+   },
+   "p2425": {
+    "n": 54,
+    "mean": -1.84,
+    "hit": 0.556,
+    "t": -0.13
+   },
+   "total": 257
+  },
+  "WILLIAMS-11 30d up 9d pullback Monday": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 30,
+    "mean": 2.75,
+    "hit": 0.5,
+    "t": 0.17
+   },
+   "p2023": {
+    "n": 29,
+    "mean": 35.28,
+    "hit": 0.517,
+    "t": 1.2
+   },
+   "p1623": {
+    "n": 59,
+    "mean": 18.74,
+    "hit": 0.508,
+    "t": 1.13
+   },
+   "p2425": {
+    "n": 19,
+    "mean": 14.48,
+    "hit": 0.684,
+    "t": 0.67
+   },
+   "total": 78
+  },
+  "WILLIAMS-12 outside down day lower open": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 8,
+    "mean": -3.91,
+    "hit": 0.625,
+    "t": -0.17
+   },
+   "p2023": {
+    "n": 21,
+    "mean": 14.65,
+    "hit": 0.571,
+    "t": 0.65
+   },
+   "p1623": {
+    "n": 29,
+    "mean": 9.53,
+    "hit": 0.586,
+    "t": 0.55
+   },
+   "p2425": null,
+   "total": 31
+  },
+  "WILLIAMS-12 outside down day lower open ex-Thu": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 6,
+    "mean": 1.95,
+    "hit": 0.667,
+    "t": 0.07
+   },
+   "p2023": {
+    "n": 15,
+    "mean": 24.53,
+    "hit": 0.6,
+    "t": 0.85
+   },
+   "p1623": {
+    "n": 21,
+    "mean": 18.08,
+    "hit": 0.619,
+    "t": 0.82
+   },
+   "p2425": null,
+   "total": 23
+  },
+  "WILLIAMS-13 Tuesday 3 up closes sell Wed": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 20,
+    "mean": -29.02,
+    "hit": 0.4,
+    "t": -2.01
+   },
+   "p2023": {
+    "n": 22,
+    "mean": -38.36,
+    "hit": 0.364,
+    "t": -2.15
+   },
+   "p1623": {
+    "n": 42,
+    "mean": -33.91,
+    "hit": 0.381,
+    "t": -2.95
+   },
+   "p2425": {
+    "n": 9,
+    "mean": -19.45,
+    "hit": 0.444,
+    "t": -0.65
+   },
+   "total": 51
+  },
+  "WILLIAMS-14 smash day reversal": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 163,
+    "mean": -11.18,
+    "hit": 0.546,
+    "t": -1.71
+   },
+   "p2023": {
+    "n": 194,
+    "mean": -5.79,
+    "hit": 0.536,
+    "t": -0.64
+   },
+   "p1623": {
+    "n": 357,
+    "mean": -8.25,
+    "hit": 0.541,
+    "t": -1.44
+   },
+   "p2425": {
+    "n": 77,
+    "mean": 22.62,
+    "hit": 0.688,
+    "t": 1.98
+   },
+   "total": 434
+  },
+  "WILLIAMS-15 hidden smash day": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 24,
+    "mean": 5.55,
+    "hit": 0.625,
+    "t": 0.4
+   },
+   "p2023": {
+    "n": 23,
+    "mean": -9.35,
+    "hit": 0.522,
+    "t": -0.56
+   },
+   "p1623": {
+    "n": 47,
+    "mean": -1.74,
+    "hit": 0.574,
+    "t": -0.16
+   },
+   "p2425": {
+    "n": 6,
+    "mean": -20.63,
+    "hit": 0.667,
+    "t": -0.61
+   },
+   "total": 53
+  },
+  "WILLIAMS-16 specialists trap": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 13,
+    "mean": -26.39,
+    "hit": 0.462,
+    "t": -1.24
+   },
+   "p2023": {
+    "n": 14,
+    "mean": -12.42,
+    "hit": 0.429,
+    "t": -0.52
+   },
+   "p1623": {
+    "n": 27,
+    "mean": -19.15,
+    "hit": 0.444,
+    "t": -1.21
+   },
+   "p2425": null,
+   "total": 31
+  },
+  "WILLIAMS-17 Oops TDW": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 90,
+    "mean": 0.5,
+    "hit": 0.633,
+    "t": 0.07
+   },
+   "p2023": {
+    "n": 90,
+    "mean": 5.38,
+    "hit": 0.556,
+    "t": 0.46
+   },
+   "p1623": {
+    "n": 180,
+    "mean": 2.94,
+    "hit": 0.594,
+    "t": 0.42
+   },
+   "p2425": {
+    "n": 49,
+    "mean": 9.15,
+    "hit": 0.653,
+    "t": 0.83
+   },
+   "total": 229
+  },
+  "WILLIAMS-18 Oops 9d MA filter": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 48,
+    "mean": 7.5,
+    "hit": 0.646,
+    "t": 0.62
+   },
+   "p2023": {
+    "n": 39,
+    "mean": -16.94,
+    "hit": 0.462,
+    "t": -1.3
+   },
+   "p1623": {
+    "n": 87,
+    "mean": -3.45,
+    "hit": 0.563,
+    "t": -0.39
+   },
+   "p2425": {
+    "n": 17,
+    "mean": -19.86,
+    "hit": 0.412,
+    "t": -0.88
+   },
+   "total": 104
+  },
+  "WILLIAMS-19 Oops after TDM 17": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 13,
+    "mean": 4.59,
+    "hit": 0.769,
+    "t": 0.3
+   },
+   "p2023": {
+    "n": 11,
+    "mean": 4.51,
+    "hit": 0.636,
+    "t": 0.17
+   },
+   "p1623": {
+    "n": 24,
+    "mean": 4.56,
+    "hit": 0.708,
+    "t": 0.31
+   },
+   "p2425": {
+    "n": 8,
+    "mean": 15.27,
+    "hit": 0.625,
+    "t": 0.43
+   },
+   "total": 32
+  },
+  "WILLIAMS-21 intraday GSV fade": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 400,
+    "mean": -0.3,
+    "hit": 0.287,
+    "t": -0.21
+   },
+   "p2023": {
+    "n": 417,
+    "mean": -2.03,
+    "hit": 0.233,
+    "t": -0.87
+   },
+   "p1623": {
+    "n": 817,
+    "mean": -1.18,
+    "hit": 0.259,
+    "t": -0.86
+   },
+   "p2425": {
+    "n": 186,
+    "mean": -0.21,
+    "hit": 0.231,
+    "t": -0.08
+   },
+   "total": 1003
+  },
+  "WILLIAMS-23 3-bar MA 15m swing trend": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 5826,
+    "mean": -1.38,
+    "hit": 0.363,
+    "t": -8.0
+   },
+   "p2023": {
+    "n": 5878,
+    "mean": -1.55,
+    "hit": 0.355,
+    "t": -5.35
+   },
+   "p1623": {
+    "n": 11704,
+    "mean": -1.47,
+    "hit": 0.359,
+    "t": -8.66
+   },
+   "p2425": {
+    "n": 2716,
+    "mean": -0.62,
+    "hit": 0.374,
+    "t": -1.45
+   },
+   "total": 14420
+  },
+  "WILLIAMS-25 TDM1 buy": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 46,
+    "mean": -4.15,
+    "hit": 0.565,
+    "t": -0.33
+   },
+   "p2023": {
+    "n": 47,
+    "mean": 22.06,
+    "hit": 0.574,
+    "t": 1.13
+   },
+   "p1623": {
+    "n": 93,
+    "mean": 9.1,
+    "hit": 0.57,
+    "t": 0.78
+   },
+   "p2425": {
+    "n": 21,
+    "mean": -19.46,
+    "hit": 0.571,
+    "t": -0.66
+   },
+   "total": 114
+  },
+  "WILLIAMS-25 TDM1 buy target months": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 34,
+    "mean": -4.23,
+    "hit": 0.529,
+    "t": -0.29
+   },
+   "p2023": {
+    "n": 35,
+    "mean": 15.49,
+    "hit": 0.571,
+    "t": 0.72
+   },
+   "p1623": {
+    "n": 69,
+    "mean": 5.77,
+    "hit": 0.551,
+    "t": 0.44
+   },
+   "p2425": {
+    "n": 15,
+    "mean": -44.03,
+    "hit": 0.533,
+    "t": -1.19
+   },
+   "total": 84
+  },
+  "WILLIAMS-26 3rd-last TDM 6-session hold": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 47,
+    "mean": 17.9,
+    "hit": 0.34,
+    "t": 0.9
+   },
+   "p2023": {
+    "n": 47,
+    "mean": 19.53,
+    "hit": 0.277,
+    "t": 0.85
+   },
+   "p1623": {
+    "n": 94,
+    "mean": 18.72,
+    "hit": 0.309,
+    "t": 1.24
+   },
+   "p2425": {
+    "n": 22,
+    "mean": -27.9,
+    "hit": 0.182,
+    "t": -1.5
+   },
+   "total": 116
+  },
+  "WILLIAMS-26 TDM1 to TDM4 close": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 46,
+    "mean": 14.09,
+    "hit": 0.587,
+    "t": 0.52
+   },
+   "p2023": {
+    "n": 47,
+    "mean": 60.52,
+    "hit": 0.553,
+    "t": 1.88
+   },
+   "p1623": {
+    "n": 93,
+    "mean": 37.56,
+    "hit": 0.57,
+    "t": 1.78
+   },
+   "p2425": {
+    "n": 21,
+    "mean": -32.81,
+    "hit": 0.571,
+    "t": -0.49
+   },
+   "total": 114
+  },
+  "WILLIAMS-28 close top 35% 5-day hold": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 175,
+    "mean": 21.1,
+    "hit": 0.549,
+    "t": 1.87
+   },
+   "p2023": {
+    "n": 202,
+    "mean": -3.48,
+    "hit": 0.421,
+    "t": -0.22
+   },
+   "p1623": {
+    "n": 377,
+    "mean": 7.93,
+    "hit": 0.48,
+    "t": 0.8
+   },
+   "p2425": {
+    "n": 81,
+    "mean": 35.68,
+    "hit": 0.617,
+    "t": 1.9
+   },
+   "total": 458
+  },
+  "WILLIAMS-29 1-day high breakout 13-day hold": {
+   "source": "r3_williams",
+   "passes": false,
+   "p1619": {
+    "n": 86,
+    "mean": 44.6,
+    "hit": 0.453,
+    "t": 1.74
+   },
+   "p2023": {
+    "n": 115,
+    "mean": 38.51,
+    "hit": 0.339,
+    "t": 1.19
+   },
+   "p1623": {
+    "n": 201,
+    "mean": 41.12,
+    "hit": 0.388,
+    "t": 1.92
+   },
+   "p2425": {
+    "n": 38,
+    "mean": 73.29,
+    "hit": 0.5,
+    "t": 1.68
+   },
+   "total": 239
+  }
+ },
+ "passed": [
+  "PAPER-ON-13 overnight long ES 16:00 -> 09:30-10:00 VWAP",
+  "PAPER-ON-20a pre-FOMC long ES 13:45 T-1 -> 13:45 T",
+  "PAPER-ON-20b pre-FOMC long ES 16:00 T-1 -> 13:45 T",
+  "PAPER-ON-21a pre-FOMC 24h if VIX(T-2) > 252d mean",
+  "PAPER-ON-23a jump continuation, post-jump -> 16:00 SPY",
+  "PAPER-ON-28a OV long ES 16:00 -> 09:35",
+  "PAPER-ON-28c FOMC-day OV long ES 16:00 -> 09:35"
+ ],
+ "null": [
+  3,
+  4,
+  6,
+  3,
+  1,
+  3,
+  5,
+  4,
+  2,
+  5,
+  2,
+  1,
+  1,
+  2,
+  2,
+  2,
+  1,
+  6,
+  2,
+  3,
+  4,
+  2,
+  4,
+  3,
+  2,
+  3,
+  1,
+  3,
+  2,
+  2,
+  4,
+  1,
+  3,
+  1,
+  4,
+  2,
+  1,
+  5,
+  1,
+  5,
+  2,
+  1,
+  1,
+  1,
+  3,
+  2,
+  2,
+  0,
+  0,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  2,
+  2,
+  4,
+  4,
+  2,
+  3,
+  4,
+  5,
+  0,
+  2,
+  4,
+  3,
+  2,
+  1,
+  4,
+  1,
+  2,
+  1,
+  7,
+  1,
+  4,
+  6,
+  0,
+  4,
+  4,
+  0,
+  0,
+  1,
+  2,
+  5,
+  2,
+  3,
+  4,
+  2,
+  1,
+  4,
+  1,
+  0,
+  1,
+  2,
+  2,
+  2,
+  7,
+  3,
+  5,
+  0,
+  1,
+  3,
+  6,
+  2,
+  4,
+  4,
+  1,
+  1,
+  1,
+  2,
+  4,
+  2,
+  0,
+  0,
+  2,
+  2,
+  3,
+  1,
+  2,
+  0,
+  6,
+  7,
+  3,
+  1,
+  4,
+  8,
+  1,
+  2,
+  4,
+  3,
+  1,
+  4,
+  1,
+  1,
+  1,
+  3,
+  2,
+  4,
+  3,
+  5,
+  3,
+  3,
+  2,
+  1,
+  1,
+  5,
+  2,
+  2,
+  4,
+  8,
+  2,
+  2,
+  3,
+  2,
+  3,
+  4,
+  2,
+  2,
+  0,
+  2,
+  0,
+  3,
+  0,
+  2,
+  1,
+  2,
+  4,
+  2,
+  3,
+  4,
+  2,
+  5,
+  3,
+  0,
+  2,
+  1,
+  5,
+  3,
+  2,
+  0,
+  3,
+  1,
+  2,
+  3,
+  1,
+  1,
+  2,
+  5,
+  1,
+  5,
+  1,
+  4,
+  4,
+  2,
+  0,
+  0,
+  3,
+  3,
+  1,
+  1,
+  4,
+  3,
+  2,
+  0,
+  2,
+  2,
+  5,
+  3,
+  1,
+  5,
+  1,
+  5,
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  2,
+  1,
+  2,
+  2,
+  2,
+  3,
+  1,
+  1,
+  2,
+  2,
+  2,
+  0,
+  1,
+  2,
+  1,
+  0,
+  4,
+  2,
+  2,
+  2,
+  4,
+  4,
+  0,
+  5,
+  3,
+  5,
+  1,
+  4,
+  1,
+  2,
+  4,
+  1,
+  3,
+  6,
+  2,
+  2,
+  1,
+  1,
+  3,
+  2,
+  1,
+  2,
+  3,
+  1,
+  3,
+  2,
+  1,
+  5,
+  3,
+  3,
+  2,
+  2,
+  3,
+  5,
+  0,
+  5,
+  1,
+  2,
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  3,
+  1,
+  1,
+  3,
+  1,
+  4,
+  3,
+  1,
+  1,
+  3,
+  1,
+  3,
+  2,
+  4,
+  3,
+  3,
+  1,
+  4,
+  2,
+  2,
+  6,
+  3,
+  2,
+  2,
+  5,
+  2,
+  1,
+  3,
+  4,
+  3,
+  2,
+  1,
+  4,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  0,
+  2,
+  4,
+  4,
+  3,
+  4,
+  2,
+  2,
+  3,
+  4,
+  6,
+  4,
+  1,
+  2,
+  5,
+  3,
+  2,
+  1,
+  5,
+  2,
+  4,
+  0,
+  2,
+  0,
+  4,
+  3,
+  1,
+  3,
+  2,
+  3,
+  4,
+  3,
+  1,
+  1,
+  2,
+  3,
+  3,
+  1,
+  4,
+  1,
+  2,
+  0,
+  0,
+  3,
+  1,
+  1,
+  3,
+  1,
+  4,
+  4,
+  2,
+  1,
+  3,
+  4,
+  3,
+  4,
+  2,
+  5,
+  2,
+  3,
+  1,
+  2,
+  2,
+  2,
+  6,
+  5,
+  3,
+  3,
+  3,
+  2,
+  2,
+  1,
+  2,
+  1,
+  4,
+  3,
+  2,
+  0,
+  3,
+  8,
+  3,
+  4,
+  3,
+  2,
+  3,
+  4,
+  1,
+  5,
+  3,
+  1,
+  5,
+  2,
+  7,
+  4,
+  2,
+  2,
+  2,
+  6,
+  4,
+  2,
+  1,
+  2,
+  2,
+  2,
+  2,
+  1,
+  2,
+  2,
+  1,
+  1,
+  3,
+  0,
+  2,
+  3,
+  3,
+  2,
+  1,
+  0,
+  1,
+  3,
+  1,
+  5,
+  2,
+  3,
+  3,
+  1,
+  2,
+  3,
+  2,
+  5,
+  2,
+  4,
+  3,
+  5,
+  2,
+  1,
+  4,
+  0,
+  1,
+  1,
+  2,
+  4,
+  2,
+  2,
+  2,
+  6,
+  6,
+  5,
+  1,
+  3,
+  3,
+  1,
+  3,
+  4,
+  2,
+  3,
+  1,
+  1,
+  3,
+  2,
+  2,
+  4,
+  3,
+  1,
+  2,
+  3,
+  1,
+  1,
+  1,
+  1,
+  0,
+  5,
+  3,
+  4,
+  1,
+  0,
+  3,
+  1
+ ],
+ "null95": 5.0,
+ "book": {
+  "2016-19": {
+   "mean_bp_day": 1.168,
+   "lo90": 0.466,
+   "sharpe": 1.37,
+   "active": 865,
+   "max_dd_bp": -251.4
+  },
+  "2020-23": {
+   "mean_bp_day": 2.133,
+   "lo90": 0.724,
+   "sharpe": 1.26,
+   "active": 980,
+   "max_dd_bp": -392.1
+  },
+  "2024-25": {
+   "mean_bp_day": 0.972,
+   "lo90": -0.564,
+   "sharpe": 0.78,
+   "active": 445,
+   "max_dd_bp": -487.6
+  },
+  "2024": {
+   "mean_bp_day": 1.55,
+   "lo90": -0.307,
+   "sharpe": 1.36,
+   "active": 242,
+   "max_dd_bp": -154.6
+  },
+  "2025": {
+   "mean_bp_day": 0.281,
+   "lo90": -2.26,
+   "sharpe": 0.2,
+   "active": 203,
+   "max_dd_bp": -487.6
+  }
+ },
+ "PASS": false
+}

@@ -1,0 +1,553 @@
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2025-11-14 rows 60
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2025-12-03 rows 120
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2025-12-17 rows 180
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-01-21 rows 300
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-02-04 rows 360
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-02-19 rows 420
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-03-05 rows 480
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-03-19 rows 540
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-04-02 rows 600
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-04-17 rows 660
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-05-01 rows 720
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-05-15 rows 780
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-06-01 rows 840
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-06-15 rows 900
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-06-30 rows 960
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-07-15 rows 1020
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-07-29 rows 1080
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-08-12 rows 1140
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-08-26 rows 1200
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-09-10 rows 1260
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-09-25 rows 1320
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-10-09 rows 1380
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+2026-10-23 rows 1440
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+/home/replay/mm/augen_v1/augen_overnight_fly_v1.py:75: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  row = dict(day=a, exp=b, nights=nights, fri=pd.Timestamp(a).dayofweek == 4, w=w, exit=ex, S=S, K=Kc, entry_stamp=he, exit_stamp=hx,
+
+days 249; pairs 248; drops {'no_spot': 2, 'no_entry': 2, 'no_exit': 0, 'capped': 11}
+w$2 exit 09:35 cross: {'n': 244, 'mean': -13.21, 'median': -11.1, 'win': 10.7, 'lb95': -14.53, 'worst': -49.6, 'best': 18.4, 'maxdd': 3223.4, 'total': -3223.4}
+w$2 exit 09:35 half : {'n': 244, 'mean': -9.23, 'median': -7.23, 'win': 20.9, 'lb95': -10.47, 'worst': -43.35, 'best': 21.65, 'maxdd': 2251.15, 'total': -2251.15}
+w$2 exit 09:35 mid  : {'n': 244, 'mean': 0.51, 'median': 2.5, 'win': 57.4, 'lb95': -0.67, 'worst': -31.5, 'best': 30.5, 'maxdd': 150.0, 'total': 124.0}
+      share of risk (cross) mean -41.0% | credit cross $1.654 mid $1.701 | straddle mid in $4.796 -> out $4.656 (-10.4% median)
+w$2 exit 09:31 cross: {'n': 244, 'mean': -13.83, 'median': -11.6, 'win': 10.7, 'lb95': -15.12, 'worst': -48.6, 'best': 13.4, 'maxdd': 3373.4, 'total': -3373.4}
+w$2 exit 09:31 half : {'n': 244, 'mean': -9.54, 'median': -7.35, 'win': 17.2, 'lb95': -10.75, 'worst': -43.6, 'best': 16.9, 'maxdd': 2328.15, 'total': -2328.15}
+w$2 exit 09:31 mid  : {'n': 244, 'mean': 0.48, 'median': 2.25, 'win': 60.2, 'lb95': -0.66, 'worst': -29.0, 'best': 26.0, 'maxdd': 158.5, 'total': 118.0}
+      share of risk (cross) mean -42.8% | credit cross $1.654 mid $1.701 | straddle mid in $4.796 -> out $4.686 (-9.9% median)
+w$2 exit 10:00 cross: {'n': 244, 'mean': -15.23, 'median': -14.6, 'win': 18.9, 'lb95': -16.95, 'worst': -54.6, 'best': 26.4, 'maxdd': 3715.4, 'total': -3715.4}
+w$2 exit 10:00 half : {'n': 244, 'mean': -10.09, 'median': -8.6, 'win': 27.9, 'lb95': -11.77, 'worst': -45.85, 'best': 28.65, 'maxdd': 2463.15, 'total': -2463.15}
+w$2 exit 10:00 mid  : {'n': 244, 'mean': 2.38, 'median': 3.5, 'win': 59.8, 'lb95': 0.8, 'worst': -36.0, 'best': 51.5, 'maxdd': 91.0, 'total': 581.0}
+      share of risk (cross) mean -47.5% | credit cross $1.654 mid $1.701 | straddle mid in $4.796 -> out $4.580 (-12.0% median)
+w$5 exit 09:35 cross: {'n': 242, 'mean': -11.18, 'median': -0.6, 'win': 49.6, 'lb95': -16.77, 'worst': -179.6, 'best': 125.4, 'maxdd': 2794.8, 'total': -2705.2}
+w$5 exit 09:35 half : {'n': 242, 'mean': -7.45, 'median': 3.15, 'win': 54.5, 'lb95': -13.07, 'worst': -173.85, 'best': 128.4, 'maxdd': 1935.05, 'total': -1802.95}
+w$5 exit 09:35 mid  : {'n': 242, 'mean': 1.9, 'median': 13.5, 'win': 61.6, 'lb95': -3.44, 'worst': -162.5, 'best': 137.0, 'maxdd': 762.5, 'total': 459.5}
+      share of risk (cross) mean -6.5% | credit cross $3.234 mid $3.276 | straddle mid in $4.818 -> out $4.675 (-10.4% median)
+w$5 exit 09:31 cross: {'n': 242, 'mean': -11.71, 'median': 0.4, 'win': 50.8, 'lb95': -17.11, 'worst': -174.6, 'best': 106.4, 'maxdd': 2852.2, 'total': -2833.2}
+w$5 exit 09:31 half : {'n': 242, 'mean': -7.72, 'median': 3.15, 'win': 54.1, 'lb95': -13.3, 'worst': -167.35, 'best': 109.65, 'maxdd': 1929.9, 'total': -1869.2}
+w$5 exit 09:31 mid  : {'n': 242, 'mean': 1.93, 'median': 12.75, 'win': 62.8, 'lb95': -3.36, 'worst': -154.5, 'best': 118.5, 'maxdd': 661.5, 'total': 467.5}
+      share of risk (cross) mean -6.9% | credit cross $3.234 mid $3.276 | straddle mid in $4.818 -> out $4.703 (-9.9% median)
+w$5 exit 10:00 cross: {'n': 242, 'mean': -14.45, 'median': -1.6, 'win': 49.2, 'lb95': -21.65, 'worst': -205.6, 'best': 142.4, 'maxdd': 3653.6, 'total': -3496.2}
+w$5 exit 10:00 half : {'n': 242, 'mean': -7.78, 'median': 4.53, 'win': 52.5, 'lb95': -14.65, 'worst': -200.1, 'best': 145.4, 'maxdd': 2111.35, 'total': -1881.7}
+w$5 exit 10:00 mid  : {'n': 242, 'mean': 4.67, 'median': 17.75, 'win': 59.9, 'lb95': -1.94, 'worst': -189.0, 'best': 154.0, 'maxdd': 595.0, 'total': 1131.0}
+      share of risk (cross) mean -8.4% | credit cross $3.234 mid $3.276 | straddle mid in $4.818 -> out $4.605 (-11.9% median)
+
+PRIMARY ($2 wings, 09:35, full crossing), $ per butterfly:
+   all: {'n': 244, 'mean': -13.21, 'median': -11.1, 'win': 10.7, 'lb95': -14.53, 'worst': -49.6, 'best': 18.4, 'maxdd': 3223.4, 'total': -3223.4}
+   h1: {'n': 120, 'mean': -13.37, 'median': -11.1, 'win': 5.0, 'lb95': -15.05, 'worst': -49.6, 'best': 18.4, 'maxdd': 1604.0, 'total': -1604.0}
+   h2: {'n': 124, 'mean': -13.06, 'median': -11.1, 'win': 16.1, 'lb95': -15.07, 'worst': -45.6, 'best': 16.4, 'maxdd': 1631.8, 'total': -1619.4}
+   wo2_h1: -13.85
+   wo2_h2: -13.52
+   months_pos: 0
+   months: 12
+   by_month: {'2025-11': -19.54, '2025-12': -12.46, '2026-01': -14.85, '2026-02': -11.34, '2026-03': -13.83, '2026-04': -9.22, '2026-05': -11.3, '2026-06': -17.22, '2026-07': -17.92, '2026-08': -11.65, '2026-09': -9.5, '2026-10': -10.15}
+   fri: {'n': 47, 'mean': -12.58, 'median': -14.6, 'win': 23.4, 'lb95': -16.41, 'worst': -46.6, 'best': 18.4, 'maxdd': 591.2, 'total': -591.2}
+   other: {'n': 197, 'mean': -13.36, 'median': -10.6, 'win': 7.6, 'lb95': -14.68, 'worst': -49.6, 'best': 13.4, 'maxdd': 2632.2, 'total': -2632.2}
+   mid: {'n': 244, 'mean': 0.51, 'median': 2.5, 'win': 57.4, 'lb95': -0.66, 'worst': -31.5, 'best': 30.5, 'maxdd': 150.0, 'total': 124.0}
+   PASS: False
+SPY 15:54 level range 631.90..779.29; mean credit as share of $2 width 82.7%
+FAIL done

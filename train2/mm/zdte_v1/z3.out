@@ -1,0 +1,34 @@
+day pairs 248; drops at 10:00 {'no_spot': 0, 'no_leg': 42}
+
+=== entry 10:00, exit 15:55: 206 days ===
+   at-the-money straddle at mid: same-day $3.24 -> $2.61 (-31.1% median, -19.3% in total); next-day $5.77 -> $5.38 (-12.0% median, -6.7% in total); 2-day $7.61 -> $7.27 (-7.2% median)
+   call calendar    N 206 win  51.9% | $  -2.02 a calendar (median   +1.70, mid $ +12.31),  -1.12% of the $134 debit | bound95   -7.79 | halves 2.12 / -5.44 | wo2 -0.75 / -6.86 | months+ 5/12 | worst -151 best +141 maxDD 1,132
+   put calendar     N 206 win  50.5% | $  -2.54 a calendar (median   +0.20, mid $ +11.71),  -1.82% of the $127 debit | bound95   -8.26 | halves 3.57 / -7.57 | wo2 0.61 / -9.05 | months+ 6/12 | worst -228 best +148 maxDD 1,354
+   double calendar  N 206 win  51.5% | $  -4.57 a calendar (median   +2.40, mid $ +24.02),  -1.52% of the $261 debit | bound95  -15.98 | halves 5.69 / -13.01 | wo2 -0.14 / -15.89 | months+ 6/12 | worst -329 best +289 maxDD 2,486
+   spread cost of the four call-calendar crossings $11.53 + commission $2.80
+      CC, gate failed: N 199 $-2.63 (mid $+11.61), win 51.8%
+      CC, quiet day (move under the median): N 103 $+32.49 (mid $+42.12), win 85.4%
+      CC, big day: N 103 $-36.54 (mid $-17.50), win 18.4%
+
+=== entry 12:00, exit 15:55: 227 days ===
+   at-the-money straddle at mid: same-day $2.39 -> $2.12 (-30.5% median, -11.2% in total); next-day $5.29 -> $5.19 (-5.7% median, -1.9% in total); 2-day $7.23 -> $7.14 (-3.2% median)
+   call calendar    N 227 win  53.7% | $  -2.56 a calendar (median   +2.20, mid $  +8.17),  -2.17% of the $150 debit | bound95   -8.02 | halves 6.18 / -10.08 | wo2 4.44 / -11.25 | months+ 5/12 | worst -266 best +96 maxDD 1,527
+   put calendar     N 227 win  51.5% | $  -2.72 a calendar (median   +2.20, mid $  +8.28),  -2.51% of the $142 debit | bound95   -7.90 | halves 6.47 / -10.62 | wo2 4.7 / -11.73 | months+ 5/12 | worst -159 best +101 maxDD 1,592
+   double calendar  N 227 win  51.5% | $  -5.27 a calendar (median   +2.40, mid $ +16.45),  -2.38% of the $292 debit | bound95  -15.49 | halves 12.65 / -20.7 | wo2 9.18 / -22.98 | months+ 5/12 | worst -425 best +197 maxDD 3,119
+   spread cost of the four call-calendar crossings $7.93 + commission $2.80
+      CC, gate failed: N 227 $-2.56 (mid $+8.17), win 53.7%
+      CC, quiet day (move under the median): N 113 $+26.57 (mid $+33.97), win 85.0%
+      CC, big day: N 114 $-31.43 (mid $-17.40), win 22.8%
+
+=== entry 14:00, exit 15:55: 235 days ===
+   at-the-money straddle at mid: same-day $1.76 -> $1.58 (-23.7% median, -10.2% in total); next-day $5.03 -> $4.97 (-2.9% median, -1.2% in total); 2-day $7.03 -> $6.98 (-1.7% median)
+   call calendar    N 235 win  54.9% | $  -3.06 a calendar (median   +4.20, mid $  +6.12),  -1.90% of the $169 debit | bound95   -6.77 | halves -1.99 / -4.04 | wo2 -3.29 / -4.81 | months+ 5/12 | worst -206 best +74 maxDD 874
+   put calendar     N 235 win  54.5% | $  -4.71 a calendar (median   +3.20, mid $  +5.62),  -2.96% of the $161 debit | bound95   -8.30 | halves -2.24 / -6.96 | wo2 -3.6 / -7.79 | months+ 5/12 | worst -142 best +77 maxDD 1,208
+   double calendar  N 235 win  54.5% | $  -7.77 a calendar (median   +7.40, mid $ +11.74),  -2.45% of the $330 debit | bound95  -15.00 | halves -4.23 / -11.0 | wo2 -6.85 / -12.58 | months+ 4/12 | worst -348 best +142 maxDD 2,078
+   spread cost of the four call-calendar crossings $6.38 + commission $2.80
+      CC, gate failed: N 235 $-3.06 (mid $+6.12), win 54.9%
+      CC, quiet day (move under the median): N 117 $+11.91 (mid $+18.78), win 79.5%
+      CC, big day: N 118 $-17.90 (mid $-6.43), win 30.5%
+
+PRIMARY (call calendar, 10:00 -> 15:55) LEAD: False
+done

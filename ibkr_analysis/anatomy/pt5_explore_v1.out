@@ -1,0 +1,18 @@
+
+all 74 priced calls: his own holds +2.2% (trim -1.0) | fixed 5 -3.7% | fixed 60 -1.7% (trim -5.2)
+   at 5 min the trade was in profit on 23/74
+   take profit at 5 min if >=  0% (else hold 60): -3.9% a trade (trim -5.3), took early on 26
+   take profit at 5 min if >= 10% (else hold 60): -3.9% a trade (trim -6.1), took early on 13
+   take profit at 5 min if >= 20% (else hold 60): -4.2% a trade (trim -6.4), took early on 6
+   take profit at 5 min if >= 30% (else hold 60): -1.8% a trade (trim -5.4), took early on 4
+   take profit at 5 min if >= 50% (else hold 60): -1.7% a trade (trim -5.3), took early on 2
+   his 28 five-minute calls: as taken -8.0% | same calls held 60 -13.8%
+
+full-screen 36 (m069+): his own holds +12.1% (trim +5.5) | fixed 5 -1.5% | fixed 60 +9.6% (trim +3.6)
+   at 5 min the trade was in profit on 13/36
+   take profit at 5 min if >=  0% (else hold 60): -0.4% a trade (trim -0.6), took early on 14
+   take profit at 5 min if >= 10% (else hold 60): +0.8% a trade (trim -0.2), took early on 10
+   take profit at 5 min if >= 20% (else hold 60): +3.2% a trade (trim +1.5), took early on 5
+   take profit at 5 min if >= 30% (else hold 60): +8.1% a trade (trim +1.8), took early on 3
+   take profit at 5 min if >= 50% (else hold 60): +8.3% a trade (trim +2.1), took early on 1
+   his 12 five-minute calls: as taken -9.1% | same calls held 60 -16.8%

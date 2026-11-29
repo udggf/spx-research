@@ -1,0 +1,7 @@
+LAYER 4 GROUP B part 2 - CRABEL STRICT UPTHRUST / SPRING
+
+  B2-1 1h, book direction, 6 candles: 2016-2023 upthrusts 306, springs 211 | DESIGN 2016-19 242 cases edge +0.2 pts (t +0.04)
+  B2-2 daily, REVERSED (Crabel S&P warning), next day: 2016-2023 upthrusts 51, springs 30 | DESIGN 2016-19 40 cases edge -1.1 pts (t -0.14)
+
+SELECTED ON DESIGN: none
+Nothing selected -> fails; CONFIRM years not looked at.

@@ -1,0 +1,36 @@
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400
+/home/replay/fwdB/fwd_B_tracker_v1.py:45: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  p1 = int(pd.Timestamp(start, tz="UTC").timestamp()); p2 = int(pd.Timestamp.utcnow().timestamp()) + 86400

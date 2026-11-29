@@ -1,0 +1,159 @@
+LAYER 2 - LEVEL BEHAVIOUR vs RANDOM, SPY 2022 / 2023 (PREREG_2026-11-21_layer2-level-behaviour.md)
+
+=============== HORIZON 60 MINUTES ===============
+
+2022: RANDOM levels: 62,554 touches | hold 43.8% | break 34.5% | nothing clear 21.6%
+  level           touches |   hold  break   none | hold vs random (t, days) | break vs random (t)
+  PDH                 252 |  45.2%  34.5%  20.2% |  +3.3 pts (t  +0.9, 92 d) |  +3.4 pts (t  +0.9)
+  PDL                 307 |  45.3%  35.5%  19.2% |  +8.8 pts (t  +2.7, 106 d) |  -4.6 pts (t  -1.6)
+  PDC                 429 |  42.0%  34.5%  23.5% |  +1.8 pts (t  +0.7, 156 d) |  +1.2 pts (t  +0.5)
+  ORH                 510 |  40.8%  35.3%  23.9% |  +1.3 pts (t  +0.5, 182 d) |  +1.5 pts (t  +0.7)
+  ORL                 560 |  40.9%  34.1%  25.0% |  +2.3 pts (t  +0.9, 190 d) |  -1.7 pts (t  -0.8)
+  PWH                 134 |  40.3%  29.9%  29.9% |  +4.0 pts (t  +0.8, 48 d) |  -5.2 pts (t  -1.1)
+  PWL                 156 |  44.9%  33.3%  21.8% |  +4.1 pts (t  +0.8, 58 d) |  +0.0 pts (t  +0.0)
+  PMH                  55 |  50.9%  20.0%  29.1% |  +1.7 pts (t  +0.2, 16 d) |  -4.5 pts (t  -0.5)
+  PML                  48 |  41.7%  22.9%  35.4% |  +1.7 pts (t  +0.2, 21 d) |  -7.6 pts (t  -0.9)
+  POC                 430 |  45.3%  33.7%  20.9% |  +7.0 pts (t  +2.5, 147 d) |  -1.9 pts (t  -0.7)
+  VAH                 320 |  42.8%  37.8%  19.4% |  +3.6 pts (t  +1.2, 119 d) |  +1.1 pts (t  +0.4)
+  VAL                 371 |  40.2%  36.7%  23.2% |  +3.3 pts (t  +1.1, 130 d) |  -0.7 pts (t  -0.3)
+  wPOC                136 |  40.4%  33.1%  26.5% |  +2.5 pts (t  +0.5, 50 d) |  -2.2 pts (t  -0.4)
+  wVAH                106 |  48.1%  33.0%  18.9% |  +9.2 pts (t  +1.8, 45 d) |  -1.4 pts (t  -0.3)
+  wVAL                158 |  43.7%  32.9%  23.4% |  +4.8 pts (t  +0.9, 56 d) |  -4.7 pts (t  -1.1)
+  swing 15m R         300 |  36.0%  37.0%  27.0% |  -5.9 pts (t  -1.7, 128 d) |  +6.6 pts (t  +1.8)
+  swing 15m S         341 |  41.3%  39.0%  19.6% |  +3.1 pts (t  +0.9, 130 d) |  +0.6 pts (t  +0.2)
+  swing 1h R          122 |  32.8%  32.0%  35.2% | -12.5 pts (t  -2.5, 49 d) |  +4.7 pts (t  +0.8)
+  swing 1h S          140 |  40.0%  35.0%  25.0% |  +0.1 pts (t  +0.0, 62 d) |  -4.3 pts (t  -0.9)
+  swing 4h R           66 |  47.0%  24.2%  28.8% |  +0.4 pts (t  +0.1, 23 d) |  -3.2 pts (t  -0.4)
+  swing 4h S           82 |  43.9%  30.5%  25.6% |  -1.3 pts (t  -0.2, 31 d) |  -2.7 pts (t  -0.4)
+  swing daily R        42 |  52.4%  23.8%  23.8% |  +3.6 pts (t  +0.3, 12 d) |  -4.8 pts (t  -0.5)
+  swing daily S        76 |  48.7%  27.6%  23.7% |  +7.3 pts (t  +1.2, 23 d) |  -4.5 pts (t  -0.9)
+
+2023: RANDOM levels: 40,521 touches | hold 44.2% | break 33.4% | nothing clear 22.4%
+  level           touches |   hold  break   none | hold vs random (t, days) | break vs random (t)
+  PDH                 286 |  44.8%  35.7%  19.6% |  +1.4 pts (t  +0.4, 111 d) |  +5.6 pts (t  +1.7)
+  PDL                 283 |  44.5%  33.6%  21.9% |  +3.1 pts (t  +0.9, 93 d) |  -0.2 pts (t  -0.1)
+  PDC                 436 |  38.8%  35.3%  25.9% |  -2.6 pts (t  -1.0, 149 d) |  +3.5 pts (t  +1.4)
+  ORH                 538 |  46.1%  31.8%  22.1% |  +4.7 pts (t  +1.8, 198 d) |  +0.1 pts (t  +0.0)
+  ORL                 514 |  45.7%  34.2%  20.0% |  +4.8 pts (t  +1.9, 185 d) |  +1.4 pts (t  +0.6)
+  PWH                 140 |  46.4%  35.0%  18.6% |  +1.8 pts (t  +0.4, 52 d) |  +7.4 pts (t  +1.6)
+  PWL                  90 |  48.9%  24.4%  26.7% |  +8.5 pts (t  +1.3, 33 d) | -12.8 pts (t  -2.5)
+  PMH                  55 |  40.0%  34.5%  25.5% |  +0.4 pts (t  +0.0, 22 d) |  -0.5 pts (t  -0.1)
+  PML                  63 |  47.6%  30.2%  22.2% |  +0.6 pts (t  +0.1, 21 d) |  +0.1 pts (t  +0.0)
+  POC                 390 |  38.7%  32.8%  28.5% |  +0.4 pts (t  +0.2, 142 d) |  +1.3 pts (t  +0.5)
+  VAH                 339 |  43.7%  31.6%  24.8% |  +2.4 pts (t  +0.8, 129 d) |  -0.8 pts (t  -0.3)
+  VAL                 341 |  44.3%  32.3%  23.5% |  +3.3 pts (t  +1.0, 111 d) |  +0.6 pts (t  +0.2)
+  wPOC                172 |  39.5%  37.8%  22.7% |  +2.3 pts (t  +0.5, 66 d) |  +4.6 pts (t  +1.1)
+  wVAH                209 |  39.2%  38.8%  22.0% |  -1.8 pts (t  -0.4, 70 d) |  +6.8 pts (t  +1.8)
+  wVAL                 97 |  49.5%  32.0%  18.6% |  +2.9 pts (t  +0.5, 40 d) |  +4.4 pts (t  +0.8)
+  swing 15m R         359 |  40.1%  40.1%  19.8% |  +0.5 pts (t  +0.1, 140 d) |  +3.9 pts (t  +1.2)
+  swing 15m S         291 |  46.4%  35.1%  18.6% |  +6.4 pts (t  +1.6, 118 d) |  -3.7 pts (t  -1.1)
+  swing 1h R          242 |  40.5%  33.9%  25.6% |  +4.4 pts (t  +1.0, 86 d) |  -7.2 pts (t  -1.9)
+  swing 1h S          155 |  39.4%  29.0%  31.6% |  -1.4 pts (t  -0.3, 59 d) |  -6.8 pts (t  -1.6)
+  swing 4h R          204 |  45.6%  33.3%  21.1% |  +8.5 pts (t  +1.8, 60 d) |  -4.1 pts (t  -1.1)
+  swing 4h S           85 |  41.2%  30.6%  28.2% |  +3.0 pts (t  +0.4, 26 d) |  -1.6 pts (t  -0.3)
+  swing daily R       104 |  40.4%  35.6%  24.0% |  +4.7 pts (t  +0.8, 41 d) |  +0.4 pts (t  +0.1)
+  swing daily S        51 |  47.1%  37.3%  15.7% | +10.2 pts (t  +1.4, 19 d) |  -6.3 pts (t  -0.8)
+
+=============== HORIZON 30 MINUTES ===============
+
+2022: RANDOM levels: 62,554 touches | hold 46.0% | break 32.0% | nothing clear 22.0%
+  level           touches |   hold  break   none | hold vs random (t, days) | break vs random (t)
+  PDH                 252 |  47.6%  31.0%  21.4% |  +1.1 pts (t  +0.3, 92 d) |  +1.9 pts (t  +0.5)
+  PDL                 307 |  45.9%  35.5%  18.6% |  +7.9 pts (t  +2.4, 106 d) |  -3.2 pts (t  -1.2)
+  PDC                 429 |  46.9%  35.2%  17.9% |  +4.9 pts (t  +1.8, 156 d) |  +0.9 pts (t  +0.4)
+  ORH                 510 |  45.9%  31.0%  23.1% |  +2.2 pts (t  +0.9, 182 d) |  -0.3 pts (t  -0.1)
+  ORL                 560 |  45.4%  31.6%  23.0% |  +2.5 pts (t  +1.0, 190 d) |  -2.3 pts (t  -1.0)
+  PWH                 134 |  47.0%  29.9%  23.1% |  +4.7 pts (t  +0.9, 48 d) |  -3.0 pts (t  -0.6)
+  PWL                 156 |  48.7%  28.8%  22.4% |  +5.5 pts (t  +1.1, 58 d) |  -1.4 pts (t  -0.3)
+  PMH                  55 |  45.5%  23.6%  30.9% |  -1.2 pts (t  -0.1, 16 d) |  -2.5 pts (t  -0.3)
+  PML                  48 |  43.8%  31.2%  25.0% |  +1.3 pts (t  +0.1, 21 d) |  -0.3 pts (t  -0.0)
+  POC                 430 |  46.3%  30.9%  22.8% |  +5.6 pts (t  +1.9, 147 d) |  -3.4 pts (t  -1.3)
+  VAH                 320 |  46.2%  36.6%  17.2% |  +3.1 pts (t  +1.0, 119 d) |  +4.4 pts (t  +1.5)
+  VAL                 371 |  43.1%  35.0%  21.8% |  +3.8 pts (t  +1.3, 130 d) |  -1.5 pts (t  -0.6)
+  wPOC                136 |  47.1%  30.9%  22.1% |  +2.8 pts (t  +0.5, 50 d) |  -0.9 pts (t  -0.2)
+  wVAH                106 |  52.8%  29.2%  17.9% |  +9.3 pts (t  +1.9, 45 d) |  -1.5 pts (t  -0.3)
+  wVAL                158 |  49.4%  30.4%  20.3% |  +8.4 pts (t  +1.8, 56 d) |  -3.1 pts (t  -0.7)
+  swing 15m R         300 |  40.0%  34.0%  26.0% |  -6.4 pts (t  -1.8, 128 d) |  +5.1 pts (t  +1.5)
+  swing 15m S         341 |  42.2%  36.1%  21.7% |  -1.8 pts (t  -0.5, 130 d) |  +0.9 pts (t  +0.3)
+  swing 1h R          122 |  35.2%  27.0%  37.7% | -14.5 pts (t  -2.9, 49 d) |  +0.3 pts (t  +0.1)
+  swing 1h S          140 |  42.1%  36.4%  21.4% |  +0.6 pts (t  +0.1, 62 d) |  -0.8 pts (t  -0.2)
+  swing 4h R           66 |  43.9%  22.7%  33.3% |  -2.0 pts (t  -0.3, 23 d) |  -8.6 pts (t  -1.4)
+  swing 4h S           82 |  51.2%  31.7%  17.1% |  +4.4 pts (t  +0.7, 31 d) |  +1.4 pts (t  +0.2)
+  swing daily R        42 |  40.5%  21.4%  38.1% |  -5.8 pts (t  -0.6, 12 d) | -10.4 pts (t  -1.4)
+  swing daily S        76 |  55.3%  28.9%  15.8% | +10.0 pts (t  +1.5, 23 d) |  +0.8 pts (t  +0.1)
+
+2023: RANDOM levels: 40,521 touches | hold 46.0% | break 30.9% | nothing clear 23.1%
+  level           touches |   hold  break   none | hold vs random (t, days) | break vs random (t)
+  PDH                 286 |  43.0%  31.8%  25.2% |  -0.8 pts (t  -0.2, 111 d) |  +2.3 pts (t  +0.7)
+  PDL                 283 |  50.5%  29.3%  20.1% |  +3.1 pts (t  +0.9, 93 d) |  -0.3 pts (t  -0.1)
+  PDC                 436 |  40.6%  37.8%  21.6% |  -2.7 pts (t  -1.0, 149 d) |  +8.2 pts (t  +3.1)
+  ORH                 538 |  48.9%  29.0%  22.1% |  +3.3 pts (t  +1.3, 198 d) |  -0.8 pts (t  -0.3)
+  ORL                 514 |  48.4%  29.8%  21.8% |  +4.4 pts (t  +1.8, 185 d) |  -1.2 pts (t  -0.5)
+  PWH                 140 |  48.6%  32.9%  18.6% |  +1.7 pts (t  +0.3, 52 d) |  +9.5 pts (t  +1.7)
+  PWL                  90 |  55.6%  20.0%  24.4% | +11.9 pts (t  +2.0, 33 d) | -12.6 pts (t  -2.8)
+  PMH                  55 |  38.2%  34.5%  27.3% |  -3.4 pts (t  -0.4, 22 d) |  +5.0 pts (t  +0.6)
+  PML                  63 |  54.0%  30.2%  15.9% |  +2.9 pts (t  +0.4, 21 d) |  +4.8 pts (t  +0.6)
+  POC                 390 |  43.6%  32.8%  23.6% |  +1.1 pts (t  +0.4, 142 d) |  +3.5 pts (t  +1.3)
+  VAH                 339 |  44.0%  29.8%  26.3% |  +0.5 pts (t  +0.2, 129 d) |  -0.8 pts (t  -0.3)
+  VAL                 341 |  48.7%  31.7%  19.6% |  +2.3 pts (t  +0.7, 111 d) |  +4.6 pts (t  +1.6)
+  wPOC                172 |  42.4%  29.7%  27.9% |  +0.7 pts (t  +0.2, 66 d) |  -3.3 pts (t  -0.8)
+  wVAH                209 |  40.7%  35.9%  23.4% |  -3.4 pts (t  -0.9, 70 d) |  +6.1 pts (t  +1.5)
+  wVAL                 97 |  51.5%  28.9%  19.6% |  +1.9 pts (t  +0.3, 40 d) |  +0.7 pts (t  +0.1)
+  swing 15m R         359 |  38.2%  37.6%  24.2% |  -5.8 pts (t  -1.7, 140 d) |  +5.5 pts (t  +1.7)
+  swing 15m S         291 |  47.8%  33.3%  18.9% |  +5.4 pts (t  +1.4, 118 d) |  -1.0 pts (t  -0.3)
+  swing 1h R          242 |  42.6%  36.4%  21.1% |  -0.0 pts (t  -0.0, 86 d) |  +1.1 pts (t  +0.3)
+  swing 1h S          155 |  42.6%  27.1%  30.3% |  -5.4 pts (t  -1.1, 59 d) |  -2.4 pts (t  -0.5)
+  swing 4h R          204 |  47.1%  30.4%  22.5% |  +4.9 pts (t  +1.0, 60 d) |  -1.4 pts (t  -0.3)
+  swing 4h S           85 |  45.9%  29.4%  24.7% |  +1.7 pts (t  +0.2, 26 d) |  +0.3 pts (t  +0.1)
+  swing daily R       104 |  44.2%  33.7%  22.1% |  +6.8 pts (t  +1.1, 41 d) |  +2.7 pts (t  +0.5)
+  swing daily S        51 |  49.0%  33.3%  17.6% |  +8.3 pts (t  +1.0, 19 d) |  -2.4 pts (t  -0.4)
+
+=============== VERDICT (60 min; needs >= 3 pts and t >= 2 in the same direction in BOTH years) ===============
+  PDH            : no consistent difference from random
+  PDL            : no consistent difference from random
+  PDC            : no consistent difference from random
+  ORH            : no consistent difference from random
+  ORL            : no consistent difference from random
+  PWH            : no consistent difference from random
+  PWL            : no consistent difference from random
+  PMH            : no consistent difference from random
+  PML            : no consistent difference from random
+  POC            : no consistent difference from random
+  VAH            : no consistent difference from random
+  VAL            : no consistent difference from random
+  wPOC           : no consistent difference from random
+  wVAH           : no consistent difference from random
+  wVAL           : no consistent difference from random
+  swing 15m R    : no consistent difference from random
+  swing 15m S    : no consistent difference from random
+  swing 1h R     : no consistent difference from random
+  swing 1h S     : no consistent difference from random
+  swing 4h R     : no consistent difference from random
+  swing 4h S     : no consistent difference from random
+  swing daily R  : no consistent difference from random
+  swing daily S  : no consistent difference from random
+
+=============== FRESH (first touch) vs TESTED (touched before), 60 min, both years pooled ===============
+  PDH             fresh   203: hold  37.4% break  38.4% | tested   335: hold  49.6% break  33.1%   (random: hold 44.0% break 34.1%)
+  PDL             fresh   199: hold  45.7% break  25.1% | tested   391: hold  44.5% break  39.4%   (random: hold 44.0% break 34.1%)
+  PDC             fresh   305: hold  34.1% break  35.1% | tested   560: hold  43.8% break  34.8%   (random: hold 44.0% break 34.1%)
+  ORH             fresh   380: hold  41.3% break  25.0% | tested   668: hold  44.8% break  38.3%   (random: hold 44.0% break 34.1%)
+  ORL             fresh   375: hold  37.1% break  30.1% | tested   699: hold  46.5% break  36.3%   (random: hold 44.0% break 34.1%)
+  PWH             fresh   100: hold  36.0% break  35.0% | tested   174: hold  47.7% break  31.0%   (random: hold 44.0% break 34.1%)
+  PWL             fresh    91: hold  40.7% break  24.2% | tested   155: hold  49.7% break  33.5%   (random: hold 44.0% break 34.1%)
+  PMH             fresh    38: hold  28.9% break  34.2% | tested    72: hold  54.2% break  23.6%   (random: hold 44.0% break 34.1%)
+  PML             fresh    42: hold  35.7% break  31.0% | tested    69: hold  50.7% break  24.6%   (random: hold 44.0% break 34.1%)
+  POC             fresh   289: hold  37.0% break  31.1% | tested   531: hold  45.0% break  34.5%   (random: hold 44.0% break 34.1%)
+  VAH             fresh   248: hold  39.1% break  31.5% | tested   411: hold  45.7% break  36.5%   (random: hold 44.0% break 34.1%)
+  VAL             fresh   241: hold  36.1% break  32.0% | tested   471: hold  45.2% break  35.9%   (random: hold 44.0% break 34.1%)
+  wPOC            fresh   116: hold  36.2% break  30.2% | tested   192: hold  42.2% break  39.1%   (random: hold 44.0% break 34.1%)
+  wVAH            fresh   115: hold  36.5% break  33.0% | tested   200: hold  45.5% break  39.0%   (random: hold 44.0% break 34.1%)
+  wVAL            fresh    96: hold  40.6% break  30.2% | tested   159: hold  49.1% break  34.0%   (random: hold 44.0% break 34.1%)
+  swing 15m R     fresh   477: hold  38.6% break  37.9% | tested   182: hold  37.4% break  40.7%   (random: hold 44.0% break 34.1%)
+  swing 15m S     fresh   454: hold  43.6% break  36.3% | tested   178: hold  43.8% break  39.3%   (random: hold 44.0% break 34.1%)
+  swing 1h R      fresh   193: hold  33.2% break  31.1% | tested   171: hold  43.3% break  35.7%   (random: hold 44.0% break 34.1%)
+  swing 1h S      fresh   164: hold  40.2% break  30.5% | tested   131: hold  38.9% break  33.6%   (random: hold 44.0% break 34.1%)
+  swing 4h R      fresh    80: hold  36.2% break  26.2% | tested   190: hold  50.0% break  33.2%   (random: hold 44.0% break 34.1%)
+  swing 4h S      fresh    62: hold  35.5% break  33.9% | tested   105: hold  46.7% break  28.6%   (random: hold 44.0% break 34.1%)
+  swing daily R   fresh    40: hold  35.0% break  25.0% | tested   106: hold  47.2% break  34.9%   (random: hold 44.0% break 34.1%)
+  swing daily S   fresh    31: hold  48.4% break  25.8% | tested    96: hold  47.9% break  33.3%   (random: hold 44.0% break 34.1%)

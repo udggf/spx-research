@@ -1,0 +1,35 @@
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+<string>:59: RuntimeWarning: invalid value encountered in divide
+examples 470 | inputs 81
+TEST A held-out agreement (bar 68.8%):
+   v1             all 63.8% | desk 58.2%
+   v1+long        all 64.0% | desk 60.2%
+   v1+rules+long  all 63.6% | desk 57.1%
+   long-view inputs, mean when he bought vs sold: {'pos150': (np.float64(0.52), np.float64(0.49)), 'to_hi150': (np.float64(4.81), np.float64(4.81)), 'to_lo150': (np.float64(5.12), np.float64(4.89)), 'tests_hi': (np.float64(3.29), np.float64(2.94)), 'tests_lo': (np.float64(2.18), np.float64(2.35)), 'squeeze': (np.float64(2.68), np.float64(2.65)), 'slope150': (np.float64(-0.06), np.float64(0.07)), 'chop60': (np.float64(6.58), np.float64(6.78)), 'struct': (np.float64(-0.09), np.float64(-0.01)), 'brk_up15': (np.float64(-6.34), np.float64(-5.9)), 'brk_dn15': (np.float64(-7.44), np.float64(-7.46))}
+
+TEST B (his 98 Desk trades, 60 min = 46): always-majority 53.1% | v1 69.4% | v1+long 69.4%
+   full-screen 44: majority 56.8% | v1 68.2% | v1+long 68.2%
+   PASS B: False
+   long-view inputs (signed by trade direction where directional), mean on his 60-min vs shorter calls:
+      pos150    60: +0.35   <60: -0.07
+      to_hi150  60: +4.88   <60: +5.37
+      to_lo150  60: +6.52   <60: +6.33
+      tests_hi  60: +3.15   <60: +2.92
+      tests_lo  60: +2.46   <60: +2.52
+      squeeze   60: +1.27   <60: +1.25
+      slope150  60: -0.01   <60: -0.07
+      chop60    60: +6.37   <60: +7.06
+      struct    60: +0.20   <60: +0.12
+      brk_up15  60: -6.38   <60: -6.80
+      brk_dn15  60: -12.08   <60: -9.10
+
+real	1m2.426s
+user	0m0.000s
+sys	0m0.062s

@@ -1,0 +1,135 @@
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwdmag7/fwdmag7.py", line 178, in <module>
+    main()
+  File "/home/replay/fwdmag7/fwdmag7.py", line 106, in main
+    b = get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwdmag7/fwdmag7.py", line 43, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json: HTTP Error 403: Forbidden

@@ -1,0 +1,10 @@
+examples 470 | inputs 70
+PART 1 held-out agreement: v1 inputs 63.8% | v2 (+ his rules) 65.3% | PASS (>= 68.8%): False
+   desk    v1 58.2%  v2 61.2%
+   moomoo  v1 69.6%  v2 69.2%
+   IBKR    v1 51.2%  v2 57.0%
+   rule inputs, mean when he bought vs sold: {'n_up_str': (np.float64(0.82), np.float64(1.01)), 'n_dn_str': (np.float64(1.01), np.float64(0.99)), 'fail_mid_dn': (np.float64(0.05), np.float64(0.11)), 'fail_mid_up': (np.float64(0.11), np.float64(0.07)), 'flip_dn_1h': (np.float64(0.05), np.float64(0.11)), 'flip_up_1h': (np.float64(0.05), np.float64(0.05)), 'll_stopped': (np.float64(0.52), np.float64(0.48)), 'hh_stopped': (np.float64(0.5), np.float64(0.5)), 'brk_hi': (np.float64(-3.57), np.float64(-3.25)), 'brk_lo': (np.float64(-4.46), np.float64(-3.66))}
+
+PART 2 (74 priced calls, % of premium a trade): his own holds +2.2% | rule -3.4% | fixed 30 -3.9% | fixed 60 -1.7%
+   rule chose 60 min on 25 calls (room 3 , break 23 )
+   PASS: False

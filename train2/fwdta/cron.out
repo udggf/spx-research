@@ -1,0 +1,28 @@
+2026-11-19 21:30:08Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792531802&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-19 21:30:14Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792531802&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-19 21:30:24Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-19 21:30:25Z 2026-11-19: rth=390 warm=17 T5=0 T7=3
+2026-11-20 21:30:04Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792618202&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-20 21:30:09Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792618202&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-20 21:30:19Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-20 21:30:20Z 2026-11-20: rth=390 warm=17 T5=0 T7=5
+2026-11-23 21:30:09Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792877403&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-23 21:30:15Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792877403&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-23 21:30:25Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-23 21:30:27Z 2026-11-23: rth=390 warm=19 T5=0 T7=1
+2026-11-24 21:30:04Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792963802&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-24 21:30:09Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1792963802&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-24 21:30:19Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-24 21:30:19Z 2026-11-24: rth=390 warm=19 T5=1 T7=0
+2026-11-25 21:30:05Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793050202&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-25 21:30:11Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793050202&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-25 21:30:22Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-25 21:30:22Z 2026-11-25: rth=390 warm=20 T5=0 T7=2
+2026-11-26 21:30:03Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793136601&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-26 21:30:08Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793136601&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-26 21:30:18Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-26 21:30:18Z 2026-11-26: no regular-hours SPY bars (holiday or feed empty)
+2026-11-27 21:30:08Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793223002&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-27 21:30:13Z retry https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793223002&period2 (HTTP Error 422: Unprocessable Entity)
+2026-11-27 21:30:24Z SPY chunk 4: HTTP Error 422: Unprocessable Entity
+2026-11-27 21:30:24Z 2026-11-27: rth=197 warm=22 T5=0 T7=0 short/partial session (197 bars < 380)

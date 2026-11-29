@@ -1,0 +1,59 @@
+SWING STRUCTURE SUMMARY - SPY 1-minute data 2022-01-03 .. 2025-10-31 (regular hours)
+share of time UP / SIDEWAYS / DOWN | average length of one UP or DOWN stretch | swing confirmed after (N bars)
+| how often this timeframe agrees with the next higher one (same UP / DOWN / SIDEWAYS state at the same moment)
+
+1m     N 2 rule A: UP 32.0% | SIDEWAYS 38.5% | DOWN 29.5% | swings 104.0/day | avg UP/DOWN stretch    0.2 h | confirmed after 2 min
+1m     N 2 rule B: UP 52.1% | SIDEWAYS  0.0% | DOWN 47.9% | swings 104.0/day | avg UP/DOWN stretch    0.4 h | confirmed after 2 min
+1m     N 3 rule A: UP 32.1% | SIDEWAYS 38.5% | DOWN 29.4% | swings  74.2/day | avg UP/DOWN stretch    0.2 h | confirmed after 3 min
+1m     N 3 rule B: UP 52.1% | SIDEWAYS  0.0% | DOWN 47.9% | swings  74.2/day | avg UP/DOWN stretch    0.5 h | confirmed after 3 min
+1m     N 5 rule A: UP 32.6% | SIDEWAYS 37.9% | DOWN 29.5% | swings  46.8/day | avg UP/DOWN stretch    0.3 h | confirmed after 5 min
+1m     N 5 rule B: UP 52.3% | SIDEWAYS  0.0% | DOWN 47.7% | swings  46.8/day | avg UP/DOWN stretch    0.7 h | confirmed after 5 min
+15m    N 2 rule A: UP 34.2% | SIDEWAYS 38.3% | DOWN 27.6% | swings   6.8/day | avg UP/DOWN stretch    2.4 h | confirmed after 30 min
+15m    N 2 rule B: UP 54.2% | SIDEWAYS  0.1% | DOWN 45.8% | swings   6.8/day | avg UP/DOWN stretch    5.5 h | confirmed after 30 min
+15m    N 3 rule A: UP 34.0% | SIDEWAYS 37.0% | DOWN 29.0% | swings   4.8/day | avg UP/DOWN stretch    3.4 h | confirmed after 45 min
+15m    N 3 rule B: UP 53.0% | SIDEWAYS  0.2% | DOWN 46.8% | swings   4.8/day | avg UP/DOWN stretch    7.0 h | confirmed after 45 min
+15m    N 5 rule A: UP 33.7% | SIDEWAYS 38.6% | DOWN 27.7% | swings   3.1/day | avg UP/DOWN stretch    5.1 h | confirmed after 1 h
+15m    N 5 rule B: UP 54.2% | SIDEWAYS  0.2% | DOWN 45.6% | swings   3.1/day | avg UP/DOWN stretch   10.4 h | confirmed after 1 h
+1h     N 2 rule A: UP 33.5% | SIDEWAYS 37.0% | DOWN 29.5% | swings   1.8/day | avg UP/DOWN stretch    9.9 h | confirmed after 2 h
+1h     N 2 rule B: UP 56.6% | SIDEWAYS  0.3% | DOWN 43.2% | swings   1.8/day | avg UP/DOWN stretch   20.4 h | confirmed after 2 h
+1h     N 3 rule A: UP 35.4% | SIDEWAYS 36.9% | DOWN 27.7% | swings   1.3/day | avg UP/DOWN stretch   13.2 h | confirmed after 3 h
+1h     N 3 rule B: UP 56.7% | SIDEWAYS  0.3% | DOWN 43.0% | swings   1.3/day | avg UP/DOWN stretch   26.0 h | confirmed after 3 h
+1h     N 5 rule A: UP 37.7% | SIDEWAYS 34.0% | DOWN 28.3% | swings   0.8/day | avg UP/DOWN stretch   22.4 h | confirmed after 5 h
+1h     N 5 rule B: UP 59.6% | SIDEWAYS  0.3% | DOWN 40.1% | swings   0.8/day | avg UP/DOWN stretch   38.3 h | confirmed after 5 h
+4h     N 2 rule A: UP 37.6% | SIDEWAYS 37.5% | DOWN 24.9% | swings   0.5/day | avg UP/DOWN stretch   41.3 h | confirmed after 8 h
+4h     N 2 rule B: UP 58.2% | SIDEWAYS  1.0% | DOWN 40.7% | swings   0.5/day | avg UP/DOWN stretch   84.0 h | confirmed after 8 h
+4h     N 3 rule A: UP 40.6% | SIDEWAYS 33.5% | DOWN 26.0% | swings   0.4/day | avg UP/DOWN stretch   64.4 h | confirmed after 12 h
+4h     N 3 rule B: UP 60.3% | SIDEWAYS  1.0% | DOWN 38.7% | swings   0.4/day | avg UP/DOWN stretch  115.1 h | confirmed after 12 h
+4h     N 5 rule A: UP 43.7% | SIDEWAYS 33.8% | DOWN 22.5% | swings   0.2/day | avg UP/DOWN stretch  109.1 h | confirmed after 20 h
+4h     N 5 rule B: UP 62.0% | SIDEWAYS  1.0% | DOWN 37.0% | swings   0.2/day | avg UP/DOWN stretch  182.4 h | confirmed after 20 h
+daily  N 2 rule A: UP 48.8% | SIDEWAYS 30.1% | DOWN 21.2% | swings   0.3/day | avg UP/DOWN stretch   12.7 days | confirmed after 2 days
+daily  N 2 rule B: UP 63.5% | SIDEWAYS  1.0% | DOWN 35.5% | swings   0.3/day | avg UP/DOWN stretch   19.1 days | confirmed after 2 days
+daily  N 3 rule A: UP 47.4% | SIDEWAYS 34.1% | DOWN 18.4% | swings   0.2/day | avg UP/DOWN stretch   18.0 days | confirmed after 3 days
+daily  N 3 rule B: UP 63.5% | SIDEWAYS  1.0% | DOWN 35.5% | swings   0.2/day | avg UP/DOWN stretch   26.8 days | confirmed after 3 days
+daily  N 5 rule A: UP 48.3% | SIDEWAYS 31.1% | DOWN 20.6% | swings   0.1/day | avg UP/DOWN stretch   29.9 days | confirmed after 5 days
+daily  N 5 rule B: UP 66.0% | SIDEWAYS  5.4% | DOWN 28.6% | swings   0.1/day | avg UP/DOWN stretch   37.4 days | confirmed after 5 days
+
+rule A N 2: 1m   agrees with 15m   34.3% of the time | opposite (one UP, other DOWN) 18.4%
+rule A N 2: 15m  agrees with 1h    35.5% of the time | opposite (one UP, other DOWN) 17.0%
+rule A N 2: 1h   agrees with 4h    36.2% of the time | opposite (one UP, other DOWN) 17.4%
+rule A N 2: 4h   agrees with daily 47.2% of the time | opposite (one UP, other DOWN) 10.5%
+rule A N 3: 1m   agrees with 15m   34.4% of the time | opposite (one UP, other DOWN) 19.0%
+rule A N 3: 15m  agrees with 1h    35.5% of the time | opposite (one UP, other DOWN) 18.2%
+rule A N 3: 1h   agrees with 4h    36.1% of the time | opposite (one UP, other DOWN) 19.5%
+rule A N 3: 4h   agrees with daily 44.1% of the time | opposite (one UP, other DOWN) 11.8%
+rule A N 5: 1m   agrees with 15m   34.5% of the time | opposite (one UP, other DOWN) 18.4%
+rule A N 5: 15m  agrees with 1h    35.0% of the time | opposite (one UP, other DOWN) 18.8%
+rule A N 5: 1h   agrees with 4h    36.7% of the time | opposite (one UP, other DOWN) 19.4%
+rule A N 5: 4h   agrees with daily 48.6% of the time | opposite (one UP, other DOWN) 17.0%
+rule B N 2: 1m   agrees with 15m   53.5% of the time | opposite (one UP, other DOWN) 46.4%
+rule B N 2: 15m  agrees with 1h    66.5% of the time | opposite (one UP, other DOWN) 33.3%
+rule B N 2: 1h   agrees with 4h    65.9% of the time | opposite (one UP, other DOWN) 33.2%
+rule B N 2: 4h   agrees with daily 79.8% of the time | opposite (one UP, other DOWN) 20.2%
+rule B N 3: 1m   agrees with 15m   53.6% of the time | opposite (one UP, other DOWN) 46.2%
+rule B N 3: 15m  agrees with 1h    66.4% of the time | opposite (one UP, other DOWN) 33.5%
+rule B N 3: 1h   agrees with 4h    67.7% of the time | opposite (one UP, other DOWN) 31.5%
+rule B N 3: 4h   agrees with daily 77.0% of the time | opposite (one UP, other DOWN) 22.9%
+rule B N 5: 1m   agrees with 15m   54.2% of the time | opposite (one UP, other DOWN) 45.6%
+rule B N 5: 15m  agrees with 1h    67.0% of the time | opposite (one UP, other DOWN) 32.9%
+rule B N 5: 1h   agrees with 4h    66.2% of the time | opposite (one UP, other DOWN) 33.0%
+rule B N 5: 4h   agrees with daily 75.4% of the time | opposite (one UP, other DOWN) 20.1%

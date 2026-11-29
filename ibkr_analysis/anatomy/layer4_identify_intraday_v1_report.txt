@@ -1,0 +1,254 @@
+LAYER 4 IDENTIFICATION PART 1 - does each setup identify what it claims? (vs every bar; z >= 2 both halves; >= 75% of years)
+
+PASS: 18 of 244 items
+FAIL: 107 of 244 items
+TOO RARE: 119 of 244 items
+
+== 15m
+  HAM          reversal    n   215/  260 | hit  39.5/ 37.3% vs base 24.1/24.2% (z  +5.2/ +4.9) | years 8/8 | after-3-bar-move base 40/40% -> PASS
+  HM           reversal    n   278/  331 | hit  18.0/ 19.0% vs base 24.3/23.9% (z  -2.5/ -2.1) | years 0/8 | after-3-bar-move base 36/36% -> FAIL
+  HM+          reversal    n   113/  145 | hit  21.2/ 16.6% vs base 30.4/29.8% (z  -2.1/ -3.5) | years 0/8 | after-3-bar-move base 43/41% -> FAIL
+  BE           reversal    n   437/  558 | hit  31.8/ 36.6% vs base 30.2/30.2% (z  +0.7/ +3.2) | years 8/8 | after-3-bar-move base 47/47% -> FAIL
+  SE           reversal    n   514/  744 | hit  36.4/ 35.9% vs base 30.4/29.8% (z  +2.9/ +3.6) | years 8/8 | after-3-bar-move base 43/41% -> PASS
+  DCC          reversal    n   115/  153 | hit  43.5/ 54.9% vs base 30.4/29.8% (z  +3.0/ +6.7) | years 7/8 | after-3-bar-move base 43/41% -> PASS
+  PRC          reversal    n    94/  126 | hit  62.8/ 52.4% vs base 30.2/30.2% (z  +6.9/ +5.4) | years 8/8 | after-3-bar-move base 47/47% -> PASS
+  MS           reversal    n    26/   24 | hit  76.9/ 62.5% vs base 36.2/36.3% (z  +4.3/ +2.7) | years 7/7 | after-3-bar-move base 50/49% -> TOO RARE
+  ES           reversal    n    27/   37 | hit  55.6/ 54.1% vs base 36.5/35.8% (z  +2.1/ +2.3) | years 7/7 | after-3-bar-move base 46/44% -> TOO RARE
+  DJS_T        reversal    n    91/  135 | hit  45.1/ 44.4% vs base 30.4/29.8% (z  +3.0/ +3.7) | years 8/8 | after-3-bar-move base 43/41% -> PASS
+  DJS_B        reversal    n    50/   92 | hit  64.0/ 46.7% vs base 30.2/30.2% (z  +5.2/ +3.4) | years 8/8 | after-3-bar-move base 47/47% -> PASS
+  SS           reversal    n   220/  185 | hit  35.9/ 37.8% vs base 24.3/23.9% (z  +4.0/ +4.4) | years 8/8 | after-3-bar-move base 36/36% -> PASS
+  IH           reversal    n   205/  194 | hit  22.9/ 24.2% vs base 24.1/24.2% (z  -0.4/ +0.0) | years 4/8 | after-3-bar-move base 40/40% -> FAIL
+  IH+          reversal    n    90/  108 | hit  18.9/ 29.6% vs base 30.2/30.2% (z  -2.3/ -0.1) | years 1/8 | after-3-bar-move base 47/47% -> FAIL
+  HAR_B        reversal    n    69/   55 | hit  39.1/ 41.8% vs base 30.2/30.2% (z  +1.6/ +1.9) | years 5/8 | after-3-bar-move base 47/47% -> FAIL
+  HAR_S        reversal    n    68/   73 | hit  48.5/ 34.2% vs base 30.4/29.8% (z  +3.2/ +0.8) | years 6/8 | after-3-bar-move base 43/41% -> FAIL
+  HX_B         reversal    n    50/   66 | hit  58.0/ 42.4% vs base 30.2/30.2% (z  +4.3/ +2.2) | years 8/8 | after-3-bar-move base 47/47% -> PASS
+  HX_S         reversal    n    75/   79 | hit  49.3/ 39.2% vs base 30.4/29.8% (z  +3.6/ +1.8) | years 6/8 | after-3-bar-move base 43/41% -> FAIL
+  TWT          reversal    n  2946/ 3117 | hit  30.0/ 31.6% vs base 30.4/29.8% (z  -0.5/ +2.0) | years 6/8 | after-3-bar-move base 43/41% -> FAIL
+  TWB          reversal    n  1991/ 1938 | hit  28.9/ 29.5% vs base 30.2/30.2% (z  -1.2/ -0.7) | years 2/8 | after-3-bar-move base 47/47% -> FAIL
+  BH_B         reversal    n   583/  520 | hit   7.0/  8.3% vs base 24.1/24.2% (z  -9.6/ -8.4) | years 0/8 | after-3-bar-move base 40/40% -> FAIL
+  BH_S         reversal    n   540/  558 | hit   7.8/  9.7% vs base 24.3/23.9% (z  -8.9/ -7.8) | years 0/8 | after-3-bar-move base 36/36% -> FAIL
+  UG2C         reversal    n     0/    0 | hit   nan/  nan% vs base 36.5/35.8% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 46/44% -> TOO RARE
+  3BC          reversal    n     3/    1 | hit  33.3/  0.0% vs base 36.5/35.8% (z  -0.1/ -0.7) | years 0/0 | after-3-bar-move base 46/44% -> TOO RARE
+  3WS          reversal    n     2/    1 | hit   0.0/100.0% vs base 36.2/36.3% (z  -1.1/ +1.3) | years 0/0 | after-3-bar-move base 50/49% -> TOO RARE
+  CA_B         reversal    n    46/   64 | hit  56.5/ 56.2% vs base 30.2/30.2% (z  +3.9/ +4.5) | years 8/8 | after-3-bar-move base 47/47% -> PASS
+  CA_S         reversal    n    86/  105 | hit  46.5/ 46.7% vs base 30.4/29.8% (z  +3.2/ +3.8) | years 8/8 | after-3-bar-move base 43/41% -> PASS
+  RW           direction   n   365/  331 | hit  45.8/ 42.9% vs base 46.7/47.2% (z  -0.4/ -1.5) | years 4/8 -> FAIL
+  FW           direction   n   255/  260 | hit  40.4/ 42.3% vs base 40.7/40.0% (z  -0.1/ +0.7) | years 6/8 -> FAIL
+  R3M          direction   n     8/    2 | hit  62.5/100.0% vs base 46.7/47.2% (z  +0.9/ +1.5) | years 0/0 -> TOO RARE
+  F3M          direction   n     4/    4 | hit  75.0/ 50.0% vs base 40.7/40.0% (z  +1.4/ +0.4) | years 0/0 -> TOO RARE
+  SL_B         direction   n   502/  515 | hit  53.6/ 54.4% vs base 46.7/47.2% (z  +3.1/ +3.2) | years 7/8 -> PASS
+  SL_S         direction   n   331/  342 | hit  47.1/ 50.6% vs base 40.7/40.0% (z  +2.4/ +4.0) | years 6/8 -> PASS
+  DJ_N         reversal    n  2154/ 2106 | hit  27.4/ 25.9% vs base 24.3/23.9% (z  +3.2/ +2.1) | years 8/8 | after-3-bar-move base 36/36% -> PASS
+  DJ_S         reversal    n  1587/ 1550 | hit  23.2/ 23.3% vs base 24.1/24.2% (z  -0.9/ -0.8) | years 2/8 | after-3-bar-move base 40/40% -> FAIL
+  GD           reversal    n   204/  173 | hit  28.4/ 29.5% vs base 24.3/23.9% (z  +1.4/ +1.7) | years 7/8 | after-3-bar-move base 36/36% -> FAIL
+  DD           reversal    n   264/  203 | hit  31.4/ 26.1% vs base 24.1/24.2% (z  +2.8/ +0.6) | years 7/8 | after-3-bar-move base 40/40% -> FAIL
+  TS_T         reversal    n     0/    1 | hit   nan/  0.0% vs base 36.5/35.8% (z  +nan/ -0.7) | years 0/0 | after-3-bar-move base 46/44% -> TOO RARE
+  TS_B         reversal    n     0/    0 | hit   nan/  nan% vs base 36.2/36.3% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 50/49% -> TOO RARE
+  seq SV       reversal    n    82/   89 | hit  47.6/ 57.3% vs base 36.2/36.3% (z  +2.1/ +4.1) | years 6/8 | after-3-bar-move base 50/49% -> PASS
+  seq TV       reversal    n    45/   42 | hit  48.9/ 42.9% vs base 36.5/35.8% (z  +1.7/ +1.0) | years 4/7 | after-3-bar-move base 46/44% -> FAIL
+  seq ST       direction   n   580/  558 | hit  52.2/ 51.3% vs base 46.7/47.2% (z  +2.6/ +1.9) | years 8/8 -> FAIL
+  seq STx      direction   n   246/  233 | hit  34.1/ 33.9% vs base 40.7/40.0% (z  -2.1/ -1.9) | years 0/8 -> FAIL
+  seq DT       direction   n   455/  423 | hit  50.1/ 50.4% vs base 40.7/40.0% (z  +4.1/ +4.3) | years 8/8 -> PASS
+  seq DTx      direction   n   261/  280 | hit  37.9/ 35.4% vs base 46.7/47.2% (z  -2.8/ -3.9) | years 1/8 -> FAIL
+  seq WV-      direction   n   344/  372 | hit  39.5/ 42.5% vs base 40.7/40.0% (z  -0.4/ +1.0) | years 4/8 -> FAIL
+  seq WV+      direction   n   201/  232 | hit  45.3/ 46.6% vs base 46.7/47.2% (z  -0.4/ -0.2) | years 2/8 -> FAIL
+  seq SOT-h    direction   n    59/   72 | hit  44.1/ 47.2% vs base 40.7/40.0% (z  +0.5/ +1.2) | years 4/8 -> FAIL
+  seq SOT-l    direction   n    95/  104 | hit  37.9/ 44.2% vs base 40.7/40.0% (z  -0.6/ +0.9) | years 4/8 -> FAIL
+  seq SOT+h    direction   n    46/   58 | hit  39.1/ 53.4% vs base 46.7/47.2% (z  -1.0/ +1.0) | years 5/8 -> FAIL
+  seq SOT+l    direction   n    63/   74 | hit  54.0/ 50.0% vs base 46.7/47.2% (z  +1.2/ +0.5) | years 6/8 -> FAIL
+  crabel NR4   expansion   n  6918/ 6889 | hit  42.8/ 43.1% vs base 48.2/48.3% (z  -8.0/ -7.7) | years 0/8 -> FAIL
+  crabel NR7   expansion   n  4380/ 4425 | hit  36.1/ 35.0% vs base 48.2/48.3% (z -14.9/-16.4) | years 0/8 -> FAIL
+  crabel ID    expansion   n  2888/ 2733 | hit  50.2/ 48.4% vs base 48.2/48.3% (z  +2.1/ +0.1) | years 6/8 -> FAIL
+  crabel IDNR4 expansion   n  1682/ 1562 | hit  47.9/ 45.8% vs base 48.2/48.3% (z  -0.2/ -1.9) | years 2/8 -> FAIL
+  crabel 2NR   expansion   n  2024/ 2026 | hit  24.8/ 24.5% vs base 48.2/48.3% (z -20.4/-20.7) | years 0/8 -> FAIL
+  crabel 3NR   expansion   n  2232/ 2159 | hit  25.5/ 24.0% vs base 48.2/48.3% (z -20.6/-21.7) | years 0/8 -> FAIL
+  crabel 4NR   expansion   n  1540/ 1420 | hit  25.2/ 24.9% vs base 48.2/48.3% (z -17.6/-17.2) | years 0/8 -> FAIL
+  crabel 8NR   expansion   n  1890/ 1705 | hit  29.6/ 28.0% vs base 48.2/48.3% (z -15.7/-16.2) | years 0/8 -> FAIL
+  crabel WS4   contraction n  6171/ 6204 | hit  44.1/ 44.1% vs base 51.3/51.6% (z -10.2/-10.6) | years 0/8 -> FAIL
+  crabel WS7   contraction n  3699/ 3770 | hit  34.0/ 33.9% vs base 51.3/51.6% (z -19.7/-20.3) | years 0/8 -> FAIL
+== 1h
+  HAM          reversal    n    73/   70 | hit  56.2/ 32.9% vs base 30.9/29.7% (z  +4.6/ +0.6) | years 6/8 | after-3-bar-move base 47/45% -> FAIL
+  HM           reversal    n    87/   97 | hit  33.3/ 27.8% vs base 31.3/29.6% (z  +0.4/ -0.4) | years 4/8 | after-3-bar-move base 42/39% -> FAIL
+  HM+          reversal    n    27/   37 | hit  33.3/ 35.1% vs base 39.1/37.0% (z  -0.6/ -0.2) | years 2/7 | after-3-bar-move base 50/46% -> TOO RARE
+  BE           reversal    n   115/  126 | hit  47.8/ 48.4% vs base 38.6/37.1% (z  +2.0/ +2.6) | years 7/8 | after-3-bar-move base 57/54% -> PASS
+  SE           reversal    n   132/  176 | hit  47.0/ 46.6% vs base 39.1/37.0% (z  +1.8/ +2.6) | years 7/8 | after-3-bar-move base 50/46% -> FAIL
+  DCC          reversal    n    30/   45 | hit  43.3/ 57.8% vs base 39.1/37.0% (z  +0.5/ +2.9) | years 7/8 | after-3-bar-move base 50/46% -> FAIL
+  PRC          reversal    n    26/   36 | hit  61.5/ 55.6% vs base 38.6/37.1% (z  +2.4/ +2.3) | years 6/7 | after-3-bar-move base 57/54% -> TOO RARE
+  MS           reversal    n     7/    9 | hit  57.1/ 33.3% vs base 45.9/44.2% (z  +0.6/ -0.7) | years 0/0 | after-3-bar-move base 62/59% -> TOO RARE
+  ES           reversal    n     9/   11 | hit  55.6/ 63.6% vs base 46.5/44.1% (z  +0.5/ +1.3) | years 1/1 | after-3-bar-move base 55/50% -> TOO RARE
+  DJS_T        reversal    n    25/   47 | hit  32.0/ 40.4% vs base 39.1/37.0% (z  -0.7/ +0.5) | years 3/6 | after-3-bar-move base 50/46% -> TOO RARE
+  DJS_B        reversal    n    15/   26 | hit  40.0/ 50.0% vs base 38.6/37.1% (z  +0.1/ +1.4) | years 4/5 | after-3-bar-move base 57/54% -> TOO RARE
+  SS           reversal    n    51/   51 | hit  51.0/ 43.1% vs base 31.3/29.6% (z  +3.0/ +2.1) | years 8/8 | after-3-bar-move base 42/39% -> PASS
+  IH           reversal    n    47/   35 | hit  38.3/ 31.4% vs base 30.9/29.7% (z  +1.1/ +0.2) | years 5/7 | after-3-bar-move base 47/45% -> FAIL
+  IH+          reversal    n    28/   17 | hit  28.6/ 35.3% vs base 38.6/37.1% (z  -1.1/ -0.2) | years 2/5 | after-3-bar-move base 57/54% -> TOO RARE
+  HAR_B        reversal    n     9/   18 | hit  55.6/ 44.4% vs base 38.6/37.1% (z  +1.0/ +0.6) | years 1/2 | after-3-bar-move base 57/54% -> TOO RARE
+  HAR_S        reversal    n    29/   15 | hit  48.3/ 66.7% vs base 39.1/37.0% (z  +1.0/ +2.4) | years 4/5 | after-3-bar-move base 50/46% -> TOO RARE
+  HX_B         reversal    n    14/   15 | hit  71.4/ 60.0% vs base 38.6/37.1% (z  +2.5/ +1.8) | years 3/3 | after-3-bar-move base 57/54% -> TOO RARE
+  HX_S         reversal    n    16/   27 | hit  50.0/ 44.4% vs base 39.1/37.0% (z  +0.9/ +0.8) | years 3/5 | after-3-bar-move base 50/46% -> TOO RARE
+  TWT          reversal    n   825/  873 | hit  39.3/ 41.0% vs base 39.1/37.0% (z  +0.1/ +2.3) | years 6/8 | after-3-bar-move base 50/46% -> FAIL
+  TWB          reversal    n   423/  468 | hit  38.5/ 39.1% vs base 38.6/37.1% (z  -0.0/ +0.9) | years 5/8 | after-3-bar-move base 57/54% -> FAIL
+  BH_B         reversal    n   137/  170 | hit  11.7/ 12.4% vs base 30.9/29.7% (z  -4.8/ -4.9) | years 0/8 | after-3-bar-move base 47/45% -> FAIL
+  BH_S         reversal    n   130/  140 | hit  22.3/ 20.7% vs base 31.3/29.6% (z  -2.2/ -2.3) | years 0/8 | after-3-bar-move base 42/39% -> FAIL
+  UG2C         reversal    n     0/    0 | hit   nan/  nan% vs base 46.5/44.1% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 55/50% -> TOO RARE
+  3BC          reversal    n     0/    0 | hit   nan/  nan% vs base 46.5/44.1% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 55/50% -> TOO RARE
+  3WS          reversal    n     0/    0 | hit   nan/  nan% vs base 45.9/44.2% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 62/59% -> TOO RARE
+  CA_B         reversal    n    12/   19 | hit  58.3/ 52.6% vs base 38.6/37.1% (z  +1.4/ +1.4) | years 3/3 | after-3-bar-move base 57/54% -> TOO RARE
+  CA_S         reversal    n    33/   32 | hit  45.5/ 50.0% vs base 39.1/37.0% (z  +0.7/ +1.5) | years 5/7 | after-3-bar-move base 50/46% -> FAIL
+  RW           direction   n   266/  236 | hit  45.5/ 49.6% vs base 51.3/50.6% (z  -1.9/ -0.3) | years 1/8 -> FAIL
+  FW           direction   n   183/  190 | hit  38.3/ 41.1% vs base 39.8/42.0% (z  -0.4/ -0.3) | years 3/8 -> FAIL
+  R3M          direction   n     3/    5 | hit  66.7/ 80.0% vs base 51.3/50.6% (z  +0.5/ +1.3) | years 0/0 -> TOO RARE
+  F3M          direction   n     2/    2 | hit  50.0/100.0% vs base 39.8/42.0% (z  +0.3/ +1.7) | years 0/0 -> TOO RARE
+  SL_B         direction   n   153/  160 | hit  62.1/ 56.2% vs base 51.3/50.6% (z  +2.6/ +1.4) | years 7/8 -> FAIL
+  SL_S         direction   n    86/   81 | hit  41.9/ 50.6% vs base 39.8/42.0% (z  +0.4/ +1.6) | years 6/8 -> FAIL
+  DJ_N         reversal    n   657/  659 | hit  30.7/ 35.5% vs base 31.3/29.6% (z  -0.3/ +3.1) | years 6/8 | after-3-bar-move base 42/39% -> FAIL
+  DJ_S         reversal    n   412/  426 | hit  30.6/ 32.2% vs base 30.9/29.7% (z  -0.1/ +1.1) | years 5/8 | after-3-bar-move base 47/45% -> FAIL
+  GD           reversal    n    57/   49 | hit  29.8/ 32.7% vs base 31.3/29.6% (z  -0.2/ +0.5) | years 2/8 | after-3-bar-move base 42/39% -> FAIL
+  DD           reversal    n    62/   77 | hit  37.1/ 27.3% vs base 30.9/29.7% (z  +1.1/ -0.5) | years 4/8 | after-3-bar-move base 47/45% -> FAIL
+  TS_T         reversal    n     0/    0 | hit   nan/  nan% vs base 46.5/44.1% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 55/50% -> TOO RARE
+  TS_B         reversal    n     0/    0 | hit   nan/  nan% vs base 45.9/44.2% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 62/59% -> TOO RARE
+  seq SV       reversal    n    20/   16 | hit  80.0/ 62.5% vs base 45.9/44.2% (z  +3.1/ +1.5) | years 4/4 | after-3-bar-move base 62/59% -> TOO RARE
+  seq TV       reversal    n     9/    4 | hit  22.2/ 50.0% vs base 46.5/44.1% (z  -1.5/ +0.2) | years 0/1 | after-3-bar-move base 55/50% -> TOO RARE
+  seq ST       direction   n   130/  120 | hit  55.4/ 55.8% vs base 51.3/50.6% (z  +0.9/ +1.1) | years 5/8 -> FAIL
+  seq STx      direction   n    57/   51 | hit  36.8/ 43.1% vs base 39.8/42.0% (z  -0.5/ +0.2) | years 5/8 -> FAIL
+  seq DT       direction   n    93/   88 | hit  48.4/ 44.3% vs base 39.8/42.0% (z  +1.7/ +0.4) | years 4/8 -> FAIL
+  seq DTx      direction   n    40/   63 | hit  47.5/ 39.7% vs base 51.3/50.6% (z  -0.5/ -1.7) | years 4/8 -> FAIL
+  seq WV-      direction   n   128/  116 | hit  50.0/ 49.1% vs base 39.8/42.0% (z  +2.3/ +1.5) | years 7/8 -> FAIL
+  seq WV+      direction   n    61/   59 | hit  70.5/ 47.5% vs base 51.3/50.6% (z  +3.0/ -0.5) | years 6/8 -> FAIL
+  seq SOT-h    direction   n    24/   24 | hit  41.7/ 50.0% vs base 39.8/42.0% (z  +0.2/ +0.8) | years 3/5 -> TOO RARE
+  seq SOT-l    direction   n    38/   44 | hit  44.7/ 50.0% vs base 39.8/42.0% (z  +0.6/ +1.1) | years 6/7 -> FAIL
+  seq SOT+h    direction   n    18/   21 | hit  72.2/ 61.9% vs base 51.3/50.6% (z  +1.8/ +1.0) | years 2/4 -> TOO RARE
+  seq SOT+l    direction   n    16/   21 | hit  68.8/ 28.6% vs base 51.3/50.6% (z  +1.4/ -2.0) | years 1/3 -> TOO RARE
+  crabel NR4   expansion   n  1924/ 1974 | hit  38.4/ 39.0% vs base 48.1/48.9% (z  -7.6/ -7.8) | years 0/8 -> FAIL
+  crabel NR7   expansion   n  1121/ 1147 | hit  36.8/ 36.8% vs base 48.1/48.9% (z  -7.0/ -7.6) | years 0/8 -> FAIL
+  crabel ID    expansion   n   991/  869 | hit  44.4/ 47.1% vs base 48.1/48.9% (z  -2.2/ -1.0) | years 1/8 -> FAIL
+  crabel IDNR4 expansion   n   569/  491 | hit  38.3/ 41.3% vs base 48.1/48.9% (z  -4.5/ -3.2) | years 1/8 -> FAIL
+  crabel 2NR   expansion   n   502/  468 | hit  27.9/ 28.6% vs base 48.1/48.9% (z  -8.8/ -8.5) | years 0/8 -> FAIL
+  crabel 3NR   expansion   n   501/  494 | hit  36.1/ 35.6% vs base 48.1/48.9% (z  -5.2/ -5.7) | years 0/8 -> FAIL
+  crabel 4NR   expansion   n   368/  349 | hit  45.4/ 41.8% vs base 48.1/48.9% (z  -1.0/ -2.6) | years 1/8 -> FAIL
+  crabel 8NR   expansion   n   524/  491 | hit  35.7/ 40.1% vs base 48.1/48.9% (z  -5.5/ -3.8) | years 0/8 -> FAIL
+  crabel WS4   contraction n  1671/ 1747 | hit  38.2/ 38.3% vs base 51.7/51.0% (z  -9.9/ -9.5) | years 0/8 -> FAIL
+  crabel WS7   contraction n   949/ 1002 | hit  35.5/ 36.0% vs base 51.7/51.0% (z  -9.3/ -8.9) | years 0/8 -> FAIL
+== 4h
+  HAM          reversal    n     9/   13 | hit  44.4/ 23.1% vs base 40.0/36.2% (z  +0.3/ -1.0) | years 1/1 | after-3-bar-move base 58/55% -> TOO RARE
+  HM           reversal    n    29/   23 | hit  37.9/ 47.8% vs base 40.4/37.1% (z  -0.3/ +1.1) | years 1/5 | after-3-bar-move base 50/47% -> TOO RARE
+  HM+          reversal    n    11/   11 | hit  27.3/ 63.6% vs base 49.9/45.8% (z  -1.5/ +1.2) | years 1/2 | after-3-bar-move base 61/55% -> TOO RARE
+  BE           reversal    n    21/   31 | hit  52.4/ 61.3% vs base 49.4/44.8% (z  +0.3/ +1.8) | years 4/6 | after-3-bar-move base 72/65% -> TOO RARE
+  SE           reversal    n    42/   45 | hit  64.3/ 46.7% vs base 49.9/45.8% (z  +1.8/ +0.1) | years 4/7 | after-3-bar-move base 61/55% -> FAIL
+  DCC          reversal    n    10/    6 | hit  60.0/ 66.7% vs base 49.9/45.8% (z  +0.6/ +1.0) | years 1/1 | after-3-bar-move base 61/55% -> TOO RARE
+  PRC          reversal    n     2/    8 | hit  50.0/ 87.5% vs base 49.4/44.8% (z  +0.0/ +2.4) | years 0/0 | after-3-bar-move base 72/65% -> TOO RARE
+  MS           reversal    n     1/    5 | hit   0.0/ 80.0% vs base 57.6/52.7% (z  -1.2/ +1.2) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  ES           reversal    n     4/    1 | hit  75.0/100.0% vs base 58.6/53.8% (z  +0.7/ +0.9) | years 0/0 | after-3-bar-move base 66/59% -> TOO RARE
+  DJS_T        reversal    n    20/   11 | hit  65.0/ 54.5% vs base 49.9/45.8% (z  +1.3/ +0.6) | years 2/3 | after-3-bar-move base 61/55% -> TOO RARE
+  DJS_B        reversal    n    10/   12 | hit  80.0/ 75.0% vs base 49.4/44.8% (z  +1.9/ +2.1) | years 2/2 | after-3-bar-move base 72/65% -> TOO RARE
+  SS           reversal    n    11/   16 | hit  54.5/ 43.8% vs base 40.4/37.1% (z  +1.0/ +0.5) | years 3/3 | after-3-bar-move base 50/47% -> TOO RARE
+  IH           reversal    n     8/   11 | hit  25.0/ 45.5% vs base 40.0/36.2% (z  -0.9/ +0.6) | years 0/0 | after-3-bar-move base 58/55% -> TOO RARE
+  IH+          reversal    n     4/    8 | hit  50.0/ 37.5% vs base 49.4/44.8% (z  +0.0/ -0.4) | years 0/0 | after-3-bar-move base 72/65% -> TOO RARE
+  HAR_B        reversal    n     4/    5 | hit  50.0/ 80.0% vs base 49.4/44.8% (z  +0.0/ +1.6) | years 0/0 | after-3-bar-move base 72/65% -> TOO RARE
+  HAR_S        reversal    n    10/   10 | hit  60.0/ 60.0% vs base 49.9/45.8% (z  +0.6/ +0.9) | years 1/1 | after-3-bar-move base 61/55% -> TOO RARE
+  HX_B         reversal    n     4/    4 | hit  50.0/ 50.0% vs base 49.4/44.8% (z  +0.0/ +0.2) | years 0/0 | after-3-bar-move base 72/65% -> TOO RARE
+  HX_S         reversal    n    13/   11 | hit  46.2/ 54.5% vs base 49.9/45.8% (z  -0.3/ +0.6) | years 1/2 | after-3-bar-move base 61/55% -> TOO RARE
+  TWT          reversal    n   244/  230 | hit  52.0/ 45.2% vs base 49.9/45.8% (z  +0.6/ -0.2) | years 5/8 | after-3-bar-move base 61/55% -> FAIL
+  TWB          reversal    n    80/   93 | hit  47.5/ 43.0% vs base 49.4/44.8% (z  -0.3/ -0.3) | years 2/8 | after-3-bar-move base 72/65% -> FAIL
+  BH_B         reversal    n    44/   40 | hit   9.1/ 10.0% vs base 40.0/36.2% (z  -4.2/ -3.4) | years 0/7 | after-3-bar-move base 58/55% -> FAIL
+  BH_S         reversal    n    50/   43 | hit  30.0/ 34.9% vs base 40.4/37.1% (z  -1.5/ -0.3) | years 3/8 | after-3-bar-move base 50/47% -> FAIL
+  UG2C         reversal    n     0/    0 | hit   nan/  nan% vs base 58.6/53.8% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 66/59% -> TOO RARE
+  3BC          reversal    n     0/    0 | hit   nan/  nan% vs base 58.6/53.8% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 66/59% -> TOO RARE
+  3WS          reversal    n     0/    0 | hit   nan/  nan% vs base 57.6/52.7% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  CA_B         reversal    n     6/    9 | hit  50.0/ 66.7% vs base 49.4/44.8% (z  +0.0/ +1.3) | years 0/1 | after-3-bar-move base 72/65% -> TOO RARE
+  CA_S         reversal    n    15/   15 | hit  66.7/ 66.7% vs base 49.9/45.8% (z  +1.3/ +1.6) | years 3/3 | after-3-bar-move base 61/55% -> TOO RARE
+  RW           direction   n   173/  137 | hit  52.6/ 65.0% vs base 58.2/54.5% (z  -1.4/ +2.4) | years 4/8 -> FAIL
+  FW           direction   n    94/  106 | hit  33.0/ 50.0% vs base 35.9/40.2% (z  -0.6/ +2.0) | years 5/8 -> FAIL
+  R3M          direction   n     0/    1 | hit   nan/100.0% vs base 58.2/54.5% (z  +nan/ +0.9) | years 0/0 -> TOO RARE
+  F3M          direction   n     0/    1 | hit   nan/100.0% vs base 35.9/40.2% (z  +nan/ +1.2) | years 0/0 -> TOO RARE
+  SL_B         direction   n    34/   45 | hit  55.9/ 42.2% vs base 58.2/54.5% (z  -0.3/ -1.6) | years 1/8 -> FAIL
+  SL_S         direction   n    15/   15 | hit  26.7/ 80.0% vs base 35.9/40.2% (z  -0.7/ +3.1) | years 1/3 -> TOO RARE
+  DJ_N         reversal    n   246/  216 | hit  39.8/ 38.4% vs base 40.4/37.1% (z  -0.2/ +0.4) | years 6/8 | after-3-bar-move base 50/47% -> FAIL
+  DJ_S         reversal    n    96/   94 | hit  38.5/ 40.4% vs base 40.0/36.2% (z  -0.3/ +0.8) | years 3/8 | after-3-bar-move base 58/55% -> FAIL
+  GD           reversal    n    18/    9 | hit  66.7/ 33.3% vs base 40.4/37.1% (z  +2.3/ -0.2) | years 2/2 | after-3-bar-move base 50/47% -> TOO RARE
+  DD           reversal    n    23/   17 | hit  43.5/ 23.5% vs base 40.0/36.2% (z  +0.3/ -1.1) | years 2/5 | after-3-bar-move base 58/55% -> TOO RARE
+  TS_T         reversal    n     0/    0 | hit   nan/  nan% vs base 58.6/53.8% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 66/59% -> TOO RARE
+  TS_B         reversal    n     0/    0 | hit   nan/  nan% vs base 57.6/52.7% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  seq SV       reversal    n     0/    2 | hit   nan/100.0% vs base 57.6/52.7% (z  +nan/ +1.3) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  seq TV       reversal    n     0/    0 | hit   nan/  nan% vs base 58.6/53.8% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 66/59% -> TOO RARE
+  seq ST       direction   n    38/   28 | hit  47.4/ 57.1% vs base 58.2/54.5% (z  -1.3/ +0.3) | years 4/7 -> TOO RARE
+  seq STx      direction   n    23/   16 | hit  34.8/ 62.5% vs base 35.9/40.2% (z  -0.1/ +1.8) | years 3/5 -> TOO RARE
+  seq DT       direction   n    11/   14 | hit  45.5/ 50.0% vs base 35.9/40.2% (z  +0.7/ +0.7) | years 2/2 -> TOO RARE
+  seq DTx      direction   n     7/    9 | hit  42.9/ 44.4% vs base 58.2/54.5% (z  -0.8/ -0.6) | years 0/1 -> TOO RARE
+  seq WV-      direction   n    44/   47 | hit  43.2/ 36.2% vs base 35.9/40.2% (z  +1.0/ -0.6) | years 4/8 -> FAIL
+  seq WV+      direction   n    19/   22 | hit  63.2/ 45.5% vs base 58.2/54.5% (z  +0.4/ -0.8) | years 2/4 -> TOO RARE
+  seq SOT-h    direction   n    22/   12 | hit  36.4/ 66.7% vs base 35.9/40.2% (z  +0.0/ +1.9) | years 2/3 -> TOO RARE
+  seq SOT-l    direction   n    13/   18 | hit  38.5/ 33.3% vs base 35.9/40.2% (z  +0.2/ -0.6) | years 1/3 -> TOO RARE
+  seq SOT+h    direction   n     5/    6 | hit  60.0/ 66.7% vs base 58.2/54.5% (z  +0.1/ +0.6) | years 0/0 -> TOO RARE
+  seq SOT+l    direction   n     4/    9 | hit  75.0/ 55.6% vs base 58.2/54.5% (z  +0.7/ +0.1) | years 0/0 -> TOO RARE
+  crabel NR4   expansion   n   508/  531 | hit  56.9/ 52.5% vs base 49.4/48.6% (z  +3.0/ +1.6) | years 7/8 -> FAIL
+  crabel NR7   expansion   n   286/  303 | hit  51.0/ 47.5% vs base 49.4/48.6% (z  +0.5/ -0.4) | years 5/8 -> FAIL
+  crabel ID    expansion   n   332/  258 | hit  59.0/ 58.1% vs base 49.4/48.6% (z  +3.2/ +2.9) | years 7/8 -> PASS
+  crabel IDNR4 expansion   n   176/  153 | hit  58.0/ 55.6% vs base 49.4/48.6% (z  +2.2/ +1.6) | years 7/8 -> FAIL
+  crabel 2NR   expansion   n   139/  137 | hit  36.7/ 46.7% vs base 49.4/48.6% (z  -2.9/ -0.4) | years 4/8 -> FAIL
+  crabel 3NR   expansion   n   146/  128 | hit  38.4/ 52.3% vs base 49.4/48.6% (z  -2.6/ +0.8) | years 4/8 -> FAIL
+  crabel 4NR   expansion   n   116/  111 | hit  43.1/ 39.6% vs base 49.4/48.6% (z  -1.3/ -1.8) | years 1/8 -> FAIL
+  crabel 8NR   expansion   n   130/  119 | hit  43.8/ 41.2% vs base 49.4/48.6% (z  -1.2/ -1.6) | years 2/8 -> FAIL
+  crabel WS4   contraction n   482/  473 | hit  52.1/ 50.7% vs base 50.5/51.4% (z  +0.6/ -0.2) | years 4/8 -> FAIL
+  crabel WS7   contraction n   275/  279 | hit  44.7/ 44.4% vs base 50.5/51.4% (z  -1.8/ -2.2) | years 1/8 -> FAIL
+== daily
+  HAM          reversal    n     6/    4 | hit  16.7/ 50.0% vs base 38.2/36.0% (z  -1.1/ +0.6) | years 0/0 | after-3-bar-move base 59/54% -> TOO RARE
+  HM           reversal    n    11/   13 | hit  36.4/ 30.8% vs base 35.9/34.1% (z  +0.0/ -0.3) | years 2/3 | after-3-bar-move base 47/43% -> TOO RARE
+  HM+          reversal    n     2/    6 | hit   0.0/ 66.7% vs base 44.5/42.5% (z  -1.3/ +1.2) | years 0/0 | after-3-bar-move base 55/50% -> TOO RARE
+  BE           reversal    n     4/    7 | hit  50.0/ 85.7% vs base 47.2/44.4% (z  +0.1/ +2.2) | years 0/0 | after-3-bar-move base 71/65% -> TOO RARE
+  SE           reversal    n    23/   29 | hit  43.5/ 37.9% vs base 44.5/42.5% (z  -0.1/ -0.5) | years 3/7 | after-3-bar-move base 55/50% -> TOO RARE
+  DCC          reversal    n     1/    3 | hit   0.0/ 33.3% vs base 44.5/42.5% (z  -0.9/ -0.3) | years 0/0 | after-3-bar-move base 55/50% -> TOO RARE
+  PRC          reversal    n     8/    2 | hit  75.0/100.0% vs base 47.2/44.4% (z  +1.6/ +1.6) | years 0/0 | after-3-bar-move base 71/65% -> TOO RARE
+  MS           reversal    n     0/    2 | hit   nan/100.0% vs base 55.7/52.5% (z  +nan/ +1.3) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  ES           reversal    n     2/    2 | hit  50.0/100.0% vs base 52.4/50.2% (z  -0.1/ +1.4) | years 0/0 | after-3-bar-move base 59/53% -> TOO RARE
+  DJS_T        reversal    n    14/   13 | hit  57.1/ 46.2% vs base 44.5/42.5% (z  +0.9/ +0.3) | years 1/1 | after-3-bar-move base 55/50% -> TOO RARE
+  DJS_B        reversal    n     3/    5 | hit  66.7/ 60.0% vs base 47.2/44.4% (z  +0.7/ +0.7) | years 0/0 | after-3-bar-move base 71/65% -> TOO RARE
+  SS           reversal    n     1/    6 | hit 100.0/ 16.7% vs base 35.9/34.1% (z  +1.3/ -0.9) | years 0/0 | after-3-bar-move base 47/43% -> TOO RARE
+  IH           reversal    n     8/    2 | hit  62.5/ 50.0% vs base 38.2/36.0% (z  +1.4/ +0.4) | years 0/0 | after-3-bar-move base 59/54% -> TOO RARE
+  IH+          reversal    n     3/    2 | hit  33.3/ 50.0% vs base 47.2/44.4% (z  -0.5/ +0.2) | years 0/0 | after-3-bar-move base 71/65% -> TOO RARE
+  HAR_B        reversal    n     5/    3 | hit  60.0/100.0% vs base 47.2/44.4% (z  +0.6/ +1.9) | years 0/0 | after-3-bar-move base 71/65% -> TOO RARE
+  HAR_S        reversal    n     4/    7 | hit  50.0/ 28.6% vs base 44.5/42.5% (z  +0.2/ -0.7) | years 0/0 | after-3-bar-move base 55/50% -> TOO RARE
+  HX_B         reversal    n     8/    2 | hit  75.0/100.0% vs base 47.2/44.4% (z  +1.6/ +1.6) | years 0/0 | after-3-bar-move base 71/65% -> TOO RARE
+  HX_S         reversal    n    10/   14 | hit  50.0/ 42.9% vs base 44.5/42.5% (z  +0.3/ +0.0) | years 0/2 | after-3-bar-move base 55/50% -> TOO RARE
+  TWT          reversal    n   120/   88 | hit  48.3/ 39.8% vs base 44.5/42.5% (z  +0.8/ -0.5) | years 4/8 | after-3-bar-move base 55/50% -> FAIL
+  TWB          reversal    n    29/   35 | hit  37.9/ 31.4% vs base 47.2/44.4% (z  -1.0/ -1.5) | years 1/7 | after-3-bar-move base 71/65% -> TOO RARE
+  BH_B         reversal    n    15/   24 | hit  13.3/ 16.7% vs base 38.2/36.0% (z  -2.0/ -2.0) | years 0/6 | after-3-bar-move base 59/54% -> TOO RARE
+  BH_S         reversal    n    21/   25 | hit  14.3/ 24.0% vs base 35.9/34.1% (z  -2.1/ -1.1) | years 0/5 | after-3-bar-move base 47/43% -> TOO RARE
+  UG2C         reversal    n     1/    2 | hit 100.0/ 50.0% vs base 52.4/50.2% (z  +1.0/ -0.0) | years 0/0 | after-3-bar-move base 59/53% -> TOO RARE
+  3BC          reversal    n     0/    0 | hit   nan/  nan% vs base 52.4/50.2% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 59/53% -> TOO RARE
+  3WS          reversal    n     0/    0 | hit   nan/  nan% vs base 55.7/52.5% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  CA_B         reversal    n     2/    5 | hit 100.0/ 60.0% vs base 47.2/44.4% (z  +1.5/ +0.7) | years 1/1 | after-3-bar-move base 71/65% -> TOO RARE
+  CA_S         reversal    n    14/   11 | hit  50.0/ 45.5% vs base 44.5/42.5% (z  +0.4/ +0.2) | years 1/2 | after-3-bar-move base 55/50% -> TOO RARE
+  RW           direction   n   116/   89 | hit  63.8/ 64.0% vs base 61.4/57.5% (z  +0.5/ +1.2) | years 4/8 -> FAIL
+  FW           direction   n    41/   55 | hit  39.0/ 50.9% vs base 32.6/40.2% (z  +0.9/ +1.6) | years 5/8 -> FAIL
+  R3M          direction   n     0/    0 | hit   nan/  nan% vs base 61.4/57.5% (z  +nan/ +nan) | years 0/0 -> TOO RARE
+  F3M          direction   n     1/    0 | hit 100.0/  nan% vs base 32.6/40.2% (z  +1.4/ +nan) | years 0/0 -> TOO RARE
+  SL_B         direction   n    21/   31 | hit  66.7/ 67.7% vs base 61.4/57.5% (z  +0.5/ +1.1) | years 5/6 -> TOO RARE
+  SL_S         direction   n     6/    7 | hit  66.7/ 42.9% vs base 32.6/40.2% (z  +1.8/ +0.1) | years 0/0 -> TOO RARE
+  DJ_N         reversal    n   118/  109 | hit  39.0/ 26.6% vs base 35.9/34.1% (z  +0.7/ -1.6) | years 4/8 | after-3-bar-move base 47/43% -> FAIL
+  DJ_S         reversal    n    51/   33 | hit  39.2/ 42.4% vs base 38.2/36.0% (z  +0.1/ +0.8) | years 4/8 | after-3-bar-move base 59/54% -> FAIL
+  GD           reversal    n     6/    7 | hit  33.3/ 28.6% vs base 35.9/34.1% (z  -0.1/ -0.3) | years 0/0 | after-3-bar-move base 47/43% -> TOO RARE
+  DD           reversal    n    10/    9 | hit  30.0/ 22.2% vs base 38.2/36.0% (z  -0.5/ -0.9) | years 1/2 | after-3-bar-move base 59/54% -> TOO RARE
+  TS_T         reversal    n     1/    1 | hit   0.0/  0.0% vs base 52.4/50.2% (z  -1.0/ -1.0) | years 0/0 | after-3-bar-move base 59/53% -> TOO RARE
+  TS_B         reversal    n     0/    0 | hit   nan/  nan% vs base 55.7/52.5% (z  +nan/ +nan) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  seq SV       reversal    n     1/    0 | hit 100.0/  nan% vs base 55.7/52.5% (z  +0.9/ +nan) | years 0/0 | after-3-bar-move base 76/68% -> TOO RARE
+  seq TV       reversal    n     1/    0 | hit 100.0/  nan% vs base 52.4/50.2% (z  +1.0/ +nan) | years 0/0 | after-3-bar-move base 59/53% -> TOO RARE
+  seq ST       direction   n    15/   15 | hit  80.0/ 66.7% vs base 61.4/57.5% (z  +1.5/ +0.7) | years 1/2 -> TOO RARE
+  seq STx      direction   n    11/   11 | hit  18.2/ 45.5% vs base 32.6/40.2% (z  -1.0/ +0.4) | years 1/1 -> TOO RARE
+  seq DT       direction   n     4/    4 | hit  50.0/ 25.0% vs base 32.6/40.2% (z  +0.7/ -0.6) | years 0/0 -> TOO RARE
+  seq DTx      direction   n     2/    3 | hit  50.0/100.0% vs base 61.4/57.5% (z  -0.3/ +1.5) | years 0/0 -> TOO RARE
+  seq WV-      direction   n    20/   24 | hit  20.0/ 37.5% vs base 32.6/40.2% (z  -1.2/ -0.3) | years 3/7 -> TOO RARE
+  seq WV+      direction   n     7/   10 | hit  71.4/ 70.0% vs base 61.4/57.5% (z  +0.5/ +0.8) | years 0/0 -> TOO RARE
+  seq SOT-h    direction   n    11/   10 | hit  45.5/ 30.0% vs base 32.6/40.2% (z  +0.9/ -0.7) | years 0/0 -> TOO RARE
+  seq SOT-l    direction   n     9/    5 | hit  11.1/ 40.0% vs base 32.6/40.2% (z  -1.4/ -0.0) | years 0/0 -> TOO RARE
+  seq SOT+h    direction   n     1/    3 | hit 100.0/100.0% vs base 61.4/57.5% (z  +0.8/ +1.5) | years 0/0 -> TOO RARE
+  seq SOT+l    direction   n     2/    4 | hit 100.0/ 50.0% vs base 61.4/57.5% (z  +1.1/ -0.3) | years 0/0 -> TOO RARE
+  crabel NR4   expansion   n   262/  265 | hit  39.7/ 40.8% vs base 47.9/49.0% (z  -2.4/ -2.4) | years 1/8 -> FAIL
+  crabel NR7   expansion   n   153/  155 | hit  34.0/ 39.4% vs base 47.9/49.0% (z  -3.2/ -2.2) | years 0/8 -> FAIL
+  crabel ID    expansion   n   118/   82 | hit  49.2/ 41.5% vs base 47.9/49.0% (z  +0.3/ -1.3) | years 3/8 -> FAIL
+  crabel IDNR4 expansion   n    71/   49 | hit  46.5/ 34.7% vs base 47.9/49.0% (z  -0.2/ -2.0) | years 1/8 -> FAIL
+  crabel 2NR   expansion   n    65/   70 | hit  32.3/ 31.4% vs base 47.9/49.0% (z  -2.4/ -2.8) | years 1/8 -> FAIL
+  crabel 3NR   expansion   n    70/   68 | hit  28.6/ 32.4% vs base 47.9/49.0% (z  -3.1/ -2.7) | years 0/8 -> FAIL
+  crabel 4NR   expansion   n    54/   68 | hit  27.8/ 30.9% vs base 47.9/49.0% (z  -2.9/ -2.9) | years 1/8 -> FAIL
+  crabel 8NR   expansion   n    57/   48 | hit  38.6/ 41.7% vs base 47.9/49.0% (z  -1.4/ -1.0) | years 3/8 -> FAIL
+  crabel WS4   contraction n   251/  253 | hit  45.8/ 41.9% vs base 52.1/51.0% (z  -1.8/ -2.6) | years 1/8 -> FAIL
+  crabel WS7   contraction n   153/  146 | hit  37.3/ 32.9% vs base 52.1/51.0% (z  -3.4/ -4.1) | years 0/8 -> FAIL

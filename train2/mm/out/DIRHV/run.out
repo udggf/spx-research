@@ -1,0 +1,7 @@
+decision rows 120,214 on 1997 days (3s)
+inputs 938 (926 matrix + 12 flow) (24s)
+rows by condition: HV high-VIX third: fit 20,106 / read 20,945, ND new 1-hour downturn: fit 14,344 / read 12,900
+HV high-VIX third        15m       M1: fitted on the condition AUC 0.5139 [0.503, 0.5262] by year {'2020': 0.5174, '2021': 0.5106, '2022': 0.5135, '2023': 0.5196} | fitted on all rows 0.5113 | n 20,945 up 51.7% (74s)
+ND new 1-hour downturn   15m       M1: fitted on the condition AUC 0.5013 [0.4871, 0.5147] by year {'2020': 0.5236, '2021': 0.5156, '2022': 0.4742, '2023': 0.4961} | fitted on all rows 0.5047 | n 12,900 up 51.6% (99s)
+HV high-VIX third        15m       M2: fitted on the condition AUC 0.5097 [0.4999, 0.5206] by year {'2020': 0.5274, '2021': 0.5014, '2022': 0.4975, '2023': 0.4894} | fitted on all rows 0.5097 | n 20,945 up 51.7% (150s)
+ND new 1-hour downturn   15m       M2: fitted on the condition AUC 0.5022 [0.4885, 0.5169] by year {'2020': 0.5246, '2021': 0.5174, '2022': 0.4875, '2023': 0.4927} | fitted on all rows 0.5068 | n 12,900 up 51.6% (166s)

@@ -1,0 +1,21 @@
+LAYER 7 EXECUTION - IDENTIFICATION
+
+== S1 owner's rule: 829 signals
+   L7-1(a) limit at the signal close fills (1-cent trade-through): within 5 min 97%, within 15 min 98%
+   L7-1(b) adverse selection, 5-min fills: 2016-19: filled losers 51.2% vs all 51.0% (z +0.0); filled true reversals 55% vs all 55%; unfilled losers 47% | 2020-23: filled losers 51.5% vs all 50.6% (z +0.3); filled true reversals 55% vs all 55%; unfilled losers 0% | years 7/8 -> FAIL (no clear adverse selection)
+   L7-1(b) adverse selection, 15-min fills: 2016-19: filled losers 51.5% vs all 51.0% (z +0.2); filled true reversals 54% vs all 55%; unfilled losers 30% | 2020-23: filled losers 51.2% vs all 50.6% (z +0.2); filled true reversals 55% vs all 55%; unfilled losers 0% | years 5/8 -> FAIL (no clear adverse selection)
+   L7-2 one-minute delay 2016-19: next open vs signal close, in the trade's direction: mean -0.04 bp, median +0.00 bp (positive = price moved away before the fill)
+   L7-2 one-minute delay 2020-23: next open vs signal close, in the trade's direction: mean -0.06 bp, median +0.00 bp (positive = price moved away before the fill)
+
+== S2 pooled passing reversals: 4935 signals
+   L7-1(a) limit at the signal close fills (1-cent trade-through): within 5 min 95%, within 15 min 97%
+   L7-1(b) adverse selection, 5-min fills: 2016-19: filled losers 52.9% vs all 51.8% (z +0.7); filled true reversals 32% vs all 32%; unfilled losers 38% | 2020-23: filled losers 51.6% vs all 51.1% (z +0.4); filled true reversals 32% vs all 32%; unfilled losers 38% | years 7/8 -> FAIL (no clear adverse selection)
+   L7-1(b) adverse selection, 15-min fills: 2016-19: filled losers 52.9% vs all 51.8% (z +0.7); filled true reversals 32% vs all 32%; unfilled losers 28% | 2020-23: filled losers 51.6% vs all 51.1% (z +0.4); filled true reversals 32% vs all 32%; unfilled losers 27% | years 7/8 -> FAIL (no clear adverse selection)
+   L7-2 one-minute delay 2016-19: next open vs signal close, in the trade's direction: mean -0.01 bp, median +0.00 bp (positive = price moved away before the fill)
+   L7-2 one-minute delay 2020-23: next open vs signal close, in the trade's direction: mean -0.01 bp, median +0.00 bp (positive = price moved away before the fill)
+
+== L7-3 owner's real option execution (IBKR record, aggregates only)
+   SPX: LMT 933 fills (98%), commission 1.35 USD/contract, order->fill median 3s (75th pct 21s, n 933) | MKT 10 fills (1%), commission 1.44 USD/contract, order->fill median 0s (75th pct 1s, n 10)
+   K200: LMT 1136 fills (99%), commission 2114.46 KRW/contract, order->fill median 1s (75th pct 5s, n 1136) | MKT 6 fills (1%), commission 9832.50 KRW/contract, order->fill median 20s (75th pct 40s, n 6)
+   N225M: LMT 154 fills (100%), commission 20.00 JPY/contract, order->fill median 1s (75th pct 18s, n 154)
+   SPY: LMT 35 fills (95%), commission 0.55 USD/contract, order->fill median 2s (75th pct 24s, n 35)

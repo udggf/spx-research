@@ -1,0 +1,12 @@
+loaded 962 days in 0s
+indicators ready 0s
+MULTI-TIMEFRAME CONFLUENCE, SPY 0 DTE, 2022-01-03 .. 2025-10-31, per contract after the $2 spread charge
+  raw 15-min reversal signals 10:00-15:00: 238
+  V1 hold 60: trades   19 (puts 9, calls 10) | per trade $-13.16 | win  26% | 2022-23 $-14.20 (8) | 2024-25 $-12.41 (11) | total $   -250 | t -1.00 FAIL
+  V2 hold 60: trades    1 (puts 0, calls 1) | per trade $151.68 | win 100% | 2022-23 $   nan (0) | 2024-25 $151.68 (1) | total $    152 | t +1.00 FAIL
+  V3 hold 60: trades    6 (puts 4, calls 2) | per trade $-30.15 | win   0% | 2022-23 $-38.82 (2) | 2024-25 $-25.82 (4) | total $   -181 | t -2.35 FAIL
+  V4 hold 60: no trades
+  V1 hold 20: trades   19 (puts 9, calls 10) | per trade $-19.11 | win  21% | 2022-23 $-21.07 (8) | 2024-25 $-17.68 (11) | total $   -363 | t -2.00 (beside)
+  V2 hold 20: trades    1 (puts 0, calls 1) | per trade $ 88.68 | win 100% | 2022-23 $   nan (0) | 2024-25 $ 88.68 (1) | total $     89 | t +1.00 (beside)
+  V3 hold 20: trades    6 (puts 4, calls 2) | per trade $-25.32 | win   0% | 2022-23 $-38.32 (2) | 2024-25 $-18.82 (4) | total $   -152 | t -2.21 (beside)
+  V4 hold 20: no trades

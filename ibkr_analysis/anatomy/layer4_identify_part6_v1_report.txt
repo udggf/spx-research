@@ -1,0 +1,60 @@
+LAYER 4 IDENTIFICATION PART 6 - CARVER EWMAC FORECASTS (vs every bar; z >= 2 both halves)
+
+daily EWMAC 2:8 reaches +10 -> trend up          n 44/57 | hit 70.5/57.9% vs every bar 62.0/57.5% (z +1.1/+0.1) | years 5/7 | [info] f same sign 66/59% -> FAIL
+daily EWMAC 2:8 reaches -10 -> trend down        n 21/46 | hit 47.6/58.7% vs every bar 34.4/40.2% (z +1.3/+2.5) | years 6/7 | [info] f same sign 43/44% -> TOO RARE
+daily EWMAC 4:16 reaches +10 -> trend up         n 27/28 | hit 66.7/50.0% vs every bar 62.0/57.5% (z +0.5/-0.8) | years 2/6 | [info] f same sign 65/59% -> TOO RARE
+daily EWMAC 4:16 reaches -10 -> trend down       n 12/24 | hit 33.3/50.0% vs every bar 34.4/40.2% (z -0.1/+1.0) | years 1/3 | [info] f same sign 41/44% -> TOO RARE
+daily EWMAC 8:32 reaches +10 -> trend up         n 15/18 | hit 66.7/66.7% vs every bar 62.0/57.5% (z +0.4/+0.8) | years 2/4 | [info] f same sign 61/58% -> TOO RARE
+daily EWMAC 8:32 reaches -10 -> trend down       n 4/12 | hit 50.0/50.0% vs every bar 34.4/40.2% (z +0.7/+0.7) | years 0/1 | [info] f same sign 33/42% -> TOO RARE
+daily EWMAC 16:64 reaches +10 -> trend up        n 10/7 | hit 70.0/85.7% vs every bar 62.0/57.5% (z +0.5/+1.5) | years 1/1 | [info] f same sign 62/57% -> TOO RARE
+daily EWMAC 16:64 reaches -10 -> trend down      n 1/7 | hit 100.0/28.6% vs every bar 34.4/40.2% (z +1.4/-0.6) | years 0/0 | [info] f same sign 33/40% -> TOO RARE
+daily EWMAC 32:128 reaches +10 -> trend up       n 7/8 | hit 85.7/62.5% vs every bar 62.0/57.5% (z +1.3/+0.3) | years 0/0 | [info] f same sign 61/57% -> TOO RARE
+daily EWMAC 32:128 reaches -10 -> trend down     n 0/3 | hit nan/0.0% vs every bar 34.4/40.2% (z +nan/-1.4) | years 0/0 | [info] f same sign 32/39% -> TOO RARE
+daily EWMAC 64:256 reaches +10 -> trend up       n 7/4 | hit 42.9/75.0% vs every bar 62.0/57.5% (z -1.0/+0.7) | years 0/0 | [info] f same sign 60/57% -> TOO RARE
+daily EWMAC 64:256 reaches -10 -> trend down     n 0/0 | hit nan/nan% vs every bar 34.4/40.2% (z +nan/+nan) | years 0/0 | [info] f same sign 13/37% -> TOO RARE
+daily EWMAC combined reaches +10 -> trend up     n 18/24 | hit 72.2/58.3% vs every bar 62.0/57.5% (z +0.9/+0.1) | years 3/5 | [info] f same sign 62/57% -> TOO RARE
+daily EWMAC combined reaches -10 -> trend down   n 3/13 | hit 33.3/53.8% vs every bar 34.4/40.2% (z -0.0/+1.0) | years 0/1 | [info] f same sign 34/40% -> TOO RARE
+4h EWMAC 2:8 reaches +10 -> trend up             n 92/95 | hit 66.3/68.4% vs every bar 58.0/54.5% (z +1.6/+2.7) | years 7/8 | [info] f same sign 60/58% -> FAIL
+4h EWMAC 2:8 reaches -10 -> trend down           n 62/84 | hit 41.9/61.9% vs every bar 35.9/40.2% (z +1.0/+4.0) | years 6/8 | [info] f same sign 40/48% -> FAIL
+4h EWMAC 4:16 reaches +10 -> trend up            n 50/60 | hit 60.0/58.3% vs every bar 58.0/54.5% (z +0.3/+0.6) | years 3/7 | [info] f same sign 59/57% -> FAIL
+4h EWMAC 4:16 reaches -10 -> trend down          n 26/45 | hit 42.3/42.2% vs every bar 35.9/40.2% (z +0.7/+0.3) | years 4/7 | [info] f same sign 41/47% -> TOO RARE
+4h EWMAC 8:32 reaches +10 -> trend up            n 35/28 | hit 68.6/53.6% vs every bar 58.0/54.5% (z +1.3/-0.1) | years 4/7 | [info] f same sign 60/57% -> TOO RARE
+4h EWMAC 8:32 reaches -10 -> trend down          n 11/22 | hit 54.5/50.0% vs every bar 35.9/40.2% (z +1.3/+0.9) | years 3/3 | [info] f same sign 42/47% -> TOO RARE
+4h EWMAC 16:64 reaches +10 -> trend up           n 21/18 | hit 61.9/72.2% vs every bar 58.0/54.5% (z +0.4/+1.5) | years 3/4 | [info] f same sign 59/55% -> TOO RARE
+4h EWMAC 16:64 reaches -10 -> trend down         n 6/15 | hit 33.3/40.0% vs every bar 35.9/40.2% (z -0.1/-0.0) | years 1/2 | [info] f same sign 38/44% -> TOO RARE
+4h EWMAC 32:128 reaches +10 -> trend up          n 13/15 | hit 53.8/60.0% vs every bar 58.0/54.5% (z -0.3/+0.4) | years 1/1 | [info] f same sign 58/55% -> TOO RARE
+4h EWMAC 32:128 reaches -10 -> trend down        n 2/9 | hit 100.0/55.6% vs every bar 35.9/40.2% (z +1.9/+0.9) | years 1/1 | [info] f same sign 39/41% -> TOO RARE
+4h EWMAC 64:256 reaches +10 -> trend up          n 10/14 | hit 70.0/50.0% vs every bar 58.0/54.5% (z +0.8/-0.3) | years 0/2 | [info] f same sign 57/55% -> TOO RARE
+4h EWMAC 64:256 reaches -10 -> trend down        n 0/4 | hit nan/25.0% vs every bar 35.9/40.2% (z +nan/-0.6) | years 0/0 | [info] f same sign 35/41% -> TOO RARE
+4h EWMAC combined reaches +10 -> trend up        n 43/47 | hit 65.1/57.4% vs every bar 58.0/54.5% (z +0.9/+0.4) | years 4/7 | [info] f same sign 59/55% -> FAIL
+4h EWMAC combined reaches -10 -> trend down      n 8/29 | hit 62.5/62.1% vs every bar 35.9/40.2% (z +1.6/+2.4) | years 3/3 | [info] f same sign 40/44% -> TOO RARE
+1h EWMAC 2:8 reaches +10 -> trend up             n 296/333 | hit 53.4/56.8% vs every bar 51.2/50.6% (z +0.7/+2.2) | years 7/8 | [info] f same sign 51/52% -> FAIL
+1h EWMAC 2:8 reaches -10 -> trend down           n 240/282 | hit 44.2/56.0% vs every bar 39.7/42.0% (z +1.4/+4.7) | years 7/8 | [info] f same sign 40/46% -> FAIL
+1h EWMAC 4:16 reaches +10 -> trend up            n 161/186 | hit 56.5/52.2% vs every bar 51.2/50.6% (z +1.3/+0.4) | years 5/8 | [info] f same sign 50/51% -> FAIL
+1h EWMAC 4:16 reaches -10 -> trend down          n 122/141 | hit 48.4/51.8% vs every bar 39.7/42.0% (z +1.9/+2.3) | years 5/8 | [info] f same sign 39/44% -> FAIL
+1h EWMAC 8:32 reaches +10 -> trend up            n 107/110 | hit 57.9/53.6% vs every bar 51.2/50.6% (z +1.4/+0.6) | years 5/8 | [info] f same sign 50/51% -> FAIL
+1h EWMAC 8:32 reaches -10 -> trend down          n 57/88 | hit 42.1/50.0% vs every bar 39.7/42.0% (z +0.4/+1.5) | years 6/8 | [info] f same sign 40/45% -> FAIL
+1h EWMAC 16:64 reaches +10 -> trend up           n 66/77 | hit 53.0/59.7% vs every bar 51.2/50.6% (z +0.3/+1.6) | years 4/8 | [info] f same sign 51/51% -> FAIL
+1h EWMAC 16:64 reaches -10 -> trend down         n 33/48 | hit 30.3/50.0% vs every bar 39.7/42.0% (z -1.1/+1.1) | years 4/8 | [info] f same sign 41/44% -> FAIL
+1h EWMAC 32:128 reaches +10 -> trend up          n 50/57 | hit 54.0/57.9% vs every bar 51.2/50.6% (z +0.4/+1.1) | years 4/8 | [info] f same sign 51/52% -> FAIL
+1h EWMAC 32:128 reaches -10 -> trend down        n 17/27 | hit 70.6/55.6% vs every bar 39.7/42.0% (z +2.6/+1.4) | years 4/4 | [info] f same sign 42/46% -> TOO RARE
+1h EWMAC 64:256 reaches +10 -> trend up          n 49/46 | hit 57.1/41.3% vs every bar 51.2/50.6% (z +0.8/-1.3) | years 4/8 | [info] f same sign 52/51% -> FAIL
+1h EWMAC 64:256 reaches -10 -> trend down        n 8/19 | hit 50.0/42.1% vs every bar 39.7/42.0% (z +0.6/+0.0) | years 1/2 | [info] f same sign 42/45% -> TOO RARE
+1h EWMAC combined reaches +10 -> trend up        n 158/154 | hit 53.8/58.4% vs every bar 51.2/50.6% (z +0.6/+1.9) | years 6/8 | [info] f same sign 51/52% -> FAIL
+1h EWMAC combined reaches -10 -> trend down      n 56/95 | hit 51.8/49.5% vs every bar 39.7/42.0% (z +1.8/+1.5) | years 7/8 | [info] f same sign 41/47% -> FAIL
+15m EWMAC 2:8 reaches +10 -> trend up            n 992/995 | hit 53.7/54.8% vs every bar 46.9/47.2% (z +4.3/+4.7) | years 8/8 | [info] f same sign 49/50% -> PASS
+15m EWMAC 2:8 reaches -10 -> trend down          n 926/984 | hit 49.7/51.3% vs every bar 40.4/40.0% (z +5.6/+7.1) | years 8/8 | [info] f same sign 44/45% -> PASS
+15m EWMAC 4:16 reaches +10 -> trend up           n 570/590 | hit 56.7/56.9% vs every bar 46.9/47.2% (z +4.6/+4.7) | years 8/8 | [info] f same sign 47/49% -> PASS
+15m EWMAC 4:16 reaches -10 -> trend down         n 489/489 | hit 45.6/55.4% vs every bar 40.4/40.0% (z +2.3/+6.9) | years 7/8 | [info] f same sign 43/43% -> PASS
+15m EWMAC 8:32 reaches +10 -> trend up           n 336/344 | hit 49.7/54.1% vs every bar 46.9/47.2% (z +1.0/+2.5) | years 6/8 | [info] f same sign 47/48% -> FAIL
+15m EWMAC 8:32 reaches -10 -> trend down         n 229/277 | hit 48.9/53.8% vs every bar 40.4/40.0% (z +2.6/+4.6) | years 7/8 | [info] f same sign 41/43% -> PASS
+15m EWMAC 16:64 reaches +10 -> trend up          n 205/213 | hit 53.7/51.2% vs every bar 46.9/47.2% (z +1.9/+1.2) | years 7/8 | [info] f same sign 46/47% -> FAIL
+15m EWMAC 16:64 reaches -10 -> trend down        n 128/164 | hit 42.2/48.8% vs every bar 40.4/40.0% (z +0.4/+2.3) | years 5/8 | [info] f same sign 40/42% -> FAIL
+15m EWMAC 32:128 reaches +10 -> trend up         n 172/161 | hit 51.2/46.6% vs every bar 46.9/47.2% (z +1.1/-0.1) | years 4/8 | [info] f same sign 47/48% -> FAIL
+15m EWMAC 32:128 reaches -10 -> trend down       n 77/123 | hit 39.0/53.7% vs every bar 40.4/40.0% (z -0.3/+3.1) | years 6/8 | [info] f same sign 41/42% -> FAIL
+15m EWMAC 64:256 reaches +10 -> trend up         n 124/148 | hit 53.2/52.7% vs every bar 46.9/47.2% (z +1.4/+1.3) | years 5/8 | [info] f same sign 46/48% -> FAIL
+15m EWMAC 64:256 reaches -10 -> trend down       n 65/80 | hit 52.3/45.0% vs every bar 40.4/40.0% (z +1.9/+0.9) | years 5/8 | [info] f same sign 41/42% -> FAIL
+15m EWMAC combined reaches +10 -> trend up       n 490/533 | hit 53.7/52.0% vs every bar 46.9/47.2% (z +3.0/+2.2) | years 8/8 | [info] f same sign 46/49% -> PASS
+15m EWMAC combined reaches -10 -> trend down     n 272/360 | hit 53.3/54.4% vs every bar 40.4/40.0% (z +4.3/+5.5) | years 8/8 | [info] f same sign 42/45% -> PASS
+
+TOTAL: 7 PASS, 24 FAIL, 25 TOO RARE (56 items)

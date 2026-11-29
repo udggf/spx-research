@@ -1,0 +1,25 @@
+examples 470 | inputs 226
+TEST A held-out agreement (bar 68.8%):
+   v1                         all 63.8% | desk 58.2%
+   reader only                all 61.9% | desk 59.2%
+   v1+rules+reader            all 62.1% | desk 60.2%
+   v1+rules+reader (L2 0.2)   all 64.3% | desk 57.1%
+   reader inputs that differ most between his buys and sells (standardised difference, + = higher on buys):
+      1m_body_now            +0.60   buys +0.17 | sells -0.17
+      1m_bp_now              +0.38   buys +0.11 | sells -0.17
+      4h_upvol20             -0.36   buys +0.50 | sells +0.54
+      15m_vs_sma50           -0.29   buys -0.54 | sells +0.84
+      4h_body_now            +0.28   buys +0.06 | sells -0.10
+      15m_lost_mid           +0.26   buys +0.27 | sells +0.16
+      D_lost_mid             +0.26   buys +0.30 | sells +0.19
+      D_bp_now               -0.26   buys +0.04 | sells +0.21
+      4h_bp_1ago             -0.26   buys +0.03 | sells +0.20
+      D_body_now             +0.25   buys +0.04 | sells -0.09
+
+TEST B: 96 full-screen moments, mix buy/hold/sell [40, 24, 32] (bar kappa +0.338)
+   v1+rules                   exact 53.1% | kappa +0.249 (90% +0.14..+0.36) | bot calls [54, 5, 37]
+   v1+rules+reader            exact 46.9% | kappa +0.148 (90% +0.03..+0.27) | bot calls [58, 8, 30]
+   v1+rules+reader (L2 0.2)   exact 43.8% | kappa +0.115 (90% -0.01..+0.23) | bot calls [49, 13, 34]
+   reader only                exact 43.8% | kappa +0.099 (90% -0.02..+0.22) | bot calls [56, 7, 33]
+
+TEST C reader bot: 82 priced calls, fixed 60: -1.1% a trade | random direction 95th pct +8.4% | beats 66% of random

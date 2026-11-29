@@ -1,0 +1,46 @@
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:32:23 2025-11-03 saved 68864 rows (13104 open-interest rows, 728 contracts); ledger $0.0452
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:32:50 2025-11-04 saved 74496 rows (14112 open-interest rows, 792 contracts); ledger $0.0940
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:33:00 2025-11-05 saved 72084 rows (13932 open-interest rows, 774 contracts); ledger $0.1413
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:33:07 2025-11-06 saved 73120 rows (14040 open-interest rows, 780 contracts); ledger $0.1892
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:33:44 2025-11-07 saved 69784 rows (12888 open-interest rows, 716 contracts); ledger $0.2350
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:33:59 2025-11-10 saved 75684 rows (14724 open-interest rows, 818 contracts); ledger $0.2846
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:34:53 2025-11-11 saved 74680 rows (14688 open-interest rows, 816 contracts); ledger $0.3335
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:35:02 2025-11-12 saved 74872 rows (14904 open-interest rows, 828 contracts); ledger $0.3826
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:35:18 2025-11-13 saved 74016 rows (14616 open-interest rows, 812 contracts); ledger $0.4312
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:36:37 2025-11-14 saved 76240 rows (14184 open-interest rows, 788 contracts); ledger $0.4811
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 08:38:45 2025-11-17 saved 73676 rows (13788 open-interest rows, 766 contracts); ledger $0.5294
+2026-11-26 08:40:28 2025-11-18 paid request FAILED (504 The remote gateway timed out.): STOP
+2026-11-26 08:40:28 ledger total $0.5786 of $13.0

@@ -1,0 +1,35 @@
+CONDITION MAP v1 - PHASE A (REVISION 1: daily level set; only range levels can be broken): LABEL FREQUENCIES ONLY (no outcomes)
+  regime        2016-19: UP 42% | SHAKING 38% | DOWN 20%
+  regime        2020-23: SHAKING 40% | UP 40% | DOWN 20%
+  location      2016-19: BREAK UP 36% | MID 24% | BREAK DOWN 23% | AT SUPPORT 10% | AT RESISTANCE 7%
+  location      2020-23: BREAK UP 40% | BREAK DOWN 30% | MID 19% | AT SUPPORT 7% | AT RESISTANCE 6%
+  participation 2016-19: NORMAL 74% | HEAVY 12% | LIGHT 12% | n/a 2%
+  participation 2020-23: NORMAL 77% | HEAVY 13% | LIGHT 11%
+  tf_agree      2016-19: MIXED 83% | ALIGNED 17%
+  tf_agree      2020-23: MIXED 83% | ALIGNED 17%
+  ultra (rvol >= 2.5) days: 43 | median levels in play per day: 38
+  cells with >= 20 days in 2016-19 AND 2020-23: 12 of 45
+  location-setting level types: PDH 522, both sides 423, PDL 362, PWH 174, swing daily 116, PWL 105, PMH 104, PML 52, wVAH 28, VAL 27, VAH 25, wVAL 23
+========================================================================================================================
+CONDITION MAP v1 - INPUT DATASET for the A100 learner (owner: prepare information only; no outcome inference)
+  days 2002 (2016-01-05 .. 2023-12-29); input columns 34; target columns 8 (future returns, stored only)
+  inputs: date, close_1m, prior_close_1m, high, low, regime, ruleA_4h, ruleA_1h, tf_agree, location, location_level, location_level_px, n_levels, rvol, participation, ultra, atr14_daily, d_level_above_atr, d_level_below_atr, d_range_above_atr, d_range_below_atr, n_support_tested, n_resistance_tested, n_range_broken_up, n_range_broken_down, ruleA_daily_num, ruleA_4h_num, ruleA_1h_num, state_daily, close_official, vix_close, vix_pct_1y, spy_trailing_252d_mean_daily, spy_trailing_252n_mean_overnight
+  targets: target_ret_overnight, target_ret_1d, target_exc_1d, target_ret_3d, target_exc_3d, target_ret_5d, target_exc_5d, target_exc_overnight
+  missing values per input (count): location_level_px 432, rvol 19, d_level_above_atr 173, d_level_below_atr 4, d_range_above_atr 175, d_range_below_atr 4
+  LOOK-AHEAD CHECK (every panel-built input rebuilt on data cut at 2020-12-31, compared up to 2020-12-23): days differing 0 of 1249; columns differing: none -> PASS
+
+10 SAMPLE DAYS FOR AN EYE CHECK (1-minute panel prices, unadjusted; inputs only)
+  date       prior cl      low     high    close | daily   4h      1h      | location      set by        level $ | lvl up ATR lvl dn ATR |  rvol part.     VIX
+  2016-01-20   188.02   181.02   187.50   185.79 | SHAKING DOWN    DOWN    | BREAK DOWN    PDL            186.20 |       0.11       0.07 |   nan n/a      27.6
+  2016-12-01   220.33   219.15   220.73   219.52 | SHAKING SHAKING SHAKING | BREAK DOWN    PDL            220.31 |       0.05       0.32 |  0.89 NORMAL   14.1
+  2017-10-17   255.30   254.98   255.52   255.46 | DOWN    UP      SHAKING | MID           both sides            |       0.05       0.19 |  0.69 LIGHT    10.3
+  2018-09-04   290.22   288.68   290.21   289.87 | UP      UP      DOWN    | AT SUPPORT    PWL            288.68 |       0.23       0.14 |  1.04 NORMAL   13.2
+  2019-07-22   297.12   297.04   298.50   297.92 | UP      SHAKING SHAKING | AT RESISTANCE wVAL           298.40 |       0.12       0.43 |  0.81 NORMAL   13.5
+  2020-06-09   323.25   319.36   322.36   320.81 | DOWN    UP      UP      | BREAK DOWN    PWH            321.27 |       0.05       0.00 |  0.85 NORMAL   27.6
+  2021-04-27   417.64   416.30   418.14   417.49 | UP      UP      SHAKING | MID           both sides            |       0.08       0.05 |  0.80 NORMAL   17.6
+  2022-03-11   425.48   419.53   428.77   420.08 | SHAKING DOWN    SHAKING | BREAK DOWN    PDL            420.44 |       0.04       0.56 |  0.74 NORMAL   30.8
+  2023-01-27   404.71   403.44   408.16   405.68 | UP      UP      SHAKING | BREAK UP      PDH            404.92 |       0.71       0.12 |  0.90 NORMAL   18.5
+  2023-12-15   472.00   467.43   470.70   469.37 | UP      UP      UP      | AT SUPPORT    PDL            469.25 |       0.32       0.03 |  1.85 HEAVY    12.3
+
+  DATASET: .\condition_map_daily_v1.csv
+  No outcome statistics were computed or shown (owner's instruction).

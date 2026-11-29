@@ -1,0 +1,10 @@
+BOT v3 leave-one-out on the 96 (descriptive; frozen whatever it shows): kappa +0.286 | unedited 90 +0.317 | exact 54.2% | calls [47, 18, 31] (his [40, 24, 32]) | same side where both trade 80% (59)
+   (references: v1 + rules +0.249 | Claude bot v2 +0.183 | Antigravity hybrid +0.325 / +0.344)
+   buys vs sells (standardised difference, + = higher on buys): {'solid1': 0.59, 'solid5': 0.58, 'D_tails': 0.53, 'm1_band': 0.49, 'rev_setup': 0.48, '1h_tails': 0.46, 'star1': 0.45, '4h_tails': 0.43, 'long_pos': -0.38, 'res_d': -0.36}
+   how often each read fires on the 96: {'solid1': '28%', 'solid5': '34%', 'star1': '20%', 'rev_setup': '15%', 'sup_broken': '22%', 'res_broken': '29%', 'unclear': '7%', 'nison15': '16%', 'nison1h': '19%'}
+   holds: unclear fires on his holds 4% vs his trades 8%
+FROZEN_2026-11-28_bot-v3.json written (training = 90 unedited + TB 30).
+
+real	0m32.476s
+user	0m0.015s
+sys	0m0.061s

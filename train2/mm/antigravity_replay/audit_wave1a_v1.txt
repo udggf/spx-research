@@ -1,0 +1,17 @@
+==============================================================================================================
+TASK B2 INDEPENDENT READ-ONLY AUDIT: CLAUDE WAVE 1A MINUTE INPUT MATRIX (v1)
+Root: D:\0dte\ibkr_analysis\minute_matrix\v1 | Seal: 2024+ holdouts NEVER read
+==============================================================================================================
+[PASS] 1. SHA-256 check: all 48/48 parquet files match SHA256SUMS_v1.txt.
+[PASS] 2. Seal & row grid: 783,992 rows (2016-01-04 .. 2023-12-29), 2024+ untouched.
+[PASS]    All 2,012 sessions exact: 1,997 full (569..959, 391 rows) + 15 NYSE early closes (569..779, 211 rows).
+[PASS] 3. All 5 blocks (293 feature cols) key-identical to _rows & 100% match MINUTE_MATRIX_COLUMNS_v1.csv.
+[PASS] 4. Outcome-leak ban: 0 forbidden names across all 293 columns.
+[PASS] 5. Pre-open row 569 causality: all 9 intraday bar/open columns strictly NaN on row 569.
+[PASS] 6. HTF completed-bar audit: 0 mid-bar leaks across all 64 completed-bar L1/L3a columns.
+[PASS] 7. L2 timing / touch-band / lock audit: ORH/ORL >= 599, touches strictly 600..900, >=30m lock intact, band starts 2016-03-31 (60 warmup days).
+[PASS] 8. L4 timing & VIX lag audit: L4_vix_prev constant intraday & exact VIX(t-1) (max diff 3.66e-06 vs same-day med 0.68); L4_E_* strictly row 958 only; L4_B_*_prev constant intraday.
+[PASS] 9. Raw 1m parquet spot verification: 10/10 dates (incl. 2020-03-09 halt day) exact match on B_close & ORH.
+[INFO] 10. Halt day 2020-03-09 spot check: B_ffill=14 minutes, max volume on ffill bars=0.0 (expected 0.0).
+
+OVERALL TASK B2 WAVE 1A AUDIT VERDICT: PASS (0 failures)

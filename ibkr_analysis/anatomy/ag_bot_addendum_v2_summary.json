@@ -1,0 +1,1358 @@
+{
+  "fresh_s045_s079_anon_shape_counts": {
+    "n_fresh": 35,
+    "clear_D": 19,
+    "clear_4h": 13,
+    "clear_any": 20,
+    "D_long_lwick": 15,
+    "D_long_uwick": 5
+  },
+  "agreement": {
+    "kNN-ShapeColor (8 in)": {
+      "all96": {
+        "acc": 47.9,
+        "acc_ci90": [
+          39.6,
+          56.2
+        ],
+        "kappa": 0.174,
+        "k_ci90": [
+          0.06,
+          0.287
+        ],
+        "pred_mix": [
+          49,
+          7,
+          40
+        ]
+      },
+      "uned90": {
+        "acc": 48.9,
+        "acc_ci90": [
+          40.0,
+          57.8
+        ],
+        "kappa": 0.178,
+        "k_ci90": [
+          0.056,
+          0.299
+        ],
+        "pred_mix": [
+          45,
+          7,
+          38
+        ]
+      },
+      "spx45": {
+        "acc": 44.4,
+        "acc_ci90": [
+          31.1,
+          57.8
+        ],
+        "kappa": 0.158,
+        "k_ci90": [
+          0.009,
+          0.308
+        ],
+        "pred_mix": [
+          26,
+          3,
+          16
+        ]
+      },
+      "spx39": {
+        "acc": 46.2,
+        "acc_ci90": [
+          33.3,
+          59.0
+        ],
+        "kappa": 0.166,
+        "k_ci90": [
+          -0.005,
+          0.337
+        ],
+        "pred_mix": [
+          22,
+          3,
+          14
+        ]
+      },
+      "parsed_side96": {
+        "acc": 49.0,
+        "acc_ci90": [
+          40.6,
+          57.3
+        ],
+        "kappa": 0.173,
+        "k_ci90": [
+          0.055,
+          0.292
+        ],
+        "pred_mix": [
+          49,
+          7,
+          40
+        ]
+      }
+    },
+    "kNN-MustHave (18 in)": {
+      "all96": {
+        "acc": 45.8,
+        "acc_ci90": [
+          37.5,
+          54.2
+        ],
+        "kappa": 0.136,
+        "k_ci90": [
+          0.018,
+          0.251
+        ],
+        "pred_mix": [
+          55,
+          9,
+          32
+        ]
+      },
+      "uned90": {
+        "acc": 46.7,
+        "acc_ci90": [
+          37.8,
+          55.6
+        ],
+        "kappa": 0.14,
+        "k_ci90": [
+          0.016,
+          0.262
+        ],
+        "pred_mix": [
+          51,
+          9,
+          30
+        ]
+      },
+      "spx45": {
+        "acc": 42.2,
+        "acc_ci90": [
+          28.9,
+          55.6
+        ],
+        "kappa": 0.106,
+        "k_ci90": [
+          -0.051,
+          0.261
+        ],
+        "pred_mix": [
+          28,
+          4,
+          13
+        ]
+      },
+      "spx39": {
+        "acc": 43.6,
+        "acc_ci90": [
+          30.8,
+          56.4
+        ],
+        "kappa": 0.108,
+        "k_ci90": [
+          -0.067,
+          0.284
+        ],
+        "pred_mix": [
+          24,
+          4,
+          11
+        ]
+      },
+      "parsed_side96": {
+        "acc": 46.9,
+        "acc_ci90": [
+          38.5,
+          55.2
+        ],
+        "kappa": 0.135,
+        "k_ci90": [
+          0.016,
+          0.255
+        ],
+        "pred_mix": [
+          55,
+          9,
+          32
+        ]
+      }
+    },
+    "kNN-MustHave (18+TB)": {
+      "all96": {
+        "acc": 54.2,
+        "acc_ci90": [
+          45.8,
+          62.5
+        ],
+        "kappa": 0.282,
+        "k_ci90": [
+          0.158,
+          0.4
+        ],
+        "pred_mix": [
+          47,
+          14,
+          35
+        ]
+      },
+      "uned90": {
+        "acc": 55.6,
+        "acc_ci90": [
+          46.7,
+          64.4
+        ],
+        "kappa": 0.298,
+        "k_ci90": [
+          0.171,
+          0.422
+        ],
+        "pred_mix": [
+          43,
+          14,
+          33
+        ]
+      },
+      "spx45": {
+        "acc": 51.1,
+        "acc_ci90": [
+          37.8,
+          62.2
+        ],
+        "kappa": 0.255,
+        "k_ci90": [
+          0.099,
+          0.405
+        ],
+        "pred_mix": [
+          26,
+          4,
+          15
+        ]
+      },
+      "spx39": {
+        "acc": 53.8,
+        "acc_ci90": [
+          41.0,
+          66.7
+        ],
+        "kappa": 0.282,
+        "k_ci90": [
+          0.107,
+          0.457
+        ],
+        "pred_mix": [
+          22,
+          4,
+          13
+        ]
+      },
+      "parsed_side96": {
+        "acc": 55.2,
+        "acc_ci90": [
+          46.9,
+          63.5
+        ],
+        "kappa": 0.287,
+        "k_ci90": [
+          0.162,
+          0.409
+        ],
+        "pred_mix": [
+          47,
+          14,
+          35
+        ]
+      }
+    },
+    "Logit-MustHave (18 in)": {
+      "all96": {
+        "acc": 51.0,
+        "acc_ci90": [
+          42.7,
+          59.4
+        ],
+        "kappa": 0.212,
+        "k_ci90": [
+          0.096,
+          0.327
+        ],
+        "pred_mix": [
+          59,
+          7,
+          30
+        ]
+      },
+      "uned90": {
+        "acc": 52.2,
+        "acc_ci90": [
+          43.3,
+          61.1
+        ],
+        "kappa": 0.222,
+        "k_ci90": [
+          0.099,
+          0.342
+        ],
+        "pred_mix": [
+          55,
+          7,
+          28
+        ]
+      },
+      "spx45": {
+        "acc": 46.7,
+        "acc_ci90": [
+          33.3,
+          60.0
+        ],
+        "kappa": 0.147,
+        "k_ci90": [
+          0.011,
+          0.292
+        ],
+        "pred_mix": [
+          33,
+          3,
+          9
+        ]
+      },
+      "spx39": {
+        "acc": 48.7,
+        "acc_ci90": [
+          35.9,
+          61.5
+        ],
+        "kappa": 0.158,
+        "k_ci90": [
+          -0.003,
+          0.322
+        ],
+        "pred_mix": [
+          29,
+          3,
+          7
+        ]
+      },
+      "parsed_side96": {
+        "acc": 52.1,
+        "acc_ci90": [
+          43.8,
+          60.4
+        ],
+        "kappa": 0.212,
+        "k_ci90": [
+          0.09,
+          0.332
+        ],
+        "pred_mix": [
+          59,
+          7,
+          30
+        ]
+      }
+    },
+    "Logit-MustHave (18+TB)": {
+      "all96": {
+        "acc": 47.9,
+        "acc_ci90": [
+          39.6,
+          56.2
+        ],
+        "kappa": 0.179,
+        "k_ci90": [
+          0.058,
+          0.301
+        ],
+        "pred_mix": [
+          52,
+          15,
+          29
+        ]
+      },
+      "uned90": {
+        "acc": 48.9,
+        "acc_ci90": [
+          40.0,
+          57.8
+        ],
+        "kappa": 0.19,
+        "k_ci90": [
+          0.06,
+          0.314
+        ],
+        "pred_mix": [
+          48,
+          15,
+          27
+        ]
+      },
+      "spx45": {
+        "acc": 46.7,
+        "acc_ci90": [
+          35.6,
+          60.0
+        ],
+        "kappa": 0.169,
+        "k_ci90": [
+          0.01,
+          0.328
+        ],
+        "pred_mix": [
+          28,
+          5,
+          12
+        ]
+      },
+      "spx39": {
+        "acc": 48.7,
+        "acc_ci90": [
+          35.9,
+          61.5
+        ],
+        "kappa": 0.186,
+        "k_ci90": [
+          0.002,
+          0.368
+        ],
+        "pred_mix": [
+          24,
+          5,
+          10
+        ]
+      },
+      "parsed_side96": {
+        "acc": 49.0,
+        "acc_ci90": [
+          40.6,
+          57.3
+        ],
+        "kappa": 0.183,
+        "k_ci90": [
+          0.058,
+          0.308
+        ],
+        "pred_mix": [
+          52,
+          15,
+          29
+        ]
+      }
+    },
+    "Hybrid-MustHave (18)": {
+      "all96": {
+        "acc": 51.0,
+        "acc_ci90": [
+          42.7,
+          59.4
+        ],
+        "kappa": 0.22,
+        "k_ci90": [
+          0.103,
+          0.338
+        ],
+        "pred_mix": [
+          53,
+          8,
+          35
+        ]
+      },
+      "uned90": {
+        "acc": 52.2,
+        "acc_ci90": [
+          43.3,
+          61.1
+        ],
+        "kappa": 0.229,
+        "k_ci90": [
+          0.104,
+          0.352
+        ],
+        "pred_mix": [
+          49,
+          8,
+          33
+        ]
+      },
+      "spx45": {
+        "acc": 44.4,
+        "acc_ci90": [
+          31.1,
+          57.8
+        ],
+        "kappa": 0.139,
+        "k_ci90": [
+          -0.011,
+          0.287
+        ],
+        "pred_mix": [
+          29,
+          3,
+          13
+        ]
+      },
+      "spx39": {
+        "acc": 46.2,
+        "acc_ci90": [
+          33.3,
+          59.0
+        ],
+        "kappa": 0.145,
+        "k_ci90": [
+          -0.025,
+          0.313
+        ],
+        "pred_mix": [
+          25,
+          3,
+          11
+        ]
+      },
+      "parsed_side96": {
+        "acc": 52.1,
+        "acc_ci90": [
+          43.8,
+          60.4
+        ],
+        "kappa": 0.221,
+        "k_ci90": [
+          0.1,
+          0.342
+        ],
+        "pred_mix": [
+          53,
+          8,
+          35
+        ]
+      }
+    },
+    "Hybrid-MustHave (18+TB)": {
+      "all96": {
+        "acc": 57.3,
+        "acc_ci90": [
+          49.0,
+          65.6
+        ],
+        "kappa": 0.325,
+        "k_ci90": [
+          0.204,
+          0.442
+        ],
+        "pred_mix": [
+          50,
+          11,
+          35
+        ]
+      },
+      "uned90": {
+        "acc": 58.9,
+        "acc_ci90": [
+          50.0,
+          67.8
+        ],
+        "kappa": 0.344,
+        "k_ci90": [
+          0.219,
+          0.466
+        ],
+        "pred_mix": [
+          46,
+          11,
+          33
+        ]
+      },
+      "spx45": {
+        "acc": 55.6,
+        "acc_ci90": [
+          42.2,
+          66.7
+        ],
+        "kappa": 0.32,
+        "k_ci90": [
+          0.181,
+          0.46
+        ],
+        "pred_mix": [
+          28,
+          2,
+          15
+        ]
+      },
+      "spx39": {
+        "acc": 59.0,
+        "acc_ci90": [
+          46.2,
+          71.8
+        ],
+        "kappa": 0.357,
+        "k_ci90": [
+          0.196,
+          0.522
+        ],
+        "pred_mix": [
+          24,
+          2,
+          13
+        ]
+      },
+      "parsed_side96": {
+        "acc": 58.3,
+        "acc_ci90": [
+          50.0,
+          66.7
+        ],
+        "kappa": 0.33,
+        "k_ci90": [
+          0.206,
+          0.45
+        ],
+        "pred_mix": [
+          50,
+          11,
+          35
+        ]
+      }
+    }
+  },
+  "money": {
+    "Owner Clicked Calls": {
+      "Pooled ALL": {
+        "N": 64,
+        "own_mean": 8.29,
+        "f60_mean": 2.59,
+        "f60_trim2": -1.1,
+        "insample_best": "E2_5m2_1h",
+        "insample_mean": 5.01,
+        "insample_trim2": 1.31,
+        "nested_mean": 5.01,
+        "nested_trim2": 1.31,
+        "picks": {
+          "E2_5m2_1h": 64
+        },
+        "rand95": 7.0,
+        "beats_rand": 90.6,
+        "all5": {
+          "E1_fix60": {
+            "mean": 2.59,
+            "trim2": -1.1,
+            "win": 43.8
+          },
+          "E2_5m2_1h": {
+            "mean": 5.01,
+            "trim2": 1.31,
+            "win": 42.2
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -0.54,
+            "trim2": -1.71,
+            "win": 43.8
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": 2.87,
+            "trim2": 0.52,
+            "win": 42.2
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 2.3,
+            "trim2": -0.38,
+            "win": 42.2
+          }
+        }
+      },
+      "Pooled EX-EDITED": {
+        "N": 62,
+        "own_mean": 6.15,
+        "f60_mean": 2.84,
+        "f60_trim2": -0.96,
+        "insample_best": "E2_5m2_1h",
+        "insample_mean": 4.92,
+        "insample_trim2": 1.09,
+        "nested_mean": 2.52,
+        "nested_trim2": -0.58,
+        "picks": {
+          "E2_5m2_1h": 61,
+          "E5_nochase_5m2_1h_3rej": 1
+        },
+        "rand95": 6.0,
+        "beats_rand": 86.2,
+        "all5": {
+          "E1_fix60": {
+            "mean": 2.84,
+            "trim2": -0.96,
+            "win": 43.5
+          },
+          "E2_5m2_1h": {
+            "mean": 4.92,
+            "trim2": 1.09,
+            "win": 41.9
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -0.28,
+            "trim2": -1.48,
+            "win": 43.5
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": 2.72,
+            "trim2": 0.28,
+            "win": 41.9
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 2.65,
+            "trim2": -0.11,
+            "win": 41.9
+          }
+        }
+      },
+      "SPX EX-EDITED": {
+        "N": 26,
+        "own_mean": -2.13,
+        "f60_mean": -6.57,
+        "f60_trim2": -10.85,
+        "insample_best": "E2_5m2_1h",
+        "insample_mean": -2.61,
+        "insample_trim2": -6.67,
+        "nested_mean": -10.7,
+        "nested_trim2": -11.58,
+        "picks": {
+          "E2_5m2_1h": 21,
+          "E4_nochase_5m2_1h": 4,
+          "E3_5m2_1h_3rej": 1
+        },
+        "rand95": 14.53,
+        "beats_rand": 31.1,
+        "all5": {
+          "E1_fix60": {
+            "mean": -6.57,
+            "trim2": -10.85,
+            "win": 42.3
+          },
+          "E2_5m2_1h": {
+            "mean": -2.61,
+            "trim2": -6.67,
+            "win": 42.3
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -7.24,
+            "trim2": -9.81,
+            "win": 38.5
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -2.65,
+            "trim2": -6.25,
+            "win": 42.3
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -9.6,
+            "trim2": -13.17,
+            "win": 34.6
+          }
+        }
+      }
+    },
+    "kNN-ShapeColor (8 in)": {
+      "Pooled ALL": {
+        "N": 82,
+        "own_mean": null,
+        "f60_mean": 5.77,
+        "f60_trim2": 3.01,
+        "insample_best": "E1_fix60",
+        "insample_mean": 5.77,
+        "insample_trim2": 3.01,
+        "nested_mean": 0.67,
+        "nested_trim2": -2.35,
+        "picks": {
+          "E1_fix60": 77,
+          "E2_5m2_1h": 5
+        },
+        "rand95": 7.16,
+        "beats_rand": 79.2,
+        "all5": {
+          "E1_fix60": {
+            "mean": 5.77,
+            "trim2": 3.01,
+            "win": 43.9
+          },
+          "E2_5m2_1h": {
+            "mean": 5.34,
+            "trim2": 2.45,
+            "win": 36.6
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -0.88,
+            "trim2": -1.77,
+            "win": 42.7
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": 2.06,
+            "trim2": 0.03,
+            "win": 37.8
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 1.21,
+            "trim2": -0.91,
+            "win": 40.2
+          }
+        }
+      },
+      "Pooled EX-EDITED": {
+        "N": 76,
+        "own_mean": null,
+        "f60_mean": 8.72,
+        "f60_trim2": 5.78,
+        "insample_best": "E1_fix60",
+        "insample_mean": 8.72,
+        "insample_trim2": 5.78,
+        "nested_mean": 6.45,
+        "nested_trim2": 3.39,
+        "picks": {
+          "E1_fix60": 75,
+          "E2_5m2_1h": 1
+        },
+        "rand95": 3.47,
+        "beats_rand": 98.4,
+        "all5": {
+          "E1_fix60": {
+            "mean": 8.72,
+            "trim2": 5.78,
+            "win": 44.7
+          },
+          "E2_5m2_1h": {
+            "mean": 7.21,
+            "trim2": 4.19,
+            "win": 36.8
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -0.23,
+            "trim2": -1.16,
+            "win": 43.4
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": 3.65,
+            "trim2": 1.53,
+            "win": 38.2
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 2.22,
+            "trim2": -0.02,
+            "win": 40.8
+          }
+        }
+      },
+      "SPX EX-EDITED": {
+        "N": 36,
+        "own_mean": null,
+        "f60_mean": 11.22,
+        "f60_trim2": 7.61,
+        "insample_best": "E1_fix60",
+        "insample_mean": 11.22,
+        "insample_trim2": 7.61,
+        "nested_mean": 6.44,
+        "nested_trim2": 2.23,
+        "picks": {
+          "E1_fix60": 35,
+          "E2_5m2_1h": 1
+        },
+        "rand95": 10.16,
+        "beats_rand": 90.3,
+        "all5": {
+          "E1_fix60": {
+            "mean": 11.22,
+            "trim2": 7.61,
+            "win": 44.4
+          },
+          "E2_5m2_1h": {
+            "mean": 8.54,
+            "trim2": 4.0,
+            "win": 36.1
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -1.1,
+            "trim2": -2.42,
+            "win": 44.4
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": 8.42,
+            "trim2": 4.65,
+            "win": 36.1
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -2.03,
+            "trim2": -3.82,
+            "win": 38.9
+          }
+        }
+      }
+    },
+    "kNN-MustHave (18 in)": {
+      "Pooled ALL": {
+        "N": 80,
+        "own_mean": null,
+        "f60_mean": 0.21,
+        "f60_trim2": -3.02,
+        "insample_best": "E2_5m2_1h",
+        "insample_mean": 1.9,
+        "insample_trim2": -1.43,
+        "nested_mean": -11.66,
+        "nested_trim2": -12.24,
+        "picks": {
+          "E2_5m2_1h": 71,
+          "E3_5m2_1h_3rej": 9
+        },
+        "rand95": -4.71,
+        "beats_rand": 46.1,
+        "all5": {
+          "E1_fix60": {
+            "mean": 0.21,
+            "trim2": -3.02,
+            "win": 38.8
+          },
+          "E2_5m2_1h": {
+            "mean": 1.9,
+            "trim2": -1.43,
+            "win": 33.8
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": 1.21,
+            "trim2": 0.31,
+            "win": 45.0
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -3.07,
+            "trim2": -5.6,
+            "win": 37.5
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 0.39,
+            "trim2": -1.88,
+            "win": 42.5
+          }
+        }
+      },
+      "Pooled EX-EDITED": {
+        "N": 74,
+        "own_mean": null,
+        "f60_mean": 2.79,
+        "f60_trim2": -0.74,
+        "insample_best": "E2_5m2_1h",
+        "insample_mean": 3.55,
+        "insample_trim2": -0.14,
+        "nested_mean": -7.96,
+        "nested_trim2": -10.19,
+        "picks": {
+          "E2_5m2_1h": 68,
+          "E3_5m2_1h_3rej": 4,
+          "E1_fix60": 2
+        },
+        "rand95": -3.79,
+        "beats_rand": 76.3,
+        "all5": {
+          "E1_fix60": {
+            "mean": 2.79,
+            "trim2": -0.74,
+            "win": 39.2
+          },
+          "E2_5m2_1h": {
+            "mean": 3.55,
+            "trim2": -0.14,
+            "win": 33.8
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": 2.05,
+            "trim2": 1.12,
+            "win": 45.9
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -1.86,
+            "trim2": -4.53,
+            "win": 37.8
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 1.36,
+            "trim2": -1.07,
+            "win": 43.2
+          }
+        }
+      },
+      "SPX EX-EDITED": {
+        "N": 35,
+        "own_mean": null,
+        "f60_mean": 3.95,
+        "f60_trim2": -1.29,
+        "insample_best": "E1_fix60",
+        "insample_mean": 3.95,
+        "insample_trim2": -1.29,
+        "nested_mean": -15.9,
+        "nested_trim2": -20.93,
+        "picks": {
+          "E1_fix60": 29,
+          "E2_5m2_1h": 3,
+          "E3_5m2_1h_3rej": 3
+        },
+        "rand95": -2.76,
+        "beats_rand": 43.6,
+        "all5": {
+          "E1_fix60": {
+            "mean": 3.95,
+            "trim2": -1.29,
+            "win": 37.1
+          },
+          "E2_5m2_1h": {
+            "mean": 3.67,
+            "trim2": -2.49,
+            "win": 34.3
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": 1.0,
+            "trim2": -0.42,
+            "win": 48.6
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": 0.17,
+            "trim2": -5.59,
+            "win": 34.3
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -6.14,
+            "trim2": -7.87,
+            "win": 40.0
+          }
+        }
+      }
+    },
+    "Logit-MustHave (18 in)": {
+      "Pooled ALL": {
+        "N": 83,
+        "own_mean": null,
+        "f60_mean": -6.85,
+        "f60_trim2": -10.02,
+        "insample_best": "E5_nochase_5m2_1h_3rej",
+        "insample_mean": -1.51,
+        "insample_trim2": -3.74,
+        "nested_mean": -1.51,
+        "nested_trim2": -3.74,
+        "picks": {
+          "E5_nochase_5m2_1h_3rej": 83
+        },
+        "rand95": 3.31,
+        "beats_rand": 57.6,
+        "all5": {
+          "E1_fix60": {
+            "mean": -6.85,
+            "trim2": -10.02,
+            "win": 37.3
+          },
+          "E2_5m2_1h": {
+            "mean": -7.68,
+            "trim2": -10.94,
+            "win": 28.9
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -4.22,
+            "trim2": -5.25,
+            "win": 36.1
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -9.02,
+            "trim2": -11.35,
+            "win": 33.7
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -1.51,
+            "trim2": -3.74,
+            "win": 37.3
+          }
+        }
+      },
+      "Pooled EX-EDITED": {
+        "N": 77,
+        "own_mean": null,
+        "f60_mean": -4.92,
+        "f60_trim2": -8.36,
+        "insample_best": "E5_nochase_5m2_1h_3rej",
+        "insample_mean": -0.72,
+        "insample_trim2": -3.1,
+        "nested_mean": -0.72,
+        "nested_trim2": -3.1,
+        "picks": {
+          "E5_nochase_5m2_1h_3rej": 77
+        },
+        "rand95": 3.87,
+        "beats_rand": 61.4,
+        "all5": {
+          "E1_fix60": {
+            "mean": -4.92,
+            "trim2": -8.36,
+            "win": 37.7
+          },
+          "E2_5m2_1h": {
+            "mean": -6.85,
+            "trim2": -10.33,
+            "win": 28.6
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -3.84,
+            "trim2": -4.93,
+            "win": 36.4
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -8.32,
+            "trim2": -10.8,
+            "win": 33.8
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -0.72,
+            "trim2": -3.1,
+            "win": 37.7
+          }
+        }
+      },
+      "SPX EX-EDITED": {
+        "N": 36,
+        "own_mean": null,
+        "f60_mean": -7.96,
+        "f60_trim2": -11.66,
+        "insample_best": "E3_5m2_1h_3rej",
+        "insample_mean": -5.37,
+        "insample_trim2": -6.82,
+        "nested_mean": -5.37,
+        "nested_trim2": -6.82,
+        "picks": {
+          "E3_5m2_1h_3rej": 36
+        },
+        "rand95": 6.35,
+        "beats_rand": 23.0,
+        "all5": {
+          "E1_fix60": {
+            "mean": -7.96,
+            "trim2": -11.66,
+            "win": 38.9
+          },
+          "E2_5m2_1h": {
+            "mean": -11.97,
+            "trim2": -16.17,
+            "win": 30.6
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -5.37,
+            "trim2": -6.82,
+            "win": 38.9
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -12.44,
+            "trim2": -16.7,
+            "win": 30.6
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -8.77,
+            "trim2": -10.21,
+            "win": 33.3
+          }
+        }
+      }
+    },
+    "Hybrid-MustHave (18+TB)": {
+      "Pooled ALL": {
+        "N": 79,
+        "own_mean": null,
+        "f60_mean": -2.77,
+        "f60_trim2": -5.93,
+        "insample_best": "E5_nochase_5m2_1h_3rej",
+        "insample_mean": -0.25,
+        "insample_trim2": -2.54,
+        "nested_mean": -0.25,
+        "nested_trim2": -2.54,
+        "picks": {
+          "E5_nochase_5m2_1h_3rej": 79
+        },
+        "rand95": 3.79,
+        "beats_rand": 68.0,
+        "all5": {
+          "E1_fix60": {
+            "mean": -2.77,
+            "trim2": -5.93,
+            "win": 38.0
+          },
+          "E2_5m2_1h": {
+            "mean": -3.38,
+            "trim2": -6.67,
+            "win": 31.6
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -2.72,
+            "trim2": -3.74,
+            "win": 39.2
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -5.05,
+            "trim2": -7.29,
+            "win": 34.2
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -0.25,
+            "trim2": -2.54,
+            "win": 39.2
+          }
+        }
+      },
+      "Pooled EX-EDITED": {
+        "N": 73,
+        "own_mean": null,
+        "f60_mean": -0.4,
+        "f60_trim2": -3.81,
+        "insample_best": "E5_nochase_5m2_1h_3rej",
+        "insample_mean": 0.68,
+        "insample_trim2": -1.75,
+        "nested_mean": -0.56,
+        "nested_trim2": -2.59,
+        "picks": {
+          "E5_nochase_5m2_1h_3rej": 72,
+          "E1_fix60": 1
+        },
+        "rand95": 3.44,
+        "beats_rand": 68.2,
+        "all5": {
+          "E1_fix60": {
+            "mean": -0.4,
+            "trim2": -3.81,
+            "win": 38.4
+          },
+          "E2_5m2_1h": {
+            "mean": -2.14,
+            "trim2": -5.65,
+            "win": 31.5
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -2.2,
+            "trim2": -3.28,
+            "win": 39.7
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -3.98,
+            "trim2": -6.35,
+            "win": 34.2
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": 0.68,
+            "trim2": -1.75,
+            "win": 39.7
+          }
+        }
+      },
+      "SPX EX-EDITED": {
+        "N": 37,
+        "own_mean": null,
+        "f60_mean": -0.91,
+        "f60_trim2": -5.3,
+        "insample_best": "E1_fix60",
+        "insample_mean": -0.91,
+        "insample_trim2": -5.3,
+        "nested_mean": -15.26,
+        "nested_trim2": -16.58,
+        "picks": {
+          "E1_fix60": 33,
+          "E3_5m2_1h_3rej": 4
+        },
+        "rand95": 6.05,
+        "beats_rand": 26.5,
+        "all5": {
+          "E1_fix60": {
+            "mean": -0.91,
+            "trim2": -5.3,
+            "win": 37.8
+          },
+          "E2_5m2_1h": {
+            "mean": -3.82,
+            "trim2": -8.9,
+            "win": 32.4
+          },
+          "E3_5m2_1h_3rej": {
+            "mean": -3.07,
+            "trim2": -4.59,
+            "win": 43.2
+          },
+          "E4_nochase_5m2_1h": {
+            "mean": -3.91,
+            "trim2": -7.4,
+            "win": 32.4
+          },
+          "E5_nochase_5m2_1h_3rej": {
+            "mean": -4.65,
+            "trim2": -6.7,
+            "win": 40.5
+          }
+        }
+      }
+    }
+  },
+  "weights_18": {
+    "buy_vs_sell": {
+      "m1_body": 0.149,
+      "htf_slope": -0.093,
+      "stretch_net": -0.09,
+      "D_tail_asym": 0.083,
+      "m5_body_tail": 0.081,
+      "htf_band": -0.064,
+      "1h_tail_asym": 0.061,
+      "m1_band": 0.06,
+      "4h_tail_asym": 0.057,
+      "gap": -0.052,
+      "abs_gap": 0.046,
+      "flip_1h": 0.039,
+      "m5_mid_state": 0.024,
+      "D_body": -0.02,
+      "eff_15m": -0.019,
+      "1h_body": -0.015,
+      "4h_body": 0.008,
+      "brk_net": -0.001
+    },
+    "hold_vs_trade": {
+      "flip_1h": -0.089,
+      "eff_15m": -0.077,
+      "brk_net": 0.056,
+      "htf_slope": -0.054,
+      "gap": 0.042,
+      "abs_gap": 0.038,
+      "m1_body": -0.035,
+      "4h_tail_asym": 0.033,
+      "m1_band": 0.031,
+      "m5_body_tail": 0.023,
+      "1h_tail_asym": -0.014,
+      "htf_band": -0.014,
+      "1h_body": 0.014,
+      "D_body": 0.01,
+      "stretch_net": 0.007,
+      "m5_mid_state": 0.007,
+      "D_tail_asym": -0.006,
+      "4h_body": -0.005
+    }
+  },
+  "hyper_picks": {
+    "knn8_k": {
+      "9": 94,
+      "7": 2
+    },
+    "knn18_k": {
+      "5": 70,
+      "9": 22,
+      "7": 4
+    },
+    "knn18tb_k": {
+      "7": 81,
+      "9": 15
+    },
+    "log18_lam": {
+      "0.5": 45,
+      "4.0": 27,
+      "1.5": 24
+    },
+    "log18tb_lam": {
+      "0.5": 47,
+      "1.5": 28,
+      "4.0": 21
+    }
+  }
+}

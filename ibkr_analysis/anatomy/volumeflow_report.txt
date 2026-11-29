@@ -1,0 +1,76 @@
+Layer 3 step 3e - volume flow and other markets: build, then check automatically whether each reading measures what it claims
+(owner 22 Nov: test validity myself, auto-freeze passes, report only failures). Formulas: research\books\BOOKS_L3_momentum_volume.md
+3.30 (OBV rolling 20, VPT, VZO 14), 3.31 (CMF-21 incl. Dormeier's four zones, Twiggs MF 21), 3.33 (NVI / PVI vs 252-day SMA, daily),
+3.20 (Weis waves, reversal theta scaled from Weis's ES 0.50 / 1.25 points = 0.035% / 0.09% of price), plus SPY options net flow
+(call ask - call bid - put ask + put bid volume, 5-minute buckets).
+VALIDITY RULE (written before running): each reading claims to describe buying vs selling pressure over its own window; yardstick =
+the SPY price change over that same window (options flow: the same 5-minute bar; NVI / PVI regimes: the 252-day change; Weis wave:
+price change since the wave started). PASS = balanced accuracy >= 65% in every year 2016-2023 with >= 20 cases on each side;
+the balance gap is reported as information only. Fails -> MANUAL_REVIEW_LIST.md.
+
+
+==== 15m ====
+  OBV (rolling 20)                         worst year  72.6% (years: 74 73 77 75 73 76 77 76) | says up 55% vs market up 55% -> PASS
+  VPT (20-bar change)                      worst year  84.8% (years: 90 86 88 87 85 87 87 87) | says up 52% vs market up 55% -> PASS
+  VZO-14 sign                              worst year  69.2% (years: 72 69 74 71 71 72 74 74) | says up 55% vs market up 55% -> PASS
+  CMF-21 sign                              worst year  66.6% (years: 72 67 73 71 67 69 74 74) | says up 60% vs market up 55% -> PASS
+  CMF-21 Dormeier four zones               worst year  59.9% (years: 61 60 66 60 61 60 65 65) | says up 57% vs market up 55% -> REVIEW
+  Twiggs MF-21 sign                        worst year  66.1% (years: 71 66 75 71 71 69 76 75) | says up 62% vs market up 55% -> PASS
+==== 1h ====
+  OBV (rolling 20)                         worst year  73.0% (years: 74 73 80 80 81 74 84 83) | says up 54% vs market up 59% -> PASS
+  VPT (20-bar change)                      worst year  86.3% (years: 88 86 91 89 89 89 92 90) | says up 53% vs market up 59% -> PASS
+  VZO-14 sign                              worst year  70.1% (years: 71 70 74 73 75 73 80 76) | says up 55% vs market up 58% -> PASS
+  CMF-21 sign                              worst year  66.0% (years: 66 74 79 70 73 69 80 79) | says up 65% vs market up 59% -> PASS
+  CMF-21 Dormeier four zones               worst year  58.5% (years: 64 59 66 60 63 59 73 68) | says up 59% vs market up 59% -> REVIEW
+  Twiggs MF-21 sign                        worst year  70.8% (years: 72 71 80 72 79 72 81 79) | says up 66% vs market up 59% -> PASS
+==== 4h ====
+  OBV (rolling 20)                         worst year  71.4% (years: 85 71 75 77 81 75 82 81) | says up 56% vs market up 65% -> PASS
+  VPT (20-bar change)                      worst year  78.8% (years: 89 85 86 84 87 79 92 94) | says up 54% vs market up 65% -> PASS
+  VZO-14 sign                              worst year  67.1% (years: 76 67 78 72 75 74 74 79) | says up 56% vs market up 63% -> PASS
+  CMF-21 sign                              worst year  67.1% (years: 74 67 79 68 72 76 82 83) | says up 71% vs market up 65% -> PASS
+  CMF-21 Dormeier four zones               worst year  56.3% (years: 58 64 66 56 66 58 68 70) | says up 63% vs market up 65% -> REVIEW
+  Twiggs MF-21 sign                        worst year  70.9% (years: 78 78 77 71 79 81 76 78) | says up 71% vs market up 65% -> PASS
+==== daily ====
+  OBV (rolling 20)                         worst year  70.9% (years: 77 72 71 85 80 71 86 85) | says up 54% vs market up 67% -> PASS
+  VPT (20-bar change)                      worst year  69.4% (years: 86 79 87 86 80 69 97 93) | says up 54% vs market up 67% -> PASS
+  VZO-14 sign                              worst year  67.1% (years: 80 67 71 79 76 74 75 82) | says up 56% vs market up 67% -> PASS
+  CMF-21 sign                              worst year  61.1% (years: 70 67 83 61 71 75 75 81) | says up 72% vs market up 68% -> REVIEW
+  CMF-21 Dormeier four zones               worst year  50.5% (years: 77 73 68 62 51 61 63 68) | says up 64% vs market up 68% -> REVIEW
+  Twiggs MF-21 sign                        worst year  74.8% (years: 78 83 82 79 82 79 75 79) | says up 74% vs market up 68% -> PASS
+  NVI above 1-year average (bull regime)   worst year   nan% (years: - - - - - - - -) | says up 100% vs market up 80% -> REVIEW
+  PVI below 1-year average (bear regime)   worst year  50.0% (years: - 50 53 - - - - 70) | says up 7% vs market up 80% -> REVIEW
+  1m Weis wave fast (0.035%)               worst year 100.0% -> PASS (construction check: wave direction vs price since the wave began)
+  1m Weis wave slow (0.09%)                worst year 100.0% -> PASS (construction check: wave direction vs price since the wave began)
+  5m SPY options net flow vs same 5m bar          worst year  67.9% (years: 72 68 74 75 81 82 85 84) | says up 54% -> PASS
+
+==== SUMMARY ====
+  FROZEN  15m    OBV (rolling 20)
+  FROZEN  15m    VPT (20-bar change)
+  FROZEN  15m    VZO-14 sign
+  FROZEN  15m    CMF-21 sign
+  REVIEW  15m    CMF-21 Dormeier four zones
+  FROZEN  15m    Twiggs MF-21 sign
+  FROZEN  1h     OBV (rolling 20)
+  FROZEN  1h     VPT (20-bar change)
+  FROZEN  1h     VZO-14 sign
+  FROZEN  1h     CMF-21 sign
+  REVIEW  1h     CMF-21 Dormeier four zones
+  FROZEN  1h     Twiggs MF-21 sign
+  FROZEN  4h     OBV (rolling 20)
+  FROZEN  4h     VPT (20-bar change)
+  FROZEN  4h     VZO-14 sign
+  FROZEN  4h     CMF-21 sign
+  REVIEW  4h     CMF-21 Dormeier four zones
+  FROZEN  4h     Twiggs MF-21 sign
+  FROZEN  daily  OBV (rolling 20)
+  FROZEN  daily  VPT (20-bar change)
+  FROZEN  daily  VZO-14 sign
+  REVIEW  daily  CMF-21 sign
+  REVIEW  daily  CMF-21 Dormeier four zones
+  FROZEN  daily  Twiggs MF-21 sign
+  REVIEW  daily  NVI above 1-year average (bull regime)
+  REVIEW  daily  PVI below 1-year average (bear regime)
+  FROZEN  1m     Weis wave fast (0.035%)
+  FROZEN  1m     Weis wave slow (0.09%)
+  FROZEN  5m     SPY options net flow (same 5m bar)
+  NOT BUILT (data missing) -> review: capital-weighted volume (needs market caps), TRIN / cap-weighted breadth (needs all advancers / decliners)

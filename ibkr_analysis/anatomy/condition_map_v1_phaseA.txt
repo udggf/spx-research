@@ -1,0 +1,12 @@
+CONDITION MAP v1 - PHASE A (REVISION 1: daily level set; only range levels can be broken): LABEL FREQUENCIES ONLY (no outcomes)
+  regime        2016-19: UP 42% | SHAKING 38% | DOWN 20%
+  regime        2020-23: SHAKING 40% | UP 40% | DOWN 20%
+  location      2016-19: BREAK UP 36% | MID 24% | BREAK DOWN 23% | AT SUPPORT 10% | AT RESISTANCE 7%
+  location      2020-23: BREAK UP 40% | BREAK DOWN 30% | MID 19% | AT SUPPORT 7% | AT RESISTANCE 6%
+  participation 2016-19: NORMAL 74% | HEAVY 12% | LIGHT 12% | n/a 2%
+  participation 2020-23: NORMAL 77% | HEAVY 13% | LIGHT 11%
+  tf_agree      2016-19: MIXED 83% | ALIGNED 17%
+  tf_agree      2020-23: MIXED 83% | ALIGNED 17%
+  ultra (rvol >= 2.5) days: 43 | median levels in play per day: 38
+  cells with >= 20 days in 2016-19 AND 2020-23: 12 of 45
+  location-setting level types: PDH 522, both sides 423, PDL 362, PWH 174, swing daily 116, PWL 105, PMH 104, PML 52, wVAH 28, VAL 27, VAH 25, wVAL 23

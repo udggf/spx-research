@@ -1,0 +1,38 @@
+CONNORS & ALVAREZ FIXED RULES ON SPY DAILY 2016-2023 (entry / exit at the close; SPY-share costs; no stops)
+
+R1 RSI2<5, exit >SMA5
+   trades 34 (avg 3.6 days; in market 6% of days) | win 71% | avg +0.34% per trade | PF 1.63 | total +11.5% | worst drawdown -7.6%
+   DAILY excess over SPY's average day (gate): 2016-19 -1.2 bp (t -0.06) | 2020-23 +11.1 bp (t +0.69) | pooled t +0.42 (need 2.54) | years with excess > 0: 5/8 -> FAIL
+   [info] per-trade-averaged excess +28.7 bp/day | next-open execution: 34 trades, total +9.0%, daily excess +1.3 bp (t +0.13)
+R2 cumulative RSI2(2d)<35, exit RSI2>65
+   trades 66 (avg 3.6 days; in market 12% of days) | win 71% | avg +0.38% per trade | PF 1.85 | total +24.9% | worst drawdown -6.8%
+   DAILY excess over SPY's average day (gate): 2016-19 +0.7 bp (t +0.07) | 2020-23 +9.1 bp (t +0.81) | pooled t +0.64 (need 2.54) | years with excess > 0: 5/8 -> FAIL
+   [info] per-trade-averaged excess +35.7 bp/day | next-open execution: 66 trades, total +29.1%, daily excess +3.9 bp (t +0.64)
+R3 Double 7's
+   trades 73 (avg 7.6 days; in market 27% of days) | win 75% | avg +0.43% per trade | PF 1.70 | total +31.5% | worst drawdown -9.5%
+   DAILY excess over SPY's average day (gate): 2016-19 +3.4 bp (t +0.63) | 2020-23 -3.0 bp (t -0.36) | pooled t +0.14 (need 2.54) | years with excess > 0: 3/8 -> FAIL
+   [info] per-trade-averaged excess +18.6 bp/day | next-open execution: 73 trades, total +34.7%, daily excess +0.3 bp (t +0.08)
+R4 VIX stretch 3 days, exit RSI2>65
+   trades 59 (avg 3.2 days; in market 9% of days) | win 73% | avg -0.14% per trade | PF 0.83 | total -8.2% | worst drawdown -35.2%
+   DAILY excess over SPY's average day (gate): 2016-19 -5.1 bp (t -0.38) | 2020-23 -14.0 bp (t -0.51) | pooled t -0.62 (need 2.54) | years with excess > 0: 5/8 -> FAIL
+   [info] per-trade-averaged excess +26.9 bp/day | next-open execution: 59 trades, total -7.6%, daily excess -8.4 bp (t -0.71)
+R5 VIX RSI, exit RSI2>65
+   trades 63 (avg 3.7 days; in market 11% of days) | win 73% | avg +0.37% per trade | PF 1.93 | total +23.3% | worst drawdown -8.3%
+   DAILY excess over SPY's average day (gate): 2016-19 +6.3 bp (t +0.71) | 2020-23 +1.3 bp (t +0.11) | pooled t +0.56 (need 2.54) | years with excess > 0: 4/8 -> FAIL
+   [info] per-trade-averaged excess +26.4 bp/day | next-open execution: 63 trades, total +25.7%, daily excess +2.7 bp (t +0.48)
+R6 10-day low >SMA200, hold 5
+   trades 69 (avg 5.0 days; in market 17% of days) | win 62% | avg +0.33% per trade | PF 1.48 | total +22.5% | worst drawdown -11.4%
+   DAILY excess over SPY's average day (gate): 2016-19 +4.1 bp (t +0.60) | 2020-23 -4.3 bp (t -0.44) | pooled t +0.08 (need 2.54) | years with excess > 0: 3/8 -> FAIL
+   [info] per-trade-averaged excess +0.4 bp/day | next-open execution: 69 trades, total +27.5%, daily excess +0.6 bp (t +0.13)
+R7 end of month + down close, hold 5
+   trades 41 (avg 5.0 days; in market 10% of days) | win 73% | avg +1.33% per trade | PF 4.03 | total +54.7% | worst drawdown -6.4%
+   DAILY excess over SPY's average day (gate): 2016-19 +16.4 bp (t +2.06) | 2020-23 +33.4 bp (t +1.45) | pooled t +2.35 (need 2.54) | years with excess > 0: 8/8 -> FAIL
+   [info] per-trade-averaged excess +22.5 bp/day | next-open execution: 41 trades, total +45.0%, daily excess +14.1 bp (t +1.92)
+R8 SHORT <SMA200 after 4 up closes, cover <SMA5
+   trades 8 (avg 2.5 days; in market 1% of days) | win 100% | avg +1.11% per trade | PF nan | total +8.9% | worst drawdown +0.0%
+   DAILY excess over SPY's average day (gate): 2016-19 +36.2 bp (t +1.95) | 2020-23 +62.2 bp (t +0.92) | pooled t +1.53 (need 2.54) | years with excess > 0: 4/8 -> FAIL
+   [info] per-trade-averaged excess +80.4 bp/day | next-open execution: 8 trades, total +2.1%, daily excess +10.7 bp (t +0.55)
+R9 10-day low, exit >SMA10
+   trades 83 (avg 5.9 days; in market 24% of days) | win 71% | avg +0.15% per trade | PF 1.17 | total +12.7% | worst drawdown -29.6%
+   DAILY excess over SPY's average day (gate): 2016-19 +1.9 bp (t +0.23) | 2020-23 -1.3 bp (t -0.10) | pooled t +0.02 (need 2.54) | years with excess > 0: 4/8 -> FAIL
+   [info] per-trade-averaged excess +30.0 bp/day | next-open execution: 83 trades, total +16.5%, daily excess +0.2 bp (t +0.03)

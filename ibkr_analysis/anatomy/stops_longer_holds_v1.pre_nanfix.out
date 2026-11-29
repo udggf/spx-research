@@ -1,0 +1,41 @@
+reproduction of his own holds: max diff 1.42e-14 on 74 calls
+
+FULL-SCREEN 36 (m069+)  (median minutes to 15:55 after entry: 242)
+exit                                mean   trim2  median  win%
+his own holds                      +12.1    +5.5    -5.6    47
+his holds + stop -20%               +9.3    +0.9   -18.8    39
+his holds + stop -35%               +9.8    +2.6    -9.8    44
+his holds + stop -50%              +10.0    +3.6    -5.6    47
+fixed 60                            +9.6    +3.6   -14.0    44
+fixed 60 + stop -20%                +8.0    -0.8   -21.3    33
+fixed 60 + stop -35%                +4.6    -3.5   -32.3    39
+fixed 60 + stop -50%                +4.4    -2.8   -17.4    42
+fixed 90                            +4.3    -3.8    -1.5    50
+fixed 120                           +6.9    -4.0   -17.7    44
+to 15:55                           -18.4   -33.2   -64.3    33
+his holds, 60s held to 120         +16.8    +6.4    -8.7    44
+his holds, 60s held to 15:55        +4.0    -8.0   -13.9    42
+
+ALL 74  (median minutes to 15:55 after entry: 276)
+exit                                mean   trim2  median  win%
+his own holds                       +2.2    -1.0    -9.0    35
+his holds + stop -20%               -1.2    -5.5   -20.0    24
+his holds + stop -35%               +2.8    -1.6   -10.0    34
+his holds + stop -50%               +1.8    -2.3    -9.0    35
+fixed 60                            -1.7    -5.2   -17.8    38
+fixed 60 + stop -20%                -1.7    -6.8   -21.4    22
+fixed 60 + stop -35%                -1.4    -6.1   -35.1    32
+fixed 60 + stop -50%                -2.3    -6.6   -19.7    36
+fixed 90                            -8.0   -13.3   -30.0    38
+fixed 120                          -12.3   -18.1   -28.1    36
+to 15:55                           -26.3   -24.2   -75.6    28
+his holds, 60s held to 120          +0.5    -4.7   -13.3    32
+his holds, 60s held to 15:55       -10.5   -12.4   -15.7    28
+
+VERDICT (prereg bars)
+  stop -20% on his holds: no (full -2.8, all -3.5 pts)
+  stop -35% on his holds: no (full -2.3, all +0.5 pts)
+  stop -50% on his holds: no (full -2.2, all -0.5 pts)
+  f90 vs fixed 60: no (full -5.3, all -6.4 pts)
+  f120 vs fixed 60: no (full -2.8, all -10.6 pts)
+  fclose vs fixed 60: no (full -28.1, all -24.7 pts)

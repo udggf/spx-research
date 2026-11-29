@@ -1,0 +1,47 @@
+{
+ "as_of": "2026-11-27",
+ "go_live": "2026-11-24",
+ "books": {
+  "SPY v1.1": {
+   "forward_closed": 0,
+   "forward_total_pct": 0.0,
+   "forward_mean_pct": null,
+   "forward_win_pct": null,
+   "forward_worst_pct": null,
+   "open": null,
+   "today_action": "flat"
+  },
+  "SPY v1.2": {
+   "forward_closed": 0,
+   "forward_total_pct": 0.0,
+   "forward_mean_pct": null,
+   "forward_win_pct": null,
+   "forward_worst_pct": null,
+   "open": null,
+   "today_action": "flat"
+  },
+  "SPY/QQQ/DIA v1.1": {
+   "forward_closed": 0,
+   "forward_total_pct": 0.0,
+   "forward_mean_pct": null,
+   "forward_win_pct": null,
+   "forward_worst_pct": null,
+   "open": null,
+   "today_action": "flat"
+  },
+  "SPY/QQQ/DIA v1.2": {
+   "forward_closed": 0,
+   "forward_total_pct": 0.0,
+   "forward_mean_pct": null,
+   "forward_win_pct": null,
+   "forward_worst_pct": null,
+   "open": null,
+   "today_action": "flat"
+  }
+ },
+ "data": [
+  "SPY to 2026-11-27 (yahoo overlap max diff 0.0000)",
+  "QQQ to 2026-11-27 (yahoo overlap max diff 0.0000)",
+  "DIA to 2026-11-27 (yahoo overlap max diff 0.0000)"
+ ]
+}

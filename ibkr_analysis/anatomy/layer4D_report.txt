@@ -1,0 +1,11 @@
+LAYER 4 GROUP D - CRABEL OPENING-RANGE BREAKOUT, SPY 2016-2023 (one ORB per day, stop at the opposite level, exit at the close)
+days with an ORB trade: 1970 | all-days win rate 42.9% | average result +0.10 stretch
+
+  DESIGN D1 after contraction vs all days (book: more wins): 337 vs 986 trades, win 49.0%, diff +6.9 pts (t +2.19), avg result +0.27 stretch
+  DESIGN D2 after expansion vs all days (book: fewer wins): 257 vs 986 trades, win 36.2%, diff -5.9 pts (t -1.74), avg result -0.16 stretch
+  DESIGN D3 ORB with the gap vs against it (gap >= 0.5 stretch): 421 vs 406 trades, win 43.0%, diff +0.4 pts (t +0.11), avg result +0.06 stretch
+  DESIGN D4a down ORB after a bear hook vs all down ORBs: 5 vs 488 trades, win 20.0%, diff -19.8 pts (t -1.10), avg result -1.24 stretch
+  DESIGN D4b up ORB after a bull hook vs all up ORBs: 6 vs 498 trades, win 66.7%, diff +22.3 pts (t +1.15), avg result +1.02 stretch
+
+SELECTED ON DESIGN: ['D1 after contraction vs all days (book: more wins)']
+  CONFIRM D1 after contraction vs all days (book: more wins): diff +2.1 pts (t +0.67, need 1.64) by year 2020 +8.3 2021 -0.9 2022 +4.2 2023 -3.5 -> NOT CONFIRMED

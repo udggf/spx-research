@@ -1,0 +1,10 @@
+days 898 2023-04-03 .. 2026-10-29
+first quote minute counts: {571: 896, 569: 1, 481: 1} | last: {964: 889, 794: 5, 795: 2}
+days with no same-day SPXW symbols: []
+crossed quotes: total 0 | days with any 0
+share of quote rows with no bid: median 0.061 (far out-of-the-money options often have no bid)
+minutes 09:31-15:59 with no two-sided ATM call/put pair: median 0.0 | days with > 10: ['2023-07-03', '2023-11-24', '2024-07-03', '2024-11-29', '2024-12-24', '2025-04-09', '2025-07-03', '2025-10-22', '2025-11-28', '2025-12-24', '2026-08-25']
+implied-SPX one-minute spikes that reverse (> 0.3%): total 23 | days: ['2025-04-07', '2025-04-09', '2025-04-10']
+09:31 implied SPX vs band centre (SPY open x 10.05), %: median -0.217 | 1st / 99th pct -1.54 0.138
+days where SPX left the +-5% strike band: ['2025-04-07', '2025-04-08', '2025-04-09']
+ATM spread % of mid (10:00-15:00), median by year: {'2023': 2.38, '2024': 2.06, '2025': 1.68, '2026': 1.42}

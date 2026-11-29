@@ -1,0 +1,17 @@
+ROUND 2 BATCH A - CALENDAR, VIX AND DAVEY DAILY RULES ON SPY 2016-2023 (dividend-adjusted; costs; excess over the year's average day)
+Bonferroni gate pooled t >= 2.50
+
+H1 turn of the month (close T-1 -> close T+3): trades 95 | win 62% | avg net +0.32% | excess per trade: DESIGN -4.1 bp (t -0.17, n 48) | CONFIRM +24.5 bp (t +0.76, n 47) | pooled t +0.50 | years > 0: 5/8 -> FAIL
+H2 OpEx week (close before the week -> close on expiry day): trades 96 | win 52% | avg net -0.09% | excess per trade: DESIGN +9.6 bp (t +0.40, n 48) | CONFIRM -81.4 bp (t -1.84, n 48) | pooled t -1.41 | years > 0: 3/8 -> FAIL
+   [info] H2 non-quarterly months only (no ex-dividend in the window): trades 64 | win 52% | avg net +0.13% | excess per trade: DESIGN +25.9 bp (t +1.06, n 32) | CONFIRM -54.0 bp (t -1.60, n 32) | pooled t -0.66 | years > 0: 2/8 -> info
+H3 OpEx week minus the 5 days after: trades 96 | win 54% | avg net -0.41% | excess per trade: DESIGN +25.0 bp (t +0.75, n 48) | CONFIRM -107.2 bp (t -1.42, n 48) | pooled t -0.99 | years > 0: 4/8 -> FAIL
+H4 CPI + NFP days (close before -> close of the day), 2018-23: trades 139 | win 57% | avg net +0.09% | excess per trade: DESIGN +17.4 bp (t +1.13, n 47) | CONFIRM -3.1 bp (t -0.21, n 92) | pooled t +0.35 | years > 0: 3/6 -> FAIL
+   [info] H4 CPI only: trades 69 | win 59% | avg net +0.04% | excess per trade: DESIGN +15.1 bp (t +0.93, n 23) | CONFIRM -9.9 bp (t -0.40, n 46) | pooled t -0.09 | years > 0: 4/6 -> info
+   [info] H4 NFP only: trades 70 | win 54% | avg net +0.14% | excess per trade: DESIGN +19.6 bp (t +0.75, n 24) | CONFIRM +3.7 bp (t +0.23, n 46) | pooled t +0.67 | years > 0: 3/6 -> info
+H5 VIX >= 90th percentile of 504 days, hold 5 days: trades 59 | win 58% | avg net +0.15% | excess per trade: DESIGN +7.0 bp (t +0.16, n 33) | CONFIRM -3.1 bp (t -0.03, n 26) | pooled t +0.05 | years > 0: 3/6 -> FAIL
+H6 VIX >= 90th percentile of 504 days, hold 20 days: trades 23 | win 70% | avg net +1.89% | excess per trade: DESIGN +93.1 bp (t +0.89, n 13) | CONFIRM +197.5 bp (t +0.45, n 10) | pooled t +0.72 | years > 0: 6/6 -> TOO RARE TO JUDGE
+H7 Davey 48-bar close breakout + RSI(30) + cooldowns, signal held 20 days: trades 45 | win 60% | avg net +0.57% | excess per trade: DESIGN -105.3 bp (t -2.08, n 23) | CONFIRM +24.5 bp (t +0.20, n 22) | pooled t -0.65 | years > 0: 2/8 -> FAIL
+   [info] H7 Davey 48-bar close breakout + RSI(30) + cooldowns, signal held 5 days: trades 64 | win 66% | avg net +0.42% | excess per trade: DESIGN +21.4 bp (t +0.57, n 31) | CONFIRM +9.0 bp (t +0.29, n 33) | pooled t +0.63 | years > 0: 6/8 -> info
+   [info] H7 Davey 48-bar close breakout + RSI(30) + cooldowns, signal held 10 days: trades 55 | win 65% | avg net +0.02% | excess per trade: DESIGN -14.8 bp (t -0.32, n 27) | CONFIRM -80.7 bp (t -1.14, n 28) | pooled t -1.14 | years > 0: 3/8 -> info
+H8 Davey 2-bar close reversal, stop-and-reverse, stop 0.75 ATR(14): trades 611 | win 37% | avg net +0.02% | excess per trade: DESIGN -3.1 bp (t -0.48, n 313) | CONFIRM +16.0 bp (t +1.39, n 298) | pooled t +0.96 | years > 0: 6/8 -> FAIL
+   [info] H8 without stop Davey 2-bar close reversal, stop-and-reverse: trades 319 | win 62% | avg net +0.17% | excess per trade: DESIGN +0.1 bp (t +0.01, n 161) | CONFIRM +56.8 bp (t +2.32, n 158) | pooled t +2.02 | years > 0: 6/8 -> info

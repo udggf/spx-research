@@ -1,0 +1,747 @@
+
+Every strategy side by side, the biggest loser first (2 with kept nights; each on the nights the bench last kept for it):
+  strategy                 nights trades  won       net before costs   costs      stops (net) SPY right way drawdown refused missed missed right way
+  rev-trend-single-60         170     59  34%   -819.60      -549.50  270.10    27 (-1435.50)         38/59   819.60     152     25            12/25
+  rev-afternoon-single-60     170     59  36%   -807.10      -461.00  346.10    29 (-1795.60)         34/59   807.10      84     21            13/21
+  (net after commissions and the spread; before costs: what SPY's moves made through these trades; SPY right way: trades with SPY the trade's way by the planned exit; refused: entries the gate turned down; missed: approved entries whose price moved away before the fill; missed right way: of those, SPY the entry's way by its planned exit)
+
+====================================================================================================
+Why rev-trend-single-60 did what it did, from the bench's kept nights:
+170 nights (2025-11-03 to 2026-07-09), 61320 decisions, 59 trades
+In short: net -819.60 USD from 59 trades (20 won). Before commissions and the bid-ask spread about -549.50, so costs took 270.10. SPY went the trade's way by its planned exit on 38 of 59. Stops: 27 trades, -1435.50. Largest drawdown 819.60. Missed entries: 25, SPY their way by the planned exit on 12.
+
+A. Every time its signal appeared, and why it did or didn't trade (1557 appearances on 170 nights, 2948 minutes in all; judged on every completed bar with its nightly limits lifted, so appearances while it held a trade or had used its attempts count too):
+  it would have entered 265 times:
+       90×  refused by the gate: max_loss_per_trade
+       59×  traded
+       47×  not asked: it was holding a trade
+       40×  not asked: Tonight's # attempts are used
+       25×  asked, approved, missed: the price moved away before the fill
+        2×  refused by the gate: defined_risk, max_loss_per_trade, entry_price_sane, friction_within_limit, exit_plan_valid
+        1×  not asked: the bench's own bars showed no signal then
+        1×  refused by the gate: friction_within_limit
+  its own filters blocked 1292 times:
+      214×  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+      176×  Signal for calls, but the trend filter blocks it (4h)
+      138×  Signal for calls, but the trend filter blocks it (1h, 4h)
+      137×  Signal for calls, but the trend filter blocks it (15m)
+      135×  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+      128×  Signal for calls, but the trend filter blocks it (15m, 1h)
+       72×  Signal for calls, but the trend filter blocks it (1h)
+       67×  Signal for calls, but the trend filter blocks it (15m, 4h)
+       62×  Signal for puts, but the trend filter blocks it (4h)
+       55×  Signal for puts, but the trend filter blocks it (15m, 1h)
+       38×  Signal for puts, but the trend filter blocks it (1h, 4h)
+       37×  Signal for puts, but the trend filter blocks it (15m, 4h)
+       26×  Signal for puts, but the trend filter blocks it (15m)
+        7×  Signal for puts, but the trend filter blocks it (1h)
+  each time it would have entered (time ET, minutes the signal lasted, side: what happened):
+    2025-11-11 10:07       (  1 min) calls: not asked: the bench's own bars showed no signal then (No reversal signal)
+    2025-11-11 13:37       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-11-12 10:15–10:16 (  2 min) calls: traded 10:16 (stop, net -120.60); then 1 min not asked: it was holding a trade
+    2025-11-12 10:37       (  1 min) calls: not asked: it was holding a trade
+    2025-11-12 11:11–11:13 (  3 min) calls: traded 11:12 (time exit, net +29.40); then 2 min not asked: it was holding a trade
+    2025-11-12 14:15–14:16 (  2 min) calls: traded 14:16 (stop, net -129.90); then 1 min not asked: it was holding a trade
+    2025-11-12 14:34       (  1 min) calls: not asked: it was holding a trade
+    2025-11-12 14:59       (  1 min) calls: not asked: it was holding a trade
+    2025-11-20 13:15       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2025-11-21 11:30       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2025-11-26 14:41       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-01 12:16       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-01 14:01–14:02 (  2 min) calls: traded 14:02 (stop, net -96.50); then 1 min not asked: it was holding a trade
+    2025-12-01 14:06       (  1 min) calls: not asked: it was holding a trade
+    2025-12-01 14:23–14:27 (  5 min) calls: traded 14:24 (stop, net -96.50); then 4 min not asked: it was holding a trade
+    2025-12-02 10:29–10:31 (  3 min) calls: traded 10:30 (stop, net -59.30); then 2 min not asked: it was holding a trade
+    2025-12-02 10:34       (  1 min) calls: not asked: it was holding a trade
+    2025-12-02 11:11–11:15 (  5 min) calls: not asked: it was holding a trade; then 4 min not asked: it was holding a trade
+    2025-12-02 11:25       (  1 min) calls: not asked: it was holding a trade
+    2025-12-03 11:12       (  1 min) calls: traded 11:13 (time exit, net -1.30)
+    2025-12-03 11:51       (  1 min) calls: not asked: it was holding a trade
+    2025-12-03 11:55–11:58 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2025-12-03 13:21       (  1 min) calls: traded 13:22 (time exit, net +23.40)
+    2025-12-03 13:59       (  1 min) calls: not asked: it was holding a trade
+    2025-12-04 10:26       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-04 11:05–11:06 (  2 min) calls: traded 11:06 (time exit, net +52.70); then 1 min not asked: it was holding a trade
+    2025-12-04 12:09–12:12 (  4 min) calls: traded 12:10 (time exit, net -21.30); then 3 min not asked: it was holding a trade
+    2025-12-04 12:33       (  1 min) calls: not asked: it was holding a trade
+    2025-12-04 13:06–13:08 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2025-12-04 13:42       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-04 14:14       (  1 min) calls: traded 14:15 (stop, net -69.90)
+    2025-12-04 14:16–14:17 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2025-12-04 14:19–14:24 (  6 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade, 4 min not asked: Tonight's # attempts are used
+    2025-12-12 10:01       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2025-12-12 10:03       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2025-12-12 10:05       (  1 min) calls: traded 10:06 (stop, net -63.30)
+    2025-12-12 10:08–10:10 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2025-12-12 10:25–10:27 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2025-12-12 10:29       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2025-12-16 13:37       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2025-12-16 14:36       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-01-02 12:14–12:15 (  2 min) puts:  traded 12:15 (time exit, net +69.70); then 1 min not asked: it was holding a trade
+    2026-01-02 12:31–12:32 (  2 min) puts:  not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-01-02 14:13–14:14 (  2 min) puts:  traded 14:14 (stop, net -31.30); then 1 min not asked: it was holding a trade
+    2026-01-07 10:01–10:04 (  4 min) calls: traded 10:02 (stop, net -56.60); then 3 min not asked: it was holding a trade
+    2026-01-07 10:18       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-07 12:33       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-07 12:51–12:53 (  3 min) calls: traded 12:52 (stop, net -67.80); then 2 min not asked: it was holding a trade
+    2026-01-07 13:12       (  1 min) calls: traded 13:13 (stop, net -66.90)
+    2026-01-07 13:16       (  1 min) calls: not asked: it was holding a trade
+    2026-01-07 13:18       (  1 min) calls: not asked: it was holding a trade
+    2026-01-07 14:10–14:13 (  4 min) calls: not asked: Tonight's # attempts are used; then 3 min not asked: Tonight's # attempts are used
+    2026-01-12 14:03       (  1 min) calls: asked, refused by the gate: friction_within_limit (a round trip's friction $2.30 a contract is 23.0% of the $10.00 paid; the limit is 15%)
+    2026-01-13 10:03–10:04 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-01-15 12:16–12:17 (  2 min) calls: traded 12:17 (stop, net -31.30); then 1 min not asked: it was holding a trade
+    2026-01-15 12:30–12:33 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2026-01-15 12:59–13:00 (  2 min) calls: traded 13:00 (target, net +59.40); then 1 min not asked: it was holding a trade
+    2026-01-15 13:51       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-15 14:01       (  1 min) calls: traded 14:02 (stop, net -36.60)
+    2026-01-15 14:03–14:06 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2026-01-15 14:27       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-15 14:29       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-01-21 10:34       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-01-21 10:36–10:37 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-01-26 14:24       (  1 min) calls: traded 14:25 (time exit, net -15.90)
+    2026-01-27 12:17–12:19 (  3 min) calls: traded 12:18 (stop, net -22.30); then 2 min not asked: it was holding a trade
+    2026-01-27 13:01–13:04 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2026-01-28 10:11       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-01-28 10:35       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-01-28 10:45       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-01-28 11:43       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-02-02 11:41       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-02-02 11:48       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-02-02 13:15–13:16 (  2 min) calls: traded 13:16 (time exit, net -0.60); then 1 min not asked: it was holding a trade
+    2026-02-02 13:19–13:23 (  5 min) calls: not asked: it was holding a trade; then 4 min not asked: it was holding a trade
+    2026-02-02 14:31–14:33 (  3 min) calls: traded 14:32 (stop, net -28.60); then 2 min not asked: it was holding a trade
+    2026-02-04 14:32–14:34 (  3 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-02-05 14:12–14:13 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-02-11 10:56       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-02-11 12:26–12:27 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-02-25 12:29–12:31 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-02-25 13:18       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-05 10:01       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-05 12:05       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-06 10:32–10:33 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-03-06 10:37–10:38 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-03-06 13:13–13:16 (  4 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 3 min not asked: Tonight's # attempts are used
+    2026-03-09 10:39       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-09 12:29       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-16 14:08       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-03-19 12:01–12:04 (  4 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 3 min refused by the gate: max_loss_per_trade
+    2026-03-23 13:37–13:38 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-03-23 14:37–14:38 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-03-24 11:52       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-24 14:39–14:40 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-08 10:32–10:33 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-08 10:36       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-08 10:56–10:57 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-08 12:18       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-08 13:23–13:25 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-04-08 13:28       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-08 14:19–14:21 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-04-08 14:40–14:42 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-04-08 14:44       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-09 12:41–12:42 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-09 13:31–13:32 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-09 14:03–14:05 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min not asked: Tonight's # attempts are used
+    2026-04-09 14:24       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-13 11:32       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-13 12:03–12:04 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-13 13:51       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-13 14:27–14:28 (  2 min) calls: traded 14:28 (target, net +26.70); then 1 min not asked: it was holding a trade
+    2026-04-14 11:07       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-04-14 12:54–12:58 (  5 min) calls: traded 12:55 (time exit, net +2.70); then 4 min not asked: it was holding a trade
+    2026-04-14 13:54       (  1 min) calls: traded 13:55 (stop, net -28.30)
+    2026-04-14 13:57       (  1 min) calls: not asked: it was holding a trade
+    2026-04-14 14:17–14:25 (  9 min) calls: not asked: it was holding a trade; traded 14:22 (time exit, net +35.70); then 7 min not asked: it was holding a trade
+    2026-04-15 10:40       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-15 11:33       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-15 12:41–12:43 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-04-15 12:45       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-15 14:01       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-16 11:30       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-16 12:24       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-04-16 12:31–12:32 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-16 12:34       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-16 13:16       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-16 13:56       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-16 13:58–13:59 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-04-16 14:11       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-16 14:25       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-16 14:28       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-17 13:09       (  1 min) calls: asked, refused by the gate: defined_risk (the entry is not a debit); max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); entry_price_sane (C 711 is crossed); friction_within_limit (the entry pays nothing to measure friction against); exit_plan_valid (the stop 0.465 must be at least 0 and below the entry 0)
+    2026-04-17 13:25       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-17 14:08–14:10 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-04-17 14:52–14:54 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-04-24 14:21       (  1 min) calls: traded 14:22 (target, net +31.70)
+    2026-04-24 14:23       (  1 min) calls: not asked: it was holding a trade
+    2026-04-27 10:31       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-27 10:33       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-27 11:04–11:05 (  2 min) calls: traded 11:05 (time exit, net -9.30); then 1 min not asked: it was holding a trade
+    2026-04-27 11:22–11:23 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-04-27 12:57–12:58 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-27 13:19       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-27 14:44–14:46 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-04-30 12:46       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-30 12:52–12:53 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-30 12:56       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-30 12:58       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-01 10:31–10:33 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-05-01 10:35–10:38 (  4 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade, 2 min not asked: Tonight's # attempts are used
+    2026-05-01 11:02–11:03 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-05-01 12:09–12:11 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-05-05 13:09–13:11 (  3 min) calls: traded 13:10 (target, net +65.40); then 2 min not asked: it was holding a trade
+    2026-05-05 14:35       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-05 14:40–14:41 (  2 min) calls: traded 14:41 (target, net +62.10); then 1 min not asked: it was holding a trade
+    2026-05-06 11:38–11:40 (  3 min) calls: traded 11:39 (time exit, net -16.30); then 2 min not asked: it was holding a trade
+    2026-05-06 11:44       (  1 min) calls: not asked: it was holding a trade
+    2026-05-06 12:47–12:48 (  2 min) calls: traded 12:48 (time exit, net -1.30); then 1 min not asked: it was holding a trade
+    2026-05-06 12:52–12:53 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-06 12:55       (  1 min) calls: not asked: it was holding a trade
+    2026-05-07 11:27       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-07 11:53       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-07 11:58–12:02 (  5 min) calls: traded 11:59 (stop, net -41.30); then 4 min not asked: it was holding a trade
+    2026-05-08 11:10       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-08 11:14       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-08 11:16       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-08 11:18–11:19 (  2 min) calls: traded 11:19 (time exit, net +28.70); then 1 min not asked: it was holding a trade
+    2026-05-08 12:42       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-08 12:44–12:45 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-05-08 13:44–13:45 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-05-08 14:37–14:38 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-05-08 14:42       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-08 14:46–14:49 (  4 min) calls: not asked: Tonight's # attempts are used; then 3 min not asked: Tonight's # attempts are used
+    2026-05-08 14:55–14:56 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-05-11 10:30       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-11 10:32–10:33 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); traded 10:34 (target, net +67.70)
+    2026-05-11 11:15–11:16 (  2 min) calls: traded 11:16 (time exit, net +51.40); then 1 min not asked: it was holding a trade
+    2026-05-11 12:42–12:43 (  2 min) calls: traded 12:43 (stop, net -30.30); then 1 min not asked: it was holding a trade
+    2026-05-11 13:13       (  1 min) calls: not asked: it was holding a trade
+    2026-05-11 14:40–14:42 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-05-11 14:58–14:59 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-05-13 13:59–14:00 (  2 min) calls: traded 14:00 (target, net +75.40); then 1 min not asked: it was holding a trade
+    2026-05-13 14:36–14:38 (  3 min) calls: traded 14:37 (stop, net -48.90); then 2 min not asked: it was holding a trade
+    2026-05-13 14:59       (  1 min) calls: not asked: it was holding a trade
+    2026-05-14 10:00       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-14 12:15       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-14 12:26–12:27 (  2 min) calls: traded 12:27 (stop, net -37.30); then 1 min not asked: it was holding a trade
+    2026-05-14 12:34       (  1 min) calls: not asked: it was holding a trade
+    2026-05-14 13:15–13:17 (  3 min) calls: traded 13:16 (time exit, net +13.40); then 2 min not asked: it was holding a trade
+    2026-05-14 13:19       (  1 min) calls: not asked: it was holding a trade
+    2026-05-14 14:01–14:02 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-14 14:04       (  1 min) calls: not asked: it was holding a trade
+    2026-05-15 13:42       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-15 14:17–14:20 (  4 min) calls: traded 14:18 (stop, net -36.30); then 3 min not asked: it was holding a trade
+    2026-05-15 14:32       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-20 12:21–12:22 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-05-20 13:53       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-20 13:55       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-21 14:49–14:50 (  2 min) calls: traded 14:50 (stop, net -39.30); then 1 min not asked: it was holding a trade
+    2026-05-21 14:53–14:57 (  5 min) calls: not asked: it was holding a trade; traded 14:56 (target, net +79.70); then 3 min not asked: it was holding a trade
+    2026-05-22 10:07       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-22 10:22–10:24 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-05-22 12:16       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-22 13:20       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-22 13:51       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-27 10:26–10:28 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-05-27 10:57       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-27 12:57–12:58 (  2 min) calls: traded 12:58 (stop, net -38.30); then 1 min not asked: it was holding a trade
+    2026-05-27 13:07–13:10 (  4 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade, 2 min not asked: Tonight's # attempts are used
+    2026-05-28 12:37       (  1 min) calls: traded 12:38 (time exit, net -30.60)
+    2026-05-28 13:16–13:17 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-28 14:12–14:13 (  2 min) calls: traded 14:13 (stop, net -51.90); then 1 min not asked: it was holding a trade
+    2026-05-28 14:36–14:38 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2026-05-29 10:09–10:10 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-05-29 10:17–10:18 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-05-29 10:27       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-29 10:44       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-29 11:49       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-29 12:56       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-29 13:23       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-05-29 13:43–13:44 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-06-01 10:00–10:01 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-01 12:11       (  1 min) calls: traded 12:12 (time exit, net +13.70)
+    2026-06-01 12:13       (  1 min) calls: not asked: it was holding a trade
+    2026-06-01 12:18       (  1 min) calls: not asked: it was holding a trade
+    2026-06-01 14:51       (  1 min) calls: traded 14:52 (time exit, net -12.90)
+    2026-06-01 14:53       (  1 min) calls: not asked: it was holding a trade
+    2026-06-02 10:28       (  1 min) calls: asked, refused by the gate: defined_risk (the entry is not a debit); max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); entry_price_sane (C 758 is crossed); friction_within_limit (the entry pays nothing to measure friction against); exit_plan_valid (the stop 0.465 must be at least 0 and below the entry 0)
+    2026-06-02 11:31       (  1 min) calls: traded 11:32 (time exit, net -32.30)
+    2026-06-02 13:18–13:20 (  3 min) calls: traded 13:19 (stop, net -40.60); then 2 min not asked: it was holding a trade
+    2026-06-02 13:24       (  1 min) calls: not asked: it was holding a trade
+    2026-06-03 13:53       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-03 13:55       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-03 13:57       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-06-03 14:28       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-06-04 11:09–11:10 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-09 13:05       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-09 13:21–13:22 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-24 14:25–14:26 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-25 14:19–14:20 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-25 14:26       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-30 10:55       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-30 13:14–13:16 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-06-30 13:32       (  1 min) calls: traded 13:33 (time exit, net +0.70)
+    2026-06-30 13:40       (  1 min) calls: not asked: it was holding a trade
+    2026-07-01 12:40–12:42 (  3 min) calls: traded 12:41 (stop, net -36.30); then 2 min not asked: it was holding a trade
+    2026-07-01 12:53       (  1 min) calls: not asked: it was holding a trade
+    2026-07-01 13:00       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-01 13:45       (  1 min) calls: traded 13:46 (time exit, net -26.30)
+    2026-07-01 13:48       (  1 min) calls: not asked: it was holding a trade
+    2026-07-01 14:16–14:17 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-07-01 14:48       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-07-01 14:54–14:56 (  3 min) calls: traded 14:55 (time exit, net -10.30); then 2 min not asked: it was holding a trade
+    2026-07-02 10:11       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-02 10:28–10:30 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-07-02 10:43–10:44 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min not asked: Tonight's # attempts are used
+    2026-07-02 11:05–11:08 (  4 min) calls: not asked: Tonight's # attempts are used; then 3 min not asked: Tonight's # attempts are used
+    2026-07-02 11:50–11:51 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-07-02 12:24       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-07-06 10:43       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-06 12:27–12:29 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); traded 12:29 (time exit, net +4.70); then 1 min not asked: it was holding a trade
+    2026-07-06 12:31       (  1 min) calls: not asked: it was holding a trade
+    2026-07-06 13:30–13:31 (  2 min) calls: traded 13:31 (stop, net -29.30); then 1 min not asked: it was holding a trade
+    2026-07-06 13:43       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+
+1. What it said, by kind of reason (every decision of the night):
+   43118×  on 168 nights  No reversal signal
+    9683×  on 168 nights  Outside #:#–#:#
+    3587×  on  22 nights  Tonight's # attempts are used
+    2371×  on  32 nights  Holding; the exit plan runs at the broker and in code
+     413×  on  47 nights  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+     328×  on  38 nights  Signal for calls, but the trend filter blocks it (4h)
+     289×  on  41 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+     247×  on  31 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+     216×  on  29 nights  Signal for calls, but the trend filter blocks it (15m)
+     190×  on  43 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+     136×  on  18 nights  Signal for calls, but the trend filter blocks it (15m, 4h)
+     131×  on  22 nights  Signal for calls, but the trend filter blocks it (1h)
+    ... and 12 more kinds
+
+2. Entries it asked for: 228 on 69 nights; the gate approved 84 and refused 144; 59 filled, 25 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 143× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  refused 3× by friction_within_limit: a round trip's friction $2.30 a contract is 23.0% of the $10.00 paid; the limit is 15%
+  refused 2× by defined_risk: the entry is not a debit
+  refused 2× by entry_price_sane: C 711 is crossed
+  refused 2× by exit_plan_valid: the stop 0.465 must be at least 0 and below the entry 0
+  trades a night: 0 on 138 nights, 1 on 12 nights, 2 on 13 nights, 3 on 7 nights
+  the 25 missed entries: SPY went their way by the planned exit on 12 of 25 (average -0.23 USD a share); the 59 filled ones: 38 of 59 (average +0.03). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (32 nights with a trade):
+    1221×  on  11 nights  Tonight's # attempts are used
+    1099×  on  13 nights  No reversal signal
+     903×  on  21 nights  Outside #:#–#:#
+      25×  on   4 nights  Signal for calls, but the trend filter blocks it (15m)
+      10×  on   3 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+       7×  on   1 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+       6×  on   1 nights  Signal for puts, but the trend filter blocks it (1h, 4h)
+       3×  on   2 nights  ENTER (Below the lower band): refused by max_loss_per_trade
+       1×  on   1 nights  Signal for puts, but the trend filter blocks it (4h)
+       1×  on   1 nights  Signal for puts, but the trend filter blocks it (15m)
+       1×  on   1 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+       1×  on   1 nights  ENTER (Below the lower band): approved
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2025-11-12 10:16 11:11 calls  1.00 stop       -120.60   682.96   -1.61  +0.25  -1.61   -1.49   1.00
+  2025-11-12 11:12 12:11 calls  1.11 time exit   +29.40   681.27   +0.66  +1.73  -0.15   +0.66   1.00
+  2025-11-12 14:16 15:02 calls  0.76 stop       -129.90   682.85   -0.42  +0.30  -0.51   -0.22   1.00
+  2025-12-01 14:02 14:13 calls  0.33 stop        -96.50   682.25   -0.52  +0.25  -0.52   -1.94   1.00
+  2025-12-01 14:24 14:33 calls  0.33 stop        -96.50   680.86   -0.69  +0.15  -0.69   -0.45   1.00
+  2025-12-02 10:30 11:29 calls  1.13 stop        -59.30   681.60   -1.76  +2.12  -1.76   -1.76   1.50
+  2025-12-03 11:13 12:12 calls  1.16 time exit    -1.30   681.89   +0.55  +1.57  -0.16   +0.55   1.00
+  2025-12-03 13:22 14:21 calls  0.50 time exit   +23.40   683.68   +0.60  +0.79  -0.13   +0.60   3.00
+  2025-12-04 11:06 12:05 calls  1.16 time exit   +52.70   682.37   +1.81  +2.12  +0.00   +1.81   2.50
+  2025-12-04 12:10 13:09 calls  0.85 time exit   -21.30   683.66   +0.06  +0.77  -0.17   +0.06   1.00
+  2025-12-04 14:15 14:21 calls  0.43 stop        -69.90   683.62   -1.41  +0.00  -1.41   -0.24   1.00
+  2025-12-12 10:06 10:29 calls  1.14 stop        -63.30   686.67   -2.69  +0.00  -2.69   -6.05   1.00
+  2026-01-02 12:15 13:14 puts   0.78 time exit   +69.70   682.30   +1.47  +1.47  -0.42   +1.47   2.00
+  2026-01-02 14:14 14:30 puts   0.60 stop        -31.30   682.37   -0.58  +0.38  -0.59   -1.17   1.00
+  2026-01-07 10:02 10:18 calls  0.52 stop        -56.60   691.84   -0.67  +0.43  -0.67   +0.83   1.00
+  2026-01-07 12:52 13:12 calls  0.20 stop        -67.80   692.96   -0.32  +0.14  -0.32   +0.03   1.00
+  2026-01-07 13:13 14:10 calls  0.40 stop        -66.90   692.70   -0.34  +0.40  -0.57   -0.62   2.00
+  2026-01-15 12:17 12:59 calls  0.60 stop        -31.30   694.85   -0.75  +0.21  -0.75   -0.43   1.00
+  2026-01-15 13:00 13:36 calls  0.31 target      +59.40   693.99   +1.20  +1.20  +0.00   +0.78   1.00
+  2026-01-15 14:02 14:27 calls  0.29 stop        -36.60   694.59   -0.85  +0.00  -0.85   -2.01   2.00
+  2026-01-26 14:25 15:24 calls  0.23 time exit   -15.90   693.53   +0.18  +0.39  -0.04   +0.18   2.00
+  2026-01-27 12:18 13:06 calls  0.41 stop        -22.30   695.49   -0.49  +0.61  -0.49   +0.04   2.00
+  2026-02-02 13:16 14:15 calls  0.30 time exit    -0.60   696.24   +0.48  +0.61  -0.52   +0.48   1.00
+  2026-02-02 14:32 15:00 calls  0.23 stop        -28.60   696.40   -0.88  +0.22  -0.88   -0.60   1.00
+  2026-04-13 14:28 14:49 calls  0.28 target      +26.70   682.24   +0.92  +0.92  +0.00   +1.54   1.00
+  2026-04-14 12:55 13:54 calls  0.45 time exit    +2.70   693.13   +0.54  +0.92  -0.28   +0.54   1.00
+  2026-04-14 13:55 14:21 calls  0.51 stop        -28.30   693.68   -0.98  +0.18  -0.98   -1.13   2.00
+  2026-04-14 14:22 15:21 calls  0.61 time exit   +35.70   692.63   +1.16  +1.16  -0.33   +1.16   1.00
+  2026-04-24 14:22 15:13 calls  0.33 target      +31.70   713.08   +1.23  +1.23  -0.12   +1.08   1.00
+  2026-04-27 11:05 12:04 calls  0.63 time exit    -9.30   712.91   +0.40  +0.49  -0.47   +0.40   1.00
+  2026-05-05 13:10 14:09 calls  0.34 target      +65.40   723.24   +1.05  +1.05  -0.00   +1.05   1.00
+  2026-05-05 14:41 15:11 calls  0.22 target      +62.10   724.16   +0.74  +0.74  +0.00   +0.54   1.00
+  2026-05-06 11:39 12:38 calls  0.76 time exit   -16.30   731.60   +0.02  +0.42  -0.52   +0.02   1.00
+  2026-05-06 12:48 13:47 calls  0.51 time exit    -1.30   731.23   +0.62  +0.67  -0.50   +0.62   1.00
+  2026-05-07 11:59 12:13 calls  0.73 stop        -41.30   734.07   -1.46  +0.00  -1.46   -2.39   1.00
+  2026-05-08 11:19 12:18 calls  0.82 time exit   +28.70   736.16   +1.20  +1.28  +0.00   +1.20   1.00
+  2026-05-11 10:34 10:54 calls  0.69 target      +67.70   738.20   +1.60  +1.60  +0.00   +1.72   1.00
+  2026-05-11 11:16 12:15 calls  0.48 time exit   +51.40   739.17   +0.95  +1.12  +0.00   +0.95   3.00
+  2026-05-11 12:43 13:17 calls  0.57 stop        -30.30   739.25   -0.31  +0.63  -0.31   +1.18   1.50
+  2026-05-13 14:00 14:15 calls  0.39 target      +75.40   742.13   +1.19  +1.19  +0.00   +0.64   1.00
+  2026-05-13 14:37 15:25 calls  0.29 stop        -48.90   743.04   +0.07  +0.62  -0.41   +0.46   1.00
+  2026-05-14 12:27 13:10 calls  0.72 stop        -37.30   748.02   -0.57  +0.30  -0.57   -1.31   1.00
+  2026-05-14 13:16 14:15 calls  0.58 time exit   +13.40   746.91   +0.92  +1.29  -0.46   +0.92   1.00
+  2026-05-15 14:18 14:31 calls  0.62 stop        -36.30   742.55   -1.14  +0.00  -1.14   -2.07   1.00
+  2026-05-21 14:50 14:55 calls  0.61 stop        -39.30   742.38   -2.04  +0.57  -2.04   +0.29   1.00
+  2026-05-21 14:56 15:10 calls  0.81 target      +79.70   740.41   +2.00  +2.00  -0.07   +2.25   3.00
+  2026-05-27 12:58 13:09 calls  0.74 stop        -38.30   749.67   -1.04  +0.18  -1.04   +0.22   1.00
+  2026-05-28 12:38 13:37 calls  0.39 time exit   -30.60   754.12   +0.09  +0.70  +0.00   +0.09   3.00
+  2026-05-28 14:13 15:01 calls  0.30 stop        -51.90   754.49   -0.35  +0.32  -0.35   -0.01   1.00
+  2026-06-01 12:12 13:11 calls  0.64 time exit   +13.70   756.50   +0.71  +1.43  -0.47   +0.71   2.00
+  2026-06-01 14:52 15:30 calls  0.27 time exit   -12.90   759.51   +0.17  +0.24  -0.12   +0.17   2.00
+  2026-06-02 11:32 12:31 calls  0.77 time exit   -32.30   759.79   -0.35  +0.20  -0.50   -0.35   3.00
+  2026-06-02 13:19 13:39 calls  0.36 stop        -40.60   759.37   -0.52  +0.08  -0.52   -0.47   1.00
+  2026-06-30 13:33 14:32 calls  0.61 time exit    +0.70   746.37   +0.28  +0.70  -0.18   +0.28   1.00
+  2026-07-01 12:41 13:00 calls  0.67 stop        -36.30   748.50   -0.95  +0.11  -0.95   -0.55   1.00
+  2026-07-01 13:46 14:45 calls  0.54 time exit   -26.30   747.57   -0.38  +0.13  -0.76   -0.38   3.00
+  2026-07-01 14:55 15:30 calls  0.51 time exit   -10.30   746.49   +0.44  +1.13  +0.00   +0.44   1.00
+  2026-07-06 12:29 13:28 calls  0.50 time exit    +4.70   750.61   +0.32  +0.89  -0.16   +0.32   1.00
+  2026-07-06 13:31 13:43 calls  0.48 stop        -29.30   750.50   -0.77  +0.09  -0.77   +0.84   1.00
+
+5. How the trades ended:
+  stop          27 trades, net -1435.50, average  -53.17
+  target         8 trades, net  +468.10, average  +58.51
+  time exit     24 trades, net  +147.80, average   +6.16
+  won 20 of 59 (34%); average win +39.72, average loss -41.38
+  SPY had gone the trade's way at the exit on 31 of 59 trades (average -0.02 USD)
+  ... and by the planned exit on 38 of 59 (average +0.03 USD)
+  stopped out 27 times (net -1435.50); on 8 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 132.60 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 137.50 USD, 1.38 a contract a trade. Net -819.60; before both costs about -549.50
+  the opposite way: SPY went against the trade by the planned exit on 21 of 59 trades (average -0.03 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 819.60 USD, from the starting balance to the low on 2026-07-06: 59 trades, 20 won
+  stop          27 trades, net -1435.50
+  target         8 trades, net  +468.10
+  time exit     24 trades, net  +147.80
+  the worst of them: 2025-11-12 14:16 calls stop -129.90; 2025-11-12 10:16 calls stop -120.60; 2025-12-01 14:02 calls stop -96.50; 2025-12-01 14:24 calls stop -96.50; 2025-12-04 14:15 calls stop -69.90
+
+====================================================================================================
+Why rev-afternoon-single-60 did what it did, from the bench's kept nights:
+170 nights (2025-11-03 to 2026-07-09), 61320 decisions, 59 trades
+In short: net -807.10 USD from 59 trades (21 won). Before commissions and the bid-ask spread about -461.00, so costs took 346.10. SPY went the trade's way by its planned exit on 34 of 59. Stops: 29 trades, -1795.60. Largest drawdown 807.10. Missed entries: 21, SPY their way by the planned exit on 13.
+
+A. Every time its signal appeared, and why it did or didn't trade (940 appearances on 170 nights, 1766 minutes in all; judged on every completed bar with its nightly limits lifted, so appearances while it held a trade or had used its attempts count too):
+  it would have entered 181 times:
+       59×  traded
+       50×  refused by the gate: max_loss_per_trade
+       45×  not asked: it was holding a trade
+       18×  asked, approved, missed: the price moved away before the fill
+        7×  not asked: Tonight's # attempts are used
+        1×  refused by the gate: friction_within_limit
+        1×  refused by the gate: defined_risk, max_loss_per_trade, entry_price_sane, friction_within_limit, exit_plan_valid
+  its own filters blocked 759 times:
+      144×  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+      100×  Signal for calls, but the trend filter blocks it (4h)
+       85×  Signal for calls, but the trend filter blocks it (1h, 4h)
+       77×  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+       73×  Signal for calls, but the trend filter blocks it (15m, 1h)
+       70×  Signal for calls, but the trend filter blocks it (15m)
+       42×  Signal for calls, but the trend filter blocks it (15m, 4h)
+       41×  Signal for puts, but the trend filter blocks it (4h)
+       38×  Signal for calls, but the trend filter blocks it (1h)
+       27×  Signal for puts, but the trend filter blocks it (15m, 1h)
+       21×  Signal for puts, but the trend filter blocks it (1h, 4h)
+       20×  Signal for puts, but the trend filter blocks it (15m, 4h)
+       16×  Signal for puts, but the trend filter blocks it (15m)
+        5×  Signal for puts, but the trend filter blocks it (1h)
+  each time it would have entered (time ET, minutes the signal lasted, side: what happened):
+    2025-11-11 13:37       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-11-12 14:15–14:16 (  2 min) calls: traded 14:16 (stop, net -129.90); then 1 min not asked: it was holding a trade
+    2025-11-12 14:34       (  1 min) calls: not asked: it was holding a trade
+    2025-11-12 14:59       (  1 min) calls: not asked: it was holding a trade
+    2025-11-20 13:15       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2025-11-26 14:41       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-01 12:16       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-01 14:01–14:02 (  2 min) calls: traded 14:02 (stop, net -115.80); then 1 min not asked: it was holding a trade
+    2025-12-01 14:06       (  1 min) calls: not asked: it was holding a trade
+    2025-12-01 14:23–14:27 (  5 min) calls: traded 14:24 (stop, net -115.80); then 4 min not asked: it was holding a trade
+    2025-12-03 13:21       (  1 min) calls: traded 13:22 (time exit, net +35.10)
+    2025-12-03 13:59       (  1 min) calls: not asked: it was holding a trade
+    2025-12-04 12:09–12:12 (  4 min) calls: traded 12:10 (time exit, net -21.30); then 3 min not asked: it was holding a trade
+    2025-12-04 12:33       (  1 min) calls: not asked: it was holding a trade
+    2025-12-04 13:06–13:08 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2025-12-04 13:42       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2025-12-04 14:14       (  1 min) calls: traded 14:15 (stop, net -69.90)
+    2025-12-04 14:16–14:17 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2025-12-04 14:19–14:24 (  6 min) calls: not asked: it was holding a trade; traded 14:22 (target, net +149.10); then 4 min not asked: it was holding a trade
+    2025-12-16 13:37       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2025-12-16 14:36       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-01-02 12:14–12:15 (  2 min) puts:  traded 12:15 (time exit, net +139.40); then 1 min not asked: it was holding a trade
+    2026-01-02 12:31–12:32 (  2 min) puts:  not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-01-02 14:13–14:14 (  2 min) puts:  traded 14:14 (stop, net -93.90); then 1 min not asked: it was holding a trade
+    2026-01-07 12:33       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-07 12:51–12:53 (  3 min) calls: traded 12:52 (stop, net -101.70); then 2 min not asked: it was holding a trade
+    2026-01-07 13:12       (  1 min) calls: traded 13:13 (stop, net -89.20)
+    2026-01-07 13:16       (  1 min) calls: not asked: it was holding a trade
+    2026-01-07 13:18       (  1 min) calls: not asked: it was holding a trade
+    2026-01-07 14:10–14:13 (  4 min) calls: traded 14:11 (stop, net -101.70); then 3 min not asked: it was holding a trade
+    2026-01-12 14:03       (  1 min) calls: asked, refused by the gate: friction_within_limit (a round trip's friction $2.30 a contract is 23.0% of the $10.00 paid; the limit is 15%)
+    2026-01-15 12:16–12:17 (  2 min) calls: traded 12:17 (stop, net -62.60); then 1 min not asked: it was holding a trade
+    2026-01-15 12:30–12:33 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2026-01-15 12:59–13:00 (  2 min) calls: traded 13:00 (target, net +89.10); then 1 min not asked: it was holding a trade
+    2026-01-15 13:51       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-15 14:01       (  1 min) calls: traded 14:02 (stop, net -73.20)
+    2026-01-15 14:03–14:06 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2026-01-15 14:27       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-01-15 14:29       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-01-26 14:24       (  1 min) calls: traded 14:25 (time exit, net -21.20)
+    2026-01-27 12:17–12:19 (  3 min) calls: traded 12:18 (stop, net -44.60); then 2 min not asked: it was holding a trade
+    2026-01-27 13:01–13:04 (  4 min) calls: not asked: it was holding a trade; then 3 min not asked: it was holding a trade
+    2026-02-02 13:15–13:16 (  2 min) calls: traded 13:16 (time exit, net -0.90); then 1 min not asked: it was holding a trade
+    2026-02-02 13:19–13:23 (  5 min) calls: not asked: it was holding a trade; then 4 min not asked: it was holding a trade
+    2026-02-02 14:31–14:33 (  3 min) calls: traded 14:32 (stop, net -57.20); then 2 min not asked: it was holding a trade
+    2026-02-04 14:32–14:34 (  3 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-02-05 14:12–14:13 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-02-11 12:26–12:27 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min asked, approved, missed: the price moved away before the fill
+    2026-02-25 12:29–12:31 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-02-25 13:18       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-05 12:05       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-06 13:13–13:16 (  4 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 3 min refused by the gate: max_loss_per_trade
+    2026-03-09 12:29       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-03-16 14:08       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-03-19 12:01–12:04 (  4 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 3 min refused by the gate: max_loss_per_trade
+    2026-03-23 13:37–13:38 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-03-23 14:37–14:38 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-03-24 14:39–14:40 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-08 12:18       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-08 13:23–13:25 (  3 min) calls: traded 13:24 (time exit, net -23.30); then 2 min not asked: it was holding a trade
+    2026-04-08 13:28       (  1 min) calls: not asked: it was holding a trade
+    2026-04-08 14:19–14:21 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2026-04-08 14:40–14:42 (  3 min) calls: traded 14:41 (stop, net -33.30); then 2 min not asked: it was holding a trade
+    2026-04-08 14:44       (  1 min) calls: not asked: it was holding a trade
+    2026-04-09 12:41–12:42 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-09 13:31–13:32 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-04-09 14:03–14:05 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min not asked: Tonight's # attempts are used
+    2026-04-09 14:24       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-04-13 12:03–12:04 (  2 min) calls: traded 12:04 (target, net +57.70); then 1 min not asked: it was holding a trade
+    2026-04-13 13:51       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-04-13 14:27–14:28 (  2 min) calls: traded 14:28 (target, net +53.40); then 1 min not asked: it was holding a trade
+    2026-04-14 12:54–12:58 (  5 min) calls: traded 12:55 (time exit, net +5.40); then 4 min not asked: it was holding a trade
+    2026-04-14 13:54       (  1 min) calls: traded 13:55 (stop, net -28.30)
+    2026-04-14 13:57       (  1 min) calls: not asked: it was holding a trade
+    2026-04-14 14:17–14:25 (  9 min) calls: not asked: it was holding a trade; traded 14:22 (time exit, net +35.70); then 7 min not asked: it was holding a trade
+    2026-04-15 12:41–12:43 (  3 min) calls: traded 12:42 (time exit, net +11.70); then 2 min not asked: it was holding a trade
+    2026-04-15 12:45       (  1 min) calls: not asked: it was holding a trade
+    2026-04-15 14:01       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-04-16 12:24       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-04-16 12:31–12:32 (  2 min) calls: traded 12:32 (stop, net -48.30); then 1 min not asked: it was holding a trade
+    2026-04-16 12:34       (  1 min) calls: not asked: it was holding a trade
+    2026-04-16 13:16       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-16 13:56       (  1 min) calls: traded 13:57 (stop, net -36.30)
+    2026-04-16 13:58–13:59 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-04-16 14:11       (  1 min) calls: not asked: it was holding a trade
+    2026-04-16 14:25       (  1 min) calls: traded 14:26 (time exit, net +42.70)
+    2026-04-16 14:28       (  1 min) calls: not asked: it was holding a trade
+    2026-04-17 13:09       (  1 min) calls: asked, refused by the gate: defined_risk (the entry is not a debit); max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); entry_price_sane (C 711 is crossed); friction_within_limit (the entry pays nothing to measure friction against); exit_plan_valid (the stop 0.465 must be at least 0 and below the entry 0)
+    2026-04-17 13:25       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-04-17 14:08–14:10 (  3 min) calls: traded 14:09 (stop, net -41.30); then 2 min not asked: it was holding a trade
+    2026-04-17 14:52–14:54 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2026-04-24 14:21       (  1 min) calls: traded 14:22 (target, net +63.40)
+    2026-04-24 14:23       (  1 min) calls: not asked: it was holding a trade
+    2026-04-27 12:57–12:58 (  2 min) calls: traded 12:58 (time exit, net +41.70); then 1 min not asked: it was holding a trade
+    2026-04-27 13:19       (  1 min) calls: not asked: it was holding a trade
+    2026-04-27 14:44–14:46 (  3 min) calls: traded 14:45 (time exit, net +0.70); then 2 min not asked: it was holding a trade
+    2026-04-30 12:46       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-04-30 12:52–12:53 (  2 min) calls: traded 12:53 (target, net +85.70); then 1 min not asked: it was holding a trade
+    2026-04-30 12:56       (  1 min) calls: not asked: it was holding a trade
+    2026-04-30 12:58       (  1 min) calls: not asked: it was holding a trade
+    2026-05-01 12:09–12:11 (  3 min) calls: traded 12:10 (stop, net -44.30); then 2 min not asked: it was holding a trade
+    2026-05-05 13:09–13:11 (  3 min) calls: traded 13:10 (target, net +98.10); then 2 min not asked: it was holding a trade
+    2026-05-05 14:35       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-05 14:40–14:41 (  2 min) calls: traded 14:41 (target, net +103.50); then 1 min not asked: it was holding a trade
+    2026-05-06 12:47–12:48 (  2 min) calls: traded 12:48 (time exit, net -3.90); then 1 min not asked: it was holding a trade
+    2026-05-06 12:52–12:53 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-06 12:55       (  1 min) calls: not asked: it was holding a trade
+    2026-05-07 12:00–12:02 (  3 min) calls: traded 12:01 (stop, net -62.30); then 2 min not asked: it was holding a trade
+    2026-05-08 12:42       (  1 min) calls: traded 12:43 (time exit, net +1.70)
+    2026-05-08 12:44–12:45 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-08 13:44–13:45 (  2 min) calls: traded 13:45 (time exit, net -27.90); then 1 min not asked: it was holding a trade
+    2026-05-08 14:37–14:38 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-08 14:42       (  1 min) calls: not asked: it was holding a trade
+    2026-05-08 14:46–14:49 (  4 min) calls: traded 14:47 (stop, net -79.80); then 3 min not asked: it was holding a trade
+    2026-05-08 14:55–14:56 (  2 min) calls: not asked: it was holding a trade; then 1 min asked, approved, missed: the price moved away before the fill
+    2026-05-11 12:42–12:43 (  2 min) calls: traded 12:43 (stop, net -60.60); then 1 min not asked: it was holding a trade
+    2026-05-11 13:13       (  1 min) calls: not asked: it was holding a trade
+    2026-05-11 14:40–14:42 (  3 min) calls: traded 14:41 (stop, net -69.90); then 2 min not asked: it was holding a trade
+    2026-05-11 14:58–14:59 (  2 min) calls: not asked: it was holding a trade; traded 15:00 (stop, net -62.60)
+    2026-05-13 13:59–14:00 (  2 min) calls: traded 14:00 (target, net +37.70); then 1 min not asked: it was holding a trade
+    2026-05-13 14:36–14:38 (  3 min) calls: traded 14:37 (stop, net -32.60); then 2 min not asked: it was holding a trade
+    2026-05-13 14:59       (  1 min) calls: not asked: it was holding a trade
+    2026-05-14 12:15       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-14 12:26–12:27 (  2 min) calls: traded 12:27 (stop, net -37.30); then 1 min not asked: it was holding a trade
+    2026-05-14 12:34       (  1 min) calls: not asked: it was holding a trade
+    2026-05-14 13:15–13:17 (  3 min) calls: traded 13:16 (time exit, net +6.70); then 2 min not asked: it was holding a trade
+    2026-05-14 13:19       (  1 min) calls: not asked: it was holding a trade
+    2026-05-14 14:01–14:02 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-14 14:04       (  1 min) calls: not asked: it was holding a trade
+    2026-05-15 13:42       (  1 min) calls: asked, approved, missed: the price moved away before the fill
+    2026-05-15 14:17–14:20 (  4 min) calls: traded 14:18 (stop, net -36.30); then 3 min not asked: it was holding a trade
+    2026-05-15 14:32       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-20 12:21–12:22 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-05-20 13:53       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-20 13:55       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-21 14:49–14:50 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min asked, approved, missed: the price moved away before the fill
+    2026-05-21 14:53–14:57 (  5 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade, 2 min not asked: Tonight's # attempts are used
+    2026-05-22 12:16       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-22 13:20       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-22 13:51       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-27 12:57–12:58 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-05-27 13:07–13:10 (  4 min) calls: traded 13:08 (time exit, net -4.30); then 3 min not asked: it was holding a trade
+    2026-05-28 12:37       (  1 min) calls: traded 12:38 (time exit, net -15.30)
+    2026-05-28 13:16–13:17 (  2 min) calls: not asked: it was holding a trade; then 1 min not asked: it was holding a trade
+    2026-05-28 14:12–14:13 (  2 min) calls: traded 14:13 (stop, net -17.30); then 1 min not asked: it was holding a trade
+    2026-05-28 14:36–14:38 (  3 min) calls: not asked: it was holding a trade; then 2 min not asked: it was holding a trade
+    2026-05-29 12:56       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-29 13:23       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-05-29 13:43–13:44 (  2 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-01 12:11       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-01 12:13       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-01 12:18       (  1 min) calls: traded 12:19 (target, net +46.70)
+    2026-06-01 14:51       (  1 min) calls: traded 14:52 (time exit, net -4.30)
+    2026-06-01 14:53       (  1 min) calls: not asked: it was holding a trade
+    2026-06-02 13:18–13:20 (  3 min) calls: traded 13:19 (stop, net -20.30); then 2 min not asked: it was holding a trade
+    2026-06-02 13:24       (  1 min) calls: not asked: it was holding a trade
+    2026-06-03 13:53       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-03 13:55       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-03 13:57       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-03 14:28       (  1 min) puts:  asked, approved, missed: the price moved away before the fill
+    2026-06-09 13:05       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-09 13:21–13:22 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-24 14:25–14:26 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-25 14:19–14:20 (  2 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 1 min refused by the gate: max_loss_per_trade
+    2026-06-25 14:26       (  1 min) puts:  asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-30 13:14–13:16 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-06-30 13:32       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-06-30 13:40       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-01 12:40–12:42 (  3 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1); then 2 min refused by the gate: max_loss_per_trade
+    2026-07-01 12:53       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-01 13:00       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-01 13:45       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-07-01 13:48       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-07-01 14:16–14:17 (  2 min) calls: not asked: Tonight's # attempts are used; then 1 min not asked: Tonight's # attempts are used
+    2026-07-01 14:48       (  1 min) calls: not asked: Tonight's # attempts are used
+    2026-07-01 14:54–14:56 (  3 min) calls: not asked: Tonight's # attempts are used; then 2 min not asked: Tonight's # attempts are used
+    2026-07-02 12:24       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+    2026-07-06 12:27–12:29 (  3 min) calls: traded 12:28 (time exit, net +5.70); then 2 min not asked: it was holding a trade
+    2026-07-06 12:31       (  1 min) calls: not asked: it was holding a trade
+    2026-07-06 13:30–13:31 (  2 min) calls: traded 13:31 (stop, net -29.30); then 1 min not asked: it was holding a trade
+    2026-07-06 13:43       (  1 min) calls: asked, refused by the gate: max_loss_per_trade (quantity and multiplier must be whole numbers of at least 1)
+
+1. What it said, by kind of reason (every decision of the night):
+   30596×  on 168 nights  Outside #:#–#:#
+   26359×  on 168 nights  No reversal signal
+    2255×  on  33 nights  Holding; the exit plan runs at the broker and in code
+     565×  on   6 nights  Tonight's # attempts are used
+     270×  on  45 nights  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+     182×  on  26 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+     170×  on  32 nights  Signal for calls, but the trend filter blocks it (4h)
+     145×  on  27 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+     120×  on  19 nights  Signal for calls, but the trend filter blocks it (15m)
+     113×  on  35 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+      84×  on  13 nights  Signal for calls, but the trend filter blocks it (15m, 4h)
+      72×  on  35 nights  ENTER (Below the lower band): approved
+    ... and 12 more kinds
+
+2. Entries it asked for: 160 on 61 nights; the gate approved 80 and refused 80; 59 filled, 21 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 79× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  refused 2× by friction_within_limit: a round trip's friction $2.30 a contract is 23.0% of the $10.00 paid; the limit is 15%
+  refused 1× by defined_risk: the entry is not a debit
+  refused 1× by entry_price_sane: C 711 is crossed
+  refused 1× by exit_plan_valid: the stop 0.465 must be at least 0 and below the entry 0
+  trades a night: 0 on 137 nights, 1 on 14 nights, 2 on 12 nights, 3 on 7 nights
+  the 21 missed entries: SPY went their way by the planned exit on 13 of 21 (average +0.44 USD a share); the 59 filled ones: 34 of 59 (average +0.14). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (33 nights with a trade):
+    1354×  on  31 nights  Outside #:#–#:#
+    1052×  on  18 nights  No reversal signal
+     106×  on   2 nights  Tonight's # attempts are used
+      20×  on   6 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+      20×  on   5 nights  Signal for calls, but the trend filter blocks it (15m)
+       2×  on   2 nights  Signal for puts, but the trend filter blocks it (1h, 4h)
+       1×  on   1 nights  Signal for puts, but the trend filter blocks it (15m)
+       1×  on   1 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+       1×  on   1 nights  ENTER (Below the lower band): approved
+       1×  on   1 nights  ENTER (Below the lower band): refused by max_loss_per_trade
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2025-11-12 14:16 15:02 calls  0.76 stop       -129.90   682.85   -0.42  +0.30  -0.51   -0.22   1.00
+  2025-12-01 14:02 14:13 calls  0.33 stop       -115.80   682.25   -0.52  +0.25  -0.52   -1.94   1.00
+  2025-12-01 14:24 14:33 calls  0.33 stop       -115.80   680.86   -0.69  +0.15  -0.69   -0.45   1.00
+  2025-12-03 13:22 14:21 calls  0.50 time exit   +35.10   683.68   +0.60  +0.79  -0.13   +0.60   3.00
+  2025-12-04 12:10 13:09 calls  0.85 time exit   -21.30   683.66   +0.06  +0.77  -0.17   +0.06   1.00
+  2025-12-04 14:15 14:21 calls  0.43 stop        -69.90   683.62   -1.41  +0.00  -1.41   -0.24   1.00
+  2025-12-04 14:22 14:37 calls  0.51 target     +149.10   681.96   +1.76  +1.76  -0.31   +1.10   1.50
+  2026-01-02 12:15 13:14 puts   0.78 time exit  +139.40   682.30   +1.47  +1.47  -0.42   +1.47   2.00
+  2026-01-02 14:14 14:30 puts   0.60 stop        -93.90   682.37   -0.58  +0.38  -0.59   -1.17   1.00
+  2026-01-07 12:52 13:12 calls  0.20 stop       -101.70   692.96   -0.32  +0.14  -0.32   +0.03   1.00
+  2026-01-07 13:13 14:10 calls  0.40 stop        -89.20   692.70   -0.34  +0.40  -0.57   -0.62   2.00
+  2026-01-07 14:11 14:16 calls  0.20 stop       -101.70   691.93   -0.24  +0.14  -0.24   -0.50   1.00
+  2026-01-15 12:17 12:59 calls  0.60 stop        -62.60   694.85   -0.75  +0.21  -0.75   -0.43   1.00
+  2026-01-15 13:00 13:36 calls  0.31 target      +89.10   693.99   +1.20  +1.20  +0.00   +0.78   1.00
+  2026-01-15 14:02 14:27 calls  0.29 stop        -73.20   694.59   -0.85  +0.00  -0.85   -2.01   2.00
+  2026-01-26 14:25 15:24 calls  0.23 time exit   -21.20   693.53   +0.18  +0.39  -0.04   +0.18   2.00
+  2026-01-27 12:18 13:06 calls  0.41 stop        -44.60   695.49   -0.49  +0.61  -0.49   +0.04   2.00
+  2026-02-02 13:16 14:15 calls  0.30 time exit    -0.90   696.24   +0.48  +0.61  -0.52   +0.48   1.00
+  2026-02-02 14:32 15:00 calls  0.23 stop        -57.20   696.40   -0.88  +0.22  -0.88   -0.60   1.00
+  2026-04-08 13:24 14:23 calls  0.72 time exit   -23.30   675.38   -0.48  +1.15  -0.59   -0.48   1.00
+  2026-04-08 14:41 14:56 calls  0.64 stop        -33.30   674.36   -0.74  +0.00  -0.74   -0.84   1.00
+  2026-04-13 12:04 12:22 calls  0.59 target      +57.70   679.07   +1.53  +1.53  +0.00   +3.41   1.50
+  2026-04-13 14:28 14:49 calls  0.28 target      +53.40   682.24   +0.92  +0.92  +0.00   +1.54   1.00
+  2026-04-14 12:55 13:54 calls  0.45 time exit    +5.40   693.13   +0.54  +0.92  -0.28   +0.54   1.00
+  2026-04-14 13:55 14:21 calls  0.51 stop        -28.30   693.68   -0.98  +0.18  -0.98   -1.13   2.00
+  2026-04-14 14:22 15:21 calls  0.61 time exit   +35.70   692.63   +1.16  +1.16  -0.33   +1.16   1.00
+  2026-04-15 12:42 13:41 calls  0.81 time exit   +11.70   696.41   +1.10  +1.58  -0.38   +1.10   1.00
+  2026-04-16 12:32 13:06 calls  0.87 stop        -48.30   701.73   -1.39  +0.00  -1.39   -1.03   1.00
+  2026-04-16 13:57 14:25 calls  0.70 stop        -36.30   700.62   -0.71  +0.38  -0.71   -0.17   1.00
+  2026-04-16 14:26 15:25 calls  0.78 time exit   +42.70   699.90   +1.14  +1.19  -0.26   +1.14   1.00
+  2026-04-17 14:09 15:06 calls  0.79 stop        -41.30   709.63   -0.15  +0.67  -0.34   -0.15   1.00
+  2026-04-24 14:22 15:13 calls  0.33 target      +63.40   713.08   +1.23  +1.23  -0.12   +1.08   1.00
+  2026-04-27 12:58 13:57 calls  0.80 time exit   +41.70   713.90   +0.87  +1.30  +0.00   +0.87   1.00
+  2026-04-27 14:45 15:30 calls  0.58 time exit    +0.70   714.89   +0.25  +0.28  -0.17   +0.25   2.00
+  2026-04-30 12:53 13:31 calls  0.87 target      +85.70   714.38   +2.14  +2.14  -0.41   +2.28   1.00
+  2026-05-01 12:10 12:49 calls  0.81 stop        -44.30   722.54   -0.97  +0.60  -0.97   -0.36   1.00
+  2026-05-05 13:10 14:09 calls  0.34 target      +98.10   723.24   +1.05  +1.05  -0.00   +1.05   1.00
+  2026-05-05 14:41 15:11 calls  0.22 target     +103.50   724.16   +0.74  +0.74  +0.00   +0.54   1.00
+  2026-05-06 12:48 13:47 calls  0.51 time exit    -3.90   731.23   +0.62  +0.67  -0.50   +0.62   1.00
+  2026-05-07 12:01 12:16 calls  1.08 stop        -62.30   733.58   -1.50  +0.21  -1.50   -1.54   1.00
+  2026-05-08 12:43 13:42 calls  0.89 time exit    +1.70   736.97   +0.43  +0.85  -0.16   +0.43   2.00
+  2026-05-08 13:45 14:44 calls  0.39 time exit   -27.90   737.28   +0.21  +0.59  -0.16   +0.21   1.00
+  2026-05-08 14:47 14:56 calls  0.23 stop        -79.80   737.14   -0.96  +0.00  -0.96   -0.51   1.00
+  2026-05-11 12:43 13:17 calls  0.57 stop        -60.60   739.25   -0.31  +0.63  -0.31   +1.18   1.50
+  2026-05-11 14:41 14:59 calls  0.40 stop        -69.90   739.70   -0.82  +0.12  -0.82   -1.21   1.00
+  2026-05-11 15:00 15:21 calls  0.57 stop        -62.60   738.53   -0.12  +0.56  -0.25   -0.03   1.00
+  2026-05-13 14:00 14:15 calls  0.39 target      +37.70   742.13   +1.19  +1.19  +0.00   +0.64   1.00
+  2026-05-13 14:37 15:25 calls  0.29 stop        -32.60   743.04   +0.07  +0.62  -0.41   +0.46   1.00
+  2026-05-14 12:27 13:10 calls  0.72 stop        -37.30   748.02   -0.57  +0.30  -0.57   -1.31   1.00
+  2026-05-14 13:16 14:15 calls  0.58 time exit    +6.70   746.91   +0.92  +1.29  -0.46   +0.92   1.00
+  2026-05-15 14:18 14:31 calls  0.62 stop        -36.30   742.55   -1.14  +0.00  -1.14   -2.07   1.00
+  2026-05-27 13:08 14:07 calls  0.49 time exit    -4.30   748.86   +0.68  +1.11  -0.55   +0.68   1.00
+  2026-05-28 12:38 13:37 calls  0.39 time exit   -15.30   754.12   +0.09  +0.70  +0.00   +0.09   3.00
+  2026-05-28 14:13 15:01 calls  0.30 stop        -17.30   754.49   -0.35  +0.32  -0.35   -0.01   1.00
+  2026-06-01 12:19 12:53 calls  0.48 target      +46.70   756.07   +1.45  +1.45  +0.00   +1.18   1.00
+  2026-06-01 14:52 15:30 calls  0.27 time exit    -4.30   759.51   +0.17  +0.24  -0.12   +0.17   2.00
+  2026-06-02 13:19 13:39 calls  0.36 stop        -20.30   759.37   -0.52  +0.08  -0.52   -0.47   1.00
+  2026-07-06 12:28 13:27 calls  0.54 time exit    +5.70   750.68   +0.37  +0.82  -0.23   +0.37   1.00
+  2026-07-06 13:31 13:43 calls  0.48 stop        -29.30   750.50   -0.77  +0.09  -0.77   +0.84   1.00
+
+5. How the trades ended:
+  stop          29 trades, net -1795.60, average  -61.92
+  target        10 trades, net  +784.40, average  +78.44
+  time exit     20 trades, net  +204.10, average  +10.21
+  won 21 of 59 (36%); average win +52.90, average loss -50.47
+  SPY had gone the trade's way at the exit on 30 of 59 trades (average +0.08 USD)
+  ... and by the planned exit on 34 of 59 (average +0.14 USD)
+  stopped out 29 times (net -1795.60); on 5 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 178.10 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 168.00 USD, 1.25 a contract a trade. Net -807.10; before both costs about -461.00
+  the opposite way: SPY went against the trade by the planned exit on 25 of 59 trades (average -0.14 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 807.10 USD, from the starting balance to the low on 2026-07-06: 59 trades, 21 won
+  stop          29 trades, net -1795.60
+  target        10 trades, net  +784.40
+  time exit     20 trades, net  +204.10
+  the worst of them: 2025-11-12 14:16 calls stop -129.90; 2025-12-01 14:02 calls stop -115.80; 2025-12-01 14:24 calls stop -115.80; 2026-01-07 12:52 calls stop -101.70; 2026-01-07 14:11 calls stop -101.70

@@ -1,0 +1,35 @@
+========================================================================================================
+TASK B1 READ-ONLY AUDIT: condition_map_daily_v1.csv & condition_map_v1.py
+========================================================================================================
+Rows: 2002 (2016-01-05 .. 2023-12-29) | Columns: 42
+
+1. INDEPENDENT CHECK OF THE 10 SAMPLE DAYS (against raw 1m parquet + daily + VIX)
+   date       | cl1m_ok hi_ok lo_ok p_cl_ok vix_ok off_ok | loc           level            px | check
+   2016-01-20 |    True  True  True    True   True   True | BREAK DOWN    PDL          186.20 | OK
+   2016-12-01 |    True  True  True    True   True   True | BREAK DOWN    PDL          220.31 | OK
+   2017-10-17 |    True  True  True    True   True   True | MID           both sides      n/a | OK
+   2018-09-04 |    True  True  True    True   True   True | AT SUPPORT    PWL          288.68 | OK
+   2019-07-22 |    True  True  True    True   True   True | AT RESISTANCE wVAL         298.40 | OK
+   2020-06-09 |    True  True  True    True   True   True | BREAK DOWN    PWH          321.27 | OK
+   2021-04-27 |    True  True  True    True   True   True | MID           both sides      n/a | OK
+   2022-03-11 |    True  True  True    True   True   True | BREAK DOWN    PDL          420.44 | OK
+   2023-01-27 |    True  True  True    True   True   True | BREAK UP      PDH          404.92 | OK
+   2023-12-15 |    True  True  True    True   True   True | AT SUPPORT    PDL          469.25 | OK
+
+2. INDEPENDENT LOOK-AHEAD CHECK ON THE 5 NON-PANEL INPUT COLUMNS (cut 2020-12-31 vs full)
+   Max diff (cut 2020-12-31 vs full 2023-12-31) across all 5 cols: 0.00e+00 -> PASS
+   Max diff (recomputed vs condition_map_daily_v1.csv) across all 5 cols: 1.11e-16
+
+3. AUDIT FINDINGS (with file:line references)
+   [PASS] Sample days verified: 10/10 exact matches on prices, VIX, levels, and location logic.
+   [PASS] Look-ahead on ALL 34 input columns: 0 diffs (both the 29 panel columns & the 5 daily/VIX columns).
+   [NOTE 1] condition_map_v1.py:137-138 — Timing of `vix_close` and `vix_pct_1y`: CBOE VIX closes at 16:15 ET
+            (15 minutes AFTER SPY 16:00 MOC). Valid for next-day 09:30 decisions, but MUST NOT be used at
+            15:59/16:00 MOC (use prior-day VIX or 15:59 intraday VIX for same-day MOC decisions).
+            Also note: line 137 uses `vixs.reindex(LB.date)` without `.ffill()` (NaNs in 2016-23: 0).
+   [NOTE 2] condition_map_v1.py:62,69 — Half-day prior-day skip: because `Panel` excludes the 9 half-days,
+            on the 9 days immediately following a half-day (e.g. 2017-11-27 after 2017-11-24),
+            `prior_close_1m`, `PDH`, and `PDL` reference the day BEFORE the half-day rather than the half-day itself.
+   [NOTE 3] condition_map_v1.py:155-169 — Script's built-in look-ahead check verified the 29 panel-built columns
+            only; our independent check above confirms the remaining 5 daily/VIX columns also have 0 diffs.
+   [NOTE 4] condition_map_v1.py:140-145 — Confirmed zero outcome statistics printed or used to pick inputs.

@@ -1,0 +1,15 @@
+============================================================================================================
+TASK B2 AUTOMATED READ-ONLY AUDIT: CLAUDE MINUTE INPUT MATRIX
+Matrix: D:\0dte\ibkr_analysis\anatomy\antigravity_replay\wave1b_dalton_afml_flow_v1.parquet
+============================================================================================================
+Shape: 783,264 rows x 66 cols | Date range: 2016-01-04 .. 2023-12-29
+[PASS] 1. Seal check: max date 2023-12-29 <= 2023-12-31 (2024+ untouched).
+[INFO] 2. Column groups: 64 prefixed (L1/L2/L3/L4/PRIOR), 0 meta/other.
+[PASS]    All 64 prefixed columns documented in WAVE1B_COLUMNS_v1.md.
+[PASS] 3. Outcome-leak ban: 0 forbidden outcome/future names in input columns.
+[PASS] 4. HTF completed-bar check: 0 mid-bar leaks across 23 HTF/daily columns.
+[PASS] 5. VIX lag check on L1_vol_vix_prev: constant intraday, matches VIX_prev (med diff 0.0000 vs same-day 0.6900).
+[INFO] 6. Half-days present in matrix: 9/9 (['2017-11-24', '2019-08-12', '2019-12-24', '2020-11-27', '2020-12-24', '2021-11-26', '2022-11-25', '2023-07-03', '2023-11-24']) | Flag cols: ['L0_is_halt_ffill', 'L2_dalton_halfback_dist_atr']
+[PASS] 7. Truncation look-ahead check: 0 diffs across all 64 columns (488,436 rows <= 2020-12-23).
+
+OVERALL TASK B2 AUDIT VERDICT: PASS (0 failures)

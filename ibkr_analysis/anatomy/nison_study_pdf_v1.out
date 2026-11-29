@@ -1,0 +1,41 @@
+                                name     dirn    n       you       mkt
+0                  bearish_belt_hold  bearish  329  0.455927  0.428571
+4                  bullish_belt_hold  bullish  279  0.526882  0.537634
+2                  bearish_engulfing  bearish  277  0.458484  0.444043
+31                    thrusting_line  bearish  269  0.431227  0.434944
+18                            harami  bullish  220  0.559091  0.631818
+17                            harami  bearish  194  0.412371  0.355670
+6                  bullish_engulfing  bullish  189  0.603175  0.523810
+25                  piercing_pattern  bullish  139  0.582734  0.683453
+15                            hammer  bullish   88  0.568182  0.488636
+9   dark_cloud_cover_failed_midpoint  bearish   82  0.512195  0.378049
+21                      in_neck_line  bearish   76  0.447368  0.421053
+34                      tweezers_top  bearish   65  0.446154  0.461538
+22                   inverted_hammer  bullish   62  0.580645  0.532258
+27                     shooting_star  bearish   60  0.550000  0.400000
+16                       hanging_man  bearish   46  0.500000  0.456522
+7            bullish_separating_line  bullish   38  0.342105  0.605263
+5              bullish_counterattack  bullish   35  0.628571  0.428571
+33                   tweezers_bottom  bullish   35  0.542857  0.485714
+28                   stalled_pattern  bearish   27  0.592593  0.555556
+19                      harami_cross  bearish   26  0.615385  0.538462
+3            bearish_separating_line  bearish   21  0.428571  0.571429
+10                    dragonfly_doji  bullish   21  0.428571  0.476190
+1              bearish_counterattack  bearish   19  0.526316  0.578947
+14                   gravestone_doji  bearish   17  0.235294  0.411765
+20                      harami_cross  bullish   13  0.461538  0.384615
+8                   dark_cloud_cover  bearish   13  0.384615  0.461538
+24                      on_neck_line  bearish    8  0.250000  0.500000
+             n       you       mkt
+at_level                          
+False     1888  0.483051  0.488347
+True       783  0.530013  0.480204
+       n       you       mkt
+tf                          
+1m   429  0.501166  0.503497
+5m   449  0.494432  0.492205
+15m  448  0.506696  0.500000
+1h   411  0.491484  0.496350
+4h   483  0.482402  0.469979
+D    451  0.505543  0.456763
+PDF: D:\0dte\ibkr_analysis\anatomy\WHAT_THE_BOT_LEARNED_2026-11-28.pdf

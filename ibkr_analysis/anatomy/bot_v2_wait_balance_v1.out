@@ -1,0 +1,14 @@
+wait margin chosen (nested): {0.05: 96}
+bot   buy  hold  sell
+his                  
+buy    20    19     1
+hold    6    13     5
+sell    2    21     9
+1. kappa +0.183 (90% +0.06..+0.29)  bar +0.338 -> FAIL
+2. side agreement on his sure trades (38): 55%  bar 85% -> FAIL
+3. holds on his holds 54% (bar >= 30%), holds on his trades 56% (bar <= 25%) -> FAIL
+   side agreement where both trade: 91% (32) | bot buy share 65% vs his 56%
+   470 set, balanced side model: 59.4% (bar 68.8%)
+   money: 39 priced calls, fixed 60 +0.1% a trade | beats 68% of random direction
+
+FROZEN for s045-s079: wait margin 0.05; biggest weights (+ = buy): {'body1': 0.11, 'm1_band': 0.06, 'd_yday_lo': -0.04, '4h_body': 0.04, 'htf_band': -0.04, 'D_lotail': 0.04, 'd_yday_hi': 0.03, '4h_lotail': 0.03, 'rej_lo': 0.03, 'n_up_str': -0.03}

@@ -1,0 +1,685 @@
+
+Every strategy side by side, the biggest loser first (11 with kept nights; each on the nights the bench last kept for it):
+  strategy                 nights trades  won       net before costs   costs      stops (net) SPY right way drawdown refused missed missed right way
+  rev-majority-30m             50     22  18%   -220.20      -114.50  105.70       4 (-97.40)          9/22   223.60     194     22            15/22
+  breakout                     50     23  22%   -185.80       -74.50  111.30     13 (-295.80)          8/23   241.00       6     16             9/16
+  above-open-puts              50     24  29%   -179.40       -66.50  112.90       4 (-99.40)         13/24   203.40     176     17            11/17
+  fade                         50     23   4%   -173.80       -66.00  107.80       1 (-24.60)         11/23   188.40       8     11             6/11
+  below-open                   50     19  37%   -139.40       -43.50   95.90       3 (-79.80)          8/19   151.80     121     16            13/16
+  rev-vol-up                   50     10  10%   -127.00       -80.50   46.50       2 (-40.20)          4/10   127.00      68      8              6/8
+  rev-afternoon                50     12  17%   -121.20       -63.50   57.70       4 (-91.40)          3/12   121.20      82      9              6/9
+  pullback                     50      8  12%   -111.80       -71.50   40.30      5 (-120.00)           5/8   111.80       1      0                 
+  below-prev-close             50     13  31%    -65.80        -1.50   64.30                           8/13    65.80     114     20            14/20
+  momentum                     50      1   0%    -21.60       -17.00    4.60       1 (-21.60)                  21.60      14      4                 
+  rev-candles                  50      1 100%    +11.40       +17.00    5.60                            1/1     0.00       1      0                 
+  (net after commissions and the spread; before costs: what SPY's moves made through these trades; SPY right way: trades with SPY the trade's way by the planned exit; refused: entries the gate turned down; missed: approved entries whose price moved away before the fill; missed right way: of those, SPY the entry's way by its planned exit)
+
+The 10 that lost the most, one by one:
+
+====================================================================================================
+Why rev-majority-30m did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 22 trades
+In short: net -220.20 USD from 22 trades (4 won). Before commissions and the bid-ask spread about -114.50, so costs took 105.70. SPY went the trade's way by its planned exit on 9 of 22. Stops: 4 trades, -97.40. Largest drawdown 223.60. Missed entries: 22, SPY their way by the planned exit on 15.
+
+1. What it said, by kind of reason (every decision of the night):
+    9256×  on  50 nights  No reversal signal
+    6375×  on  36 nights  Tonight's # attempts are used
+    1450×  on  50 nights  Outside #:#–#:#
+     598×  on  22 nights  Holding; the exit plan runs at the broker and in code
+      99×  on  30 nights  ENTER (Below the lower band): refused by max_trades_per_session
+      90×  on   8 nights  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+      81×  on  18 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+      77×  on  10 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+      59×  on   9 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+      33×  on  33 nights  ENTER (Below the lower band): approved
+      21×  on   6 nights  ENTER (Below the lower band): refused by friction_within_limit
+      20×  on   5 nights  Signal for puts, but the trend filter blocks it (15m, 4h)
+    ... and 13 more kinds
+
+2. Entries it asked for: 209 on 47 nights; the gate approved 44 and refused 165; 22 filled, 22 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 140× by max_trades_per_session: 1 entries today; the limit is 1
+  refused 45× by friction_within_limit: a round trip's friction $4.60 a contract is 18.4% of the $25.00 paid; the limit is 15%
+  refused 3× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  refused 2× by defined_risk: the entry is not a debit
+  refused 2× by entry_price_sane: C 757 is crossed
+  refused 2× by exit_plan_valid: the stop 0.01 must be at least 0 and below the entry 0
+  trades a night: 0 on 28 nights, 1 on 22 nights
+  the 22 missed entries: SPY went their way by the planned exit on 15 of 22 (average +0.31 USD a share); the 22 filled ones: 9 of 22 (average -0.45). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (22 nights with a trade):
+    2889×  on  15 nights  Tonight's # attempts are used
+    2353×  on  21 nights  No reversal signal
+     350×  on   7 nights  Outside #:#–#:#
+      42×  on  13 nights  ENTER (Below the lower band): refused by max_trades_per_session
+      35×  on   5 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+      26×  on   4 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+      13×  on   7 nights  ENTER (Above the upper band): refused by max_trades_per_session
+      12×  on   2 nights  Signal for puts, but the trend filter blocks it (15m, 1h)
+      11×  on   4 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+       7×  on   1 nights  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+       5×  on   2 nights  ENTER (Below the lower band): refused by max_trades_per_session, friction_within_limit
+       4×  on   4 nights  ENTER (Above the upper band): refused by max_trades_per_session, friction_within_limit
+    ... and 2 more kinds
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-29 11:04 11:33 calls  0.45 time exit    -9.60   711.00   -0.27  +0.18  -0.74   -0.27   2.00
+  2026-05-01 10:32 11:01 calls  0.47 time exit   -24.60   723.82   -1.17  +0.00  -1.42   -1.17   2.00
+  2026-05-04 11:00 11:19 calls  0.34 stop        -20.60   720.91   -1.23  +0.34  -1.23   -2.50   2.00
+  2026-05-06 11:39 12:08 calls  0.41 time exit    -5.60   731.60   +0.19  +0.31  -0.52   +0.19   2.00
+  2026-05-08 11:11 11:40 calls  0.46 time exit    +3.40   736.80   +0.48  +0.51  -0.64   +0.48   2.00
+  2026-05-18 10:32 11:01 calls  0.42 time exit    -8.60   739.02   -0.21  +0.00  -2.35   -0.21   2.50
+  2026-05-22 10:08 10:37 calls  0.47 time exit    -1.60   745.71   +0.56  +0.56  -1.18   +0.56   2.00
+  2026-05-26 10:57 11:18 calls  0.39 stop        -22.60   751.42   -1.35  +0.04  -1.35   -1.09   2.00
+  2026-05-27 10:27 10:56 calls  0.48 time exit    -4.60   749.75   +0.24  +1.26  -0.19   +0.24   2.00
+  2026-05-29 10:10 10:39 calls  0.40 time exit   -19.60   757.31   -1.36  +0.42  -1.53   -1.36   2.00
+  2026-06-03 10:51 11:20 calls  0.36 time exit    -6.60   755.81   +0.28  +0.69  +0.00   +0.28   2.00
+  2026-06-04 11:10 11:39 puts   0.36 time exit   -12.60   755.37   -0.24  -0.00  -0.50   -0.24   2.00
+  2026-06-12 10:09 10:38 puts   0.46 time exit    -6.60   739.98   -0.20  +0.97  -0.86   -0.20   4.50
+  2026-06-15 10:12 10:41 calls  0.49 time exit    -0.60   752.92   +0.41  +0.73  -0.23   +0.41   2.00
+  2026-06-22 10:18 10:30 calls  0.48 stop        -26.60   748.38   -1.87  +0.26  -1.87   -3.22   2.00
+  2026-06-24 10:48 11:17 puts   0.39 time exit   -11.60   738.63   -0.39  +0.50  -1.16   -0.39   2.50
+  2026-06-25 14:20 14:49 puts   0.34 time exit   +13.40   734.82   +1.61  +1.74  -1.03   +1.61   2.50
+  2026-06-26 10:02 10:31 puts   0.39 time exit   -18.60   731.59   -1.87  -0.00  -2.22   -1.87   2.50
+  2026-06-29 12:34 13:03 calls  0.34 time exit    +8.40   738.00   +1.01  +1.01  +0.00   +1.01   2.00
+  2026-07-02 10:29 10:58 calls  0.45 time exit   -20.60   748.00   -1.12  +1.06  -1.59   -1.12   2.00
+  2026-07-07 10:12 10:36 calls  0.49 stop        -27.60   747.78   -1.74  +0.00  -1.74   -1.88   2.00
+  2026-07-08 13:25 13:54 puts   0.37 time exit    +3.40   745.44   +0.89  +1.09  -0.45   +0.89   2.00
+
+5. How the trades ended:
+  stop           4 trades, net   -97.40, average  -24.35
+  time exit     18 trades, net  -122.80, average   -6.82
+  won 4 of 22 (18%); average win +7.15, average loss -13.82
+  SPY had gone the trade's way at the exit on 9 of 22 trades (average -0.33 USD)
+  ... and by the planned exit on 9 of 22 (average -0.45 USD)
+  stopped out 4 times (net -97.40); on 0 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 57.20 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 48.50 USD, 2.20 a contract a trade. Net -220.20; before both costs about -114.50
+  the opposite way: SPY went against the trade by the planned exit on 13 of 22 trades (average +0.45 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 223.60 USD, from the starting balance to the low on 2026-07-07: 21 trades, 3 won
+  stop           4 trades, net   -97.40
+  time exit     17 trades, net  -126.20
+  the worst of them: 2026-07-07 10:12 calls stop -27.60; 2026-06-22 10:18 calls stop -26.60; 2026-05-01 10:32 calls time exit -24.60; 2026-05-26 10:57 calls stop -22.60; 2026-05-04 11:00 calls stop -20.60
+
+====================================================================================================
+Why breakout did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 23 trades
+In short: net -185.80 USD from 23 trades (5 won). Before commissions and the bid-ask spread about -74.50, so costs took 111.30. SPY went the trade's way by its planned exit on 8 of 23. Stops: 13 trades, -295.80. Largest drawdown 241.00. Missed entries: 16, SPY their way by the planned exit on 9.
+
+1. What it said, by kind of reason (every decision of the night):
+   11987×  on  45 nights  One attempt a night, already made
+    2759×  on  23 nights  Holding; the exit plan runs at the broker and in code
+    2709×  on  46 nights  SPY # inside the range #–#
+     750×  on  50 nights  Opening range still forming
+      26×  on  26 nights  ENTER (Opening range #–# broken up at #): approved
+      13×  on  13 nights  ENTER (Opening range #–# broken down at #): approved
+       3×  on   3 nights  ENTER (Opening range #–# broken up at #): refused by friction_within_limit
+       2×  on   2 nights  ENTER (Opening range #–# broken down at #): refused by friction_within_limit
+       1×  on   1 nights  ENTER (Opening range #–# broken up at #): refused by max_loss_per_trade
+
+2. Entries it asked for: 45 on 45 nights; the gate approved 39 and refused 6; 23 filled, 16 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 5× by friction_within_limit: a round trip's friction $5.60 a contract is 16.5% of the $34.00 paid; the limit is 15%
+  refused 1× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  trades a night: 0 on 27 nights, 1 on 23 nights
+  the 16 missed entries: SPY went their way by the planned exit on 9 of 16 (average -0.14 USD a share); the 23 filled ones: 8 of 23 (average -1.25). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (23 nights with a trade):
+    4783×  on  23 nights  One attempt a night, already made
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-28 10:37 13:56 puts   0.34 stop        -20.60   710.70   -0.27  +1.30  -0.27   -0.82   2.00
+  2026-04-29 10:15 11:53 calls  0.46 invalidati  -12.60   711.13   -0.71  +0.94  -0.87   -0.56   2.00
+  2026-04-30 10:10 10:47 puts   0.36 stop        -20.60   711.15   -1.70  +0.62  -1.70   -7.22   2.00
+  2026-05-04 10:14 11:19 calls  0.33 stop        -19.60   721.04   -1.37  +0.99  -1.37   -3.51   2.00
+  2026-05-11 10:18 10:32 calls  0.35 stop        -20.60   739.31   -1.41  +0.24  -1.41   -0.78   2.00
+  2026-05-12 10:02 11:26 puts   0.32 target      +29.40   735.08   +3.16  +3.16  -1.14   -0.91   3.00
+  2026-05-15 10:20 11:08 calls  0.40 stop        -22.60   742.00   -1.73  +0.35  -1.73   -0.37   2.00
+  2026-05-19 10:10 12:26 puts   0.38 stop        -23.60   733.35   -1.10  +1.56  -1.10   -1.05   2.00
+  2026-05-22 10:08 11:17 puts   0.38 stop        -21.60   745.71   -1.43  +1.18  -1.43   -1.42   2.00
+  2026-05-28 10:02 11:28 calls  0.42 target      +39.40   750.41   +3.62  +3.62  -0.30   +3.82   4.00
+  2026-05-29 10:04 10:26 calls  0.49 stop        -27.60   757.78   -1.56  +0.00  -1.56   -2.30   2.00
+  2026-06-02 10:06 15:00 calls  0.43 time exit   +27.40   757.71   +1.34  +2.62  -0.07   +1.34   2.50
+  2026-06-03 12:20 13:57 puts   0.33 stop        -20.60   754.90   -0.85  +1.26  -0.85   -0.67   2.00
+  2026-06-10 10:11 10:56 calls  0.46 stop        -25.60   736.62   -3.25  +1.61  -3.25   -9.17   2.00
+  2026-06-12 10:19 15:00 calls  0.50 time exit   -10.60   740.55   +0.43  +3.74  -3.22   +0.43   2.50
+  2026-06-17 10:01 10:24 puts   0.38 invalidati  -16.60   750.26   -1.41  +0.31  -1.41   +4.27   2.00
+  2026-06-22 10:12 10:24 calls  0.47 stop        -27.60   749.55   -1.75  +0.00  -1.75   -5.82   2.00
+  2026-06-26 10:02 15:00 calls  0.48 time exit   -12.60   731.59   +0.02  +4.76  -0.10   +0.02   2.00
+  2026-06-29 10:09 10:34 puts   0.36 stop        -22.60   735.21   -2.21  +2.50  -2.21   -5.47   2.00
+  2026-07-01 10:13 15:00 calls  0.43 time exit   -11.60   746.62   +0.24  +2.78  -0.65   +0.24   2.00
+  2026-07-06 10:25 14:59 calls  0.43 target      +40.40   749.64   +2.27  +2.28  -0.44   +2.28   3.50
+  2026-07-08 10:41 12:44 puts   0.40 stop        -22.60   742.49   -1.37  +2.75  -1.46   -2.84   2.00
+  2026-07-09 11:08 13:28 calls  0.40 target      +37.40   749.32   +2.38  +2.38  -0.24   +1.71   2.00
+
+5. How the trades ended:
+  invalidation   2 trades, net   -29.20, average  -14.60
+  stop          13 trades, net  -295.80, average  -22.75
+  target         4 trades, net  +146.60, average  +36.65
+  time exit      4 trades, net    -7.40, average   -1.85
+  won 5 of 23 (22%); average win +34.80, average loss -19.99
+  SPY had gone the trade's way at the exit on 8 of 23 trades (average -0.38 USD)
+  ... and by the planned exit on 8 of 23 (average -1.25 USD)
+  stopped out 13 times (net -295.80); on 0 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 59.80 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 51.50 USD, 2.24 a contract a trade. Net -185.80; before both costs about -74.50
+  the opposite way: SPY went against the trade by the planned exit on 15 of 23 trades (average +1.25 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 241.00 USD, from the starting balance to the low on 2026-07-01: 20 trades, 3 won
+  invalidation   2 trades, net   -29.20
+  stop          12 trades, net  -273.20
+  target         2 trades, net   +68.80
+  time exit      4 trades, net    -7.40
+  the worst of them: 2026-05-29 10:04 calls stop -27.60; 2026-06-22 10:12 calls stop -27.60; 2026-06-10 10:11 calls stop -25.60; 2026-05-19 10:10 puts stop -23.60; 2026-05-15 10:20 calls stop -22.60
+
+====================================================================================================
+Why above-open-puts did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 24 trades
+In short: net -179.40 USD from 24 trades (7 won). Before commissions and the bid-ask spread about -66.50, so costs took 112.90. SPY went the trade's way by its planned exit on 13 of 24. Stops: 4 trades, -99.40. Largest drawdown 203.40. Missed entries: 17, SPY their way by the planned exit on 11.
+
+1. What it said, by kind of reason (every decision of the night):
+    6607×  on  31 nights  Tonight's # attempts are used
+    5352×  on  29 nights  Not holding: above_open
+    3771×  on  41 nights  Cooling down after the #:# entry
+    1700×  on  50 nights  Outside #:#–#:#
+     637×  on  24 nights  Holding; the exit plan runs at the broker and in code
+      84×  on  33 nights  ENTER (All hold): refused by max_trades_per_session
+      41×  on  41 nights  ENTER (All hold): approved
+      34×  on  23 nights  ENTER (All hold): refused by max_trades_per_session, friction_within_limit
+      23×  on  13 nights  ENTER (All hold): refused by friction_within_limit
+       1×  on   1 nights  ENTER (All hold): refused by entry_price_sane
+
+2. Entries it asked for: 183 on 43 nights; the gate approved 41 and refused 142; 24 filled, 17 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 118× by max_trades_per_session: 1 entries today; the limit is 1
+  refused 57× by friction_within_limit: a round trip's friction $4.60 a contract is 16.4% of the $28.00 paid; the limit is 15%
+  refused 1× by entry_price_sane: P 731 spread 0.16 is wider than 0.1
+  trades a night: 0 on 26 nights, 1 on 24 nights
+  the 17 missed entries: SPY went their way by the planned exit on 11 of 17 (average +0.89 USD a share); the 24 filled ones: 13 of 24 (average -0.02). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (24 nights with a trade):
+    3904×  on  18 nights  Tonight's # attempts are used
+    1505×  on  21 nights  Cooling down after the #:# entry
+    1391×  on   8 nights  Not holding: above_open
+     300×  on   6 nights  Outside #:#–#:#
+      34×  on  18 nights  ENTER (All hold): refused by max_trades_per_session
+      18×  on  14 nights  ENTER (All hold): refused by max_trades_per_session, friction_within_limit
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-28 10:08 10:37 puts   0.39 time exit   +13.40   712.12   +1.42  +1.55  -0.03   +1.42   3.50
+  2026-04-29 10:14 10:43 puts   0.42 time exit    -9.60   711.19   -0.65  +0.16  -0.88   -0.65   2.00
+  2026-04-30 11:31 12:00 puts   0.35 time exit    -7.60   714.60   +0.00  +1.06  -0.38   +0.00   2.00
+  2026-05-04 10:31 11:00 puts   0.34 time exit    -0.60   721.55   +0.64  +0.64  -0.48   +0.64   2.00
+  2026-05-06 10:01 10:30 puts   0.31 time exit   -10.60   729.82   -0.22  +0.92  -0.82   -0.22   2.00
+  2026-05-07 10:41 11:10 puts   0.37 time exit   -12.60   735.24   -0.40  +0.12  -0.86   -0.40   2.00
+  2026-05-08 11:01 11:30 puts   0.35 time exit    -1.60   737.14   +0.26  +0.98  -0.14   +0.26   2.00
+  2026-05-11 11:31 12:00 puts   0.32 time exit    -9.60   740.16   -0.06  +0.39  -0.12   -0.06   2.00
+  2026-05-13 10:26 10:55 puts   0.36 time exit   -13.60   738.42   -0.48  +0.45  -0.48   -0.48   2.00
+  2026-05-14 10:01 10:19 puts   0.39 stop        -22.60   745.00   -1.00  -0.00  -1.00   -0.96   2.50
+  2026-05-21 10:01 10:30 puts   0.39 time exit    +5.40   739.88   +1.38  +2.17  -0.53   +1.38   2.50
+  2026-05-26 10:01 10:30 puts   0.33 time exit   -15.60   750.68   -0.87  -0.00  -1.12   -0.87   2.00
+  2026-05-27 10:01 10:30 puts   0.37 time exit    -1.60   750.56   +0.53  +1.00  -0.70   +0.53   2.00
+  2026-05-28 10:01 10:13 puts   0.37 stop        -34.60   750.61   -2.17  +0.50  -2.17   -2.10   2.00
+  2026-05-29 10:31 11:00 puts   0.34 time exit    +2.40   756.68   +0.64  +1.81  -0.23   +0.64   2.00
+  2026-06-01 11:31 11:37 puts   0.36 stop        -20.60   757.03   -0.30  +0.13  -0.30   +0.31   2.00
+  2026-06-04 10:01 10:30 puts   0.38 time exit   -13.60   753.23   -0.79  +0.82  -0.97   -0.79   2.00
+  2026-06-17 10:17 10:46 puts   0.41 time exit    +2.40   751.34   +1.12  +1.77  -0.80   +1.12   2.00
+  2026-06-23 10:01 10:30 puts   0.42 time exit   -17.60   737.52   -1.38  -0.00  -1.72   -1.38   2.00
+  2026-06-24 10:31 10:52 puts   0.38 stop        -21.60   737.07   -1.72  +0.82  -1.72   -2.60   2.00
+  2026-06-30 10:31 11:00 puts   0.34 time exit    +8.40   744.86   +1.55  +1.66  -0.47   +1.55   2.00
+  2026-07-01 10:13 10:42 puts   0.33 time exit    -4.60   746.62   +0.12  +0.50  -0.36   +0.12   2.00
+  2026-07-08 10:01 10:30 puts   0.41 time exit    +3.40   744.27   +1.16  +1.50  -0.21   +1.16   2.00
+  2026-07-09 10:01 10:30 puts   0.33 time exit    +3.40   748.77   +0.89  +2.90  -0.13   +0.89   2.00
+
+5. How the trades ended:
+  stop           4 trades, net   -99.40, average  -24.85
+  time exit     20 trades, net   -80.00, average   -4.00
+  won 7 of 24 (29%); average win +5.54, average loss -12.84
+  SPY had gone the trade's way at the exit on 12 of 24 trades (average -0.01 USD)
+  ... and by the planned exit on 13 of 24 (average -0.02 USD)
+  stopped out 4 times (net -99.40); on 1 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 62.40 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 50.50 USD, 2.10 a contract a trade. Net -179.40; before both costs about -66.50
+  the opposite way: SPY went against the trade by the planned exit on 11 of 24 trades (average +0.02 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 203.40 USD, from the high after 2026-04-28 to the low on 2026-06-24: 19 trades, 3 won
+  stop           4 trades, net   -99.40
+  time exit     15 trades, net  -104.00
+  the worst of them: 2026-05-28 10:01 puts stop -34.60; 2026-05-14 10:01 puts stop -22.60; 2026-06-24 10:31 puts stop -21.60; 2026-06-01 11:31 puts stop -20.60; 2026-06-23 10:01 puts time exit -17.60
+
+====================================================================================================
+Why fade did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 23 trades
+In short: net -173.80 USD from 23 trades (1 won). Before commissions and the bid-ask spread about -66.00, so costs took 107.80. SPY went the trade's way by its planned exit on 11 of 23. Stops: 1 trades, -24.60. Largest drawdown 188.40. Missed entries: 11, SPY their way by the planned exit on 6.
+
+1. What it said, by kind of reason (every decision of the night):
+   14799×  on  50 nights  One attempt a night, already made
+    1362×  on  45 nights  SPY # inside the range #–#; no break yet
+     750×  on  50 nights  Opening range still forming
+     718×  on  20 nights  Holding; the exit plan runs at the broker and in code
+     565×  on  29 nights  SPY # is outside the range #–#: the break holds
+      34×  on  34 nights  ENTER (Opening range #–#): approved
+       8×  on   8 nights  No failed break before #:#
+       6×  on   6 nights  SPY # is outside the range #–#
+       5×  on   5 nights  ENTER (Opening range #–#): refused by friction_within_limit
+       3×  on   3 nights  ENTER (Opening range #–#): refused by max_loss_per_trade
+
+2. Entries it asked for: 42 on 42 nights; the gate approved 34 and refused 8; 23 filled, 11 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 5× by friction_within_limit: a round trip's friction $4.60 a contract is 15.9% of the $29.00 paid; the limit is 15%
+  refused 3× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  trades a night: 0 on 27 nights, 1 on 23 nights
+  the 11 missed entries: SPY went their way by the planned exit on 6 of 11 (average +1.33 USD a share); the 23 filled ones: 11 of 23 (average -0.57). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (23 nights with a trade):
+    6950×  on  23 nights  One attempt a night, already made
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-28 11:02 11:49 calls  0.44 stop        -24.60   710.55   -1.07  +0.19  -1.07   +0.97   2.00
+  2026-04-29 10:20 10:23 puts   0.43 invalidati   -5.60   711.03   -0.22  -0.00  -0.22   +0.46   2.00
+  2026-04-30 10:11 10:16 calls  0.44 invalidati   -3.60   711.06   +0.38  +0.70  -0.06   +7.31   2.00
+  2026-05-01 10:07 10:13 puts   0.36 invalidati  -11.60   724.22   -0.26  +0.16  -0.26   +3.05   2.00
+  2026-05-06 10:04 10:10 puts   0.33 invalidati   -8.60   729.53   -0.23  +0.63  -0.23   -3.43   2.00
+  2026-05-08 10:02 10:14 puts   0.33 invalidati  -10.60   736.40   -0.45  +0.10  -0.45   +0.02   2.00
+  2026-05-12 10:03 10:03 calls  0.40 invalidati   -5.60   735.12   +0.00  +0.00  +0.00   +0.86   2.50
+  2026-05-13 10:29 10:52 puts   0.38 invalidati   -9.60   738.52   -0.00  +0.55  -0.15   -4.11   2.00
+  2026-05-14 10:27 10:37 puts   0.34 invalidati  -11.60   745.77   -0.44  +0.13  -0.44   -2.51   2.00
+  2026-05-15 10:21 10:21 puts   0.36 invalidati   -6.60   742.29   -0.00  -0.00  -0.00   +0.66       
+  2026-05-19 10:09 10:14 calls  0.43 invalidati   -3.60   732.98   +0.34  +0.77  +0.00   +1.43   2.50
+  2026-05-21 10:06 13:11 puts   0.44 invalidati  -14.60   740.10   -0.38  +2.69  -0.38   -0.92   3.50
+  2026-05-26 10:06 10:06 puts   0.38 invalidati   -4.60   751.17   -0.00  -0.00  -0.00   +2.08       
+  2026-06-02 10:02 10:06 puts   0.34 invalidati   -8.60   757.58   -0.13  +0.14  -0.20   -1.47   2.00
+  2026-06-04 10:34 11:00 puts   0.34 invalidati  -13.60   753.88   -0.34  +0.38  -0.34   -3.75   2.00
+  2026-06-05 10:04 11:15 calls  0.42 invalidati  -20.60   749.36   -1.04  +1.56  -1.04  -10.15   2.50
+  2026-06-16 10:22 10:22 calls  0.34 invalidati   -8.60   753.78   +0.00  +0.00  +0.00   -2.01       
+  2026-06-17 10:02 10:40 calls  0.47 invalidati   -7.60   750.25   -0.22  +1.88  -0.30   -4.26   2.00
+  2026-06-22 10:02 10:10 puts   0.31 invalidati   -8.60   749.86   -0.09  +0.40  -0.09   +6.12   2.00
+  2026-06-23 10:47 14:46 puts   0.42 target      +39.40   736.96   +3.35  +3.35  -1.04   +2.95   3.00
+  2026-06-30 10:02 10:02 puts   0.39 invalidati   -8.60   743.61   -0.00  -0.00  -0.00   -3.53   3.00
+  2026-07-01 10:32 10:44 puts   0.34 invalidati   -9.60   746.40   -0.40  +0.28  -0.50   -0.45   2.00
+  2026-07-06 10:23 10:23 puts   0.34 invalidati   -6.60   749.45   -0.00  -0.00  -0.00   -2.48   2.00
+
+5. How the trades ended:
+  invalidation  21 trades, net  -188.60, average   -8.98
+  stop           1 trades, net   -24.60, average  -24.60
+  target         1 trades, net   +39.40, average  +39.40
+  won 1 of 23 (4%); average win +39.40, average loss -9.69
+  SPY had gone the trade's way at the exit on 3 of 23 trades (average -0.05 USD)
+  ... and by the planned exit on 11 of 23 (average -0.57 USD)
+  stopped out 1 times (net -24.60); on 1 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 59.80 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 48.00 USD, 2.09 a contract a trade. Net -173.80; before both costs about -66.00
+  the opposite way: SPY went against the trade by the planned exit on 12 of 23 trades (average +0.57 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 188.40 USD, from the starting balance to the low on 2026-06-22: 19 trades, 0 won
+  invalidation  18 trades, net  -163.80
+  stop           1 trades, net   -24.60
+  the worst of them: 2026-04-28 11:02 calls stop -24.60; 2026-06-05 10:04 calls invalidation -20.60; 2026-05-21 10:06 puts invalidation -14.60; 2026-06-04 10:34 puts invalidation -13.60; 2026-05-01 10:07 puts invalidation -11.60
+
+====================================================================================================
+Why below-open did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 19 trades
+In short: net -139.40 USD from 19 trades (7 won). Before commissions and the bid-ask spread about -43.50, so costs took 95.90. SPY went the trade's way by its planned exit on 8 of 19. Stops: 3 trades, -79.80. Largest drawdown 151.80. Missed entries: 16, SPY their way by the planned exit on 13.
+
+1. What it said, by kind of reason (every decision of the night):
+    7492×  on  40 nights  Not holding: below_open
+    5228×  on  26 nights  Tonight's # attempts are used
+    2947×  on  34 nights  Cooling down after the #:# entry
+    1934×  on  50 nights  Outside #:#–#:#
+     503×  on  19 nights  Holding; the exit plan runs at the broker and in code
+      91×  on  30 nights  ENTER (All hold): refused by max_trades_per_session
+      35×  on  35 nights  ENTER (All hold): approved
+       9×  on   7 nights  ENTER (All hold): refused by max_loss_per_trade
+       4×  on   3 nights  ENTER (All hold): refused by max_loss_per_trade, max_trades_per_session
+       3×  on   3 nights  ENTER (All hold): refused by friction_within_limit
+       2×  on   2 nights  ENTER (All hold): refused by max_trades_per_session, friction_within_limit
+       1×  on   1 nights  ENTER (All hold): refused by defined_risk, max_loss_per_trade, entry_price_sane, friction_within_limit, exit_plan_valid
+    ... and 1 more kinds
+
+2. Entries it asked for: 146 on 36 nights; the gate approved 35 and refused 111; 19 filled, 16 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 97× by max_trades_per_session: 1 entries today; the limit is 1
+  refused 14× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  refused 6× by friction_within_limit: a round trip's friction $4.60 a contract is 21.9% of the $21.00 paid; the limit is 15%
+  refused 2× by entry_price_sane: C 757 is crossed
+  refused 1× by defined_risk: the entry is not a debit
+  refused 1× by exit_plan_valid: the stop 0.135 must be at least 0 and below the entry 0
+  trades a night: 0 on 31 nights, 1 on 19 nights
+  the 16 missed entries: SPY went their way by the planned exit on 13 of 16 (average +0.77 USD a share); the 19 filled ones: 8 of 19 (average +0.21). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (19 nights with a trade):
+    2987×  on  15 nights  Tonight's # attempts are used
+    1160×  on  17 nights  Cooling down after the #:# entry
+     665×  on   4 nights  Not holding: below_open
+     183×  on   4 nights  Outside #:#–#:#
+      40×  on  16 nights  ENTER (All hold): refused by max_trades_per_session
+       1×  on   1 nights  ENTER (All hold): refused by max_trades_per_session, friction_within_limit
+       1×  on   1 nights  ENTER (All hold): refused by max_loss_per_trade, max_trades_per_session
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-28 10:01 10:30 calls  0.45 time exit   -11.60   711.46   -0.21  +0.70  -0.38   -0.21   2.50
+  2026-04-29 11:39 12:08 calls  0.49 time exit    -6.60   710.63   -0.08  +0.33  -1.08   -0.08   2.00
+  2026-05-04 11:19 11:33 calls  0.50 stop        -27.60   719.68   -2.06  +0.00  -2.06   -1.87   2.00
+  2026-05-12 10:01 10:30 calls  0.41 time exit    -9.60   734.82   +0.11  +1.39  -0.04   +0.11   2.00
+  2026-05-19 10:03 10:22 calls  0.47 stop        -26.60   734.04   -2.24  +0.94  -2.24   -0.98   2.00
+  2026-05-20 10:03 10:32 calls  0.47 time exit   +17.40   735.39   +3.33  +3.33  -1.19   +3.33   4.00
+  2026-05-22 10:04 10:33 calls  0.42 time exit   -11.60   746.22   -0.50  +0.00  -1.69   -0.50   2.50
+  2026-05-26 11:29 11:58 calls  0.47 time exit   -21.60   749.90   -1.13  +0.00  -1.43   -1.13   2.00
+  2026-05-29 13:56 14:25 calls  0.41 time exit    +0.40   755.59   +0.64  +0.64  -0.28   +0.64   2.00
+  2026-06-03 10:31 11:00 calls  0.45 time exit   -13.60   756.82   -0.66  +0.11  -1.01   -0.66   2.00
+  2026-06-05 10:01 10:30 calls  0.44 time exit    +0.40   748.65   +0.57  +2.26  -0.09   +0.57   2.00
+  2026-06-09 10:12 10:18 calls  0.43 stop        -25.60   742.90   -2.96  +0.00  -2.96   -1.66   2.50
+  2026-06-10 10:58 11:27 calls  0.50 time exit   -15.60   732.34   -0.38  +1.64  -2.62   -0.38   2.50
+  2026-06-11 11:01 11:30 calls  0.49 time exit    +6.40   725.08   +2.11  +3.51  -0.44   +2.11   3.50
+  2026-06-18 10:31 11:00 calls  0.46 time exit    +9.40   744.79   +2.06  +2.47  +0.00   +2.06   2.00
+  2026-06-23 14:47 15:16 calls  0.42 time exit    +4.40   733.57   +0.88  +1.86  -0.06   +0.88   2.50
+  2026-06-24 10:17 10:46 calls  0.44 time exit   +16.40   734.90   +2.82  +2.82  -0.19   +2.82   3.00
+  2026-06-25 10:31 11:00 calls  0.49 time exit    -7.60   735.45   -0.22  +2.28  -0.36   -0.22   3.50
+  2026-07-08 10:47 11:16 calls  0.41 time exit   -16.60   741.81   -0.76  +0.57  -0.76   -0.76   2.00
+
+5. How the trades ended:
+  stop           3 trades, net   -79.80, average  -26.60
+  time exit     16 trades, net   -59.60, average   -3.73
+  won 7 of 19 (37%); average win +7.83, average loss -16.18
+  SPY had gone the trade's way at the exit on 8 of 19 trades (average +0.07 USD)
+  ... and by the planned exit on 8 of 19 (average +0.21 USD)
+  stopped out 3 times (net -79.80); on 0 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 49.40 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 46.50 USD, 2.45 a contract a trade. Net -139.40; before both costs about -43.50
+  the opposite way: SPY went against the trade by the planned exit on 11 of 19 trades (average -0.21 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 151.80 USD, from the starting balance to the low on 2026-06-10: 13 trades, 3 won
+  stop           3 trades, net   -79.80
+  time exit     10 trades, net   -72.00
+  the worst of them: 2026-05-04 11:19 calls stop -27.60; 2026-05-19 10:03 calls stop -26.60; 2026-06-09 10:12 calls stop -25.60; 2026-05-26 11:29 calls time exit -21.60; 2026-06-10 10:58 calls time exit -15.60
+
+====================================================================================================
+Why rev-vol-up did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 10 trades
+In short: net -127.00 USD from 10 trades (1 won). Before commissions and the bid-ask spread about -80.50, so costs took 46.50. SPY went the trade's way by its planned exit on 4 of 10. Stops: 2 trades, -40.20. Largest drawdown 127.00. Missed entries: 8, SPY their way by the planned exit on 6.
+
+1. What it said, by kind of reason (every decision of the night):
+   13193×  on  50 nights  No reversal signal
+    2850×  on  50 nights  Outside #:#–#:#
+    1121×  on   8 nights  Tonight's # attempts are used
+     256×  on  10 nights  Holding; the exit plan runs at the broker and in code
+     249×  on  47 nights  Signal for calls, but the volatility filter wants it rising
+     171×  on  45 nights  Signal for puts, but the volatility filter wants it rising
+      77×  on  14 nights  Signal for calls, but the trend filter blocks it (15m)
+      60×  on   9 nights  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+      47×  on  10 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+      45×  on   8 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+      29×  on   4 nights  Signal for calls, but the trend filter blocks it (1h)
+      28×  on  13 nights  ENTER (Below the lower band): refused by max_trades_per_session
+    ... and 14 more kinds
+
+2. Entries it asked for: 72 on 24 nights; the gate approved 18 and refused 54; 10 filled, 8 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 38× by max_trades_per_session: 1 entries today; the limit is 1
+  refused 26× by friction_within_limit: a round trip's friction $4.60 a contract is 30.7% of the $15.00 paid; the limit is 15%
+  refused 1× by defined_risk: the entry is not a debit
+  refused 1× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  refused 1× by entry_price_sane: C 757 is crossed
+  refused 1× by exit_plan_valid: the stop 0.01 must be at least 0 and below the entry 0
+  trades a night: 0 on 40 nights, 1 on 10 nights
+  the 8 missed entries: SPY went their way by the planned exit on 6 of 8 (average +0.69 USD a share); the 10 filled ones: 4 of 10 (average -0.60). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (10 nights with a trade):
+    1744×  on  10 nights  No reversal signal
+     400×  on   8 nights  Outside #:#–#:#
+     286×  on   2 nights  Tonight's # attempts are used
+      34×  on   8 nights  Signal for calls, but the volatility filter wants it rising
+      25×  on   5 nights  Signal for calls, but the trend filter blocks it (15m)
+      22×  on   8 nights  Signal for puts, but the volatility filter wants it rising
+      12×  on   6 nights  ENTER (Below the lower band): refused by max_trades_per_session
+       5×  on   1 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+       2×  on   2 nights  ENTER (Below the lower band): refused by max_trades_per_session, friction_within_limit
+       1×  on   1 nights  ENTER (Below the lower band): refused by defined_risk, max_loss_per_trade, max_trades_per_session, entry_price_sane, friction_within_limit, exit_plan_valid
+       1×  on   1 nights  Signal for puts, but the trend filter blocks it (15m)
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-05-01 10:36 11:05 calls  0.38 time exit   -18.60   723.14   -0.80  +0.11  -0.80   -0.80   2.00
+  2026-05-07 11:59 12:12 calls  0.36 stop        -21.60   734.07   -1.14  +0.00  -1.14   -0.85   2.00
+  2026-05-08 11:11 11:40 calls  0.46 time exit    +3.40   736.80   +0.48  +0.51  -0.64   +0.48   2.00
+  2026-05-15 14:18 14:29 calls  0.32 stop        -18.60   742.55   -0.94  +0.00  -0.94   -1.42   2.00
+  2026-05-20 12:22 12:51 calls  0.43 time exit    -6.60   739.08   +0.12  +0.85  -0.45   +0.12   2.00
+  2026-05-22 10:08 10:37 calls  0.47 time exit    -1.60   745.71   +0.56  +0.56  -1.18   +0.56   2.00
+  2026-05-27 10:27 10:56 calls  0.48 time exit    -4.60   749.75   +0.24  +1.26  -0.19   +0.24   2.00
+  2026-05-29 10:10 10:39 calls  0.40 time exit   -19.60   757.31   -1.36  +0.42  -1.53   -1.36   2.00
+  2026-06-26 10:02 10:31 puts   0.39 time exit   -18.60   731.59   -1.87  -0.00  -2.22   -1.87   2.50
+  2026-07-02 10:29 10:58 calls  0.45 time exit   -20.60   748.00   -1.12  +1.06  -1.59   -1.12   2.00
+
+5. How the trades ended:
+  stop           2 trades, net   -40.20, average  -20.10
+  time exit      8 trades, net   -86.80, average  -10.85
+  won 1 of 10 (10%); average win +3.40, average loss -14.49
+  SPY had gone the trade's way at the exit on 4 of 10 trades (average -0.58 USD)
+  ... and by the planned exit on 4 of 10 (average -0.60 USD)
+  stopped out 2 times (net -40.20); on 0 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 26.00 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 20.50 USD, 2.05 a contract a trade. Net -127.00; before both costs about -80.50
+  the opposite way: SPY went against the trade by the planned exit on 6 of 10 trades (average +0.60 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 127.00 USD, from the starting balance to the low on 2026-07-02: 10 trades, 1 won
+  stop           2 trades, net   -40.20
+  time exit      8 trades, net   -86.80
+  the worst of them: 2026-05-07 11:59 calls stop -21.60; 2026-07-02 10:29 calls time exit -20.60; 2026-05-29 10:10 calls time exit -19.60; 2026-05-01 10:36 calls time exit -18.60; 2026-05-15 14:18 calls stop -18.60
+
+====================================================================================================
+Why rev-afternoon did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 12 trades
+In short: net -121.20 USD from 12 trades (2 won). Before commissions and the bid-ask spread about -63.50, so costs took 57.70. SPY went the trade's way by its planned exit on 3 of 12. Stops: 4 trades, -91.40. Largest drawdown 121.20. Missed entries: 9, SPY their way by the planned exit on 6.
+
+1. What it said, by kind of reason (every decision of the night):
+    8700×  on  50 nights  Outside #:#–#:#
+    7673×  on  50 nights  No reversal signal
+    1130×  on  11 nights  Tonight's # attempts are used
+     289×  on  12 nights  Holding; the exit plan runs at the broker and in code
+      77×  on  11 nights  Signal for calls, but the trend filter blocks it (15m)
+      51×  on   7 nights  Signal for calls, but the trend filter blocks it (15m, 1h, 4h)
+      48×  on  16 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+      46×  on   9 nights  Signal for calls, but the trend filter blocks it (15m, 1h)
+      30×  on   8 nights  ENTER (Below the lower band): refused by friction_within_limit
+      26×  on   4 nights  Signal for calls, but the trend filter blocks it (1h, 4h)
+      24×  on   5 nights  Signal for calls, but the trend filter blocks it (1h)
+      22×  on  12 nights  ENTER (Below the lower band): refused by max_trades_per_session
+    ... and 11 more kinds
+
+2. Entries it asked for: 89 on 26 nights; the gate approved 21 and refused 68; 12 filled, 9 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 44× by friction_within_limit: a round trip's friction $4.60 a contract is 20.9% of the $22.00 paid; the limit is 15%
+  refused 38× by max_trades_per_session: 1 entries today; the limit is 1
+  trades a night: 0 on 38 nights, 1 on 12 nights
+  the 9 missed entries: SPY went their way by the planned exit on 6 of 9 (average -0.16 USD a share); the 12 filled ones: 3 of 12 (average +0.00). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (12 nights with a trade):
+     972×  on  12 nights  No reversal signal
+     550×  on  11 nights  Outside #:#–#:#
+      93×  on   1 nights  Tonight's # attempts are used
+      25×  on   3 nights  Signal for calls, but the trend filter blocks it (15m)
+       7×  on   4 nights  ENTER (Below the lower band): refused by max_trades_per_session
+       7×  on   3 nights  Signal for puts, but the trend filter blocks it (15m, 1h, 4h)
+       4×  on   3 nights  Signal for puts, but the trend filter blocks it (1h, 4h)
+       2×  on   2 nights  ENTER (Below the lower band): refused by max_trades_per_session, friction_within_limit
+       1×  on   1 nights  ENTER (Above the upper band): refused by max_trades_per_session, friction_within_limit
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-05-01 12:10 12:39 calls  0.42 time exit   -17.60   722.54   -0.51  +0.60  -0.75   -0.51   2.00
+  2026-05-07 12:01 12:16 calls  0.48 stop        -28.60   733.58   -1.50  +0.21  -1.50   -0.21   2.00
+  2026-05-15 14:18 14:29 calls  0.32 stop        -18.60   742.55   -0.94  +0.00  -0.94   -1.42   2.00
+  2026-05-20 12:22 12:51 calls  0.43 time exit    -6.60   739.08   +0.12  +0.85  -0.45   +0.12   2.00
+  2026-05-27 12:58 13:10 calls  0.37 stop        -22.60   749.67   -1.37  +0.18  -1.37   -0.19   2.00
+  2026-06-03 13:54 14:23 puts   0.35 time exit    -6.60   755.46   -0.03  +0.43  -0.29   -0.03   2.00
+  2026-06-24 14:26 14:55 puts   0.38 time exit   +22.40   734.55   +2.41  +3.16  -0.00   +2.41   4.00
+  2026-06-25 14:20 14:49 puts   0.34 time exit   +13.40   734.82   +1.61  +1.74  -1.03   +1.61   2.50
+  2026-06-30 13:15 13:44 calls  0.40 time exit    -9.60   746.60   -0.09  +0.23  -0.40   -0.09   2.00
+  2026-07-01 12:41 13:00 calls  0.37 stop        -21.60   748.50   -0.95  +0.11  -0.95   -1.00   2.00
+  2026-07-02 12:25 12:54 calls  0.43 time exit   -16.60   743.43   -0.60  +0.31  -1.13   -0.60   2.00
+  2026-07-06 12:28 12:57 calls  0.36 time exit    -8.60   750.68   -0.03  +0.35  -0.23   -0.03   2.00
+
+5. How the trades ended:
+  stop           4 trades, net   -91.40, average  -22.85
+  time exit      8 trades, net   -29.80, average   -3.73
+  won 2 of 12 (17%); average win +17.90, average loss -15.70
+  SPY had gone the trade's way at the exit on 3 of 12 trades (average -0.16 USD)
+  ... and by the planned exit on 3 of 12 (average +0.00 USD)
+  stopped out 4 times (net -91.40); on 0 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 31.20 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 26.50 USD, 2.21 a contract a trade. Net -121.20; before both costs about -63.50
+  the opposite way: SPY went against the trade by the planned exit on 9 of 12 trades (average -0.00 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 121.20 USD, from the starting balance to the low on 2026-07-06: 12 trades, 2 won
+  stop           4 trades, net   -91.40
+  time exit      8 trades, net   -29.80
+  the worst of them: 2026-05-07 12:01 calls stop -28.60; 2026-05-27 12:58 calls stop -22.60; 2026-07-01 12:41 calls stop -21.60; 2026-05-15 14:18 calls stop -18.60; 2026-05-01 12:10 calls time exit -17.60
+
+====================================================================================================
+Why pullback did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 8 trades
+In short: net -111.80 USD from 8 trades (1 won). Before commissions and the bid-ask spread about -71.50, so costs took 40.30. SPY went the trade's way by its planned exit on 5 of 8. Stops: 5 trades, -120.00. Largest drawdown 111.80.
+
+1. What it said, by kind of reason (every decision of the night):
+   13641×  on  50 nights  One attempt a night, already made
+    2250×  on  50 nights  Measuring the morning move
+     802×  on   8 nights  Morning move -# from #; waiting for a pullback to #
+     791×  on   8 nights  Holding; the exit plan runs at the broker and in code
+     716×  on   8 nights  Morning move +# from #; waiting for a pullback to #
+      22×  on  22 nights  Morning move +# is below # of #: no trend
+      12×  on  12 nights  Morning move -# is below # of #: no trend
+       7×  on   7 nights  No pullback before #:#
+       4×  on   4 nights  ENTER (Morning move -# from #, pulled back to #: buying puts): approved
+       4×  on   4 nights  ENTER (Morning move +# from #, pulled back to #: buying calls): approved
+       1×  on   1 nights  ENTER (Morning move +# from #, pulled back to #: buying calls): refused by max_loss_per_trade
+
+2. Entries it asked for: 9 on 9 nights; the gate approved 8 and refused 1; 8 filled, 0 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 1× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  trades a night: 0 on 42 nights, 1 on 8 nights
+
+3. Why no second trade: what it said after the night's last trade closed (8 nights with a trade):
+    1303×  on   8 nights  One attempt a night, already made
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-30 10:53 11:10 puts   0.36 invalidati  -13.60   713.66   -0.73  +0.04  -0.73   -5.45   2.00
+  2026-05-01 10:38 12:45 calls  0.46 stop        -26.60   722.40   -0.72  +1.89  -0.72   +0.02   2.00
+  2026-05-18 11:31 14:17 calls  0.46 stop        -28.60   735.35   -0.75  +2.33  -1.00   +0.17   2.00
+  2026-05-19 11:16 12:26 puts   0.39 invalidati  -15.60   733.62   -0.83  +1.60  -0.83   -1.16   2.00
+  2026-06-23 11:07 14:18 calls  0.43 stop        -24.60   735.91   -0.31  +2.10  -1.47   -0.90   2.00
+  2026-06-25 10:53 12:42 puts   0.40 target      +37.40   737.72   +5.27  +5.43  -0.01   +5.33   5.50
+  2026-07-02 12:58 13:40 calls  0.35 stop        -21.60   741.93   -1.18  +0.24  -1.18   +0.39   2.00
+  2026-07-07 12:24 13:31 puts   0.32 stop        -18.60   748.67   -0.38  +0.24  -0.56   +2.00   2.00
+
+5. How the trades ended:
+  invalidation   2 trades, net   -29.20, average  -14.60
+  stop           5 trades, net  -120.00, average  -24.00
+  target         1 trades, net   +37.40, average  +37.40
+  won 1 of 8 (12%); average win +37.40, average loss -21.31
+  SPY had gone the trade's way at the exit on 1 of 8 trades (average +0.05 USD)
+  ... and by the planned exit on 5 of 8 (average +0.05 USD)
+  stopped out 5 times (net -120.00); on 4 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 20.80 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 19.50 USD, 2.44 a contract a trade. Net -111.80; before both costs about -71.50
+  the opposite way: SPY went against the trade by the planned exit on 3 of 8 trades (average -0.05 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 111.80 USD, from the starting balance to the low on 2026-07-07: 8 trades, 1 won
+  invalidation   2 trades, net   -29.20
+  stop           5 trades, net  -120.00
+  target         1 trades, net   +37.40
+  the worst of them: 2026-05-18 11:31 calls stop -28.60; 2026-05-01 10:38 calls stop -26.60; 2026-06-23 11:07 calls stop -24.60; 2026-07-02 12:58 calls stop -21.60; 2026-07-07 12:24 puts stop -18.60
+
+====================================================================================================
+Why below-prev-close did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 13 trades
+In short: net -65.80 USD from 13 trades (4 won). Before commissions and the bid-ask spread about -1.50, so costs took 64.30. SPY went the trade's way by its planned exit on 8 of 13. Largest drawdown 65.80. Missed entries: 20, SPY their way by the planned exit on 14.
+
+1. What it said, by kind of reason (every decision of the night):
+    7844×  on  38 nights  Not holding: below_prev_close
+    4895×  on  24 nights  Tonight's # attempts are used
+    3139×  on  33 nights  Cooling down after the #:# entry
+    2050×  on  50 nights  Outside #:#–#:#
+     182×  on  13 nights  Holding; the exit plan runs at the broker and in code
+      90×  on  30 nights  ENTER (All hold): refused by max_trades_per_session
+      33×  on  33 nights  ENTER (All hold): approved
+       6×  on   5 nights  ENTER (All hold): refused by max_loss_per_trade, max_trades_per_session
+       5×  on   4 nights  ENTER (All hold): refused by max_loss_per_trade
+       4×  on   4 nights  ENTER (All hold): refused by friction_within_limit
+       1×  on   1 nights  ENTER (All hold): refused by max_trades_per_session, friction_within_limit
+       1×  on   1 nights  ENTER (All hold): refused by entry_price_sane
+
+2. Entries it asked for: 140 on 33 nights; the gate approved 33 and refused 107; 13 filled, 20 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 97× by max_trades_per_session: 1 entries today; the limit is 1
+  refused 11× by max_loss_per_trade: quantity and multiplier must be whole numbers of at least 1
+  refused 5× by friction_within_limit: a round trip's friction $4.60 a contract is 15.9% of the $29.00 paid; the limit is 15%
+  refused 1× by entry_price_sane: C 738 spread 0.11 is wider than 0.1
+  trades a night: 0 on 37 nights, 1 on 13 nights
+  the 20 missed entries: SPY went their way by the planned exit on 14 of 20 (average +0.46 USD a share); the 13 filled ones: 8 of 13 (average +0.39). With quotes a minute apart, an entry is missed exactly when the price runs the trade's way before the next quote, so missed ones doing better than filled ones means the fill rule keeps losers
+
+3. Why no second trade: what it said after the night's last trade closed (13 nights with a trade):
+    2286×  on  12 nights  Tonight's # attempts are used
+    1110×  on  13 nights  Cooling down after the #:# entry
+     415×  on   4 nights  Not holding: below_prev_close
+      50×  on   1 nights  Outside #:#–#:#
+      41×  on  12 nights  ENTER (All hold): refused by max_trades_per_session
+       3×  on   2 nights  ENTER (All hold): refused by max_loss_per_trade, max_trades_per_session
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-04-28 10:01 10:15 calls  0.45 time exit    -5.60   711.46   +0.19  +0.70  -0.15   +0.19   2.50
+  2026-04-29 10:31 10:45 calls  0.48 time exit    -2.60   711.46   +0.40  +0.62  +0.00   +0.40   2.00
+  2026-05-04 10:02 10:16 calls  0.41 time exit    +4.40   720.42   +0.65  +0.67  -0.35   +0.65   2.00
+  2026-05-07 12:02 12:16 calls  0.43 time exit   -23.60   733.43   -1.35  +0.36  -1.35   -1.35   2.00
+  2026-05-12 10:01 10:15 calls  0.41 time exit    +6.40   734.82   +1.29  +1.29  +0.00   +1.29   2.00
+  2026-05-19 10:01 10:15 calls  0.44 time exit   -22.60   734.67   -1.76  +0.31  -1.76   -1.76   2.00
+  2026-06-03 10:31 10:45 calls  0.45 time exit    -8.60   756.82   -0.37  +0.11  -0.37   -0.37   2.00
+  2026-06-05 10:01 10:15 calls  0.44 time exit   +10.40   748.65   +1.47  +1.47  -0.09   +1.47   2.00
+  2026-06-09 10:46 11:00 calls  0.49 time exit   -11.60   738.10   -0.35  +0.00  -3.18   -0.35   3.00
+  2026-06-12 10:48 11:02 calls  0.49 time exit   +21.40   737.55   +5.08  +5.35  -0.21   +5.08   4.00
+  2026-06-22 10:31 10:45 calls  0.47 time exit   -24.60   745.74   -1.21  +0.21  -1.21   -1.21   2.00
+  2026-06-26 11:07 11:21 calls  0.47 time exit    -0.60   732.45   +0.39  +0.61  -0.56   +0.39   2.50
+  2026-07-02 11:08 11:22 calls  0.45 time exit    -8.60   744.38   +0.64  +1.98  +0.00   +0.64   2.50
+
+5. How the trades ended:
+  time exit     13 trades, net   -65.80, average   -5.06
+  won 4 of 13 (31%); average win +10.65, average loss -12.04
+  SPY had gone the trade's way at the exit on 8 of 13 trades (average +0.39 USD)
+  ... and by the planned exit on 8 of 13 (average +0.39 USD)
+  costs: commissions 33.80 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 30.50 USD, 2.35 a contract a trade. Net -65.80; before both costs about -1.50
+  the opposite way: SPY went against the trade by the planned exit on 5 of 13 trades (average -0.39 USD for the other side). The opposite trade pays the same costs and has the same stop and exit, so it is not the mirror image: test it with the structure lab's --opposite (real prices) or an `opposite: true` setup on the bench
+
+6. The largest drawdown: 65.80 USD, from the starting balance to the low on 2026-07-02: 13 trades, 4 won
+  time exit     13 trades, net   -65.80
+  the worst of them: 2026-06-22 10:31 calls time exit -24.60; 2026-05-07 12:02 calls time exit -23.60; 2026-05-19 10:01 calls time exit -22.60; 2026-06-09 10:46 calls time exit -11.60; 2026-06-03 10:31 calls time exit -8.60
+
+====================================================================================================
+Why momentum did what it did, from the bench's kept nights:
+50 nights (2026-04-28 to 2026-07-09), 18250 decisions, 1 trades
+In short: net -21.60 USD from 1 trades (0 won). Before commissions and the bid-ask spread about -17.00, so costs took 4.60. Stops: 1 trades, -21.60. Largest drawdown 21.60.
+
+1. What it said, by kind of reason (every decision of the night):
+    9900×  on  30 nights  Morning move +# from #; waiting for #:#
+    6600×  on  20 nights  Morning move -# from #; waiting for #:#
+     854×  on  46 nights  One attempt a night, already made
+     750×  on  50 nights  Measuring the morning move
+      84×  on   5 nights  SPY # has already erased the morning move from #
+      17×  on  17 nights  Morning move +# is below # of #
+      16×  on   1 nights  Holding; the exit plan runs at the broker and in code
+      10×  on  10 nights  Morning move -# is below # of #
+      10×  on  10 nights  ENTER (Morning move +# from #): refused by friction_within_limit
+       4×  on   4 nights  ENTER (Morning move -# from #): refused by friction_within_limit
+       4×  on   4 nights  ENTER (Morning move -# from #): approved
+       1×  on   1 nights  ENTER (Morning move +# from #): approved
+
+2. Entries it asked for: 19 on 19 nights; the gate approved 5 and refused 14; 1 filled, 4 missed (the price moved away), 0 cancelled, 0 not taken
+  refused 14× by friction_within_limit: a round trip's friction $4.60 a contract is 30.7% of the $15.00 paid; the limit is 15%
+  trades a night: 0 on 49 nights, 1 on 1 nights
+
+3. Why no second trade: what it said after the night's last trade closed (1 nights with a trade):
+       2×  on   1 nights  One attempt a night, already made
+
+4. Every trade (SPY in USD a share, in the trade's direction: + is the trade's way):
+  night      in    out   way    paid ended          net   SPY in at exit   best  worst by plan spread
+  2026-06-08 15:31 15:47 puts   0.32 stop        -21.60   739.57   -0.30  +0.46  -0.32           2.00
+
+5. How the trades ended:
+  stop           1 trades, net   -21.60, average  -21.60
+  won 0 of 1 (0%); average win n/a, average loss -21.60
+  SPY had gone the trade's way at the exit on 0 of 1 trades (average -0.30 USD)
+  stopped out 1 times (net -21.60); on 0 of them SPY was back the trade's way by the planned exit: the stop took the loss before the move came
+  costs: commissions 2.60 USD; the bid-ask spread (paid above the mid going in, given up below it coming out) about 2.00 USD, 2.00 a contract a trade. Net -21.60; before both costs about -17.00
+
+6. The largest drawdown: 21.60 USD, from the starting balance to the low on 2026-06-08: 1 trades, 0 won
+  stop           1 trades, net   -21.60
+  the worst of them: 2026-06-08 15:31 puts stop -21.60

@@ -1,0 +1,61 @@
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:07 2023-05-23 statistics: 12861 rows, 860 symbols asked; ledger $43.5563
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:18 2023-05-24 statistics: 14014 rows, 850 symbols asked; ledger $43.6105
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:23 2023-05-22 statistics: 12578 rows, 860 symbols asked; ledger $43.6592
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:31 2023-05-24 cbbo-1m: 323080 rows, 850 symbols asked; ledger $43.6592
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:31 2023-05-23 cbbo-1m: 297864 rows, 860 symbols asked; ledger $43.6592
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:43 2023-05-26 statistics: 13321 rows, 850 symbols asked; ledger $43.7248
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:44 2023-05-25 statistics: 13658 rows, 860 symbols asked; ledger $43.7248
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:45 2023-05-25 cbbo-1m: 317564 rows, 860 symbols asked; ledger $43.7248
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:39:54 2023-05-26 cbbo-1m: 308896 rows, 850 symbols asked; ledger $43.7804
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:40:33 2023-05-31 statistics: 15654 rows, 1032 symbols asked; ledger $43.8427
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:41:21 2023-05-30 SPX cbbo-1m 1 paid request FAILED (Error streaming response: Response ended prematurely): STOP
+2026-11-26 15:41:22 2023-05-30 SPX statistics 0 paid request FAILED (Error streaming response: Response ended prematurely): STOP
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:41:29 2023-05-22 cbbo-1m: 289196 rows, 860 symbols asked; ledger $43.8974
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 15:41:55 2023-05-31 cbbo-1m: 362480 rows, 1032 symbols asked; ledger $43.8974
+2026-11-26 15:41:55 ledger total $43.8974 of $110.0
+ALL DONE Thu Nov 26 15:41:55 UTC 2026

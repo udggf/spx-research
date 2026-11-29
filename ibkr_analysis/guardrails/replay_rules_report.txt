@@ -1,0 +1,18 @@
+rule set (cumulative)                    positions        P&L  win%  worst drawdown   Sep-Mar   Apr-Nov
+Actual (your trades as they happened)         1090   -116,687    53        -140,098   -80,002   -36,685
++ no adding (first entry only)                1090    -87,420    52        -110,831   -58,976   -28,444
++ close by end of the opening day             1090    -27,161    53         -47,841   -10,785   -16,375
++ size cap 2x usual                           1090    -18,226    53         -38,899    -8,081   -10,145
++ no SPX outside US hours                      775       -725    51         -21,398     2,294    -3,019
++ stop for the day after a loss                351       -810    54         -17,873       186      -996
++ max 2 positions a day                        273       -798    52         -18,607      -470      -328
+
+Each rule ALONE (from your actual trades):
+  no adding              positions  1090 | P&L    -87,420 | win  52% | worst drawdown   -110,831 | Sep-Mar   -58,976 | Apr-Nov   -28,444
+  close by end of day    positions  1090 | P&L    -29,743 | win  53% | worst drawdown    -48,615 | Sep-Mar   -14,171 | Apr-Nov   -15,572
+  size cap               positions  1090 | P&L    -77,169 | win  53% | worst drawdown   -100,580 | Sep-Mar   -56,304 | Apr-Nov   -20,864
+  no SPX off-hours       positions   775 | P&L    -89,724 | win  50% | worst drawdown   -113,135 | Sep-Mar   -66,177 | Apr-Nov   -23,547
+  stop after loss        positions   412 | P&L    -87,434 | win  58% | worst drawdown   -110,845 | Sep-Mar   -66,790 | Apr-Nov   -20,644
+  max 2 a day            positions   345 | P&L    -93,722 | win  48% | worst drawdown   -117,133 | Sep-Mar   -60,096 | Apr-Nov   -33,626
+
+All rules, by month: 2025-09 +244, 2025-10 +5,113, 2025-11 -3,161, 2025-12 -262, 2026-01 +1,860, 2026-02 -1,731, 2026-03 -2,533, 2026-04 -515, 2026-05 +100, 2026-06 +2,106, 2026-07 +447, 2026-08 -654, 2026-09 +221, 2026-10 -1,341, 2026-11 -691

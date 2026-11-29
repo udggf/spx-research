@@ -1,0 +1,12 @@
+STEP 3c part 2 - CRABEL STATES, SPY 2016-2023
+
+Contraction / expansion: share of candles flagged (average per year in brackets)
+  15m   : NR4 26.5% (1728) | NR7 16.9% (1102) | ID 10.8% (703) | IDNR4  6.2% (406) | 2NR  7.8% (506) | 3NR  8.4% (549) | 4NR  5.7% (370) | 8NR  6.9% (449) | WS4 23.8% (1548) | WS7 14.4% (934)
+  1h    : NR4 27.9% (489) | NR7 16.2% (284) | ID 13.3% (234) | IDNR4  7.6% (133) | 2NR  6.9% (121) | 3NR  7.1% (124) | 4NR  5.1% (90) | 8NR  7.2% (127) | WS4 24.5% (429) | WS7 14.0% (245)
+  4h    : NR4 26.3% (132) | NR7 14.9% (75) | ID 14.9% (75) | IDNR4  8.3% (42) | 2NR  7.0% (35) | 3NR  6.9% (35) | 4NR  5.7% (29) | 8NR  6.2% (31) | WS4 24.2% (121) | WS7 14.1% (70)
+  daily : NR4 27.2% (68) | NR7 15.9% (40) | ID 10.1% (25) | IDNR4  6.0% (15) | 2NR  6.9% (17) | 3NR  7.0% (18) | 4NR  6.2% (16) | 8NR  5.2% (13) | WS4 25.8% (64) | WS7 15.2% (38)
+
+Early entry (decided at 09:40) - share of days:
+  EE1 0.7% | EE2 1.4% | any early entry 2.1% (book: ~10%) | early-entry failures (of early-entry days) 10%
+Live trend-day state still on at 15:00 (30m bar ending 15:00): up 0.6% of days, down 0.5%
+First hour = 100% of the day's range (book: non-trend day): 1.9% of days

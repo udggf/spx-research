@@ -1,0 +1,18 @@
+{
+ "as_of": "2026-11-28 11:50 UTC",
+ "trades_recorded": 1,
+ "forward_trades": 0,
+ "forward_mean_ret_pct": null,
+ "forward_winners": 0,
+ "review_at": 10,
+ "spent_usd_all_records": 8.941e-05,
+ "cap_usd": 1.0,
+ "errors": [],
+ "stopped_by_cap": false,
+ "no_trade_days": {},
+ "failing_days": {},
+ "given_up_days": [],
+ "half_bought_days": [],
+ "not_listed_days": {},
+ "note": "forward = signal days from 2026-11-26; earlier rows are recorded with the direction already known and do not count"
+}

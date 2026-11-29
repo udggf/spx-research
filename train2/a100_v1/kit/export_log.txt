@@ -1,0 +1,5 @@
+panel check: 783264 frozen rows, 783264 matched, rows only in rebuild <= 2023: 0, max OHLC diff 0.000000
+days 2016-01-04 .. 2025-10-31: 2460
+events: 56576 on 59 setups x tf (72 combos)
+look-ahead check (cut 2020-12-31, compare <= 2020-12-23): full 28175, cut 28175, differing events 0; 197 feature columns, differing values 0 -> PASS
+main: 2012 days, 45693 events | lockbox: 461 days (2024-01-02 .. 2025-10-31), 10883 events

@@ -1,0 +1,196 @@
+A100 SEARCH v1 - REPORT (PREREG_2026-11-22_a100-search-v1.md)
+
+grid 13860 configurations per setup; 428235 scored configurations in all; SR0 (expected best by luck) 0.1639 per day
+
+AVWAP_B_L          15m   design n 203 mean +0.97 bp t +1.14 (score +1.14, DSR 0.00) | confirm n 196 mean +0.50 bp t +0.34 yrs+ 2/4 holm False
+                        next open | stop signal extreme + 1.50 ATR | exit 30 min | target 2.0 R | against HTF state
+                        [reported] PBO 0.48 | confirm HHI+ 0.007 HHI- 0.009 total w/o 2 best days -19 bp | 2016-23 w/o 2 best +168 bp | cost speed 0.374 SR/yr (> 0.13)
+AVWAP_B_S          15m   design n 90 mean +10.47 bp t +2.44 (score +2.18, DSR 0.00) | confirm n 116 mean +0.19 bp t +0.03 yrs+ 1/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 1.0 ATR | exit 120 min | target 2.0 R | any HTF state
+                        [reported] PBO 0.66 | confirm HHI+ 0.021 HHI- 0.009 total w/o 2 best days -622 bp | 2016-23 w/o 2 best +320 bp | cost speed 0.046 SR/yr
+AVWAP_B_S          1h    < 60 design trades in every configuration
+BULK_ABCD_bear     15m   design n 63 mean +1.60 bp t +0.93 (score +0.76, DSR 0.00) | confirm n 75 mean -2.82 bp t -1.45 yrs+ 1/4 holm False
+                        limit 0.50 ATR better | stop signal extreme + 1.50 ATR | exit 30 min + 10-min clock | target 2.0 R | with HTF state
+                        [reported] PBO 0.52 | confirm HHI+ 0.018 HHI- 0.012 total w/o 2 best days -290 bp | 2016-23 w/o 2 best -196 bp | cost speed 0.154 SR/yr (> 0.13)
+BULK_ABCD_bear     1h    design n 65 mean +0.52 bp t +0.42 (score +0.40, DSR 0.00) | confirm n 54 mean +1.58 bp t +0.74 yrs+ 2/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.25 ATR | exit 60 min | target 1.0 R | any HTF state
+                        [reported] PBO 0.44 | confirm HHI+ 0.049 HHI- 0.045 total w/o 2 best days -14 bp | 2016-23 w/o 2 best +14 bp | cost speed 0.176 SR/yr (> 0.13)
+BULK_ABCD_bull     15m   design n 61 mean +23.72 bp t +2.87 (score +2.66, DSR 0.00) | confirm n 57 mean -23.79 bp t -1.37 yrs+ 1/4 holm False
+                        after confirmation | stop signal extreme + 0.75 ATR | exit close | target 3.0 R | against HTF state
+                        [reported] PBO 0.09 | confirm HHI+ 0.098 HHI- 0.055 total w/o 2 best days -2049 bp | 2016-23 w/o 2 best -629 bp | cost speed 0.034 SR/yr
+BULK_ABCD_bull     1h    design n 63 mean +6.14 bp t +1.56 (score +1.56, DSR 0.00) | confirm n 60 mean -5.71 bp t -1.03 yrs+ 1/4 holm False
+                        next open | stop entry -/+ 3.0 ATR | exit 120 min | target 2.0 R | with HTF state
+                        [reported] PBO 0.49 | confirm HHI+ 0.023 HHI- 0.018 total w/o 2 best days -504 bp | 2016-23 w/o 2 best -145 bp | cost speed 0.093 SR/yr
+BULK_ABCD_bull     4h    < 60 design trades in every configuration
+BULK_Bat_bear      15m   < 60 design trades in every configuration
+BULK_Bat_bull      15m   < 60 design trades in every configuration
+BULK_Crab_bull     15m   < 60 design trades in every configuration
+BULK_Gartley_bear  15m   design n 62 mean +4.84 bp t +1.05 (score +1.04, DSR 0.00) | confirm n 60 mean +11.87 bp t +1.84 yrs+ 3/4 holm False
+                        next open | stop signal extreme + 0.25 ATR | exit close | no target | any HTF state
+                        [reported] PBO 0.12 | confirm HHI+ 0.034 HHI- 0.012 total w/o 2 best days +348 bp | 2016-23 w/o 2 best +595 bp | cost speed 0.078 SR/yr
+BULK_HTflag_down   15m   design n 62 mean +1.69 bp t +0.80 (score +0.78, DSR 0.00) | confirm n 89 mean +1.71 bp t +0.58 yrs+ 2/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.00 ATR | exit 30 min + 10-min clock | target 2.0 R | any HTF state
+                        [reported] PBO 0.26 | confirm HHI+ 0.050 HHI- 0.015 total w/o 2 best days -81 bp | 2016-23 w/o 2 best +24 bp | cost speed 0.106 SR/yr
+BULK_Vtop          15m   design n 138 mean +2.92 bp t +1.80 (score +1.56, DSR 0.00) | confirm n 115 mean -1.94 bp t -0.71 yrs+ 1/4 holm False
+                        limit 0.50 ATR better | stop signal extreme + 0.50 ATR | exit 60 min + 10-min clock | target 3.0 R | any HTF state
+                        [reported] PBO 0.41 | confirm HHI+ 0.052 HHI- 0.023 total w/o 2 best days -449 bp | 2016-23 w/o 2 best -54 bp | cost speed 0.139 SR/yr (> 0.13)
+BULK_XABCD_bear    15m   design n 111 mean +1.28 bp t +1.12 (score +1.10, DSR 0.00) | confirm n 82 mean +2.25 bp t +0.93 yrs+ 2/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.25 ATR | exit 90 min | target 2.0 R | any HTF state
+                        [reported] PBO 0.36 | confirm HHI+ 0.042 HHI- 0.027 total w/o 2 best days +0 bp | 2016-23 w/o 2 best +142 bp | cost speed 0.173 SR/yr (> 0.13)
+BULK_XABCD_bear    1h    design n 67 mean +1.65 bp t +0.77 (score +0.37, DSR 0.00) | confirm n 48 mean -1.49 bp t -0.35 yrs+ 1/4 holm False
+                        next open | stop signal extreme + 0.00 ATR | exit close | target 2.0 R | any HTF state
+                        [reported] PBO 0.38 | confirm HHI+ 0.048 HHI- 0.026 total w/o 2 best days -242 bp | 2016-23 w/o 2 best -145 bp | cost speed 0.150 SR/yr (> 0.13)
+BULK_XABCD_bull    15m   design n 63 mean +5.78 bp t +1.68 (score +1.58, DSR 0.00) | confirm n 58 mean -5.67 bp t -0.80 yrs+ 1/4 holm False
+                        next open | stop entry -/+ 2.0 ATR | exit 90 min | target 1.0 R | against HTF state
+                        [reported] PBO 0.31 | confirm HHI+ 0.019 HHI- 0.021 total w/o 2 best days -528 bp | 2016-23 w/o 2 best -164 bp | cost speed 0.084 SR/yr
+BULK_XABCD_bull    1h    < 60 design trades in every configuration
+BULK_flag_down     15m   design n 127 mean +5.01 bp t +2.39 (score +2.01, DSR 0.00) | confirm n 162 mean +5.81 bp t +1.85 yrs+ 3/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 1.0 ATR | exit 30 min | target 1.5 R | with HTF state
+                        [reported] PBO 0.23 | confirm HHI+ 0.018 HHI- 0.008 total w/o 2 best days +526 bp | 2016-23 w/o 2 best +1163 bp | cost speed 0.103 SR/yr
+BULK_flag_up       15m   design n 160 mean +3.50 bp t +1.59 (score +1.35, DSR 0.00) | confirm n 157 mean +2.12 bp t +0.70 yrs+ 2/4 holm False
+                        after confirmation | stop signal extreme + 0.25 ATR | exit close | target 3.0 R | with HTF state
+                        [reported] PBO 0.39 | confirm HHI+ 0.014 HHI- 0.009 total w/o 2 best days +41 bp | 2016-23 w/o 2 best +600 bp | cost speed 0.170 SR/yr (> 0.13)
+CARVER_EWMAC_2_8_L 15m   design n 306 mean +4.54 bp t +2.43 (score +1.76, DSR 0.00) | confirm n 296 mean -2.78 bp t -1.10 yrs+ 1/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 3.0 ATR | exit close + 10-min clock | target 3.0 R | with HTF state
+                        [reported] PBO 0.40 | confirm HHI+ 0.009 HHI- 0.009 total w/o 2 best days -1233 bp | 2016-23 w/o 2 best +134 bp | cost speed 0.130 SR/yr
+CARVER_EWMAC_2_8_S 15m   design n 171 mean +5.57 bp t +1.65 (score +1.51, DSR 0.00) | confirm n 200 mean -4.58 bp t -0.89 yrs+ 0/4 holm False
+                        after confirmation | stop entry -/+ 4.0 ATR | exit 120 min | target 1.0 R | with HTF state
+                        [reported] PBO 0.31 | confirm HHI+ 0.007 HHI- 0.018 total w/o 2 best days -1236 bp | 2016-23 w/o 2 best -322 bp | cost speed 0.098 SR/yr
+CARVER_EWMAC_4_16_L 15m   design n 279 mean +5.45 bp t +2.81 (score +2.38, DSR 0.00) | confirm n 277 mean -0.21 bp t -0.07 yrs+ 2/4 holm False
+                        next open | stop signal extreme + 0.75 ATR | exit close | target 3.0 R | with HTF state
+                        [reported] PBO 0.19 | confirm HHI+ 0.007 HHI- 0.007 total w/o 2 best days -444 bp | 2016-23 w/o 2 best +1078 bp | cost speed 0.178 SR/yr (> 0.13)
+CARVER_EWMAC_4_16_S 15m   design n 90 mean +9.30 bp t +2.28 (score +2.01, DSR 0.00) | confirm n 97 mean +4.11 bp t +0.74 yrs+ 2/4 holm False
+                        after confirmation | stop signal extreme + 1.00 ATR | exit close + 10-min clock | target 2.0 R | against HTF state
+                        [reported] PBO 0.66 | confirm HHI+ 0.026 HHI- 0.019 total w/o 2 best days -13 bp | 2016-23 w/o 2 best +824 bp | cost speed 0.089 SR/yr
+CARVER_EWMAC_8_32_S 15m   design n 65 mean +7.53 bp t +1.92 (score +1.72, DSR 0.00) | confirm n 63 mean -0.62 bp t -0.11 yrs+ 1/4 holm False
+                        limit at signal close | stop entry -/+ 2.0 ATR | exit 120 min | target 1.0 R | against HTF state
+                        [reported] PBO 0.50 | confirm HHI+ 0.013 HHI- 0.014 total w/o 2 best days -206 bp | 2016-23 w/o 2 best +222 bp | cost speed 0.061 SR/yr
+CARVER_EWMAC_combined_L 15m   design n 334 mean +3.48 bp t +2.01 (score +1.77, DSR 0.00) | confirm n 353 mean +0.87 bp t +0.32 yrs+ 2/4 holm False
+                        next open | stop entry -/+ 2.0 ATR | exit close | target 3.0 R | any HTF state
+                        [reported] PBO 0.45 | confirm HHI+ 0.005 HHI- 0.004 total w/o 2 best days -66 bp | 2016-23 w/o 2 best +1097 bp | cost speed 0.191 SR/yr (> 0.13)
+CARVER_EWMAC_combined_S 15m   design n 60 mean +6.06 bp t +2.17 (score +2.11, DSR 0.00) | confirm n 72 mean +6.78 bp t +1.38 yrs+ 3/4 holm False
+                        limit 1.00 ATR better | stop signal extreme + 1.00 ATR | exit 120 min + 10-min clock | half at 1 R, rest to breakeven | any HTF state
+                        [reported] PBO 0.47 | confirm HHI+ 0.064 HHI- 0.014 total w/o 2 best days +127 bp | 2016-23 w/o 2 best +490 bp | cost speed 0.069 SR/yr
+CONNORS_R2         daily < 60 design trades in every configuration
+CONNORS_R3         daily design n 73 mean +4.29 bp t +0.91 (score +0.91, DSR 0.00) | confirm n 84 mean -8.52 bp t -1.37 yrs+ 1/4 holm False
+                        next open | stop signal extreme + 0.75 ATR | exit close + 10-min clock | target 1.0 R | any HTF state
+                        [reported] PBO 0.91 | confirm HHI+ 0.014 HHI- 0.022 total w/o 2 best days -949 bp | 2016-23 w/o 2 best -707 bp | cost speed 0.074 SR/yr
+CONNORS_R5         daily < 60 design trades in every configuration
+CONNORS_R6         daily < 60 design trades in every configuration
+CONNORS_R9         daily design n 62 mean +5.07 bp t +1.41 (score +1.17, DSR 0.00) | confirm n 118 mean -1.93 bp t -0.38 yrs+ 3/4 holm False
+                        next open | stop signal extreme + 0.25 ATR | exit 30 min | target 1.5 R | any HTF state
+                        [reported] PBO 0.88 | confirm HHI+ 0.008 HHI- 0.035 total w/o 2 best days -403 bp | 2016-23 w/o 2 best -124 bp | cost speed 0.083 SR/yr
+CRABEL_spring      15m   design n 61 mean +3.12 bp t +1.32 (score +1.07, DSR 0.00) | confirm n 83 mean -3.79 bp t -0.82 yrs+ 2/4 holm False
+                        limit 0.75 ATR better | stop signal extreme + 0.75 ATR | exit 120 min + 10-min clock | target 1.0 R | against HTF state
+                        [reported] PBO 0.73 | confirm HHI+ 0.010 HHI- 0.042 total w/o 2 best days -452 bp | 2016-23 w/o 2 best -261 bp | cost speed 0.071 SR/yr
+CRABEL_spring      1h    design n 67 mean -1.53 bp t -0.44 (score -0.46, DSR 0.00)
+                        limit at signal close | stop signal extreme + 0.75 ATR | exit 60 min | target 1.0 R | any HTF state
+                        [reported] PBO 0.75
+CRABEL_upthrust    15m   design n 106 mean +7.99 bp t +2.24 (score +2.15, DSR 0.00) | confirm n 117 mean -4.81 bp t -0.91 yrs+ 2/4 holm False
+                        limit 1.00 ATR better | stop entry -/+ 4.0 ATR | exit close | target 1.0 R | any HTF state
+                        [reported] PBO 0.32 | confirm HHI+ 0.022 HHI- 0.015 total w/o 2 best days -895 bp | 2016-23 w/o 2 best -68 bp | cost speed 0.063 SR/yr
+CRABEL_upthrust    1h    design n 81 mean +4.00 bp t +1.28 (score +1.26, DSR 0.00) | confirm n 69 mean -5.23 bp t -1.23 yrs+ 1/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.00 ATR | exit 30 min | target 2.0 R | any HTF state
+                        [reported] PBO 0.14 | confirm HHI+ 0.034 HHI- 0.032 total w/o 2 best days -518 bp | 2016-23 w/o 2 best -330 bp | cost speed 0.082 SR/yr
+DAVEY_2bar_L       daily design n 117 mean +5.57 bp t +1.39 (score +0.78, DSR 0.00) | confirm n 150 mean +1.64 bp t +0.31 yrs+ 2/4 holm False
+                        next open | stop signal extreme + 0.00 ATR | exit close + 10-min clock | target 1.0 R | any HTF state
+                        [reported] PBO 0.47 | confirm HHI+ 0.016 HHI- 0.017 total w/o 2 best days -269 bp | 2016-23 w/o 2 best +362 bp | cost speed 0.087 SR/yr
+DAVEY_2bar_S       daily design n 63 mean +1.37 bp t +0.94 (score +0.91, DSR 0.00) | confirm n 70 mean -3.57 bp t -1.13 yrs+ 0/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.25 ATR | exit 30 min | target 2.0 R | any HTF state
+                        [reported] PBO 0.60 | confirm HHI+ 0.057 HHI- 0.031 total w/o 2 best days -406 bp | 2016-23 w/o 2 best -320 bp | cost speed 0.109 SR/yr
+GIOT_VIX90         daily design n 76 mean +12.12 bp t +1.58 (score +1.55, DSR 0.00) | confirm n 82 mean -4.74 bp t -0.38 yrs+ 1/4 holm False
+                        next open | stop signal extreme + 0.00 ATR | exit close + 10-min clock | target 1.0 R | any HTF state
+                        [reported] PBO 0.28 | confirm HHI+ 0.048 HHI- 0.023 total w/o 2 best days -1232 bp | 2016-23 w/o 2 best -311 bp | cost speed 0.047 SR/yr
+GRIMES_Anti_L      15m   design n 311 mean +4.73 bp t +2.21 (score +2.05, DSR 0.00) | confirm n 315 mean +2.52 bp t +0.67 yrs+ 3/4 holm False
+                        after confirmation | stop entry -/+ 4.0 ATR | exit close | target 3.0 R | any HTF state
+                        [reported] PBO 0.25 | confirm HHI+ 0.008 HHI- 0.008 total w/o 2 best days +155 bp | 2016-23 w/o 2 best +1626 bp | cost speed 0.146 SR/yr (> 0.13)
+GRIMES_Anti_S      15m   design n 125 mean +3.02 bp t +1.31 (score +1.07, DSR 0.00) | confirm n 116 mean +3.96 bp t +1.29 yrs+ 3/4 holm False
+                        after confirmation | stop signal extreme + 0.50 ATR | exit 60 min | target 1.0 R | with HTF state
+                        [reported] PBO 0.14 | confirm HHI+ 0.010 HHI- 0.015 total w/o 2 best days +265 bp | 2016-23 w/o 2 best +623 bp | cost speed 0.167 SR/yr (> 0.13)
+GRIMES_FT1_bot     15m   design n 255 mean +2.03 bp t +1.51 (score +1.17, DSR 0.00) | confirm n 259 mean -0.34 bp t -0.16 yrs+ 1/4 holm False
+                        next open | stop signal extreme + 0.00 ATR | exit close + 10-min clock | target 1.0 R | against HTF state
+                        [reported] PBO 0.57 | confirm HHI+ 0.013 HHI- 0.012 total w/o 2 best days -402 bp | 2016-23 w/o 2 best +116 bp | cost speed 0.249 SR/yr (> 0.13)
+GRIMES_FT1_bot     1h    design n 76 mean +10.29 bp t +2.26 (score +2.01, DSR 0.00) | confirm n 68 mean -10.75 bp t -1.12 yrs+ 2/4 holm False
+                        limit 0.50 ATR better | stop entry -/+ 4.0 ATR | exit close | target 1.0 R | any HTF state
+                        [reported] PBO 0.45 | confirm HHI+ 0.022 HHI- 0.034 total w/o 2 best days -1041 bp | 2016-23 w/o 2 best -297 bp | cost speed 0.040 SR/yr
+GRIMES_FT1_top     15m   design n 246 mean +1.93 bp t +2.47 (score +2.25, DSR 0.00) | confirm n 250 mean -1.01 bp t -0.77 yrs+ 2/4 holm False
+                        limit 0.50 ATR better | stop signal extreme + 1.50 ATR | exit 30 min | half at 1 R, rest to breakeven | against HTF state
+                        [reported] PBO 0.46 | confirm HHI+ 0.012 HHI- 0.009 total w/o 2 best days -423 bp | 2016-23 w/o 2 best +52 bp | cost speed 0.266 SR/yr (> 0.13)
+GRIMES_FT1_top     1h    design n 76 mean +5.79 bp t +1.94 (score +1.99, DSR 0.00) | confirm n 121 mean -5.43 bp t -1.51 yrs+ 0/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 2.0 ATR | exit close + 10-min clock | half at 1 R, rest to breakeven | against HTF state
+                        [reported] PBO 0.42 | confirm HHI+ 0.026 HHI- 0.019 total w/o 2 best days -934 bp | 2016-23 w/o 2 best -494 bp | cost speed 0.078 SR/yr
+GRIMES_FT2_bot     15m   design n 79 mean +9.85 bp t +2.03 (score +1.98, DSR 0.00) | confirm n 115 mean +2.45 bp t +0.35 yrs+ 2/4 holm False
+                        limit 0.50 ATR better | stop entry -/+ 4.0 ATR | exit close + 10-min clock | target 1.0 R | against HTF state
+                        [reported] PBO 0.36 | confirm HHI+ 0.062 HHI- 0.020 total w/o 2 best days -545 bp | 2016-23 w/o 2 best +233 bp | cost speed 0.043 SR/yr
+GRIMES_FT2_bot     1h    design n 72 mean +4.39 bp t +1.93 (score +1.59, DSR 0.00) | confirm n 59 mean +7.40 bp t +1.48 yrs+ 3/4 holm False
+                        next open | stop entry -/+ 1.5 ATR | exit close + 10-min clock | target 1.0 R | with HTF state
+                        [reported] PBO 0.58 | confirm HHI+ 0.023 HHI- 0.051 total w/o 2 best days +222 bp | 2016-23 w/o 2 best +538 bp | cost speed 0.124 SR/yr
+GRIMES_FT2_top     15m   design n 228 mean +2.72 bp t +2.05 (score +1.37, DSR 0.00) | confirm n 235 mean +1.05 bp t +0.47 yrs+ 3/4 holm False
+                        limit at signal close | stop entry -/+ 1.0 ATR | exit close | target 1.5 R | against HTF state
+                        [reported] PBO 0.66 | confirm HHI+ 0.006 HHI- 0.004 total w/o 2 best days -23 bp | 2016-23 w/o 2 best +596 bp | cost speed 0.159 SR/yr (> 0.13)
+GRIMES_FT2_top     1h    design n 93 mean +5.02 bp t +1.94 (score +1.52, DSR 0.00) | confirm n 128 mean -4.44 bp t -1.01 yrs+ 1/4 holm False
+                        limit at signal close | stop signal extreme + 0.50 ATR | exit 120 min | target 1.0 R | any HTF state
+                        [reported] PBO 0.69 | confirm HHI+ 0.013 HHI- 0.023 total w/o 2 best days -818 bp | 2016-23 w/o 2 best -351 bp | cost speed 0.072 SR/yr
+GRIMES_hook_S      15m   design n 78 mean +3.97 bp t +1.98 (score +1.51, DSR 0.00) | confirm n 88 mean -4.63 bp t -1.58 yrs+ 1/4 holm False
+                        limit 1.00 ATR better | stop signal extreme + 1.50 ATR | exit 120 min | target 1.0 R | any HTF state
+                        [reported] PBO 0.36 | confirm HHI+ 0.018 HHI- 0.015 total w/o 2 best days -521 bp | 2016-23 w/o 2 best -212 bp | cost speed 0.109 SR/yr
+NISON_BE           1h    design n 101 mean +8.99 bp t +1.78 (score +1.77, DSR 0.00) | confirm n 116 mean +11.50 bp t +1.61 yrs+ 3/4 holm False
+                        next open | stop entry -/+ 1.5 ATR | exit close + 10-min clock | target 2.0 R | any HTF state
+                        [reported] PBO 0.19 | confirm HHI+ 0.028 HHI- 0.026 total w/o 2 best days +614 bp | 2016-23 w/o 2 best +1398 bp | cost speed 0.069 SR/yr
+NISON_CA_B         15m   < 60 design trades in every configuration
+NISON_CA_S         15m   design n 69 mean -1.26 bp t -0.90 (score -1.00, DSR 0.00)
+                        next open | stop signal extreme + 0.50 ATR | exit 60 min | target 2.0 R | against HTF state
+                        [reported] PBO 0.76
+NISON_DCC          15m   design n 77 mean +1.78 bp t +1.40 (score +1.04, DSR 0.00) | confirm n 100 mean -2.49 bp t -1.42 yrs+ 1/4 holm False
+                        limit at signal close | stop signal extreme + 0.25 ATR | exit 120 min + 10-min clock | target 1.0 R | against HTF state
+                        [reported] PBO 0.32 | confirm HHI+ 0.014 HHI- 0.014 total w/o 2 best days -345 bp | 2016-23 w/o 2 best -208 bp | cost speed 0.174 SR/yr (> 0.13)
+NISON_DJS_B        15m   < 60 design trades in every configuration
+NISON_DJS_T        15m   design n 81 mean +4.03 bp t +1.36 (score +1.05, DSR 0.00) | confirm n 119 mean -1.49 bp t -0.68 yrs+ 1/4 holm False
+                        next open | stop signal extreme + 0.00 ATR | exit 120 min + 10-min clock | no target | any HTF state
+                        [reported] PBO 0.52 | confirm HHI+ 0.080 HHI- 0.008 total w/o 2 best days -447 bp | 2016-23 w/o 2 best -155 bp | cost speed 0.168 SR/yr (> 0.13)
+NISON_DJ_N         15m   design n 69 mean +4.57 bp t +1.54 (score +1.41, DSR 0.00) | confirm n 75 mean -5.75 bp t -1.15 yrs+ 1/4 holm False
+                        limit 1.00 ATR better | stop entry -/+ 2.0 ATR | exit 60 min | target 2.0 R | with HTF state
+                        [reported] PBO 0.34 | confirm HHI+ 0.048 HHI- 0.039 total w/o 2 best days -662 bp | 2016-23 w/o 2 best -347 bp | cost speed 0.069 SR/yr
+NISON_HAM          15m   design n 98 mean +5.60 bp t +1.49 (score +1.32, DSR 0.00) | confirm n 125 mean -5.25 bp t -1.33 yrs+ 1/4 holm False
+                        limit at signal close | stop entry -/+ 1.5 ATR | exit close + 10-min clock | no target | against HTF state
+                        [reported] PBO 0.31 | confirm HHI+ 0.020 HHI- 0.009 total w/o 2 best days -1003 bp | 2016-23 w/o 2 best -465 bp | cost speed 0.073 SR/yr
+NISON_HX_B         15m   < 60 design trades in every configuration
+NISON_PRC          15m   design n 86 mean +2.41 bp t +0.74 (score +0.57, DSR 0.00) | confirm n 112 mean -0.68 bp t -0.12 yrs+ 2/4 holm False
+                        next open | stop signal extreme + 0.50 ATR | exit close + 10-min clock | no target | any HTF state
+                        [reported] PBO 0.68 | confirm HHI+ 0.054 HHI- 0.011 total w/o 2 best days -744 bp | 2016-23 w/o 2 best -537 bp | cost speed 0.087 SR/yr
+NISON_SE           15m   design n 213 mean +4.92 bp t +2.00 (score +1.75, DSR 0.00) | confirm n 295 mean -0.20 bp t -0.08 yrs+ 2/4 holm False
+                        after confirmation | stop signal extreme + 1.50 ATR | exit close + 10-min clock | target 2.0 R | any HTF state
+                        [reported] PBO 0.46 | confirm HHI+ 0.013 HHI- 0.010 total w/o 2 best days -460 bp | 2016-23 w/o 2 best +583 bp | cost speed 0.176 SR/yr (> 0.13)
+NISON_SL_B         15m   design n 67 mean +10.07 bp t +2.84 (score +2.75, DSR 0.00) | confirm n 76 mean -2.69 bp t -0.60 yrs+ 1/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 4.0 ATR | exit close + 10-min clock | target 3.0 R | against HTF state
+                        [reported] PBO 0.29 | confirm HHI+ 0.039 HHI- 0.022 total w/o 2 best days -479 bp | 2016-23 w/o 2 best +196 bp | cost speed 0.069 SR/yr
+NISON_SL_S         15m   design n 65 mean +6.08 bp t +1.91 (score +1.87, DSR 0.00) | confirm n 84 mean -1.20 bp t -0.35 yrs+ 2/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 4.0 ATR | exit 90 min + 10-min clock | target 3.0 R | against HTF state
+                        [reported] PBO 0.16 | confirm HHI+ 0.052 HHI- 0.028 total w/o 2 best days -330 bp | 2016-23 w/o 2 best +5 bp | cost speed 0.084 SR/yr
+NISON_SS           15m   design n 106 mean +0.12 bp t +0.10 (score +0.10, DSR 0.00) | confirm n 87 mean -3.27 bp t -1.54 yrs+ 1/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.00 ATR | exit close + 10-min clock | target 3.0 R | against HTF state
+                        [reported] PBO 0.67 | confirm HHI+ 0.117 HHI- 0.015 total w/o 2 best days -466 bp | 2016-23 w/o 2 best -475 bp | cost speed 0.176 SR/yr (> 0.13)
+NISON_SS           1h    < 60 design trades in every configuration
+OWN_rev_L          15m   design n 76 mean +8.49 bp t +1.69 (score +1.51, DSR 0.00) | confirm n 90 mean +4.92 bp t +0.86 yrs+ 3/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 3.0 ATR | exit 60 min | target 1.0 R | any HTF state
+                        [reported] PBO 0.68 | confirm HHI+ 0.022 HHI- 0.021 total w/o 2 best days +97 bp | 2016-23 w/o 2 best +670 bp | cost speed 0.052 SR/yr
+OWN_rev_S          15m   design n 89 mean +1.40 bp t +1.14 (score +0.96, DSR 0.00) | confirm n 88 mean +0.34 bp t +0.18 yrs+ 2/4 holm False
+                        limit 0.25 ATR better | stop signal extreme + 0.25 ATR | exit 120 min | target 1.5 R | against HTF state
+                        [reported] PBO 0.34 | confirm HHI+ 0.087 HHI- 0.014 total w/o 2 best days -136 bp | 2016-23 w/o 2 best -11 bp | cost speed 0.180 SR/yr (> 0.13)
+SEQ_DT             15m   design n 97 mean +7.29 bp t +2.13 (score +1.37, DSR 0.00) | confirm n 79 mean -10.65 bp t -1.62 yrs+ 1/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 4.0 ATR | exit close | target 1.0 R | against HTF state
+                        [reported] PBO 0.34 | confirm HHI+ 0.026 HHI- 0.021 total w/o 2 best days -1092 bp | 2016-23 w/o 2 best -432 bp | cost speed 0.060 SR/yr
+SEQ_SV             15m   design n 64 mean +2.57 bp t +0.72 (score +0.49, DSR 0.00) | confirm n 71 mean +0.15 bp t +0.02 yrs+ 1/4 holm False
+                        next open | stop signal extreme + 0.50 ATR | exit close + 10-min clock | no target | any HTF state
+                        [reported] PBO 0.43 | confirm HHI+ 0.041 HHI- 0.020 total w/o 2 best days -476 bp | 2016-23 w/o 2 best -312 bp | cost speed 0.072 SR/yr
+THARP_T1_L         1h    design n 145 mean +4.79 bp t +2.40 (score +1.93, DSR 0.00) | confirm n 152 mean +1.21 bp t +0.32 yrs+ 2/4 holm False
+                        after confirmation | stop entry -/+ 1.5 ATR | exit close | target 2.0 R | with HTF state
+                        [reported] PBO 0.43 | confirm HHI+ 0.009 HHI- 0.012 total w/o 2 best days -68 bp | 2016-23 w/o 2 best +626 bp | cost speed 0.141 SR/yr (> 0.13)
+THARP_T1_S         1h    design n 96 mean +8.09 bp t +2.34 (score +2.34, DSR 0.00) | confirm n 127 mean -2.13 bp t -0.40 yrs+ 2/4 holm False
+                        limit 0.25 ATR better | stop entry -/+ 2.0 ATR | exit 60 min | target 1.5 R | with HTF state
+                        [reported] PBO 0.60 | confirm HHI+ 0.010 HHI- 0.021 total w/o 2 best days -537 bp | 2016-23 w/o 2 best +227 bp | cost speed 0.060 SR/yr
+THARP_V1b_L        1h    design n 250 mean +6.12 bp t +3.06 (score +2.76, DSR 0.01) | confirm n 260 mean +4.21 bp t +1.18 yrs+ 2/4 holm False
+                        next open | stop signal extreme + 0.00 ATR | exit close | target 3.0 R | any HTF state
+                        [reported] PBO 0.19 | confirm HHI+ 0.006 HHI- 0.007 total w/o 2 best days +734 bp | 2016-23 w/o 2 best +2263 bp | cost speed 0.152 SR/yr (> 0.13)
+
+FINALISTS: 0

@@ -1,0 +1,26 @@
+{
+ "as_of": "2026-11-27",
+ "go_live": "2026-11-20",
+ "signal_today": false,
+ "rsi2_sum_today": 128.5,
+ "vix_today": 23.81,
+ "closed_trades": 0,
+ "account": 10000.0,
+ "mean_call_ret_pct": null,
+ "win_pct": null,
+ "open": {
+  "entry": "2026-11-20",
+  "spy_in": 689.81,
+  "strike": 724.0,
+  "expiry": "2026-12-24",
+  "prem_in_est": 9.69,
+  "mark_est": 18.09,
+  "mark_ret_pct": 86.7,
+  "days_held": 4,
+  "sells_on_day": 5,
+  "stake": 1000.0,
+  "whole_contracts": 1
+ },
+ "backtest_ref": "2014-25: 20 trades, 75% winners, +51% a trade (real quotes)",
+ "note": "premiums are Black-Scholes estimates (VIX x calibrated skew factor), not quotes"
+}

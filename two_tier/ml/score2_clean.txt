@@ -1,0 +1,77 @@
+BUY-SIDE RULES, judged on trades after 2022-05-16, real commissions. Variants scored: 135; using a leaking input (excluded below): 0; clean: 135
+clean variants with a positive mean: 33.3% | t >= 2: 0 (chance about 3) | t >= 3: 0 (chance about 0.2)
+CANDIDATES (after May 2022: at least 50 trades, t >= 3, profit in all 3 periods, drawdown under $500, positive without the best 2): 0
+
+TOP 15 STRADDLE buys by t (after May 2022, clean inputs only):
+   trade     kind         fs model window    q   n   mean     t  total  win   dd  wo_best2  periods_pos  pre_n  pre_mean
+STRADDLE    fly45        all    m1 clean5 0.02  26   5.72  0.29    149 0.35  290    -18.20            3     20    -22.81
+STRADDLE    fly45        all    m0 clean5 0.05  51  -1.32 -0.13    -67 0.35  573     -9.63            2     34     -6.01
+STRADDLE    fly45        all    m1 clean5 0.05  54  -5.22 -0.44   -282 0.31  531    -16.51            1     31    -17.97
+STRADDLE    fly45        all    m0 clean5 0.02  23  -7.51 -0.59   -173 0.43  347    -16.35            1     21    -21.45
+STRADDLE c_flywin        all    m0 clean5 0.05  31  -7.16 -1.02   -222 0.35  377    -12.99            1     33     -4.68
+STRADDLE c_flywin        all    m1 clean5 0.02  20 -13.46 -1.07   -269 0.25  364    -28.05            1     25     -4.92
+STRADDLE c_flywin        all    m0 clean5 0.10  73  -7.97 -1.08   -582 0.32  991    -13.51            1     57    -15.91
+STRADDLE    fly45        all    m0 clean5 0.10  91  -8.42 -1.21   -767 0.29  901    -15.09            1     51     -8.77
+STRADDLE c_flywin        all    m1 clean5 0.10  82  -7.07 -1.30   -580 0.33 1011    -11.97            0     58    -14.82
+STRADDLE    fly45 base_extra    m1 clean5 0.05  45 -15.36 -1.42   -691 0.31  851    -24.86            1     32    -17.03
+STRADDLE c_flywin        all    m1 clean5 0.05  44 -13.23 -1.50   -582 0.30  752    -19.26            0     32      1.68
+STRADDLE c_flywin base_extra    m1 clean5 0.05  33 -15.46 -1.51   -510 0.39  604    -20.64            0     30    -16.76
+STRADDLE    fly45 base_extra    m1 clean5 0.10  76 -12.28 -1.63   -933 0.29  958    -18.08            0     49    -15.24
+STRADDLE    fly45        all    m0 clean5 0.20 151  -7.82 -1.75  -1181 0.28 1289    -11.28            0     85    -14.95
+STRADDLE c_flywin base_extra    m1 clean5 0.10  63 -14.41 -1.87   -908 0.32 1053    -20.50            0     51    -18.77
+
+TOP 15 SINGLE buys by t (after May 2022, clean inputs only):
+ trade    kind         fs model window     q   n  mean    t  total  win  dd  wo_best2  periods_pos  pre_n  pre_mean
+SINGLE  side30 base_extra    m0 clean5 0.005  27 16.59 1.69    448 0.63 141      7.76            3      8    -27.58
+SINGLE  side60        all    m0 clean5 0.005  22 25.87 1.45    569 0.64 188     10.47            3      4     16.17
+SINGLE  side30        all    m0 clean5 0.020  70 11.08 1.36    775 0.53 588      4.93            2     41     17.48
+SINGLE  side30 base_extra    m0 clean5 0.020  77  8.92 1.28    687 0.53 335      4.12            3     38     -2.63
+SINGLE c_big45 base_extra    m0 clean5 0.005  21 21.97 1.26    461 0.52 129      5.60            3     10     -3.48
+SINGLE c_big45 base_extra    m1 clean5 0.010  30 15.65 1.25    470 0.53 171      4.10            3     13     16.54
+SINGLE c_big45        all    m0 clean5 0.010  35 18.92 1.23    662 0.51 125      4.31            2     15     40.92
+SINGLE  side60        all    m1 clean5 0.010  34 15.89 1.05    540 0.56 440      4.48            3     13     58.54
+SINGLE c_big45        all    m1 clean5 0.010  31 15.89 0.99    493 0.52 297     -0.94            3     19     44.60
+SINGLE c_big45        all    m1 clean5 0.020  51 10.14 0.91    517 0.51 308     -0.24            2     29     37.68
+SINGLE  side45        all    m0 clean5 0.010  29 16.37 0.91    475 0.52 317     -1.67            2     16     38.55
+SINGLE  side45 base_extra    m0 clean5 0.020  71  8.23 0.85    584 0.51 341      1.15            2     29    -18.22
+SINGLE  side30        all    m0 clean5 0.050 141  4.54 0.84    641 0.45 921      1.06            3     72      6.50
+SINGLE  side60 base_extra    m1 clean5 0.010  52  8.94 0.81    465 0.46 282     -0.68            2      8      8.67
+SINGLE c_win45        all    m0 clean5 0.020  43  7.94 0.78    342 0.49 236     -0.64            3     21     25.30
+
+average dollars per trade by selectivity, after May 2022 (clean), with the earlier period beside it:
+                variants  after  share_positive  before  avg_trades
+trade    q                                                         
+SINGLE   0.005        10   9.38            0.80    7.58       25.50
+         0.010        17   6.10            0.76   19.84       37.06
+         0.020        20   1.96            0.65   16.50       59.40
+         0.050        20  -1.33            0.50    7.96      121.35
+         0.100        20  -6.36            0.00   -0.07      202.25
+         0.200        20  -7.17            0.00   -4.13      294.05
+STRADDLE 0.020         4 -13.04            0.25  -14.95       22.75
+         0.050         8 -12.33            0.00  -12.73       41.00
+         0.100         8 -12.89            0.00  -14.76       75.75
+         0.200         8 -11.87            0.00  -15.14      138.38
+
+by model family (window), after May 2022, top 2% and tighter:
+                            variants  after     t
+trade    window fs                               
+SINGLE   clean5 all               21   7.98  0.54
+                base_extra        26   2.66  0.19
+STRADDLE clean5 all                3  -5.08 -0.46
+                base_extra         1 -36.89 -2.35
+
+LEAK CHECK: same rules on the contaminated input sets (for contrast only):
+Empty DataFrame
+Columns: [variants, after]
+Index: []
+
+ranking skill (mean rank correlation over the 5 periods):
+fs                  all  base_extra
+kind     window                    
+c_big45  clean5  0.1010      0.1013
+c_flywin clean5  0.0689      0.0602
+c_win45  clean5  0.0769      0.0741
+fly45    clean5  0.2216      0.2184
+side30   clean5  0.0803      0.0722
+side45   clean5  0.0910      0.0873
+side60   clean5  0.1087      0.1151

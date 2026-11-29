@@ -1,0 +1,38 @@
+{
+ "prereg": "PREREG_STAGE4_PBF_playbook-flow-check_v1.md",
+ "results": {
+  "B": {
+   "trades": 67,
+   "missing_flow": 0,
+   "win_rate": 0.716,
+   "auc": 0.5154,
+   "ci95": [
+    0.367,
+    0.6734
+   ],
+   "auc_2016_19": 0.4398,
+   "auc_2020_23": 0.6,
+   "mean_bp_score_above_median": 34.3,
+   "mean_bp_score_below_median": 40.7,
+   "mean_bp_all": 37.5,
+   "PASS": false
+  },
+  "E": {
+   "trades": 238,
+   "missing_flow": 0,
+   "win_rate": 0.504,
+   "auc": 0.4839,
+   "ci95": [
+    0.4085,
+    0.5601
+   ],
+   "auc_2016_19": 0.4593,
+   "auc_2020_23": 0.5104,
+   "mean_bp_score_above_median": 12.5,
+   "mean_bp_score_below_median": 26.1,
+   "mean_bp_all": 19.3,
+   "PASS": false
+  }
+ },
+ "ledger": "428,630 -> 428,632"
+}

@@ -1,0 +1,17 @@
+agent calls: {'hold': 21, 'buy': 5, 'sell': 4} | his calls: {'buy': 14, 'sell': 11, 'hold': 5} | agent holds (min): {15.0: 3, 30.0: 3, 5.0: 3}
+
+1. SAME CALL (buy / hold / sell): 30% (chance given their call mixes 24%); kappa +0.07
+   where both trade (9): same direction 44%
+agent call  buy  hold  sell
+his call                   
+buy           2    10     2
+hold          0     5     0
+sell          3     6     2
+
+2. SPY DIRECTION at each one's holding time
+   owner: trades 25 right 52% mean -0.008%
+   agent: trades 9 right 33% mean -0.030%
+
+3. REAL SAME-DAY OPTIONS (ask in / bid out; moments with no same-day option left out)
+   owner: priced 19 | win 26% | mean -6.8% | trimmed (2 best + 2 worst out) -10.0% | random >= it 0.36
+   agent: priced 6 | win 33% | mean -14.2% | trimmed (2 best + 2 worst out) -13.0% | random >= it 0.74

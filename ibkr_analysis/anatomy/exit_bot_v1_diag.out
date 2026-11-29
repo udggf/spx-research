@@ -1,0 +1,30 @@
+L2 0.1: log-lik per row -0.1852 vs constant -0.1866 (gain +0.0014) | weights {'move': np.float64(0.02), 'best': np.float64(0.02), 'giveback': np.float64(-0.01), 'logheld': np.float64(-0.09), 'body': np.float64(-0.04), 'band1': np.float64(0.02), 'rsi1': np.float64(0.01), 'against3': np.float64(-0.0), 'band5': np.float64(-0.01), 'logtto': np.float64(-0.03)}
+L2 0.01: log-lik per row -0.1838 vs constant -0.1866 (gain +0.0028) | weights {'move': np.float64(0.04), 'best': np.float64(0.06), 'giveback': np.float64(0.01), 'logheld': np.float64(-0.24), 'body': np.float64(-0.12), 'band1': np.float64(0.08), 'rsi1': np.float64(-0.0), 'against3': np.float64(-0.01), 'band5': np.float64(-0.03), 'logtto': np.float64(-0.09)}
+L2 0.001: log-lik per row -0.1837 vs constant -0.1866 (gain +0.0029) | weights {'move': np.float64(0.04), 'best': np.float64(0.07), 'giveback': np.float64(0.03), 'logheld': np.float64(-0.3), 'body': np.float64(-0.14), 'band1': np.float64(0.18), 'rsi1': np.float64(-0.09), 'against3': np.float64(-0.03), 'band5': np.float64(-0.04), 'logtto': np.float64(-0.11)}
+
+exit rate per minute by position state:
+              size    mean
+state                     
+down > 0.03%  2294  0.0405
+flat          1349  0.0437
+up > 0.03%    2530  0.0522
+
+exit rate per minute by minutes held:
+           size    mean
+kb                     
+(0, 2]      550  0.0709
+(2, 5]      695  0.0719
+(5, 10]     730  0.0548
+(10, 20]   1421  0.0394
+(20, 60]   2157  0.0371
+(60, 999]   620  0.0306
+
+exit rate by state x minutes held:
+state      down > 0.03%   flat  up > 0.03%
+kb                                        
+(0, 2]            0.069  0.081       0.059
+(2, 5]            0.087  0.043       0.086
+(5, 10]           0.047  0.030       0.080
+(10, 20]          0.031  0.042       0.045
+(20, 60]          0.030  0.034       0.045
+(60, 999]         0.039  0.000       0.032

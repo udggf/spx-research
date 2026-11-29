@@ -1,0 +1,2586 @@
+{
+  "P0DTE_1200_primary": {
+    "base": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 401,
+        "win_rate": 0.678,
+        "stop_rate": 0.249,
+        "mean_usd": 10.13,
+        "lo95_usd": 5.76,
+        "mid_usd": 13.68,
+        "cost_usd": 3.55,
+        "mean_credit_usd": 53.26,
+        "total_1c_usd": 4062.6,
+        "mean_ret_credit_pct": 19.15,
+        "mean_ret_w1_pct": 7.68,
+        "lo95_w1_pct": 4.74,
+        "ex2_w1_pct": 7.47,
+        "worst_1c_usd": -180.4,
+        "worst_5_usd": [
+          -180.4,
+          -166.4,
+          -163.4,
+          -150.4,
+          -142.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -33.8,
+            "mean_usd": -1.06,
+            "win": 0.562
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 139.8,
+            "mean_usd": 2.06,
+            "win": 0.662
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 474.6,
+            "mean_usd": 7.19,
+            "win": 0.682
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 723.8,
+            "mean_usd": 9.28,
+            "win": 0.692
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 869.6,
+            "mean_usd": 13.18,
+            "win": 0.652
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1888.6,
+            "mean_usd": 20.75,
+            "win": 0.736
+          }
+        },
+        "l6_100k": {
+          "end_equity": 140494.2,
+          "total_ret_pct": 40.49,
+          "cagr_pct": 6.06,
+          "max_dd_pct": 2.52,
+          "mar": 2.41,
+          "sharpe": 1.65,
+          "avg_contracts": 9.94,
+          "worst_trade_acct_usd": -1664.0,
+          "worst_trade_acct_pct": -1.66
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 138,
+        "win_rate": 0.572,
+        "stop_rate": 0.37,
+        "mean_usd": -0.76,
+        "lo95_usd": -14.43,
+        "mid_usd": 2.8,
+        "cost_usd": 3.55,
+        "mean_credit_usd": 88.01,
+        "total_1c_usd": -104.2,
+        "mean_ret_credit_pct": 2.95,
+        "mean_ret_w1_pct": 1.72,
+        "lo95_w1_pct": -4.88,
+        "ex2_w1_pct": 1.03,
+        "worst_1c_usd": -415.4,
+        "worst_5_usd": [
+          -415.4,
+          -270.4,
+          -181.4,
+          -174.4,
+          -149.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 13,
+            "sum_usd": -330.2,
+            "mean_usd": -25.4,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 226.0,
+            "mean_usd": 1.81,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 103324.8,
+          "total_ret_pct": 3.32,
+          "cagr_pct": 1.68,
+          "max_dd_pct": 5.61,
+          "mar": 0.3,
+          "sharpe": 0.27,
+          "avg_contracts": 9.33,
+          "worst_trade_acct_usd": -1324.0,
+          "worst_trade_acct_pct": -1.32
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.651,
+        "stop_rate": 0.28,
+        "mean_usd": 7.34,
+        "lo95_usd": 2.56,
+        "mid_usd": 10.89,
+        "cost_usd": 3.55,
+        "mean_credit_usd": 62.16,
+        "total_1c_usd": 3958.4,
+        "mean_ret_credit_pct": 15.0,
+        "mean_ret_w1_pct": 6.15,
+        "lo95_w1_pct": 3.41,
+        "ex2_w1_pct": 5.99,
+        "worst_1c_usd": -415.4,
+        "worst_5_usd": [
+          -415.4,
+          -270.4,
+          -181.4,
+          -180.4,
+          -174.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -33.8,
+            "mean_usd": -1.06,
+            "win": 0.562
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 139.8,
+            "mean_usd": 2.06,
+            "win": 0.662
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 474.6,
+            "mean_usd": 7.19,
+            "win": 0.682
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 723.8,
+            "mean_usd": 9.28,
+            "win": 0.692
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 869.6,
+            "mean_usd": 13.18,
+            "win": 0.652
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1888.6,
+            "mean_usd": 20.75,
+            "win": 0.736
+          },
+          "2022": {
+            "n": 13,
+            "sum_usd": -330.2,
+            "mean_usd": -25.4,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 226.0,
+            "mean_usd": 1.81,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 142267.4,
+          "total_ret_pct": 42.27,
+          "cagr_pct": 4.64,
+          "max_dd_pct": 4.51,
+          "mar": 1.03,
+          "sharpe": 1.07,
+          "avg_contracts": 9.91,
+          "worst_trade_acct_usd": -1664.0,
+          "worst_trade_acct_pct": -1.66
+        },
+        "passed": true
+      }
+    },
+    "delay_1m": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 401,
+        "win_rate": 0.678,
+        "stop_rate": 0.244,
+        "mean_usd": 9.98,
+        "lo95_usd": 5.59,
+        "mid_usd": 13.52,
+        "cost_usd": 3.53,
+        "mean_credit_usd": 53.27,
+        "total_1c_usd": 4003.6,
+        "mean_ret_credit_pct": 19.45,
+        "mean_ret_w1_pct": 7.57,
+        "lo95_w1_pct": 4.61,
+        "ex2_w1_pct": 7.36,
+        "worst_1c_usd": -181.4,
+        "worst_5_usd": [
+          -181.4,
+          -171.4,
+          -170.4,
+          -165.4,
+          -164.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -49.8,
+            "mean_usd": -1.56,
+            "win": 0.594
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 146.8,
+            "mean_usd": 2.16,
+            "win": 0.676
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 501.6,
+            "mean_usd": 7.6,
+            "win": 0.667
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 790.8,
+            "mean_usd": 10.14,
+            "win": 0.692
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 851.6,
+            "mean_usd": 12.9,
+            "win": 0.652
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1762.6,
+            "mean_usd": 19.37,
+            "win": 0.725
+          }
+        },
+        "l6_100k": {
+          "end_equity": 140473.8,
+          "total_ret_pct": 40.47,
+          "cagr_pct": 6.06,
+          "max_dd_pct": 2.5,
+          "mar": 2.43,
+          "sharpe": 1.64,
+          "avg_contracts": 9.93,
+          "worst_trade_acct_usd": -1714.0,
+          "worst_trade_acct_pct": -1.71
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 138,
+        "win_rate": 0.587,
+        "stop_rate": 0.362,
+        "mean_usd": 1.66,
+        "lo95_usd": -11.89,
+        "mid_usd": 5.18,
+        "cost_usd": 3.53,
+        "mean_credit_usd": 87.27,
+        "total_1c_usd": 228.8,
+        "mean_ret_credit_pct": 5.49,
+        "mean_ret_w1_pct": 3.04,
+        "lo95_w1_pct": -3.43,
+        "ex2_w1_pct": 2.36,
+        "worst_1c_usd": -415.4,
+        "worst_5_usd": [
+          -415.4,
+          -261.4,
+          -167.4,
+          -154.4,
+          -154.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 13,
+            "sum_usd": -328.2,
+            "mean_usd": -25.25,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 557.0,
+            "mean_usd": 4.46,
+            "win": 0.6
+          }
+        },
+        "l6_100k": {
+          "end_equity": 106571.4,
+          "total_ret_pct": 6.57,
+          "cagr_pct": 3.29,
+          "max_dd_pct": 5.01,
+          "mar": 0.66,
+          "sharpe": 0.54,
+          "avg_contracts": 9.38,
+          "worst_trade_acct_usd": -1544.0,
+          "worst_trade_acct_pct": -1.54
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.655,
+        "stop_rate": 0.275,
+        "mean_usd": 7.85,
+        "lo95_usd": 3.13,
+        "mid_usd": 11.38,
+        "cost_usd": 3.53,
+        "mean_credit_usd": 61.97,
+        "total_1c_usd": 4232.4,
+        "mean_ret_credit_pct": 15.87,
+        "mean_ret_w1_pct": 6.41,
+        "lo95_w1_pct": 3.69,
+        "ex2_w1_pct": 6.25,
+        "worst_1c_usd": -415.4,
+        "worst_5_usd": [
+          -415.4,
+          -261.4,
+          -181.4,
+          -171.4,
+          -170.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -49.8,
+            "mean_usd": -1.56,
+            "win": 0.594
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 146.8,
+            "mean_usd": 2.16,
+            "win": 0.676
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 501.6,
+            "mean_usd": 7.6,
+            "win": 0.667
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 790.8,
+            "mean_usd": 10.14,
+            "win": 0.692
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 851.6,
+            "mean_usd": 12.9,
+            "win": 0.652
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1762.6,
+            "mean_usd": 19.37,
+            "win": 0.725
+          },
+          "2022": {
+            "n": 13,
+            "sum_usd": -328.2,
+            "mean_usd": -25.25,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 557.0,
+            "mean_usd": 4.46,
+            "win": 0.6
+          }
+        },
+        "l6_100k": {
+          "end_equity": 146008.8,
+          "total_ret_pct": 46.01,
+          "cagr_pct": 4.99,
+          "max_dd_pct": 3.68,
+          "mar": 1.35,
+          "sharpe": 1.17,
+          "avg_contracts": 9.9,
+          "worst_trade_acct_usd": -1714.0,
+          "worst_trade_acct_pct": -1.71
+        },
+        "passed": true
+      }
+    },
+    "slip_1c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 401,
+        "win_rate": 0.663,
+        "stop_rate": 0.257,
+        "mean_usd": 8.47,
+        "lo95_usd": 4.1,
+        "mid_usd": 13.98,
+        "cost_usd": 5.51,
+        "mean_credit_usd": 52.26,
+        "total_1c_usd": 3395.6,
+        "mean_ret_credit_pct": 14.7,
+        "mean_ret_w1_pct": 6.35,
+        "lo95_w1_pct": 3.43,
+        "ex2_w1_pct": 6.14,
+        "worst_1c_usd": -182.4,
+        "worst_5_usd": [
+          -182.4,
+          -168.4,
+          -165.4,
+          -160.4,
+          -144.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -136.8,
+            "mean_usd": -4.27,
+            "win": 0.531
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 13.8,
+            "mean_usd": 0.2,
+            "win": 0.647
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 312.6,
+            "mean_usd": 4.74,
+            "win": 0.652
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 645.8,
+            "mean_usd": 8.28,
+            "win": 0.679
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 767.6,
+            "mean_usd": 11.63,
+            "win": 0.636
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1792.6,
+            "mean_usd": 19.7,
+            "win": 0.736
+          }
+        },
+        "l6_100k": {
+          "end_equity": 134313.2,
+          "total_ret_pct": 34.31,
+          "cagr_pct": 5.24,
+          "max_dd_pct": 2.86,
+          "mar": 1.83,
+          "sharpe": 1.43,
+          "avg_contracts": 9.92,
+          "worst_trade_acct_usd": -1684.0,
+          "worst_trade_acct_pct": -1.68
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 138,
+        "win_rate": 0.572,
+        "stop_rate": 0.37,
+        "mean_usd": -1.56,
+        "lo95_usd": -15.16,
+        "mid_usd": 3.99,
+        "cost_usd": 5.54,
+        "mean_credit_usd": 87.01,
+        "total_1c_usd": -215.2,
+        "mean_ret_credit_pct": 1.78,
+        "mean_ret_w1_pct": 1.18,
+        "lo95_w1_pct": -5.34,
+        "ex2_w1_pct": 0.49,
+        "worst_1c_usd": -417.4,
+        "worst_5_usd": [
+          -417.4,
+          -272.4,
+          -183.4,
+          -154.4,
+          -151.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 13,
+            "sum_usd": -331.2,
+            "mean_usd": -25.48,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 116.0,
+            "mean_usd": 0.93,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 102178.6,
+          "total_ret_pct": 2.18,
+          "cagr_pct": 1.1,
+          "max_dd_pct": 5.6,
+          "mar": 0.2,
+          "sharpe": 0.18,
+          "avg_contracts": 9.36,
+          "worst_trade_acct_usd": -1544.0,
+          "worst_trade_acct_pct": -1.54
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.64,
+        "stop_rate": 0.286,
+        "mean_usd": 5.9,
+        "lo95_usd": 1.21,
+        "mid_usd": 11.42,
+        "cost_usd": 5.52,
+        "mean_credit_usd": 61.16,
+        "total_1c_usd": 3180.4,
+        "mean_ret_credit_pct": 11.39,
+        "mean_ret_w1_pct": 5.03,
+        "lo95_w1_pct": 2.31,
+        "ex2_w1_pct": 4.86,
+        "worst_1c_usd": -417.4,
+        "worst_5_usd": [
+          -417.4,
+          -272.4,
+          -183.4,
+          -182.4,
+          -168.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -136.8,
+            "mean_usd": -4.27,
+            "win": 0.531
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 13.8,
+            "mean_usd": 0.2,
+            "win": 0.647
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 312.6,
+            "mean_usd": 4.74,
+            "win": 0.652
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 645.8,
+            "mean_usd": 8.28,
+            "win": 0.679
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 767.6,
+            "mean_usd": 11.63,
+            "win": 0.636
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1792.6,
+            "mean_usd": 19.7,
+            "win": 0.736
+          },
+          "2022": {
+            "n": 13,
+            "sum_usd": -331.2,
+            "mean_usd": -25.48,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 116.0,
+            "mean_usd": 0.93,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 135391.8,
+          "total_ret_pct": 35.39,
+          "cagr_pct": 3.97,
+          "max_dd_pct": 4.6,
+          "mar": 0.86,
+          "sharpe": 0.92,
+          "avg_contracts": 9.88,
+          "worst_trade_acct_usd": -1684.0,
+          "worst_trade_acct_pct": -1.68
+        },
+        "passed": true
+      }
+    },
+    "delay_1m_slip_1c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 400,
+        "win_rate": 0.652,
+        "stop_rate": 0.265,
+        "mean_usd": 7.59,
+        "lo95_usd": 3.25,
+        "mid_usd": 13.15,
+        "cost_usd": 5.55,
+        "mean_credit_usd": 52.39,
+        "total_1c_usd": 3038.0,
+        "mean_ret_credit_pct": 13.07,
+        "mean_ret_w1_pct": 5.61,
+        "lo95_w1_pct": 2.66,
+        "ex2_w1_pct": 5.39,
+        "worst_1c_usd": -183.4,
+        "worst_5_usd": [
+          -183.4,
+          -173.4,
+          -172.4,
+          -167.4,
+          -166.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -127.8,
+            "mean_usd": -3.99,
+            "win": 0.531
+          },
+          "2017": {
+            "n": 67,
+            "sum_usd": 26.2,
+            "mean_usd": 0.39,
+            "win": 0.657
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 316.6,
+            "mean_usd": 4.8,
+            "win": 0.636
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 674.8,
+            "mean_usd": 8.65,
+            "win": 0.679
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 659.6,
+            "mean_usd": 9.99,
+            "win": 0.621
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1488.6,
+            "mean_usd": 16.36,
+            "win": 0.703
+          }
+        },
+        "l6_100k": {
+          "end_equity": 130931.4,
+          "total_ret_pct": 30.93,
+          "cagr_pct": 4.78,
+          "max_dd_pct": 2.89,
+          "mar": 1.65,
+          "sharpe": 1.27,
+          "avg_contracts": 9.91,
+          "worst_trade_acct_usd": -1734.0,
+          "worst_trade_acct_pct": -1.73
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 138,
+        "win_rate": 0.58,
+        "stop_rate": 0.377,
+        "mean_usd": -1.61,
+        "lo95_usd": -15.03,
+        "mid_usd": 3.88,
+        "cost_usd": 5.49,
+        "mean_credit_usd": 86.27,
+        "total_1c_usd": -222.2,
+        "mean_ret_credit_pct": 1.47,
+        "mean_ret_w1_pct": 1.16,
+        "lo95_w1_pct": -5.34,
+        "ex2_w1_pct": 0.46,
+        "worst_1c_usd": -417.4,
+        "worst_5_usd": [
+          -417.4,
+          -263.4,
+          -169.4,
+          -156.4,
+          -156.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 13,
+            "sum_usd": -341.2,
+            "mean_usd": -26.25,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 119.0,
+            "mean_usd": 0.95,
+            "win": 0.592
+          }
+        },
+        "l6_100k": {
+          "end_equity": 102426.4,
+          "total_ret_pct": 2.43,
+          "cagr_pct": 1.23,
+          "max_dd_pct": 5.69,
+          "mar": 0.22,
+          "sharpe": 0.2,
+          "avg_contracts": 9.38,
+          "worst_trade_acct_usd": -1564.0,
+          "worst_trade_acct_pct": -1.56
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 538,
+        "win_rate": 0.634,
+        "stop_rate": 0.294,
+        "mean_usd": 5.23,
+        "lo95_usd": 0.48,
+        "mid_usd": 10.77,
+        "cost_usd": 5.54,
+        "mean_credit_usd": 61.08,
+        "total_1c_usd": 2815.8,
+        "mean_ret_credit_pct": 10.09,
+        "mean_ret_w1_pct": 4.47,
+        "lo95_w1_pct": 1.63,
+        "ex2_w1_pct": 4.3,
+        "worst_1c_usd": -417.4,
+        "worst_5_usd": [
+          -417.4,
+          -263.4,
+          -183.4,
+          -173.4,
+          -172.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -127.8,
+            "mean_usd": -3.99,
+            "win": 0.531
+          },
+          "2017": {
+            "n": 67,
+            "sum_usd": 26.2,
+            "mean_usd": 0.39,
+            "win": 0.657
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 316.6,
+            "mean_usd": 4.8,
+            "win": 0.636
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 674.8,
+            "mean_usd": 8.65,
+            "win": 0.679
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 659.6,
+            "mean_usd": 9.99,
+            "win": 0.621
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1488.6,
+            "mean_usd": 16.36,
+            "win": 0.703
+          },
+          "2022": {
+            "n": 13,
+            "sum_usd": -341.2,
+            "mean_usd": -26.25,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 119.0,
+            "mean_usd": 0.95,
+            "win": 0.592
+          }
+        },
+        "l6_100k": {
+          "end_equity": 131741.0,
+          "total_ret_pct": 31.74,
+          "cagr_pct": 3.61,
+          "max_dd_pct": 4.7,
+          "mar": 0.77,
+          "sharpe": 0.82,
+          "avg_contracts": 9.87,
+          "worst_trade_acct_usd": -1734.0,
+          "worst_trade_acct_pct": -1.73
+        },
+        "passed": true
+      }
+    },
+    "stop_lag_2m_slip_1c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 401,
+        "win_rate": 0.663,
+        "stop_rate": 0.254,
+        "mean_usd": 8.2,
+        "lo95_usd": 3.73,
+        "mid_usd": 13.83,
+        "cost_usd": 5.63,
+        "mean_credit_usd": 52.26,
+        "total_1c_usd": 3289.6,
+        "mean_ret_credit_pct": 14.39,
+        "mean_ret_w1_pct": 6.14,
+        "lo95_w1_pct": 3.16,
+        "ex2_w1_pct": 5.93,
+        "worst_1c_usd": -214.4,
+        "worst_5_usd": [
+          -214.4,
+          -181.4,
+          -169.4,
+          -158.4,
+          -156.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -157.8,
+            "mean_usd": -4.93,
+            "win": 0.531
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 34.8,
+            "mean_usd": 0.51,
+            "win": 0.647
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 237.6,
+            "mean_usd": 3.6,
+            "win": 0.652
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 663.8,
+            "mean_usd": 8.51,
+            "win": 0.679
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 733.6,
+            "mean_usd": 11.12,
+            "win": 0.636
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1777.6,
+            "mean_usd": 19.53,
+            "win": 0.736
+          }
+        },
+        "l6_100k": {
+          "end_equity": 133232.6,
+          "total_ret_pct": 33.23,
+          "cagr_pct": 5.09,
+          "max_dd_pct": 2.86,
+          "mar": 1.78,
+          "sharpe": 1.36,
+          "avg_contracts": 9.92,
+          "worst_trade_acct_usd": -1814.0,
+          "worst_trade_acct_pct": -1.81
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 138,
+        "win_rate": 0.572,
+        "stop_rate": 0.37,
+        "mean_usd": -0.85,
+        "lo95_usd": -14.19,
+        "mid_usd": 4.64,
+        "cost_usd": 5.49,
+        "mean_credit_usd": 87.01,
+        "total_1c_usd": -117.2,
+        "mean_ret_credit_pct": 2.46,
+        "mean_ret_w1_pct": 1.53,
+        "lo95_w1_pct": -4.97,
+        "ex2_w1_pct": 0.84,
+        "worst_1c_usd": -397.4,
+        "worst_5_usd": [
+          -397.4,
+          -272.4,
+          -186.4,
+          -171.4,
+          -163.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 13,
+            "sum_usd": -257.2,
+            "mean_usd": -19.78,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 140.0,
+            "mean_usd": 1.12,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 103000.6,
+          "total_ret_pct": 3.0,
+          "cagr_pct": 1.51,
+          "max_dd_pct": 5.04,
+          "mar": 0.3,
+          "sharpe": 0.25,
+          "avg_contracts": 9.36,
+          "worst_trade_acct_usd": -1314.0,
+          "worst_trade_acct_pct": -1.31
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.64,
+        "stop_rate": 0.284,
+        "mean_usd": 5.89,
+        "lo95_usd": 1.16,
+        "mid_usd": 11.48,
+        "cost_usd": 5.59,
+        "mean_credit_usd": 61.16,
+        "total_1c_usd": 3172.4,
+        "mean_ret_credit_pct": 11.34,
+        "mean_ret_w1_pct": 4.96,
+        "lo95_w1_pct": 2.22,
+        "ex2_w1_pct": 4.8,
+        "worst_1c_usd": -397.4,
+        "worst_5_usd": [
+          -397.4,
+          -272.4,
+          -214.4,
+          -186.4,
+          -181.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -157.8,
+            "mean_usd": -4.93,
+            "win": 0.531
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": 34.8,
+            "mean_usd": 0.51,
+            "win": 0.647
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 237.6,
+            "mean_usd": 3.6,
+            "win": 0.652
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 663.8,
+            "mean_usd": 8.51,
+            "win": 0.679
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 733.6,
+            "mean_usd": 11.12,
+            "win": 0.636
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1777.6,
+            "mean_usd": 19.53,
+            "win": 0.736
+          },
+          "2022": {
+            "n": 13,
+            "sum_usd": -257.2,
+            "mean_usd": -19.78,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": 140.0,
+            "mean_usd": 1.12,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 135016.6,
+          "total_ret_pct": 35.02,
+          "cagr_pct": 3.94,
+          "max_dd_pct": 4.2,
+          "mar": 0.94,
+          "sharpe": 0.91,
+          "avg_contracts": 9.87,
+          "worst_trade_acct_usd": -1864.0,
+          "worst_trade_acct_pct": -1.86
+        },
+        "passed": true
+      }
+    },
+    "slip_2c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 401,
+        "win_rate": 0.631,
+        "stop_rate": 0.289,
+        "mean_usd": 5.76,
+        "lo95_usd": 1.42,
+        "mid_usd": 13.25,
+        "cost_usd": 7.49,
+        "mean_credit_usd": 51.26,
+        "total_1c_usd": 2308.6,
+        "mean_ret_credit_pct": 6.29,
+        "mean_ret_w1_pct": 4.09,
+        "lo95_w1_pct": 1.17,
+        "ex2_w1_pct": 3.87,
+        "worst_1c_usd": -184.4,
+        "worst_5_usd": [
+          -184.4,
+          -172.4,
+          -167.4,
+          -162.4,
+          -146.4
+        ],
+        "yrs_pos": "4/6",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -218.8,
+            "mean_usd": -6.84,
+            "win": 0.469
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": -118.2,
+            "mean_usd": -1.74,
+            "win": 0.588
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 124.6,
+            "mean_usd": 1.89,
+            "win": 0.606
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 469.8,
+            "mean_usd": 6.02,
+            "win": 0.654
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 668.6,
+            "mean_usd": 10.13,
+            "win": 0.636
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1382.6,
+            "mean_usd": 15.19,
+            "win": 0.714
+          }
+        },
+        "l6_100k": {
+          "end_equity": 123180.6,
+          "total_ret_pct": 23.18,
+          "cagr_pct": 3.67,
+          "max_dd_pct": 4.27,
+          "mar": 0.86,
+          "sharpe": 0.99,
+          "avg_contracts": 9.89,
+          "worst_trade_acct_usd": -1551.6,
+          "worst_trade_acct_pct": -1.55
+        },
+        "passed": false
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 138,
+        "win_rate": 0.572,
+        "stop_rate": 0.377,
+        "mean_usd": -3.0,
+        "lo95_usd": -16.52,
+        "mid_usd": 4.54,
+        "cost_usd": 7.54,
+        "mean_credit_usd": 86.01,
+        "total_1c_usd": -414.2,
+        "mean_ret_credit_pct": -0.26,
+        "mean_ret_w1_pct": 0.23,
+        "lo95_w1_pct": -6.31,
+        "ex2_w1_pct": -0.48,
+        "worst_1c_usd": -419.4,
+        "worst_5_usd": [
+          -419.4,
+          -274.4,
+          -185.4,
+          -156.4,
+          -153.4
+        ],
+        "yrs_pos": "0/2",
+        "by_yr": {
+          "2022": {
+            "n": 13,
+            "sum_usd": -325.2,
+            "mean_usd": -25.02,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": -89.0,
+            "mean_usd": -0.71,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 100546.8,
+          "total_ret_pct": 0.55,
+          "cagr_pct": 0.28,
+          "max_dd_pct": 6.28,
+          "mar": 0.04,
+          "sharpe": 0.05,
+          "avg_contracts": 9.37,
+          "worst_trade_acct_usd": -1564.0,
+          "worst_trade_acct_pct": -1.56
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.616,
+        "stop_rate": 0.312,
+        "mean_usd": 3.51,
+        "lo95_usd": -1.17,
+        "mid_usd": 11.02,
+        "cost_usd": 7.5,
+        "mean_credit_usd": 60.16,
+        "total_1c_usd": 1894.4,
+        "mean_ret_credit_pct": 4.61,
+        "mean_ret_w1_pct": 3.1,
+        "lo95_w1_pct": 0.4,
+        "ex2_w1_pct": 2.93,
+        "worst_1c_usd": -419.4,
+        "worst_5_usd": [
+          -419.4,
+          -274.4,
+          -185.4,
+          -184.4,
+          -172.4
+        ],
+        "yrs_pos": "4/8",
+        "by_yr": {
+          "2016": {
+            "n": 32,
+            "sum_usd": -218.8,
+            "mean_usd": -6.84,
+            "win": 0.469
+          },
+          "2017": {
+            "n": 68,
+            "sum_usd": -118.2,
+            "mean_usd": -1.74,
+            "win": 0.588
+          },
+          "2018": {
+            "n": 66,
+            "sum_usd": 124.6,
+            "mean_usd": 1.89,
+            "win": 0.606
+          },
+          "2019": {
+            "n": 78,
+            "sum_usd": 469.8,
+            "mean_usd": 6.02,
+            "win": 0.654
+          },
+          "2020": {
+            "n": 66,
+            "sum_usd": 668.6,
+            "mean_usd": 10.13,
+            "win": 0.636
+          },
+          "2021": {
+            "n": 91,
+            "sum_usd": 1382.6,
+            "mean_usd": 15.19,
+            "win": 0.714
+          },
+          "2022": {
+            "n": 13,
+            "sum_usd": -325.2,
+            "mean_usd": -25.02,
+            "win": 0.462
+          },
+          "2023": {
+            "n": 125,
+            "sum_usd": -89.0,
+            "mean_usd": -0.71,
+            "win": 0.584
+          }
+        },
+        "l6_100k": {
+          "end_equity": 122221.0,
+          "total_ret_pct": 22.22,
+          "cagr_pct": 2.61,
+          "max_dd_pct": 5.55,
+          "mar": 0.47,
+          "sharpe": 0.59,
+          "avg_contracts": 9.84,
+          "worst_trade_acct_usd": -1564.0,
+          "worst_trade_acct_pct": -1.56
+        },
+        "passed": false
+      }
+    }
+  },
+  "P0DTE_1300_companion": {
+    "base": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 399,
+        "win_rate": 0.654,
+        "stop_rate": 0.251,
+        "mean_usd": 7.5,
+        "lo95_usd": 3.5,
+        "mid_usd": 11.1,
+        "cost_usd": 3.6,
+        "mean_credit_usd": 49.23,
+        "total_1c_usd": 2992.4,
+        "mean_ret_credit_pct": 13.5,
+        "mean_ret_w1_pct": 5.75,
+        "lo95_w1_pct": 3.04,
+        "ex2_w1_pct": 5.53,
+        "worst_1c_usd": -160.4,
+        "worst_5_usd": [
+          -160.4,
+          -145.4,
+          -144.4,
+          -138.4,
+          -136.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 29,
+            "sum_usd": 78.4,
+            "mean_usd": 2.7,
+            "win": 0.655
+          },
+          "2017": {
+            "n": 59,
+            "sum_usd": 209.4,
+            "mean_usd": 3.55,
+            "win": 0.695
+          },
+          "2018": {
+            "n": 71,
+            "sum_usd": -30.4,
+            "mean_usd": -0.43,
+            "win": 0.592
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 450.0,
+            "mean_usd": 6.0,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1260.2,
+            "mean_usd": 17.5,
+            "win": 0.694
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 1024.8,
+            "mean_usd": 11.02,
+            "win": 0.634
+          }
+        },
+        "l6_100k": {
+          "end_equity": 129310.4,
+          "total_ret_pct": 29.31,
+          "cagr_pct": 4.54,
+          "max_dd_pct": 2.7,
+          "mar": 1.68,
+          "sharpe": 1.36,
+          "avg_contracts": 9.91,
+          "worst_trade_acct_usd": -1384.0,
+          "worst_trade_acct_pct": -1.38
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 143,
+        "win_rate": 0.587,
+        "stop_rate": 0.385,
+        "mean_usd": -2.09,
+        "lo95_usd": -12.67,
+        "mid_usd": 1.22,
+        "cost_usd": 3.3,
+        "mean_credit_usd": 74.87,
+        "total_1c_usd": -298.2,
+        "mean_ret_credit_pct": -1.12,
+        "mean_ret_w1_pct": 0.07,
+        "lo95_w1_pct": -6.29,
+        "ex2_w1_pct": -0.62,
+        "worst_1c_usd": -201.4,
+        "worst_5_usd": [
+          -201.4,
+          -167.4,
+          -165.4,
+          -165.4,
+          -156.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 10,
+            "sum_usd": 107.0,
+            "mean_usd": 10.7,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -405.2,
+            "mean_usd": -3.05,
+            "win": 0.579
+          }
+        },
+        "l6_100k": {
+          "end_equity": 99924.0,
+          "total_ret_pct": -0.08,
+          "cagr_pct": -0.04,
+          "max_dd_pct": 9.57,
+          "mar": -0.0,
+          "sharpe": -0.01,
+          "avg_contracts": 9.69,
+          "worst_trade_acct_usd": -1564.0,
+          "worst_trade_acct_pct": -1.56
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 542,
+        "win_rate": 0.637,
+        "stop_rate": 0.286,
+        "mean_usd": 4.97,
+        "lo95_usd": 0.97,
+        "mid_usd": 8.49,
+        "cost_usd": 3.52,
+        "mean_credit_usd": 55.99,
+        "total_1c_usd": 2694.2,
+        "mean_ret_credit_pct": 9.64,
+        "mean_ret_w1_pct": 4.25,
+        "lo95_w1_pct": 1.62,
+        "ex2_w1_pct": 4.09,
+        "worst_1c_usd": -201.4,
+        "worst_5_usd": [
+          -201.4,
+          -167.4,
+          -165.4,
+          -165.4,
+          -160.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 29,
+            "sum_usd": 78.4,
+            "mean_usd": 2.7,
+            "win": 0.655
+          },
+          "2017": {
+            "n": 59,
+            "sum_usd": 209.4,
+            "mean_usd": 3.55,
+            "win": 0.695
+          },
+          "2018": {
+            "n": 71,
+            "sum_usd": -30.4,
+            "mean_usd": -0.43,
+            "win": 0.592
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 450.0,
+            "mean_usd": 6.0,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1260.2,
+            "mean_usd": 17.5,
+            "win": 0.694
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 1024.8,
+            "mean_usd": 11.02,
+            "win": 0.634
+          },
+          "2022": {
+            "n": 10,
+            "sum_usd": 107.0,
+            "mean_usd": 10.7,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -405.2,
+            "mean_usd": -3.05,
+            "win": 0.579
+          }
+        },
+        "l6_100k": {
+          "end_equity": 127377.0,
+          "total_ret_pct": 27.38,
+          "cagr_pct": 3.16,
+          "max_dd_pct": 8.01,
+          "mar": 0.39,
+          "sharpe": 0.77,
+          "avg_contracts": 9.92,
+          "worst_trade_acct_usd": -1674.0,
+          "worst_trade_acct_pct": -1.67
+        },
+        "passed": true
+      }
+    },
+    "delay_1m": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 399,
+        "win_rate": 0.667,
+        "stop_rate": 0.246,
+        "mean_usd": 7.93,
+        "lo95_usd": 3.87,
+        "mid_usd": 11.55,
+        "cost_usd": 3.61,
+        "mean_credit_usd": 49.6,
+        "total_1c_usd": 3164.4,
+        "mean_ret_credit_pct": 13.81,
+        "mean_ret_w1_pct": 5.89,
+        "lo95_w1_pct": 3.17,
+        "ex2_w1_pct": 5.67,
+        "worst_1c_usd": -170.4,
+        "worst_5_usd": [
+          -170.4,
+          -166.4,
+          -164.4,
+          -138.4,
+          -136.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 29,
+            "sum_usd": 60.4,
+            "mean_usd": 2.08,
+            "win": 0.655
+          },
+          "2017": {
+            "n": 59,
+            "sum_usd": 206.4,
+            "mean_usd": 3.5,
+            "win": 0.695
+          },
+          "2018": {
+            "n": 71,
+            "sum_usd": -111.4,
+            "mean_usd": -1.57,
+            "win": 0.592
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 519.0,
+            "mean_usd": 6.92,
+            "win": 0.707
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1374.2,
+            "mean_usd": 19.09,
+            "win": 0.722
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 1115.8,
+            "mean_usd": 12.0,
+            "win": 0.634
+          }
+        },
+        "l6_100k": {
+          "end_equity": 130639.6,
+          "total_ret_pct": 30.64,
+          "cagr_pct": 4.73,
+          "max_dd_pct": 3.36,
+          "mar": 1.41,
+          "sharpe": 1.41,
+          "avg_contracts": 9.9,
+          "worst_trade_acct_usd": -1364.0,
+          "worst_trade_acct_pct": -1.36
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 143,
+        "win_rate": 0.601,
+        "stop_rate": 0.378,
+        "mean_usd": -2.12,
+        "lo95_usd": -12.7,
+        "mid_usd": 1.29,
+        "cost_usd": 3.41,
+        "mean_credit_usd": 75.69,
+        "total_1c_usd": -303.2,
+        "mean_ret_credit_pct": 1.77,
+        "mean_ret_w1_pct": 1.2,
+        "lo95_w1_pct": -5.0,
+        "ex2_w1_pct": 0.53,
+        "worst_1c_usd": -199.4,
+        "worst_5_usd": [
+          -199.4,
+          -169.4,
+          -163.4,
+          -148.4,
+          -147.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 10,
+            "sum_usd": 160.0,
+            "mean_usd": 16.0,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -463.2,
+            "mean_usd": -3.48,
+            "win": 0.594
+          }
+        },
+        "l6_100k": {
+          "end_equity": 100896.6,
+          "total_ret_pct": 0.9,
+          "cagr_pct": 0.45,
+          "max_dd_pct": 9.01,
+          "mar": 0.05,
+          "sharpe": 0.08,
+          "avg_contracts": 9.66,
+          "worst_trade_acct_usd": -1484.0,
+          "worst_trade_acct_pct": -1.48
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 542,
+        "win_rate": 0.649,
+        "stop_rate": 0.28,
+        "mean_usd": 5.28,
+        "lo95_usd": 1.27,
+        "mid_usd": 8.84,
+        "cost_usd": 3.56,
+        "mean_credit_usd": 56.48,
+        "total_1c_usd": 2861.2,
+        "mean_ret_credit_pct": 10.63,
+        "mean_ret_w1_pct": 4.65,
+        "lo95_w1_pct": 2.08,
+        "ex2_w1_pct": 4.49,
+        "worst_1c_usd": -199.4,
+        "worst_5_usd": [
+          -199.4,
+          -170.4,
+          -169.4,
+          -166.4,
+          -164.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 29,
+            "sum_usd": 60.4,
+            "mean_usd": 2.08,
+            "win": 0.655
+          },
+          "2017": {
+            "n": 59,
+            "sum_usd": 206.4,
+            "mean_usd": 3.5,
+            "win": 0.695
+          },
+          "2018": {
+            "n": 71,
+            "sum_usd": -111.4,
+            "mean_usd": -1.57,
+            "win": 0.592
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 519.0,
+            "mean_usd": 6.92,
+            "win": 0.707
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1374.2,
+            "mean_usd": 19.09,
+            "win": 0.722
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 1115.8,
+            "mean_usd": 12.0,
+            "win": 0.634
+          },
+          "2022": {
+            "n": 10,
+            "sum_usd": 160.0,
+            "mean_usd": 16.0,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -463.2,
+            "mean_usd": -3.48,
+            "win": 0.594
+          }
+        },
+        "l6_100k": {
+          "end_equity": 128759.6,
+          "total_ret_pct": 28.76,
+          "cagr_pct": 3.3,
+          "max_dd_pct": 7.85,
+          "mar": 0.42,
+          "sharpe": 0.81,
+          "avg_contracts": 9.91,
+          "worst_trade_acct_usd": -1694.0,
+          "worst_trade_acct_pct": -1.69
+        },
+        "passed": true
+      }
+    },
+    "slip_1c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 396,
+        "win_rate": 0.634,
+        "stop_rate": 0.27,
+        "mean_usd": 5.48,
+        "lo95_usd": 1.66,
+        "mid_usd": 11.07,
+        "cost_usd": 5.58,
+        "mean_credit_usd": 48.56,
+        "total_1c_usd": 2171.6,
+        "mean_ret_credit_pct": 5.66,
+        "mean_ret_w1_pct": 4.0,
+        "lo95_w1_pct": 1.31,
+        "ex2_w1_pct": 3.77,
+        "worst_1c_usd": -162.4,
+        "worst_5_usd": [
+          -162.4,
+          -160.4,
+          -146.4,
+          -138.4,
+          -126.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": 31.8,
+            "mean_usd": 1.14,
+            "win": 0.643
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": 67.8,
+            "mean_usd": 1.17,
+            "win": 0.621
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -230.0,
+            "mean_usd": -3.29,
+            "win": 0.543
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 306.0,
+            "mean_usd": 4.08,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1169.2,
+            "mean_usd": 16.24,
+            "win": 0.694
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 826.8,
+            "mean_usd": 8.89,
+            "win": 0.634
+          }
+        },
+        "l6_100k": {
+          "end_equity": 120978.0,
+          "total_ret_pct": 20.98,
+          "cagr_pct": 3.35,
+          "max_dd_pct": 4.46,
+          "mar": 0.75,
+          "sharpe": 0.98,
+          "avg_contracts": 9.9,
+          "worst_trade_acct_usd": -1264.0,
+          "worst_trade_acct_pct": -1.26
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 143,
+        "win_rate": 0.58,
+        "stop_rate": 0.392,
+        "mean_usd": -3.78,
+        "lo95_usd": -14.25,
+        "mid_usd": 1.51,
+        "cost_usd": 5.29,
+        "mean_credit_usd": 73.87,
+        "total_1c_usd": -540.2,
+        "mean_ret_credit_pct": -3.87,
+        "mean_ret_w1_pct": -1.17,
+        "lo95_w1_pct": -7.41,
+        "ex2_w1_pct": -1.86,
+        "worst_1c_usd": -203.4,
+        "worst_5_usd": [
+          -203.4,
+          -169.4,
+          -167.4,
+          -167.4,
+          -164.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 10,
+            "sum_usd": 125.0,
+            "mean_usd": 12.5,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -665.2,
+            "mean_usd": -5.0,
+            "win": 0.571
+          }
+        },
+        "l6_100k": {
+          "end_equity": 97405.2,
+          "total_ret_pct": -2.59,
+          "cagr_pct": -1.32,
+          "max_dd_pct": 9.72,
+          "mar": -0.14,
+          "sharpe": -0.22,
+          "avg_contracts": 9.7,
+          "worst_trade_acct_usd": -1584.0,
+          "worst_trade_acct_pct": -1.58
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.62,
+        "stop_rate": 0.302,
+        "mean_usd": 3.03,
+        "lo95_usd": -1.03,
+        "mid_usd": 8.53,
+        "cost_usd": 5.5,
+        "mean_credit_usd": 55.27,
+        "total_1c_usd": 1631.4,
+        "mean_ret_credit_pct": 3.13,
+        "mean_ret_w1_pct": 2.63,
+        "lo95_w1_pct": 0.02,
+        "ex2_w1_pct": 2.46,
+        "worst_1c_usd": -203.4,
+        "worst_5_usd": [
+          -203.4,
+          -169.4,
+          -167.4,
+          -167.4,
+          -164.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": 31.8,
+            "mean_usd": 1.14,
+            "win": 0.643
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": 67.8,
+            "mean_usd": 1.17,
+            "win": 0.621
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -230.0,
+            "mean_usd": -3.29,
+            "win": 0.543
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 306.0,
+            "mean_usd": 4.08,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1169.2,
+            "mean_usd": 16.24,
+            "win": 0.694
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 826.8,
+            "mean_usd": 8.89,
+            "win": 0.634
+          },
+          "2022": {
+            "n": 10,
+            "sum_usd": 125.0,
+            "mean_usd": 12.5,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -665.2,
+            "mean_usd": -5.0,
+            "win": 0.571
+          }
+        },
+        "l6_100k": {
+          "end_equity": 117362.0,
+          "total_ret_pct": 17.36,
+          "cagr_pct": 2.08,
+          "max_dd_pct": 8.75,
+          "mar": 0.24,
+          "sharpe": 0.5,
+          "avg_contracts": 9.9,
+          "worst_trade_acct_usd": -1694.0,
+          "worst_trade_acct_pct": -1.69
+        },
+        "passed": true
+      }
+    },
+    "delay_1m_slip_1c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 396,
+        "win_rate": 0.634,
+        "stop_rate": 0.278,
+        "mean_usd": 5.56,
+        "lo95_usd": 1.67,
+        "mid_usd": 11.12,
+        "cost_usd": 5.56,
+        "mean_credit_usd": 48.93,
+        "total_1c_usd": 2202.6,
+        "mean_ret_credit_pct": 4.95,
+        "mean_ret_w1_pct": 3.84,
+        "lo95_w1_pct": 1.14,
+        "ex2_w1_pct": 3.61,
+        "worst_1c_usd": -172.4,
+        "worst_5_usd": [
+          -172.4,
+          -168.4,
+          -162.4,
+          -140.4,
+          -138.4
+        ],
+        "yrs_pos": "3/6",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": -64.2,
+            "mean_usd": -2.29,
+            "win": 0.607
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": -19.2,
+            "mean_usd": -0.33,
+            "win": 0.586
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -311.0,
+            "mean_usd": -4.44,
+            "win": 0.557
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 317.0,
+            "mean_usd": 4.23,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1249.2,
+            "mean_usd": 17.35,
+            "win": 0.722
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 1030.8,
+            "mean_usd": 11.08,
+            "win": 0.634
+          }
+        },
+        "l6_100k": {
+          "end_equity": 120564.0,
+          "total_ret_pct": 20.56,
+          "cagr_pct": 3.28,
+          "max_dd_pct": 6.12,
+          "mar": 0.54,
+          "sharpe": 0.96,
+          "avg_contracts": 9.87,
+          "worst_trade_acct_usd": -1384.0,
+          "worst_trade_acct_pct": -1.38
+        },
+        "passed": false
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 143,
+        "win_rate": 0.573,
+        "stop_rate": 0.385,
+        "mean_usd": -3.11,
+        "lo95_usd": -13.5,
+        "mid_usd": 2.24,
+        "cost_usd": 5.35,
+        "mean_credit_usd": 74.69,
+        "total_1c_usd": -445.2,
+        "mean_ret_credit_pct": 0.26,
+        "mean_ret_w1_pct": 0.32,
+        "lo95_w1_pct": -5.68,
+        "ex2_w1_pct": -0.35,
+        "worst_1c_usd": -201.4,
+        "worst_5_usd": [
+          -201.4,
+          -165.4,
+          -156.4,
+          -149.4,
+          -148.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 10,
+            "sum_usd": 113.0,
+            "mean_usd": 11.3,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -558.2,
+            "mean_usd": -4.2,
+            "win": 0.564
+          }
+        },
+        "l6_100k": {
+          "end_equity": 99433.8,
+          "total_ret_pct": -0.57,
+          "cagr_pct": -0.29,
+          "max_dd_pct": 8.3,
+          "mar": -0.03,
+          "sharpe": -0.05,
+          "avg_contracts": 9.67,
+          "worst_trade_acct_usd": -1224.0,
+          "worst_trade_acct_pct": -1.22
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.618,
+        "stop_rate": 0.306,
+        "mean_usd": 3.26,
+        "lo95_usd": -0.8,
+        "mid_usd": 8.76,
+        "cost_usd": 5.5,
+        "mean_credit_usd": 55.77,
+        "total_1c_usd": 1757.4,
+        "mean_ret_credit_pct": 3.71,
+        "mean_ret_w1_pct": 2.91,
+        "lo95_w1_pct": 0.34,
+        "ex2_w1_pct": 2.74,
+        "worst_1c_usd": -201.4,
+        "worst_5_usd": [
+          -201.4,
+          -172.4,
+          -168.4,
+          -165.4,
+          -162.4
+        ],
+        "yrs_pos": "4/8",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": -64.2,
+            "mean_usd": -2.29,
+            "win": 0.607
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": -19.2,
+            "mean_usd": -0.33,
+            "win": 0.586
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -311.0,
+            "mean_usd": -4.44,
+            "win": 0.557
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 317.0,
+            "mean_usd": 4.23,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1249.2,
+            "mean_usd": 17.35,
+            "win": 0.722
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 1030.8,
+            "mean_usd": 11.08,
+            "win": 0.634
+          },
+          "2022": {
+            "n": 10,
+            "sum_usd": 113.0,
+            "mean_usd": 11.3,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -558.2,
+            "mean_usd": -4.2,
+            "win": 0.564
+          }
+        },
+        "l6_100k": {
+          "end_equity": 118070.0,
+          "total_ret_pct": 18.07,
+          "cagr_pct": 2.16,
+          "max_dd_pct": 7.95,
+          "mar": 0.27,
+          "sharpe": 0.53,
+          "avg_contracts": 9.87,
+          "worst_trade_acct_usd": -1407.6,
+          "worst_trade_acct_pct": -1.41
+        },
+        "passed": false
+      }
+    },
+    "stop_lag_2m_slip_1c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 396,
+        "win_rate": 0.634,
+        "stop_rate": 0.268,
+        "mean_usd": 5.67,
+        "lo95_usd": 1.84,
+        "mid_usd": 11.27,
+        "cost_usd": 5.61,
+        "mean_credit_usd": 48.56,
+        "total_1c_usd": 2243.6,
+        "mean_ret_credit_pct": 6.57,
+        "mean_ret_w1_pct": 4.21,
+        "lo95_w1_pct": 1.5,
+        "ex2_w1_pct": 3.99,
+        "worst_1c_usd": -175.4,
+        "worst_5_usd": [
+          -175.4,
+          -170.4,
+          -147.4,
+          -144.4,
+          -140.4
+        ],
+        "yrs_pos": "5/6",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": 26.8,
+            "mean_usd": 0.96,
+            "win": 0.643
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": 51.8,
+            "mean_usd": 0.89,
+            "win": 0.621
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -151.0,
+            "mean_usd": -2.16,
+            "win": 0.543
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 292.0,
+            "mean_usd": 3.89,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1209.2,
+            "mean_usd": 16.79,
+            "win": 0.694
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 814.8,
+            "mean_usd": 8.76,
+            "win": 0.634
+          }
+        },
+        "l6_100k": {
+          "end_equity": 121716.0,
+          "total_ret_pct": 21.72,
+          "cagr_pct": 3.45,
+          "max_dd_pct": 3.62,
+          "mar": 0.95,
+          "sharpe": 1.01,
+          "avg_contracts": 9.9,
+          "worst_trade_acct_usd": -1578.6,
+          "worst_trade_acct_pct": -1.58
+        },
+        "passed": true
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 143,
+        "win_rate": 0.58,
+        "stop_rate": 0.392,
+        "mean_usd": -3.3,
+        "lo95_usd": -13.64,
+        "mid_usd": 2.01,
+        "cost_usd": 5.31,
+        "mean_credit_usd": 73.87,
+        "total_1c_usd": -471.2,
+        "mean_ret_credit_pct": -4.21,
+        "mean_ret_w1_pct": -1.2,
+        "lo95_w1_pct": -7.44,
+        "ex2_w1_pct": -1.89,
+        "worst_1c_usd": -214.4,
+        "worst_5_usd": [
+          -214.4,
+          -163.4,
+          -156.4,
+          -152.4,
+          -148.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 10,
+            "sum_usd": 137.0,
+            "mean_usd": 13.7,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -608.2,
+            "mean_usd": -4.57,
+            "win": 0.571
+          }
+        },
+        "l6_100k": {
+          "end_equity": 98045.2,
+          "total_ret_pct": -1.95,
+          "cagr_pct": -1.0,
+          "max_dd_pct": 9.22,
+          "mar": -0.11,
+          "sharpe": -0.17,
+          "avg_contracts": 9.7,
+          "worst_trade_acct_usd": -1374.0,
+          "worst_trade_acct_pct": -1.37
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.62,
+        "stop_rate": 0.301,
+        "mean_usd": 3.29,
+        "lo95_usd": -0.77,
+        "mid_usd": 8.82,
+        "cost_usd": 5.53,
+        "mean_credit_usd": 55.27,
+        "total_1c_usd": 1772.4,
+        "mean_ret_credit_pct": 3.71,
+        "mean_ret_w1_pct": 2.78,
+        "lo95_w1_pct": 0.17,
+        "ex2_w1_pct": 2.61,
+        "worst_1c_usd": -214.4,
+        "worst_5_usd": [
+          -214.4,
+          -175.4,
+          -170.4,
+          -163.4,
+          -156.4
+        ],
+        "yrs_pos": "6/8",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": 26.8,
+            "mean_usd": 0.96,
+            "win": 0.643
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": 51.8,
+            "mean_usd": 0.89,
+            "win": 0.621
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -151.0,
+            "mean_usd": -2.16,
+            "win": 0.543
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 292.0,
+            "mean_usd": 3.89,
+            "win": 0.667
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 1209.2,
+            "mean_usd": 16.79,
+            "win": 0.694
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 814.8,
+            "mean_usd": 8.76,
+            "win": 0.634
+          },
+          "2022": {
+            "n": 10,
+            "sum_usd": 137.0,
+            "mean_usd": 13.7,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -608.2,
+            "mean_usd": -4.57,
+            "win": 0.571
+          }
+        },
+        "l6_100k": {
+          "end_equity": 118288.2,
+          "total_ret_pct": 18.29,
+          "cagr_pct": 2.18,
+          "max_dd_pct": 8.55,
+          "mar": 0.26,
+          "sharpe": 0.53,
+          "avg_contracts": 9.9,
+          "worst_trade_acct_usd": -1715.2,
+          "worst_trade_acct_pct": -1.72
+        },
+        "passed": true
+      }
+    },
+    "slip_2c": {
+      "D1": {
+        "label": "D1_2016_2021",
+        "n": 396,
+        "win_rate": 0.596,
+        "stop_rate": 0.308,
+        "mean_usd": 2.78,
+        "lo95_usd": -1.06,
+        "mid_usd": 10.35,
+        "cost_usd": 7.57,
+        "mean_credit_usd": 47.56,
+        "total_1c_usd": 1100.6,
+        "mean_ret_credit_pct": -2.9,
+        "mean_ret_w1_pct": 1.61,
+        "lo95_w1_pct": -1.12,
+        "ex2_w1_pct": 1.37,
+        "worst_1c_usd": -164.4,
+        "worst_5_usd": [
+          -164.4,
+          -164.4,
+          -150.4,
+          -140.4,
+          -128.4
+        ],
+        "yrs_pos": "3/6",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": -90.2,
+            "mean_usd": -3.22,
+            "win": 0.571
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": -89.2,
+            "mean_usd": -1.54,
+            "win": 0.552
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -355.0,
+            "mean_usd": -5.07,
+            "win": 0.486
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 81.0,
+            "mean_usd": 1.08,
+            "win": 0.64
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 929.2,
+            "mean_usd": 12.91,
+            "win": 0.667
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 624.8,
+            "mean_usd": 6.72,
+            "win": 0.624
+          }
+        },
+        "l6_100k": {
+          "end_equity": 110327.8,
+          "total_ret_pct": 10.33,
+          "cagr_pct": 1.71,
+          "max_dd_pct": 7.67,
+          "mar": 0.22,
+          "sharpe": 0.49,
+          "avg_contracts": 9.87,
+          "worst_trade_acct_usd": -1263.6,
+          "worst_trade_acct_pct": -1.26
+        },
+        "passed": false
+      },
+      "OOS": {
+        "label": "OOS_2022_2023",
+        "n": 143,
+        "win_rate": 0.559,
+        "stop_rate": 0.406,
+        "mean_usd": -6.49,
+        "lo95_usd": -17.09,
+        "mid_usd": 0.81,
+        "cost_usd": 7.3,
+        "mean_credit_usd": 72.87,
+        "total_1c_usd": -928.2,
+        "mean_ret_credit_pct": -7.25,
+        "mean_ret_w1_pct": -2.74,
+        "lo95_w1_pct": -8.96,
+        "ex2_w1_pct": -3.45,
+        "worst_1c_usd": -205.4,
+        "worst_5_usd": [
+          -205.4,
+          -171.4,
+          -169.4,
+          -169.4,
+          -166.4
+        ],
+        "yrs_pos": "1/2",
+        "by_yr": {
+          "2022": {
+            "n": 10,
+            "sum_usd": 105.0,
+            "mean_usd": 10.5,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -1033.2,
+            "mean_usd": -7.77,
+            "win": 0.549
+          }
+        },
+        "l6_100k": {
+          "end_equity": 93723.6,
+          "total_ret_pct": -6.28,
+          "cagr_pct": -3.23,
+          "max_dd_pct": 11.84,
+          "mar": -0.27,
+          "sharpe": -0.54,
+          "avg_contracts": 9.69,
+          "worst_trade_acct_usd": -1604.0,
+          "worst_trade_acct_pct": -1.6
+        },
+        "passed": false
+      },
+      "ALL": {
+        "label": "ALL_2016_2023",
+        "n": 539,
+        "win_rate": 0.586,
+        "stop_rate": 0.334,
+        "mean_usd": 0.32,
+        "lo95_usd": -3.72,
+        "mid_usd": 7.82,
+        "cost_usd": 7.5,
+        "mean_credit_usd": 54.27,
+        "total_1c_usd": 172.4,
+        "mean_ret_credit_pct": -4.05,
+        "mean_ret_w1_pct": 0.45,
+        "lo95_w1_pct": -2.16,
+        "ex2_w1_pct": 0.28,
+        "worst_1c_usd": -205.4,
+        "worst_5_usd": [
+          -205.4,
+          -171.4,
+          -169.4,
+          -169.4,
+          -166.4
+        ],
+        "yrs_pos": "4/8",
+        "by_yr": {
+          "2016": {
+            "n": 28,
+            "sum_usd": -90.2,
+            "mean_usd": -3.22,
+            "win": 0.571
+          },
+          "2017": {
+            "n": 58,
+            "sum_usd": -89.2,
+            "mean_usd": -1.54,
+            "win": 0.552
+          },
+          "2018": {
+            "n": 70,
+            "sum_usd": -355.0,
+            "mean_usd": -5.07,
+            "win": 0.486
+          },
+          "2019": {
+            "n": 75,
+            "sum_usd": 81.0,
+            "mean_usd": 1.08,
+            "win": 0.64
+          },
+          "2020": {
+            "n": 72,
+            "sum_usd": 929.2,
+            "mean_usd": 12.91,
+            "win": 0.667
+          },
+          "2021": {
+            "n": 93,
+            "sum_usd": 624.8,
+            "mean_usd": 6.72,
+            "win": 0.624
+          },
+          "2022": {
+            "n": 10,
+            "sum_usd": 105.0,
+            "mean_usd": 10.5,
+            "win": 0.7
+          },
+          "2023": {
+            "n": 133,
+            "sum_usd": -1033.2,
+            "mean_usd": -7.77,
+            "win": 0.549
+          }
+        },
+        "l6_100k": {
+          "end_equity": 103303.4,
+          "total_ret_pct": 3.3,
+          "cagr_pct": 0.42,
+          "max_dd_pct": 11.26,
+          "mar": 0.04,
+          "sharpe": 0.1,
+          "avg_contracts": 9.86,
+          "worst_trade_acct_usd": -1714.0,
+          "worst_trade_acct_pct": -1.71
+        },
+        "passed": false
+      }
+    }
+  }
+}

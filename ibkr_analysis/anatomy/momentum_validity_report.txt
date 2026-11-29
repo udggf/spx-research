@@ -1,0 +1,77 @@
+STEP 3d VALIDITY CHECK - does each reading measure what it claims? (PASS = balanced accuracy >= 65% AND balance gap <= 15 pts, every year 2016-2023)
+
+==== 15m ====
+  1 MA 3/10/21 aligned         balanced accuracy worst year  90.4% (avg  91.4) | balance gap worst   4.5 pts -> PASS
+  2 MA 10 vs 30                balanced accuracy worst year  84.2% (avg  85.5) | balance gap worst   0.8 pts -> PASS
+  3 close vs VWMA 20           balanced accuracy worst year  81.2% (avg  83.6) | balance gap worst   2.8 pts -> PASS
+  4 VWMA 5 vs 20               balanced accuracy worst year  81.7% (avg  83.4) | balance gap worst   2.0 pts -> PASS
+  5 MACD histogram             balanced accuracy worst year  77.4% (avg  78.5) | balance gap worst  10.5 pts -> PASS
+  6 VW-MACD histogram          balanced accuracy worst year  64.1% (avg  65.8) | balance gap worst  10.2 pts -> REVIEW
+  7 TTI spread                 balanced accuracy worst year  47.6% (avg  48.9) | balance gap worst  10.0 pts -> REVIEW
+  8 VPCI sign                  balanced accuracy worst year  54.3% (avg  57.3) | balance gap worst  18.2 pts -> REVIEW
+  9 VPCI vs signal             balanced accuracy worst year  51.2% (avg  52.8) | balance gap worst   6.5 pts -> REVIEW
+  10 MFI-14 >80 / <20          balanced accuracy worst year  97.9% (avg  99.4) | balance gap worst  10.8 pts -> PASS
+  11 session VWAP control      balanced accuracy worst year  83.8% (avg  86.0) | balance gap worst   7.0 pts -> PASS
+  12 swing AVWAP control       balanced accuracy worst year  77.4% (avg  81.0) | balance gap worst   9.5 pts -> PASS
+  13 Shannon daily stage       balanced accuracy worst year  75.8% (avg  93.4) | balance gap worst   9.0 pts -> PASS
+  14 1,950-min SMA direction   balanced accuracy worst year 100.0% (avg 100.0) | balance gap worst   0.1 pts -> PASS
+==== 1h ====
+  1 MA 3/10/21 aligned         balanced accuracy worst year  87.5% (avg  90.5) | balance gap worst   4.7 pts -> PASS
+  2 MA 10 vs 30                balanced accuracy worst year  75.1% (avg  82.9) | balance gap worst   3.7 pts -> PASS
+  3 close vs VWMA 20           balanced accuracy worst year  79.1% (avg  82.4) | balance gap worst   3.2 pts -> PASS
+  4 VWMA 5 vs 20               balanced accuracy worst year  78.0% (avg  82.4) | balance gap worst   2.1 pts -> PASS
+  5 MACD histogram             balanced accuracy worst year  79.4% (avg  81.2) | balance gap worst  13.9 pts -> PASS
+  6 VW-MACD histogram          balanced accuracy worst year  65.1% (avg  68.0) | balance gap worst  18.9 pts -> REVIEW
+  7 TTI spread                 balanced accuracy worst year  39.5% (avg  45.6) | balance gap worst  17.2 pts -> REVIEW
+  8 VPCI sign                  balanced accuracy worst year  56.5% (avg  59.7) | balance gap worst  31.5 pts -> REVIEW
+  9 VPCI vs signal             balanced accuracy worst year  51.2% (avg  53.5) | balance gap worst   9.7 pts -> REVIEW
+  10 MFI-14 >80 / <20          balanced accuracy worst year 100.0% (avg 100.0) | balance gap worst  20.5 pts -> REVIEW
+  11 session VWAP control      balanced accuracy worst year  87.5% (avg  89.3) | balance gap worst   8.1 pts -> PASS
+  12 swing AVWAP control       balanced accuracy worst year  72.8% (avg  78.3) | balance gap worst   7.4 pts -> PASS
+  13 Shannon daily stage       balanced accuracy worst year  75.3% (avg  93.4) | balance gap worst   9.0 pts -> PASS
+  14 1,950-min SMA direction   balanced accuracy worst year  99.9% (avg 100.0) | balance gap worst   0.1 pts -> PASS
+==== 4h ====
+  1 MA 3/10/21 aligned         balanced accuracy worst year  90.0% (avg  91.9) | balance gap worst   4.3 pts -> PASS
+  2 MA 10 vs 30                balanced accuracy worst year  76.8% (avg  84.1) | balance gap worst   5.6 pts -> PASS
+  3 close vs VWMA 20           balanced accuracy worst year  77.6% (avg  82.1) | balance gap worst   5.2 pts -> PASS
+  4 VWMA 5 vs 20               balanced accuracy worst year  79.7% (avg  83.0) | balance gap worst   5.0 pts -> PASS
+  5 MACD histogram             balanced accuracy worst year  74.1% (avg  80.3) | balance gap worst  19.8 pts -> REVIEW
+  6 VW-MACD histogram          balanced accuracy worst year  64.9% (avg  68.1) | balance gap worst  25.7 pts -> REVIEW
+  7 TTI spread                 balanced accuracy worst year  30.5% (avg  42.4) | balance gap worst  19.8 pts -> REVIEW
+  8 VPCI sign                  balanced accuracy worst year  54.8% (avg  61.4) | balance gap worst  48.0 pts -> REVIEW
+  9 VPCI vs signal             balanced accuracy worst year  51.2% (avg  55.0) | balance gap worst  10.9 pts -> REVIEW
+  10 MFI-14 >80 / <20          balanced accuracy worst year   nan% (avg   nan) | balance gap worst   nan pts -> REVIEW
+  11 session VWAP control      balanced accuracy worst year  93.4% (avg  95.6) | balance gap worst  10.3 pts -> PASS
+  12 swing AVWAP control       balanced accuracy worst year  67.5% (avg  74.9) | balance gap worst   8.6 pts -> PASS
+  13 Shannon daily stage       balanced accuracy worst year  89.6% (avg  96.0) | balance gap worst   9.3 pts -> REVIEW
+  14 1,950-min SMA direction   balanced accuracy worst year  99.9% (avg 100.0) | balance gap worst   0.2 pts -> PASS
+==== daily ====
+  1 MA 3/10/21 aligned         balanced accuracy worst year  88.8% (avg  91.8) | balance gap worst   7.6 pts -> PASS
+  2 MA 10 vs 30                balanced accuracy worst year  72.7% (avg  82.1) | balance gap worst  13.1 pts -> PASS
+  3 close vs VWMA 20           balanced accuracy worst year  76.8% (avg  82.2) | balance gap worst   5.2 pts -> PASS
+  4 VWMA 5 vs 20               balanced accuracy worst year  76.8% (avg  82.8) | balance gap worst   6.8 pts -> PASS
+  5 MACD histogram             balanced accuracy worst year  74.6% (avg  80.9) | balance gap worst  25.2 pts -> REVIEW
+  6 VW-MACD histogram          balanced accuracy worst year  63.6% (avg  68.0) | balance gap worst  31.2 pts -> REVIEW
+  7 TTI spread                 balanced accuracy worst year  34.8% (avg  45.4) | balance gap worst  26.4 pts -> REVIEW
+  8 VPCI sign                  balanced accuracy worst year  41.3% (avg  55.8) | balance gap worst  53.8 pts -> REVIEW
+  9 VPCI vs signal             balanced accuracy worst year  48.1% (avg  54.7) | balance gap worst  15.1 pts -> REVIEW
+  10 MFI-14 >80 / <20          balanced accuracy worst year   nan% (avg   nan) | balance gap worst   nan pts -> REVIEW
+  12 swing AVWAP control       balanced accuracy worst year  68.2% (avg  73.6) | balance gap worst  13.0 pts -> PASS
+  13 Shannon daily stage       balanced accuracy worst year 100.0% (avg 100.0) | balance gap worst  10.1 pts -> REVIEW
+  14 1,950-min SMA direction   balanced accuracy worst year  99.7% (avg 100.0) | balance gap worst   0.4 pts -> PASS
+
+==== SUMMARY (a reading is frozen on the timeframes where it passed) ====
+  1 MA 3/10/21 aligned         15m PASS | 1h PASS | 4h PASS | daily PASS
+  2 MA 10 vs 30                15m PASS | 1h PASS | 4h PASS | daily PASS
+  3 close vs VWMA 20           15m PASS | 1h PASS | 4h PASS | daily PASS
+  4 VWMA 5 vs 20               15m PASS | 1h PASS | 4h PASS | daily PASS
+  5 MACD histogram             15m PASS | 1h PASS | 4h review | daily review
+  6 VW-MACD histogram          15m review | 1h review | 4h review | daily review
+  7 TTI spread                 15m review | 1h review | 4h review | daily review
+  8 VPCI sign                  15m review | 1h review | 4h review | daily review
+  9 VPCI vs signal             15m review | 1h review | 4h review | daily review
+  10 MFI-14 >80 / <20          15m PASS | 1h review | 4h review | daily review
+  11 session VWAP control      15m PASS | 1h PASS | 4h PASS
+  12 swing AVWAP control       15m PASS | 1h PASS | 4h PASS | daily PASS
+  13 Shannon daily stage       15m PASS | 1h PASS | 4h review | daily review
+  14 1,950-min SMA direction   15m PASS | 1h PASS | 4h PASS | daily PASS

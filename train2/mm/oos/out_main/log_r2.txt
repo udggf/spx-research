@@ -1,0 +1,31 @@
+days 2720
+CR1 contraction ORB 0.3%                   | 16-19  231 tr   +5.5 bp hit 46% t +1.6 | 20-23  310 tr   +3.1 bp hit 46% t +0.8 | 24-25  220 tr   +0.4 bp hit 54% t +0.1
+CR2 contraction ORB 0.6%                   | 16-19  104 tr  +10.4 bp hit 51% t +1.8 | 20-23  234 tr   +1.4 bp hit 53% t +0.3 | 24-25  131 tr   -3.1 bp hit 43% t -0.7
+CR3 expansion fade                         | 16-19  183 tr   +1.2 bp hit 39% t +0.3 | 20-23  246 tr   +0.3 bp hit 30% t +0.1 | 24-25  175 tr   -1.9 bp hit 37% t -0.6
+CR4 stretch ORB first hour                 | 16-19  764 tr   +0.5 bp hit 40% t +0.3 | 20-23  838 tr   -1.3 bp hit 43% t -0.5 | 24-25  577 tr   +1.7 bp hit 42% t +0.6
+CR5 move off open 0.8% continue            | 16-19  223 tr   -4.0 bp hit 49% t -0.7 | 20-23  558 tr   +3.1 bp hit 54% t +0.8 | 24-25  255 tr   +5.4 bp hit 48% t +0.9
+CR6 4 down closes -> next open             | 16-19  117 tr   +0.1 bp hit 50% t +0.0 | 20-23  113 tr   +3.9 bp hit 53% t +0.6 | 24-25   92 tr   -3.8 bp hit 41% t -0.7
+CR7 big gap continue                       | 16-19  113 tr   +3.5 bp hit 55% t +0.4 | 20-23  297 tr   +2.4 bp hit 57% t +0.4 | 24-25  129 tr   -4.6 bp hit 52% t -0.7
+CR8 inside day + open same way             | 16-19   50 tr   -4.3 bp hit 56% t -0.7 | 20-23   42 tr  -31.5 bp hit 43% t -1.4 | 24-25   41 tr  -15.2 bp hit 39% t -1.5
+CR9 buy upthrust close, 3 days             | 16-19   21 tr   +4.1 bp hit 71% t +0.2 | 20-23   30 tr  +26.9 bp hit 60% t +0.7 | 24-25   19 tr  +35.9 bp hit 63% t +1.0
+GR1 failure test at yesterday's high / low | 16-19  373 tr   -0.1 bp hit 52% t -0.1 | 20-23  551 tr   +0.7 bp hit 54% t +0.4 | 24-25  360 tr   +1.0 bp hit 50% t +0.6
+GR2 fade close outside Keltner             | 16-19  117 tr  +10.2 bp hit 43% t +0.9 | 20-23  143 tr   +1.5 bp hit 46% t +0.1 | 24-25  100 tr  +28.0 bp hit 52% t +1.6
+GR3 3 down closes, buy close               | 16-19   74 tr   -3.5 bp hit 49% t -0.3 | 20-23   94 tr  +32.3 bp hit 58% t +2.2 | 24-25   58 tr  +43.5 bp hit 69% t +2.2
+SS1 Turtle Soup                            | 16-19   45 tr   -8.9 bp hit 22% t -2.1 | 20-23   52 tr   -1.0 bp hit 23% t -0.2 | 24-25   51 tr   +4.1 bp hit 29% t +0.7
+SS10 ID/NR4                                | 16-19   66 tr   -0.7 bp hit 47% t -0.1 | 20-23   48 tr   +4.2 bp hit 50% t +0.2 | 24-25   42 tr   +6.5 bp hit 62% t +0.5
+SS11 HV ratio + ID or NR4                  | 16-19   71 tr   +0.7 bp hit 55% t +0.1 | 20-23   44 tr  +31.8 bp hit 57% t +1.4 | 24-25   33 tr   -4.9 bp hit 46% t -0.4
+SS12 Smart Money Index                     | 16-19  343 tr   +1.7 bp hit 52% t +0.4 | 20-23  569 tr   -3.8 bp hit 46% t -0.8 | 24-25  348 tr   -4.7 bp hit 48% t -0.9
+SS1b Turtle Soup, hold to next close       | 16-19   45 tr   -9.6 bp hit 20% t -1.6 | 20-23   52 tr   -3.4 bp hit 19% t -0.3 | 24-25   51 tr   +8.6 bp hit 28% t +1.1
+SS2 Turtle Soup Plus One                   | 16-19   19 tr  -26.5 bp hit 21% t -1.1 | 20-23   28 tr  -25.2 bp hit 32% t -0.4 | 24-25   19 tr  -12.7 bp hit 32% t -0.5
+SS3 80-20                                  | 16-19   86 tr   -4.9 bp hit 30% t -1.2 | 20-23  129 tr   -5.0 bp hit 30% t -1.0 | 24-25   77 tr   -2.6 bp hit 32% t -0.9
+SS4 Momentum Pinball                       | 16-19  125 tr   -2.5 bp hit 30% t -0.4 | 20-23  142 tr  -15.5 bp hit 29% t -1.9 | 24-25   94 tr   -5.5 bp hit 26% t -0.7
+SS5 2-period ROC flip                      | 16-19  442 tr   -4.3 bp hit 50% t -1.1 | 20-23  495 tr  -12.5 bp hit 48% t -1.9 | 24-25  352 tr   -0.8 bp hit 52% t -0.2
+SS6 Holy Grail                             | 16-19   19 tr  +33.3 bp hit 42% t +0.8 | 20-23   22 tr  -62.1 bp hit 32% t -1.6 | 24-25   13 tr   -3.2 bp hit 62% t -0.1
+SS7 ADX Gapper                             | 16-19   26 tr  -16.1 bp hit 35% t -1.5 | 20-23   34 tr  -30.3 bp hit 26% t -2.4 | 24-25   16 tr  -20.5 bp hit 19% t -1.6
+SS8 Whiplash                               | 16-19  148 tr   -0.3 bp hit 34% t -0.1 | 20-23  170 tr   -3.8 bp hit 33% t -0.4 | 24-25  119 tr   +3.8 bp hit 35% t +0.6
+SS9 3-day unfilled gap reversal            | 16-19   89 tr   +1.4 bp hit 47% t +0.1 | 20-23   82 tr   +7.2 bp hit 43% t +0.2 | 24-25   62 tr  +26.3 bp hit 47% t +1.0
+TK1 VWAP trend 30-min checks               | 16-19  887 tr   -1.3 bp hit 47% t -0.7 | 20-23 1000 tr   +1.3 bp hit 52% t +0.5 | 24-25  717 tr   -1.2 bp hit 51% t -0.5
+TK2 VWAP reclaim 10:00-11:30               | 16-19  755 tr   +0.3 bp hit 50% t +0.1 | 20-23  817 tr   +1.9 bp hit 50% t +0.6 | 24-25  570 tr   +1.9 bp hit 50% t +0.6
+TK3 first 5-min bar ORB                    | 16-19  873 tr   +0.7 bp hit 21% t +0.6 | 20-23  994 tr   -1.2 bp hit 19% t -0.7 | 24-25  713 tr   -0.6 bp hit 20% t -0.5
+setups passing 2016-23: real 0 of 28 | random sign-flip null mean 0.58, 95th 2
+done

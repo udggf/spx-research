@@ -1,0 +1,70 @@
+skips: {'ironfly b0 leg missing': 15, 'condor b0 leg missing': 15, 'b1 no expiry': 455, 'b3 no expiry': 251, 'ironfly b5 leg missing': 100, 'condor b5 leg missing': 117, 'b2 no expiry': 248, 'ironfly b3 leg missing': 26, 'condor b3 leg missing': 30, 'b5 no expiry': 138, 'ironfly b2 leg missing': 5, 'condor b2 leg missing': 5, 'strangle b3 leg missing': 13, 'strangle b5 leg missing': 72, 'b3 no ATM': 10, 'b5 no ATM': 31, 'ironfly b1 leg missing': 6, 'condor b1 leg missing': 6, 'strangle b2 leg missing': 4, 'strangle b1 leg missing': 5, 'b1 no ATM': 1, 'b0 no ATM': 4, 'b2 no ATM': 2, 'X3 expiry day without SPY data': 14}
+configs 56, train rows 17301, nights 899
+
+TRAIN table ($ a trade, one structure):
+  SELL ironfly b2 X3             n  314  mean    +3.30  median   -18.58
+  BUY strangle b3 X2             n  323  mean    +1.46  median   -26.60
+  SELL condor b2 X3              n  314  mean    -2.59  median    -4.58
+  SELL condor b1 X3              n  189  mean    -2.70  median    -2.25
+  SELL ironfly b0 X1             n  438  mean    -3.63  median    +5.43
+  SELL ironfly b1 X3             n  189  mean    -3.96  median   -18.25
+  BUY strangle b3 X1             n  323  mean    -4.03  median   -26.60
+  SELL ironfly b0 X2             n  438  mean    -4.12  median   +10.93
+  SELL ironfly b3 X3             n  280  mean    -4.22  median   -30.75
+  SELL condor b0 X1              n  438  mean    -4.70  median    +7.75
+  SELL condor b3 X3              n  276  mean    -4.83  median   -14.25
+  BUY strangle b2 X2             n  328  mean    -5.30  median   -33.60
+  BUY strangle b5 X2             n  312  mean    -5.76  median   -30.10
+  BUY strangle b2 X1             n  328  mean    -7.54  median   -33.60
+  SELL ironfly b1 X2             n  190  mean    -8.21  median    -4.20
+  SELL ironfly b1 X1             n  190  mean    -8.21  median    -4.20
+  BUY strangle b0 X1             n  445  mean    -8.33  median   -50.95
+  SELL condor b0 X2              n  438  mean    -8.56  median    +0.75
+  SELL ironfly b5 X1             n  272  mean    -8.83  median    -8.20
+  SELL ironfly b5 X2             n  272  mean    -8.83  median    -8.20
+  SELL condor b5 X2              n  257  mean    -8.85  median   -10.20
+  BUY strangle b5 X1             n  312  mean    -9.29  median   -30.60
+  SELL condor b5 X1              n  257  mean    -9.72  median   -10.20
+  SELL ironfly b3 X1             n  281  mean    -9.87  median    -8.20
+  SELL ironfly b3 X2             n  281  mean    -9.87  median    -8.20
+  SELL ironfly b2 X2             n  315  mean    -9.93  median    -8.20
+  SELL condor b1 X1              n  190  mean   -10.05  median    -7.20
+  SELL condor b1 X2              n  190  mean   -10.06  median    -7.20
+  SELL ironfly b2 X1             n  315  mean   -10.17  median    -8.20
+  SELL condor b3 X2              n  277  mean   -10.29  median    -9.20
+  BUY straddle b3 X2             n  335  mean   -10.35  median   -33.60
+  SELL condor b3 X1              n  277  mean   -10.63  median    -9.20
+  BUY straddle b3 X1             n  335  mean   -10.64  median   -33.60
+  SELL condor b5 X3              n  257  mean   -11.06  median   -34.25
+  SELL condor b2 X2              n  315  mean   -11.17  median    -9.20
+  BUY straddle b0 X1             n  445  mean   -11.37  median   -49.95
+  SELL condor b2 X1              n  315  mean   -11.43  median    -9.20
+  BUY strangle b0 X2             n  445  mean   -12.90  median   +19.05
+  BUY straddle b2 X2             n  332  mean   -13.07  median   -37.60
+  SELL ironfly b5 X3             n  272  mean   -13.49  median   -65.75
+  BUY strangle b1 X2             n  245  mean   -13.79  median   -39.60
+  BUY straddle b2 X1             n  332  mean   -14.45  median   -37.60
+  BUY straddle b5 X2             n  374  mean   -15.32  median   -30.10
+  BUY straddle b5 X1             n  374  mean   -15.33  median   -30.10
+  BUY strangle b1 X1             n  245  mean   -16.06  median   -42.60
+  BUY straddle b1 X2             n  250  mean   -16.15  median   -48.10
+  BUY straddle b1 X3             n  250  mean   -16.66  median   -55.45
+  BUY straddle b1 X1             n  250  mean   -18.88  median   -49.10
+  BUY straddle b0 X2             n  445  mean   -19.74  median   -24.95
+  BUY strangle b1 X3             n  245  mean   -21.25  median   -89.95
+  BUY strangle b2 X3             n  327  mean   -29.67  median  -128.30
+  BUY straddle b2 X3             n  331  mean   -32.41  median   -92.95
+  BUY strangle b3 X3             n  321  mean   -34.88  median  -122.95
+  BUY straddle b3 X3             n  333  mean   -37.13  median   -86.95
+  BUY strangle b5 X3             n  309  mean   -58.20  median  -214.30
+  BUY straddle b5 X3             n  370  mean   -66.80  median  -180.95
+SELL ironfly b2 X3: n 314, mean $+3.30 a trade (t +0.40), deflated Sharpe 0.03 (per-trade SR +0.024), windows -7.0 -3.7 +11.9 +7.0 +8.4, halves -1.28 / +9.21, 2022-2023 +9.92
+  by year: 2018 -16.6 n41; 2019 +1.4 n69; 2020 +5.3 n67; 2021 +8.7 n79; 2022 -28.1 n27; 2023 +43.0 n31
+  worst day $-370, best $470, largest drawdown $-1363, worst losing stretch $-1363, win 46%
+  -> FAIL (checks: t False, DSR False, windows False, halves False, 2022-23 True)
+BUY strangle b3 X2: n 323, mean $+1.46 a trade (t +0.28), deflated Sharpe 0.02 (per-trade SR +0.015), windows +24.2 +8.6 -11.3 -5.9 -8.5, halves +14.41 / -5.60, 2022-2023 -6.19
+  by year: 2018 +35.6 n50; 2019 -5.4 n32; 2020 +1.1 n32; 2021 -1.6 n27; 2022 -6.0 n90; 2023 -6.4 n92
+  worst day $-187, best $432, largest drawdown $-2390, worst losing stretch $-2390, win 33%
+  -> FAIL (checks: t False, DSR False, windows False, halves False, 2022-23 False)
+
+TRAIN passes: none

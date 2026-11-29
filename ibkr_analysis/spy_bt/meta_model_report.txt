@@ -1,0 +1,20 @@
+loaded 962 days in 0s
+decision rows 58,682, features 52 (3s)
+  2023Q1: trades  20 | threshold -15.08 | 5s
+  2023Q2: trades  74 | threshold -3.73 | 8s
+  2023Q3: trades  24 | threshold +1.20 | 11s
+  2023Q4: trades  25 | threshold +1.87 | 15s
+  2024Q1: trades  20 | threshold +1.06 | 19s
+  2024Q2: trades  10 | threshold +3.45 | 23s
+  2024Q3: trades   6 | threshold +4.01 | 28s
+  2024Q4: trades   7 | threshold +4.25 | 31s
+  2025Q1: trades  15 | threshold +6.67 | 38s
+  2025Q2: trades  13 | threshold +6.07 | 43s
+  2025Q3: trades   5 | threshold +5.99 | 48s
+  2025Q4: trades   2 | threshold +6.22 | 55s
+
+OUT OF SAMPLE 2023-01 .. 2025-10: trades 221 | total $495 | per trade $2.24 | win 52% | day t +1.08
+  2023-24: 186 trades, $222 | 2025: 35 trades, $273
+  by quarter: 2023Q1 +112, 2023Q2 +66, 2023Q3 +87, 2023Q4 -137, 2024Q1 +118, 2024Q2 +43, 2024Q3 -108, 2024Q4 +42, 2025Q1 +91, 2025Q2 +285, 2025Q3 -2, 2025Q4 -102
+  actions: {('C', 20): {'size': 124, 'mean': 2.13}, ('C', 60): {'size': 6, 'mean': -12.65}, ('P', 20): {'size': 71, 'mean': 2.75}, ('P', 60): {'size': 20, 'mean': 5.58}}
+VERDICT: FAIL

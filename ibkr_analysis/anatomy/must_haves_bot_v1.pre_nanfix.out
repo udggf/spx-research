@@ -1,0 +1,15 @@
+TEST A v1          all 63.8% | desk 58.2%
+TEST A must-haves  all 62.3% | desk 66.3%
+   buys vs sells (standardised difference, + = higher on his buys): {'body1': 0.6, 'm1_band': 0.38, 'htf_band': -0.25, 'flip': 0.19, 'htf_slope': -0.17, 'mid_state': 0.16, 'n_up_str': -0.15, 'm5_band': -0.13, 'since_open': 0.12, 'trend_abs': -0.12, 'body5': 0.11, 'trend': -0.07, 'lvl': 0.07, 'brk': -0.02, 'n_dn_str': 0.01, 'gap': 0.01}
+
+TEST B: 96 moments, mix [40, 24, 32] (bar kappa +0.338; v1 + rules was +0.249)
+   must-haves                   exact 52.1% | kappa +0.206 (90% +0.10..+0.31) | bot calls [74, 1, 21]
+   must-haves + no-chase gate   exact 47.9% | kappa +0.162 (90% +0.06..+0.27) | bot calls [68, 16, 12]
+   his own Buy / Sell clicks that chased a stretch (the gate would hold): 9 of 72
+   what pushes the bot to Buy (vs Sell), ridge weights on all 96: {'body1': 0.15, 'n_up_str': -0.13, 'htf_slope': -0.08, 'mid_state': 0.08, 'trend_abs': -0.05, 'm1_band': 0.04, 'm5_band': 0.04, 'gap': -0.03}
+TEST C must-haves : 85 priced calls, fixed 60 -3.2% a trade | random 95th +1.4% | beats 80% of random
+TEST C + gate     : 72 priced calls, fixed 60 -3.2% a trade | random 95th +2.6% | beats 77% of random
+
+real	2m26.265s
+user	0m0.000s
+sys	0m0.062s

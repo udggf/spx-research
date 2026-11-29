@@ -1,0 +1,12 @@
+frozen model ensemble: ['l2_logreg', 'lgbm', 'cpu_resmlp'] | frozen threshold 0.52
+IN-SAMPLE AUC (frozen model on its own 2016-23 training minutes): long 0.6671 | short 0.6717
+OUT-OF-SAMPLE AUC (28 CPCV splits, from the diagnosis): long 0.4964 | short 0.4913
+in-sample probability spread: p_long 1%-99% 0.456-0.515, p_short 0.460-0.500
+  2016: in-sample AUC long 0.643 short 0.634
+  2017: in-sample AUC long 0.593 short 0.598
+  2018: in-sample AUC long 0.691 short 0.678
+  2019: in-sample AUC long 0.634 short 0.626
+  2020: in-sample AUC long 0.713 short 0.722
+  2021: in-sample AUC long 0.641 short 0.670
+  2022: in-sample AUC long 0.747 short 0.748
+  2023: in-sample AUC long 0.670 short 0.701

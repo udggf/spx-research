@@ -1,0 +1,53 @@
+below-open-single-30 (spec 63ca2412a374), starting balance 1000 USD
+  ending balance 148.50 USD (-85.15%); largest drawdown 941.90 USD (88.14%); worst night -269.30; 43 trades, profit factor 0.45; commissions 97.50, AI 0.00
+  how often: 18.1 trades a month (21 nights), a trade on 42% of nights, the longest stretch without a trade 7 nights
+  trades and return: 0 trades on 29 nights, average net +0.00; 1 trade on 10 nights, average net +27.17; 2 trades on 3 nights, average net +17.63; 3 trades on 6 nights, average net -107.02; 4 trades on 1 nights, average net -269.30; 5 trades on 1 nights, average net -264.70; correlation of a night's trades with its net -0.68
+  by order in the night: 1st trades 21, average net -11.66; 2nd trades 11, average net -24.32; 3rd trades 8, average net -36.39; 4th trades 2, average net -23.75; 5th trades 1, average net -0.60
+  against cash over 73 calendar days: the bank at 5.00% a year would hold 1009.80 USD; this candidate 148.50 USD after fixed costs of 0 USD a month: 861.30 USD worse than cash
+  Sharpe -3.11, Sortino -3.45 (yearly scale, 252 trading days); average winning night +56.86, average losing night -113.60, payoff 0.50
+  by weekday: Mon 9 nights, 4 trades, net -89.80; Tue 11 nights, 18 trades, net -747.90; Wed 11 nights, 9 trades, net +27.40; Thu 11 nights, 3 trades, net -44.80; Fri 8 nights, 9 trades, net +3.60
+  by market events: none 50 nights, 43 trades, net -851.50
+  by SPY's move that day: quiet 16 nights, 20 trades, net -413.60; middle 17 nights, 15 trades, net -502.60; big move 17 nights, 8 trades, net +64.70
+    (quiet: a range under 0.75%; big move: 1.07% or more; each a third of these nights)
+
+below-open-single-60 (spec 8614b8917fb2), starting balance 1000 USD
+  ending balance 88.90 USD (-91.11%); largest drawdown 1392.30 USD (94.00%); worst night -295.40; 57 trades, profit factor 0.70; commissions 152.10, AI 0.00
+  how often: 23.9 trades a month (21 nights), a trade on 48% of nights, the longest stretch without a trade 7 nights
+  trades and return: 0 trades on 26 nights, average net +0.00; 1 trade on 10 nights, average net +51.93; 2 trades on 4 nights, average net -87.20; 3 trades on 4 nights, average net -89.20; 4 trades on 3 nights, average net -262.73; 5 trades on 3 nights, average net +21.13; correlation of a night's trades with its net -0.31
+  by order in the night: 1st trades 24, average net -19.67; 2nd trades 14, average net -45.71; 3rd trades 10, average net -9.99; 4th trades 6, average net -5.15; 5th trades 3, average net +110.53
+  against cash over 73 calendar days: the bank at 5.00% a year would hold 1009.80 USD; this candidate 88.90 USD after fixed costs of 0 USD a month: 920.90 USD worse than cash
+  Sharpe -2.04, Sortino -2.63 (yearly scale, 252 trading days); average winning night +141.85, average losing night -166.40, payoff 0.85
+  by weekday: Mon 9 nights, 7 trades, net -437.80; Tue 11 nights, 25 trades, net -575.10; Wed 11 nights, 11 trades, net -152.90; Thu 11 nights, 3 trades, net +45.20; Fri 8 nights, 11 trades, net +209.50
+  by market events: none 50 nights, 57 trades, net -911.10
+  by SPY's move that day: quiet 16 nights, 24 trades, net -411.60; middle 17 nights, 20 trades, net -282.40; big move 17 nights, 13 trades, net -217.10
+    (quiet: a range under 0.75%; big move: 1.07% or more; each a third of these nights)
+
+rev-trend-single-30 (spec ce891a8e3a20), starting balance 1000 USD
+  ending balance 284.30 USD (-71.57%); largest drawdown 969.20 USD (77.32%); worst night -244.80; 58 trades, profit factor 0.73; commissions 271.70, AI 0.00
+  how often: 24.4 trades a month (21 nights), a trade on 56% of nights, the longest stretch without a trade 9 nights
+  trades and return: 0 trades on 22 nights, average net +0.00; 1 trade on 11 nights, average net -18.29; 2 trades on 8 nights, average net +3.82; 3 trades on 6 nights, average net -33.40; 4 trades on 2 nights, average net -128.05; 5 trades on 1 nights, average net -88.60; correlation of a night's trades with its net -0.22
+  by order in the night: 1st trades 28, average net -10.44; 2nd trades 17, average net +0.33; 3rd trades 9, average net -18.17; 4th trades 3, average net -87.97; 5th trades 1, average net -1.50
+  against cash over 73 calendar days: the bank at 5.00% a year would hold 1009.80 USD; this candidate 284.30 USD after fixed costs of 0 USD a month: 725.50 USD worse than cash
+  Sharpe -2.37, Sortino -2.97 (yearly scale, 252 trading days); average winning night +121.24, average losing night -95.10, payoff 1.27
+  by weekday: Mon 9 nights, 7 trades, net -17.90; Tue 11 nights, 6 trades, net -94.30; Wed 11 nights, 14 trades, net +83.50; Thu 11 nights, 16 trades, net -207.20; Fri 8 nights, 15 trades, net -479.80
+  by market events: none 50 nights, 58 trades, net -715.70
+  by SPY's move that day: quiet 16 nights, 27 trades, net -328.90; middle 17 nights, 17 trades, net -354.90; big move 17 nights, 14 trades, net -31.90
+    (quiet: a range under 0.75%; big move: 1.07% or more; each a third of these nights)
+
+rev-trend-single-60 (spec e26b22e558b8), starting balance 1000 USD
+  ending balance 109.50 USD (-89.05%); largest drawdown 1326.40 USD (92.37%); worst night -255.30; 52 trades, profit factor 0.71; commissions 240.50, AI 0.00
+  how often: 21.8 trades a month (21 nights), a trade on 56% of nights, the longest stretch without a trade 9 nights
+  trades and return: 0 trades on 22 nights, average net +0.00; 1 trade on 11 nights, average net -8.02; 2 trades on 11 nights, average net -16.19; 3 trades on 5 nights, average net -89.24; 4 trades on 1 nights, average net -178.00; correlation of a night's trades with its net -0.23
+  by order in the night: 1st trades 28, average net -10.60; 2nd trades 17, average net -4.05; 3rd trades 6, average net -65.32; 4th trades 1, average net -133.00
+  against cash over 73 calendar days: the bank at 5.00% a year would hold 1009.80 USD; this candidate 109.50 USD after fixed costs of 0 USD a month: 900.30 USD worse than cash
+  Sharpe -2.02, Sortino -2.84 (yearly scale, 252 trading days); average winning night +146.84, average losing night -131.05, payoff 1.12
+  by weekday: Mon 9 nights, 7 trades, net +165.60; Tue 11 nights, 6 trades, net +79.70; Wed 11 nights, 14 trades, net -106.80; Thu 11 nights, 12 trades, net -302.00; Fri 8 nights, 13 trades, net -727.00
+  by market events: none 50 nights, 52 trades, net -890.50
+  by SPY's move that day: quiet 16 nights, 25 trades, net -378.60; middle 17 nights, 15 trades, net -674.90; big move 17 nights, 12 trades, net +163.00
+    (quiet: a range under 0.75%; big move: 1.07% or more; each a third of these nights)
+
+By ending balance (the owner's objective; read the drawdown beside it):
+  1. rev-trend-single-30: 284.30 USD, drawdown 77.32%, worst night -244.80; after fixed costs 284.30, cash 1009.80
+  2. below-open-single-30: 148.50 USD, drawdown 88.14%, worst night -269.30; after fixed costs 148.50, cash 1009.80
+  3. rev-trend-single-60: 109.50 USD, drawdown 92.37%, worst night -255.30; after fixed costs 109.50, cash 1009.80
+  4. below-open-single-60: 88.90 USD, drawdown 94.00%, worst night -295.40; after fixed costs 88.90, cash 1009.80

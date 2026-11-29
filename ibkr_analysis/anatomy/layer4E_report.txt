@@ -1,0 +1,7 @@
+LAYER 4 GROUP E - SIMPLE SETUPS, SPY
+
+  E1 pivot state 15m: DESIGN 2016-19 edge -0.8 pts (t +7.85)
+  E1 pivot state 1h: DESIGN 2016-19 edge -3.5 pts (t +1.04)
+  E1 selected on DESIGN: none
+
+  E2 FOMC drift 2018-2023: 47 meetings, mean +44.1 bp vs other windows +7.8 bp, difference t +2.14; by year 2018 +47 2019 +11 2020 +138 2021 -42 2022 +74 2023 +48 -> PASS

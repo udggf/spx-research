@@ -1,0 +1,23 @@
+LAYER 4 GROUP B part 1 - VOLUME SEQUENCES AS SETUPS (verdict 6 candles, edge vs drift baseline)
+
+==== 15m ====
+  DESIGN 2016-19 a every event                            cases  1606 edge  +0.4 pts (t +1.14)
+  DESIGN 2016-19 b confirmed                              cases   558 edge  -4.2 pts (t -1.78)
+  DESIGN 2016-19 c confirmed, not against bigger trend    cases   406 edge  -3.5 pts (t -1.02)
+  DESIGN 2016-19 d c + no climax failure                  cases   406 edge  -3.5 pts (t -1.02)
+    by code (variant c, DESIGN): DT -5 (50) | DTx -4 (34) | SOT+h -12 (12) | SOT+l -1 (15) | SOT-h +21 (3) | SOT-l -10 (14) | ST -2 (122) | STx -2 (36) | SV -4 (12) | TV -46 (6) | WV+ -9 (50) | WV- +6 (52)
+==== 1h ====
+  DESIGN 2016-19 a every event                            cases   537 edge  +0.0 pts (t +0.91)
+  DESIGN 2016-19 b confirmed                              cases   221 edge  -3.6 pts (t -0.66)
+  DESIGN 2016-19 c confirmed, not against bigger trend    cases   161 edge  -3.5 pts (t -0.73)
+  DESIGN 2016-19 d c + no climax failure                  cases   161 edge  -3.5 pts (t -0.73)
+    by code (variant c, DESIGN): DT +8 (21) | DTx -10 (11) | SOT+h +20 (8) | SOT+l -22 (6) | SOT-h -11 (3) | SOT-l -28 (6) | ST +0 (36) | STx -25 (10) | SV +5 (5) | WV+ -1 (26) | WV- -7 (29)
+==== 4h ====
+  DESIGN 2016-19 a every event                            cases   156 edge  -0.1 pts (t -0.13)
+  DESIGN 2016-19 b confirmed                              cases    61 edge  +5.0 pts (t +0.11)
+  DESIGN 2016-19 c confirmed, not against bigger trend    cases    37 edge  -0.1 pts (t -0.21)
+  DESIGN 2016-19 d c + no climax failure                  cases    37 edge  -0.1 pts (t -0.21)
+    by code (variant c, DESIGN): SOT+h -27 (3) | SOT-h -39 (3) | ST -16 (9) | WV+ -11 (6) | WV- +16 (9)
+
+SELECTED ON DESIGN: none
+Nothing selected -> fails; CONFIRM years not looked at.

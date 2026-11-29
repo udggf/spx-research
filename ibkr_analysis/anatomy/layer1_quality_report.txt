@@ -1,0 +1,96 @@
+days 498 (2022-01-03 .. 2023-12-29)
+right answer shares (valid days 478): up 15% | sideways 73% | down 12%
+versions: 30
+
+================ PART A - up / down / sideways: graded against what actually happened ================
+(balanced = average of: % of real up moments called up, % real sideways called sideways, % real down called down; guessing scores 33%)
+
+M1 swing - 2022 (choosing year):
+  15m k 0.5              balanced  57.1% (z vs 33% +15.7) | plain  41.3% | up 70.2% side 30.8% down 70.4% | opposite errors  7.3% | delay     0 min | switches/day  7.5 (right answer  5.4) | says up/side/down 37/29/35%
+  15m k 1.0              balanced  43.9% (z vs 33%  +5.9) | plain  32.9% | up 50.3% side 25.7% down 55.7% | opposite errors 22.4% | delay    10 min | switches/day  3.4 (right answer  5.4) | says up/side/down 37/25/37%
+  15m k 1.5              balanced  38.1% (z vs 33%  +2.5) | plain  33.7% | up 42.4% side 30.8% down 41.2% | opposite errors 27.2% | delay    95 min | switches/day  1.5 (right answer  5.4) | says up/side/down 34/31/35%
+  1h k 0.5               balanced  36.3% (z vs 33%  +1.6) | plain  33.4% | up 35.2% side 31.4% down 42.1% | opposite errors 30.2% | delay    55 min | switches/day  1.7 (right answer  5.4) | says up/side/down 34/31/35%
+  15m k 2.0              balanced  35.8% (z vs 33%  +1.2) | plain  33.0% | up 36.7% side 31.2% down 39.4% | opposite errors 30.2% | delay   120 min | switches/day  0.8 (right answer  5.4) | says up/side/down 31/31/38%
+  1h k 2.0               balanced  33.6% (z vs 33%  +0.1) | plain  34.0% | up 34.9% side 34.3% down 31.5% | opposite errors 31.6% | delay   120 min | switches/day  0.2 (right answer  5.4) | says up/side/down 31/35/34%
+  1h k 1.0               balanced  32.9% (z vs 33%  -0.2) | plain  31.8% | up 35.2% side 31.1% down 32.4% | opposite errors 33.8% | delay   120 min | switches/day  0.9 (right answer  5.4) | says up/side/down 36/31/32%
+  1h k 1.5               balanced  32.2% (z vs 33%  -0.5) | plain  30.0% | up 29.7% side 28.6% down 38.3% | opposite errors 36.6% | delay   120 min | switches/day  0.3 (right answer  5.4) | says up/side/down 31/29/41%
+
+M2 moving avg - 2022 (choosing year):
+  15m 10/30              balanced  46.0% (z vs 33%  +6.7) | plain  42.9% | up 46.4% side 40.9% down 50.7% | opposite errors  9.7% | delay    10 min | switches/day  3.3 (right answer  5.4) | says up/side/down 28/41/30%
+  15m 20/50              balanced  43.5% (z vs 33%  +5.4) | plain  38.8% | up 45.2% side 35.8% down 49.4% | opposite errors 15.4% | delay    15 min | switches/day  1.9 (right answer  5.4) | says up/side/down 31/36/33%
+  1h 20/50               balanced  37.7% (z vs 33%  +2.2) | plain  42.3% | up 35.2% side 45.3% down 32.4% | opposite errors 22.0% | delay   120 min | switches/day  0.4 (right answer  5.4) | says up/side/down 26/45/29%
+  1h 10/30               balanced  36.9% (z vs 33%  +1.8) | plain  40.8% | up 35.2% side 43.4% down 32.0% | opposite errors 20.2% | delay   120 min | switches/day  0.6 (right answer  5.4) | says up/side/down 27/44/29%
+
+M3 ADX - 2022 (choosing year):
+  15m ADX>20             balanced  41.1% (z vs 33%  +4.2) | plain  34.8% | up 43.5% side 30.7% down 48.9% | opposite errors 17.0% | delay    30 min | switches/day  1.1 (right answer  5.4) | says up/side/down 32/32/36%
+  1h ADX>20              balanced  37.0% (z vs 33%  +1.9) | plain  41.8% | up 31.0% side 45.0% down 35.0% | opposite errors 23.2% | delay   120 min | switches/day  0.2 (right answer  5.4) | says up/side/down 27/45/29%
+  15m ADX>25             balanced  37.0% (z vs 33%  +2.1) | plain  46.0% | up 28.0% side 51.9% down 31.0% | opposite errors 10.6% | delay   120 min | switches/day  0.7 (right answer  5.4) | says up/side/down 23/54/23%
+  15m ADX>30             balanced  35.2% (z vs 33%  +1.3) | plain  55.1% | up 18.7% side 68.2% down 18.8% | opposite errors  6.7% | delay   120 min | switches/day  0.6 (right answer  5.4) | says up/side/down 16/70/14%
+  1h ADX>25              balanced  33.1% (z vs 33%  -0.1) | plain  53.8% | up 17.6% side 67.5% down 14.4% | opposite errors 13.0% | delay   120 min | switches/day  0.2 (right answer  5.4) | says up/side/down 16/68/16%
+  1h ADX>30              balanced  33.0% (z vs 33%  -0.3) | plain  61.5% | up  9.7% side 80.4% down  8.8% | opposite errors  6.7% | delay   120 min | switches/day  0.1 (right answer  5.4) | says up/side/down 9/81/10%
+
+M4 efficiency - 2022 (choosing year):
+  60 min ER>=0.2         balanced  69.7% (z vs 33% +20.6) | plain  55.7% | up 80.9% side 46.5% down 81.8% | opposite errors  1.4% | delay     0 min | switches/day 11.6 (right answer  5.4) | says up/side/down 31/39/30%
+  60 min ER>=0.3         balanced  68.3% (z vs 33% +19.6) | plain  66.5% | up 69.4% side 65.4% down 69.9% | opposite errors  0.6% | delay     0 min | switches/day 10.3 (right answer  5.4) | says up/side/down 22/56/22%
+  60 min ER>=0.4         balanced  63.5% (z vs 33% +18.4) | plain  73.4% | up 54.7% side 79.9% down 55.9% | opposite errors  0.2% | delay    10 min | switches/day  8.0 (right answer  5.4) | says up/side/down 15/70/14%
+  120 min ER>=0.2        balanced  52.5% (z vs 33% +11.5) | plain  53.4% | up 51.6% side 53.9% down 52.1% | opposite errors  6.5% | delay    15 min | switches/day  7.0 (right answer  5.4) | says up/side/down 24/51/25%
+  120 min ER>=0.3        balanced  47.8% (z vs 33%  +9.4) | plain  63.0% | up 35.8% side 73.0% down 34.7% | opposite errors  2.7% | delay    45 min | switches/day  5.4 (right answer  5.4) | says up/side/down 15/70/15%
+  120 min ER>=0.4        balanced  43.0% (z vs 33%  +7.3) | plain  69.2% | up 21.5% side 86.6% down 20.8% | opposite errors  0.8% | delay    75 min | switches/day  3.2 (right answer  5.4) | says up/side/down 8/84/8%
+
+M5 return/ATR - 2022 (choosing year):
+  60 min z 1             balanced  69.0% (z vs 33% +20.6) | plain  54.1% | up 81.1% side 44.2% down 81.7% | opposite errors  1.3% | delay     0 min | switches/day 11.6 (right answer  5.4) | says up/side/down 31/37/32%
+  60 min z 2             balanced  63.9% (z vs 33% +19.1) | plain  71.4% | up 55.6% side 76.4% down 59.7% | opposite errors  0.3% | delay    10 min | switches/day  8.7 (right answer  5.4) | says up/side/down 16/67/17%
+  120 min z 1            balanced  53.5% (z vs 33% +12.5) | plain  36.7% | up 65.6% side 25.5% down 69.5% | opposite errors 13.8% | delay     0 min | switches/day  8.7 (right answer  5.4) | says up/side/down 37/24/39%
+  120 min z 2            balanced  52.7% (z vs 33% +11.6) | plain  49.5% | up 55.5% side 47.4% down 55.2% | opposite errors  8.6% | delay    10 min | switches/day  7.4 (right answer  5.4) | says up/side/down 27/44/28%
+  60 min z 3             balanced  51.6% (z vs 33% +14.6) | plain  76.2% | up 27.5% side 92.5% down 34.8% | opposite errors  0.0% | delay    45 min | switches/day  4.8 (right answer  5.4) | says up/side/down 6/86/8%
+  120 min z 3            balanced  49.6% (z vs 33% +10.2) | plain  59.0% | up 42.1% side 65.2% down 41.3% | opposite errors  4.7% | delay    35 min | switches/day  6.0 (right answer  5.4) | says up/side/down 18/62/19%
+
+BEST VERSION OF EACH FAMILY: 2022 (chosen) -> 2023 (confirmation, looked at once)
+  M1 swing       15m k 0.5           
+      2022: balanced  57.1% (z vs 33% +15.7) | plain  41.3% | up 70.2% side 30.8% down 70.4% | opposite errors  7.3% | delay     0 min | switches/day  7.5 (right answer  5.4) | says up/side/down 37/29/35%
+      2023: balanced  57.6% (z vs 33% +15.8) | plain  43.3% | up 73.0% side 33.1% down 66.7% | opposite errors  7.0% | delay     0 min | switches/day  7.5 (right answer  5.3) | says up/side/down 39/30/31%
+  M2 moving avg  15m 10/30           
+      2022: balanced  46.0% (z vs 33%  +6.7) | plain  42.9% | up 46.4% side 40.9% down 50.7% | opposite errors  9.7% | delay    10 min | switches/day  3.3 (right answer  5.4) | says up/side/down 28/41/30%
+      2023: balanced  45.1% (z vs 33%  +6.9) | plain  45.5% | up 55.6% side 44.9% down 34.8% | opposite errors 10.6% | delay    30 min | switches/day  3.2 (right answer  5.3) | says up/side/down 34/44/22%
+  M3 ADX         15m ADX>20          
+      2022: balanced  41.1% (z vs 33%  +4.2) | plain  34.8% | up 43.5% side 30.7% down 48.9% | opposite errors 17.0% | delay    30 min | switches/day  1.1 (right answer  5.4) | says up/side/down 32/32/36%
+      2023: balanced  41.4% (z vs 33%  +4.7) | plain  39.0% | up 42.1% side 37.4% down 44.6% | opposite errors 22.1% | delay    60 min | switches/day  1.1 (right answer  5.3) | says up/side/down 32/37/31%
+  M4 efficiency  60 min ER>=0.2      
+      2022: balanced  69.7% (z vs 33% +20.6) | plain  55.7% | up 80.9% side 46.5% down 81.8% | opposite errors  1.4% | delay     0 min | switches/day 11.6 (right answer  5.4) | says up/side/down 31/39/30%
+      2023: balanced  71.2% (z vs 33% +21.7) | plain  57.3% | up 86.1% side 47.4% down 80.0% | opposite errors  2.2% | delay     0 min | switches/day 11.5 (right answer  5.3) | says up/side/down 35/38/27%
+  M5 return/ATR  60 min z 1          
+      2022: balanced  69.0% (z vs 33% +20.6) | plain  54.1% | up 81.1% side 44.2% down 81.7% | opposite errors  1.3% | delay     0 min | switches/day 11.6 (right answer  5.4) | says up/side/down 31/37/32%
+      2023: balanced  70.2% (z vs 33% +21.4) | plain  55.2% | up 85.2% side 44.5% down 81.0% | opposite errors  2.2% | delay     0 min | switches/day 12.1 (right answer  5.3) | says up/side/down 35/36/28%
+
+OVERALL BEST on 2022: M4 efficiency 60 min ER>=0.2. 2023: balanced 71.2% (+37.8 pts over guessing, z +21.7) -> CONFIRMED (needs >= 5 pts and z >= 2)
+
+================ PART B - volatility: predicted vs actual size of the next 60-minute move ================
+  time-of-day profile (2022): 10:00 1.30 10:30 1.10 11:00 1.03 11:30 0.94 12:00 0.88 12:30 0.85 13:00 0.95 13:30 0.95 14:00 0.95 14:30 1.08 15:00 1.22
+  grades: corr = moment-level correlation predicted vs actual (MAIN) | rank corr | day corr = daily averages | typical error bp (scale fitted on 2022) | actual / predicted (1.00 = right size)
+  V4 last 60 min realized x time of day  | 2022 corr 0.344 rank 0.290 day 0.770 err  14.2 || 2023 corr 0.380 rank 0.306 day 0.741 err   8.1 size 1.10
+  V4 last 60 min realized                | 2022 corr 0.344 rank 0.288 day 0.766 err  13.9 || 2023 corr 0.388 rank 0.318 day 0.736 err   7.9 size 1.14
+  V1 prior-day VIX x time of day         | 2022 corr 0.270 rank 0.236 day 0.514 err  14.2 || 2023 corr 0.291 rank 0.273 day 0.578 err   8.6 size 1.14
+  V3 ATR(14) 1-hour x time of day        | 2022 corr 0.262 rank 0.237 day 0.532 err  14.1 || 2023 corr 0.283 rank 0.268 day 0.580 err   8.0 size 1.27
+  V1 prior-day VIX                       | 2022 corr 0.239 rank 0.214 day 0.514 err  14.2 || 2023 corr 0.286 rank 0.283 day 0.578 err   8.6 size 1.16
+  V3 ATR(14) 1-hour                      | 2022 corr 0.224 rank 0.208 day 0.531 err  14.2 || 2023 corr 0.264 rank 0.262 day 0.580 err   7.9 size 1.28
+  V5 HAR (fit on 2022) x time of day     | 2022 corr 0.214 rank 0.200 day 0.379 err  14.5 || 2023 corr 0.249 rank 0.210 day 0.526 err  10.2 size 0.96
+  V2 prior-day VIX1D (2023 only)         | 2022 corr 0.207 rank 0.172 day 0.473 err  13.9 || 2023 corr 0.315 rank 0.304 day 0.637 err   8.0 size 1.24
+  V5 HAR (fit on 2022)                   | 2022 corr 0.174 rank 0.180 day 0.379 err  14.6 || 2023 corr 0.261 rank 0.255 day 0.526 err  10.4 size 0.96
+
+CHOSEN on 2022: V4 last 60 min realized x time of day (corr 0.344); 2023 corr 0.380; rank among all on 2023: 2 of 9
+
+================ EXTRA (added after seeing results): past hour vs NEXT hour right answers ================
+  balanced accuracy (guessing = 33%) | 'trend caught' = % of real up/down moments labelled the same way | opposite = labelled the wrong way
+  M1 swing       15m k 0.5            2022: PAST hour balanced  64.8% caught 79.7% opposite  2.1% || NEXT hour balanced  33.7% caught 36.5% opposite 34.3%
+  M1 swing       15m k 0.5            2023: PAST hour balanced  63.5% caught 76.8% opposite  2.6% || NEXT hour balanced  34.6% caught 36.9% opposite 32.5%
+  M2 moving avg  15m 10/30            2022: PAST hour balanced  47.9% caught 52.0% opposite  4.6% || NEXT hour balanced  33.9% caught 30.8% opposite 26.5%
+  M2 moving avg  15m 10/30            2023: PAST hour balanced  47.4% caught 49.2% opposite  5.1% || NEXT hour balanced  33.3% caught 28.0% opposite 26.4%
+  M3 ADX         15m ADX>20           2022: PAST hour balanced  43.2% caught 49.3% opposite 16.2% || NEXT hour balanced  33.5% caught 35.1% opposite 29.2%
+  M3 ADX         15m ADX>20           2023: PAST hour balanced  44.4% caught 47.2% opposite 19.7% || NEXT hour balanced  35.4% caught 34.2% opposite 30.9%
+  M4 efficiency  60 min ER>=0.2       2022: PAST hour balanced  87.7% caught 100.0% opposite  0.0% || NEXT hour balanced  33.9% caught 32.0% opposite 28.0%
+  M4 efficiency  60 min ER>=0.2       2023: PAST hour balanced  87.6% caught 100.0% opposite  0.0% || NEXT hour balanced  35.7% caught 34.2% opposite 28.0%
+  M5 return/ATR  60 min z 1           2022: PAST hour balanced  86.7% caught 100.0% opposite  0.0% || NEXT hour balanced  34.1% caught 33.0% opposite 28.7%
+  M5 return/ATR  60 min z 1           2023: PAST hour balanced  86.4% caught 99.8% opposite  0.0% || NEXT hour balanced  35.6% caught 35.1% opposite 29.1%
+  right-answer shares NEXT hour: up 21% sideways 61% down 18%
+  REFERENCE: 'next hour = same as the past hour' (perfect knowledge of the past hour) 2022: NEXT balanced  33.4% caught 19.7% opposite 18.2%
+  REFERENCE: 'next hour = same as the past hour' (perfect knowledge of the past hour) 2023: NEXT balanced  36.1% caught 23.2% opposite 17.5%

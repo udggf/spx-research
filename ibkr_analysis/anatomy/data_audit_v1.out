@@ -1,0 +1,54 @@
+=== A. moomoo SPY 1-minute bars ===
+rows 1930253 | duplicated (date, minute): 0
+regular-hours rows 785460 | NaN: 0 | non-positive: 0 | high < max(open, close): 0 | low > min(open, close): 0 | zero volume: 299
+days 2014 | full days 2014 | half days (close before 15:00) 0 | other incomplete days: []
+full days with 1-14 missing minutes: 0 | worst: 0 missing
+1-minute candles with range > 0.5% AND > 10x the day's median range: 65 on 44 days
+      date   m      o       h      l      c           v   rng   med
+2018-12-24 793 233.64 240.836 233.24 233.49 4861684.000 3.253 0.122
+2018-12-24 797 233.43 240.836 233.30 233.39  520352.000 3.229 0.122
+2025-04-09 799 499.76 515.050 498.67 512.80 5174907.000 3.194 0.240
+2018-12-24 791 233.95 240.836 233.74 233.74 2377774.000 3.036 0.122
+2018-12-24 786 233.94 240.836 233.75 233.76  743425.000 3.031 0.122
+2020-12-21 805 367.53 378.460 367.33 367.46 1813459.000 3.029 0.052
+2018-12-24 780 234.36 240.836 234.05 234.48 1632561.000 2.894 0.122
+2025-04-09 800 512.42 522.290 507.52 519.85 2953787.000 2.841 0.240
+2026-06-26 959 733.40 733.405 716.58 728.99 7271737.000 2.308 0.053
+2020-03-03 600 305.94 312.820 305.82 312.78 5258251.000 2.238 0.222
+2026-11-19 950 717.14 731.890 717.12 717.71 1027753.123 2.058 0.107
+2020-05-14 580 278.59 278.590 272.99 278.38  570908.000 2.012 0.108
+close jumps > 0.4% that fully reverse the next minute (bad-print shape): 35
+      date   m       c     r1     r2         v
+2020-03-03 615 307.230 -0.431  0.573 1997555.0
+2020-03-12 599 258.600  0.540 -0.781 1488754.0
+2020-03-12 785 266.500  0.810 -0.567 2564524.0
+2020-03-12 787 262.260 -1.030  0.404 2005156.0
+2020-03-13 954 267.810  0.431 -0.500 3291053.0
+2020-03-16 611 246.510  0.454 -0.450 1736493.0
+2020-03-16 639 251.619  0.878 -0.596  856802.0
+2020-03-16 640 250.120 -0.596  0.484 1107281.0
+2020-03-16 923 246.640 -0.588  0.426 1116671.0
+2020-03-16 944 246.180  1.254 -0.662 2183516.0
+
+--- alignment with hf_spy_stock_1m closes (start-stamped) ---
+moomoo minute shifted -1: matches within 1c 0.109 (696374 rows)
+moomoo minute shifted +0: matches within 1c 0.987 (698157 rows)
+moomoo minute shifted +1: matches within 1c 0.109 (696361 rows)
+days whose MEDIAN close differs by > 2c (an adjustment or a shifted day): 0 []
+share of minutes within 2c by year: {'2018': 0.9907, '2019': 0.9968, '2020': 0.99, '2021': 0.9951, '2022': 0.9873, '2023': 0.9954, '2024': 0.9974, '2025': 0.9979, '2026': 0.9991}
+
+--- daily candles from 1m vs moomoo daily files ---
+daily files found: ['D:\\0dte\\market_data\\moomoo\\daily\\SPY_none.parquet', 'D:\\0dte\\market_data\\moomoo\\daily\\SPY_qfq.parquet']
+columns ['code', 'name', 'time_key', 'open', 'close', 'high', 'low', 'pe_ratio', 'turnover_rate', 'volume', 'turnover', 'change_rate']
+  o: within 2c 1.000, worst 0.00 (2014 days)
+  h: within 2c 0.967, worst 7.71 (2014 days)
+  l: within 2c 0.961, worst 8.56 (2014 days)
+  c: within 2c 0.992, worst 2.04 (2014 days)
+
+=== B. stored desk moments ===
+Teach-back v2: 30 moments | bars at or after the decision (future): 0 | stored candles not matching moomoo: 0 []
+Live Replay: 80 moments | bars at or after the decision (future): 0 | stored candles not matching moomoo: 0 []
+Replay Desk 1 (hf source, future check only): 120 moments | bars at or after the decision (future): 0 | stored candles not matching moomoo: 0 []
+
+=== C. Live Replay per-second bid / ask ===
+seconds 144000 | crossed (bid > ask) 0 | empty 0 | one-second spikes > 0.15% that reverse 0 | spread $ median 0.030, 99th pct 0.090, max 0.750

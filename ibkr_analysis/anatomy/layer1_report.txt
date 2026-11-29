@@ -1,0 +1,34 @@
+LAYER 1 - REGIME, design years 2022-23 (every 5-min moment 10:00-15:00)
+                      definition  up range down same_1h_later  flips_per_day trend_to_close_bp   trend_60m_bp         momentum_spread_bp
+      R1 swing structure, 1-hour 35%   30%  35%           91%            0.5    -5.4 (t -11.6)  -1.4 (t -6.1)   4.7 (RANGE vs UP, t 4.5)
+      R2 moving averages, 1-hour 35%   40%  26%           88%            0.6     +0.3 (t +0.6)  +0.5 (t +1.8)   2.2 (RANGE vs UP, t 2.3)
+     R3 ADX > 25 + slope, 1-hour 22%   58%  20%           96%            0.2     -1.4 (t -2.5)  +0.1 (t +0.5) 3.4 (RANGE vs DOWN, t 2.7)
+       R4 swing structure, daily 29%   45%  26%          100%            0.0     -3.9 (t -7.2)  -1.2 (t -4.5)   4.8 (UP vs RANGE, t 5.1)
+R5 1-hour AND daily swings agree 12%   80%   8%           98%            0.1   -17.9 (t -18.1) -4.8 (t -10.1)   4.1 (UP vs RANGE, t 3.8)
+
+  same_1h_later: chance the label is unchanged one hour later | flips_per_day: label changes per session
+  trend_*: average SPY move in the regime's direction (UP = long, DOWN = short), RANGE moments excluded
+  momentum_spread: how differently 'follow strong 15-min momentum' behaves between the best and worst regime (60 min)
+
+VOLATILITY sub-layer: 1-hour ATR percentile vs the size of the next hour's move
+        moments  avg_abs_move_60m_bp  avg_up_run_bp  avg_down_run_bp
+vb                                                                  
+low       12377                 21.0           20.6            -21.6
+normal     7813                 24.4           24.2            -25.2
+high      10066                 28.9           31.5            -29.6
+       moments  avg_abs_move_60m_bp
+vix                                
+<15       5612                 12.4
+15-20     8479                 20.2
+20-25     8357                 25.1
+>25       8113                 36.7
+
+DAY-LEVEL CHECK (each day counted once; t from day averages), split by year
+  R1 swing 1-hour            2022: 218 days | to close -9.7 bp (t -1.8) | 60m -1.8 bp (t -1.1) || 2023: 227 days | to close +1.4 bp (t +0.4) | 60m +1.0 bp (t +0.9)
+  R2 MAs 1-hour              2022: 205 days | to close -9.4 bp (t -1.6) | 60m -3.8 bp (t -1.8) || 2023: 218 days | to close -3.6 bp (t -1.2) | 60m -2.5 bp (t -2.4)
+  R4 swing daily             2022: 151 days | to close -6.4 bp (t -1.0) | 60m -2.5 bp (t -1.6) || 2023: 125 days | to close -1.0 bp (t -0.3) | 60m +0.3 bp (t +0.3)
+  R5 1-hour AND daily agree  2022: 61 days | to close -34.8 bp (t -2.9) | 60m -8.2 bp (t -2.2) || 2023: 69 days | to close +0.2 bp (t +0.0) | 60m -0.7 bp (t -0.5)
+
+'Follow strong 15-min momentum' by 1-hour swing regime, day-level, per year (60 min, bp)
+  2022: UP -4.3 (t -1.3, 103 d) | RANGE -1.5 (t -0.4, 115 d) | DOWN +1.5 (t +0.4, 109 d)
+  2023: UP +1.1 (t +0.7, 109 d) | RANGE -2.2 (t -1.2, 113 d) | DOWN -1.5 (t -0.8, 115 d)

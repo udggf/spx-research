@@ -1,0 +1,39 @@
+==============================================================================================================
+TASK B2 INDEPENDENT READ-ONLY AUDIT: CLAUDE WAVE 2 BLOCKS (L3b, L3c, L4s) + FULL SHA-256
+Root: D:\0dte\ibkr_analysis\minute_matrix\v1 | Seal: 2024+ holdouts NEVER read
+==============================================================================================================
+[PASS] 0. SHA-256 check: all 72/72 Wave 1A + Wave 2 parquet files match SHA256SUMS_v1.txt.
+
+--- Auditing block: L3b ---
+[PASS] L3b seal & keys: 783,992 rows x 205 cols, identical to _rows, <= 2023-12-31.
+[PASS] L3b dictionary match: all 205 cols exact in MINUTE_MATRIX_COLUMNS_v1.csv.
+[PASS] L3b outcome-leak ban: 0 forbidden names.
+[PASS] L3b HTF completed-bar check: 0 mid-bar leaks across 164 HTF columns.
+[PASS] L3b age columns (205 cols): all non-negative.
+[PASS] L3b non-empty check: 0 all-NaN columns.
+
+--- Auditing block: L3c ---
+[PASS] L3c seal & keys: 783,992 rows x 345 cols, identical to _rows, <= 2023-12-31.
+[PASS] L3c dictionary match: all 345 cols exact in MINUTE_MATRIX_COLUMNS_v1.csv.
+[PASS] L3c outcome-leak ban: 0 forbidden names.
+[PASS] L3c HTF completed-bar check: 0 mid-bar leaks across 280 HTF columns.
+[PASS] L3c Crabel known-at timing: EE2 >= 574, EE1 >= 579, TDu/TDd >= 659 (all NaN before).
+[PASS] L3c_EEF on row 569: 0 non-NaN (expected 0).
+[PASS] L3c age columns (220 cols): all non-negative.
+[WARN] L3c all-NaN columns (2): ['L3c_TV_4h_cA', 'L3c_SV_daily_cA']
+
+--- Auditing block: L4s ---
+[PASS] L4s seal & keys: 783,992 rows x 72 cols, identical to _rows, <= 2023-12-31.
+[PASS] L4s dictionary match: all 72 cols exact in MINUTE_MATRIX_COLUMNS_v1.csv.
+[PASS] L4s outcome-leak ban: 0 forbidden names.
+[PASS] L4s HTF completed-bar check: 0 mid-bar leaks across 72 HTF columns.
+[PASS] L4s VIX-lagged L4s_CONNORS_R5_daily_age: strictly constant intraday (known at row 569 only).
+[PASS] L4s VIX-lagged L4s_GIOT_VIX90_daily_age: strictly constant intraday (known at row 569 only).
+[INFO] L4s OWN_rev columns present (ages only, no thresholds): ['L4s_BULK_HTflag_down_15m_age', 'L4s_BULK_flag_down_15m_age', 'L4s_OWN_rev_L_15m_age', 'L4s_OWN_rev_S_15m_age']
+[PASS] L4s age columns (72 cols): all non-negative.
+[PASS] L4s non-empty check: 0 all-NaN columns.
+
+[PASS] Cross-wave prefix check: 0 overlapping columns between Wave 2 (622 cols) and Wave 1B+Extra (85 cols).
+       TOTAL COMBINED MATRIX: 915 (Wave 1A+2) + 85 (Wave 1B+Extra) = 1000 audited causal features!
+
+OVERALL TASK B2 WAVE 2 AUDIT VERDICT: PASS (0 failures)

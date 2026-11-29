@@ -1,0 +1,9 @@
+examples 470 {'moomoo': 286, 'desk': 98, 'IBKR': 86} | buy share 0.545 | shape inputs 720
+
+held-out agreement with his direction (10 folds grouped by day):
+  shape        51.1%   by source {'desk': 0.531, 'moomoo': 0.528, 'IBKR': 0.43}
+  shape_pca50  54.9%   by source {'desk': 0.551, 'moomoo': 0.542, 'IBKR': 0.57}
+  v1_64        63.8%   by source {'desk': 0.582, 'moomoo': 0.696, 'IBKR': 0.512}
+  majority     54.5%   by source {'desk': 0.602, 'moomoo': 0.507, 'IBKR': 0.605}
+
+PASS (prereg): False

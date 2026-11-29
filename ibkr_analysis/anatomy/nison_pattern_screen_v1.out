@@ -1,0 +1,24 @@
+days 957
+points 10527 on 957 days | signals 58677
+
+FIND: 398 cells tested (n >= 40) | candidates after the 10% false-discovery cut and +5 points: 0
+                       name     dirn   tf       loc    h    n  follow   base    eff      p     bh
+0             shooting_star  bearish  15m  anywhere  m60  108   0.324  0.476 -0.152  0.002  False
+1            falling_window  bearish   4h  anywhere  m60  821   0.529  0.476  0.052  0.003  False
+2     bullish_counterattack  bullish    D  anywhere  m60   99   0.374  0.523 -0.149  0.003  False
+3         bullish_belt_hold  bullish  15m  anywhere  m60  386   0.448  0.523 -0.074  0.003  False
+4           inverted_hammer  bullish    D  anywhere  m60   66   0.697  0.523  0.174  0.005  False
+5           inverted_hammer  bullish   1h  anywhere  m60  130   0.646  0.523  0.124  0.005  False
+6   bearish_separating_line  bearish   5m  anywhere  m60   49   0.673  0.476  0.197  0.006  False
+7          piercing_pattern  bullish   4h  at level  m60   65   0.354  0.523 -0.169  0.006  False
+8           inverted_hammer  bullish   1h  at level  m60   57   0.702  0.523  0.179  0.007  False
+9         bearish_engulfing  bearish    D  anywhere  m60  264   0.394  0.476 -0.082  0.007  False
+10        bullish_engulfing  bullish    D  at level  m60   62   0.355  0.523 -0.168  0.008  False
+11        bullish_engulfing  bullish    D  at level  m15   62   0.355  0.514 -0.159  0.012  False
+
+CONFIRM:
+  no candidates to confirm
+
+real	7m49.576s
+user	0m0.015s
+sys	0m0.046s

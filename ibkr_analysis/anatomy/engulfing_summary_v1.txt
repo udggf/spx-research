@@ -1,0 +1,12 @@
+ENGULFING (吞没) - HOW OFTEN IT OCCURS (SPY 2022-2023)
+
+1m     2022: bars  89700 | bullish engulfing  6250 ( 7.0%) | bearish engulfing  6339 ( 7.1%) | of these on high volume  2642 | engulfing shape WITHOUT the trend 11880
+1m     2023: bars  96720 | bullish engulfing  6449 ( 6.7%) | bearish engulfing  7086 ( 7.3%) | of these on high volume  3111 | engulfing shape WITHOUT the trend 12973
+15m    2022: bars   5980 | bullish engulfing   455 ( 7.6%) | bearish engulfing   404 ( 6.8%) | of these on high volume   117 | engulfing shape WITHOUT the trend   834
+15m    2023: bars   6448 | bullish engulfing   466 ( 7.2%) | bearish engulfing   539 ( 8.4%) | of these on high volume   139 | engulfing shape WITHOUT the trend   854
+1h     2022: bars   1610 | bullish engulfing    96 ( 6.0%) | bearish engulfing   109 ( 6.8%) | of these on high volume    24 | engulfing shape WITHOUT the trend   186
+1h     2023: bars   1736 | bullish engulfing    93 ( 5.4%) | bearish engulfing   110 ( 6.3%) | of these on high volume    23 | engulfing shape WITHOUT the trend   211
+4h     2022: bars    460 | bullish engulfing    17 ( 3.7%) | bearish engulfing    17 ( 3.7%) | of these on high volume     4 | engulfing shape WITHOUT the trend    36
+4h     2023: bars    496 | bullish engulfing    15 ( 3.0%) | bearish engulfing    33 ( 6.7%) | of these on high volume     6 | engulfing shape WITHOUT the trend    40
+daily  2022: bars    230 | bullish engulfing     4 ( 1.7%) | bearish engulfing     5 ( 2.2%) | of these on high volume     4 | engulfing shape WITHOUT the trend    13
+daily  2023: bars    248 | bullish engulfing     5 ( 2.0%) | bearish engulfing     7 ( 2.8%) | of these on high volume     0 | engulfing shape WITHOUT the trend    20

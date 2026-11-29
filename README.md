@@ -6,16 +6,16 @@ Weather and crypto prediction-market work lives in a separate repo (`udggf/weath
 
 ## What is in this repo, and what is not
 
-Only code and notes are committed (`.py .md .sh .bat .ps1 .ipynb`; see `.gitignore`, which is a whitelist).
+Code, notes, every prereg / decision file and the small result files behind them are committed (`.py .md .sh .bat .ps1 .ipynb .out .txt`, plus `FROZEN_*` / summary / results / report / verdict JSON; see `.gitignore`, which is a whitelist).
 These stay on the laptop and are never pushed:
 
 - **Market data:** `databento/` (SPY option chain, 1-minute quotes), `market_data/`, `bench/`, `two_tier` data files, moomoo minute bars.
-- **The owner's own trades and strategy:** IBKR / moomoo records, trade CSVs, `trading_strategy_v1.txt`, `STRATEGY_V*`, `spx_v3_bots.py`,
-  and 32 scripts / notes that read or quote them (listed at the end of `.gitignore`).
+- **The owner's raw trade records and strategy text:** IBKR / moomoo records, trade CSVs, per-fill reports, `trading_strategy_v1.txt`, `STRATEGY_V*`, `spx_v3_bots.py`.
+  (Scripts and prereg files that analyse his trades are committed; the records themselves are not.)
 - **Keys:** every `*key*`, `*LOCAL_ONLY*`, token or `.env` file. That includes the answer keys of the replay desks.
 - **Backups and apps:** `backup/`, `train_server_backup/`, `preview/`, `Bionic/` and virtual environments.
 
-The heavy jobs (downloads, long tests) run on the training server, `train2`, under `~/mm`, not on the laptop.
+The heavy jobs (downloads, long tests) run on the training server, `train2`, not on the laptop. `train2/` here is a copy of that server's SPY / SPX code, notes and small results (29 Nov 2026), folder for folder (`~/mm`, `~/fwd*`, `~/opt0dte*`, `~/opt_lab`, `~/spxopt`, `~/spy_*`, `~/stage2_bundle` and others); its data stays on the server.
 
 ## Layout
 
@@ -32,6 +32,7 @@ The heavy jobs (downloads, long tests) run on the training server, `train2`, und
 | `gex_live/` | moomoo GEX recorder, history pull and dashboard (read-only, no orders) |
 | `colab_kit/` | Colab / A100 notebooks and builders, plus a crypto perp CTA paper engine |
 | `replay_desk/`, `live_replay/`, `crypto_cta_paper/` | Small tools |
+| `train2/` | Copy of the training server's SPY / SPX work: Stage 2-6 option tests and GEX runs (`mm/`), forward paper recorders (`fwd*/`), 0DTE labs (`opt0dte*/`, `opt_lab/`) |
 | `docs/handovers/` | Handover notes (the 8 Nov 2026 0DTE execution-engine note moved here from weatherbot) |
 | `PROMPT_*.md` | Briefs sent to Antigravity / Gemini |
 

@@ -8,6 +8,14 @@
 !*.bat
 !*.ps1
 !*.ipynb
+# results that back the prereg files (owner 29 Nov: push all SPY / SPX preregs and decisions)
+!*.out
+!*.txt
+!FROZEN_*.json
+!*summary*.json
+!*results*.json
+!*report*.json
+!*verdict*.json
 
 # data, backups, apps, environments
 databento/
@@ -24,8 +32,6 @@ Bionic/
 
 # the owner's own trades and strategy (local only, never on GitHub)
 ibkr_analysis/moomoo_records/
-ibkr_analysis/*.py
-ibkr_analysis/*.md
 ibkr_analysis/exit_style_data/
 ibkr_analysis/spx_data_quote/
 trading_strategy_v1*
@@ -44,36 +50,18 @@ STRATEGY_V*
 **/*.env
 **/*credential*
 
-# files that read or quote the owner's own trades / v3 strategy: held back until the owner says otherwise (29 Nov 2026)
-/ibkr_analysis/anatomy/CLAUDE_CHECK_2026-11-28_ag-kt-review_v1.md
-/ibkr_analysis/anatomy/MORNING_2026-11-28_exit-bot.md
-/ibkr_analysis/anatomy/PREREG_2026-11-25_antigravity-dip-grid_v1.md
-/ibkr_analysis/anatomy/PREREG_2026-11-25_antigravity-exit-model_v1.md
-/ibkr_analysis/anatomy/PREREG_2026-11-25_antigravity-exit-model_v2.md
-/ibkr_analysis/anatomy/PREREG_2026-11-25_reversal-0dte-quotes_v1.md
-/ibkr_analysis/anatomy/PREREG_2026-11-27_candle-shape-copy_v1.md
-/ibkr_analysis/anatomy/PREREG_2026-11-27_exit-bot_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-25_dip-buy-exit-model_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-25_dip-buy-exit-model_v2.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-25_dip-buy-v2-grid-optimisation_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-27_stops-and-profit-taking_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-28_bot-rerun-plans_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-28_knowledge-transfer-review_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-28_recheck-nison-work_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-28_trade-cloning-architecture_v1.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-28_trade-cloning-architecture_v2.md
-/ibkr_analysis/anatomy/PROMPT_ANTIGRAVITY_2026-11-28_trade-cloning-architecture_v3.md
-/ibkr_analysis/anatomy/ag_bot_prereg_v1.md
-/ibkr_analysis/anatomy/ag_clone_prereg_v3.md
-/ibkr_analysis/anatomy/ag_kt_audit_v1.py
-/ibkr_analysis/anatomy/ag_nison_prereg_v1.md
-/ibkr_analysis/anatomy/candle_shape_copy_v1.py
-/ibkr_analysis/anatomy/exit_bot_v1.py
-/ibkr_analysis/paper_bots/PREREG_2026-11-27_spx-v3-backtest-real-quotes_v1.md
-/ibkr_analysis/paper_bots/PREREG_2026-11-27_spx-v3-paper-bots_v1.md
-/ibkr_analysis/paper_bots/backtest_real_spx_v1.py
-/ibkr_analysis/paper_bots/backtest_real_spx_v1_clean.py
-/ibkr_analysis/paper_bots/run_paper_bots_day.bat
-/ibkr_analysis/paper_bots/start_paper_bots.bat
-/ibkr_analysis/spx_replay/step1_trades_and_quotes.py
-/ibkr_analysis/spx_replay/step2_replay.py
+
+# never: book full texts, raw / cached data folders, chart data, the owner's raw trade records
+**/books_text/
+**/data/
+**/raw/
+**/cache/
+**/*_src/
+**/*_src_*/
+ibkr_analysis/minute_matrix/
+friend_spx_dates.txt
+
+# stale list / per-fill reports of the owner's own trades stay local
+GIT_FILE_LIST_*.txt
+ibkr_analysis/fills_report.txt
+ibkr_analysis/behaviour_report.txt

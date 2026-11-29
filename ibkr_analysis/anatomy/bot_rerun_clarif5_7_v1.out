@@ -1,0 +1,17 @@
+moments 96 {'replay': 51, 'spx': 45} | conditional Buy/Sell by note: 5 ['s002', 's011', 's013', 's022', 's033']
+
+TEST 1: exit on his Buy / Sell calls (% of premium a trade)
+  Replay full-screen n 36 | own  +12.1 (trim  +5.5) | fixed60   +9.6 (trim  +3.6) | reversal cap60   +3.9 (trim  +2.7) | cap120   +2.0 | to-close   +2.0 | median minutes held 18
+  SPX desk           n 28 | own   +3.3 (trim  -1.6) | fixed60   -6.5 (trim -10.4) | reversal cap60   +0.7 (trim  -0.2) | cap120   +0.8 | to-close   +0.8 | median minutes held 20
+  POOLED             n 64 | own   +8.3 (trim  +5.0) | fixed60   +2.6 (trim  -1.1) | reversal cap60   +2.5 (trim  +2.1) | cap120   +1.4 | to-close   +1.4 | median minutes held 18
+  LEAD 1: False
+
+TEST 2: 5 conditional calls | entered at once + reversal exit +12.3 | on 1m confirmation -8.1 (skipped 0) | his own holds -7.4
+  LEAD 2: False
+
+TEST 3 copy bot [as clicked] n 96 mix [40, 24, 32] | exact 53.1% | kappa +0.238 | majority 41.7% | bot calls [62, 3, 31]
+
+TEST 3 copy bot [note-adjusted] n 96 mix [35, 29, 32] | exact 46.9% | kappa +0.187 | majority 36.5% | bot calls [50, 10, 36]
+  LEAD 3: False
+
+TEST 4 bot's own 79 priced calls: fixed 60 -5.2 (trim -8.4) | reversal exit -0.8 (trim -1.4)

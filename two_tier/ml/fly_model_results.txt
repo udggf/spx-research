@@ -1,0 +1,89 @@
+IRON FLY MODEL: 432 rule results. Blind fly, every entry, test period: $-8.2; after May 2022: $-4.8
+after May 2022: results 216, positive 18%, t>=2: 0 (chance ~5), t>=3: 0, pass (t>=3, dd<500, n>=40): 0
+
+ranking skill (rank correlation of score with the fly's result):
+model            m0     m1
+target fs                 
+calm   all   -0.020 -0.018
+       base  -0.017 -0.018
+       no_ta -0.021 -0.023
+ror    all   -0.003 -0.009
+       base   0.015  0.010
+       no_ta  0.002 -0.018
+win    all   -0.007 -0.008
+       base   0.013  0.008
+       no_ta -0.019 -0.013
+
+whole test period 2021H2-2023: average $ per trade by target and selectivity (over models, wings)
+top      10%   20%   30%   50%
+target                        
+calm   -12.1 -17.1 -16.0 -12.1
+ror     -7.5  -5.4  -8.6  -7.2
+win     -8.1  -5.3  -7.9 -11.2
+whole test period 2021H2-2023: average t
+top      10%   20%   30%   50%
+target                        
+calm   -1.52 -2.33 -2.24 -1.83
+ror    -0.60 -0.56 -1.00 -1.06
+win    -0.69 -0.60 -1.03 -1.63
+whole test period 2021H2-2023: average max drawdown
+top        10%     20%     30%     50%
+target                                
+calm    3386.0  4833.0  4969.0  4898.0
+ror     1448.0  2148.0  2806.0  4038.0
+win     1709.0  2366.0  3501.0  5275.0
+
+after May 2022: average $ per trade by target and selectivity (over models, wings)
+top      10%   20%   30%  50%
+target                       
+calm   -10.6 -16.8 -13.3 -9.6
+ror      0.4   0.4  -7.3 -5.7
+win    -10.6  -4.8  -6.5 -9.8
+after May 2022: average t
+top      10%   20%   30%   50%
+target                        
+calm   -1.19 -1.99 -1.66 -1.33
+ror    -0.08 -0.03 -0.72 -0.72
+win    -0.74 -0.46 -0.74 -1.26
+after May 2022: average max drawdown
+top        10%     20%     30%     50%
+target                                
+calm    2606.0  3810.0  3423.0  3406.0
+ror     1079.0  1384.0  2091.0  3025.0
+win     1572.0  1856.0  2540.0  3660.0
+
+TOP 20 by t after May 2022:
+target    fs model wings top    rho   n  mean    t  total  win  worst  max_dd  avg_risk halves_pos
+   ror  base    m0     5 10%  0.015  27  33.2 1.24    897 0.70   -262     568       278        3/4
+   ror  base    m0   any 10%  0.015  27  32.1 1.20    867 0.70   -262     568       264        3/4
+   win   all    m0     5 20% -0.007 139   9.3 0.83   1289 0.58   -325    1577       299        2/4
+   win   all    m0   any 20% -0.007 139   8.9 0.80   1235 0.58   -325    1577       291        2/4
+   ror no_ta    m0     5 20%  0.002  99  11.6 0.76   1146 0.61   -325    1577       267        3/4
+   ror no_ta    m0   any 20%  0.002  99  11.4 0.75   1128 0.61   -325    1577       266        3/4
+   win  base    m0     5 30%  0.013 163   5.9 0.53    960 0.55   -369    2092       306        3/4
+   win  base    m0   any 30%  0.013 163   5.8 0.52    939 0.56   -369    2092       300        3/4
+   win   all    m1     5 20% -0.008 136   5.9 0.50    807 0.58   -325    1644       296        3/4
+   ror   all    m0     5 10% -0.003  56   9.0 0.45    504 0.57   -328    1517       259        3/4
+   ror  base    m0     3 10%  0.015  23   8.2 0.42    188 0.57   -159     524       134        2/4
+   ror   all    m0     5 20% -0.003 111   5.7 0.41    632 0.57   -325    1458       272        3/4
+   win  base    m0   any 10%  0.013  35   9.6 0.40    336 0.63   -369     510       297        2/4
+   win   all    m1   any 20% -0.008 140   4.3 0.37    601 0.58   -325    1644       288        3/4
+   ror   all    m0   any 10% -0.003  56   7.1 0.36    397 0.57   -328    1530       253        2/4
+   win  base    m0     5 10%  0.013  34   8.9 0.36    301 0.62   -369     510       312        2/4
+   win  base    m0     3 10%  0.013  26   7.1 0.35    186 0.50   -222     276       153        2/4
+   ror   all    m0     5 30% -0.003 158   3.7 0.32    588 0.54   -378    1455       284        3/4
+   ror   all    m0   any 20% -0.003 111   4.3 0.31    480 0.57   -325    1458       264        3/4
+   ror  base    m0     5 20%  0.015  80   5.1 0.31    411 0.54   -369     944       279        3/4
+
+TOP 10 by t, whole test period:
+target   fs model wings top    rho   n  mean    t  total  win  worst  max_dd  avg_risk halves_pos
+   win base    m0   any 10%  0.013  54  10.4 0.55    562 0.63   -369     738       309        3/5
+   win  all    m1     5 20% -0.008 187   5.0 0.52    938 0.60   -325    1770       303        4/5
+   win base    m0     5 10%  0.013  53   9.9 0.52    527 0.62   -369     738       319        3/5
+   win  all    m0     5 20% -0.007 190   4.7 0.50    887 0.58   -330    2197       306        2/5
+   win  all    m0   any 20% -0.007 190   4.4 0.47    831 0.58   -330    2197       299        2/5
+   ror base    m0   any 10%  0.015  43   9.7 0.45    416 0.60   -262     906       244        2/5
+   ror base    m0     5 10%  0.015  39   9.2 0.39    360 0.62   -262     992       275        2/5
+   win  all    m1   any 20% -0.008 191   3.5 0.36    665 0.60   -325    1780       295        4/5
+   ror base    m0     5 20%  0.015 105   5.0 0.35    520 0.55   -369     944       283        4/5
+   win base    m0     5 30%  0.013 206   2.2 0.22    446 0.56   -389    2092       308        3/5

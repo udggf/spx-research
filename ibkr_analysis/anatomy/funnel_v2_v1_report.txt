@@ -1,0 +1,90 @@
+v2 9-LAYER FUNNEL - SCORECARD (PREREG_2026-11-22_v2-9layer-funnel.md, owner revision 2; 2016-2023 only; lockbox + Massive holdout SEALED)
+
+look-ahead check (cut 2020-12-31, entries <= 2020-12-23, all 105 ledger rows): differing items 0 -> PASS
+trial ledger: 105 rows counted (pre-registered N = 110); DSR SR0 per day 0.0539 (N 110) / 0.0987 (strict N 428430)
+OU rule for B exit (b), fitted 2016-19: phi 0.637, sigma 0.0066, take profit 1.5 sigma, stop 6.5 sigma (synthetic SR 3.13)
+Units: shares rows = excess bp of the position per trade (unit size); 'full' rows = bp of EQUITY per trade after sizing and the governor;
+A rows = return on the spread's maximum loss (unit) / bp of equity at 2% risk (full). Option costs at the gate: $2.60 commission + $2 per
+contract round trip = $4 per 2-leg spread.
+
+== A30  chosen L1-L3 setting (2016-19 plateau): (1.5, 0.75, False)  full-stack choice: None  PBO of its grid: 0.20
+   L4 alone                                 n   60/  84 | +160.3 (t +2.89) / +27.1 (t +0.25) | confirm yrs+ 2/4
+   +L1                                      n   52/  70 | +79.7 (t +1.04) / +10.3 (t +0.11) | confirm yrs+ 3/4
+   +L1+L3 (chosen)                          n   44/  55 | +76.5 (t +2.25) / -25.6 (t -0.33) | confirm yrs+ 2/4
+   full (hold)                              n   44/  55 | +1.5 (t +2.25) / -0.5 (t -0.33) | confirm yrs+ 2/4
+   full (force-close)                       n   44/  55 | +1.5 (t +2.25) / -1.0 (t -0.65) | confirm yrs+ 2/4
+== A7  chosen L1-L3 setting (2016-19 plateau): (1.5, 0.75, True)  full-stack choice: None  PBO of its grid: 0.16
+   L4 alone                                 n  162/ 209 | +60.3 (t +0.84) / +6.2 (t +0.09) | confirm yrs+ 2/4
+   +L1                                      n  123/ 155 | +143.9 (t +8.12) / -65.8 (t -0.70) | confirm yrs+ 2/4
+   +L1+L3 (chosen)                          n   28/  13 | +66.7 (t +8.01) / +28.8 (t +0.88) | confirm yrs+ 2/4
+   full (hold)                              n   28/  13 | +1.3 (t +8.01) / +0.6 (t +0.88) | confirm yrs+ 2/4
+   full (force-close)                       n   28/  13 | +1.3 (t +8.01) / +0.6 (t +0.88) | confirm yrs+ 2/4
+== B  chosen L1-L3 setting (2016-19 plateau): None  full-stack choice: None  PBO of its grid: 0.15  -> NO configuration reaches 20 design trades: playbook cannot be chosen (FAIL)
+   L4 alone                                 n   33/  34 | +7.8 (t +0.36) / +26.9 (t +0.87) | confirm yrs+ 1/4
+   +L1                                      n   13/  14 | +24.1 (t +1.03) / +14.0 (t +0.28) | confirm yrs+ 2/4
+   +L1+L2                                   n   13/  14 | +24.1 (t +1.03) / +14.0 (t +0.28) | confirm yrs+ 2/4
+   +L1+L2+L3 (chosen)                       n   13/  14 | +24.1 (t +1.03) / +14.0 (t +0.28) | confirm yrs+ 2/4
+   full (chosen stop/exit)                  n    0/   0 |   nan (t +nan) /   nan (t +nan) | confirm yrs+ 0/4
+== C  chosen L1-L3 setting (2016-19 plateau): None  full-stack choice: None  PBO of its grid: 1.00  -> NO configuration reaches 20 design trades: playbook cannot be chosen (FAIL)
+   L4 alone                                 n    4/  10 | -686.4 (t -1.21) / -784.7 (t -3.06) | confirm yrs+ 0/4
+   +L1 (= +L1+L2: break is the signal)      n    3/   7 | -818.4 (t -1.07) / -825.9 (t -2.51) | confirm yrs+ 0/4
+   +L1+L2+L3 (chosen)                       n    3/   7 | -818.4 (t -1.07) / -825.9 (t -2.51) | confirm yrs+ 0/4
+   full (chosen exit)                       n    0/   0 |   nan (t +nan) /   nan (t +nan) | confirm yrs+ 0/4
+== D  chosen L1-L3 setting (2016-19 plateau): None  full-stack choice: None  PBO of its grid: nan
+   L4 alone                                 n   62/ 120 | +17.3 (t +1.38) / +6.3 (t +0.49) | confirm yrs+ 3/4
+   full                                     n   62/ 120 | +10.1 (t +1.21) / +4.3 (t +0.69) | confirm yrs+ 3/4
+== E  chosen L1-L3 setting (2016-19 plateau): (False, True, False)  full-stack choice: None  PBO of its grid: 0.26
+   L4 alone                                 n  110/ 128 | +2.7 (t +0.44) / +33.6 (t +2.33) | confirm yrs+ 2/4
+   +L1                                      n   40/  40 | -3.4 (t -0.78) / +11.9 (t +0.86) | confirm yrs+ 2/4
+   +L1+L2                                   n   17/  18 | -3.9 (t -0.47) / -15.5 (t -1.06) | confirm yrs+ 1/4
+   +L1+L2+L3                                n   14/  17 | -7.4 (t -0.78) / -15.8 (t -1.02) | confirm yrs+ 1/4
+   chosen L1-L3                             n   35/  50 | +16.6 (t +1.25) / +52.1 (t +1.70) | confirm yrs+ 3/4
+   full (chosen)                            n   35/  50 | +8.7 (t +0.77) / +9.1 (t +1.04) | confirm yrs+ 3/4
+
+GATES on each playbook's chosen full stack (Holm across 6):
+  A30  confirm n 55 mean -0.5 t -0.33 yrs+ 2/4 holm n | monkey 28% | MC P(<0) 0.316 -> FAIL
+       [rep] PSR 0.36 DSR 0.01 (strict 0.00) | HHI+ 0.012 HHI- 0.071 | confirm w/o 2 best days -54 bp equity | cost speed 0.270 | P[fail] 0.97 | E_R +0.002 (x opp +0.0001) | dd95 179 bp
+  A7   confirm n 13 mean +0.6 t +0.88 yrs+ 2/4 holm n | monkey 44% | MC P(<0) 0.001 -> FAIL
+       [rep] PSR 0.78 DSR 0.24 (strict 0.02) | HHI+ 0.088 HHI- nan | confirm w/o 2 best days +1 bp equity | cost speed 0.849 | P[fail] 0.65 | E_R +0.005 (x opp +0.0001) | dd95 11 bp
+  B    confirm n 0 mean   nan t +nan yrs+ 0/4 holm n | monkey 0% | MC P(<0) 0.000 -> FAIL
+       [rep] PSR nan DSR nan (strict nan) | HHI+ nan HHI- nan | confirm w/o 2 best days +0 bp equity | cost speed nan | P[fail] nan | E_R +nan (x opp +nan) | dd95 0 bp
+  C    confirm n 0 mean   nan t +nan yrs+ 0/4 holm n | monkey 0% | MC P(<0) 0.000 -> FAIL
+       [rep] PSR nan DSR nan (strict nan) | HHI+ nan HHI- nan | confirm w/o 2 best days +0 bp equity | cost speed nan | P[fail] nan | E_R +nan (x opp +nan) | dd95 0 bp
+  D    confirm n 120 mean +4.3 t +0.69 yrs+ 3/4 holm n | monkey 85% | MC P(<0) 0.013 -> FAIL
+       [rep] PSR 0.94 DSR 0.42 (strict 0.05) | HHI+ 0.011 HHI- 0.016 | confirm w/o 2 best days +716 bp equity | cost speed 0.014 | P[fail] 0.47 | E_R +0.076 (x opp +0.0069) | dd95 962 bp
+  E    confirm n 50 mean +9.1 t +1.04 yrs+ 3/4 holm n | monkey 95% | MC P(<0) 0.074 -> FAIL
+       [rep] PSR 0.87 DSR 0.23 (strict 0.01) | HHI+ 0.046 HHI- 0.034 | confirm w/o 2 best days +66 bp equity | cost speed 0.011 | P[fail] 0.67 | E_R +0.044 (x opp +0.0019) | dd95 626 bp
+
+PLAYBOOKS PASSING ALL GATES: 0 []
+
+OPTION COST SWEEP (A, chosen setting, full stack, hold variant): haircut per CONTRACT round trip ($ per 2-leg spread = 2x)
+  A30 $1/contract ($2/spread): n 44/55 | +1.8 (t +2.65) / -0.4 (t -0.23)
+  A30 $2/contract ($4/spread): n 44/55 | +1.5 (t +2.25) / -0.5 (t -0.33)
+  A30 $4/contract ($8/spread): n 44/55 | +1.0 (t +1.45) / -0.8 (t -0.54)
+  A7 $1/contract ($2/spread): n 28/13 | +1.6 (t +9.25) / +0.7 (t +1.11)
+  A7 $2/contract ($4/spread): n 28/13 | +1.3 (t +8.01) / +0.6 (t +0.88)
+  A7 $4/contract ($8/spread): n 28/13 | +0.9 (t +5.27) / +0.3 (t +0.42)
+
+META-LABELERS (trained on the chosen L1-L3 trades of B, C, E and D's trades, 2016-19; one shot on 2020-23):
+  bagged trees: keeps 150/191 | excess +1111 vs raw -2225 bp | paired p 0.127 | w/o 2 best -691 | beats 96% of random filters -> FAIL
+  L2 logit: keeps 95/191 | excess +2321 vs raw -2225 bp | paired p 0.091 | w/o 2 best +836 | beats 97% of random filters -> FAIL
+
+LAYER 9 BREAKDOWN BY DAILY LAYER 1 RULE-A STATE AT ENTRY (REPORTED ONLY - not a gate, nothing chosen from it)
+  state known at the signal close: UP = higher highs + higher lows, DOWN = lower highs + lower lows, SHAKING = mixed;
+  each cell: trades 2016-19 / 2020-23, mean (same units as the row above) 2016-19 / 2020-23
+  A30  L4 alone               UP n 24/27 +87.3/+82.9 | DOWN n 16/23 +177.0/+9.1 | SHAKING n 20/34 +234.6/-5.1
+  A30  full (hold)            UP n 14/21 +0.7/-0.1 | DOWN n 12/10 +1.0/-4.2 | SHAKING n 18/24 +2.6/+0.7
+  A7   L4 alone               UP n 74/87 -0.1/+84.3 | DOWN n 29/39 -42.5/+45.9 | SHAKING n 59/83 +186.6/-94.3
+  A7   full (hold)            UP n 18/7 +1.3/+1.3 | DOWN n 2/0   nan/  nan | SHAKING n 8/6 +1.3/-0.2
+  B    L4 alone               UP n 22/18 +6.6/+92.0 | DOWN n 1/3   nan/-58.7 | SHAKING n 10/13 +7.6/-43.3
+  B    full (chosen stop/exit) UP n 0/0   nan/  nan | DOWN n 0/0   nan/  nan | SHAKING n 0/0   nan/  nan
+  C    L4 alone               UP n 3/1 -862.9/  nan | DOWN n 0/4   nan/-941.0 | SHAKING n 1/5   nan/-655.9
+  C    full (chosen exit)     UP n 0/0   nan/  nan | DOWN n 0/0   nan/  nan | SHAKING n 0/0   nan/  nan
+  D    L4 alone               UP n 32/47 +2.4/+29.4 | DOWN n 11/23 +71.5/-52.0 | SHAKING n 19/50 +10.9/+11.4
+  D    full                   UP n 32/47 +1.1/+11.4 | DOWN n 11/23 +36.5/-14.3 | SHAKING n 19/50 +9.8/+6.2
+  E    L4 alone               UP n 49/47 +1.1/+1.8 | DOWN n 20/46 +6.0/+81.9 | SHAKING n 41/35 +2.9/+12.8
+  E    full (chosen)          UP n 17/16 -11.1/-8.3 | DOWN n 4/16 +12.9/+37.9 | SHAKING n 14/18 +31.7/-0.9
+
+PORTFOLIO (3 rows): not applicable - fewer than 2 passing playbooks
+
+LOCKBOX 2024-25 and MASSIVE HOLDOUT 2025-26: SEALED (owner's explicit approval needed for each, once).

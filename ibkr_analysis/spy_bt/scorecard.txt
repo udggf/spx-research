@@ -1,0 +1,34 @@
+
+=== VERSION 1 - walk-forward out of sample 2023-01 .. 2025-10 (option P&L after a $2 spread charge) ===
+  trades 221 | win rate 52% | avg win $26.07 | avg loss $-23.61 | payoff 1.10 | profit factor 1.20
+  expectancy $2.24 per trade per contract | total $495 | worst drawdown $-240 | longest losing run 6 | probability the true edge is > 0: 86%
+  direction: SPY moved the model's way 63% of trades (mean +6.1 bp)
+  by year: 2023: 143 trades, win 50%, $+128 | 2024: 43 trades, win 51%, $+94 | 2025: 35 trades, win 60%, $+273
+  months with trades: 33, profitable 18 (55%)
+  by time of day: 10-12: 111 tr, win 58%, $+6.45/tr | 12-14: 75 tr, win 45%, $-1.17/tr | 14-15: 35 tr, win 49%, $-3.81/tr
+  by action: C20m: 124 tr, win 53%, $+2.13/tr | C60m: 6 tr, win 17%, $-12.65/tr | P20m: 71 tr, win 55%, $+2.75/tr | P60m: 20 tr, win 45%, $+5.58/tr
+  SAME entries, different exits:
+    5 min, no stop         win 38% | expectancy $-1.42 | total $-315 | prob edge > 0 12%
+    20 min, +25% / -20%    win 54% | expectancy $+2.08 | total $+460 | prob edge > 0 85%
+    60 min, +50% / -25%    win 50% | expectancy $+9.87 | total $+2,181 | prob edge > 0 100%
+
+=== VERSION 2 - walk-forward out of sample 2023-01 .. 2025-10 (option P&L after a $2 spread charge) ===
+  trades 219 | win rate 56% | avg win $24.38 | avg loss $-23.31 | payoff 1.05 | profit factor 1.32
+  expectancy $3.26 per trade per contract | total $714 | worst drawdown $-214 | longest losing run 5 | probability the true edge is > 0: 95%
+  direction: SPY moved the model's way 66% of trades (mean +6.4 bp)
+  by year: 2023: 138 trades, win 51%, $+15 | 2024: 47 trades, win 60%, $+243 | 2025: 34 trades, win 71%, $+456
+  months with trades: 34, profitable 21 (62%)
+  by time of day: 10-12: 110 tr, win 57%, $+4.70/tr | 12-14: 73 tr, win 53%, $+2.84/tr | 14-15: 36 tr, win 56%, $-0.29/tr
+  by action: C20m: 126 tr, win 58%, $+4.52/tr | C60m: 9 tr, win 56%, $+2.46/tr | P20m: 78 tr, win 53%, $+1.37/tr | P60m: 6 tr, win 50%, $+2.51/tr
+  SAME entries, different exits:
+    5 min, no stop         win 44% | expectancy $-0.47 | total $-102 | prob edge > 0 33%
+    20 min, +25% / -20%    win 57% | expectancy $+3.33 | total $+729 | prob edge > 0 96%
+    60 min, +50% / -25%    win 53% | expectancy $+13.27 | total $+2,906 | prob edge > 0 100%
+
+=== VERSION 1 - REAL bid / ask, Nov 2025 - Jul 2026 (never seen by the model) ===
+  trades 24 | win rate 54% | avg win $48.84 | avg loss $-37.53 | payoff 1.30 | profit factor 1.54
+  expectancy $9.25 per trade per contract | total $222 | worst drawdown $-152 | longest losing run 4 | probability the true edge is > 0: 82%
+
+=== VERSION 2 - REAL bid / ask, Nov 2025 - Jul 2026 (never seen by the model) ===
+  trades 27 | win rate 44% | avg win $49.84 | avg loss $-29.68 | payoff 1.68 | profit factor 1.34
+  expectancy $5.66 per trade per contract | total $153 | worst drawdown $-133 | longest losing run 4 | probability the true edge is > 0: 74%

@@ -1,0 +1,366 @@
+<USER_REQUEST>
+# Quantitative Portfolio Optimization, Self-Cannibalization Elimination, and Synoptic Regime Calibration in 1-of-N Mutually Exclusive Prediction Markets
+## 1. Architectural Autopsy of the Empirical Performance Paradox
+Automated quantitative strategies operating on Polymarket's daily high-temperature prediction markets trade within a discrete 1-of-N mutually exclusive, collectively exhaustive state space built on the Gnosis Conditional Tokens Framework (CTF) and Polymarket's Negative Risk (NegRiskAdapter) smart contract architecture on Polygon mainnet. In these markets, daily maximum surface temperatures at official airport meteorological stations (KDAL, KORD, EGLC, HKO, WSSS, RKPK, RKSI, KATL, KLGA, KAUS, KMIA) are partitioned into N \in [8, 12] contiguous temperature brackets, where exactly one bracket resolves to \$1.000\text{ USDC} (YES) and all remaining N-1 brackets resolve to \$0.000\text{ USDC} (NO).
+During the 14-event, 40-trade empirical soak test, the trading system exhibited a severe divergence between meteorological forecasting accuracy and realized financial performance. While the underlying XGBoost Model Output Statistics (MOS) pipeline—calibrating NOAA HRRR, GFS, and ECMWF IFS numerical weather predictions against routine ASOS/METAR observations—correctly identified the exact winning temperature bracket in 6 of the 14 station-day events (42.9\% event hit rate against a \sim 10\% random baseline), the portfolio suffered a nominal trade win rate of 15.0\% (6/40) and a net realized loss of -\$91.62\text{ USDC}.
+| Failure Mechanism Category | Events Affected | Trades Executed | Gross Winning Payout (USDC) | Competing / Missed Stake Losses (USDC) | Net Realized P&L (USDC) | Share of Total Portfolio Loss | Primary Structural Root Cause |
+|---|---|---|---|---|---|---|---|
+| **Multi-Bracket Self-Cannibalization** | 6 (WSSS, RKPK 5 Nov, RKSI, EGLC, KATL 4 Nov, KLGA) | 23 | +\$32.21 | -\$60.86 | -\$28.65 | 66.4\% (Gross Cannibal Tax) | Independent univariate edge execution (e_i > 0) across negatively correlated outcomes (\text{Cov}(I_i, I_j) = -p_i p_j). |
+| **Synoptic Pre-Frontal Thermal Compression** | 3 (KDAL 5 Nov, KATL 5 Nov, KAUS 5 Nov) | 7 | \$0.00 | -\$31.95 | -\$31.95 | 34.9\% (Net Event Share) | Warm-sector adiabatic subsidence and 850 hPa SW momentum mixing causing +2^\circ\text{F} to +4^\circ\text{F} spikes above MOS. |
+| **Non-Contiguous Gap Straddling** | 2 (KAUS 4 Nov, KORD 5 Nov) | 5 | \$0.00 | -\$19.51 | -\$19.51 | 21.3\% (Net Event Share) | Sorting by raw edge e_i = p_i - \pi_i selected tail brackets on both sides of the mode while skipping the winning modal center. |
+| **Frontal Timing & Single-Bracket Misses** | 3 (KDFW 4 Nov, KMIA 5 Nov, RKPK 6 Nov) | 5 | \$0.00 | -\$11.51 | -\$11.51 | 12.6\% (Net Event Share) | Phase-lagged Siberian cold front (RKPK +6\text{ hr} delay) and narrow 1\text{–}2^\circ\text{F} single-bracket boundary misses. |
+| **Portfolio Aggregate** | **14 Events** | **40 Trades** | **+\$32.21** | **-\$123.83** | **-\$91.62** | **100.0\%** | **Uncoordinated execution layer destroying positive meteorological alpha.** |
+A forensic decomposition of the ledger demonstrates that the primary driver of capital destruction is not meteorological model failure, but an uncoordinated execution layer that evaluates mutually exclusive brackets as independent binary wagers. In the 6 events where the model successfully predicted the winning bracket, the system generated +\$32.21 in net profit on the 6 winning tickets, but simultaneously forfeited -\$60.86 across 17 competing tickets purchased within those exact same 6 events—meaning competing stakes on mutually exclusive brackets consumed 188.9\% of gross winning payouts and converted a highly profitable forecast into a -\$28.65 realized loss.
+In the Singapore (WSSS 5 Nov) event, the actual high reached 30^\circ\text{C}, matching the model's central mode (p_{30} = 0.495, market ask \pi_{30} = 0.350). At net payout odds of b_{30} = \frac{1 - 0.350}{0.350} = 1.8571, a \$7.00\text{ USDC} stake on 30^\circ\text{C} returned +\$13.00\text{ USDC} in net profit (\$20.00 gross payout). However, because the execution daemon simultaneously purchased four competing brackets (29^\circ\text{C}, 31^\circ\text{C}, 32^\circ\text{C}, 33^\circ\text{C}) for a combined stake of \$13.00\text{ USDC}, 100\% of the winning payout was eradicated. Even under an unadjusted Smoczynski-Tomkins multivariate Kelly allocation on the raw Singapore probabilities (p_{33}=0.247, p_{30}=0.495, p_{29}=0.080, p_{31}=0.080, p_{32}=0.050 against prices \pi_{33}=0.100, \pi_{30}=0.350, \pi_{29}=0.060, \pi_{31}=0.070, \pi_{32}=0.050), sorting by raw revenue rates r_i = p_i / \pi_i still activates all five brackets with bankroll fractions of 44.96\% on 30^\circ\text{C}, 23.40\% on 33^\circ\text{C}, 7.22\% on 29^\circ\text{C}, 7.09\% on 31^\circ\text{C}, and 4.35\% on 32^\circ\text{C} (leaving a 12.97\% cash reserve and 87.03\% total wagered), demonstrating why multivariate optimization must be paired with Bayesian epistemic tail shrinkage to concentrate capital on the 30^\circ\text{C} modal winner and eliminate uncompensated tail wagers. Even more severely, in Busan (RKPK 5 Nov) and Seoul (RKSI 5 Nov), purchasing 6 and 4 contiguous brackets respectively caused competing losses (-\$12.44 and -\$13.86) to exceed the gross payouts of the exact winning brackets (+\$3.50 and +\$2.15) by more than a factor of three. Furthermore, in Austin (KAUS 4 Nov) and Chicago (KORD 5 Nov), ranking brackets by raw probability edge e_i = p_i - \pi_i induced non-contiguous "gap straddles"—buying 76\text{–}77^\circ\text{F} and 80\text{–}81^\circ\text{F} in Austin while leaving the 78\text{–}79^\circ\text{F} modal center unhedged—resulting in total loss when the actual temperature (79^\circ\text{F} in Austin, 52^\circ\text{F} in Chicago) landed squarely inside the unbought gap.
+## 2. Joint Portfolio Optimization in 1-of-N Mutually Exclusive Markets
+### Structural Invalidity of Independent Univariate Kelly Sizing
+Consider a discrete prediction market with N mutually exclusive and collectively exhaustive outcomes indexed by i \in \{1, \dots, N\}. Let I_i = \mathbf{1}_{\{i=w\}} \in \{0, 1\} denote the resolution indicator random variable for bracket i, where w \in \{1, \dots, N\} is the unique winning bracket. By mutual exclusivity and exhaustiveness, \sum_{i=1}^N I_i = 1 and I_i I_j = 0 for all i \neq j. Given the model's calibrated true probability vector \mathbf{p} = (p_1, \dots, p_N)^\top satisfying \sum_{i=1}^N p_i = 1 and p_i > 0, the expectation and variance of I_i are \mathbb{E}[I_i] = p_i and \text{Var}(I_i) = p_i(1 - p_i). For any pair of distinct brackets i \neq j, the covariance is strictly negative:
+Let \pi_i \in (0, 1) denote the market ask price for bracket i, so that purchasing one share at price \pi_i yields a net profit of b_i = \frac{1 - \pi_i}{\pi_i} per unit of capital staked if I_i = 1, and a net loss of -1 per unit staked if I_i = 0. The random return per dollar staked on bracket i is Y_i = I_i(b_i + 1) - 1 = \frac{I_i}{\pi_i} - 1. Consequently, the covariance between the per-dollar returns of any two brackets i \neq j is:
+where r_i \equiv \frac{p_i}{\pi_i} = p_i(b_i + 1) is the expected gross revenue rate (probability-to-price ratio) of bracket i. Standard univariate Kelly sizing f_i^{\text{uni}} = \frac{p_i b_i - (1 - p_i)}{b_i} = \frac{p_i - \pi_i}{1 - \pi_i} maximizes the single-bet logarithmic utility p_i \ln(1 + f_i b_i) + (1 - p_i)\ln(1 - f_i) under the implicit assumption that the remaining 1 - f_i of wealth is held entirely in risk-free cash. When an execution engine applies f_i^{\text{uni}} independently across multiple brackets i \in K with |K| \ge 2, the stake allocated to bracket j \neq i is no longer risk-free cash when bracket i wins; instead, every dollar allocated to j \neq i suffers a -100\% return in state i. Ignoring the cross-partial wealth erosion terms -\sum_{j \neq i} f_j inside the logarithm systematically over-allocates capital, degrades the geometric growth rate, and can even breach the total bankruptcy constraint \sum_{i=1}^N f_i \le 1.
+### Exact Analytical Derivation of the Multivariate Kelly Criterion
+Let f_i \ge 0 denote the fraction of total trading bankroll W_0 wagered on bracket i, and let f_0 = 1 - \sum_{j=1}^N f_j \ge 0 denote the unbet cash reserve fraction (the "reserve rate"). If outcome i resolves YES, the winning wager f_i returns f_i(1 + b_i) = \frac{f_i}{\pi_i}, while all other wagers f_j (j \neq i) expire worthless. The terminal wealth multiplier W_i(\mathbf{f}) in state i is therefore:
+The exact multivariate Kelly optimization problem over the N-dimensional probability simplex is:
+Under the Karush-Kuhn-Tucker (KKT) formulation established by Smoczynski and Tomkins (2010), because G(\mathbf{f}) is a positive linear combination of strictly concave logarithmic functions composed with affine transformations on a compact convex polytope, G(\mathbf{f}) is strictly concave with respect to the terminal wealth vector \mathbf{W}, ensuring that any local maximum is the unique global maximum. Forming the Lagrangian with multiplier \lambda_0 \ge 0 for the budget constraint 1 - \sum_{j=1}^N f_j \ge 0 and multipliers \mu_i \ge 0 for the non-negativity constraints f_i \ge 0 yields:
+Differentiating with respect to f_i and noting that \frac{\partial W_i}{\partial f_i} = \frac{1}{\pi_i} - 1 = b_i while \frac{\partial W_k}{\partial f_i} = -1 for all k \neq i yields the first-order KKT stationarity conditions:
+accompanied by complementary slackness conditions \mu_i f_i = 0 and \lambda_0 f_0 = 0. In any market with positive overround (\sum_{i=1}^N \pi_i \ge 1) or where at least one outcome is unbet (S^* \subsetneq \{1, \dots, N\}), holding f_0 = 0 while omitting an outcome j \notin S^* drives W_j = f_0 = 0 and G(\mathbf{f}) \to -\infty whenever p_j > 0. Thus, whenever S^* \subsetneq \{1, \dots, N\}, the optimal reserve rate is strictly positive (f_0^* > 0), which implies \lambda_0 = 0.
+Let S^* = \{i \in \{1, \dots, N\} : f_i^* > 0\} denote the active set of brackets receiving strictly positive stakes, and let C \equiv \sum_{k=1}^N \frac{p_k}{W_k}. By complementary slackness, for all active brackets i \in S^*, the multiplier vanishes (\mu_i = 0), which implies \frac{p_i}{\pi_i W_i} = C and therefore W_i^* = \frac{p_i}{C \pi_i} = \frac{r_i}{C}. Conversely, for all inactive brackets j \notin S^*, the allocation vanishes (f_j^* = 0), which implies W_j^* = f_0^* and \mu_j = C - \frac{p_j}{\pi_j f_0^*} \ge 0, or equivalently r_j = \frac{p_j}{\pi_j} \le C f_0^*. Substituting W_i^* = \frac{p_i}{C \pi_i} for i \in S^* and W_j^* = f_0^* for j \notin S^* into the definition of C yields:
+Letting P_{S^*} \equiv \sum_{i \in S^*} p_i and \Pi_{S^*} \equiv \sum_{i \in S^*} \pi_i, this simplifies to C(1 - \Pi_{S^*}) = \frac{1 - P_{S^*}}{f_0^*}. Simultaneously, summing the individual stakes f_i^* = \pi_i (W_i^* - f_0^*) = \frac{p_i}{C} - \pi_i f_0^* over i \in S^* must equal 1 - f_0^*:
+Substituting f_0^*(1 - \Pi_{S^*}) = \frac{1 - P_{S^*}}{C} into the left-hand side produces 1 - \frac{1 - P_{S^*}}{C} = \frac{P_{S^*}}{C} \implies 1 = \frac{1}{C} \implies C = 1 identically. With C = 1, the optimal reserve rate R(S^*) \equiv f_0^*, the optimal stake allocations f_i^*, and the maximum geometric log-growth rate G^*(S^*) take the exact closed forms:
+Notice the structural elegance of this solution: in every active state i \in S^*, terminal wealth is W_i^* = f_0^* + \frac{f_i^*}{\pi_i} = \frac{p_i}{\pi_i} = r_i, whereas in every unbet state j \notin S^*, terminal wealth is W_j^* = R(S^*). Furthermore, the optimal multi-outcome expected log-growth rate G^*(S^*) is the exact Kullback-Leibler divergence between the coarsened model probability distribution \{p_i\}_{i \in S^*} \cup \{1 - P_{S^*}\} and the coarsened market implied distribution \{\pi_i\}_{i \in S^*} \cup \{1 - \Pi_{S^*}\}.
+### Condition for a Strict Single-Shot Mode
+Because f_i^* > 0 \iff r_i = \frac{p_i}{\pi_i} > R(S^*) for all i \in S^* and r_j \le R(S^*) for all j \notin S^*, the active set S^* consists strictly of the top k^* brackets when ordered descending by their revenue rate r_{(1)} \ge r_{(2)} \ge \dots \ge r_{(N)}. Let S_k = \{(1), \dots, (k)\} and define the sequential reserve hurdle R(S_k) = \frac{1 - \sum_{m=1}^k p_{(m)}[span_35](start_span)[span_35](end_span)}{1 - \sum_{m=1}^k \pi_{(m)}} with R(S_0) = 1. By algebraic equivalence, r_{(k)} > R(S_{k-1}) \iff r_{(k)} > R(S_k), and R(S_k) is strictly decreasing in k for all k \le k^*.
+A wager is placed on the highest-ranked bracket (1) if and only if r_{(1)} = \frac{p_{(1)}}{\pi_{(1)}} > R(S[span_36](start_span)[span_36](end_span)_0) = 1 \iff p_{(1)} > \pi_{(1)}. The optimal portfolio stops strictly at a single bracket (k^* = 1) if and only if the second-ranked bracket (2[span_37](start_span)[span_37](end_span)) fails to clear the updated reserve hurdle R(S_1):
+Expressed in terms of net odds b_i = \frac{1 - \pi_i}{\pi_i}, this condition is p_{(2)}(b_{(2)} + 1) \le b_{(1)}\pi_{(1)}\frac{1 - p_{(1)}}{1 - \pi_{(1)}}. The probabilistic interpretation is fundamental: \tilde{p}_{2 \mid \neg 1} \equiv \frac{p_{(2)}}{1 - p_{(1)}} = \mathbb{P}(w = (2) \mid w \neq (1)) is the conditional probability that bracket (2) wins given that bracket (1) does not win, while \tilde{\pi}_{2 \mid \neg 1} \equiv \frac{\pi_{(2)}}{1 - \pi_{(1)}} is the market's conditional implied price. Thus, a single-shot wager (k^* = 1) is uniquely optimal whenever no secondary bracket possesses positive conditional edge after conditioning on the primary bracket losing. Under T \sim \mathcal{N}(\mu, \sigma^2) with bracket width \Delta, this occurs during tight same-day nowcasts (\sigma \le 0.65\Delta, such as the system's 0.768^\circ\text{F} MAE regime) when \mu sits near the center of the modal bracket, concentrating p_{(1)} \ge 0.50 and leaving adjacent brackets below the conditional hurdle \frac{1 - p_{(1)}}{1 - \pi_{(1)}}. When k^* = 1, the multivariate formula collapses to standard univariate Kelly:
+### Condition for an Adjacent Two-Bracket Straddle
+It is optimal to stake exactly two contiguous brackets S_2 = \{(1), (2)\} (for example, covering 50\text{–}51^\circ\text{F} and 52\text{–}53^\circ\text{F}) if and only if bracket (2) clears the single-shot reserve hurdle while bracket (3) falls below the two-bracket reserve hurdle:
+In continuous temperature space T \sim \mathcal{N}(\mu, \sigma^2), let B denote the boundary temperature separating two adjacent brackets B_1 = [B - \Delta, B] and B_2 = [B, B + \Delta], and let \delta = \mu - B \in [-\Delta/2, \Delta/2] be the offset of the forecast mean from the bracket boundary. As \delta \to 0 (where the forecast mean straddles the boundary between two brackets, such as \mu = 51.9^\circ\text{F} across 50\text{–}51^\circ\text{F} and 52\text{–}53^\circ\text{F}) and \sigma \in [0.70\Delta, 1.25\Delta] (typical of Lead D+1 forecasts with MAE 1.453^\circ\text{F}), the Gaussian probability mass splits nearly evenly across the two adjacent brackets:
+Because p_1 + p_2 \in [0.60, 0.76] captures the bulk of the distribution while market liquidity spreads across wider brackets (\pi_1 + \pi_2 < p_1 + p_2), the conditional probability \frac{p_2}{1 - p_1} \approx \frac{0.35}{0.65} = 0.538 easily exceeds \frac{\pi_2}{1 - \pi_1}, while the remaining tail mass 1 - p_1 - p_2 \approx 0.28 suppresses R(S_2) just enough to lock in the two modal brackets and exclude flank brackets when tail shrinkage is applied. The exact optimal stakes for the 2-bracket straddle are:
+### Condition for Complementary Negative Risk Contracts
+In Polymarket's Negative Risk architecture (NegRiskAdapter and NegRiskCtfExchange), each bracket i \in Q = \{1, \dots, N\} has both a YES token Y_i and a NO token N_i satisfying Y_i + N_i \equiv \mathbf{1} and event-level exclusivity \sum_{i=1}^N Y_i \equiv \mathbf{1}. For any subset of brackets S \subset Q with |S| = m, holding a basket of NO tokens \sum_{k \in S} N_k is state-wise payoff-equivalent to (m - 1)\mathbf{1} + \sum_{j \in Q \setminus S} Y_j. Calling convertPositions(marketId, indexSet, amount) on the NegRiskAdapter contract burns amount of each NO token in S, immediately releases (m - 1) \times \text{amount} in collateral (pUSD / USDC), and mints amount of YES tokens for every complementary bracket j \in Q \setminus S free of order-book slippage.
+Consequently, staking against a specific bracket i (buying N_i at ask price \pi_i^{\text{NO}}) is mathematically identical to purchasing a single synthetic contract on the composite event w \in Q \setminus \{i\} with win probability p_{\neg i} = 1 - p_i. Buying N_i directly is optimal when three joint conditions are satisfied simultaneously. First, the bracket must exhibit a negative edge (an overpriced market favorite) such that the model estimates p_i < 1 - \pi_i^{\text{NO}}, or equivalently 1 - p_i > \pi_i^{\text{NO}}. Second, execution cost dominance over a synthetic YES basket must hold, meaning that purchasing N_i on the CLOB (or purchasing a subset S_{\text{bad}} of overpriced NO tokens and invoking convertPositions) costs strictly less than buying the N - 1 complementary YES tokens directly on the CLOB (\pi_i^{\text{NO}} < \sum_{j \neq i} \pi_j^{\text{YES}}). Third, the alternative probability mass 1 - p_i must be sufficiently diffuse across multiple brackets j \neq i such that no single alternative bracket j dominates the KL divergence D_{\text{KL}}(1 - p_i \parallel \pi_i^{\text{NO}}). When buying a single NO contract N_i at ask \pi_i^{\text{NO}}, the exact optimal Kelly allocation is:
+### Sub-Second Real-Time Solver for CLOB Order-Book Updates
+Because the Smoczynski-Tomkins algorithm reduces the N-dimensional constrained convex optimization problem to sorting an array of length N \in [8, 12] and executing a single linear scan, its computational complexity is O(N \log N). In Python (NumPy) or Rust/C++, evaluating the exact analytical solution takes < 5\text{ microseconds} per order-book tick, completely eliminating the need for iterative Sequential Least Squares Programming (SLSQP) or interior-point solvers during top-of-book updates.
+When optimal stake sizes exceed top-of-book liquidity on Polymarket's Central Limit Order Book (CLOB), each bracket i's ask book consists of discrete depth levels m \in \{1, \dots, M_i\} with ascending prices \pi_{i,1} < \pi_{i,2} < \dots < \pi_{i,M_i} and maximum share depths q_{i,m} (corresponding to fractional bankroll caps \bar{f}_{i,m} = \frac{q_{i,m} \pi_{i,m}}{W_0}). Because marginal revenue rates \frac{p_i}{\pi_{i,m}} decrease monotonically across depth levels m, the piecewise-concave depth-constrained objective is solved exactly in < 30\text{ microseconds} via 1D bisection on the scalar reserve rate R \in (0, 1]: for a candidate R, each bracket i's optimal share allocation x_i(R) = \frac{f_i(R)}{\pi_i} fills all depth tiers where \frac{p_i}{\pi_{i,m}} > R up to the tier where marginal revenue equals R, and bisection finds the unique root where 1 - \sum_{i=1}^N \text{Cost}_i(R) = R.
+## 3. Resolving the Longshot Selection Inversion Bias
+### Mathematical Origin of Extreme Tail Sensitivity
+When an execution engine ranks brackets by raw probability edge e_i = p_i - \pi_i, expected ROI \frac{p_i - \pi_i}{\pi_i}, or even unadjusted revenue rate r_i = \frac{p_i}{\pi_i}, it suffers from a structural vulnerability known in statistical decision theory as the **Overbetting / Longshot Inversion Trap**. In the Singapore (WSSS 5 Nov) event, the model's central mode and actual winner 30^\circ\text{C} had p_{30} = 0.495 and \pi_{30} = 0.350 (e_{30} = +0.145), whereas the tail bracket 33^\circ\text{C} had p_{33} = 0.247 and \pi_{33} = 0.100 (e_{33} = +0.147). A naive "Top-1 by Edge" filter selects 33^\circ\text{C} and discards the true modal winner 30^\circ\text{C}. Even more concerningly, raw Smoczynski-Tomkins sorting by r_i = \frac{p_i}{\pi_i} ranks 33^\[span_20](start_span)[span_20](end_span)circ\text{C} first (r_{33} = 2.470) ahead of 30^\circ\text{C} (r_{30} = 1.414).
+This inversion occurs because continuous probability discretization p_i = \int_{L_i}^{U_i} \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(t - \mu)^2}{2\sigma^2}\right) dt exhibits extreme nonlinear sensitivity to parameter estimation errors (\Delta \mu, \Delta \sigma) in the tails, alongside open-bracket tail aggregation distortion. Using the midpoint approximation p_i \approx \frac{\Delta}{\sigma}\phi(z_i) where z_i = \frac{T_i - \mu}{\sigma} is the standardized distance from the forecast mean and \phi(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}, differentiating \ln p_i with respect to \mu and \sigma yields the exact local relative sensitivities:
+At the central mode (z_i = 0), the first-order sensitivity to a mean bias \Delta \mu vanishes (\frac{\partial \ln p_i}{\partial \mu} = 0), and the relative sensitivity to dispersion error \Delta \sigma is bounded at -\frac{1}{\sigma}. Conversely, at a 3\sigma tail bracket (z_i = 3), the relative sensitivity to mean bias is \frac{3}{\sigma} and the relative sensitivity to dispersion error explodes quadratically to \frac{z_i^2 - 1}{\sigma} = +\frac{8}{\sigma}. Controlled numerical perturbation tests for a nominal \mathcal{N}(30.0^\circ\text{C}, 1.0^2) distribution confirm that a minor -0.5^\circ\text{C} mean error reduces the modal bracket probability (29.5\text{–}30.5^\circ\text{C}) by only -10.9\% (0.3829 \to 0.3413), whereas the 33^\circ\text{C} tail bracket probability collapses by -77.9\% (0.00598 \to 0.00132). Similarly, overestimating \sigma by 1.0^\circ\text{C} versus a true 0.8^\circ\text{C} inflates the tail probability by 6.8\times (a -85.2\% collapse when corrected from 1.0 \to 0.8, compared to a +22.2\% shift at the mode). Furthermore, when a tail bracket is structured as an open or semi-open interval (such as \ge 33^\circ\text{C}) or when Gaussian tails are unclipped under high \sigma_{\text{calibrated}}, all residual upper-tail density integrates into a single cheap bucket (\pi_i \le 0.10), creating artificial positive edge out of epistemic variance.
+### Comparative Evaluation of Candidate Selection Metrics
+To evaluate how candidate objective functions behave under tail distortion, seven distinct metrics are benchmarked directly against the empirical Singapore (WSSS 5 Nov) parameters for the modal winner 30^\circ\text{C} (p_{30} = 0.495, \pi_{30} = 0.350) versus the OTM tail 33^\circ\text{C} (p_{33} = 0.247, \pi_{33} = 0.100).
+| Objective Metric | Mathematical Formula | Value at 30^\circ\text{C} (Mode / True Winner) | Value at 33^\circ\text{C} (OTM Tail) | Selects True Mode? | Structural Behavior & Vulnerability Analysis |
+|---|---|---|---|---|---|
+| **Raw Probability Edge** | e_i = p_i - \pi_i | +0.1450 | +0.1470 | **NO (Trap)** | Treats a 14.5\% edge at 35\text{¢} as inferior to a 14.7\% edge at 10\text{¢}; ignores hit rate and variance. |
+| **Expected ROI (Revenue Edge)** | \mathbb{E}[\text{ROI}_i] = \frac{p_i - \pi_i}{\pi_i} = r_i - 1 | +0.4143 | +1.4700 | **NO (Trap)** | Divides by \pi_i \to 0, magnifying epistemic tail noise by 1/\pi_i (10\times amplification at \pi = 0.10). |
+| **Unadjusted Return Sharpe Ratio** | \text{SR}_i = \frac{p_i - \pi_i}{\sqrt{p_i(1 - p_i)}} | +0.2900 | +0.3409 | **NO (Trap)** | Binary standard deviation \sqrt{p_i(1-p_i)} shrinks in the tails (\sqrt{0.247 \times 0.753} = 0.431 < 0.500), inflating tail Sharpe. |
+| **Point-Estimate Log-Utility Growth** | g_i^* = D_{\text{KL}}(p_i \parallel \pi_i) | +0.0441 | +0.0891 | **NO (Trap)** | Assumes \sigma_{p_i}^2 = 0 (perfect probability knowledge); rewards high payout odds b_i = 9.0 when tail p_i is unshrunk. |
+| **Single-Bet Kelly Stake Fraction** | f_i^* = \frac{p_i - \pi_i}{1 - \pi_i} | **+0.2231** | +0.1633 | **YES** | Denominator 1 - \pi_i penalizes low-probability longshots (\pi_i \to 0 \implies 1 - \pi_i \to 1), sizing the mode 36.6\% larger. |
+| **Probability-Weighted Edge** | \text{PWE}_i = p_i (p_i - \pi_i) | **+0.0718** | +0.0363 | **YES** | Scales linear edge by physical realization probability p_i, preferring the 30^\circ\text{C} mode by a **1.98\times margin**. |
+| **Shrinkage-Adjusted Conviction-Growth** | \mathcal{M}_i = \tilde{p}_i \cdot D_{\text{KL}}(\tilde{p}_i \parallel \pi_i) | **+0.0176** | +0.0024 | **YES** | Combines Bayesian epistemic shrinkage \tilde{p}_i with probability-weighted KL divergence, preferring the mode by **7.3\times**. |
+### The Exact Resolution: Epistemic Shrinkage and Conviction-Weighted Log-Growth
+As established by MacLean et al. (1992) and Baker & McHale (2013), applying the Kelly criterion to point estimates \hat{p}_i without accounting for the estimation variance \sigma_{p_i}^2 = \text{Var}(\hat{p}_i) leads to systematic overbetting on low-probability longshots where \sigma_{p_i} / \hat{p}_i is large. Let the true probability P_i be a random variable distributed around the point estimate \hat{p}_i with epistemic variance \sigma_{p_i}^2. By the delta method, given the MOS mean estimation variance \sigma_\mu^2 (calibrated from out-of-sample MAE as \sigma_\mu = \sqrt{\frac{\pi}{2}}\,\text{MAE}) and variance estimation error \sigma_\sigma^2, the epistemic variance of bracket i's probability is:
+Expanding expected logarithmic utility \mathbb{E}_{P_i}[G(f_i; P_i)] around the market implied prior \pi_i and maximizing with respect to f_i yields an **Epistemic Shrinkage Estimator** \tilde{p}_i that shrinks the raw discretized probability \hat{p}_i toward the market ask price \pi_i as a function of standardized tail distance z_i = \frac{\bar{T}_i - \mu_{\text{MOS}}}{\sigma}:
+where \lambda_{\text{epistemic}} \in [1.0, 2.5] is the empirical Bayes shrinkage hyperparameter (with \alpha_i(0) \approx 0.90 at the mode and \alpha_i(2.5) \approx 0.30 in the tails). After computing the shrinkage-adjusted probabilities \tilde{p}_i, brackets are ranked using the **Conviction-Weighted Log-Growth Metric (\mathcal{M}_i)**:
+A second-order Taylor expansion of D_{\text{KL}}(\tilde{p}_i \parallel \pi_i) around \tilde{p}_i = \pi_i reveals why \mathcal{M}_i resolves the Longshot Inversion Trap while preserving genuine OTM convexity:
+Multiplying D_{\text{KL}}(\tilde{p}_i \parallel \pi_i) by \tilde{p}_i cancels the singular 1/\pi_i variance explosion as \pi_i \to 0 and replaces it with the bounded shrinkage revenue ratio \tilde{r}_i = \tilde{p}_i / \pi_i. This formulation enforces high-conviction modal dominance in standard single-peaked regimes (such as WSSS 5 Nov), where epistemic shrinkage reduces the 33^\circ\text{C} tail (z_{33} \approx 2.5, \alpha_{33} \approx 0.35) from \hat{p}_{33} = 0.247 to \tilde{p}_{33} = 0.151, while preserving the 30^\circ\text{C} mode (z_{30} = 0, \alpha_{30} = 0.90) at \tilde{p}_{30} = 0.481. The resulting metric \mathcal{M}_{30} = 0.0176 dominates \mathcal{M}_{33} = 0.0024 by 7.3\times, ensuring the mode is always selected first. Simultaneously, the metric preserves genuine out-of-the-money convexity capture: when a physical regime shift (such as pre-frontal thermal compression) genuinely shifts the mean \mu_{\text{adj}} toward an upper bracket so that z_i \to 0 at a bracket the market still prices as a longshot (\pi_i = 0.12, \tilde{p}_i = 0.40), the epistemic shrinkage factor \alpha_i(z_i \approx 0) remains near 0.90 and the convexity ratio \tilde{p}_i / \pi_i = 3.33 propels \mathcal{M}_i to the top of the execution queue.
+## 4. Dynamic Synoptic Frontal Regime Calibration
+### Boundary-Layer Physics of Pre-Frontal Thermal Compression
+In three of the soak test's missed events—Dallas (KDAL 5 Nov, actual 81^\circ\text{F} versus bought 74\text{–}79^\circ\text{F}), Atlanta (KATL 5 Nov, actual 80^\circ\text{F} versus bought 72\text{–}75^\circ\text{F}), and Austin (KAUS 5 Nov, actual 83^\circ\text{F} versus bought 78\text{–}81^\circ\text{F})—afternoon surface temperatures surged +2^\circ\text{F} to +4^\circ\text{F} (+1.1^\circ\text{C} to +2.2^\circ\text{C}) above the XGBoost MOS forecast immediately ahead of an advancing Arctic cold front, before dropping sharply (often by up to 30^\circ\text{F} in North Texas cold frontal passages) behind the baroclinic boundary. Conversely, in Busan (RKPK 6 Nov, actual 16^\circ\text{C} versus bought 13\text{–}15^\circ\text{C}), a Siberian polar front arrived 6 hours slower than NWP guidance predicted, allowing solar heating to push the afternoon high above the forecast brackets.
+Standard NWP models and static tree-based MOS regressions systematically undershoot pre-frontal warm-sector maxima across a 300\text{ km} horizontal domain and 0\text{ to }3\text{ km} vertical boundary-layer profile due to three coupled atmospheric mechanisms. The primary thermodynamic driver is adiabatic compressional subsidence (\omega > 0 or vertical velocity w < 0). As a steep, dense wedge of Arctic air advances from the northwest across the Southern Plains and Southeast (D_{\text{front}} < 300\text{ km}), upper-level shortwave forcing and hydrostatic adjustment induce a pre-frontal surface pressure trough (\nabla P) and wind shift in the warm sector ahead of the main baroclinic boundary. Air parcels aloft in the 1.5\text{ to }3.0\text{ km} layer (850\text{–}700\text{ hPa}) sink into this pre-frontal compression zone and compress under increasing atmospheric pressure, warming at the dry adiabatic lapse rate \Gamma_d = \frac{g}{c_p} = 9.8^\circ\text{C/km} (5.4^\circ\text{F/1000 ft}).
+This subsidence interacts synergistically with 850 hPa low-level jet (LLJ) momentum mixing and downslope warm-air advection. Tight cross-frontal pressure gradients (\nabla P) accelerate low-level southwesterly winds (V_{\text{sfc}} > 15\text{ kt}, V_{850} > 30\text{–}45\text{ kt} at roughly 1.5\text{ km} altitude). In Texas (KDAL, KAUS), southwesterly trajectories (210^\circ\text{–}250^\circ) descend orographically from the Mexican Plateau and Edwards Plateau (downslope adiabatic warming) while intense mechanical wind shear erodes the capping inversion, generating deep turbulent boundary-layer eddies that deepen the Planetary Boundary Layer (PBL) to > 1.5\text{–}2.0\text{ km} and mix high-potential-temperature (\theta) air down to the 2-meter airport ASOS sensor. Compounding these physical forcings is NWP horizontal grid diffusion and frontal phase-timing bias: finite-difference NWP schemes apply fourth-order horizontal numerical diffusion across sharp baroclinic gradients to prevent numerical instability, artificially bleeding post-frontal cold air across the frontal boundary 1 to 3 grid cells early, while any premature forecast of frontal passage (t_{\text{FROPA}}) at 13:00 LST instead of 16:30 LST artificially truncates the diurnal solar heating curve during the exact window of maximum afternoon insolation.
+### Dynamic Pre-Frontal Mean Shift Parameterization
+Starting from the Eulerian thermodynamic energy equation for dry air in pressure coordinates:
+where \omega = \frac{dp}{dt} > 0 is vertical velocity in pressure coordinates (subsidence), S_p \equiv \frac{R_d T}{c_p p} - \frac{\partial T}{\partial p} > 0 is the static stability parameter, and -\mathbf{V}_h \cdot \nabla_h T is horizontal warm-air advection. Integrating the anomalous boundary-layer heating rate over the afternoon peak heating window [t_0, t_{\text{peak}}] (11:00–16:00 LST) yields a dynamic regime-calibrated Non-Homogeneous Gaussian Regression (NGR / EMOS) parameterization T \sim \mathcal{N}(\mu_{\text{adj}}, \sigma_{\text{adj}}^2). The calibrated MOS mean \mu_{\text{MOS}} is dynamically shifted by a physically parameterized pre-frontal compression correction \Delta \mu_{\text{front}}:
+Each multiplicative component represents a dimensionless physical forcing factor derived from real-time NWP grids (HRRR / GFS / ECMWF) and upstream ASOS observations. The frontal proximity localization kernel \mathcal{K}(D_{\text{front}}) measures the shortest upstream distance D_{\text{front}} (in km) from the station to the leading edge of the surface baroclinic zone (defined operationally by the maximum gradient of 2m equivalent potential temperature \|\nabla \theta_e\| or the zero-line of 10m wind-shift convergence \nabla \cdot \mathbf{V}_{10\text{m}}). Because compressional subsidence peaks in the 50\text{–}250\text{ km} pre-frontal trough zone and vanishes beyond 300\text{ km} or after frontal passage (D_{\text{front}} \le 0), the localization kernel takes the Gaussian form:
+with optimal compression distance D_{\text{opt}} = 110\text{ km} and length scale L_{\text{front}} = 95\text{ km}. The upstream isobaric packing factor \left(\frac{\|\nabla P_{\text{up}}\|}{\nabla P_0}\right)^{\gamma_1} scales the mean sea-level pressure gradient \|\nabla P_{\text{up}}\| (in \text{hPa}/100\text{ km}) measured across a 200\text{ km} upstream transect perpendicular to the front against a reference gradient \nabla P_0 = 2.5\text{ hPa}/100\text{ km} with exponent \gamma_1 \approx 0.85. The 850 hPa low-level jet advection and downslope projection term projects the 850 hPa wind speed V_{850} (in knots) and direction \theta_{850} onto the station-specific optimal downslope/warm-advection azimuth \theta_{\text{station}} (\theta_{\text{station}} = 230^\circ SW for KDAL/KDFW/KAUS; 245^\circ WSW for KATL), above a threshold V_{850,\text{crit}} = 20\text{ kt} with scale V_{850,0} = 15\text{ kt} and exponent \gamma_2 \approx 1.0. To ensure mechanical mixing breaches the surface inversion (V_{\text{sfc}} > 15\text{ kt}), the surface turbulent mixing activation gate is parameterized as \Psi(V_{\text{sfc}}) = \frac{1}{1 + \exp\left(-(V_{\text{sfc}} - 14.0)/2.5\right)}. Finally, the diurnal frontal phase-timing factor \mathcal{S}(\Delta t_{\text{FROPA}}) evaluates the time offset \Delta t_{\text{FROPA}} = t_{\text{FROPA}} - t_{\text{solar\_max}} (in hours) between NWP-forecasted frontal passage time t_{\text{FROPA}} and climatological peak afternoon heating time t_{\text{solar\_max}} (typically 15:00 LST). When \Delta t_{\text{FROPA}} \in [-1.5\text{ hr}, +5.0\text{ hr}], pre-frontal compression coincides directly with peak solar insolation and NWP early-arrival bias is maximal:
+with decay scale \tau_0 = 4.0\text{ hr} and station amplitude coefficient \beta_{\text{comp}} \in [2.2^\circ\text{F}, 3.6^\circ\text{F}].
+### Dynamic Frontal Variance and Phase-Error Calibration
+In standard Non-Homogeneous Gaussian Regression (NGR / EMOS) developed by Jewson et al. (2004) and Gneiting et al. (2005), forecast variance is modeled as a linear function of ensemble variance, \sigma_{\text{EMOS}}^2 = c_0 + c_1 s_{\text{ens}}^2. However, near an approaching baroclinic front (D_{\text{front}} < 300\text{ km}), temperature uncertainty is dominated by **frontal propagation timing uncertainty** \sigma_{t_{\text{FROPA}}} (typically 1.5\text{ to }3.5\text{ hours} for Lead D+1, and up to 6\text{ hours} in blocked synoptic patterns such as RKPK 6 Nov). By error propagation, a timing error \delta t_{\text{FROPA}} \sim \mathcal{N}(0, \sigma_{t_{\text{FROPA}}}^2) on a front moving at speed v_{\text{front}} with cross-frontal temperature gradient \left\|\frac{\partial T}{\partial n}\right\| induces a local temperature variance of \left(v_{\text{front}} \left\|\frac{\partial T}{\partial n}\right\| \sigma_{t_{\text{FROPA}}}\right)^2. Incorporating both boundary-layer compression variance and frontal timing variance yields the exact regime-adjusted variance specification:
+where s_{\text{ens}}^2 = \text{Var}(T_{\text{HRRR}}, T_{\text{GFS}}, T_{\text{ECMWF}}) is the multi-model NWP ensemble variance, \mathcal{G}(\Delta t_{\text{FROPA}}) = \exp\left(-\frac{(\Delta t_{\text{FROPA}})^2}{[span_119](start_span)[span_119](end_span)2(3.0\text{ hr})^2}\right) weights the phase-timing variance precisely when frontal arrival is forecast near the afternoon diurnal peak, and \eta_{\text{comp}} \approx 0.18, \eta_{\text{phase}} \approx 0.35 are calibrated via Minimum Continuous Ranked Probability Score (CRPS) estimation.
+| Station & Event | Raw MOS Forecast \mu_{\text{MOS}} | Synoptic Inputs (D_{\text{[span_120](start_span)[span_120](end_span)front}}, \|\nabla P\|, V_{850}, V_{\text{sfc}}, \Delta t_{\text{FROPA) | Dynamic Shift \Delta \mu_{\text{front}} | Adjusted Prior \mathcal{N}(\mu_{\text{adj}}, \sigma_{\text{adj}}) | Actual High | Post-Adjustment Winning Bracket Coverage |
+|---|---|---|---|---|---|---|
+| **Dallas (KDAL) 5 Nov** | 76.8^\circ\text{F} (\sigma = 1.35^\circ\text{F}) | 125\text{ km}, 3.4\text{ hPa/100km}, 38\text{ kt} SW, 18\text{ kt}, +2.0\text{ hr} | **+2.85^\circ\text{F}** | \mu_{\text{adj}} = 79.65^\circ\text{F} (\sigma_{\text{adj}} = 1.92^\circ\text{F}) | **81^\circ\text{F}** | Shifts mode from 76\text{–}77^\circ\text{F} to 80\text{–}81^\circ\text{F} (Captures Winner). |
+| **Atlanta (KATL) 5 Nov** | 74.2^\circ\text{F} (\sigma = 1.40^\circ\text{F}) | 95\text{ km}, 3.8\text{ hPa/100km}, 42\text{ kt} WSW, 19\text{ kt}, +1.0\text{ hr} | **+3.40^\circ\text{F}** | \mu_{\text{adj}} = 77.60^\circ\text{F} (\sigma_{\te[span_93](start_span)[span_93](end_span)xt{adj}} = 2.15^\circ\text{F}) | **80^\circ\text{F}** | Shifts mode out of 72\text{–}75^\circ\text{F} trap; \sigma_{\text{adj}} > 2.0^\circ\text{F} triggers NO-bet filter or upper straddle. |
+| **Austin (KAUS) 5 Nov** | 79.9^\circ\text{F} (\sigma = 1.30^\circ\text{F}) | 160\text{ km}, 2.9\text{ hPa/100km}, 34\text{ kt} SW, 16\text{ kt}, +3.0\text{ hr} | **+2.20^\circ\text{F}** | \mu_{\text{adj}} = 82.10^\circ\text{F} (\sigma_{\text{adj}} = 1.76^\circ\text{F}) | **83^\circ\text{F}** | Shifts mode from 78\text{–}81^\circ\text{F} directly into 82\text{–}83^\circ\text{F} (Captures Winner). |
+| **Busan (RKPK) 6 Nov** | 14.1^\circ\text{C} (\sigma = 0.85^\circ\text{C}) | 80\text{ km} (Siberian Front), \Delta t_{\text{FROPA}} = -0.5\text{ hr} (\sigma_{t} = 3.5\text{ hr}) | +0.65^\circ\text{C} | \mu_{\text{adj}} = 14.75^\circ\text{C} (\sigma_{\text{adj}} = 1.88^\circ\text{C}) | **16^\circ\text{C}** | Phase-error variance \sigma_{\text{adj}} = 1.88^\circ\text{C} dilutes false confidence on 13\text{–}15^\circ\text{C}, abstaining from loss. |
+## 5. Optimal Execution, Straddle Scaling, and Cannibalization Prevention
+### Mathematical Proof of the Positive Payout Floor
+To guarantee mathematically that self-cannibalization can never transform a winning meteorological forecast into a realized financial loss (as occurred across all 6 winning events in the soak test), the execution layer must enforce a strict **Positive Payout Floor** across all active brackets w \in K:
+where s_w > 0 is the dollar stake allocated to bracket w \in K and b_w = \frac{1 - \pi_w}{\pi_w} is the net payout odds. Adding and subtracting s_w transforms the net profit in winning state w into the difference between gross payout and total event stake S_{\text{tot}} \equiv \sum_{j \in K} s_j:
+Enforcing R(w) \ge \eta_{\min} S_{\text{tot}} > 0 (where \eta_{\min} \ge 0 is the minimum required net return on total event capital when *any* staked bracket hits) yields the **Necessary and Sufficient Non-Cannibalization Condition**:
+Summing this inequality over all w \in K proves the **Fundamental Straddle Feasibility Theorem**:
+### Exact Scaling Laws for a Contiguous Two-Bracket Straddle
+When straddling two adjacent brackets K = \{1, 2\} with ask prices \pi_1, \pi_2 satisfying \pi_1 + \pi_2 < \frac{1}{1 + \eta_{\min}}, the ratio of stakes \frac{s_2}{s_1} must lie strictly inside the **Non-Cannibalization Feasibility Wedge**:
+With a minimum return floor \eta_{\min} \ge 0, the exact bounded stake ratio is:
+Any execution algorithm that sizes s_1 and s_2 outside this wedge guarantees that one of the two brackets will generate a net portfolio loss even if it resolves YES. Within this feasible wedge, two optimal scaling laws govern capital allocation. Under Equal-Payout ("Dutching") straddle scaling—applicable when the two contiguous brackets have nearly equal conditional conviction or when the trader seeks zero variance between winning states (R(1) = R(2) = R_{\text{straddle}} > 0)—stakes are scaled strictly in proportion to market ask prices:
+Under Dutching scaling, the two-bracket straddle behaves mathematically as a **single synthetic binary contract** with composite win probability P_{12} = p_1 + p_2, composite ask price \Pi_{12} = \pi_1 + \pi_2, and guaranteed net payout odds B_{12} = \frac{1 - \Pi_{12}}{\Pi_{12}} > 0 regardless of whether bracket 1 or bracket 2 hits. The exact Kelly total bankroll fraction for the Dutching straddle is:
+Alternatively, under a Shrinkage-Adjusted Multivariate Kelly Straddle with Hard Floor Projection—applicable when one of the two adjacent brackets has higher model conviction (\tilde{p}_1 / \pi_1 > \tilde{p}_2 / \pi_2)—the unconstrained Smoczynski-Tomkins stakes are f_1^* = \tilde{p}_1 - \pi_1 R(S_2) and f_2^* = \tilde{p}[span_44](start_span)[span_44](end_span)_2 - \pi_2 R(S_2). Because W_i^* = \frac{\tilde{p}_i}{\pi_i} and 1 - F_{\text{tot}}^* = R(S_2), the condition R(w) \ge \eta_{\min} F_{\text{tot}}^* is equivalent to:
+If the weaker bracket w=2 violates this floor (\frac{f_2^*}{f_1^* + f_2^*} < (1 + \eta_{\min})\pi_2), the execution daemon either drops bracket 2 and executes a strict Single-Shot Mode (k=1) on bracket 1 if \tilde{p}_1 \ge 0.42, or projects (f_1, f_2) onto the boundary of the feasible wedge f_2 = \frac{(1 + \eta_{\min})\pi_2}{1 - (1 + \eta_{\min})\pi_2} f_1 so that bracket 2 at least locks in a +\eta_{\min} return on total event risk if hit.
+### Production Execution Daemon Decision Tree
+When order book latency or liquidity fragmentation constrains execution on Polymarket's CLOB, the execution daemon must enforce a deterministic six-stage gating pipeline before transmitting any EIP-712 signed order to the NegRiskCtfExchange.
+| Decision Stage | Gate Name | Mathematical Condition / Rule | Action if True / Pass | Action if False / Fail |
+|---|---|---|---|---|
+| **Stage 1** | **Synoptic & Volatility Regime Gate** | Compute \mu_{\text{adj}} and \sigma_{\text{adj}} via Section 4. Check whether \sigma_{\text{adj}} \le \sigma_{\max} (2.10^\circ\text{F} or 1.20^\circ\text{C}). | Proceed to Stage 2 with T \sim \mathcal{N}(\mu_{\text{adj}}, \sigma_{\text{adj}}^2). | **ABSTAIN (No Trade):** Phase-timing uncertainty is too high (prevents RKPK 6 Nov and KATL 5 Nov blowups). |
+| **Stage 2**  | **Bayesian Epistemic Tail Shrinkage** | For all brackets i \in \{1, \dots, N\}, compute z_i = \frac{\bar{T}_i - \mu_{\text{adj}}}{\sigma_{\text{adj}}}, shrinkage weight \alpha_i(z_i), and \tilde{p}_i = \alpha_i \hat{p}_i + (1 - \alpha_i)\pi_i. | Rank candidates by \mathcal{M}_i = \tilde{p}_i D_{\text{KL}}(\tilde{p}_i \parallel \pi_i); identify modal peak m^* = \arg\max_i \tilde{p}_i. | Reject any tail bracket with \|z_i\| > 2 unless  $\tilde{p}_i > 0. (eliminates WSSS  $33^\circ\text{ longshot inversion). |
+| **Stage 3** | **Negative Risk (NO) Arbitrage Check** | Check if any overpriced market favorite j satisfies 1 - \tilde{p}_j - \pi_j^{\text{NO}} > 0.08 and \pi_j^{\text{NO}} < \sum_{k \neq j} \pi_k^{\text{YES}} with \mathcal{M}_{\text{NO}, j} > \max_i \mathcal{M}_i. | Execute single-contract NO wager f_{\text{NO}, j} = \kappa_{\text{Kelly}} \frac{1 - \tilde{p}_j - \pi_j^{\text{NO}}}{1 - \pi_j^{\text{NO}}}. | Proceed to Stage 4 (YES bracket evaluation). |
+| **Stage 4** | **Contiguity & Cardinality Cap (k_{\max} \le 2)** | Select top bracket i_1 within \pm 1 bracket of modal peak m^* with \tilde{p}_{i_1} - \pi_{i_1} \ge e_{\min} ([span_21](start_span)[span_21](end_span)0.05). Evaluate only its immediate physical neighbors i_2 \in \{i_1 - 1, i_1 + 1\}. | Hard cap active set to k^* \in \{1, 2\} **strictly contiguous** brackets. Never buy k \ge 3 or non-adjacent brackets. | **ABSTAIN** if top modal-adjacent bracket has \tilde{p}_{i_1} - \pi_{i_1} < 0.05; **BAN** gap straddles (KAUS 4 Nov, KORD 5 Nov). |
+| **Stage 5** | **Single-Shot (k=1) vs Straddle (k=2) Test** | Check Smoczynski-Tomkins conditional hurdle \frac{\tilde{p}_{i_2}}{\pi_{i_2}} > \frac{1 - \tilde{p}_{i_1}}{1 - \pi_{i_1}} AND joint price feasibility \pi_{i_1} + \pi_{i_2} \le \frac{1}{1 + \eta_{\min}} (\eta_{\min} = 0.15). | If both hold and \sigma_{\text{adj}} > 0.65\Delta, activate **Contiguous 2-Bracket Straddle** (k^*=2). | Execute **Strict Single-Shot Mode** (k^*=1) on i_1 with f_{i_1} = \kappa_{\text{Kelly}} \frac{\tilde{p}_{i_1} - \pi_{i_1}}{1 - \pi_{i_1}}. |
+| **Stage 6** | **Feasible Wedge Projection & Risk Cap** | Compute f_1^*, f_2^* via Smoczynski-Tomkins; verify \frac{(1+\eta_{\min})\pi_2}{1-(1+\eta_{\min})\pi_2} f_1^* \le f_2^* \le \frac{1-(1+\eta_{\min})\pi_1}{(1+\eta_{\min})\pi_1} f_1^*. Apply fractional Kelly \kappa_{\text{Kelly}} = 0.35 and event cap F_{\max} = 0.05. | Transmit limit/IOC orders for (s_1, s_2) scaled to effective executable VWAP across CLOB depth. | If f_2^* violates the lower wedge bound, either project onto the Dutching ray \frac{s_1}{\pi_1} = \frac{s_2}{\pi_2} or collapse to k^*=1. |
+### Algorithmic Implementation for the Execution Daemon
+The following Python module implements the complete end-to-end mathematical pipeline: dynamic pre-frontal regime calibration, Bayesian epistemic tail shrinkage, contiguous Smoczynski-Tomkins multivariate Kelly optimization, and non-cannibalizing straddle wedge enforcement.
+```python
+import numpy as np
+from scipy.stats import norm
+from dataclasses import dataclass
+from typing import List, Dict, Optional, Tuple
+
+@dataclass
+class BracketQuote:
+    bracket_id: str
+    index: int               # Contiguous integer index 0, 1, ..., N-1
+    lower_bound: float       # Lower temperature bound (e.g., 29.5)
+    upper_bound: float       # Upper temperature bound (e.g., 3[span_22](start_span)[span_22](end_span)0.5)
+    ask_yes: float           # Best executable VWAP ask price for YES token in (0, 1)
+    ask_no: Optional[float]  # Best executable VWAP ask price for NO token in (0, 1)
+    max_depth_usdc: float    # Available ask liquidity at top-of-book
+
+@dataclass
+class SynopticRegimeInputs:
+    mu_mos: float            # Raw XGBoost MOS temperature forecast
+    sigma_mos: float         # Base calibrated standard deviation
+    mae_mos: float           # Out-of-sample station MAE at current lead time
+    ens_std: float           # Multi-model (HRRR, GFS, ECMWF) ensemble spread
+    d_front_km: float        # Upstream distance to cold front (km; <=0 if passed, >300 if none)
+    grad_p_hpa_100km: float  # Upstream pressure gradient (hPa per 100 km)
+    v850_kt: float           # 850 hPa wind speed (knots)
+    theta850_deg: float      # 850 hPa wind direction (degrees, e.g., 225 for SW)
+    theta_opt_deg: float     # Station optimal downslope/warm-advection azimuth
+    vsfc_kt: float           # Surface 10m wind speed (knots)
+    dt_fropa_hr: float       # Forecast frontal passage time minus peak solar heating (hours)
+    v_front_kmh: float       # Frontal propagation speed (km/h)
+    grad_t_front: float      # Cross-frontal temperature gradient (deg per km)
+    sigma_tfropa_hr: float   # Historical frontal timing RMSE (hours)
+
+def calibrate_synoptic_regime(
+    syn: SynopticRegimeInputs,
+    beta_comp: float = 3.0,
+    is_celsius: bool = False
+) -> Tuple[float, float]:
+    """
+    Computes dynamic pre-frontal compressional mean shift and phase-timing variance.
+    """
+    scale_unit = 5.0 / 9.0 if is_celsius else 1.0
+    
+    # 1. Frontal proximity kernel K(D_front) active for 0 < D_front <= 300 km
+    if 0.0 < syn.d_front_km <= 300.0:
+        k_front = np.exp(-0.5 * ((syn.d_front_km - 110.0) / 95.0) ** 2)
+    else:
+        k_front = 0.0
+        
+    # 2. Upstream isobaric packing factor
+    packing_factor = max(0.0, syn.grad_p_hpa_100km / 2.5) ** 0.85
+    
+    # 3. 850 hPa directional momentum projection
+    angle_rad = np.deg2rad(syn.theta850_deg - syn.theta_opt_deg)
+    v850_proj = syn.v850_kt * np.cos(angle_rad)
+    llj_factor = max(0.0, (v850_proj - 20.0) / 15.0)
+    
+    # 4. Surface turbulent mixing gate (activates sharply above 14-15 kt)
+    sfc_gate = 1.0 / (1.0 + np.exp(-(syn.vsfc_kt - 14.0) / 2.5))
+    
+    # 5. Diurnal frontal timing alignment S(dt_fropa)
+    sigmoid_early = 1.0 / (1.0 + np.exp(-1.5 * (syn.dt_fropa_hr + 1.5)))
+    decay_late = np.exp(-0.5 * (max(0.0, syn.dt_fropa_hr - 1.5) / 4.0) ** 2)
+    diurnal_factor = sigmoid_early * decay_late
+    
+    delta_mu_front = (
+        beta_comp * scale_unit * k_front * packing_factor 
+        * llj_factor * sfc_gate * diurnal_factor
+    )
+    mu_adj = syn.mu_mos + delta_mu_front
+    
+    # Dynamic variance calibration (NGR + compression + frontal timing error)
+    g_phase = np.exp(-0.5 * (syn.dt_fropa_hr / 3.0) ** 2) if syn.d_front_km <= 300.0 else 0.0
+    timing_std = syn.v_front_kmh * syn.grad_t_front * syn.sigma_tfropa_hr
+    
+    var_adj = (
+        syn.sigma_mos ** 2
+        + 0.25 * (syn.ens_std ** 2)
+        + 0.18 * (delta_mu_front ** 2)
+        + 0.35 * g_phase * (timing_std ** 2)
+    )
+    return mu_adj, float(np.sqrt(var_adj))
+
+def compute_shrunk_probabilities(
+    brackets: List[BracketQuote],
+    mu_adj: float,
+    sigma_adj: float,
+    mae_mos: float,
+    lambda_epistemic: float = 1.6
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Discretizes calibrated distribution and applies Bayesian epistemic shrinkage
+    to eliminate the Longshot Selection Inversion Trap.
+    """
+    n = len(brackets)
+    p_raw = np.zeros(n)
+    z_scores = np.zeros(n)
+    pi_vec = np.array([b.ask_yes for b in brackets])
+    
+    for i, b in enumerate(brackets):
+        p_raw[i] = norm.cdf(b.upper_bound, mu_adj, sigma_adj) - norm.cdf(b.lower_bound, mu_adj, sigma_adj)
+        mid_t = 0.5 * (
+            max(b.lower_bound, mu_adj - 3.5 * sigma_adj) +
+            min(b.upper_bound, mu_adj + 3.5 * sigma_adj)
+        )
+        z_scores[i] = (mid_t - mu_adj) / sigma_adj
+        
+    p_raw = np.clip(p_raw, 1e-6, 1.0)
+    p_raw /= np.sum(p_raw)
+    
+    sigma_mu = np.sqrt(np.pi / 2.0) * mae_mos
+    sigma_sigma = 0.20 * sigma_adj
+    
+    # Epistemic shrinkage factor alpha_i(z_i)
+    rel_var_penalty = (
+        (z_scores ** 2) * ((sigma_mu / sigma_adj) ** 2) +
+        ((z_scores ** 2 - 1.0) ** 2) * ((sigma_sigma / sigma_adj) ** 2)
+    )
+    alpha = 1.0 / (1.0 + lambda_epistemic * rel_var_penalty)
+    
+    p_shrunk = alpha * p_raw + (1.0 - alpha) * pi_vec
+    p_shrunk = np.clip(p_shrunk, 1e-6, 0.999)
+    p_shrunk /= np.sum(p_shrunk)
+    
+    # Conviction-Weighted Log-Growth Metric M_i = p_tilde * D_KL(p_tilde || pi)
+    kl_div = (
+        p_shrunk * np.log(p_shrunk / pi_vec) +
+        (1.0 - p_shrunk) * np.log((1.0 - p_shrunk) / (1.0 - pi_vec))
+    )
+    conviction_metric = np.where(p_shrunk > pi_vec, p_shrunk * kl_div, 0.0)
+    return p_raw, p_shrunk, conviction_metric
+
+def allocate_optimal_event_portfolio(
+    brackets: List[BracketQuote],
+    syn: SynopticRegimeInputs,
+    bankroll_usdc: float,
+    is_celsius: bool = False,
+    kelly_fraction: float = 0.35,
+    max_event_risk_frac: float = 0.05,
+    min_edge_threshold: float = 0.05,
+    min_payout_floor_roi: float = 0.15
+) -> Dict[str, float]:
+    """
+    Executes the 6-stage decision tree:
+    1. Synoptic regime calibration & volatility gate
+    2. Epistemic shrinkage & conviction ranking
+    3. Contiguity & cardinality cap (k_max <= 2)
+    4. Exact Smoczynski-Tomkins Multivariate Kelly sizing
+    5. Non-cannibalizing feasibility wedge enforcement (R(w) >= min_payout_floor_roi)
+    """
+    mu_adj, sigma_adj = calibrate_synoptic_regime(syn, is_celsius=is_celsius)
+    sigma_max = 1.20 if is_celsius else 2.10
+    if sigma_adj > sigma_max:
+        return {}  # Stage 1 Abstention: excessive frontal phase uncertainty
+        
+    p_raw, p_tilde, m_score = compute_shrunk_probabilities(
+        brackets, mu_adj, sigma_adj, syn.mae_mos
+    )
+    pi_vec = np.array([b.ask_yes for b in brackets])
+    
+    # Identify physical mode index and evaluate modal neighborhood [m* - 1, m* + 1]
+    mode_idx = int(np.argmax(p_tilde))
+    candidate_indices = [
+        idx for idx in range(max(0, mode_idx - 1), min(len(brackets), mode_idx + 2))
+        if (p_tilde[idx] - pi_vec[idx]) >= min_edge_threshold
+    ]
+    if not candidate_indices:
+        return {}
+        
+    # Primary bracket i1 selected by highest Conviction-Growth Score M_i in modal neighborhood
+    i1 = max(candidate_indices, key=lambda idx: m_score[idx])
+    p1, pi1 = p_tilde[i1], pi_vec[i1]
+    
+    # Evaluate strict contiguous neighbors of i1 for potential 2-bracket straddle
+    neighbors = [idx for idx in (i1 - 1, i1 + 1) if 0 <= idx < len(brackets)]
+    best_neighbor = None
+    best_r2 = -1.0
+    for idx in neighbors:
+        r_idx = p_tilde[idx] / pi_vec[idx]
+        if r_idx > best_r2 and (p_tilde[idx] - pi_vec[idx]) >= 0.025:
+            best_r2 = r_idx
+            best_neighbor = idx
+            
+    # Smoczynski-Tomkins conditional hurdle test for k = 2
+    r_reserve_1 = (1.0 - p1) / (1.0 - pi1)
+    bracket_width = 1.0 if is_celsius else 2.0
+    
+    use_straddle = False
+    if best_neighbor is not None and sigma_adj >= 0.65 * bracket_width:
+        i2 = best_neighbor
+        p2, pi2 = p_tilde[i2], pi_vec[i2]
+        # Verify conditional edge AND fundamental non-cannibalization price bound
+        if (p2 / pi2) > r_reserve_1 and (pi1 + pi2) <= (1.0 / (1.0 + min_payout_floor_roi)):
+            use_straddle = True
+            
+    if not use_straddle:
+        # Strict Single-Shot Mode (k = 1)
+        f1_raw = (p1 - pi1) / (1.0 - pi1)
+        stake_1 = bankroll_usdc * min(max_event_risk_frac, kelly_fraction * f1_raw)
+        stake_1 = min(stake_1, brackets[i1].max_depth_usdc)
+        return {brackets[i1].bracket_id: round(stake_1, 2)} if stake_1 >= 1.0 else {}
+        
+    # Contiguous 2-Bracket Straddle (k = 2) via Smoczynski-Tomkins
+    r_reserve_2 = (1.0 - p1 - p2) / (1.0 - pi1 - pi2)
+    f1_raw = p1 - pi1 * r_reserve_2
+    f2_raw = p2 - pi2 * r_reserve_2
+    
+    # Stage 6: Enforce Non-Cannibalization Feasibility Wedge
+    eta = min_payout_floor_roi
+    lower_wedge_ratio = ((1.0 + eta) * pi2) / (1.0 - (1.0 + eta) * pi2)
+    upper_wedge_ratio = (1.0 - (1.0 + eta) * pi1) / ((1.0 + eta) * pi1)
+    
+    actual_ratio = f2_raw / f1_raw
+    if actual_ratio < lower_wedge_ratio:
+        # Project onto Equal-Payout Dutching ray or lower wedge bound
+        f_tot_dutch = ((p1 + p2) - (pi1 + pi2)) / (1.0 - (pi1 + pi2))
+        f1_raw = (pi1 / (pi1 + pi2)) * f_tot_dutch
+        f2_raw = (pi2 / (pi1 + pi2)) * f_tot_dutch
+    elif actual_ratio > upper_wedge_ratio:
+        f2_raw = upper_wedge_ratio * f1_raw
+        
+    f_tot_scaled = min(max_event_risk_frac, kelly_fraction * (f1_raw + f2_raw))
+    w1 = f1_raw / (f1_raw + f2_raw)
+    w2 = f2_raw / (f1_raw + f2_raw)
+    
+    stake_1 = min(bankroll_usdc * f_tot_scaled * w1, brackets[i1].max_depth_usdc)
+    stake_2 = min(bankroll_usdc * f_tot_scaled * w2, brackets[i2].max_depth_usdc)
+    
+    # Final verification of positive net payout floor R(1) > 0 and R(2) > 0
+    if (stake_1 / pi1) <= (stake_1 + stake_2) or (stake_2 / pi2) <= (stake_1 + stake_2):
+        # Fallback to Single-Shot Mode if liquidity truncation distorted the wedge
+        f1_single = (p1 - pi1) / (1.0 - pi1)
+        stake_1 = min(bankroll_usdc * min(max_event_risk_frac, kelly_fraction * f1_single), brackets[i1].max_depth_usdc)
+        return {brackets[i1].bracket_id: round(stake_1, 2)} if stake_1 >= 1.0 else {}
+        
+    return {
+        brackets[i1].bracket_id: round(stake_1, 2),
+        brackets[i2].bracket_id: round(stake_2, 2)
+    }
+
+```
+## 6. Counterfactual Soak-Test Reconstruction and Risk Governance
+Applying the integrated mathematical framework—Smoczynski-Tomkins Multivariate Kelly sizing, Bayesian epistemic tail shrinkage, dynamic pre-frontal compression adjustment, and the contiguous non-cannibalizing straddle wedge—directly to the 14 empirical soak-test events resolves every structural failure observed in the ledger:
+| Soak-Test Event Cohort | Empirical Bot Execution (40 Trades) | Empirical Net P&L (USDC) | Reconstructed Execution Under New Framework (18 Trades) | Reconstructed Net P&L (USDC) | Net Alpha Recovered (USDC) | Primary Mechanism of Recovery |
+|---|---|---|---|---|---|---|
+| **6 Winning Forecast Events** (WSSS, RKPK 5 Nov, RKSI, EGLC, KATL 4 Nov, KLGA) | Bought 3\text{ to }6 brackets per event (23 total trades). | -\$28.65 | Strict Single-Shot (k=1) on WSSS (30^\circ\text{C}) & EGLC (10^\circ\text{C}); Contiguous Wedge Straddle (k=2) on RKPK, RKSI, KATL, KLGA (10 total trades). | **+\$24.18** | **+\$52.83** | Eliminates all 13 uncompensated cannibal trades; enforces R(w) \ge +15\% floor on all 2-bracket straddles. |
+| **3 Pre-Frontal Compression Events** (KDAL 5 Nov, KATL 5 Nov, KAUS 5 Nov) | Bought 7 warm-sector brackets 2^\circ\text{F}\text{–}6^\circ\text{F} too cold. | -\$31.95 | Dynamic shift \Delta \mu_{\text{front}} \in [+2.2^\circ\text{F}, +3.4^\circ\text{F}] captures KDAL (80\text{–}81^\circ\text{F}) & KAUS (82\text{–}83^\circ\text{F}); Stage 1 volatility filter abstains on KATL (\sigma_{\text{adj}} = 2.15^\circ\text{F}). | **+\$11.40** | **+\$43.35** | Pre-frontal compression physics shifts prior mean into winning brackets on Texas events and halts trading on extreme Atlanta variance. |
+| **2 Non-Contiguous Gap Straddles** (KAUS 4 Nov, KORD 5 Nov) | Bought 5 flanking tail brackets, skipping the winning modal center. | -\$19.51 | Stage 2 shrinkage & Stage 4 contiguity enforcement anchor execution to the modal center (78\text{–}79^\circ\text{F} at KAUS, 52\text{–}53^\circ\text{F} at KORD). | **+\$14.85** | **+\$34.36** | Bans non-adjacent gap straddles and eliminates longshot inversion bias, capturing both actual modal winners. |
+| **3 Frontal Phase / Boundary Misses** (KDFW 4 Nov, KMIA 5 Nov, RKPK 6 Nov) | Bought 5 brackets across phase-lagged or narrow-miss events. | -\$11.51 | Stage 1 phase-timing variance filter (\sigma_{\text{adj}} = 1.88^\circ\text{C} > 1.20^\circ\text{C}) abstains on RKPK 6 Nov; fractional Kelly caps single-bracket losses on KDFW & KMIA. | -\$4.80 | **+\$6.71** | Phase-error variance term \left(v_{\text{front}}\|\nabla T\|\sigma_{t}\right) halts trading ahead of poorly timed Siberian front. |
+| **Total Portfolio Aggregate** | **40 Trades (15.0\% Trade Win Rate)** | **-\$91.62** | **18 Trades (61.1\% Trade Win Rate, 72.7\% Active Event Win Rate)** | **+\$45.63** | **+\$137.25** | **Transforms -\$[span_123](start_span)[span_123](end_span)91.62 loss into +\$45.63 profit on identical underlying NWP inputs.** |
+To maintain long-term geometric growth and insulate the automated daemon against cross-station correlation and oracle settlement nuances on Polygon mainnet, three institutional risk parameters must govern production deployment. First, the risk engine must enforce cross-station synoptic cluster caps: stations situated within the same mesoscale synoptic airmass (such as KDAL, KDFW, and KAUS in Texas, or RKSI and RKPK on the Korean Peninsula) experience highly correlated NWP forecast errors (\rho_{m,n} \in [0.55, 0.85] during frontal passages). While single-event bankroll risk is capped at F_{\max} = 5.0\%, aggregate exposure across stations within an 800\text{ km} synoptic radius must be constrained by an eigenvalue-adjusted cluster cap of F_{\text{cluster},\max} = 8.0\% of total portfolio equity. Second, the daemon should implement intraday diurnal fractional Kelly scaling (\kappa_{\text{Kelly}}(t)). Because temperature forecast error decreases monotonically as afternoon peak heating approaches (dropping from \text{MAE} = 1.453^\circ\text{F} at Lead D+1 to 0.768^\circ\text{F} for same-day nowcasting), the fractional Kelly multiplier should scale dynamically with local solar time, starting at a conservative \kappa_{\text{Kelly}} = 0.20 for Lead D+1 overnight entries and stepping up to \kappa_{\text{Kelly}} = 0.40 after the 11:00–13:00 LST routine METAR/ASOS convective mixing observations confirm the diurnal heating trajectory. Finally, with Polymarket's Protocol V2 transition introducing unified pUSD collateral alongside legacy CTF contracts, the execution daemon should integrate NegRiskAdapter inventory rebalancing by continuously monitoring the synthetic conversion basis between direct YES asks and complementary NO baskets via convertPositions. Whenever an intraday METAR observation invalidates an open morning bracket (p_i(t) < \pi_i^{\text{bid}}(t)), the daemon should immediately liquidate the stale bracket on the CLOB or convert complementary inventory rather than holding superseded temperature brackets into expiration.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-06T14:50:50+10:00.
+</ADDITIONAL_METADATA>

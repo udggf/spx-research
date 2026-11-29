@@ -1,0 +1,67 @@
+v2 STRUCTURAL MULTI-DAY SLEEVES ON SPY - SCORECARD (PREREG_2026-11-22_v2-structural-swing.md; 2024-25 NOT read)
+
+look-ahead check (cut 2020-12-31, entries / positions <= 2020-12-23): differing items 0 -> PASS
+trial ledger: 29 v2 trials; DSR thresholds SR0 per day: v2 N=29 0.0675 | strict N=29+v1 0.1540
+
+excess = vs that year's average for the same window; t = trade-level (continuous sleeves: days in the market); SEEN = already tested on 2016-23
+
+T1   macro days CPI/NFP/FOMC      [SEEN] n 63/123 | excess +6.9 bp (t +0.56) / +4.3 bp (t +0.34) | conf yrs+ 3/4 holm n | monkey 72% | MC P(<0) 0.140 -> FAIL
+            [rep] conf SR/day +0.024 PSR 0.78 DSR 0.08 (strict 0.00) | HHI+ 0.013 HHI- 0.020 | conf w/o 2 best days +332 bp | cost speed 0.009 | P[fail] 0.84 (p* 0.56) | E_R +0.107, x opp +0.0099
+T2   FOMC t-2 close -> 14:00      [SEEN] n 16/31 | excess +17.6 bp (t +0.97) / +41.9 bp (t +1.75) | conf yrs+ 3/4 holm n | monkey 93% | MC P(<0) 0.000 -> FAIL
+            [rep] conf SR/day +0.066 PSR 1.00 DSR 0.47 (strict 0.00) | HHI+ 0.045 HHI- 0.048 | conf w/o 2 best days +810 bp | cost speed 0.005 | P[fail] 0.10 (p* 0.54) | E_R +0.251, x opp +0.0059
+T3   turn of the month            [SEEN] n 48/47 | excess -4.3 bp (t -0.18) / +24.5 bp (t +0.76) | conf yrs+ 3/4 holm n | monkey 68% | MC P(<0) 0.049 -> FAIL
+            [rep] conf SR/day +0.046 PSR 0.94 DSR 0.24 (strict 0.00) | HHI+ 0.020 HHI- 0.037 | conf w/o 2 best days +1278 bp | cost speed 0.005 | P[fail] 0.56 (p* 0.59) | E_R +0.215, x opp +0.0101
+T4   RSI2<5 >SMA200, exit >SMA5   [SEEN] n 16/19 | excess +8.6 bp (t +0.25) / +24.2 bp (t +0.57) | conf yrs+ 1/4 holm n | monkey 69% | MC P(<0) 0.076 -> FAIL
+            [rep] conf SR/day +0.038 PSR 0.87 DSR 0.18 (strict 0.00) | HHI+ 0.022 HHI- 0.179 | conf w/o 2 best days +395 bp | cost speed 0.003 | P[fail] 0.58 (p* 0.72) | E_R +0.469, x opp +0.0082
+T5   cum RSI2<35, exit >SMA5             n 33/34 | excess +7.8 bp (t +0.36) / +26.9 bp (t +0.87) | conf yrs+ 1/4 holm n | monkey 78% | MC P(<0) 0.029 -> FAIL
+            [rep] conf SR/day +0.054 PSR 0.95 DSR 0.34 (strict 0.00) | HHI+ 0.013 HHI- 0.079 | conf w/o 2 best days +1195 bp | cost speed 0.005 | P[fail] 0.42 (p* 0.69) | E_R +0.426, x opp +0.0142
+T6   Double 7's                   [SEEN] n 42/31 | excess +19.3 bp (t +0.67) / -10.0 bp (t -0.21) | conf yrs+ 1/4 holm n | monkey 58% | MC P(<0) 0.020 -> FAIL
+            [rep] conf SR/day +0.034 PSR 0.84 DSR 0.15 (strict 0.00) | HHI+ 0.012 HHI- 0.048 | conf w/o 2 best days +757 bp | cost speed 0.004 | P[fail] 0.72 (p* 0.76) | E_R +0.592, x opp +0.0215
+T7   buy-on-gap k0.5 -> close     [SEEN] n 7/14 | excess -0.3 bp (t -0.01) / -41.2 bp (t -1.37) | conf yrs+ 0/4 holm n | monkey 9% | MC P(<0) 0.894 -> FAIL
+            [rep] conf SR/day -0.041 PSR 0.03 DSR 0.00 (strict 0.00) | HHI+ 0.149 HHI- 0.119 | conf w/o 2 best days -762 bp | cost speed 0.008 | P[fail] 1.00 (p* 0.87) | E_R -0.118, x opp -0.0012
+T8   buy-on-gap k1.0 -> close     [SEEN] n 1/0 | excess nan bp (t +nan) / nan bp (t +nan) | conf yrs+ 0/4 holm n | monkey 35% | MC P(<0) 0.618 -> FAIL
+            [rep] conf SR/day +0.000 PSR nan DSR nan (strict nan) | HHI+ nan HHI- nan | conf w/o 2 best days +0 bp | cost speed 0.010 | P[fail] nan (p* nan) | E_R -0.280, x opp -0.0001
+T9   buy-on-gap k0.5 -> >SMA5     [SEEN] n 6/14 | excess -34.7 bp (t -0.31) / +45.7 bp (t +2.10) | conf yrs+ 3/4 holm n | monkey 66% | MC P(<0) 0.193 -> FAIL
+            [rep] conf SR/day +0.066 PSR 1.00 DSR 0.47 (strict 0.00) | HHI+ 0.032 HHI- 0.073 | conf w/o 2 best days +429 bp | cost speed 0.005 | P[fail] 0.17 (p* 0.70) | E_R +0.254, x opp +0.0025
+T10  buy-on-gap k1.0 -> >SMA5     [SEEN] n 1/0 | excess nan bp (t +nan) / nan bp (t +nan) | conf yrs+ 0/4 holm n | monkey 4% | MC P(<0) 0.636 -> FAIL
+            [rep] conf SR/day +0.000 PSR nan DSR nan (strict nan) | HHI+ nan HHI- nan | conf w/o 2 best days +0 bp | cost speed 0.000 | P[fail] nan (p* nan) | E_R -7.277, x opp -0.0036
+T11  gap-up breakout VIX<=35      [SEEN] n 226/199 | excess +4.2 bp (t +1.26) / -6.9 bp (t -1.16) | conf yrs+ 1/4 holm n | monkey 45% | MC P(<0) 0.356 -> FAIL
+            [rep] conf SR/day -0.026 PSR 0.20 DSR 0.00 (strict 0.00) | HHI+ 0.006 HHI- 0.009 | conf w/o 2 best days -1416 bp | cost speed 0.062 | P[fail] 1.00 (p* 0.63) | E_R +0.013, x opp +0.0028
+T12  late-day fade overnight             n 110/128 | excess +2.7 bp (t +0.44) / +33.6 bp (t +2.33) | conf yrs+ 2/4 holm n | monkey 100% | MC P(<0) 0.006 -> FAIL
+            [rep] conf SR/day +0.071 PSR 1.00 DSR 0.56 (strict 0.00) | HHI+ 0.031 HHI- 0.025 | conf w/o 2 best days +2449 bp | cost speed 0.014 | P[fail] 0.01 (p* 0.44) | E_R +0.063, x opp +0.0075
+T13  OpEx week long               [SEEN] n 48/48 | excess +9.7 bp (t +0.44) / -51.2 bp (t -1.61) | conf yrs+ 1/4 holm n | monkey 18% | MC P(<0) 0.427 -> FAIL
+            [rep] conf SR/day -0.026 PSR 0.21 DSR 0.00 (strict 0.00) | HHI+ 0.031 HHI- 0.026 | conf w/o 2 best days -2267 bp | cost speed 0.005 | P[fail] 1.00 (p* 0.57) | E_R +0.128, x opp +0.0061
+T14  post-OpEx short Mon-Tue             n 48/48 | excess +7.4 bp (t +0.51) / -30.8 bp (t -1.35) | conf yrs+ 1/4 holm n | monkey 22% | MC P(<0) 0.924 -> FAIL
+            [rep] conf SR/day -0.054 PSR 0.03 DSR 0.00 (strict 0.00) | HHI+ 0.046 HHI- 0.030 | conf w/o 2 best days -2546 bp | cost speed 0.013 | P[fail] 1.00 (p* 0.64) | E_R -0.151, x opp -0.0072
+T15  Giot VIX90 5d                [SEEN] n 25/26 | excess +4.4 bp (t +0.09) / -2.5 bp (t -0.02) | conf yrs+ 1/4 holm n | monkey 53% | MC P(<0) 0.428 -> FAIL
+            [rep] conf SR/day +0.004 PSR 0.55 DSR 0.02 (strict 0.00) | HHI+ 0.094 HHI- 0.065 | conf w/o 2 best days -2057 bp | cost speed 0.002 | P[fail] 0.97 (p* 0.73) | E_R -0.072, x opp -0.0018
+T16  Giot VIX90 20d               [SEEN] n 9/10 | excess +44.5 bp (t +0.46) / +197.8 bp (t +0.45) | conf yrs+ 3/4 holm n | monkey 83% | MC P(<0) 0.213 -> FAIL
+            [rep] conf SR/day +0.019 PSR 0.71 DSR 0.08 (strict 0.00) | HHI+ 0.104 HHI- 0.492 | conf w/o 2 best days -819 bp | cost speed 0.000 | P[fail] 0.63 (p* 0.89) | E_R +0.044, x opp +0.0004
+T17  EWMAC daily continuous              n 1005/1006 | excess -3.3 bp (t -1.19) / -5.9 bp (t -1.81) | conf yrs+ 0/4 holm n | monkey 8% | MC P(<0) 0.055 -> FAIL
+            [rep] conf SR/day +0.026 PSR 0.79 DSR 0.10 (strict 0.00) | HHI+ 0.002 HHI- 0.004 | conf w/o 2 best days +1976 bp | cost speed 0.001
+T18  IVTS < 0.92 long                    n 717/670 | excess -0.4 bp (t -0.20) / -3.3 bp (t -0.93) | conf yrs+ 2/4 holm n | monkey 31% | MC P(<0) 0.008 -> FAIL
+            [rep] conf SR/day +0.034 PSR 0.85 DSR 0.14 (strict 0.00) | HHI+ 0.002 HHI- 0.003 | conf w/o 2 best days +1940 bp | cost speed 0.003
+T19  T1 + IVTS<=1                 [SEEN] n 54/119 | excess +7.3 bp (t +0.68) / +9.1 bp (t +0.75) | conf yrs+ 3/4 holm n | monkey 82% | MC P(<0) 0.070 -> FAIL
+            [rep] conf SR/day +0.038 PSR 0.89 DSR 0.17 (strict 0.00) | HHI+ 0.013 HHI- 0.019 | conf w/o 2 best days +866 bp | cost speed 0.009 | P[fail] 0.61 (p* 0.54) | E_R +0.125, x opp +0.0108
+T20  T3 + IVTS<=1                 [SEEN] n 45/43 | excess -16.9 bp (t -0.68) / +9.9 bp (t +0.36) | conf yrs+ 2/4 holm n | monkey 42% | MC P(<0) 0.155 -> FAIL
+            [rep] conf SR/day +0.037 PSR 0.89 DSR 0.16 (strict 0.00) | HHI+ 0.022 HHI- 0.032 | conf w/o 2 best days +575 bp | cost speed 0.005 | P[fail] 0.68 (p* 0.60) | E_R +0.135, x opp +0.0059
+T21  T4 + IVTS<=1                 [SEEN] n 13/16 | excess +33.1 bp (t +1.13) / +35.3 bp (t +0.97) | conf yrs+ 2/4 holm n | monkey 85% | MC P(<0) 0.011 -> FAIL
+            [rep] conf SR/day +0.049 PSR 0.94 DSR 0.28 (strict 0.00) | HHI+ 0.027 HHI- 0.250 | conf w/o 2 best days +454 bp | cost speed 0.004 | P[fail] 0.38 (p* 0.68) | E_R +0.665, x opp +0.0096
+T22  T6 + IVTS<=1                 [SEEN] n 39/28 | excess +13.8 bp (t +0.53) / -36.9 bp (t -0.74) | conf yrs+ 1/4 holm n | monkey 39% | MC P(<0) 0.070 -> FAIL
+            [rep] conf SR/day +0.015 PSR 0.67 DSR 0.05 (strict 0.00) | HHI+ 0.012 HHI- 0.048 | conf w/o 2 best days +4 bp | cost speed 0.004 | P[fail] 0.92 (p* 0.79) | E_R +0.488, x opp +0.0162
+T23  T15 + IVTS<=1                [SEEN] n 12/12 | excess -32.8 bp (t -0.47) / +13.4 bp (t +0.15) | conf yrs+ 1/4 holm n | monkey 44% | MC P(<0) 0.576 -> FAIL
+            [rep] conf SR/day +0.004 PSR 0.56 DSR 0.02 (strict 0.00) | HHI+ 0.165 HHI- 0.086 | conf w/o 2 best days -888 bp | cost speed 0.002 | P[fail] 0.93 (p* 0.79) | E_R -0.114, x opp -0.0014
+T24  VIX<35 & < EWMA long                n 642/621 | excess -0.2 bp (t -0.10) / -1.2 bp (t -0.30) | conf yrs+ 2/4 holm n | monkey 47% | MC P(<0) 0.012 -> FAIL
+            [rep] conf SR/day +0.037 PSR 0.87 DSR 0.17 (strict 0.00) | HHI+ 0.002 HHI- 0.004 | conf w/o 2 best days +2101 bp | cost speed 0.005
+
+SLEEVES PASSING ALL GATES: 0 []
+
+STAGE 2 (trained on 699 canonical 2016-19 trades of T1-T16; avg uniqueness 0.42; FFD d* 0.2)
+  purged-MDA (neg log loss, design): cs +0.0048, ffd +0.0040, sleeve +0.0019, side +0.0018, entropy +0.0017, yz20 +0.0017, vix +0.0011, r5 +0.0011, atr_ratio +0.0010, amihud +0.0008, roll +0.0006, vix_chg +0.0003, r20 -0.0002, vpin -0.0002, vix_pct -0.0005, ivts -0.0006, adf60 -0.0016
+  kept inputs (MDA > 0): ['vix', 'vix_chg', 'yz20', 'atr_ratio', 'ffd', 'cs', 'roll', 'amihud', 'entropy', 'r5', 'sleeve', 'side']
+  T25 bagged trees: confirm keeps 710/772 trades, excess +5243 bp vs raw +5009 bp | paired p 0.387 | w/o 2 best days +1695 bp | beats 65% of random filters -> FAIL
+  T26 L2 logit: confirm keeps 598/772 trades, excess +8592 bp vs raw +5009 bp | paired p 0.170 | w/o 2 best days +5045 bp | beats 95% of random filters -> FAIL
+
+PORTFOLIO (T27-T29): not applicable - fewer than 2 passing sleeves
+
+LOCKBOX 2024-25: CLOSED (opens only on the owner's explicit approval). Massive holdout: sealed.

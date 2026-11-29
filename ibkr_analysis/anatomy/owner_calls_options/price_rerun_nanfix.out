@@ -1,0 +1,18 @@
+priced calls: 74 of 98 | SPY 49 SPX 25
+entry spread (% of mid): median 1.6
+ALL                                n  74 | win  35% | mean   +2.2% (mid   +4.8%) | median   -9.0% | $     +713 | SPY move right  59%
+without the 2 best                 n  72 | win  33% | mean   -3.4% (mid   -1.1%) | median  -10.0% | $     -845 | SPY move right  58%
+before 4h/D (m000-m068)            n  38 | win  24% | mean   -7.1% (mid   -4.9%) | median  -10.0% | $    -1016 | SPY move right  50%
+with 4h/D (m069-m119)              n  36 | win  47% | mean  +12.1% (mid  +15.0%) | median   -5.6% | $    +1729 | SPY move right  69%
+buys                               n  44 | win  32% | mean   -0.1% (mid   +2.3%) | median  -11.1% | $     -254 | SPY move right  57%
+sells                              n  30 | win  40% | mean   +5.7% (mid   +8.5%) | median   -5.9% | $     +967 | SPY move right  63%
+holding 5 min                      n  28 | win  18% | mean   -8.0% (mid   -5.7%) | median  -13.3% | $     -859 | SPY move right  43%
+holding 15 min                     n   8 | win  25% | mean   -2.3% (mid   -0.2%) | median   -3.7% | $     +388 | SPY move right  75%
+holding 30 min                     n   4 | win  50% | mean   +6.7% (mid   +9.0%) | median   -2.6% | $      -46 | SPY move right  75%
+holding 60 min                     n  34 | win  50% | mean  +11.2% (mid  +14.0%) | median   +0.7% | $    +1230 | SPY move right  68%
+SPY options (2018-2023)            n  49 | win  35% | mean   -0.5% (mid   +2.2%) | median  -10.1% | $     +243 | SPY move right  55%
+SPX options (2024-2025)            n  25 | win  36% | mean   +7.6% (mid   +9.8%) | median   -5.1% | $     +470 | SPY move right  68%
+
+placebo (random Buy / Sell, same moments, 10,000 runs): mean -4.0%, 95th pct +4.3%; share >= his mean 0.113
+always buy calls: -4.5 % | always buy puts: -3.5 %
+PASS (prereg): False

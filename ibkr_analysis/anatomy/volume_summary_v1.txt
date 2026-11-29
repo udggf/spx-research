@@ -1,0 +1,27 @@
+STEP 3a - VOLUME BASELINE (SPY 2022-2023; first 20 days have no baseline)
+
+1m     2022: low (<= 0.7x) 40.3% | normal 45.0% | high (>= 1.5x) 10.6% | ultra-high (>= 2.5x)  4.1% | surge (+2 SD)  6.6% | median RVOL 0.80
+1m     2023: low (<= 0.7x) 39.3% | normal 45.1% | high (>= 1.5x) 10.9% | ultra-high (>= 2.5x)  4.8% | surge (+2 SD)  7.2% | median RVOL 0.81
+15m    2022: low (<= 0.7x) 25.9% | normal 63.8% | high (>= 1.5x)  9.1% | ultra-high (>= 2.5x)  1.2% | surge (+2 SD)  6.2% | median RVOL 0.88
+15m    2023: low (<= 0.7x) 23.0% | normal 66.3% | high (>= 1.5x)  9.2% | ultra-high (>= 2.5x)  1.4% | surge (+2 SD)  6.7% | median RVOL 0.91
+1h     2022: low (<= 0.7x) 22.2% | normal 69.3% | high (>= 1.5x)  7.5% | ultra-high (>= 2.5x)  1.0% | surge (+2 SD)  6.5% | median RVOL 0.90
+1h     2023: low (<= 0.7x) 16.2% | normal 75.2% | high (>= 1.5x)  7.9% | ultra-high (>= 2.5x)  0.6% | surge (+2 SD)  7.0% | median RVOL 0.94
+4h     2022: low (<= 0.7x) 17.8% | normal 74.8% | high (>= 1.5x)  6.7% | ultra-high (>= 2.5x)  0.7% | surge (+2 SD)  6.7% | median RVOL 0.91
+4h     2023: low (<= 0.7x) 10.3% | normal 82.5% | high (>= 1.5x)  7.3% | ultra-high (>= 2.5x)  0.0% | surge (+2 SD)  7.9% | median RVOL 0.96
+daily  2022: low (<= 0.7x) 14.3% | normal 80.0% | high (>= 1.5x)  5.7% | ultra-high (>= 2.5x)  0.0% | surge (+2 SD)  7.8% | median RVOL 0.93
+daily  2023: low (<= 0.7x)  7.7% | normal 89.5% | high (>= 1.5x)  2.8% | ultra-high (>= 2.5x)  0.0% | surge (+2 SD)  7.7% | median RVOL 0.96
+
+Why per time slot: raw 15-minute volume by time of day vs the day's average (2022-23), and relative volume after the adjustment
+  09:30  raw volume 1.65x the day's average | relative volume (adjusted) average 0.99
+  10:00  raw volume 1.26x the day's average | relative volume (adjusted) average 0.99
+  10:30  raw volume 1.06x the day's average | relative volume (adjusted) average 1.00
+  11:00  raw volume 0.87x the day's average | relative volume (adjusted) average 1.00
+  11:30  raw volume 0.81x the day's average | relative volume (adjusted) average 1.00
+  12:00  raw volume 0.69x the day's average | relative volume (adjusted) average 1.01
+  12:30  raw volume 0.64x the day's average | relative volume (adjusted) average 1.00
+  13:00  raw volume 0.68x the day's average | relative volume (adjusted) average 1.01
+  13:30  raw volume 0.68x the day's average | relative volume (adjusted) average 1.00
+  14:00  raw volume 0.86x the day's average | relative volume (adjusted) average 1.01
+  14:30  raw volume 0.85x the day's average | relative volume (adjusted) average 1.02
+  15:00  raw volume 0.98x the day's average | relative volume (adjusted) average 1.00
+  15:30  raw volume 1.37x the day's average | relative volume (adjusted) average 1.00

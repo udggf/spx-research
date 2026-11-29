@@ -1,0 +1,7 @@
+LAYER 4 GROUP C - SHANNON AVWAP CROSS (entry B) vs BUYING THE DIP (entry A), verdict 6 candles
+
+  15m: DESIGN 2016-19 entry A (buy the dip) 771 cases edge +1.2 (t -0.39) | entry B (AVWAP cross) 590 cases edge -0.5 (t -0.31) | all years B longs 1312, shorts 346
+  1h: DESIGN 2016-19 entry A (buy the dip) 346 cases edge -0.8 (t -0.49) | entry B (AVWAP cross) 281 cases edge +3.1 (t +1.24) | all years B longs 433, shorts 109
+
+SELECTED ON DESIGN: none
+Nothing selected -> fails; CONFIRM years not looked at.

@@ -1,0 +1,25 @@
+{
+  "stage": 2,
+  "hardware": "train2_cpu_mlp",
+  "ensemble_members": [
+    "l2_logreg",
+    "lgbm",
+    "cpu_resmlp"
+  ],
+  "stride": 5,
+  "horizon": 60,
+  "k_sl": 1.0,
+  "k_tp": 1.5,
+  "top_k": 48,
+  "dir_margin": 0.04,
+  "thr_grid": [
+    0.52,
+    0.55,
+    0.58,
+    0.62
+  ],
+  "frozen_thr": 0.52,
+  "strict_N": 428558,
+  "bundle_path": "/home/replay/mm/stage2_minute_out/FROZEN_stage2_minute_L1_L9_v1.pkl",
+  "sha256": "c65d7b4dbe6cd60420b385018d1fa8dea2f5ef030f35fbb0404035e4a10ab98f"
+}

@@ -1,0 +1,15 @@
+LAYER 4 IDENTIFICATION - OWNER'S REVERSAL RULE: does a signal mark a 15m swing top / bottom (Layer 1, N=5) within the signal bar + 3?
+
+BEARISH -> swing TOP
+   DESIGN 2016-19: signals 245 | hit 53.5% vs every bar 24.3% (z +10.54) | [info] vs stretched-only bars 50.7% (z +0.82)
+   CONFIRM 2020-23: signals 244 | hit 59.0% vs every bar 23.9% (z +12.76) | [info] vs stretched-only bars 47.1% (z +3.51)
+   by year (hit minus every bar, pts): 2016 +23 2017 +34 2018 +32 2019 +24 2020 +33 2021 +21 2022 +52 2023 +41 -> 8/8 -> PASS
+   [info] when it hits: true extreme 0.77 ATR from the signal close (median; 75th pct 1.36) | pivot on the signal bar 31%, +1 32%, +2 19%, +3 18%
+   [info] by 1h Layer 1 state: 1h state +2: 59% (n 185) | 1h state +1: 56% (n 239) | 1h state -1: 35% (n 34) | 1h state -2: 65% (n 31)
+
+BULLISH -> swing BOTTOM
+   DESIGN 2016-19: signals 188 | hit 61.2% vs every bar 24.2% (z +11.77) | [info] vs stretched-only bars 58.8% (z +0.62)
+   CONFIRM 2020-23: signals 230 | hit 51.3% vs every bar 24.2% (z +9.53) | [info] vs stretched-only bars 50.9% (z +0.12)
+   by year (hit minus every bar, pts): 2016 +37 2017 +44 2018 +36 2019 +36 2020 +51 2021 +45 2022 +9 2023 +25 -> 8/8 -> PASS
+   [info] when it hits: true extreme 0.84 ATR from the signal close (median; 75th pct 1.40) | pivot on the signal bar 32%, +1 36%, +2 18%, +3 14%
+   [info] by 1h Layer 1 state: 1h state +2: 49% (n 51) | 1h state +1: 66% (n 67) | 1h state -1: 46% (n 162) | 1h state -2: 65% (n 138)

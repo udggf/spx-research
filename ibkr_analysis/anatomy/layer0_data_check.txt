@@ -1,0 +1,7 @@
+LAYER 0 DATA CHECK - SPY 1-minute 2016-2023 (one source: market_data\hf_spy_stock_1m_pre20251103.parquet)
+1 coverage: exchange trading days (independent daily file) 2012 | minute file days 2012 | missing days 0 | extra days 0
+2 half days (close 13:00) excluded: 8 | full days used: 2003
+3 minute completeness on full days: all 390 minutes on 99.3% of days; worst day 320 minutes; mean missing 0.20 per day
+4 clock / price: first-minute open vs official open, median |diff| 0.000 $ (95th pct 0.020); last close vs official close median |diff| 0.030 $
+5 volume feed consistency (sum of 1m volume / official consolidated daily volume) by year: 2016 0.87 2017 0.81 2018 0.83 2019 0.84 2020 0.85 2021 0.87 2022 0.86 2023 0.86
+   overall median 0.85, 5-95th pct 0.75-0.91 (constant ratio = one consistent feed, no vendor switch)

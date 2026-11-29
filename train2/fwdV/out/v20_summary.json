@@ -1,0 +1,59 @@
+{
+ "as_of": "2026-11-27",
+ "go_live": "2026-11-20",
+ "signal_today": null,
+ "rsi2_sum_today": 128.5,
+ "vix_today": 23.81,
+ "v12_today": false,
+ "below_band_today": false,
+ "big_day_today": false,
+ "closed_trades": 0,
+ "account": 10000.0,
+ "by_trigger": {
+  "A fear": {
+   "closed": 0,
+   "mean_call_ret_pct": null,
+   "win_pct": null,
+   "shadow_mean_ret_pct": null,
+   "shadow_win_pct": null
+  },
+  "B deep": {
+   "closed": 0,
+   "mean_call_ret_pct": null,
+   "win_pct": null,
+   "shadow_mean_ret_pct": null,
+   "shadow_win_pct": null
+  },
+  "C ordinary": {
+   "closed": 0,
+   "mean_call_ret_pct": null,
+   "win_pct": null,
+   "shadow_mean_ret_pct": null,
+   "shadow_win_pct": null
+  }
+ },
+ "open": {
+  "entry": "2026-11-20",
+  "trigger": "A",
+  "spy_in": 689.81,
+  "strike": 724.0,
+  "expiry": "2026-12-24",
+  "prem_in_est": 9.69,
+  "mark_est": 18.09,
+  "mark_ret_pct": 86.7,
+  "days_held": 4,
+  "exit_rule": "close 5 trading days after entry",
+  "stake": 1500.0,
+  "whole_contracts": 1,
+  "shadow_strike": 642.0,
+  "shadow_expiry": "2026-12-18",
+  "shadow_prem_in_est": 58.9,
+  "shadow_mark_ret_pct": 44.8
+ },
+ "sizes": {
+  "A fear": 0.15,
+  "B deep": 0.1,
+  "C ordinary": 0.05
+ },
+ "note": "premiums are Black-Scholes estimates (VIX x calibrated skew factor), not quotes; real closing quotes are in ~/fwdQ/out"
+}

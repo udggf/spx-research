@@ -1,0 +1,17 @@
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-26 11:40:20 quote 2026-11-24 SPY   261224C00724000 16:00 bid 15.07 ask 15.33
+2026-11-26 11:40:20 record: fear: 1 trades, 0 closed on real quotes, 0 estimate only, 0 pending, 0 without a result; v2.0 A fear: 1 trades, 0 closed on real quotes, 0 estimate only, 0 pending, 0 without a result; spent $0.00008643 of $1.0
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-27 11:40:22 quote 2026-11-25 SPY   261224C00724000 16:00 bid 14.57 ask 14.71
+2026-11-27 11:40:22 record: fear: 1 trades, 0 closed on real quotes, 0 estimate only, 0 pending, 0 without a result; v2.0 A fear: 1 trades, 0 closed on real quotes, 0 estimate only, 0 pending, 0 without a result; spent $0.00008941 of $1.0
+/home/replay/fwdQ/fwd_realquotes_v1.py:357: BentoWarning: No data found for the request you submitted.
+  df = client.timeseries.get_range(**kw).to_df()
+/home/replay/mm/venv/lib/python3.12/site-packages/databento/common/dbnstore.py:1538: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.set_index(index_column, inplace=True)
+2026-11-28 11:40:35 no quote 2026-11-26|SPY   261224C00724000 no rows in the window (if this was a half day, add it to HALF_DAYS) (miss 1 of 3)
+2026-11-28 11:40:35 record: fear: 1 trades, 0 closed on real quotes, 0 estimate only, 0 pending, 0 without a result; v2.0 A fear: 1 trades, 0 closed on real quotes, 0 estimate only, 0 pending, 0 without a result; spent $0.00008941 of $1.0

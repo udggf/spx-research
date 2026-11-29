@@ -1,0 +1,17 @@
+# fwd6040: 60/40 forward PAPER record (PREREG_2026-11-19_forward-6040.md); script acts only 16:05-16:25 ET on trading days
+8,13,18 20,21 * * 1-5 /usr/bin/python3 $HOME/fwd6040/fwd6040.py >> $HOME/fwd6040/cron.out 2>&1
+# fwdmag7: Mag 7 forward PAPER record (PREREG_2026-11-19_forward-mag7.md); acts only 16:00-16:20 ET on trading days
+3,8,13 20,21 * * 1-5 /usr/bin/python3 $HOME/fwdmag7/fwdmag7.py >> $HOME/fwdmag7/cron.out 2>&1
+# fwdmes: MES NoiseArea forward PAPER record (D:/0dte/mes/PREREG_2026-11-19_forward-mes.md); acts once 16:30-17:30 ET on trading days
+# [DISABLED 2026-11-19] 5,20,35,50 20,21,22 * * 1-5 $HOME/optvenv/bin/python $HOME/fwdmes/fwdmes.py >> $HOME/fwdmes/cron.out 2>&1
+# fwdta: Intraday SPY TA forward PAPER record (PREREG_2026-11-19_forward-ta-spy.md); acts once 16:30-17:30 ET on trading days
+30,45 20,21,22 * * 1-5 $HOME/optvenv/bin/python $HOME/fwdta/fwdta.py >> $HOME/fwdta/cron.out 2>&1
+# Atomforge leader forward test (PREREG_2026-11-19_atomforge-leader-forward.md): daily public download, score on 4 Dec
+17 1 * * * cd /home/replay/ctouch && nice -n 10 /home/replay/venv/bin/python lab_atomforge_leader.py forward-download --data /home/replay/ctouch/data --since 2026-11-20 --until 2026-12-04 >> /home/replay/ctouch/out_atomforge_fwd.log 2>&1
+47 3 4 12 * cd /home/replay/ctouch && /home/replay/venv/bin/python lab_atomforge_leader.py score --data /home/replay/ctouch/data --source forward --since 2026-11-20 --until 2026-12-04 --out /home/replay/ctouch/out/atomforge >> /home/replay/ctouch/out_atomforge_fwd.log 2>&1
+*/5 * * * * cd $HOME/dvp_fwd && nice -n 5 $HOME/optvenv/bin/python dvp_forward.py snap >> snap.log 2>&1
+33 0 * * * cd $HOME/dvp_fwd && $HOME/optvenv/bin/python dvp_forward.py score >> score.log 2>&1
+2 0,4,8,12,16,20 * * * cd /home/replay/crypto_perp_cta_live && /home/replay/venv/bin/python -m crypto_perp_cta.run --once --equity 2000 --target-vol 0.25 --fee-bps 8.0 --state-dir /home/replay/crypto_perp_cta_live/state >> /home/replay/crypto_perp_cta_live/cta.log 2>&1
+30 0 * * 1 cd /home/replay/crypto_perp_cta_live && nice -n 10 /home/replay/venv/bin/python parity_check.py >> /home/replay/crypto_perp_cta_live/parity/parity_cron.log 2>&1
+# DISABLED 21 Nov 2026: frozen models trained with look-ahead feature prev_ret # 30 22 * * 1-5 ~/spy_fwd/run.sh
+20 21,22,23 * * 1-5 cd $HOME/fwdB && nice -n 10 $HOME/mm/venv/bin/python -I fwd_B_tracker_v1.py >> $HOME/fwdB/out/cron.out 2>&1

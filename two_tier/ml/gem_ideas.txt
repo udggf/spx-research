@@ -1,0 +1,26 @@
+                           idea         period  avg_risk    n  mean  median     t  win  worst  total
+I1 overnight call credit spread      2018-2023       168  983 -10.5    23.9 -4.58 0.73   -191 -10368
+I1 overnight call credit spread after May 2022       164  358  -9.6    28.9 -2.37 0.75   -182  -3431
+ I1 overnight put credit spread      2018-2023       170 1008  -4.5    24.9 -2.12 0.79   -188  -4582
+ I1 overnight put credit spread after May 2022       167  358  -2.5    27.9 -0.68 0.80   -184   -896
+      I2 0DTE/2DTE put calendar      2018-2023       132  782  -6.6    -3.1 -3.32 0.47   -204  -5167
+      I2 0DTE/2DTE put calendar after May 2022       147  333  -6.9    -6.1 -2.18 0.46   -204  -2307
+      I8 0DTE iron fly $5 wings      2018-2023       297  788  -5.0    14.3 -1.03 0.54   -399  -3975
+      I8 0DTE iron fly $5 wings after May 2022       292  360   4.4    24.3  0.59 0.55   -382   1594
+
+mean $ by year:
+d                                2018  2019  2020  2021  2022  2023
+idea                                                               
+I1 overnight call credit spread  -7.3 -10.4 -17.2 -12.7  -6.3  -9.7
+I1 overnight put credit spread  -15.4   4.6  -6.4  -1.4 -10.0  -1.2
+I2 0DTE/2DTE put calendar       -14.0  -4.1   6.1  -9.4  -6.6  -9.0
+I8 0DTE iron fly $5 wings       -42.9   3.7  -7.0  -9.4   0.6   0.6
+
+I8 iron fly by ACTUAL size of the rest-of-day move (hindsight, shows what a perfect move filter is worth):
+                count   mean
+move_bucket                 
+smallest moves    158  124.9
+2                 157   89.0
+3                 158   20.7
+4                 157  -66.4
+largest moves     158 -193.2

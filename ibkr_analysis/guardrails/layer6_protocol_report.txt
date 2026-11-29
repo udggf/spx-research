@@ -1,0 +1,13 @@
+LAYER 6 - 5-STEP LIFT PROTOCOL ON THE OWNER'S REAL TRADES (totals only)
+actual: 1090 positions, total -116,687 | trading days 215
+STEP 1 streaks: lag-1 correlation of position P&L -0.023, of daily P&L +0.111 (results cluster -> halting rules can help)
+
+governor                       total P&L  CDaR95 Sep-Mar  CDaR95 Apr-Nov    ulcer  worst wk | blocked-trade mean (Asia / US) | bootstrap 95% CI: change in mean daily P&L | change in CDaR95 | VERDICT
+actual                          -116,687         103,130          38,424  102,723   -61,673
+E no adding                      -87,420          82,104          30,330   81,183   -54,807 |                                | [+33, +279] | [-54,407, -5,197] | ACCEPT
+D close by end of day            -29,743          29,989          24,461   27,082   -12,488 |                                | [-22, +1,047] | [-212,412, -1,078] | ACCEPT
+F size cap 2x                    -77,169          79,433          24,774   74,950   -39,139 |                                | [+32, +397] | [-82,224, -5,661] | ACCEPT
+C no SPX outside US hours        -89,724          89,305          25,876   89,393   -61,673 |      -86 (-20 / -125), n 315   | [+22, +241] | [-46,684, -2,597] | ACCEPT
+A stop after a loss              -87,434          90,116          20,785   91,079   -61,457 |      -43 (+2 / -94), n 678     | [-16, +304] | [-56,346, +1,252] | ACCEPT
+B max 2 a day                    -93,722          84,276          33,661   89,303   -61,457 |      -31 (-1 / -66), n 745     | [-54, +261] | [-51,286, +9,565] | ACCEPT
+ALL SIX                             -798          15,193           2,489   12,944   -11,395 |      -46 (+8 / -113), n 817    | [+122, +1,144] | [-229,681, -31,315] | ACCEPT

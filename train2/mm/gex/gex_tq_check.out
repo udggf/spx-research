@@ -1,0 +1,18 @@
+{
+ "days": 41,
+ "decisions": 2458,
+ "corr_gex": 0.989,
+ "corr_gex_rank": 0.997,
+ "sign_agree": 0.989,
+ "ratio_median": 0.979,
+ "flip_diff_bp_median_abs": 0.0,
+ "flip_both_near": 2458,
+ "contracts_quote_median": 587,
+ "contracts_trade_median": 375,
+ "by_minute_corr": {
+  "600": 0.995,
+  "720": 0.995,
+  "840": 0.996,
+  "900": 0.992
+ }
+}

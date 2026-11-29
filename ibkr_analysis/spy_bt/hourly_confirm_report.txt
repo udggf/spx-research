@@ -1,0 +1,21 @@
+SET A  2022-01-03 .. 2025-10-31 (last-trade prices, $1.16/contract commission; per contract)
+  20-min hold, confirm none          trades  402 | total $    -999 | per trade $ -2.48 | win  41% | P(mean>0) 0.10 | by year 2022:-864 2023:-200 2024:-0 2025:+65
+  20-min hold, confirm H-RSI         trades   90 | total $      16 | per trade $  0.18 | win  46% | P(mean>0) 0.49 | by year 2022:+126 2023:-25 2024:+126 2025:-210
+     ... with $2/contract spread stress trades   90 | total $    -164 | per trade $ -1.82 | win  46% | P(mean>0) 0.30 | by year 2022:+88 2023:-63 2024:+56 2025:-244
+  20-min hold, confirm H-BB          trades   65 | total $    -378 | per trade $ -5.81 | win  38% | P(mean>0) 0.15 | by year 2022:+25 2023:+17 2024:+46 2025:-465
+  60-min hold, confirm none          trades  387 | total $    -284 | per trade $ -0.73 | win  35% | P(mean>0) 0.40 | by year 2022:-966 2023:+161 2024:-136 2025:+657
+  60-min hold, confirm H-RSI         trades   84 | total $      95 | per trade $  1.13 | win  38% | P(mean>0) 0.57 | by year 2022:-21 2023:-42 2024:+276 2025:-117
+  60-min hold, confirm H-BB          trades   62 | total $    -287 | per trade $ -4.63 | win  34% | P(mean>0) 0.29 | by year 2022:-190 2023:+48 2024:+275 2025:-420
+
+PRIMARY (15m signal + hourly RSI confirmation + 20-min hold, set A): FAIL
+
+SET B  2025-11-03 .. 2026-07-09 (real bid / ask, $0.54/contract a side; second look)
+  15-min hold, confirm none          trades   58 | total $    -886 | per trade $-15.27 | win  31% | P(mean>0) 0.04 | by year 2025:-599 2026:-286
+  15-min hold, confirm H-RSI         trades   14 | total $      43 | per trade $  3.06 | win  43% | P(mean>0) 0.58 | by year 2025:-80 2026:+123
+  15-min hold, confirm H-BB          trades    6 | total $     -20 | per trade $ -3.41 | win  50% | P(mean>0) 0.39 | by year 2025:-90 2026:+70
+  30-min hold, confirm none          trades   57 | total $  -1,586 | per trade $-27.82 | win  28% | P(mean>0) 0.00 | by year 2025:-566 2026:-1,019
+  30-min hold, confirm H-RSI         trades   14 | total $    -402 | per trade $-28.72 | win  29% | P(mean>0) 0.01 | by year 2025:-168 2026:-234
+  30-min hold, confirm H-BB          trades    6 | total $      76 | per trade $ 12.59 | win  50% | P(mean>0) 0.63 | by year 2025:+25 2026:+51
+  60-min hold, confirm none          trades   54 | total $    -715 | per trade $-13.25 | win  35% | P(mean>0) 0.20 | by year 2025:+215 2026:-930
+  60-min hold, confirm H-RSI         trades   14 | total $    -795 | per trade $-56.79 | win  21% | P(mean>0) 0.01 | by year 2025:-214 2026:-581
+  60-min hold, confirm H-BB          trades    6 | total $     405 | per trade $ 67.42 | win  50% | P(mean>0) 0.66 | by year 2025:+422 2026:-17

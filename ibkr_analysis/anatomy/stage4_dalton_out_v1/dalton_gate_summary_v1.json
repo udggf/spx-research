@@ -1,0 +1,64 @@
+{
+ "prereg": "PREREG_STAGE4_DALTON_gate_v1.md",
+ "results": {
+  "long": {
+   "n_rows": 13991,
+   "kept": 12897,
+   "kept_share": 0.922,
+   "f1_share": 0.011,
+   "f2_share": 0.068,
+   "auc_all_ge1030": 0.5373,
+   "auc_kept": 0.5379,
+   "ci_kept": [
+    0.5163,
+    0.5601
+   ],
+   "years_above_half": 7,
+   "auc_kept_by_year": {
+    "2016": 0.4832,
+    "2017": 0.5226,
+    "2018": 0.5531,
+    "2019": 0.5544,
+    "2020": 0.5484,
+    "2021": 0.5356,
+    "2022": 0.5592,
+    "2023": 0.5896
+   },
+   "auc_stood_aside": 0.5309,
+   "random_subset_p95": 0.5397,
+   "kept_percentile_vs_random": 65.5,
+   "p_value_vs_random": 0.345,
+   "PASS": false
+  },
+  "short": {
+   "n_rows": 13991,
+   "kept": 12897,
+   "kept_share": 0.922,
+   "f1_share": 0.011,
+   "f2_share": 0.068,
+   "auc_all_ge1030": 0.5499,
+   "auc_kept": 0.5492,
+   "ci_kept": [
+    0.5272,
+    0.5714
+   ],
+   "years_above_half": 7,
+   "auc_kept_by_year": {
+    "2016": 0.4833,
+    "2017": 0.5372,
+    "2018": 0.5536,
+    "2019": 0.5484,
+    "2020": 0.5477,
+    "2021": 0.5379,
+    "2022": 0.5757,
+    "2023": 0.5912
+   },
+   "auc_stood_aside": 0.558,
+   "random_subset_p95": 0.552,
+   "kept_percentile_vs_random": 31.1,
+   "p_value_vs_random": 0.689,
+   "PASS": false
+  }
+ },
+ "ledger": "+2"
+}

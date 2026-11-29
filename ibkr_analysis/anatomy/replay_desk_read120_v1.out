@@ -1,0 +1,55 @@
+drift per horizon (avg move of all 120 moments, %): {5: np.float64(-0.006), 15: np.float64(-0.004), 30: np.float64(0.007), 60: np.float64(0.021)}
+holds: 22  trades: 98  horizons: {5: 36, 15: 10, 30: 6, 60: 46}
+ALL                                           60/ 98 right ( 61%)  avg +0.048%  drift-adj +0.041%
+before 4h / D (m000-m068)                     30/ 54 right ( 56%)  avg +0.008%  drift-adj -0.002%
+with 4h / D (m069-m119)                       30/ 44 right ( 68%)  avg +0.098%  drift-adj +0.094%
+buys                                          37/ 59 right ( 63%)  avg +0.054%  drift-adj +0.042%
+sells                                         23/ 39 right ( 59%)  avg +0.039%  drift-adj +0.040%
+confidence 1                                   1/  2 right ( 50%)  avg -0.058%  drift-adj -0.064%
+confidence 2                                  37/ 63 right ( 59%)  avg +0.081%  drift-adj +0.074%
+confidence 3                                  22/ 33 right ( 67%)  avg -0.008%  drift-adj -0.014%
+horizon 5 min                                 15/ 36 right ( 42%)  avg -0.022%  drift-adj -0.024%
+horizon 15 min                                 7/ 10 right ( 70%)  avg +0.044%  drift-adj +0.043%
+horizon 30 min                                 5/  6 right ( 83%)  avg +0.032%  drift-adj +0.027%
+horizon 60 min                                33/ 46 right ( 72%)  avg +0.106%  drift-adj +0.094%
+moments where the V1 rule fired               30/ 50 right ( 60%)  avg +0.066%  drift-adj +0.059%
+random moments                                30/ 48 right ( 62%)  avg +0.030%  drift-adj +0.023%
+V1 fired, he went WITH V1                     15/ 26 right ( 58%)  avg +0.088%  drift-adj +0.083%
+V1 fired, he went AGAINST V1                  15/ 24 right ( 62%)  avg +0.041%  drift-adj +0.033%
+without the best 2 trades                     58/ 96 right ( 60%)  avg +0.028%  drift-adj +0.021%
+
+control 'always buy' on his trades and horizons: 53/98 right, avg +0.017%
+placebo (random buy / sell, 10,000 runs): share with >= 60 right 0.018; share with avg >= his 0.028
+placebo, with-4h/D part only: >= 30 right 0.013; avg >= his 0.003
+
+hold moments: avg absolute 60-min move 0.164 vs trades 0.208
+
+NEW0 (中线) with trend / momentum, buys:
+buys, 1h 看底                                    6/  7 right ( 86%)  avg +0.362%  drift-adj +0.343%
+buys, no 1h 看底                                31/ 52 right ( 60%)  avg +0.013%  drift-adj +0.002%
+buys, 看底 on 1h/4h/D                            7/ 10 right ( 70%)  avg +0.192%  drift-adj +0.172%
+  ... and 1h momentum up (last 3 1h closes)    1/  1 right (100%)  avg +0.249%  drift-adj +0.228%
+  ... and 1h momentum still down               6/  9 right ( 67%)  avg +0.186%  drift-adj +0.166%
+buys, daily above its middle band             24/ 40 right ( 60%)  avg -0.003%  drift-adj -0.013%
+buys, daily below its middle band             13/ 19 right ( 68%)  avg +0.176%  drift-adj +0.159%
+sells, 看顶 on 1h/4h/D                          15/ 29 right ( 52%)  avg +0.039%  drift-adj +0.042%
+sells, no 看顶                                   8/ 10 right ( 80%)  avg +0.038%  drift-adj +0.033%
+sells, daily above its middle band            16/ 30 right ( 53%)  avg +0.015%  drift-adj +0.017%
+sells, daily below its middle band             7/  9 right ( 78%)  avg +0.116%  drift-adj +0.117%
+calls WITH the daily side (buy above / sell below mid)  31/ 49 right ( 63%)  avg +0.019%  drift-adj +0.011%
+calls AGAINST the daily side                  29/ 49 right ( 59%)  avg +0.078%  drift-adj +0.072%
+
+worst 6 calls:
+  m055 buy  h60 -0.70%  
+  m068 buy  h60 -0.65%  
+  m053 buy  h60 -0.36%  
+  m083 buy  h60 -0.28%  Strongly daily momentumn
+  m049 buy  h5  -0.23%  
+  m077 buy  h60 -0.22%  Reclaimed bollinger middle line on day level but a little overbought on the 15m 5m 30m intervals
+best 6 calls:
+  m109 buy  h60 +0.40%  1m 5m turning up from looks touching 1m mid line bollinger. oversold on lowerband on 15m 1h 4h d
+  m119 buy  h60 +0.42%  1m up trend, down in d 4h 1h. reversal looking possible 60m buy
+  m057 buy  h60 +0.70%  
+  m115 sell h60 +0.76%  bearish over long time frames, 1m 5m looks like potential reversal long 60m
+  m013 buy  h60 +0.79%  
+  m098 buy  h60 +1.27%  4 hour gap down 1h seems like a engulfing vandle

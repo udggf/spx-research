@@ -1,0 +1,13 @@
+# SPX / SPXW quotes + open interest, 2023-04-03 .. 2026-10-30 (friend Databento account, pulled 26-27 Nov 2026)
+- Source: OPRA.PILLAR.
+- Band per day: expiring within 7 days, strikes within 5% of SPY 09:30 open x 10.05, on a 5-point grid.
+  - SPXW: every trading day.
+  - SPX AM: third-Friday monthlies.
+  - Symbols are built from that rule; ones that do not exist return nothing.
+- YYYY-MM-DD.stats.parquet: schema statistics, the full day (open interest = stat_type 9).
+- YYYY-MM-DD.cbbo.parquet: schema cbbo-1m, 09:25-16:05 ET.
+  - Columns: ts_recv (the minute the quote is as of; the first record is 09:31), symbol, bid/ask px (float32), bid/ask size.
+- spx_est_open = the SPY open x 10.05 used to set the band (not a price to trade on).
+- *.partial.parquet: days stopped mid-way on a network error; the full day was fetched again afterwards.
+- Ledger: ~/mm/gex/friend_spend.json, shared with friend_oi, cap US$110.
+- Script: ~/mm/gex/friend_spx_pull_v1.py. Logs: pull.log, run_*.out.

@@ -1,0 +1,14 @@
+book time | days | straddle mid | bid | ask | intrinsic at that moment | value at the 16:00 close | mid minus close value | bid minus close value | years mid>close value
+15:00 | 1196 |  107.4 |  105.6 |  109.3 |   25.6 |   91.5 | +15.88 | +14.06 | 8 of 8
+15:30 | 1193 |   88.4 |   86.5 |   90.4 |   24.6 |   75.2 | +13.26 | +11.33 | 8 of 8
+15:45 | 1195 |   76.2 |   74.1 |   78.3 |   24.7 |   61.7 | +14.56 | +12.47 | 8 of 8
+15:55 | 1196 |   62.4 |   59.3 |   65.4 |   25.5 |   43.0 | +19.33 | +16.32 | 8 of 8
+15:58 | 1196 |   56.6 |   54.1 |   59.1 |   25.5 |   35.4 | +21.24 | +18.74 | 8 of 8
+15:59 | 1196 |   54.5 |   51.8 |   57.1 |   25.6 |   33.0 | +21.44 | +18.78 | 8 of 8
+16:00 | 1196 |   58.7 |   55.6 |   61.7 |   25.6 |   25.6 | +33.04 | +29.99 | 8 of 8
+
+entry | fills | days | credit | settled at intrinsic (16:00 close) | closed at the 15:59 book | closed at the 16:00 book | years + (15:59 book)
+15:00 | middle prices | 1195 |  85.0 |  +9.78 |  +4.90 (n 1195) |  +4.90 (n 1195) | 7 of 8
+15:00 | spread crossed both ways | 1195 |  81.9 |  +6.71 |  -3.05 (n 1195) |  -3.05 (n 1195) | 2 of 8
+15:30 | middle prices | 1192 |  74.5 |  +7.65 |  +1.86 (n 1192) |  +1.86 (n 1192) | 6 of 8
+15:30 | spread crossed both ways | 1192 |  71.4 |  +4.61 |  -5.88 (n 1192) |  -5.88 (n 1192) | 0 of 8

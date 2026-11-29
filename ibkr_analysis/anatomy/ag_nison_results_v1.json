@@ -1,0 +1,661 @@
+{
+  "piercing_audit": {
+    "total": 2369,
+    "open_lt_close": 980,
+    "open_lt_low": 161
+  },
+  "hand_audit": {
+    "umbrella_star": [
+      {
+        "date": "2022-01-04",
+        "t": 690,
+        "tf": "5m",
+        "name": "hammer",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 39,
+        "bar_m": 685,
+        "o": 476.8,
+        "h": 476.97,
+        "l": 476.46,
+        "c": 476.97
+      },
+      {
+        "date": "2022-01-04",
+        "t": 810,
+        "tf": "5m",
+        "name": "inverted_hammer",
+        "dir": "bullish",
+        "status": "awaiting_confirmation",
+        "bar_idx": 39,
+        "bar_m": 805,
+        "o": 476.81,
+        "h": 477.13,
+        "l": 476.73,
+        "c": 476.77
+      },
+      {
+        "date": "2022-01-04",
+        "t": 840,
+        "tf": "1m",
+        "name": "hammer",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 39,
+        "bar_m": 839,
+        "o": 475.76,
+        "h": 475.77,
+        "l": 475.58,
+        "c": 475.72
+      },
+      {
+        "date": "2022-01-04",
+        "t": 900,
+        "tf": "5m",
+        "name": "hanging_man",
+        "dir": "bearish",
+        "status": "awaiting_confirmation",
+        "bar_idx": 39,
+        "bar_m": 895,
+        "o": 477.46,
+        "h": 477.48,
+        "l": 477.31,
+        "c": 477.42
+      },
+      {
+        "date": "2022-01-05",
+        "t": 600,
+        "tf": "5m",
+        "name": "hammer",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 37,
+        "bar_m": 585,
+        "o": 476.85,
+        "h": 476.9,
+        "l": 476.34,
+        "c": 476.7
+      }
+    ],
+    "two_bar": [
+      {
+        "date": "2022-01-04",
+        "t": 600,
+        "tf": "D",
+        "name": "bearish_engulfing",
+        "dir": "bearish",
+        "status": "confirmed",
+        "bar_idx": 37,
+        "bar_m": 570,
+        "o": 477.93,
+        "h": 479.0,
+        "l": 475.67,
+        "c": 476.16
+      },
+      {
+        "date": "2022-01-04",
+        "t": 630,
+        "tf": "5m",
+        "name": "piercing_pattern",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 38,
+        "bar_m": 620,
+        "o": 478.95,
+        "h": 479.39,
+        "l": 478.81,
+        "c": 479.16
+      },
+      {
+        "date": "2022-01-04",
+        "t": 630,
+        "tf": "5m",
+        "name": "harami",
+        "dir": "bullish",
+        "status": "awaiting_confirmation",
+        "bar_idx": 38,
+        "bar_m": 620,
+        "o": 478.95,
+        "h": 479.39,
+        "l": 478.81,
+        "c": 479.16
+      },
+      {
+        "date": "2022-01-04",
+        "t": 630,
+        "tf": "D",
+        "name": "bearish_engulfing",
+        "dir": "bearish",
+        "status": "confirmed",
+        "bar_idx": 37,
+        "bar_m": 570,
+        "o": 477.93,
+        "h": 479.0,
+        "l": 475.67,
+        "c": 476.16
+      },
+      {
+        "date": "2022-01-04",
+        "t": 660,
+        "tf": "1m",
+        "name": "piercing_pattern",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 38,
+        "bar_m": 658,
+        "o": 477.6,
+        "h": 477.77,
+        "l": 477.51,
+        "c": 477.71
+      }
+    ],
+    "three_bar": [
+      {
+        "date": "2022-02-11",
+        "t": 720,
+        "tf": "5m",
+        "name": "morning_star",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 37,
+        "bar_m": 705,
+        "o": 447.14,
+        "h": 447.79,
+        "l": 446.96,
+        "c": 447.54
+      },
+      {
+        "date": "2022-02-24",
+        "t": 630,
+        "tf": "5m",
+        "name": "three_white_soldiers",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 37,
+        "bar_m": 615,
+        "o": 416.32,
+        "h": 417.3,
+        "l": 415.79,
+        "c": 417.29
+      },
+      {
+        "date": "2022-03-21",
+        "t": 630,
+        "tf": "1h",
+        "name": "evening_star",
+        "dir": "bearish",
+        "status": "confirmed",
+        "bar_idx": 39,
+        "bar_m": 570,
+        "o": 444.34,
+        "h": 446.46,
+        "l": 442.73,
+        "c": 442.99
+      },
+      {
+        "date": "2022-03-21",
+        "t": 660,
+        "tf": "1h",
+        "name": "evening_star",
+        "dir": "bearish",
+        "status": "confirmed",
+        "bar_idx": 39,
+        "bar_m": 570,
+        "o": 444.34,
+        "h": 446.46,
+        "l": 442.73,
+        "c": 442.99
+      },
+      {
+        "date": "2022-03-21",
+        "t": 690,
+        "tf": "1h",
+        "name": "evening_star",
+        "dir": "bearish",
+        "status": "confirmed",
+        "bar_idx": 38,
+        "bar_m": 570,
+        "o": 444.34,
+        "h": 446.46,
+        "l": 442.73,
+        "c": 442.99
+      }
+    ],
+    "window_cont": [
+      {
+        "date": "2022-01-04",
+        "t": 600,
+        "tf": "15m",
+        "name": "rising_window",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 38,
+        "bar_m": 570,
+        "o": 479.22,
+        "h": 479.98,
+        "l": 479.06,
+        "c": 479.71
+      },
+      {
+        "date": "2022-01-04",
+        "t": 630,
+        "tf": "1h",
+        "name": "rising_window",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 39,
+        "bar_m": 570,
+        "o": 479.22,
+        "h": 479.98,
+        "l": 478.71,
+        "c": 479.59
+      },
+      {
+        "date": "2022-01-04",
+        "t": 660,
+        "tf": "1h",
+        "name": "rising_window",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 39,
+        "bar_m": 570,
+        "o": 479.22,
+        "h": 479.98,
+        "l": 478.71,
+        "c": 479.59
+      },
+      {
+        "date": "2022-01-04",
+        "t": 690,
+        "tf": "1h",
+        "name": "rising_window",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 38,
+        "bar_m": 570,
+        "o": 479.22,
+        "h": 479.98,
+        "l": 478.71,
+        "c": 479.59
+      },
+      {
+        "date": "2022-01-04",
+        "t": 720,
+        "tf": "1h",
+        "name": "rising_window",
+        "dir": "bullish",
+        "status": "confirmed",
+        "bar_idx": 38,
+        "bar_m": 570,
+        "o": 479.22,
+        "h": 479.98,
+        "l": 478.71,
+        "c": 479.59
+      }
+    ]
+  },
+  "find_counts": {
+    "n_days": 1058,
+    "n_find": 529,
+    "n_conf": 529,
+    "cells_all": 476,
+    "cells_nowin": 444,
+    "bh_binom_all": 4,
+    "bh_cl_b1_all": 3,
+    "bh_cl_b2_all": 3,
+    "bh_cl_b2_nowin": 3,
+    "med_vif": 1.07
+  },
+  "power": [
+    {
+      "n": 40,
+      "mde_bh400_naive": 35.6,
+      "mde_bh400_clust": 36.8,
+      "mde_focused6_clust": 26.5
+    },
+    {
+      "n": 100,
+      "mde_bh400_naive": 22.5,
+      "mde_bh400_clust": 23.3,
+      "mde_focused6_clust": 16.7
+    },
+    {
+      "n": 250,
+      "mde_bh400_naive": 14.2,
+      "mde_bh400_clust": 14.7,
+      "mde_focused6_clust": 10.6
+    },
+    {
+      "n": 500,
+      "mde_bh400_naive": 10.1,
+      "mde_bh400_clust": 10.4,
+      "mde_focused6_clust": 7.5
+    },
+    {
+      "n": 1000,
+      "mde_bh400_naive": 7.1,
+      "mde_bh400_clust": 7.4,
+      "mde_focused6_clust": 5.3
+    }
+  ],
+  "check6_nison_proper": {
+    "N1_FreshConfTrend": {
+      "60": {
+        "FIND": {
+          "n": 2170,
+          "n_days": 511,
+          "follow": 51.29,
+          "eff_tod": 1.01,
+          "mean_ret": -0.0074,
+          "p_cl": 0.4392,
+          "boot_gt0": 77.7
+        },
+        "CONFIRM": {
+          "n": 2104,
+          "n_days": 509,
+          "follow": 51.85,
+          "eff_tod": 1.68,
+          "mean_ret": -0.0047,
+          "p_cl": 0.22,
+          "boot_gt0": 88.9
+        },
+        "PASS": false
+      },
+      "eod": {
+        "FIND": {
+          "n": 2170,
+          "n_days": 511,
+          "follow": 49.95,
+          "eff_tod": -0.41,
+          "mean_ret": -0.0094,
+          "p_cl": 0.8395,
+          "boot_gt0": 41.6
+        },
+        "CONFIRM": {
+          "n": 2104,
+          "n_days": 509,
+          "follow": 51.62,
+          "eff_tod": 1.31,
+          "mean_ret": -0.012,
+          "p_cl": 0.5177,
+          "boot_gt0": 74.4
+        },
+        "PASS": false
+      }
+    },
+    "N2_HTFLevelCluster": {
+      "60": {
+        "FIND": {
+          "n": 2542,
+          "n_days": 490,
+          "follow": 50.94,
+          "eff_tod": 1.23,
+          "mean_ret": 0.0055,
+          "p_cl": 0.2769,
+          "boot_gt0": 86.5
+        },
+        "CONFIRM": {
+          "n": 2476,
+          "n_days": 495,
+          "follow": 49.64,
+          "eff_tod": -0.34,
+          "mean_ret": -0.007,
+          "p_cl": 0.7765,
+          "boot_gt0": 39.6
+        },
+        "PASS": false
+      },
+      "eod": {
+        "FIND": {
+          "n": 2542,
+          "n_days": 490,
+          "follow": 48.15,
+          "eff_tod": -1.62,
+          "mean_ret": -0.0036,
+          "p_cl": 0.3238,
+          "boot_gt0": 16.8
+        },
+        "CONFIRM": {
+          "n": 2476,
+          "n_days": 495,
+          "follow": 49.43,
+          "eff_tod": -0.63,
+          "mean_ret": -0.0208,
+          "p_cl": 0.7042,
+          "boot_gt0": 36.0
+        },
+        "PASS": false
+      }
+    },
+    "N3_SpringUpthrust": {
+      "60": {
+        "FIND": {
+          "n": 2105,
+          "n_days": 467,
+          "follow": 49.64,
+          "eff_tod": -0.22,
+          "mean_ret": -0.0027,
+          "p_cl": 0.8417,
+          "boot_gt0": 40.7
+        },
+        "CONFIRM": {
+          "n": 2090,
+          "n_days": 462,
+          "follow": 49.67,
+          "eff_tod": -0.3,
+          "mean_ret": 0.0045,
+          "p_cl": 0.7899,
+          "boot_gt0": 39.5
+        },
+        "PASS": false
+      },
+      "eod": {
+        "FIND": {
+          "n": 2105,
+          "n_days": 467,
+          "follow": 49.07,
+          "eff_tod": -0.88,
+          "mean_ret": -0.0018,
+          "p_cl": 0.5397,
+          "boot_gt0": 26.5
+        },
+        "CONFIRM": {
+          "n": 2090,
+          "n_days": 462,
+          "follow": 49.38,
+          "eff_tod": -0.71,
+          "mean_ret": -0.0014,
+          "p_cl": 0.6218,
+          "boot_gt0": 31.2
+        },
+        "PASS": false
+      }
+    }
+  },
+  "standouts600": {
+    "n_pts": 6600,
+    "base_up": 53.52,
+    "Piercing (raw candle_metrics)": {
+      "n": 869,
+      "up": 53.62,
+      "diff": 0.11,
+      "boot_gt0": 51.2
+    },
+    "Piercing (true open<prev_close)": {
+      "n": 315,
+      "up": 57.14,
+      "diff": 3.63,
+      "boot_gt0": 84.9
+    },
+    "Bullish Harami": {
+      "n": 1482,
+      "up": 53.85,
+      "diff": 0.33,
+      "boot_gt0": 58.1
+    }
+  },
+  "check7_alongside": {
+    "Full-Screen ALL (m069-119 + s000-044)": {
+      "Claude Nison-at-level": {
+        "agrees": {
+          "n": 10,
+          "spy_win": 60.0,
+          "spy_mean": 0.1758,
+          "n_opt": 10,
+          "opt_own": 4.77,
+          "opt_f60": 2.39
+        },
+        "none_or_mixed": {
+          "n": 44,
+          "spy_win": 65.9,
+          "spy_mean": 0.0708,
+          "n_opt": 38,
+          "opt_own": 9.52,
+          "opt_f60": 6.28
+        },
+        "disagrees": {
+          "n": 18,
+          "spy_win": 50.0,
+          "spy_mean": -0.0124,
+          "n_opt": 16,
+          "opt_own": 7.56,
+          "opt_f60": -6.06
+        }
+      },
+      "Nison-Proper (N1/N2/N3)": {
+        "agrees": {
+          "n": 12,
+          "spy_win": 83.3,
+          "spy_mean": 0.1172,
+          "n_opt": 11,
+          "opt_own": 16.25,
+          "opt_f60": 17.35
+        },
+        "none_or_mixed": {
+          "n": 43,
+          "spy_win": 51.2,
+          "spy_mean": 0.0104,
+          "n_opt": 37,
+          "opt_own": -4.68,
+          "opt_f60": -5.41
+        },
+        "disagrees": {
+          "n": 17,
+          "spy_win": 70.6,
+          "spy_mean": 0.1646,
+          "n_opt": 16,
+          "opt_own": 32.81,
+          "opt_f60": 10.94
+        }
+      }
+    },
+    "Full-Screen EX-EDITED": {
+      "Claude Nison-at-level": {
+        "agrees": {
+          "n": 9,
+          "spy_win": 55.6,
+          "spy_mean": 0.1721,
+          "n_opt": 9,
+          "opt_own": 6.42,
+          "opt_f60": -0.86
+        },
+        "none_or_mixed": {
+          "n": 43,
+          "spy_win": 67.4,
+          "spy_mean": 0.0737,
+          "n_opt": 37,
+          "opt_own": 5.48,
+          "opt_f60": 7.58
+        },
+        "disagrees": {
+          "n": 18,
+          "spy_win": 50.0,
+          "spy_mean": -0.0124,
+          "n_opt": 16,
+          "opt_own": 7.56,
+          "opt_f60": -6.06
+        }
+      },
+      "Nison-Proper (N1/N2/N3)": {
+        "agrees": {
+          "n": 12,
+          "spy_win": 83.3,
+          "spy_mean": 0.1172,
+          "n_opt": 11,
+          "opt_own": 16.25,
+          "opt_f60": 17.35
+        },
+        "none_or_mixed": {
+          "n": 42,
+          "spy_win": 50.0,
+          "spy_mean": 0.0056,
+          "n_opt": 36,
+          "opt_own": -4.53,
+          "opt_f60": -6.44
+        },
+        "disagrees": {
+          "n": 16,
+          "spy_win": 75.0,
+          "spy_mean": 0.1781,
+          "n_opt": 15,
+          "opt_own": 24.39,
+          "opt_f60": 14.46
+        }
+      }
+    },
+    "All Clean Desk+TB (195 moments)": {
+      "Claude Nison-at-level": {
+        "agrees": {
+          "n": 25,
+          "spy_win": 48.0,
+          "spy_mean": 0.0197,
+          "n_opt": 10,
+          "opt_own": 4.77,
+          "opt_f60": 2.39
+        },
+        "none_or_mixed": {
+          "n": 96,
+          "spy_win": 57.3,
+          "spy_mean": 0.0209,
+          "n_opt": 38,
+          "opt_own": 9.52,
+          "opt_f60": 6.28
+        },
+        "disagrees": {
+          "n": 23,
+          "spy_win": 52.2,
+          "spy_mean": -0.0035,
+          "n_opt": 16,
+          "opt_own": 7.56,
+          "opt_f60": -6.06
+        }
+      },
+      "Nison-Proper (N1/N2/N3)": {
+        "agrees": {
+          "n": 37,
+          "spy_win": 51.4,
+          "spy_mean": -0.0312,
+          "n_opt": 11,
+          "opt_own": 16.25,
+          "opt_f60": 17.35
+        },
+        "none_or_mixed": {
+          "n": 79,
+          "spy_win": 50.6,
+          "spy_mean": -0.0084,
+          "n_opt": 37,
+          "opt_own": -4.68,
+          "opt_f60": -5.41
+        },
+        "disagrees": {
+          "n": 28,
+          "spy_win": 71.4,
+          "spy_mean": 0.1515,
+          "n_opt": 16,
+          "opt_own": 32.81,
+          "opt_f60": 10.94
+        }
+      }
+    }
+  }
+}

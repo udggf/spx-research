@@ -1,0 +1,119 @@
+{
+ "cells": 7776,
+ "leads_before_bootstrap": [
+  {
+   "indicator": "L1_labH_daily",
+   "horizon": "close",
+   "gate": "G2 trending day",
+   "on_red": 0.5805
+  },
+  {
+   "indicator": "L2_sw15m_dn1_kind",
+   "horizon": "close",
+   "gate": "ungated",
+   "on_red": 0.5903
+  },
+  {
+   "indicator": "L2_sw1h_dn1_kind",
+   "horizon": "60m",
+   "gate": "G2 trending day",
+   "on_red": 0.5878
+  },
+  {
+   "indicator": "L2_sw1h_dn1_kind",
+   "horizon": "close",
+   "gate": "ungated",
+   "on_red": 0.6011
+  },
+  {
+   "indicator": "L2_sw4h_dn1_kind",
+   "horizon": "close",
+   "gate": "ungated",
+   "on_red": 0.5998
+  },
+  {
+   "indicator": "L2_swdaily_dn1_kind",
+   "horizon": "close",
+   "gate": "ungated",
+   "on_red": 0.5983
+  },
+  {
+   "indicator": "L3c_DT_1m_cA",
+   "horizon": "close",
+   "gate": "G4 record and trending",
+   "on_red": 0.5936
+  },
+  {
+   "indicator": "L3c_WVp_1m_cA",
+   "horizon": "60m",
+   "gate": "G2 trending day",
+   "on_red": 0.5858
+  },
+  {
+   "indicator": "L3c_WVp_1m_cA",
+   "horizon": "close",
+   "gate": "G2 trending day",
+   "on_red": 0.6175
+  },
+  {
+   "indicator": "L3c_WVp_1m_cA",
+   "horizon": "close",
+   "gate": "G4 record and trending",
+   "on_red": 0.6064
+  },
+  {
+   "indicator": "L3c_WVm_15m_cA",
+   "horizon": "close",
+   "gate": "G1 recent record",
+   "on_red": 0.5882
+  },
+  {
+   "indicator": "L3c_SOTpl_15m_cA",
+   "horizon": "60m",
+   "gate": "G4 record and trending",
+   "on_red": 0.612
+  },
+  {
+   "indicator": "L3c_ST_1h_pend",
+   "horizon": "60m",
+   "gate": "ungated",
+   "on_red": 0.5914
+  },
+  {
+   "indicator": "L3c_STx_1h_pend",
+   "horizon": "close",
+   "gate": "ungated",
+   "on_red": 0.5869
+  },
+  {
+   "indicator": "L3c_WVp_4h_pend",
+   "horizon": "close",
+   "gate": "ungated",
+   "on_red": 0.6339
+  },
+  {
+   "indicator": "L3c_SOTmh_4h_pend",
+   "horizon": "60m",
+   "gate": "ungated",
+   "on_red": 0.6099
+  },
+  {
+   "indicator": "L3c_TDu",
+   "horizon": "close",
+   "gate": "G2 trending day",
+   "on_red": 0.6015
+  },
+  {
+   "indicator": "L3c_TDu",
+   "horizon": "close",
+   "gate": "G4 record and trending",
+   "on_red": 0.65
+  },
+  {
+   "indicator": "L2_dalton_ib_ext_up_atr",
+   "horizon": "close",
+   "gate": "G2 trending day",
+   "on_red": 0.6023
+  }
+ ]
+}

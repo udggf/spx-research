@@ -1,0 +1,171 @@
+{
+ "tag": "L5M_v2",
+ "decision_points": 21989,
+ "heads": 78,
+ "fixed_exit_calibrated": {
+  "traded": 21963,
+  "share_traded": 0.999,
+  "win_rate": 0.5758,
+  "mean_net_bp": 12.45,
+  "picks": {
+   "L_H5D": 0.755,
+   "L_H3D": 0.103,
+   "S_H5D": 0.034,
+   "S_H3D": 0.022,
+   "L_H1D": 0.017,
+   "L_HN": 0.015,
+   "S_H1D": 0.014,
+   "S_HC_S2": 0.011,
+   "S_HN": 0.011,
+   "S_HC_T": 0.008
+  },
+  "mean_net_bp_by_year": {
+   "2016": 18.38,
+   "2017": 27.79,
+   "2018": -13.61,
+   "2019": 21.26,
+   "2020": 18.07,
+   "2021": 27.28,
+   "2022": -34.32,
+   "2023": 35.0
+  },
+  "random_mean_bp": -1.06,
+  "random_p95_bp": -0.43
+ },
+ "change_of_mind_calibrated": {
+  "trades": 933,
+  "long_share": 0.499,
+  "mean_hold_min": 834.4,
+  "carried_share": 0.426,
+  "win_rate": 0.538,
+  "mean_net_bp": 7.33,
+  "net_bp_per_year": {
+   "2016": 603.2,
+   "2017": 926.1,
+   "2018": -319.9,
+   "2019": 615.7,
+   "2020": 2680.9,
+   "2021": 1002.2,
+   "2022": -236.6,
+   "2023": 1562.9
+  },
+  "trades_per_year": {
+   "2016": 106,
+   "2017": 115,
+   "2018": 88,
+   "2019": 128,
+   "2020": 172,
+   "2021": 146,
+   "2022": 52,
+   "2023": 126
+  },
+  "desired_flat_share": 0.001,
+  "net_bp_per_year_mean": 854.3,
+  "desired_picks": {
+   "L_H5D": 0.755,
+   "L_H3D": 0.103,
+   "S_H5D": 0.034,
+   "S_H3D": 0.022,
+   "L_H1D": 0.017,
+   "L_HN": 0.015,
+   "S_H1D": 0.014,
+   "S_HC_S2": 0.011,
+   "S_HN": 0.011,
+   "S_HC_T": 0.008
+  },
+  "random_control": {
+   "mean_net_bp_per_trade": 1.22,
+   "p95_mean_net_bp_per_trade": 2.36,
+   "mean_net_bp_per_year": 618.0,
+   "p95_net_bp_per_year": 1197.5
+  }
+ },
+ "fixed_exit_uncalibrated_INVALID": {
+  "traded": 21989,
+  "share_traded": 1.0,
+  "win_rate": 0.426,
+  "mean_net_bp": -20.95,
+  "picks": {
+   "S_H5D": 0.43,
+   "L_H5D": 0.177,
+   "S_H3D": 0.111,
+   "S_HC_S05": 0.104,
+   "L_HC_S05": 0.076,
+   "L_H3D": 0.042,
+   "L_H1D": 0.025,
+   "S_HN": 0.022,
+   "S_H1D": 0.009,
+   "L_HN": 0.003
+  },
+  "mean_net_bp_by_year": {
+   "2016": -27.84,
+   "2017": -13.14,
+   "2018": -8.37,
+   "2019": -39.16,
+   "2020": -34.42,
+   "2021": -14.85,
+   "2022": -7.64,
+   "2023": -22.14
+  },
+  "random_mean_bp": -1.06,
+  "random_p95_bp": -0.41
+ },
+ "change_of_mind_uncalibrated_INVALID": {
+  "trades": 2138,
+  "long_share": 0.483,
+  "mean_hold_min": 360.3,
+  "carried_share": 0.344,
+  "win_rate": 0.4738,
+  "mean_net_bp": -2.36,
+  "net_bp_per_year": {
+   "2016": -1191.6,
+   "2017": -644.9,
+   "2018": 532.8,
+   "2019": -3926.5,
+   "2020": -1517.7,
+   "2021": 566.3,
+   "2022": 2443.4,
+   "2023": -1318.0
+  },
+  "trades_per_year": {
+   "2016": 280,
+   "2017": 308,
+   "2018": 284,
+   "2019": 316,
+   "2020": 172,
+   "2021": 257,
+   "2022": 296,
+   "2023": 225
+  },
+  "desired_flat_share": 0.0,
+  "net_bp_per_year_mean": -632.0,
+  "desired_picks": {
+   "S_H5D": 0.43,
+   "L_H5D": 0.177,
+   "S_H3D": 0.111,
+   "S_HC_S05": 0.104,
+   "L_HC_S05": 0.076,
+   "L_H3D": 0.042,
+   "L_H1D": 0.025,
+   "S_HN": 0.022,
+   "S_H1D": 0.009,
+   "L_HN": 0.003
+  },
+  "random_control": {
+   "mean_net_bp_per_trade": -1.35,
+   "p95_mean_net_bp_per_trade": -0.69,
+   "mean_net_bp_per_year": -1658.6,
+   "p95_net_bp_per_year": -850.2
+  }
+ },
+ "spy_buy_hold_bp_per_year": {
+  "2016": 1200.0,
+  "2017": 2170.0,
+  "2018": -456.0,
+  "2019": 3122.0,
+  "2020": 1837.0,
+  "2021": 2875.0,
+  "2022": -1817.0,
+  "2023": 2619.0
+ }
+}

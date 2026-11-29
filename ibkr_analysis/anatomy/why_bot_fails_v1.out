@@ -1,0 +1,29 @@
+1. MISTAKES, must-haves bot on the 96 (rows = his call, cols = bot):
+bot   buy  hold  sell
+his                  
+buy    37     0     3
+hold   17     1     6
+sell   20     0    12
+   on moments where he traded, bot agreed on the side 68%; it called Hold on 0%
+   on his 24 holds the bot held 4%
+
+2. LEARNING CURVE (held-out buy / sell agreement, 470 calls):
+   v1 (60 inputs)              84 calls 59.7% | 169 calls 61.4% | 253 calls 63.1% | 338 calls 64.0% | 423 calls 63.8%
+   must-haves + shape (24)     84 calls 58.4% | 169 calls 59.6% | 253 calls 60.7% | 338 calls 62.0% | 423 calls 62.1%
+
+3. CAN A MODEL THAT COMBINES READS DO BETTER? (470, 10 day folds)
+   straight-line (logistic)   62.1%
+   nearest-neighbour k=15     58.7%
+   nearest-neighbour k=31     60.0%
+   logistic + all pairs       57.7%
+
+4. WHAT HIS NOTES CITE: bot right vs wrong (80 moments with a note)
+   candle shape / pattern       cited on 25% of right calls | 14% of missed calls | bot right when cited 69%
+   earlier high / low / level   cited on 20% of right calls | 25% of missed calls | bot right when cited 50%
+   Bollinger middle / band      cited on 45% of right calls | 22% of missed calls | bot right when cited 71%
+   stretched / overbought       cited on 18% of right calls | 19% of missed calls | bot right when cited 53%
+   unsure / could also          cited on 30% of right calls | 61% of missed calls | bot right when cited 37%
+
+real	2m22.697s
+user	0m0.062s
+sys	0m0.061s

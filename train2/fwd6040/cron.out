@@ -1,0 +1,135 @@
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "/home/replay/fwd6040/fwd6040.py", line 310, in <module>
+    main()
+  File "/home/replay/fwd6040/fwd6040.py", line 144, in main
+    raw = {s: get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{s}.json") for s in ("SPY", "TLT")}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/replay/fwd6040/fwd6040.py", line 48, in get
+    raise RuntimeError(f"fetch failed {url}: {err}")
+RuntimeError: fetch failed https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json: HTTP Error 403: Forbidden

@@ -1,0 +1,42 @@
+{
+ "as_of": "2026-11-27",
+ "book_start": "2026-07-10",
+ "go_live": "2026-11-25",
+ "yahoo_overlap_max_close_diff": 0.0,
+ "trades_closed": 5,
+ "wins": 4,
+ "mean_net_per_trade": 0.006769,
+ "unit_total_pct": 3.399,
+ "by_phase": {
+  "catch-up": 5,
+  "forward": 0
+ },
+ "open_position": null,
+ "account_100k": 103568.41,
+ "today_action": "FLAT",
+ "G3_overnight": {
+  "nights": 93,
+  "win": 0.591,
+  "mean_net_per_night": 0.000641,
+  "total_pct": 6.023,
+  "by_phase": {
+   "catch-up": 93,
+   "forward": 0
+  },
+  "today_action": "FLAT (below SMA200)",
+  "observation_lines": {
+   "QQQ": {
+    "nights": 85,
+    "mean_net_per_night": -0.00023,
+    "total_pct": -2.267,
+    "today": "FLAT"
+   },
+   "IWM": {
+    "nights": 76,
+    "mean_net_per_night": 0.000788,
+    "total_pct": 6.031,
+    "today": "FLAT"
+   }
+  }
+ }
+}

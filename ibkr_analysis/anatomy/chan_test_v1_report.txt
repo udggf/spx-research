@@ -1,0 +1,16 @@
+CHAN SETUPS ON SPY 2016-2023 (book numbers; entry 09:31 unless stated; SPY costs)
+source check: panel vs spy_daily daily high median diff 0.00 bp, low 0.00 bp (2.6% of days > 2 bp)
+
+C1 buy-on-gap / short-on-gap, 1.0 sigma beyond prior low / high, against SMA20: trades 1 long / 5 short | raw net -8.6 bp/trade, win 50% 
+   excess over the year's average: DESIGN -7.5 bp (t -0.36, n 5) | CONFIRM +nan bp (t +nan, n 1) | CONFIRM years 2020 +nan 2021 +nan 2022 +nan 2023 +nan -> TOO RARE TO JUDGE
+   [info] C1 entered at the 09:30 open print: trades 1 long / 5 short | raw net -13.2 bp/trade, win 17% 
+   excess over the year's average: DESIGN -11.2 bp (t -0.56, n 5) | CONFIRM +nan bp (t +nan, n 1) | CONFIRM years 2020 +nan 2021 +nan 2022 +nan 2023 +nan -> TOO RARE TO JUDGE
+C2 opening-gap momentum, 0.1 sigma beyond prior high / low, VIX(t-1) <= 35: trades 421 long / 233 short | raw net -0.1 bp/trade, win 51% 
+   excess over the year's average: DESIGN +3.2 bp (t +0.92, n 334) | CONFIRM -5.5 bp (t -1.04, n 320) | CONFIRM years 2020 -11.4 2021 +2.1 2022 -7.8 2023 -4.1 -> FAIL
+   [info] C2 entered at the 09:30 open print: trades 421 long / 233 short | raw net -0.7 bp/trade, win 52% 
+   excess over the year's average: DESIGN +3.7 bp (t +1.08, n 334) | CONFIRM -7.3 bp (t -1.39, n 320) | CONFIRM years 2020 -13.2 2021 +2.6 2022 -10.6 2023 -7.1 -> FAIL
+   [info] C2 days with VIX(t-1) > 35 (book: momentum fails there): 23, raw mean +50.8 bp
+C3 prior close -> 15:45 beyond +/-2%, follow 15:45 -> 16:00: trades 56 long / 78 short | raw net +6.7 bp/trade, win 55% 
+   excess over the year's average: DESIGN +11.8 bp (t +1.79, n 35) | CONFIRM +4.6 bp (t +0.54, n 99) | CONFIRM years 2020 +10.4 2021 -22.2 2022 +1.8 2023 +nan -> FAIL
+C4 daily momentum (40) + pullback (30): in the market 13% of days (7% long, 5% short), entries 106
+   daily excess over the year's average day: DESIGN -4.86 bp (t -0.50) | CONFIRM -10.04 bp (t -0.93) | CONFIRM years 2020 -14.9 2021 +34.1 2022 -7.8 2023 -28.4 -> FAIL

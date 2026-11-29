@@ -1,0 +1,6 @@
+VERSION 1: threshold +6.55 | trades 24 | total $222 | per trade $9.25 | win 54% | day t +0.84 -> survives real fills (not proof)
+   by month: 2025-11 +134, 2025-12 -72, 2026-01 -48, 2026-02 +136, 2026-04 -91, 2026-05 -27, 2026-06 +191
+   actions: {('C', 20): {'size': 13, 'mean': -1.23}, ('C', 60): {'size': 1, 'mean': -34.08}, ('P', 20): {'size': 10, 'mean': 27.22}}
+VERSION 2: threshold +5.22 | trades 27 | total $153 | per trade $5.66 | win 44% | day t +0.66 -> survives real fills (not proof)
+   by month: 2025-11 +76, 2025-12 -43, 2026-01 +32, 2026-02 +56, 2026-03 +100, 2026-04 -1, 2026-05 -27, 2026-06 -40
+   actions: {('C', 20): {'size': 15, 'mean': 2.65}, ('P', 20): {'size': 12, 'mean': 9.42}}

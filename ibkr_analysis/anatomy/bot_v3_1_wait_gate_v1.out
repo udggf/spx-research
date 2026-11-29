@@ -1,0 +1,8 @@
+v3 (frozen)            kappa +0.286 | unedited 90 +0.317 | exact 54.2% | calls [47, 18, 31] (his [40, 24, 32]) | holds on his holds 21%, on his trades 18% | same side where both trade 80% (59)
+v3.1 = v3 + wait gate  kappa +0.048 | unedited 90 +0.046 | exact 29.2% | calls [2, 91, 3] (his [40, 24, 32]) | holds on his holds 100%, on his trades 93% | same side where both trade 80% (5)
+   gate reasons fired (on v3's Buy / Sell calls): {'no solid candle': 47, 'against short frames': 30, 'level in the way': 14, 'chasing a stretch': 14}
+FROZEN_2026-11-28_bot-v3-1.json written.
+
+real	0m38.965s
+user	0m0.015s
+sys	0m0.077s

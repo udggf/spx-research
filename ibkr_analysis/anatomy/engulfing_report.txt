@@ -1,0 +1,38 @@
+ENGULFING (吞没) - SPY 2016-2023 (PREREG_2026-11-21_engulfing.md)
+edge = % of engulfing cases followed by a move in the engulfing direction, minus the share of ALL candles moving that way
+(removes SPY's upward drift). Verdict horizon = 3 candles. DESIGN 2016-2019 chooses, CONFIRM 2020-2023 checks once.
+
+==================== 1m ====================
+  DESIGN 2016-19 K=1: engulfing  10963 cases, right  48.7% (baseline up 50.5% / down 49.5%) edge  -1.2 pts (t -3.0) | shape WITHOUT trend   9741: edge  -1.8 (t -3.8)
+  DESIGN 2016-19 K=3: engulfing  10900 cases, right  49.6% (baseline up 50.9% / down 49.1%) edge  -0.4 pts (t -1.1) | shape WITHOUT trend   9683: edge  -1.9 (t -3.6)
+  DESIGN 2016-19 K=6: engulfing  10805 cases, right  51.3% (baseline up 51.3% / down 48.7%) edge  +1.3 pts (t +2.3) | shape WITHOUT trend   9610: edge  -2.1 (t -3.8)
+  DESIGN K=3 volume (ch. 15): heavier 2nd candle   5680 right  48.9% | not heavier   5220 right  50.4% | diff  -1.5 pts (t -1.4)
+
+==================== 15m ====================
+  DESIGN 2016-19 K=1: engulfing    879 cases, right  47.7% (baseline up 52.2% / down 47.8%) edge  -2.2 pts (t -0.4) | shape WITHOUT trend    831: edge  -1.0 (t -0.5)
+  DESIGN 2016-19 K=3: engulfing    814 cases, right  49.1% (baseline up 53.2% / down 46.8%) edge  -0.6 pts (t -0.7) | shape WITHOUT trend    754: edge  -1.8 (t -1.3)
+  DESIGN 2016-19 K=6: engulfing    705 cases, right  49.6% (baseline up 54.2% / down 45.8%) edge  -0.1 pts (t -0.1) | shape WITHOUT trend    634: edge  +0.3 (t -0.3)
+  DESIGN K=3 volume (ch. 15): heavier 2nd candle    430 right  47.1% | not heavier    384 right  51.4% | diff  -4.3 pts (t -1.2)
+
+==================== 1h ====================
+  DESIGN 2016-19 K=1: engulfing    245 cases, right  46.1% (baseline up 53.4% / down 46.6%) edge  -3.6 pts (t -0.8) | shape WITHOUT trend    212: edge  -0.6 (t -0.1)
+  DESIGN 2016-19 K=3: engulfing    245 cases, right  49.8% (baseline up 55.1% / down 44.9%) edge  +0.2 pts (t +0.1) | shape WITHOUT trend    212: edge  -6.4 (t -2.0)
+  DESIGN 2016-19 K=6: engulfing    245 cases, right  51.6% (baseline up 55.4% / down 44.6%) edge  +2.0 pts (t +0.8) | shape WITHOUT trend    212: edge  -5.8 (t -1.9)
+  DESIGN K=3 volume (ch. 15): heavier 2nd candle    115 right  50.4% | not heavier    130 right  49.2% | diff  +1.2 pts (t +0.2)
+
+==================== 4h ====================
+  DESIGN 2016-19 K=1: engulfing     63 cases, right  42.9% (baseline up 54.4% / down 45.6%) edge  -5.7 pts (t -0.9) | shape WITHOUT trend     60: edge  -5.8 (t -0.9)
+  DESIGN 2016-19 K=3: engulfing     63 cases, right  52.4% (baseline up 58.2% / down 41.8%) edge  +5.1 pts (t +0.8) | shape WITHOUT trend     60: edge  +5.3 (t +0.9)
+  DESIGN 2016-19 K=6: engulfing     63 cases, right  42.9% (baseline up 61.0% / down 39.0%) edge  -3.5 pts (t -0.6) | shape WITHOUT trend     60: edge  -2.4 (t -0.4)
+  DESIGN K=3 volume (ch. 15): heavier 2nd candle     35 right  45.7% | not heavier     28 right  60.7% | diff  +nan pts (t +nan)
+
+==================== daily ====================
+  DESIGN 2016-19 K=1: engulfing     27 cases, right  44.4% (baseline up 55.7% / down 44.3%) edge  -1.5 pts (t -0.2) | shape WITHOUT trend     34: edge  -4.3 (t -0.5)
+  DESIGN 2016-19 K=3: engulfing     27 cases, right  40.7% (baseline up 62.5% / down 37.5%) edge  -0.5 pts (t -0.1) | shape WITHOUT trend     34: edge  -8.8 (t -1.0)
+  DESIGN 2016-19 K=6: engulfing     27 cases, right  44.4% (baseline up 63.7% / down 36.3%) edge  +4.1 pts (t +0.5) | shape WITHOUT trend     34: edge  -6.2 (t -0.7)
+  DESIGN K=3 volume (ch. 15): heavier 2nd candle     17 right  29.4% | not heavier     10 right  60.0% | diff  +nan pts (t +nan)
+
+SELECTED ON DESIGN 2016-2019: C1 (engulfing edge) none | C2 (heavier volume helps) none
+
+==================== CONFIRM 2020-2023 (only selected timeframes) ====================
+  nothing selected on DESIGN -> both claims FAIL; CONFIRM years not looked at.

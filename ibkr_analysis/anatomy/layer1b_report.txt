@@ -1,0 +1,21 @@
+GEX (prior day, $bn per 1% move): negative on 14% of days; positive split at 2.72
+
+A) LATE-DAY MOMENTUM (Baltussen et al.): last-half-hour return on rest-of-day return (prior close -> 15:30)
+  2022-23 NEGATIVE gamma : 127 days | slope x100  +1.82 (t +0.76) | same direction  54% | avg |last half hour| 31.6 bp
+  2022-23 low positive   : 187 days | slope x100  +2.65 (t +1.68) | same direction  55% | avg |last half hour| 18.8 bp
+  2022-23 high positive  : 186 days | slope x100  +0.07 (t +0.02) | same direction  49% | avg |last half hour| 16.1 bp
+  2024-25 NEGATIVE gamma : 10 days (too few)
+  2024-25 low positive   :  60 days | slope x100  -7.84 (t -2.26) | same direction  37% | avg |last half hour| 28.4 bp
+  2024-25 high positive  : 391 days | slope x100  -2.24 (t -1.14) | same direction  47% | avg |last half hour| 13.5 bp
+
+B) 30-MINUTE AUTOCORRELATION within the day (10:00-16:00), by gamma group (+ = momentum, - = mean reversion)
+  2022-23 NEGATIVE gamma : 127 days | pooled autocorr +0.007 | mean per-day -0.100 (t -4.00)
+  2022-23 low positive   : 187 days | pooled autocorr +0.065 | mean per-day -0.071 (t -3.06)
+  2022-23 high positive  : 186 days | pooled autocorr +0.006 | mean per-day -0.089 (t -4.06)
+  2024-25 low positive   :  60 days | pooled autocorr +0.003 | mean per-day -0.049 (t -1.18)
+  2024-25 high positive  : 391 days | pooled autocorr +0.009 | mean per-day -0.080 (t -5.22)
+
+C) LAYER 2 link: opening-range breaks - follow-through vs random levels, by gamma group (design years only)
+  NEGATIVE gamma : OR touches 180 | bounce 51.7% vs random 56.8% | follow-through after break 60.5% vs random 55.9%
+  low positive   : OR touches 268 | bounce 60.1% vs random 56.1% | follow-through after break 48.6% vs random 57.0%
+  high positive  : OR touches 272 | bounce 57.0% vs random 59.0% | follow-through after break 58.6% vs random 52.7%

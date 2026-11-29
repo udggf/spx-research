@@ -1,0 +1,9 @@
+STEP 3c (part 1) - VOLUME SEQUENCES RECORDED, SPY 2016-2023, average number per year
+
+1m    : SV 370 | TV 363 | ST 1289 | STx 1052 | DT 992 | DTx 1048 | WV- 1130 | WV+ 944 | SOT-h 247 | SOT-l 337 | SOT+h 226 | SOT+l 263
+15m   : SV 22 | TV 11 | ST 82 | STx 60 | DT 42 | DTx 68 | WV- 90 | WV+ 54 | SOT-h 16 | SOT-l 25 | SOT+h 13 | SOT+l 17
+1h    : SV 4 | TV 2 | ST 18 | STx 14 | DT 10 | DTx 13 | WV- 30 | WV+ 15 | SOT-h 6 | SOT-l 10 | SOT+h 5 | SOT+l 5
+4h    : SV 0 | TV 0 | ST 3 | STx 5 | DT 1 | DTx 2 | WV- 12 | WV+ 5 | SOT-h 4 | SOT-l 4 | SOT+h 1 | SOT+l 2
+daily : SV 0 | TV 0 | ST 1 | STx 3 | DT 0 | DTx 1 | WV- 6 | WV+ 2 | SOT-h 3 | SOT-l 2 | SOT+h 0 | SOT+l 1
+
+Codes: SV = stopping volume; TV = topping-out volume; ST = successful test of supply (low volume); STx = FAILED test of supply (high volume); DT = successful test of demand (low volume); DTx = FAILED test of demand (high volume); WV- = higher high on lower wave volume; WV+ = lower low on lower wave volume; SOT-h = up-thrust shortening, heavier wave volume; SOT-l = up-thrust shortening, lighter wave volume; SOT+h = down-thrust shortening, heavier wave volume; SOT+l = down-thrust shortening, lighter wave volume

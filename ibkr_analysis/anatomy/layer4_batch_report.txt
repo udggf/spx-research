@@ -1,0 +1,175 @@
+days: 1123 (955 parquet, 168 quote days to 2026-07-09)
+
+================ TEST C - overnight gap fade (enter 9:31 open against the gap, target prior close) ================
+  DESIGN G 0.25% exit 12:00: days  478 | mean  +1.10 bp/day (t +0.47) | total   +525.4 | trades  305 ( 13.3/mo) | per trade  +1.72 | win 54.4% | PF 1.07 | maxDD -1229.5 | w/o 2 best  +0.24
+  DESIGN G 0.25% exit 15:59: days  478 | mean  -1.30 bp/day (t -0.41) | total   -620.8 | trades  305 ( 13.3/mo) | per trade  -2.04 | win 56.7% | PF 0.94 | maxDD -1788.7 | w/o 2 best  -2.30
+  DESIGN G 0.50% exit 12:00: days  478 | mean  -1.02 bp/day (t -0.48) | total   -487.0 | trades  189 (  8.2/mo) | per trade  -2.58 | win 47.6% | PF 0.92 | maxDD -1464.2 | w/o 2 best  -1.89
+  DESIGN G 0.50% exit 15:59: days  478 | mean  -1.45 bp/day (t -0.51) | total   -694.9 | trades  189 (  8.2/mo) | per trade  -3.68 | win 50.8% | PF 0.92 | maxDD -1512.6 | w/o 2 best  -2.46
+  DESIGN G 0.75% exit 12:00: days  478 | mean  -0.89 bp/day (t -0.48) | total   -423.9 | trades  108 (  4.7/mo) | per trade  -3.92 | win 45.4% | PF 0.89 | maxDD -1328.8 | w/o 2 best  -1.76
+  DESIGN G 0.75% exit 15:59: days  478 | mean  -0.83 bp/day (t -0.33) | total   -395.9 | trades  108 (  4.7/mo) | per trade  -3.67 | win 50.0% | PF 0.93 | maxDD -1474.2 | w/o 2 best  -1.83
+CHOSEN on DESIGN: G 0.25%, exit 12:00, t +0.47 (gate 2.39)
+  DESIGN 2022-23       actual      : days  478 | mean  +1.10 bp/day (t +0.47) | total   +525.4 | trades  305 ( 13.3/mo) | per trade  +1.72 | win 54.4% | PF 1.07 | maxDD -1229.5 | w/o 2 best  +0.24
+                       2x cost     : days  478 | mean  +0.96 bp/day (t +0.41) | total   +458.6 | trades  305 ( 13.3/mo) | per trade  +1.50 | win 54.4% | PF 1.06 | maxDD -1255.4 | w/o 2 best  +0.10
+                       MES 0.71 bp : days  478 | mean  +0.79 bp/day (t +0.34) | total   +375.8 | trades  305 ( 13.3/mo) | per trade  +1.23 | win 54.1% | PF 1.05 | maxDD -1286.0 | w/o 2 best  -0.08
+                       with the gap: mean  -0.64 bp/day (t -0.23)
+                       random dir  : mean  -0.11, 95th pct  +3.56 bp/day
+      2022: days  230 | mean  -0.07 bp/day (t -0.02) | total    -17.1 | trades  168 ( 15.3/mo) | per trade  -0.10 | win 53.6% | PF 1.00 | maxDD -1229.5 | w/o 2 best  -1.89
+      2023: days  248 | mean  +2.19 bp/day (t +1.02) | total   +542.6 | trades  137 ( 11.4/mo) | per trade  +3.96 | win 55.5% | PF 1.23 | maxDD  -282.5 | w/o 2 best  +1.32
+  CONFIRM 2024-Oct25   actual      : days  457 | mean  +0.60 bp/day (t +0.30) | total   +275.7 | trades  243 ( 11.0/mo) | per trade  +1.13 | win 53.9% | PF 1.06 | maxDD  -450.8 | w/o 2 best  -0.68
+                       2x cost     : days  457 | mean  +0.52 bp/day (t +0.26) | total   +236.8 | trades  243 ( 11.0/mo) | per trade  +0.97 | win 53.9% | PF 1.05 | maxDD  -464.8 | w/o 2 best  -0.77
+                       MES 0.71 bp : days  457 | mean  +0.31 bp/day (t +0.16) | total   +142.1 | trades  243 ( 11.0/mo) | per trade  +0.58 | win 53.9% | PF 1.03 | maxDD  -500.6 | w/o 2 best  -0.98
+                       with the gap: mean  -0.87 bp/day (t -0.44)
+                       random dir  : mean  +0.02, 95th pct  +3.24 bp/day
+      2024: days  249 | mean  -0.12 bp/day (t -0.06) | total    -29.5 | trades  130 ( 10.8/mo) | per trade  -0.23 | win 53.8% | PF 0.99 | maxDD  -427.1 | w/o 2 best  -1.22
+      2025: days  208 | mean  +1.47 bp/day (t +0.39) | total   +305.2 | trades  113 ( 11.3/mo) | per trade  +2.70 | win 54.0% | PF 1.12 | maxDD  -419.4 | w/o 2 best  -1.16
+  THIRD Nov25-Jul26    actual      : days  168 | mean  +4.32 bp/day (t +1.55) | total   +725.3 | trades   93 ( 10.3/mo) | per trade  +7.80 | win 53.8% | PF 1.50 | maxDD  -401.7 | w/o 2 best  +2.50
+                       2x cost     : days  168 | mean  +4.25 bp/day (t +1.53) | total   +713.2 | trades   93 ( 10.3/mo) | per trade  +7.67 | win 53.8% | PF 1.49 | maxDD  -403.9 | w/o 2 best  +2.43
+                       MES 0.71 bp : days  168 | mean  +4.00 bp/day (t +1.44) | total   +671.4 | trades   93 ( 10.3/mo) | per trade  +7.22 | win 53.8% | PF 1.45 | maxDD  -412.2 | w/o 2 best  +2.19
+                       with the gap: mean  -4.77 bp/day (t -1.48)
+                       random dir  : mean  -0.01, 95th pct  +4.82 bp/day
+      2025: days   39 | mean  +7.31 bp/day (t +1.07) | total   +285.2 | trades   19 (  9.5/mo) | per trade +15.01 | win 57.9% | PF 1.89 | maxDD  -116.0 | w/o 2 best  +0.27
+      2026: days  129 | mean  +3.41 bp/day (t +1.15) | total   +440.1 | trades   74 ( 10.6/mo) | per trade  +5.95 | win 52.7% | PF 1.39 | maxDD  -401.7 | w/o 2 best  +1.53
+                       REAL QUOTES : days  168 | mean  +3.81 bp/day (t +1.38) | total   +640.0 | trades   93 ( 10.3/mo) | per trade  +6.88 | win 53.8% | PF 1.43 | maxDD  -419.2 | w/o 2 best  +2.00
+    DESIGN mean > 0           : yes
+    CONFIRM mean > 0          : yes
+    CONFIRM t >= 2            : NO
+    beats baseline            : yes
+    beats random 95th         : NO
+    CONFIRM > 0 at 2x cost    : yes
+    DESIGN gate t >= 2.39     : NO
+    third look t +1.55 -> not below -1 SE
+
+================ TEST D - VWAP trend (long above VWAP, short below, flips at next open; exact published rule) ================
+
+### cadence 1-min (published)
+  DESIGN 2022-23       actual      : days  478 | mean  +2.02 bp/day (t +0.47) | total   +963.5 | trades 8210 (357.0/mo) | per trade  +0.12 | win 16.8% | PF 1.02 | maxDD -1314.2 | w/o 2 best  +0.55
+                       2x cost     : days  478 | mean  -1.71 bp/day (t -0.39) | total   -816.7 | trades 8210 (357.0/mo) | per trade  -0.10 | win 16.2% | PF 0.98 | maxDD -2213.2 | w/o 2 best  -3.19
+                       MES 0.71 bp : days  478 | mean  -6.45 bp/day (t -1.45) | total  -3085.3 | trades 8210 (357.0/mo) | per trade  -0.38 | win 15.7% | PF 0.93 | maxDD -4172.9 | w/o 2 best  -7.95
+                       buy & hold  : mean  +3.61 bp/day (t +0.78)
+                       random dir  : mean  -3.69, 95th pct  +3.89 bp/day
+      2022: days  230 | mean  +5.23 bp/day (t +0.69) | total  +1202.3 | trades 3822 (347.5/mo) | per trade  +0.31 | win 17.2% | PF 1.05 | maxDD -1314.2 | w/o 2 best  +2.19
+      2023: days  248 | mean  -0.96 bp/day (t -0.22) | total   -238.8 | trades 4388 (365.7/mo) | per trade  -0.05 | win 16.5% | PF 0.99 | maxDD -1059.0 | w/o 2 best  -2.54
+  CONFIRM 2024-Oct25   actual      : days  457 | mean  -0.31 bp/day (t -0.08) | total   -143.6 | trades 7739 (351.8/mo) | per trade  -0.02 | win 15.7% | PF 0.99 | maxDD -1297.8 | w/o 2 best  -2.06
+                       2x cost     : days  457 | mean  -3.02 bp/day (t -0.77) | total  -1378.4 | trades 7739 (351.8/mo) | per trade  -0.18 | win 15.3% | PF 0.95 | maxDD -1613.7 | w/o 2 best  -4.76
+                       MES 0.71 bp : days  457 | mean  -9.64 bp/day (t -2.39) | total  -4403.6 | trades 7739 (351.8/mo) | per trade  -0.57 | win 14.3% | PF 0.86 | maxDD -4415.2 | w/o 2 best -11.37
+                       buy & hold  : mean  +1.54 bp/day (t +0.38)
+                       random dir  : mean  -2.63, 95th pct  +4.13 bp/day
+      2024: days  249 | mean  +1.29 bp/day (t +0.30) | total   +320.7 | trades 4355 (362.9/mo) | per trade  +0.07 | win 15.0% | PF 1.02 | maxDD  -556.6 | w/o 2 best  -0.90
+      2025: days  208 | mean  -2.23 bp/day (t -0.33) | total   -464.3 | trades 3384 (338.4/mo) | per trade  -0.14 | win 16.7% | PF 0.97 | maxDD -1297.8 | w/o 2 best  -6.10
+  THIRD Nov25-Jul26    actual      : days  168 | mean  -2.52 bp/day (t -0.47) | total   -424.1 | trades 2999 (333.2/mo) | per trade  -0.14 | win 18.1% | PF 0.96 | maxDD -1050.7 | w/o 2 best  -5.28
+                       2x cost     : days  168 | mean  -4.83 bp/day (t -0.88) | total   -811.4 | trades 2999 (333.2/mo) | per trade  -0.27 | win 17.8% | PF 0.93 | maxDD -1392.3 | w/o 2 best  -7.60
+                       MES 0.71 bp : days  168 | mean -12.89 bp/day (t -2.25) | total  -2166.0 | trades 2999 (333.2/mo) | per trade  -0.72 | win 16.7% | PF 0.83 | maxDD -2587.7 | w/o 2 best -15.71
+                       buy & hold  : mean  +1.63 bp/day (t +0.31)
+                       random dir  : mean  -2.13, 95th pct  +6.41 bp/day
+      2025: days   39 | mean  +6.63 bp/day (t +0.59) | total   +258.6 | trades  682 (341.0/mo) | per trade  +0.38 | win 20.1% | PF 1.11 | maxDD  -234.1 | w/o 2 best  -3.38
+      2026: days  129 | mean  -5.29 bp/day (t -0.86) | total   -682.6 | trades 2317 (331.0/mo) | per trade  -0.29 | win 17.6% | PF 0.92 | maxDD  -940.0 | w/o 2 best  -7.98
+                       REAL QUOTES : days  168 | mean -12.19 bp/day (t -2.12) | total  -2047.9 | trades 2999 (333.2/mo) | per trade  -0.68 | win 16.8% | PF 0.84 | maxDD -2494.3 | w/o 2 best -14.99
+    DESIGN mean > 0           : yes
+    CONFIRM mean > 0          : NO
+    CONFIRM t >= 2            : NO
+    beats baseline            : NO
+    beats random 95th         : NO
+    CONFIRM > 0 at 2x cost    : NO
+    third look t -0.47 -> not below -1 SE
+
+### cadence 5-min (info)
+  DESIGN 2022-23       actual      : days  478 | mean  -0.84 bp/day (t -0.19) | total   -402.8 | trades 3781 (164.4/mo) | per trade  -0.11 | win 23.1% | PF 0.99 | maxDD -1927.0 | w/o 2 best  -2.39
+  CONFIRM 2024-Oct25   actual      : days  457 | mean  +3.34 bp/day (t +0.89) | total  +1526.0 | trades 3517 (159.9/mo) | per trade  +0.43 | win 23.4% | PF 1.07 | maxDD  -577.2 | w/o 2 best  +1.09
+  THIRD Nov25-Jul26    actual      : days  168 | mean  +0.77 bp/day (t +0.14) | total   +129.9 | trades 1347 (149.7/mo) | per trade  +0.10 | win 26.0% | PF 1.01 | maxDD  -785.5 | w/o 2 best  -2.06
+
+### cadence 30-min (info)
+  DESIGN 2022-23       actual      : days  478 | mean  +3.53 bp/day (t +0.82) | total  +1689.2 | trades 1461 ( 63.5/mo) | per trade  +1.16 | win 33.9% | PF 1.07 | maxDD -1485.1 | w/o 2 best  +2.03
+  CONFIRM 2024-Oct25   actual      : days  457 | mean  +1.97 bp/day (t +0.61) | total   +899.6 | trades 1396 ( 63.5/mo) | per trade  +0.64 | win 33.2% | PF 1.05 | maxDD -1179.7 | w/o 2 best  +0.30
+  THIRD Nov25-Jul26    actual      : days  168 | mean  -0.40 bp/day (t -0.08) | total    -68.0 | trades  523 ( 58.1/mo) | per trade  -0.13 | win 35.6% | PF 0.99 | maxDD -1098.1 | w/o 2 best  -3.17
+
+================ TEST E - volatility surprise (top tercile RV 9:30-10:00 vs 20-day mean) -> first-30-min direction ================
+  surprise cut (DESIGN top tercile): ratio > 1.06
+
+### SURPRISE days (tested)
+  DESIGN 2022-23       actual      : days  478 | mean  +0.25 bp/day (t +0.09) | total   +119.5 | trades  159 (  6.9/mo) | per trade  +0.75 | win 53.5% | PF 1.02 | maxDD -1353.9 | w/o 2 best  -1.27
+                       2x cost     : days  478 | mean  +0.18 bp/day (t +0.07) | total    +84.6 | trades  159 (  6.9/mo) | per trade  +0.53 | win 53.5% | PF 1.01 | maxDD -1365.0 | w/o 2 best  -1.34
+                       MES 0.71 bp : days  478 | mean  +0.09 bp/day (t +0.03) | total    +41.5 | trades  159 (  6.9/mo) | per trade  +0.26 | win 52.8% | PF 1.01 | maxDD -1376.9 | w/o 2 best  -1.43
+                       always long : mean  +0.17 bp/day (t +0.06)
+                       random dir  : mean  -0.16, 95th pct  +4.19 bp/day
+      2022: days  230 | mean  +0.51 bp/day (t +0.10) | total   +116.2 | trades   83 (  7.5/mo) | per trade  +1.40 | win 51.8% | PF 1.03 | maxDD -1353.9 | w/o 2 best  -2.66
+      2023: days  248 | mean  +0.01 bp/day (t +0.01) | total     +3.3 | trades   76 (  6.3/mo) | per trade  +0.04 | win 55.3% | PF 1.00 | maxDD  -376.1 | w/o 2 best  -1.21
+  CONFIRM 2024-Oct25   actual      : days  457 | mean  -0.44 bp/day (t -0.14) | total   -201.0 | trades  164 (  7.5/mo) | per trade  -1.23 | win 48.2% | PF 0.96 | maxDD -1270.8 | w/o 2 best  -2.96
+                       2x cost     : days  457 | mean  -0.50 bp/day (t -0.16) | total   -227.4 | trades  164 (  7.5/mo) | per trade  -1.39 | win 48.2% | PF 0.96 | maxDD -1285.4 | w/o 2 best  -3.02
+                       MES 0.71 bp : days  457 | mean  -0.64 bp/day (t -0.21) | total   -291.1 | trades  164 (  7.5/mo) | per trade  -1.78 | win 47.6% | PF 0.95 | maxDD -1319.5 | w/o 2 best  -3.15
+                       always long : mean  +0.63 bp/day (t +0.21)
+                       random dir  : mean  +0.08, 95th pct  +5.09 bp/day
+      2024: days  249 | mean  -3.32 bp/day (t -1.20) | total   -827.1 | trades   94 (  7.8/mo) | per trade  -8.80 | win 46.8% | PF 0.71 | maxDD -1157.7 | w/o 2 best  -4.76
+      2025: days  208 | mean  +3.01 bp/day (t +0.52) | total   +626.1 | trades   70 (  7.0/mo) | per trade  +8.94 | win 50.0% | PF 1.24 | maxDD  -862.6 | w/o 2 best  -2.52
+  THIRD Nov25-Jul26    actual      : days  168 | mean  -6.02 bp/day (t -1.64) | total  -1012.1 | trades   63 (  7.0/mo) | per trade -16.07 | win 41.3% | PF 0.56 | maxDD -1075.8 | w/o 2 best  -7.43
+                       2x cost     : days  168 | mean  -6.07 bp/day (t -1.65) | total  -1020.3 | trades   63 (  7.0/mo) | per trade -16.19 | win 41.3% | PF 0.56 | maxDD -1083.5 | w/o 2 best  -7.48
+                       MES 0.71 bp : days  168 | mean  -6.24 bp/day (t -1.70) | total  -1048.7 | trades   63 (  7.0/mo) | per trade -16.65 | win 41.3% | PF 0.55 | maxDD -1111.2 | w/o 2 best  -7.64
+                       always long : mean  +3.49 bp/day (t +0.95)
+                       random dir  : mean  +0.11, 95th pct  +5.99 bp/day
+      2025: days   39 | mean -10.79 bp/day (t -1.06) | total   -421.0 | trades   11 (  5.5/mo) | per trade -38.27 | win 36.4% | PF 0.39 | maxDD  -555.8 | w/o 2 best -15.77
+      2026: days  129 | mean  -4.58 bp/day (t -1.25) | total   -591.1 | trades   52 (  7.4/mo) | per trade -11.37 | win 42.3% | PF 0.64 | maxDD  -720.8 | w/o 2 best  -6.39
+                       REAL QUOTES : days  168 | mean  -6.38 bp/day (t -1.73) | total  -1072.0 | trades   63 (  7.0/mo) | per trade -17.02 | win 41.3% | PF 0.55 | maxDD -1134.4 | w/o 2 best  -7.78
+    DESIGN mean > 0           : yes
+    CONFIRM mean > 0          : NO
+    CONFIRM t >= 2            : NO
+    beats baseline            : NO
+    beats random 95th         : NO
+    CONFIRM > 0 at 2x cost    : NO
+    third look t -1.64 -> DECAYING (below -1 SE)
+
+### non-surprise days (info only)
+  DESIGN 2022-23       actual      : days  478 | mean  +0.93 bp/day (t +0.28) | total   +443.3 | trades  319 ( 13.9/mo) | per trade  +1.39 | win 51.1% | PF 1.04 | maxDD -1252.5 | w/o 2 best  -0.23
+  CONFIRM 2024-Oct25   actual      : days  457 | mean  +3.10 bp/day (t +1.61) | total  +1418.6 | trades  292 ( 13.3/mo) | per trade  +4.86 | win 53.4% | PF 1.30 | maxDD  -513.3 | w/o 2 best  +2.39
+  THIRD Nov25-Jul26    actual      : days  168 | mean  +5.48 bp/day (t +1.74) | total   +920.4 | trades  105 ( 11.7/mo) | per trade  +8.77 | win 61.0% | PF 1.57 | maxDD  -361.2 | w/o 2 best  +3.68
+
+================ TEST F - meta-model v2 entries (frozen) on SPY shares, exit choice ================
+  entries found in panel: 245 (219 OOS 2023-25, 26 third look)
+  DESIGN 2023 F0 own hold      : days   98 | mean  +6.56 bp/day (t +3.67) | total   +642.8 | trades  138 ( 11.5/mo) | per trade  +4.66 | win 63.8% | PF 2.44 | maxDD   -38.1 | w/o 2 best  +5.60
+  DESIGN 2023 F1 time 20       : days   98 | mean  +6.16 bp/day (t +3.52) | total   +603.6 | trades  138 ( 11.5/mo) | per trade  +4.37 | win 62.3% | PF 2.36 | maxDD   -38.1 | w/o 2 best  +5.20
+  DESIGN 2023 F2 time 60       : days   98 | mean +14.55 bp/day (t +4.82) | total  +1425.6 | trades  138 ( 11.5/mo) | per trade +10.33 | win 73.2% | PF 3.54 | maxDD   -50.1 | w/o 2 best +13.04
+  DESIGN 2023 F3 time 90       : days   98 | mean +20.32 bp/day (t +5.46) | total  +1991.3 | trades  138 ( 11.5/mo) | per trade +14.43 | win 72.5% | PF 4.15 | maxDD   -85.7 | w/o 2 best +18.37
+  DESIGN 2023 F4 TB 1/1 sd     : days   98 | mean +14.32 bp/day (t +4.83) | total  +1402.9 | trades  138 ( 11.5/mo) | per trade +10.17 | win 73.2% | PF 3.48 | maxDD   -50.1 | w/o 2 best +12.85
+  DESIGN 2023 F5 TB 1/2 sd     : days   98 | mean +14.51 bp/day (t +4.80) | total  +1421.9 | trades  138 ( 11.5/mo) | per trade +10.30 | win 73.2% | PF 3.52 | maxDD   -50.1 | w/o 2 best +13.00
+  DESIGN 2023 F6 TB 0.5/1.5 sd : days   98 | mean +13.40 bp/day (t +4.24) | total  +1313.3 | trades  138 ( 11.5/mo) | per trade  +9.52 | win 70.3% | PF 3.11 | maxDD   -62.3 | w/o 2 best +11.75
+CHOSEN on DESIGN 2023: F3 time 90, t +5.46 (gate 2.45)
+  DESIGN 2023          actual      : days   98 | mean +20.32 bp/day (t +5.46) | total  +1991.3 | trades  138 ( 11.5/mo) | per trade +14.43 | win 72.5% | PF 4.15 | maxDD   -85.7 | w/o 2 best +18.37
+                       2x cost     : days   98 | mean +20.02 bp/day (t +5.39) | total  +1962.3 | trades  138 ( 11.5/mo) | per trade +14.22 | win 72.5% | PF 4.07 | maxDD   -87.0 | w/o 2 best +18.08
+                       MES 0.71 bp : days   98 | mean +19.62 bp/day (t +5.28) | total  +1922.4 | trades  138 ( 11.5/mo) | per trade +13.93 | win 71.0% | PF 3.95 | maxDD   -88.6 | w/o 2 best +17.67
+                       always long : mean  +4.06 bp/day (t +0.97)
+                       random dir  : mean  -0.31, 95th pct  +5.34 bp/day
+      2023: days   98 | mean +20.32 bp/day (t +5.46) | total  +1991.3 | trades  138 ( 11.5/mo) | per trade +14.43 | win 72.5% | PF 4.15 | maxDD   -85.7 | w/o 2 best +18.37
+  CONFIRM 2024-25      actual      : days   63 | mean +47.09 bp/day (t +5.98) | total  +2966.4 | trades   81 (  3.7/mo) | per trade +36.62 | win 86.4% | PF 17.39 | maxDD   -53.4 | w/o 2 best +39.41
+                       2x cost     : days   63 | mean +46.88 bp/day (t +5.96) | total  +2953.2 | trades   81 (  3.7/mo) | per trade +36.46 | win 86.4% | PF 17.15 | maxDD   -53.5 | w/o 2 best +39.21
+                       MES 0.71 bp : days   63 | mean +46.38 bp/day (t +5.90) | total  +2922.0 | trades   81 (  3.7/mo) | per trade +36.07 | win 86.4% | PF 16.62 | maxDD   -53.9 | w/o 2 best +38.72
+                       always long : mean  +0.20 bp/day (t +0.02)
+                       random dir  : mean  -0.18, 95th pct +13.23 bp/day
+      2024: days   38 | mean +31.91 bp/day (t +4.90) | total  +1212.7 | trades   47 (  3.9/mo) | per trade +25.80 | win 85.1% | PF 9.99 | maxDD   -53.4 | w/o 2 best +27.29
+      2025: days   25 | mean +70.15 bp/day (t +4.29) | total  +1753.7 | trades   34 (  3.4/mo) | per trade +51.58 | win 88.2% | PF 39.07 | maxDD   -27.5 | w/o 2 best +51.81
+  THIRD Nov25-Jul26    actual      : days   20 | mean +57.60 bp/day (t +3.25) | total  +1152.0 | trades   26 (  3.2/mo) | per trade +44.31 | win 92.3% | PF 148.83 | maxDD    -6.8 | w/o 2 best +33.94
+                       2x cost     : days   20 | mean +57.43 bp/day (t +3.25) | total  +1148.6 | trades   26 (  3.2/mo) | per trade +44.18 | win 92.3% | PF 143.95 | maxDD    -6.9 | w/o 2 best +33.79
+                       MES 0.71 bp : days   20 | mean +56.84 bp/day (t +3.22) | total  +1136.9 | trades   26 (  3.2/mo) | per trade +43.73 | win 92.3% | PF 127.74 | maxDD    -7.4 | w/o 2 best +33.24
+                       always long : mean -22.70 bp/day (t -1.06)
+                       random dir  : mean  -0.06, 95th pct +26.61 bp/day
+      2025: days    6 | mean +98.00 bp/day (t +2.38) | total   +588.0 | trades    8 (  4.0/mo) | per trade +73.50 | win 100.0% | PF  nan | maxDD    +0.0 | w/o 2 best +48.89
+      2026: days   14 | mean +40.28 bp/day (t +2.34) | total   +563.9 | trades   18 (  3.0/mo) | per trade +31.33 | win 88.9% | PF 73.37 | maxDD    -6.8 | w/o 2 best +19.11
+                       REAL QUOTES : days   20 | mean +57.05 bp/day (t +3.23) | total  +1141.1 | trades   26 (  3.2/mo) | per trade +43.89 | win 92.3% | PF 131.43 | maxDD    -7.3 | w/o 2 best +33.41
+    DESIGN mean > 0           : yes
+    CONFIRM mean > 0          : yes
+    CONFIRM t >= 2            : yes
+    beats baseline            : yes
+    beats random 95th         : yes
+    CONFIRM > 0 at 2x cost    : yes
+    DESIGN gate t >= 2.45     : yes
+    third look t +3.25 -> not below -1 SE
+  for comparison, the same entries as 0DTE options ($ per contract, earlier estimate / real quotes):
+         size   mean
+   y                
+   2023   138   0.11
+   2024    47   5.17
+   2025    42  12.23
+   2026    18   6.64
+
+================ BATCH VERDICTS ================
+  C gap fade                  : FAIL
+  D VWAP trend                : FAIL
+  E vol surprise              : FAIL
+  F meta-model on SPY shares  : PASS

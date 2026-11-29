@@ -1,0 +1,38 @@
+loading quotes for 2011 days ...
+rows kept (expiry within 5 days): 1705318
+days with a next-day expiry and quotes: 1524; news eves 230 of 274 (44 had no expiry on the news day); missing quotes 0
+ATM call: mean ask $1.72, spread 1.2% of mid; exits priced from a real end-of-day quote 98%; SPY close-to-close on news days +5.8 bp, other days +5.6 bp
+   A long ATM call                  news eves  N  230 win  39.1% mean   +5.6% median  -70.2% mid  +13.8% | bound95   -8.3 | halves 11.8 (105) / 0.4 (125) | wo2 5.1 / -5.8
+   A long ATM call                  other days N 1294 win  35.8% mean   -6.3% median  -70.2% mid   +2.0% | bound95  -11.8 | halves -3.1 (513) / -8.5 (781) | wo2 -5.2 / -10.1
+                                    news minus other: +11.9 points, bound95 -3.2, bound97.5 -6.0
+   B call debit spread ATM / +1%    news eves  N  230 win  42.6% mean   -0.2% median  -62.4% mid  +13.1% | bound95  -12.5 | halves 2.4 (105) / -2.4 (125) | wo2 -3.0 / -6.3
+   B call debit spread ATM / +1%    other days N 1294 win  38.3% mean   -9.7% median  -67.1% mid   +3.1% | bound95  -14.8 | halves -6.6 (513) / -11.8 (781) | wo2 -8.2 / -12.9
+                                    news minus other: +9.5 points, bound95 -3.8, bound97.5 -6.3
+   C put credit spread ATM / -1%    news eves  N  230 win  67.0% mean   -1.6% median  +23.6% mid   +2.2% | bound95   -7.5 | halves -3.9 (105) / 0.5 (125) | wo2 -5.0 / -0.9
+   C put credit spread ATM / -1%    other days N 1294 win  66.5% mean   -2.0% median  +19.9% mid   +1.6% | bound95   -4.3 | halves -2.5 (513) / -1.7 (781) | wo2 -2.8 / -1.9
+                                    news minus other: +0.5 points, bound95 -6.0, bound97.5 -7.4
+   long ATM put (for comparison)    news eves  N  230 win  28.3% mean  -20.9% median  -99.1% mid  -13.4% | bound95  -36.3 | halves -22.2 (105) / -19.7 (125) | wo2 -35.8 / -32.2
+   long ATM put (for comparison)    other days N 1294 win  27.7% mean  -15.7% median  -99.2% mid   -7.5% | bound95  -22.5 | halves -15.0 (513) / -16.2 (781) | wo2 -19.5 / -18.4
+                                    news minus other: -5.1 points, bound95 -21.7, bound97.5 -24.8
+
+A by release type (news eves):
+   CPI                        N  52 mean   -7.9% win 34.6% bound95 -32.2
+   CPI+FOMC_RATE              N   3 mean -14.1% (few)
+   CPI_or_NFP_2025            N  22 mean   -9.9% win 36.4% bound95 -46.3
+   CPI_or_NFP_2025+FOMC_RATE  N   1 mean +31.5% (few)
+   FOMC_RATE                  N  54 mean  -14.0% win 31.5% bound95 -41.1
+   FOMC_RATE+GDP_ADVANCE      N   2 mean +150.3% (few)
+   GDP_ADVANCE                N  14 mean  +50.3% win 50.0% bound95 -19.5
+   NFP                        N  82 mean  +20.4% win 42.7% bound95 -4.7
+A by year (news eves | other days):
+   2018: news N  29 mean   +4.0% | other N 118 mean  -14.5%
+   2019: news N  28 mean  +27.9% | other N 128 mean  -10.8%
+   2020: news N  21 mean   -5.3% | other N 137 mean  +12.8%
+   2021: news N  27 mean  +16.8% | other N 130 mean   -1.8%
+   2022: news N  26 mean  -35.7% | other N 144 mean   -8.9%
+   2023: news N  35 mean  +33.5% | other N 215 mean  -10.3%
+   2024: news N  35 mean   +7.6% | other N 217 mean   -3.5%
+   2025: news N  29 mean  -15.8% | other N 205 mean  -11.6%
+
+PRIMARY A is a LEAD: False
+done

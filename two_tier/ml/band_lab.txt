@@ -1,0 +1,164 @@
+SCORE BANDS, one-week options held to expiry, dollars per contract after costs. 'excess' = result minus matched SPY position.
+
+whole test 2021H2-2023 | CALLS | avg $ (plain trade)
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -15.3  -22.9  -27.4   27.2   52.4   64.0    84.5
+B excess over SPY    -70.1   36.7   -0.8   21.7  -28.8   78.3    91.2
+C two entries a day  -35.4  -17.2  -11.7   21.4   53.3  123.1     2.2
+D exit-rule target    22.6  -16.7   10.3  -11.3   27.1   20.3   -35.3
+E excess + two a day -70.8   25.5   67.2  -22.9  -40.8   84.0    54.8
+
+whole test 2021H2-2023 | CALLS | avg $ excess over SPY
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -49.5  -33.0   -1.3   -2.0   -7.6  -49.1    13.4
+B excess over SPY    -71.8    1.0  -15.1  -11.9  -14.9    2.7    29.8
+C two entries a day  -45.2  -27.9    1.3  -14.1  -15.7  -26.7   -14.6
+D exit-rule target   -33.2  -31.3  -12.7  -22.3    9.8  -10.4     9.6
+E excess + two a day -54.2  -16.6    2.2  -16.4  -20.3  -31.0    25.8
+
+whole test 2021H2-2023 | CALLS | avg $ with SPY-0.5% exit
+band                       0-20      20-40      40-60      60-80      80-90      90-95     top 5%
+variant                                                                                          
+A baseline            14.600000 -18.500000  -6.900000  25.000000  22.700001  20.299999  42.599998
+B excess over SPY    -58.700001  37.299999  14.500000  22.299999 -27.900000  44.299999  67.300003
+C two entries a day   -3.700000  -9.000000   6.100000   9.900000  23.700001  81.900002  -9.100000
+D exit-rule target    42.700001 -16.400000  18.299999  -1.000000  -5.300000  -7.500000 -19.700001
+E excess + two a day -61.299999  25.299999  66.699997 -11.000000 -35.200001  39.900002  79.000000
+days per band:
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline             168    257    291    245    127     67      27
+B excess over SPY      187    254    265    256    147     80      32
+C two entries a day    178    304    340    285    147     68      35
+D exit-rule target     172    276    308    250    137     61      32
+E excess + two a day   173    282    300    280    171     87      49
+
+whole test 2021H2-2023 | PUTS | avg $ (plain trade)
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -26.4  -39.0  -18.5   -6.8  -30.9  -92.6   -86.4
+B excess over SPY    -13.6   -0.2  -34.2  -46.6  -44.5  -94.1     7.3
+C two entries a day  -48.4  -13.3    5.1  -34.0  -64.9  -89.2   -31.5
+D exit-rule target   -23.9  -16.9  -46.1  -15.9  -51.6   22.2   -78.6
+E excess + two a day -28.0   -1.3  -40.9  -27.5  -52.8 -134.9    68.8
+
+whole test 2021H2-2023 | PUTS | avg $ excess over SPY
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -25.5   -5.4   11.0   -1.5  -30.2  -16.5    18.9
+B excess over SPY    -41.1  -20.9   18.8   -9.1   18.8   34.9    27.0
+C two entries a day  -25.8    3.5   17.7  -13.1  -44.1   19.5   -20.3
+D exit-rule target    -9.0  -13.3   -6.9    6.9    1.3  -32.4   -29.1
+E excess + two a day -42.2  -16.4   14.0    3.5   -7.6   31.6    18.9
+
+whole test 2021H2-2023 | PUTS | avg $ with SPY-0.5% exit
+band                  0-20      20-40      40-60      60-80      80-90       90-95     top 5%
+variant                                                                                      
+A baseline           -30.4 -26.700001  -8.800000 -11.100000 -45.599998  -58.900002 -89.199997
+B excess over SPY     -7.5  -3.200000 -29.799999 -35.599998 -78.400002  -48.099998  39.200001
+C two entries a day  -28.6 -11.900000   1.500000 -33.900002 -67.199997  -80.000000 -13.200000
+D exit-rule target   -12.7 -17.299999 -11.400000 -35.299999 -55.299999  -27.200001 -59.200001
+E excess + two a day -16.0   4.300000 -39.500000 -32.000000 -58.900002 -113.000000  80.599998
+days per band:
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline             185    301    323    280    158     71      41
+B excess over SPY      191    246    268    252    146     66      41
+C two entries a day    223    349    393    344    178     86      47
+D exit-rule target     211    316    334    292    151     79      46
+E excess + two a day   204    282    315    290    179     81      56
+
+after May 2022 | CALLS | avg $ (plain trade)
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -19.3   -4.3    0.5   35.5  109.9   92.0     2.4
+B excess over SPY    -89.1   81.3   18.2   59.9  -55.1  126.4    47.2
+C two entries a day  -32.2   -2.6   23.1   21.2   97.7  152.8   -28.9
+D exit-rule target    43.5    3.1   21.4  -11.4   82.6   77.4   -54.6
+E excess + two a day -93.2   67.4  107.2    1.9  -32.9   39.0    25.8
+
+after May 2022 | CALLS | avg $ excess over SPY
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -56.5  -37.1  -13.7   -4.9  -28.6  -43.5    18.4
+B excess over SPY    -82.4   16.7  -31.0  -34.5  -24.9   10.3    36.3
+C two entries a day  -46.2  -31.7   -7.6  -31.3  -24.6  -25.4     3.8
+D exit-rule target   -38.5  -38.1  -31.1  -12.6   -7.3  -44.8    16.9
+E excess + two a day -60.7   -7.2  -17.3  -35.0  -16.0  -47.6    40.2
+
+after May 2022 | CALLS | avg $ with SPY-0.5% exit
+band                       0-20      20-40      40-60      60-80      80-90      90-95     top 5%
+variant                                                                                          
+A baseline             9.600000  -3.600000   9.100000  19.799999  50.799999  33.099998  -1.200000
+B excess over SPY    -74.500000  66.800003  19.400000  38.299999 -42.799999  73.400002  63.799999
+C two entries a day    0.200000  -0.400000  32.900002  -9.500000  47.299999  99.400002 -15.300000
+D exit-rule target    55.400002  -9.200000  20.700001  -5.900000  30.700001  43.500000 -35.500000
+E excess + two a day -78.900002  53.700001  81.500000   1.700000 -26.400000   1.100000  74.300003
+days per band:
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline             110    164    183    152     75     45      21
+B excess over SPY      123    165    166    155     97     54      24
+C two entries a day    115    203    218    178     94     47      26
+D exit-rule target     114    182    200    168     88     38      21
+E excess + two a day   117    180    189    176    104     57      37
+
+after May 2022 | PUTS | avg $ (plain trade)
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -21.9  -48.9  -73.2  -24.1  -75.2 -104.6  -185.8
+B excess over SPY    -12.4  -24.1  -83.6  -82.9  -99.1 -104.5   144.8
+C two entries a day  -44.7  -44.1  -28.6  -50.4 -110.9 -140.4   -27.0
+D exit-rule target   -24.3  -40.0  -79.4  -55.5  -62.5   19.2  -124.1
+E excess + two a day -38.1  -28.3 -102.2  -54.9  -86.4 -134.9   189.7
+
+after May 2022 | PUTS | avg $ excess over SPY
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline           -25.6   -0.8    9.2    6.2  -47.2  -29.0   -13.6
+B excess over SPY    -45.9  -16.5   25.7  -10.4   -4.2   39.9    63.5
+C two entries a day  -29.3    1.7   23.4   -1.3  -65.1   -0.7   -47.9
+D exit-rule target    -5.0  -14.4   -7.3    8.1  -11.8  -48.5    -7.2
+E excess + two a day -50.0  -13.9   17.8    4.2  -25.9   41.7    53.6
+
+after May 2022 | PUTS | avg $ with SPY-0.5% exit
+band                       0-20      20-40      40-60      60-80       80-90       90-95      top 5%
+variant                                                                                             
+A baseline           -25.500000 -26.799999 -39.799999 -21.700001  -67.199997  -37.799999 -158.300003
+B excess over SPY     -7.800000 -18.200001 -57.200001 -52.799999 -100.199997  -34.900002  144.399994
+C two entries a day  -21.299999 -31.799999 -10.500000 -43.599998  -89.300003  -82.300003   -5.400000
+D exit-rule target     6.500000 -37.799999 -37.099998 -54.400002  -54.299999  -14.600000  -59.599998
+E excess + two a day -24.700001 -13.500000 -65.900002 -46.200001  -64.699997 -105.599998  173.199997
+days per band:
+band                  0-20  20-40  40-60  60-80  80-90  90-95  top 5%
+variant                                                              
+A baseline             128    203    202    169    107     50      28
+B excess over SPY      135    160    171    166    100     41      28
+C two entries a day    154    225    255    218    118     58      33
+D exit-rule target     143    206    225    201    108     54      32
+E excess + two a day   133    180    196    188    124     57      39
+
+SUMMARY: ranking skill (rank correlation of score with dollars): all signals / between days (picking days) / within a day (picking the contract and time) / with excess over SPY
+                period side              variant  rank_corr_all  between_days  within_day  excess_corr  top5_minus_bottom20
+whole test 2021H2-2023 call           A baseline          0.040         0.052      -0.008        0.066                 99.8
+whole test 2021H2-2023 call    B excess over SPY         -0.010         0.002       0.073        0.069                161.3
+whole test 2021H2-2023 call  C two entries a day          0.038         0.054      -0.044        0.053                 37.5
+whole test 2021H2-2023 call   D exit-rule target         -0.015        -0.003      -0.033        0.046                -57.9
+whole test 2021H2-2023 call E excess + two a day         -0.025        -0.015       0.069        0.061                125.6
+whole test 2021H2-2023  put           A baseline         -0.032        -0.018      -0.048        0.005                -60.0
+whole test 2021H2-2023  put    B excess over SPY         -0.077        -0.072      -0.161        0.076                 20.9
+whole test 2021H2-2023  put  C two entries a day         -0.041        -0.023      -0.046       -0.011                 16.9
+whole test 2021H2-2023  put   D exit-rule target         -0.050        -0.032      -0.159        0.008                -54.8
+whole test 2021H2-2023  put E excess + two a day         -0.067        -0.059      -0.163        0.073                 96.8
+        after May 2022 call           A baseline          0.064         0.096      -0.005        0.078                 21.7
+        after May 2022 call    B excess over SPY          0.008         0.041       0.069        0.071                136.2
+        after May 2022 call  C two entries a day          0.060         0.095      -0.038        0.056                  3.3
+        after May 2022 call   D exit-rule target         -0.013         0.015      -0.035        0.059                -98.2
+        after May 2022 call E excess + two a day         -0.010         0.019       0.070        0.065                119.0
+        after May 2022  put           A baseline         -0.061        -0.057      -0.039       -0.009               -164.0
+        after May 2022  put    B excess over SPY         -0.072        -0.074      -0.156        0.089                157.2
+        after May 2022  put  C two entries a day         -0.064        -0.055      -0.027       -0.018                 17.8
+        after May 2022  put   D exit-rule target         -0.055        -0.038      -0.164        0.001                -99.8
+        after May 2022  put E excess + two a day         -0.047        -0.041      -0.145        0.094                227.8

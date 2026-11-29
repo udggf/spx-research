@@ -1,0 +1,7 @@
+LAYER 5 - OWNER'S RULE WITH REAL SPY 0DTE OPTIONS, 2022-2023 ONLY ($ per contract after the build's $2.32 costs; shares = 50 shares)
+signals 2022-23 in the panel: 234 | with an option value: 196 (5m), 196 (20m), 196 (60m) | calls 127, puts 107
+
+option 5 min: n 196 | mean $-0.24 per contract (t -0.14, win 44%) | 2022 $-2.48, 2023 $+1.59 | with $2 more spread $-2.24 | same signals, 50 shares: $+1.26 (t +0.74) -> FAIL
+option 20 min (+25% / -20%): n 196 | mean $+1.39 per contract (t +0.54, win 48%) | 2022 $+2.70, 2023 $+0.32 | with $2 more spread $-0.61 | same signals, 50 shares: $+2.36 (t +0.67) -> FAIL
+option 60 min (+50% / -25%): n 196 | mean $-3.09 per contract (t -0.83, win 34%) | 2022 $-7.60, 2023 $+0.59 | with $2 more spread $-5.09 | same signals, 50 shares: $+4.25 (t +0.93) -> FAIL
+[info] 50 shares, 30-min exit (owner's best), all 234 signals: $-0.58 (t -0.16, win 48%)

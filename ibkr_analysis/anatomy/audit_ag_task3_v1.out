@@ -1,0 +1,16 @@
+moments 96 {'replay': 51, 'spx': 45} | conditional Buy/Sell by note: 5 ['s002', 's011', 's013', 's022', 's033']
+1. HYBRID-MUSTHAVE (18+TB), my own features + code: kappa all96 +0.325 | unedited 90 +0.344 | SPX unedited 39 +0.357 | calls [50, 11, 35]  (AG: +0.325 / +0.344 / +0.357)
+   label-shuffle placebo through the same nested pipeline (8 runs): kappa mean -0.038, max +0.034  (leak would show as > 0)
+2. E2 exit on his 64 priced calls (all): own +8.29 | fixed 60 +2.59 (trim -1.10) | E2 +5.01 (trim +1.31) | E2 120m +6.30 | median held 60 min | E2 - fixed60 +2.42 (90% -1.5..+6.3, better in 85% of resamples)
+2. E2 exit on his 62 priced calls (unedited): own +6.15 | fixed 60 +2.84 (trim -0.96) | E2 +4.92 (trim +1.09) | E2 120m +7.03 | median held 60 min | E2 - fixed60 +2.09 (90% -2.0..+6.0, better in 81% of resamples)
+3. kNN-ShapeColor (8 in), my features, leave-one-out, fixed 60, unedited moments:
+   k= 5: 70 trades, mean +4.79% | trim +1.42% | without its 2 best -1.52% | beats 95% of random | kappa +0.107
+   k= 7: 74 trades, mean +7.83% | trim +4.70% | without its 2 best +1.96% | beats 99% of random | kappa +0.135
+   k= 9: 76 trades, mean +8.22% | trim +5.25% | without its 2 best +2.52% | beats 99% of random | kappa +0.189
+   k=11: 77 trades, mean +4.61% | trim +1.49% | without its 2 best -1.11% | beats 96% of random | kappa +0.188
+   k=15: 79 trades, mean +5.73% | trim +2.75% | without its 2 best +0.19% | beats 98% of random | kappa +0.194
+   k=21: 81 trades, mean +4.87% | trim +1.92% | without its 2 best -0.56% | beats 97% of random | kappa +0.226
+
+real	3m24.309s
+user	0m0.031s
+sys	0m0.047s

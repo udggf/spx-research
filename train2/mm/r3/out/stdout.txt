@@ -1,0 +1,134 @@
+days after an early close skipped: 19
+r3_fisher: 28 setups
+r3_williams: 31 setups
+r3_carter: 25 setups
+[r3_papers] extra roll-guard nights dropped (beyond F.es_night_ok): 20
+r3_papers: 32 setups
+CARTER-01 opening gap fade                     | 16-19  609 tr   -1.0 bp hit 54% t -0.6 | 20-23  659 tr   +0.0 bp hit 55% t +0.0 | 24-25  273 tr   +0.5 bp hit 56% t +0.2
+CARTER-03 pivot trend-day pullback             | 16-19  898 tr   -1.4 bp hit 39% t -2.3 | 20-23 1359 tr   -1.4 bp hit 36% t -2.3 | 24-25  398 tr   -1.6 bp hit 37% t -1.3
+CARTER-04 pivot choppy-day fade                | 16-19 1720 tr   -0.9 bp hit 66% t -3.5 | 20-23 2037 tr   -1.1 bp hit 66% t -4.3 | 24-25 1398 tr   -1.6 bp hit 64% t -5.3
+CARTER-05A central pivot first-test fade       | 16-19  420 tr   -0.8 bp hit 67% t -1.4 | 20-23  476 tr   +1.1 bp hit 65% t +1.1 | 24-25  229 tr   -0.8 bp hit 63% t -0.6
+CARTER-05B R3/S3 exhaustion fade               | 16-19   91 tr   -1.7 bp hit 63% t -1.5 | 20-23   74 tr   +3.6 bp hit 66% t +1.0 | 24-25   46 tr   -3.0 bp hit 56% t -1.8
+CARTER-11 VIX upper-band panic long            | 16-19   31 tr   -1.8 bp hit 58% t -0.0 | 20-23   38 tr  -82.9 bp hit 50% t -1.4 | 24-25   18 tr  +69.5 bp hit 78% t +1.2
+CARTER-12 RTM Keltner mean pullback            | 16-19   95 tr   -8.4 bp hit 59% t -0.6 | 20-23  108 tr  -29.4 bp hit 52% t -1.4 | 24-25   54 tr   +2.8 bp hit 61% t +0.1
+CARTER-13 squeeze intraday 5m ES               | 16-19 2318 tr   -1.4 bp hit 31% t -8.6 | 20-23 2340 tr   -1.4 bp hit 35% t -6.1 | 24-25 1092 tr   -0.8 bp hit 37% t -2.5
+CARTER-14 squeeze daily swing                  | 16-19   20 tr   -1.3 bp hit 40% t -0.1 | 20-23   23 tr  -18.5 bp hit 48% t -0.9 | 24-25    8 tr  +52.2 bp hit 62% t +1.3
+CARTER-15 scalper alert 5m ES (SAR)            | 16-19 1836 tr   -1.3 bp hit 38% t -1.7 | 20-23 2609 tr   -0.6 bp hit 40% t -0.6 | 24-25 1171 tr   +2.6 bp hit 43% t +2.0
+CARTER-15 scalper alert daily                  | 16-19   36 tr  -21.9 bp hit 36% t -0.5 | 20-23   48 tr  -86.2 bp hit 21% t -1.8 | 24-25   22 tr  +57.2 bp hit 32% t +0.8
+CARTER-16 brick reversal 5m ES                 | 16-19 3285 tr   -1.7 bp hit 41% t -7.1 | 20-23 4483 tr   -1.0 bp hit 38% t -4.2 | 24-25 2186 tr   -0.9 bp hit 42% t -2.9
+CARTER-17 ping-pong fade 2m ES                 | 16-19 1917 tr   -1.6 bp hit 72% t -3.4 | 20-23 2089 tr   -1.7 bp hit 75% t -2.5 | 24-25  992 tr   -1.1 bp hit 75% t -1.5
+CARTER-17 ping-pong momentum 2m ES             | 16-19 2699 tr   -1.8 bp hit 66% t -4.8 | 20-23 2808 tr   -0.9 bp hit 72% t -1.7 | 24-25 1391 tr   -1.7 bp hit 70% t -2.8
+CARTER-18 3:52 play                            | 16-19  490 tr   -0.7 bp hit 43% t -1.3 | 20-23  644 tr   -1.6 bp hit 39% t -2.2 | 24-25  247 tr   -1.6 bp hit 43% t -1.9
+CARTER-20 HOLP/LOHP daily                      | 16-19   69 tr  -16.6 bp hit 26% t -0.7 | 20-23   85 tr  -24.0 bp hit 31% t -0.6 | 24-25   35 tr  -39.8 bp hit 26% t -1.1
+CARTER-25 propulsion 8/21 EMA daily            | 16-19  129 tr   +4.5 bp hit 43% t +0.6 | 20-23  153 tr   -4.1 bp hit 47% t -0.4 | 24-25   70 tr  +20.9 bp hit 56% t +1.6
+FISHER-ACD-01 Point A ORB (15m OR, A 0.167%, P | 16-19  730 tr   -0.6 bp hit 26% t -0.4 | 20-23  862 tr   +0.7 bp hit 30% t +0.4 | 24-25  389 tr   -1.0 bp hit 32% t -0.5
+FISHER-ACD-02 Point C reversal (C 0.125%, Poin | 16-19   66 tr   +4.0 bp hit 35% t +0.7 | 20-23  119 tr   -6.2 bp hit 32% t -1.3 | 24-25   41 tr   +6.9 bp hit 34% t +0.6
+FISHER-ACD-03 failed Point A rubber band       | 16-19  815 tr   -1.4 bp hit 8% t -4.1 | 20-23  883 tr   -0.8 bp hit 7% t -1.3 | 24-25  399 tr   -1.4 bp hit 8% t -2.7
+FISHER-ACD-04 Point A pullback bounce          | 16-19  568 tr   -1.9 bp hit 42% t -1.0 | 20-23  639 tr   -2.3 bp hit 46% t -0.9 | 24-25  287 tr   +0.0 bp hit 48% t +0.0
+FISHER-ACD-05 failed Point C fade              | 16-19   83 tr   -2.0 bp hit 10% t -1.6 | 20-23  175 tr   -4.1 bp hit 7% t -2.5 | 24-25   66 tr   -4.3 bp hit 4% t -8.3
+FISHER-ACD-06 daily pivot range bounce         | 16-19  274 tr   -0.7 bp hit 32% t -0.3 | 20-23  244 tr   -2.2 bp hit 31% t -0.7 | 24-25  119 tr   -6.5 bp hit 26% t -1.8
+FISHER-ACD-07 daily pivot range breakout       | 16-19  311 tr   -2.0 bp hit 20% t -1.0 | 20-23  356 tr   -6.6 bp hit 25% t -2.2 | 24-25  165 tr   -3.1 bp hit 20% t -0.6
+FISHER-ACD-08 narrow pivot range + Point A     | 16-19  133 tr   +1.1 bp hit 29% t +0.4 | 20-23  110 tr   -7.1 bp hit 24% t -1.5 | 24-25   55 tr   +2.1 bp hit 36% t +0.3
+FISHER-ACD-09 pivot on gap day retest fade     | 16-19  169 tr   -0.7 bp hit 27% t -0.2 | 20-23  180 tr   -0.5 bp hit 28% t -0.1 | 24-25   80 tr   -0.8 bp hit 25% t -0.2
+FISHER-ACD-10 3-day rolling pivot breakout, RP | 16-19  374 tr   -0.5 bp hit 28% t -0.1 | 20-23  361 tr   -0.6 bp hit 30% t -0.1 | 24-25  165 tr   -2.9 bp hit 28% t -0.3
+FISHER-ACD-11 plus/minus day 30 days back, OR  | 16-19   30 tr   +6.1 bp hit 63% t +0.9 | 20-23   39 tr  +10.2 bp hit 54% t +0.8 | 24-25   29 tr   -4.8 bp hit 41% t -0.6
+FISHER-ACD-12 half-year 2-week pivot breakout  | 16-19    8 tr  +65.0 bp hit 25% t +0.3 | 20-23    8 tr  +12.6 bp hit 12% t +0.1 | 24-25    -
+FISHER-ACD-13 good Point A through the pivot   | 16-19  210 tr   -1.1 bp hit 20% t -0.4 | 20-23  235 tr   -0.4 bp hit 22% t -0.1 | 24-25  118 tr   -3.0 bp hit 25% t -0.8
+FISHER-ACD-14 failed Point A within the pivot  | 16-19   86 tr   +3.2 bp hit 34% t +0.8 | 20-23  116 tr   +1.4 bp hit 22% t +0.2 | 24-25   53 tr   -0.7 bp hit 21% t -0.1
+FISHER-ACD-15 Point C through the pivot        | 16-19   11 tr   +9.9 bp hit 36% t +0.9 | 20-23   23 tr   -5.9 bp hit 35% t -0.6 | 24-25   13 tr  -16.9 bp hit 15% t -3.6
+FISHER-ACD-16 late-day Point C pivot, overnigh | 16-19    - | 20-23    6 tr   +3.6 bp hit 33% t +0.2 | 24-25    -
+FISHER-ACD-17 pivot first-hour high/low        | 16-19   10 tr   -5.6 bp hit 10% t -0.4 | 20-23   24 tr  -14.3 bp hit 21% t -1.3 | 24-25    -
+FISHER-ACD-20 Macro ACD number line +-9 two da | 16-19   17 tr +108.8 bp hit 41% t +1.3 | 20-23   19 tr  +15.0 bp hit 21% t +0.1 | 24-25    8 tr  +68.2 bp hit 25% t +0.5
+FISHER-ACD-21 PMA 14/30/50 slope alignment     | 16-19   54 tr   +0.7 bp hit 33% t +0.0 | 20-23   53 tr  +32.9 bp hit 38% t +0.7 | 24-25   23 tr  +57.8 bp hit 44% t +1.1
+FISHER-ACD-22 moving average fake-out          | 16-19   11 tr  +21.9 bp hit 27% t +0.2 | 20-23    8 tr  -97.2 bp hit 12% t -2.8 | 24-25   10 tr  +27.6 bp hit 50% t +0.4
+FISHER-ACD-23 island reversal + ACD signal, PM | 16-19    - | 20-23    6 tr  +51.9 bp hit 83% t +1.8 | 24-25    -
+FISHER-ACD-25 ACD reversal trade               | 16-19   29 tr  -16.5 bp hit 41% t -0.9 | 20-23   31 tr  +44.8 bp hit 64% t +1.8 | 24-25   12 tr   -1.0 bp hit 42% t -0.0
+FISHER-ACD-27 trend reversal trade (walk aroun | 16-19    - | 20-23    - | 24-25    -
+FISHER-ACD-28 MAH post-holiday, pure gap-into- | 16-19    - | 20-23    - | 24-25    -
+FISHER-ACD-29 sushi roll 10-minute bars        | 16-19  544 tr   -0.1 bp hit 44% t -0.0 | 20-23  589 tr   -0.0 bp hit 50% t -0.0 | 24-25  275 tr   +0.9 bp hit 44% t +0.2
+FISHER-ACD-30 outside reversal month           | 16-19    - | 20-23    - | 24-25    -
+FISHER-ACD-30 outside reversal week            | 16-19   12 tr -149.2 bp hit 17% t -1.2 | 20-23   13 tr -223.3 bp hit 15% t -1.4 | 24-25    7 tr   +5.8 bp hit 43% t +0.0
+FISHER-ACD-31 market misses the overnight ES c | 16-19    - | 20-23    - | 24-25    -
+PAPER-ON-01a OD long ES 02:00-03:00            | 16-19  858 tr   -0.4 bp hit 43% t -1.0 | 20-23  962 tr   -0.6 bp hit 47% t -0.9 | 24-25  445 tr   -1.1 bp hit 44% t -1.7
+PAPER-ON-01b OD+ long ES 01:30-03:30           | 16-19  858 tr   +0.2 bp hit 49% t +0.3 | 20-23  962 tr   -0.6 bp hit 51% t -0.6 | 24-25  445 tr   -0.3 bp hit 48% t -0.3
+PAPER-ON-05a OR short ES 09:00-10:00 all days  | 16-19  886 tr   -1.8 bp hit 46% t -2.2 | 20-23  993 tr   -1.7 bp hit 45% t -1.3 | 24-25  452 tr   -0.7 bp hit 46% t -0.6
+PAPER-ON-05b OR short ES 09:00-10:00 Thu+Fri   | 16-19  359 tr   -1.0 bp hit 46% t -0.8 | 20-23  400 tr   -2.9 bp hit 44% t -1.4 | 24-25  181 tr   +0.1 bp hit 42% t +0.1
+PAPER-ON-05d Fri long SPY 15:00-16:00          | 16-19  199 tr   +0.7 bp hit 56% t +0.4 | 20-23  197 tr   +6.4 bp hit 52% t +1.5 | 24-25   91 tr   -0.6 bp hit 41% t -0.2
+PAPER-ON-05e Monday 18-19 short (Fri close ->  | 16-19  161 tr   -4.2 bp hit 40% t -1.6 | 20-23  169 tr   +5.0 bp hit 50% t +1.3 | 24-25   78 tr   -1.2 bp hit 30% t -0.2
+PAPER-ON-05f Friday-session short ES Thu 19:00 | 16-19  155 tr   -1.4 bp hit 45% t -1.1 | 20-23  181 tr   +0.9 bp hit 50% t +0.6 | 24-25   91 tr   +1.6 bp hit 42% t +0.6
+PAPER-ON-06a CTO long ES 16:15 -> 09:30        | 16-19  858 tr   +2.1 bp hit 54% t +1.4 | 20-23  962 tr   +2.6 bp hit 54% t +1.0 | 24-25  445 tr   +3.2 bp hit 59% t +1.0
+PAPER-ON-06b OTC long ES 09:30 -> 16:15        | 16-19  886 tr   +0.9 bp hit 54% t +0.4 | 20-23  994 tr   +1.2 bp hit 55% t +0.4 | 24-25  452 tr   +0.9 bp hit 51% t +0.2
+PAPER-ON-06c maintenance short ES 17:00 -> 18: | 16-19  670 tr   +0.5 bp hit 50% t +2.1 | 20-23  766 tr   -1.4 bp hit 32% t -4.1 | 24-25  354 tr   -1.0 bp hit 27% t -2.1
+PAPER-ON-07c FOMC-day long ES 04:00-05:00      | 16-19   29 tr   -0.8 bp hit 59% t -0.5 | 20-23   31 tr   +3.3 bp hit 58% t +1.3 | 24-25   15 tr   -1.2 bp hit 47% t -0.5
+PAPER-ON-09 EU-open long ES 23:30-03:30        | 16-19  858 tr   +0.4 bp hit 50% t +0.6 | 20-23  962 tr   -0.2 bp hit 51% t -0.2 | 24-25  445 tr   -1.0 bp hit 50% t -0.9
+PAPER-ON-10a EU-open long, forecast top 50% (U | 16-19  431 tr   +0.4 bp hit 52% t +0.4 | 20-23  553 tr   +0.1 bp hit 53% t +0.1 | 24-25  183 tr   -0.6 bp hit 50% t -0.2
+PAPER-ON-10b EU-open long, forecast top 30% (A | 16-19  328 tr   +0.7 bp hit 53% t +0.6 | 20-23  370 tr   +0.8 bp hit 52% t +0.4 | 24-25   76 tr   -1.5 bp hit 47% t -0.3
+PAPER-ON-11a pre-close surge long ES 14:00-16: | 16-19  886 tr   -0.2 bp hit 54% t -0.1 | 20-23  994 tr   +0.2 bp hit 54% t +0.1 | 24-25  453 tr   -0.8 bp hit 51% t -0.4
+PAPER-ON-11b post-close reversal short ES 16:1 | 16-19  670 tr   +0.9 bp hit 52% t +2.1 | 20-23  766 tr   -2.6 bp hit 39% t -4.2 | 24-25  354 tr   -1.4 bp hit 37% t -1.1
+PAPER-ON-13 overnight long ES 16:00 -> 09:30-1 | 16-19  858 tr   +3.6 bp hit 54% t +2.3 | 20-23  962 tr   +3.3 bp hit 54% t +1.3 | 24-25  445 tr   +2.1 bp hit 57% t +0.7   <== PASSES 2016-23
+PAPER-ON-14 TSMOM 12m sign, overnight only (ES | 16-19  696 tr   +3.5 bp hit 56% t +2.1 | 20-23  962 tr   +2.6 bp hit 54% t +1.0 | 24-25  445 tr   +2.7 bp hit 59% t +0.9
+PAPER-ON-20a pre-FOMC long ES 13:45 T-1 -> 13: | 16-19   29 tr   +6.9 bp hit 52% t +1.1 | 20-23   31 tr  +34.6 bp hit 68% t +2.4 | 24-25   15 tr  +17.8 bp hit 67% t +1.0   <== PASSES 2016-23
+PAPER-ON-20b pre-FOMC long ES 16:00 T-1 -> 13: | 16-19   29 tr   +1.7 bp hit 55% t +0.3 | 20-23   31 tr  +32.7 bp hit 61% t +2.1 | 24-25   15 tr  +16.0 bp hit 67% t +1.1   <== PASSES 2016-23
+PAPER-ON-21a pre-FOMC 24h if VIX(T-2) > 252d m | 16-19    7 tr  +33.9 bp hit 86% t +2.5 | 20-23   15 tr  +72.2 bp hit 73% t +3.3 | 24-25    7 tr  +40.3 bp hit 86% t +1.8   <== PASSES 2016-23
+PAPER-ON-21b pre-FOMC 24h if MA8 of past pre-F | 16-19   21 tr   +6.1 bp hit 57% t +0.8 | 20-23   24 tr  +23.4 bp hit 62% t +1.4 | 24-25   14 tr   +9.2 bp hit 64% t +0.6
+PAPER-ON-22a LH momentum sign(r_ROD) SPY 15:30 | 16-19  985 tr   -1.0 bp hit 45% t -1.5 | 20-23  994 tr   +1.7 bp hit 51% t +1.3 | 24-25  453 tr   -3.2 bp hit 45% t -2.8
+PAPER-ON-22b LH momentum sign(r_ONFH)=sign(r_R | 16-19  745 tr   -1.4 bp hit 46% t -1.9 | 20-23  742 tr   +0.8 bp hit 48% t +0.5 | 24-25  318 tr   -2.5 bp hit 48% t -1.9
+PAPER-ON-23a jump continuation, post-jump -> 1 | 16-19  220 tr   +5.0 bp hit 51% t +0.9 | 20-23  402 tr  +11.1 bp hit 57% t +2.0 | 24-25   98 tr   -0.7 bp hit 48% t -0.1   <== PASSES 2016-23
+PAPER-ON-23b jump continuation, 15:30-16:00 SP | 16-19  220 tr   +0.2 bp hit 50% t +0.1 | 20-23  402 tr   +0.8 bp hit 48% t +0.3 | 24-25   98 tr   -5.0 bp hit 44% t -1.4
+PAPER-ON-24a LH fade, ES 16:00 t -> 16:00 t+1  | 16-19  840 tr   -6.0 bp hit 48% t -2.2 | 20-23  951 tr   +2.1 bp hit 50% t +0.5 | 24-25  438 tr   +4.2 bp hit 49% t +0.8
+PAPER-ON-24b LH fade next day SPY 15:30-16:00  | 16-19  976 tr   -2.0 bp hit 43% t -3.1 | 20-23  989 tr   +0.5 bp hit 46% t +0.4 | 24-25  451 tr   -0.5 bp hit 46% t -0.4
+PAPER-ON-28a OV long ES 16:00 -> 09:35         | 16-19  858 tr   +3.8 bp hit 56% t +2.5 | 20-23  962 tr   +3.6 bp hit 52% t +1.4 | 24-25  445 tr   +2.8 bp hit 58% t +0.9   <== PASSES 2016-23
+PAPER-ON-28b long SPY 14:30-15:00              | 16-19  988 tr   -1.1 bp hit 48% t -1.9 | 20-23  994 tr   +1.1 bp hit 54% t +1.3 | 24-25  453 tr   -1.1 bp hit 51% t -1.4
+PAPER-ON-28c FOMC-day OV long ES 16:00 -> 09:3 | 16-19   29 tr   +7.8 bp hit 69% t +1.8 | 20-23   31 tr  +22.0 bp hit 64% t +1.9 | 24-25   15 tr  +13.0 bp hit 53% t +1.3   <== PASSES 2016-23
+PAPER-ON-28d FOMC-day long SPY 13:30-14:00     | 16-19   32 tr   +3.8 bp hit 62% t +1.6 | 20-23   31 tr   +2.3 bp hit 52% t +1.1 | 24-25   15 tr   -2.2 bp hit 53% t -0.7
+RASCHKE-TS-01 3/10 divergence 8-12 bars        | 16-19    6 tr  +72.2 bp hit 50% t +0.6 | 20-23    - | 24-25    -
+RASCHKE-TS-08 Burning Dog gap fade             | 16-19  671 tr   -1.8 bp hit 69% t -1.7 | 20-23  798 tr   -0.0 bp hit 81% t -0.0 | 24-25  318 tr   +0.0 bp hit 77% t +0.0
+RASCHKE-TS-09 unfilled gap noon continuation   | 16-19  228 tr   -1.4 bp hit 49% t -0.6 | 20-23  155 tr   +2.9 bp hit 56% t +0.7 | 24-25   75 tr   -2.5 bp hit 51% t -0.6
+RASCHKE-TS-10a 15m opening bar breakout, exit  | 16-19  787 tr   -1.3 bp hit 46% t -2.9 | 20-23  808 tr   -1.6 bp hit 48% t -2.2 | 24-25  375 tr   -0.8 bp hit 48% t -1.0
+RASCHKE-TS-10b 15m opening bar breakout, exit  | 16-19  986 tr   -1.4 bp hit 48% t -1.6 | 20-23  991 tr   -0.8 bp hit 50% t -0.6 | 24-25  452 tr   -0.6 bp hit 49% t -0.3
+RASCHKE-TS-11 pre-last-hour 15m breakout to MO | 16-19  984 tr   -1.2 bp hit 46% t -1.4 | 20-23  991 tr   +0.2 bp hit 49% t +0.1 | 24-25  452 tr   -2.5 bp hit 45% t -1.8
+RASCHKE-TS-13 midday 5m Bollinger fade         | 16-19 1127 tr   +1.0 bp hit 64% t +1.5 | 20-23 1096 tr   -1.8 bp hit 62% t -1.6 | 24-25  492 tr   -4.5 bp hit 59% t -2.7
+RASCHKE-TS-14 morning 5m MACD cross            | 16-19  903 tr   -1.6 bp hit 38% t -1.5 | 20-23  901 tr   -1.5 bp hit 40% t -0.9 | 24-25  401 tr   -2.2 bp hit 39% t -1.1
+WILLIAMS-01 swing-point trend change SAR       | 16-19  112 tr   -2.1 bp hit 33% t -0.1 | 20-23  110 tr  +19.7 bp hit 40% t +0.6 | 24-25   37 tr  +47.2 bp hit 49% t +1.0
+WILLIAMS-02 Monday lower open buy              | 16-19   78 tr   -8.1 bp hit 50% t -1.1 | 20-23   84 tr   +7.4 bp hit 61% t +0.8 | 24-25   28 tr  +19.8 bp hit 64% t +1.4
+WILLIAMS-03 always-in O+-50% range SAR         | 16-19  460 tr   -1.5 bp hit 39% t -0.3 | 20-23  497 tr   +1.6 bp hit 43% t +0.2 | 24-25  238 tr   -6.0 bp hit 42% t -0.7
+WILLIAMS-04 TDW vol breakout 40/200            | 16-19  291 tr   +3.5 bp hit 63% t +1.0 | 20-23  308 tr   +3.9 bp hit 52% t +0.8 | 24-25  145 tr   +2.8 bp hit 59% t +0.4
+WILLIAMS-04 TDW vol breakout 50/50             | 16-19  386 tr   -1.7 bp hit 56% t -0.5 | 20-23  403 tr   +1.6 bp hit 47% t +0.4 | 24-25  179 tr   +6.1 bp hit 57% t +1.0
+WILLIAMS-05 3-day swing vol breakout           | 16-19  105 tr   +6.5 bp hit 67% t +1.1 | 20-23   93 tr   -2.0 bp hit 56% t -0.2 | 24-25   32 tr   +9.2 bp hit 62% t +0.7
+WILLIAMS-07 Monday 3-day hold                  | 16-19  182 tr  +12.5 bp hit 58% t +1.1 | 20-23  179 tr  +29.1 bp hit 57% t +1.6 | 24-25   85 tr  +32.0 bp hit 62% t +1.6
+WILLIAMS-07 Monday open-to-close               | 16-19  182 tr   -3.7 bp hit 51% t -0.8 | 20-23  179 tr  +15.8 bp hit 65% t +2.4 | 24-25   85 tr  +11.8 bp hit 53% t +1.5
+WILLIAMS-08 Monday O+5% Fri range              | 16-19  171 tr   -3.8 bp hit 50% t -1.0 | 20-23  173 tr   +4.4 bp hit 57% t +0.8 | 24-25   79 tr  +12.7 bp hit 52% t +1.8
+WILLIAMS-09 TDM 6-8/19-22 3-day hold           | 16-19  271 tr  +14.6 bp hit 51% t +2.0 | 20-23  273 tr   +6.0 bp hit 43% t +0.5 | 24-25  124 tr   +2.2 bp hit 40% t +0.1
+WILLIAMS-10 after 1 down close                 | 16-19  322 tr   +2.5 bp hit 50% t +0.5 | 20-23  350 tr   +7.6 bp hit 51% t +0.9 | 24-25  144 tr   +9.4 bp hit 52% t +0.9
+WILLIAMS-10 after 3 down closes                | 16-19   59 tr  -17.6 bp hit 42% t -1.2 | 20-23   71 tr  +36.4 bp hit 52% t +1.7 | 24-25   27 tr  +35.1 bp hit 56% t +1.1
+WILLIAMS-11 30d up 9d pullback                 | 16-19   97 tr   -2.8 bp hit 56% t -0.3 | 20-23  106 tr   +8.4 bp hit 51% t +0.6 | 24-25   54 tr   -1.8 bp hit 56% t -0.1
+WILLIAMS-11 30d up 9d pullback Monday          | 16-19   30 tr   +2.8 bp hit 50% t +0.2 | 20-23   29 tr  +35.3 bp hit 52% t +1.2 | 24-25   19 tr  +14.5 bp hit 68% t +0.7
+WILLIAMS-12 outside down day lower open        | 16-19    8 tr   -3.9 bp hit 62% t -0.2 | 20-23   21 tr  +14.7 bp hit 57% t +0.7 | 24-25    -
+WILLIAMS-12 outside down day lower open ex-Thu | 16-19    6 tr   +1.9 bp hit 67% t +0.1 | 20-23   15 tr  +24.5 bp hit 60% t +0.8 | 24-25    -
+WILLIAMS-13 Tuesday 3 up closes sell Wed       | 16-19   20 tr  -29.0 bp hit 40% t -2.0 | 20-23   22 tr  -38.4 bp hit 36% t -2.1 | 24-25    9 tr  -19.4 bp hit 44% t -0.7
+WILLIAMS-14 smash day reversal                 | 16-19  163 tr  -11.2 bp hit 55% t -1.7 | 20-23  194 tr   -5.8 bp hit 54% t -0.6 | 24-25   77 tr  +22.6 bp hit 69% t +2.0
+WILLIAMS-15 hidden smash day                   | 16-19   24 tr   +5.5 bp hit 62% t +0.4 | 20-23   23 tr   -9.3 bp hit 52% t -0.6 | 24-25    6 tr  -20.6 bp hit 67% t -0.6
+WILLIAMS-16 specialists trap                   | 16-19   13 tr  -26.4 bp hit 46% t -1.2 | 20-23   14 tr  -12.4 bp hit 43% t -0.5 | 24-25    -
+WILLIAMS-17 Oops TDW                           | 16-19   90 tr   +0.5 bp hit 63% t +0.1 | 20-23   90 tr   +5.4 bp hit 56% t +0.5 | 24-25   49 tr   +9.2 bp hit 65% t +0.8
+WILLIAMS-18 Oops 9d MA filter                  | 16-19   48 tr   +7.5 bp hit 65% t +0.6 | 20-23   39 tr  -16.9 bp hit 46% t -1.3 | 24-25   17 tr  -19.9 bp hit 41% t -0.9
+WILLIAMS-19 Oops after TDM 17                  | 16-19   13 tr   +4.6 bp hit 77% t +0.3 | 20-23   11 tr   +4.5 bp hit 64% t +0.2 | 24-25    8 tr  +15.3 bp hit 62% t +0.4
+WILLIAMS-21 intraday GSV fade                  | 16-19  400 tr   -0.3 bp hit 29% t -0.2 | 20-23  417 tr   -2.0 bp hit 23% t -0.9 | 24-25  186 tr   -0.2 bp hit 23% t -0.1
+WILLIAMS-23 3-bar MA 15m swing trend           | 16-19 5826 tr   -1.4 bp hit 36% t -8.0 | 20-23 5878 tr   -1.6 bp hit 36% t -5.3 | 24-25 2716 tr   -0.6 bp hit 37% t -1.4
+WILLIAMS-25 TDM1 buy                           | 16-19   46 tr   -4.2 bp hit 56% t -0.3 | 20-23   47 tr  +22.1 bp hit 57% t +1.1 | 24-25   21 tr  -19.5 bp hit 57% t -0.7
+WILLIAMS-25 TDM1 buy target months             | 16-19   34 tr   -4.2 bp hit 53% t -0.3 | 20-23   35 tr  +15.5 bp hit 57% t +0.7 | 24-25   15 tr  -44.0 bp hit 53% t -1.2
+WILLIAMS-26 3rd-last TDM 6-session hold        | 16-19   47 tr  +17.9 bp hit 34% t +0.9 | 20-23   47 tr  +19.5 bp hit 28% t +0.8 | 24-25   22 tr  -27.9 bp hit 18% t -1.5
+WILLIAMS-26 TDM1 to TDM4 close                 | 16-19   46 tr  +14.1 bp hit 59% t +0.5 | 20-23   47 tr  +60.5 bp hit 55% t +1.9 | 24-25   21 tr  -32.8 bp hit 57% t -0.5
+WILLIAMS-28 close top 35% 5-day hold           | 16-19  175 tr  +21.1 bp hit 55% t +1.9 | 20-23  202 tr   -3.5 bp hit 42% t -0.2 | 24-25   81 tr  +35.7 bp hit 62% t +1.9
+WILLIAMS-29 1-day high breakout 13-day hold    | 16-19   86 tr  +44.6 bp hit 45% t +1.7 | 20-23  115 tr  +38.5 bp hit 34% t +1.2 | 24-25   38 tr  +73.3 bp hit 50% t +1.7
+setups passing 2016-23: real 7 of 116 | random sign-flip null mean 2.46, 95th 5 | beats luck: True
+  r3_fisher: 0 of 28 pass
+  r3_williams: 0 of 31 pass
+  r3_carter: 0 of 25 pass
+  r3_papers: 7 of 32 pass
+BOOK 2016-19 {'mean_bp_day': 1.168, 'lo90': 0.466, 'sharpe': 1.37, 'active': 865, 'max_dd_bp': -251.4}
+BOOK 2020-23 {'mean_bp_day': 2.133, 'lo90': 0.724, 'sharpe': 1.26, 'active': 980, 'max_dd_bp': -392.1}
+BOOK 2024-25 {'mean_bp_day': 0.972, 'lo90': -0.564, 'sharpe': 0.78, 'active': 445, 'max_dd_bp': -487.6}
+BOOK 2024 {'mean_bp_day': 1.55, 'lo90': -0.307, 'sharpe': 1.36, 'active': 242, 'max_dd_bp': -154.6}
+BOOK 2025 {'mean_bp_day': 0.281, 'lo90': -2.26, 'sharpe': 0.2, 'active': 203, 'max_dd_bp': -487.6}
+BOOK PASS: False
+done

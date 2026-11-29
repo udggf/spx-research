@@ -1,0 +1,15 @@
+STAGE 2 - STRICT ML FILTER (PREREG stage 2)
+
+59 RULES-ALL setups, 44372 signals, 197 inputs over 5m / 15m / 1h / 4h / daily + forming bars + session
+design walk-forward 2017-19: 56 (setting, threshold) pairs tried
+[info] confluence vs result, every tradable RULES-ALL signal, no governor (agree share of 72 indicator votes):
+  2016-19: 0%-30%: n 2537 +2.70 bp | 30%-40%: n 902 +4.99 bp | 40%-50%: n 858 +2.56 bp | 50%-60%: n 869 +5.34 bp | 60%-70%: n 743 +3.92 bp | 70%-100%: n 2390 +4.38 bp
+  2020-23: 0%-30%: n 3027 -0.32 bp | 30%-40%: n 970 -4.33 bp | 40%-50%: n 911 +0.70 bp | 50%-60%: n 823 -0.35 bp | 60%-70%: n 717 +2.77 bp | 70%-100%: n 2658 -0.96 bp
+chosen: leaves 7, min leaf 300, 400 rounds, take if predicted > +0.0 bp (2017-19 out-of-year: n 826, day t +5.46)
+CONFIRM 2020-23 RULES-ALL: n 1244 mean -1.50 bp t -0.95 Sharpe -0.48 total -1864 bp
+CONFIRM 2020-23 ML book : n 1200 mean -1.25 bp t -0.76 Sharpe -0.38 total -1497 bp (keeps 82% of signals)
+paired daily ML - RULES-ALL: t +0.58, one-sided p 0.2821 | total without 2 best days -2276 bp | beats 61.8% of 2000 random filters
+gates: confirm FAIL, beats_rules FAIL, without_2_best FAIL, beats_random FAIL
+STAGE 2 -> FAIL (stage 1 stands alone)
+[info] yearly expanding refit 2020-23: n 1114 mean -1.29 bp t -0.76 total -1437 bp
+top inputs by gain: g_setup, f_5m_atr_bp, f_v_vix_pct, f_15m_atr_bp, f_5m_a_cs_bp, f_daily_macd_h, f_v_vix, f_daily_form_done, f_daily_a_ffd, f_15m_a_cs_bp, f_daily_atr_bp, f_daily_atr_ratio

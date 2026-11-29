@@ -1,0 +1,54 @@
+decision minutes per path 149,957; rows 1,049,699
+
+1. WHAT THE LABEL LOOKS LIKE (all decision minutes, net of $0.029/share costs)
+   long wins 50.2% | short wins 44.5% | mean net ret long -0.84 bp, short -1.30 bp
+   exit reasons (long): {'time_or_eod': 89.9, 'stop': 8.8, 'target': 1.3}
+   round-trip cost 0.89 bp of price; typical |60-min gross move| 12.4 bp (median of |net long|)
+
+2. COULD THE MODEL RANK MINUTES? out-of-sample AUC (0.50 = coin flip), pooled over the 7 paths and per year
+   long head AUC 0.4964 | short head AUC 0.4913
+         auc_long  auc_short
+   yr                       
+   2016     0.488      0.483
+   2017     0.520      0.516
+   2018     0.486      0.489
+   2019     0.509      0.501
+   2020     0.498      0.497
+   2021     0.497      0.500
+   2022     0.491      0.489
+   2023     0.497      0.501
+
+3. HOW CONFIDENT WAS IT? spread of the out-of-sample probabilities
+   p_long percentiles {0.01: 0.433, 0.1: 0.456, 0.5: 0.478, 0.9: 0.505, 0.99: 0.543}
+   p_short percentiles {0.01: 0.411, 0.1: 0.453, 0.5: 0.481, 0.9: 0.505, 0.99: 0.534}
+   calibration (p_long deciles -> realised long win rate):
+          p_mean    win       n
+   dec_l                       
+   0       0.446  0.512  104980
+   1       0.460  0.506  105054
+   2       0.467  0.500  105103
+   3       0.472  0.498  104944
+   4       0.476  0.501  104819
+   5       0.480  0.502  105118
+   6       0.484  0.506  104891
+   7       0.490  0.511  104879
+   8       0.499  0.495  104956
+   9       0.522  0.493  104955
+
+4. THE MINUTES IT CHOSE vs ALL MINUTES (unit trade outcomes from the labels, before the account rules)
+   chosen entries 5,154 over 7 paths: mean net -1.67 bp, win 46.3% | long -1.20 bp (n 3,095), short -2.37 bp (n 2,059)
+   same-side ALL minutes: long -0.84 bp, short -1.30 bp -> selection added long -0.36 bp, short -1.07 bp
+   gross of costs, chosen entries: -0.78 bp per trade
+
+5. ACCOUNT-LEVEL TRADES (blotters): gross vs net, by year
+   fee column used: ['fees']
+         trades  net_per_trade  gross_per_trade  win_pct
+   yr                                                   
+   2016    2219         -19.20            -9.60    42.99
+   2017      77          25.47            37.64    48.05
+   2018      43         -28.89           -23.83    39.53
+   2019      39          21.94            27.86    53.85
+   2020    1319           1.16             4.39    49.96
+   2021      11         128.63           133.24    63.64
+   2022    1436          -7.70            -5.24    47.84
+   2023      10          73.88            78.26    40.00

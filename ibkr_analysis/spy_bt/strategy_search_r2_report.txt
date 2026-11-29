@@ -1,0 +1,34 @@
+loaded 962 days in 0s
+indicators ready 0s
+  0/4320 0s
+  400/4320 1s
+  800/4320 2s
+  1200/4320 2s
+  1600/4320 3s
+  2000/4320 3s
+  2400/4320 3s
+  2800/4320 3s
+  3200/4320 3s
+  3600/4320 4s
+  4000/4320 4s
+
+DESIGN 2022-2023: 4320 versions; 1442 with >= 60 trades; 25 of those positive after the $2 spread charge
+   j  round  tf  bb_n  bb_k  hourly   mode  hold    trig gamma vix range_day window  n_design  mean_design  day_t_design  rc_p
+2760      2  15    20   2.0   False   fade    60 reentry   any low       any 30-330        66        4.407         0.916   1.0
+3135      2  15    14   1.5   False   fade    60   touch   any any     range 30-330        60        5.080         0.893   1.0
+4212      2  30    14   1.5    True   fade    60   touch   any any       any 30-330        92        4.300         0.883   1.0
+1748      1  30    14   1.5    True   fade    60   touch   any any       any 30-330        92        4.300         0.883   1.0
+3174      2  15    14   1.5   False   fade    60   touch   low low       any 30-330        60        4.447         0.864   1.0
+2324      1  30    30   1.5    True   fade    60   touch   any any       any 30-330       101        3.848         0.785   1.0
+4248      2  30    14   1.5    True   fade    60   touch   low any       any 30-330        68        4.033         0.674   1.0
+ 269      1   5    14   2.5   False follow    60   touch   any any       any 30-330        99        3.650         0.666   1.0
+4053      2  30    14   1.5   False   fade    60 reentry   any any     range 30-330        70        3.937         0.621   1.0
+2036      1  30    20   1.5    True   fade    60   touch   any any       any 30-330        94        3.010         0.594   1.0
+2120      1  30    20   2.0    True   fade    60   touch   any any       any 30-330        78        3.347         0.589   1.0
+2475      1  30    30   2.0   False follow     5   touch   any any       any 30-330        67        1.262         0.468   1.0
+2420      1  30    30   2.0    True   fade    60   touch   any any       any 30-330        68        2.606         0.427   1.0
+ 281      1   5    14   2.5   False follow    60   touch   any any       any 30-330        61        1.860         0.349   1.0
+1663      1  15    30   2.5    True   fade    20   touch   any any       any 30-330        72        1.444         0.326   1.0
+expected best null daily Sharpe (deflated-Sharpe benchmark) 0.237; best design daily Sharpe 0.091
+
+GATE 1 STOP: no version passes the reality check (p <= 0.10). Validation years NOT opened.

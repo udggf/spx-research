@@ -1,0 +1,25 @@
+features 91; planted linear on [np.str_('b15_ema20_dist'), np.str_('gld_60'), np.str_('vs_yclose')]; interactions [(np.str_('vvix'), np.str_('r30m')), (np.str_('rv22'), np.str_('vwap'))]
+
+=== 15m: rows train 20895 / score 10458; pruned set 46 features ===
+  lin b15_ema20_dist c0.03                 oracle +0.066 | R1  97% R2  97% R3  85% C1  71% C2  74% C3  67%
+  lin b15_ema20_dist c0.05                 oracle +0.088 | R1  95% R2  97% R3  89% C1  81% C2  81% C3  77%
+  lin gld_60 c0.03                         oracle +0.040 | R1 125% R2 130% R3 109% C1  93% C2  97% C3  75%
+  lin gld_60 c0.05                         oracle +0.061 | R1 109% R2 113% R3  99% C1  87% C2  89% C3  87%
+  lin vs_yclose c0.03                      oracle +0.056 | R1 116% R2 118% R3 104% C1  87% C2  90% C3  84%
+  lin vs_yclose c0.05                      oracle +0.078 | R1 108% R2 111% R3 102% C1  91% C2  95% C3  84%
+  int vvix x r30m c0.05                    oracle +0.053 | R1  90% R2  90% R3  68% C1  73% C2  64% C3  49%
+  int rv22 x vwap c0.05                    oracle +0.079 | R1  77% R2  81% R3  52% C1  38% C2  46% C3  27%
+  mean recovery: R1 102.1%, R2 104.5%, R3 88.6%, C1 77.7%, C2 79.6%, C3 68.9%  -> WINNER R2
+
+=== 60m: rows train 5970 / score 2988; pruned set 47 features ===
+  lin b15_ema20_dist c0.03                 oracle +0.082 | R1  61% R2  72% R3  69% C1  42% C2  66% C3  40%
+  lin b15_ema20_dist c0.05                 oracle +0.103 | R1  73% R2  84% R3  79% C1  51% C2  72% C3  47%
+  lin gld_60 c0.03                         oracle +0.076 | R1  52% R2  68% R3  71% C1  55% C2  68% C3  43%
+  lin gld_60 c0.05                         oracle +0.096 | R1  62% R2  73% R3  74% C1  67% C2  76% C3  59%
+  lin vs_yclose c0.03                      oracle +0.077 | R1  62% R2  77% R3  75% C1  60% C2  70% C3  50%
+  lin vs_yclose c0.05                      oracle +0.098 | R1  73% R2  84% R3  83% C1  67% C2  81% C3  53%
+  int vvix x r30m c0.05                    oracle +0.020 | R1 162% R2 183% R3 210% C1 253% C2 248% C3 128%
+  int rv22 x vwap c0.05                    oracle +0.103 | R1  38% R2  42% R3  38% C1  44% C2  56% C3  30%
+  mean recovery: R1 72.8%, R2 85.2%, R3 87.4%, C1 79.9%, C2 92.3%, C3 56.3%  -> WINNER C2
+
+final models saved: rebuild_model_<h>_s<seed>.json; plan: rebuild_plan.json

@@ -1,0 +1,35 @@
+train (moomoo) trades 286 | test (IBKR) trades 86 | his median hold: train 12.0 test 8.0
+training rows 6173 exits 284
+inputs (standardised weight; + = more likely to exit now): {'move': np.float64(0.02), 'best': np.float64(0.02), 'giveback': np.float64(-0.01), 'logheld': np.float64(-0.09), 'body': np.float64(-0.04), 'band1': np.float64(0.02), 'rsi1': np.float64(0.01), 'against3': np.float64(-0.0), 'band5': np.float64(-0.01), 'logtto': np.float64(-0.03)}
+threshold 0.0553
+
+== TRAIN moomoo (in sample)
+   n: 286
+   bot_mean: +0.0269
+   bot_right: +0.4510
+   bot_median_hold: +3.0000
+   his_mean: +0.0503
+   his_right: +0.5804
+   fixed_mean: +0.0179
+   shuffle_p95: +0.0430
+   bot_beats_shuffle: +0.7400
+
+== TEST 1 IBKR (out of sample)
+   n: 86
+   bot_mean: -0.0110
+   bot_right: +0.3721
+   bot_median_hold: +1.0000
+   his_mean: -0.0132
+   his_right: +0.4186
+   fixed_mean: -0.0316
+   shuffle_p95: -0.0023
+   bot_beats_shuffle: +0.8000
+
+TEST 1 PASS: False
+
+== TEST 2 random entries (bot exits)
+   n: 2000
+   bot_mean: -0.0046
+   bot_right: +0.4375
+   bot_median_hold: +1.0000
+   fixed exit at the bot's median (1 min): -0.0011% | bot minus fixed -0.0035% (bot s.e. 0.0040)

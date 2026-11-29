@@ -1,0 +1,12 @@
+STEP 3d - MOMENTUM READINGS, SPY 2016-2023: share of candles bullish / bearish
+
+15m    1:  39/ 28 | 2:  56/ 44 | 3:  57/ 43 | 4:  56/ 44 | 5:  48/ 52 | 6:  48/ 52 | 7:  49/ 51 | 8:  41/ 59 | 9:  49/ 51 | 10:   5/  3 | 11:  50/ 39 | 12:  57/ 34 | 13:  55/ 16 | 14:  61/ 39
+1h     1:  40/ 25 | 2:  60/ 40 | 3:  60/ 40 | 4:  59/ 41 | 5:  48/ 52 | 6:  47/ 53 | 7:  48/ 52 | 8:  30/ 70 | 9:  49/ 51 | 10:   4/  2 | 11:  43/ 32 | 12:  57/ 32 | 13:  55/ 16 | 14:  61/ 39
+4h     1:  46/ 22 | 2:  66/ 34 | 3:  66/ 34 | 4:  64/ 36 | 5:  50/ 50 | 6:  43/ 57 | 7:  47/ 53 | 8:  22/ 78 | 9:  48/ 52 | 10:   4/  2 | 11:  24/ 18 | 12:  57/ 28 | 13:  56/ 16 | 14:  61/ 38
+daily  1:  50/ 20 | 2:  67/ 33 | 3:  69/ 31 | 4:  68/ 32 | 5:  52/ 48 | 6:  46/ 54 | 7:  47/ 53 | 8:  17/ 83 | 9:  50/ 50 | 10:   3/  2 | 11:   0/  0 | 12:  59/ 25 | 13:  56/ 16 | 14:  61/ 39
+
+How often the price-only reading and its volume-weighted twin AGREE (same bullish / bearish state):
+  15m   : MACD vs VW-MACD histogram 76% | close vs SMA20 vs close vs VWMA20 96% | VPCI V-bottoms 102 per year
+  1h    : MACD vs VW-MACD histogram 79% | close vs SMA20 vs close vs VWMA20 98% | VPCI V-bottoms 37 per year
+  4h    : MACD vs VW-MACD histogram 79% | close vs SMA20 vs close vs VWMA20 97% | VPCI V-bottoms 10 per year
+  daily : MACD vs VW-MACD histogram 77% | close vs SMA20 vs close vs VWMA20 98% | VPCI V-bottoms 5 per year

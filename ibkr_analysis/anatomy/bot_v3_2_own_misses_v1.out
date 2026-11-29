@@ -1,0 +1,7 @@
+BUG CHECK on the 96 (FLATTERED - the fixes were designed on these misses; not evidence): kappa +0.136 | unedited +0.176 | calls [40, 22, 34] (his [40, 24, 32]) | same side where both trade 74% (53) | degenerate (> 85% one class): False
+   new inputs fire on the 96: {'os_down': '15%', 'ob_up': '17%', 'mid_hold': '28%', 'eng1': '4%', 'eng5': '6%'} | abs_gap mean 0.48
+FROZEN_2026-11-28_bot-v3-2.json written (training = 90 unedited + TB 30).
+
+real	0m39.874s
+user	0m0.015s
+sys	0m0.030s

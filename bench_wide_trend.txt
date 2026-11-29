@@ -1,0 +1,712 @@
+Command exited with code 0.
+
+Command output:
+rev-trend-single-60  2025-11-03  1/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-04  2/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-05  3/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-06  4/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-07  5/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-10  6/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-11  7/170  0 trades, net +0.00 -> 10000.00  (kept from an earlier run)
+rev-trend-single-60  2025-11-12  8/170  3 trades, net -221.10 -> 9778.90  (kept from an earlier run)
+rev-trend-single-60  2025-11-13  9/170  0 trades, net +0.00 -> 9778.90
+rev-trend-single-60  2025-11-14  10/170  0 trades, net +0.00 -> 9778.90
+rev-trend-single-60  2025-11-17  11/170  0 trades, net +0.00 -> 9778.90
+rev-trend-single-60  2025-11-18  12/170  0 trades, net +0.00 -> 9778.90
+rev-trend-single-60  2025-11-19  13/170  0 trades, net +0.00 -> 9778.90
+rev-trend-single-60  2025-11-20  14/170  0 trades, net +0.00 -> 9778.90
+rev-trend-single-60  2025-11-21  15/170  1 trades, net -127.30 -> 9651.60
+rev-trend-single-60  2025-11-24  16/170  0 trades, net +0.00 -> 9651.60
+rev-trend-single-60  2025-11-25  17/170  0 trades, net +0.00 -> 9651.60
+rev-trend-single-60  2025-11-26  18/170  0 trades, net +0.00 -> 9651.60
+rev-trend-single-60  2025-11-28  19/170  0 trades, net +0.00 -> 9651.60
+rev-trend-single-60  2025-12-01  20/170  2 trades, net -270.20 -> 9381.40
+rev-trend-single-60  2025-12-02  21/170  1 trades, net -118.60 -> 9262.80
+rev-trend-single-60  2025-12-03  22/170  2 trades, net +55.90 -> 9318.70
+rev-trend-single-60  2025-12-04  23/170  3 trades, net -53.70 -> 9265.00
+rev-trend-single-60  2025-12-05  24/170  0 trades, net +0.00 -> 9265.00
+rev-trend-single-60  2025-12-08  25/170  0 trades, net +0.00 -> 9265.00
+rev-trend-single-60  2025-12-09  26/170  0 trades, net +0.00 -> 9265.00
+rev-trend-single-60  2025-12-10  27/170  0 trades, net +0.00 -> 9265.00
+rev-trend-single-60  2025-12-11  28/170  0 trades, net +0.00 -> 9265.00
+rev-trend-single-60  2025-12-12  29/170  2 trades, net -148.60 -> 9116.40
+rev-trend-single-60  2025-12-15  30/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-16  31/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-17  32/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-18  33/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-19  34/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-22  35/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-23  36/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-24  37/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-26  38/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-29  39/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-30  40/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2025-12-31  41/170  0 trades, net +0.00 -> 9116.40
+rev-trend-single-60  2026-01-02  42/170  2 trades, net +83.90 -> 9200.30
+rev-trend-single-60  2026-01-05  43/170  0 trades, net +0.00 -> 9200.30
+rev-trend-single-60  2026-01-06  44/170  0 trades, net +0.00 -> 9200.30
+rev-trend-single-60  2026-01-07  45/170  3 trades, net -382.60 -> 8817.70
+rev-trend-single-60  2026-01-08  46/170  0 trades, net +0.00 -> 8817.70
+rev-trend-single-60  2026-01-09  47/170  0 trades, net +0.00 -> 8817.70
+rev-trend-single-60  2026-01-12  48/170  0 trades, net +0.00 -> 8817.70
+rev-trend-single-60  2026-01-13  49/170  1 trades, net -104.60 -> 8713.10
+rev-trend-single-60  2026-01-14  50/170  0 trades, net +0.00 -> 8713.10
+rev-trend-single-60  2026-01-15  51/170  3 trades, net -34.00 -> 8679.10
+rev-trend-single-60  2026-01-16  52/170  0 trades, net +0.00 -> 8679.10
+rev-trend-single-60  2026-01-20  53/170  0 trades, net +0.00 -> 8679.10
+rev-trend-single-60  2026-01-21  54/170  1 trades, net +41.40 -> 8720.50
+rev-trend-single-60  2026-01-22  55/170  0 trades, net +0.00 -> 8720.50
+rev-trend-single-60  2026-01-23  56/170  0 trades, net +0.00 -> 8720.50
+rev-trend-single-60  2026-01-26  57/170  1 trades, net -58.30 -> 8662.20
+rev-trend-single-60  2026-01-27  58/170  1 trades, net -133.80 -> 8528.40
+rev-trend-single-60  2026-01-28  59/170  1 trades, net -28.30 -> 8500.10
+rev-trend-single-60  2026-01-29  60/170  0 trades, net +0.00 -> 8500.10
+rev-trend-single-60  2026-01-30  61/170  0 trades, net +0.00 -> 8500.10
+rev-trend-single-60  2026-02-02  62/170  3 trades, net +99.70 -> 8599.80
+rev-trend-single-60  2026-02-03  63/170  0 trades, net +0.00 -> 8599.80
+rev-trend-single-60  2026-02-04  64/170  1 trades, net -82.30 -> 8517.50
+rev-trend-single-60  2026-02-05  65/170  1 trades, net -33.30 -> 8484.20
+rev-trend-single-60  2026-02-06  66/170  0 trades, net +0.00 -> 8484.20
+rev-trend-single-60  2026-02-09  67/170  0 trades, net +0.00 -> 8484.20
+rev-trend-single-60  2026-02-10  68/170  0 trades, net +0.00 -> 8484.20
+rev-trend-single-60  2026-02-11  69/170  1 trades, net +236.10 -> 8720.30
+rev-trend-single-60  2026-02-12  70/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-13  71/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-17  72/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-18  73/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-19  74/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-20  75/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-23  76/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-24  77/170  0 trades, net +0.00 -> 8720.30
+rev-trend-single-60  2026-02-25  78/170  1 trades, net +8.10 -> 8728.40
+rev-trend-single-60  2026-02-26  79/170  0 trades, net +0.00 -> 8728.40
+rev-trend-single-60  2026-02-27  80/170  0 trades, net +0.00 -> 8728.40
+rev-trend-single-60  2026-03-02  81/170  0 trades, net +0.00 -> 8728.40
+rev-trend-single-60  2026-03-03  82/170  0 trades, net +0.00 -> 8728.40
+rev-trend-single-60  2026-03-04  83/170  0 trades, net +0.00 -> 8728.40
+rev-trend-single-60  2026-03-05  84/170  2 trades, net +300.40 -> 9028.80
+rev-trend-single-60  2026-03-06  85/170  2 trades, net -40.60 -> 8988.20
+rev-trend-single-60  2026-03-09  86/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-10  87/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-11  88/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-12  89/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-13  90/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-16  91/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-17  92/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-18  93/170  0 trades, net +0.00 -> 8988.20
+rev-trend-single-60  2026-03-19  94/170  1 trades, net +6.70 -> 8994.90
+rev-trend-single-60  2026-03-20  95/170  0 trades, net +0.00 -> 8994.90
+rev-trend-single-60  2026-03-23  96/170  1 trades, net +179.40 -> 9174.30
+rev-trend-single-60  2026-03-24  97/170  1 trades, net +135.40 -> 9309.70
+rev-trend-single-60  2026-03-25  98/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-03-26  99/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-03-27  100/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-03-30  101/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-03-31  102/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-04-01  103/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-04-02  104/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-04-06  105/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-04-07  106/170  0 trades, net +0.00 -> 9309.70
+rev-trend-single-60  2026-04-08  107/170  3 trades, net -254.10 -> 9055.60
+rev-trend-single-60  2026-04-09  108/170  2 trades, net +73.20 -> 9128.80
+rev-trend-single-60  2026-04-10  109/170  0 trades, net +0.00 -> 9128.80
+rev-trend-single-60  2026-04-13  110/170  2 trades, net +443.70 -> 9572.50
+rev-trend-single-60  2026-04-14  111/170  3 trades, net +14.80 -> 9587.30
+rev-trend-single-60  2026-04-15  112/170  1 trades, net +35.10 -> 9622.40
+rev-trend-single-60  2026-04-16  113/170  2 trades, net -205.50 -> 9416.90
+rev-trend-single-60  2026-04-17  114/170  1 trades, net -123.90 -> 9293.00
+rev-trend-single-60  2026-04-20  115/170  0 trades, net +0.00 -> 9293.00
+rev-trend-single-60  2026-04-21  116/170  0 trades, net +0.00 -> 9293.00
+rev-trend-single-60  2026-04-22  117/170  0 trades, net +0.00 -> 9293.00
+rev-trend-single-60  2026-04-23  118/170  0 trades, net +0.00 -> 9293.00
+rev-trend-single-60  2026-04-24  119/170  1 trades, net +221.90 -> 9514.90
+rev-trend-single-60  2026-04-27  120/170  3 trades, net +64.00 -> 9578.90
+rev-trend-single-60  2026-04-28  121/170  0 trades, net +0.00 -> 9578.90
+rev-trend-single-60  2026-04-29  122/170  0 trades, net +0.00 -> 9578.90
+rev-trend-single-60  2026-04-30  123/170  1 trades, net +171.40 -> 9750.30
+rev-trend-single-60  2026-05-01  124/170  3 trades, net -192.10 -> 9558.20
+rev-trend-single-60  2026-05-04  125/170  0 trades, net +0.00 -> 9558.20
+rev-trend-single-60  2026-05-05  126/170  2 trades, net +456.60 -> 10014.80
+rev-trend-single-60  2026-05-06  127/170  2 trades, net -54.10 -> 9960.70
+rev-trend-single-60  2026-05-07  128/170  1 trades, net -123.90 -> 9836.80
+rev-trend-single-60  2026-05-08  129/170  4 trades, net -178.00 -> 9658.80
+rev-trend-single-60  2026-05-11  130/170  3 trades, net +210.40 -> 9869.20
+rev-trend-single-60  2026-05-12  131/170  0 trades, net +0.00 -> 9869.20
+rev-trend-single-60  2026-05-13  132/170  2 trades, net +95.80 -> 9965.00
+rev-trend-single-60  2026-05-14  133/170  2 trades, net -85.10 -> 9879.90
+rev-trend-single-60  2026-05-15  134/170  1 trades, net -145.20 -> 9734.70
+rev-trend-single-60  2026-05-18  135/170  0 trades, net +0.00 -> 9734.70
+rev-trend-single-60  2026-05-19  136/170  0 trades, net +0.00 -> 9734.70
+rev-trend-single-60  2026-05-20  137/170  2 trades, net +23.40 -> 9758.10
+rev-trend-single-60  2026-05-21  138/170  2 trades, net +81.90 -> 9840.00
+rev-trend-single-60  2026-05-22  139/170  1 trades, net +17.70 -> 9857.70
+rev-trend-single-60  2026-05-26  140/170  0 trades, net +0.00 -> 9857.70
+rev-trend-single-60  2026-05-27  141/170  3 trades, net -59.10 -> 9798.60
+rev-trend-single-60  2026-05-28  142/170  2 trades, net -230.20 -> 9568.40
+rev-trend-single-60  2026-05-29  143/170  3 trades, net -150.10 -> 9418.30
+rev-trend-single-60  2026-06-01  144/170  2 trades, net +2.40 -> 9420.70
+rev-trend-single-60  2026-06-02  145/170  2 trades, net -218.70 -> 9202.00
+rev-trend-single-60  2026-06-03  146/170  1 trades, net -72.90 -> 9129.10
+rev-trend-single-60  2026-06-04  147/170  1 trades, net -106.60 -> 9022.50
+rev-trend-single-60  2026-06-05  148/170  0 trades, net +0.00 -> 9022.50
+rev-trend-single-60  2026-06-08  149/170  0 trades, net +0.00 -> 9022.50
+rev-trend-single-60  2026-06-09  150/170  1 trades, net -130.30 -> 8892.20
+rev-trend-single-60  2026-06-10  151/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-11  152/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-12  153/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-15  154/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-16  155/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-17  156/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-18  157/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-22  158/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-23  159/170  0 trades, net +0.00 -> 8892.20
+rev-trend-single-60  2026-06-24  160/170  1 trades, net +215.40 -> 9107.60
+rev-trend-single-60  2026-06-25  161/170  1 trades, net +193.40 -> 9301.00
+rev-trend-single-60  2026-06-26  162/170  1 trades, net -79.30 -> 9221.70
+rev-trend-single-60  2026-06-29  163/170  0 trades, net +0.00 -> 9221.70
+rev-trend-single-60  2026-06-30  164/170  1 trades, net -27.90 -> 9193.80
+rev-trend-single-60  2026-07-01  165/170  3 trades, net -255.30 -> 8938.50
+rev-trend-single-60  2026-07-02  166/170  3 trades, net -275.20 -> 8663.30
+rev-trend-single-60  2026-07-06  167/170  2 trades, net -123.70 -> 8539.60
+rev-trend-single-60  2026-07-07  168/170  0 trades, net +0.00 -> 8539.60
+rev-trend-single-60  2026-07-08  169/170  0 trades, net +0.00 -> 8539.60
+rev-trend-single-60  2026-07-09  170/170  0 trades, net +0.00 -> 8539.60
+rev-trend-wide-60  2025-11-03  1/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-04  2/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-05  3/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-06  4/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-07  5/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-10  6/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-11  7/170  0 trades, net +0.00 -> 10000.00
+rev-trend-wide-60  2025-11-12  8/170  2 trades, net -247.50 -> 9752.50
+rev-trend-wide-60  2025-11-13  9/170  0 trades, net +0.00 -> 9752.50
+rev-trend-wide-60  2025-11-14  10/170  0 trades, net +0.00 -> 9752.50
+rev-trend-wide-60  2025-11-17  11/170  0 trades, net +0.00 -> 9752.50
+rev-trend-wide-60  2025-11-18  12/170  0 trades, net +0.00 -> 9752.50
+rev-trend-wide-60  2025-11-19  13/170  0 trades, net +0.00 -> 9752.50
+rev-trend-wide-60  2025-11-20  14/170  0 trades, net +0.00 -> 9752.50
+rev-trend-wide-60  2025-11-21  15/170  1 trades, net -167.30 -> 9585.20
+rev-trend-wide-60  2025-11-24  16/170  0 trades, net +0.00 -> 9585.20
+rev-trend-wide-60  2025-11-25  17/170  0 trades, net +0.00 -> 9585.20
+rev-trend-wide-60  2025-11-26  18/170  0 trades, net +0.00 -> 9585.20
+rev-trend-wide-60  2025-11-28  19/170  0 trades, net +0.00 -> 9585.20
+rev-trend-wide-60  2025-12-01  20/170  1 trades, net -198.10 -> 9387.10
+rev-trend-wide-60  2025-12-02  21/170  1 trades, net -118.60 -> 9268.50
+rev-trend-wide-60  2025-12-03  22/170  2 trades, net +55.90 -> 9324.40
+rev-trend-wide-60  2025-12-04  23/170  3 trades, net -48.70 -> 9275.70
+rev-trend-wide-60  2025-12-05  24/170  0 trades, net +0.00 -> 9275.70
+rev-trend-wide-60  2025-12-08  25/170  0 trades, net +0.00 -> 9275.70
+rev-trend-wide-60  2025-12-09  26/170  0 trades, net +0.00 -> 9275.70
+rev-trend-wide-60  2025-12-10  27/170  0 trades, net +0.00 -> 9275.70
+rev-trend-wide-60  2025-12-11  28/170  0 trades, net +0.00 -> 9275.70
+rev-trend-wide-60  2025-12-12  29/170  1 trades, net -100.30 -> 9175.40
+rev-trend-wide-60  2025-12-15  30/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-16  31/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-17  32/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-18  33/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-19  34/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-22  35/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-23  36/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-24  37/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-26  38/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-29  39/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-30  40/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2025-12-31  41/170  0 trades, net +0.00 -> 9175.40
+rev-trend-wide-60  2026-01-02  42/170  2 trades, net +11.90 -> 9187.30
+rev-trend-wide-60  2026-01-05  43/170  0 trades, net +0.00 -> 9187.30
+rev-trend-wide-60  2026-01-06  44/170  0 trades, net +0.00 -> 9187.30
+rev-trend-wide-60  2026-01-07  45/170  3 trades, net -332.40 -> 8854.90
+rev-trend-wide-60  2026-01-08  46/170  0 trades, net +0.00 -> 8854.90
+rev-trend-wide-60  2026-01-09  47/170  0 trades, net +0.00 -> 8854.90
+rev-trend-wide-60  2026-01-12  48/170  0 trades, net +0.00 -> 8854.90
+rev-trend-wide-60  2026-01-13  49/170  1 trades, net -44.60 -> 8810.30
+rev-trend-wide-60  2026-01-14  50/170  0 trades, net +0.00 -> 8810.30
+rev-trend-wide-60  2026-01-15  51/170  2 trades, net -315.60 -> 8494.70
+rev-trend-wide-60  2026-01-16  52/170  0 trades, net +0.00 -> 8494.70
+rev-trend-wide-60  2026-01-20  53/170  0 trades, net +0.00 -> 8494.70
+rev-trend-wide-60  2026-01-21  54/170  1 trades, net +41.40 -> 8536.10
+rev-trend-wide-60  2026-01-22  55/170  0 trades, net +0.00 -> 8536.10
+rev-trend-wide-60  2026-01-23  56/170  0 trades, net +0.00 -> 8536.10
+rev-trend-wide-60  2026-01-26  57/170  1 trades, net -58.30 -> 8477.80
+rev-trend-wide-60  2026-01-27  58/170  1 trades, net -73.80 -> 8404.00
+rev-trend-wide-60  2026-01-28  59/170  1 trades, net -28.30 -> 8375.70
+rev-trend-wide-60  2026-01-29  60/170  0 trades, net +0.00 -> 8375.70
+rev-trend-wide-60  2026-01-30  61/170  0 trades, net +0.00 -> 8375.70
+rev-trend-wide-60  2026-02-02  62/170  3 trades, net +49.70 -> 8425.40
+rev-trend-wide-60  2026-02-03  63/170  0 trades, net +0.00 -> 8425.40
+rev-trend-wide-60  2026-02-04  64/170  1 trades, net -91.30 -> 8334.10
+rev-trend-wide-60  2026-02-05  65/170  1 trades, net -33.30 -> 8300.80
+rev-trend-wide-60  2026-02-06  66/170  0 trades, net +0.00 -> 8300.80
+rev-trend-wide-60  2026-02-09  67/170  0 trades, net +0.00 -> 8300.80
+rev-trend-wide-60  2026-02-10  68/170  0 trades, net +0.00 -> 8300.80
+rev-trend-wide-60  2026-02-11  69/170  1 trades, net +236.10 -> 8536.90
+rev-trend-wide-60  2026-02-12  70/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-13  71/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-17  72/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-18  73/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-19  74/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-20  75/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-23  76/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-24  77/170  0 trades, net +0.00 -> 8536.90
+rev-trend-wide-60  2026-02-25  78/170  1 trades, net +8.10 -> 8545.00
+rev-trend-wide-60  2026-02-26  79/170  0 trades, net +0.00 -> 8545.00
+rev-trend-wide-60  2026-02-27  80/170  0 trades, net +0.00 -> 8545.00
+rev-trend-wide-60  2026-03-02  81/170  0 trades, net +0.00 -> 8545.00
+rev-trend-wide-60  2026-03-03  82/170  0 trades, net +0.00 -> 8545.00
+rev-trend-wide-60  2026-03-04  83/170  0 trades, net +0.00 -> 8545.00
+rev-trend-wide-60  2026-03-05  84/170  2 trades, net +300.40 -> 8845.40
+rev-trend-wide-60  2026-03-06  85/170  2 trades, net -40.60 -> 8804.80
+rev-trend-wide-60  2026-03-09  86/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-10  87/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-11  88/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-12  89/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-13  90/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-16  91/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-17  92/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-18  93/170  0 trades, net +0.00 -> 8804.80
+rev-trend-wide-60  2026-03-19  94/170  1 trades, net +6.70 -> 8811.50
+rev-trend-wide-60  2026-03-20  95/170  0 trades, net +0.00 -> 8811.50
+rev-trend-wide-60  2026-03-23  96/170  1 trades, net +179.40 -> 8990.90
+rev-trend-wide-60  2026-03-24  97/170  1 trades, net +135.40 -> 9126.30
+rev-trend-wide-60  2026-03-25  98/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-03-26  99/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-03-27  100/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-03-30  101/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-03-31  102/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-04-01  103/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-04-02  104/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-04-06  105/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-04-07  106/170  0 trades, net +0.00 -> 9126.30
+rev-trend-wide-60  2026-04-08  107/170  3 trades, net -285.10 -> 8841.20
+rev-trend-wide-60  2026-04-09  108/170  2 trades, net +106.20 -> 8947.40
+rev-trend-wide-60  2026-04-10  109/170  0 trades, net +0.00 -> 8947.40
+rev-trend-wide-60  2026-04-13  110/170  2 trades, net +443.70 -> 9391.10
+rev-trend-wide-60  2026-04-14  111/170  2 trades, net -183.00 -> 9208.10
+rev-trend-wide-60  2026-04-15  112/170  1 trades, net +35.10 -> 9243.20
+rev-trend-wide-60  2026-04-16  113/170  2 trades, net -185.50 -> 9057.70
+rev-trend-wide-60  2026-04-17  114/170  1 trades, net -126.90 -> 8930.80
+rev-trend-wide-60  2026-04-20  115/170  0 trades, net +0.00 -> 8930.80
+rev-trend-wide-60  2026-04-21  116/170  0 trades, net +0.00 -> 8930.80
+rev-trend-wide-60  2026-04-22  117/170  0 trades, net +0.00 -> 8930.80
+rev-trend-wide-60  2026-04-23  118/170  0 trades, net +0.00 -> 8930.80
+rev-trend-wide-60  2026-04-24  119/170  1 trades, net +221.90 -> 9152.70
+rev-trend-wide-60  2026-04-27  120/170  3 trades, net +64.00 -> 9216.70
+rev-trend-wide-60  2026-04-28  121/170  0 trades, net +0.00 -> 9216.70
+rev-trend-wide-60  2026-04-29  122/170  0 trades, net +0.00 -> 9216.70
+rev-trend-wide-60  2026-04-30  123/170  1 trades, net +171.40 -> 9388.10
+rev-trend-wide-60  2026-05-01  124/170  2 trades, net -202.50 -> 9185.60
+rev-trend-wide-60  2026-05-04  125/170  0 trades, net +0.00 -> 9185.60
+rev-trend-wide-60  2026-05-05  126/170  2 trades, net +456.60 -> 9642.20
+rev-trend-wide-60  2026-05-06  127/170  2 trades, net -54.10 -> 9588.10
+rev-trend-wide-60  2026-05-07  128/170  1 trades, net -180.90 -> 9407.20
+rev-trend-wide-60  2026-05-08  129/170  4 trades, net -218.00 -> 9189.20
+rev-trend-wide-60  2026-05-11  130/170  3 trades, net +418.40 -> 9607.60
+rev-trend-wide-60  2026-05-12  131/170  0 trades, net +0.00 -> 9607.60
+rev-trend-wide-60  2026-05-13  132/170  2 trades, net +143.80 -> 9751.40
+rev-trend-wide-60  2026-05-14  133/170  2 trades, net -10.10 -> 9741.30
+rev-trend-wide-60  2026-05-15  134/170  1 trades, net -205.20 -> 9536.10
+rev-trend-wide-60  2026-05-18  135/170  0 trades, net +0.00 -> 9536.10
+rev-trend-wide-60  2026-05-19  136/170  0 trades, net +0.00 -> 9536.10
+rev-trend-wide-60  2026-05-20  137/170  2 trades, net +23.40 -> 9559.50
+rev-trend-wide-60  2026-05-21  138/170  1 trades, net -77.20 -> 9482.30
+rev-trend-wide-60  2026-05-22  139/170  1 trades, net +17.70 -> 9500.00
+rev-trend-wide-60  2026-05-26  140/170  0 trades, net +0.00 -> 9500.00
+rev-trend-wide-60  2026-05-27  141/170  2 trades, net -85.20 -> 9414.80
+rev-trend-wide-60  2026-05-28  142/170  2 trades, net -190.20 -> 9224.60
+rev-trend-wide-60  2026-05-29  143/170  2 trades, net -203.50 -> 9021.10
+rev-trend-wide-60  2026-06-01  144/170  2 trades, net +2.40 -> 9023.50
+rev-trend-wide-60  2026-06-02  145/170  2 trades, net -248.70 -> 8774.80
+rev-trend-wide-60  2026-06-03  146/170  1 trades, net -72.90 -> 8701.90
+rev-trend-wide-60  2026-06-04  147/170  1 trades, net -106.60 -> 8595.30
+rev-trend-wide-60  2026-06-05  148/170  0 trades, net +0.00 -> 8595.30
+rev-trend-wide-60  2026-06-08  149/170  0 trades, net +0.00 -> 8595.30
+rev-trend-wide-60  2026-06-09  150/170  1 trades, net -182.30 -> 8413.00
+rev-trend-wide-60  2026-06-10  151/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-11  152/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-12  153/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-15  154/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-16  155/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-17  156/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-18  157/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-22  158/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-23  159/170  0 trades, net +0.00 -> 8413.00
+rev-trend-wide-60  2026-06-24  160/170  1 trades, net +215.40 -> 8628.40
+rev-trend-wide-60  2026-06-25  161/170  1 trades, net +193.40 -> 8821.80
+rev-trend-wide-60  2026-06-26  162/170  1 trades, net -79.30 -> 8742.50
+rev-trend-wide-60  2026-06-29  163/170  0 trades, net +0.00 -> 8742.50
+rev-trend-wide-60  2026-06-30  164/170  1 trades, net -27.90 -> 8714.60
+rev-trend-wide-60  2026-07-01  165/170  3 trades, net -258.30 -> 8456.30
+rev-trend-wide-60  2026-07-02  166/170  2 trades, net -188.60 -> 8267.70
+rev-trend-wide-60  2026-07-06  167/170  2 trades, net +131.30 -> 8399.00
+rev-trend-wide-60  2026-07-07  168/170  0 trades, net +0.00 -> 8399.00
+rev-trend-wide-60  2026-07-08  169/170  0 trades, net +0.00 -> 8399.00
+rev-trend-wide-60  2026-07-09  170/170  0 trades, net +0.00 -> 8399.00
+Research bench, development nights (tuned on these nights: not evidence)
+
+rev-trend-single-60 (spec e26b22e558b8), starting balance 10000 USD
+  2025-11-03  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-04  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-07  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-12  max loss/trade 250.00: 3 trades, P&L -212.00 at the far side, commissions 9.10, AI 0.0000: net -221.10 → balance 9778.90  (off; clean; 3 trades, realised -212.00 USD (simulated))
+  2025-11-13  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9778.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-14  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9778.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9778.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9778.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9778.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9778.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-21  max loss/trade 250.00: 1 trades, P&L -126.00 at the far side, commissions 1.30, AI 0.0000: net -127.30 → balance 9651.60  (off; clean; 1 trades, realised -126.00 USD (simulated))
+  2025-11-24  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9651.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-25  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9651.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9651.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-28  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9651.60  (live would not arm this night: flatten 15:50 ET is not 10 min before the 13:00 ET close on 2025-11-28)
+  2025-12-01  max loss/trade 250.00: 2 trades, P&L -252.00 at the far side, commissions 18.20, AI 0.0000: net -270.20 → balance 9381.40  (off; clean; 2 trades, realised -252.00 USD (simulated))
+  2025-12-02  max loss/trade 250.00: 1 trades, P&L -116.00 at the far side, commissions 2.60, AI 0.0000: net -118.60 → balance 9262.80  (off; clean; 1 trades, realised -116.00 USD (simulated))
+  2025-12-03  max loss/trade 250.00: 2 trades, P&L +65.00 at the far side, commissions 9.10, AI 0.0000: net +55.90 → balance 9318.70  (off; clean; 2 trades, realised 65.00 USD (simulated))
+  2025-12-04  max loss/trade 250.00: 3 trades, P&L -42.00 at the far side, commissions 11.70, AI 0.0000: net -53.70 → balance 9265.00  (off; clean; 3 trades, realised -42.00 USD (simulated))
+  2025-12-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9265.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9265.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9265.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9265.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9265.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-12  max loss/trade 250.00: 2 trades, P&L -146.00 at the far side, commissions 2.60, AI 0.0000: net -148.60 → balance 9116.40  (off; clean; 2 trades, realised -146.00 USD (simulated))
+  2025-12-15  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-24  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (live would not arm this night: flatten 15:50 ET is not 10 min before the 13:00 ET close on 2025-12-24)
+  2025-12-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-30  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-31  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9116.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-02  max loss/trade 250.00: 2 trades, P&L +93.00 at the far side, commissions 9.10, AI 0.0000: net +83.90 → balance 9200.30  (off; clean; 2 trades, realised 93.00 USD (simulated))
+  2026-01-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9200.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9200.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-07  max loss/trade 250.00: 3 trades, P&L -354.00 at the far side, commissions 28.60, AI 0.0000: net -382.60 → balance 8817.70  (off; clean; 3 trades, realised -354.00 USD (simulated))
+  2026-01-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8817.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8817.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8817.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-13  max loss/trade 250.00: 1 trades, P&L -102.00 at the far side, commissions 2.60, AI 0.0000: net -104.60 → balance 8713.10  (off; clean; 1 trades, realised -102.00 USD (simulated))
+  2026-01-14  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8713.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-15  max loss/trade 250.00: 3 trades, P&L -8.00 at the far side, commissions 26.00, AI 0.0000: net -34.00 → balance 8679.10  (off; clean; 3 trades, realised -8.00 USD (simulated))
+  2026-01-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8679.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8679.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-21  max loss/trade 250.00: 1 trades, P&L +44.00 at the far side, commissions 2.60, AI 0.0000: net +41.40 → balance 8720.50  (off; clean; 1 trades, realised 44.00 USD (simulated))
+  2026-01-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-26  max loss/trade 250.00: 1 trades, P&L -44.00 at the far side, commissions 14.30, AI 0.0000: net -58.30 → balance 8662.20  (off; clean; 1 trades, realised -44.00 USD (simulated))
+  2026-01-27  max loss/trade 250.00: 1 trades, P&L -126.00 at the far side, commissions 7.80, AI 0.0000: net -133.80 → balance 8528.40  (off; clean; 1 trades, realised -126.00 USD (simulated))
+  2026-01-28  max loss/trade 250.00: 1 trades, P&L -27.00 at the far side, commissions 1.30, AI 0.0000: net -28.30 → balance 8500.10  (off; clean; 1 trades, realised -27.00 USD (simulated))
+  2026-01-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8500.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-30  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8500.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-02  max loss/trade 250.00: 3 trades, P&L +127.00 at the far side, commissions 27.30, AI 0.0000: net +99.70 → balance 8599.80  (off; clean; 3 trades, realised 127.00 USD (simulated))
+  2026-02-03  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8599.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-04  max loss/trade 250.00: 1 trades, P&L -81.00 at the far side, commissions 1.30, AI 0.0000: net -82.30 → balance 8517.50  (off; clean; 1 trades, realised -81.00 USD (simulated))
+  2026-02-05  max loss/trade 250.00: 1 trades, P&L -32.00 at the far side, commissions 1.30, AI 0.0000: net -33.30 → balance 8484.20  (off; clean; 1 trades, realised -32.00 USD (simulated))
+  2026-02-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8484.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8484.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8484.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-11  max loss/trade 250.00: 1 trades, P&L +240.00 at the far side, commissions 3.90, AI 0.0000: net +236.10 → balance 8720.30  (off; clean; 1 trades, realised 240.00 USD (simulated))
+  2026-02-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-13  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-24  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8720.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-25  max loss/trade 250.00: 1 trades, P&L +12.00 at the far side, commissions 3.90, AI 0.0000: net +8.10 → balance 8728.40  (off; clean; 1 trades, realised 12.00 USD (simulated))
+  2026-02-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8728.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-27  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8728.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-02  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8728.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-03  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8728.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-04  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8728.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-05  max loss/trade 250.00: 2 trades, P&L +303.00 at the far side, commissions 2.60, AI 0.0000: net +300.40 → balance 9028.80  (off; clean; 2 trades, realised 303.00 USD (simulated))
+  2026-03-06  max loss/trade 250.00: 2 trades, P&L -38.00 at the far side, commissions 2.60, AI 0.0000: net -40.60 → balance 8988.20  (off; clean; 2 trades, realised -38.00 USD (simulated))
+  2026-03-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-13  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8988.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-19  max loss/trade 250.00: 1 trades, P&L +8.00 at the far side, commissions 1.30, AI 0.0000: net +6.70 → balance 8994.90  (off; clean; 1 trades, realised 8.00 USD (simulated))
+  2026-03-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8994.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-23  max loss/trade 250.00: 1 trades, P&L +182.00 at the far side, commissions 2.60, AI 0.0000: net +179.40 → balance 9174.30  (off; clean; 1 trades, realised 182.00 USD (simulated))
+  2026-03-24  max loss/trade 250.00: 1 trades, P&L +138.00 at the far side, commissions 2.60, AI 0.0000: net +135.40 → balance 9309.70  (off; clean; 1 trades, realised 138.00 USD (simulated))
+  2026-03-25  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-27  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-30  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-31  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-01  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-02  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-07  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9309.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-08  max loss/trade 250.00: 3 trades, P&L -245.00 at the far side, commissions 9.10, AI 0.0000: net -254.10 → balance 9055.60  (off; clean; 3 trades, realised -245.00 USD (simulated))
+  2026-04-09  max loss/trade 250.00: 2 trades, P&L +81.00 at the far side, commissions 7.80, AI 0.0000: net +73.20 → balance 9128.80  (off; clean; 2 trades, realised 81.00 USD (simulated))
+  2026-04-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9128.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-13  max loss/trade 250.00: 2 trades, P&L +458.00 at the far side, commissions 14.30, AI 0.0000: net +443.70 → balance 9572.50  (off; clean; 2 trades, realised 458.00 USD (simulated))
+  2026-04-14  max loss/trade 250.00: 3 trades, P&L +33.00 at the far side, commissions 18.20, AI 0.0000: net +14.80 → balance 9587.30  (off; clean; 3 trades, realised 33.00 USD (simulated))
+  2026-04-15  max loss/trade 250.00: 1 trades, P&L +39.00 at the far side, commissions 3.90, AI 0.0000: net +35.10 → balance 9622.40  (off; clean; 1 trades, realised 39.00 USD (simulated))
+  2026-04-16  max loss/trade 250.00: 2 trades, P&L -199.00 at the far side, commissions 6.50, AI 0.0000: net -205.50 → balance 9416.90  (off; clean; 2 trades, realised -199.00 USD (simulated))
+  2026-04-17  max loss/trade 250.00: 1 trades, P&L -120.00 at the far side, commissions 3.90, AI 0.0000: net -123.90 → balance 9293.00  (off; clean; 1 trades, realised -120.00 USD (simulated))
+  2026-04-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9293.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-21  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9293.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9293.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9293.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-24  max loss/trade 250.00: 1 trades, P&L +231.00 at the far side, commissions 9.10, AI 0.0000: net +221.90 → balance 9514.90  (off; clean; 1 trades, realised 231.00 USD (simulated))
+  2026-04-27  max loss/trade 250.00: 3 trades, P&L +77.00 at the far side, commissions 13.00, AI 0.0000: net +64.00 → balance 9578.90  (off; clean; 3 trades, realised 77.00 USD (simulated))
+  2026-04-28  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9578.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9578.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-30  max loss/trade 250.00: 1 trades, P&L +174.00 at the far side, commissions 2.60, AI 0.0000: net +171.40 → balance 9750.30  (off; clean; 1 trades, realised 174.00 USD (simulated))
+  2026-05-01  max loss/trade 250.00: 3 trades, P&L -183.00 at the far side, commissions 9.10, AI 0.0000: net -192.10 → balance 9558.20  (off; clean; 3 trades, realised -183.00 USD (simulated))
+  2026-05-04  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9558.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-05  max loss/trade 250.00: 2 trades, P&L +480.00 at the far side, commissions 23.40, AI 0.0000: net +456.60 → balance 10014.80  (off; clean; 2 trades, realised 480.00 USD (simulated))
+  2026-05-06  max loss/trade 250.00: 2 trades, P&L -45.00 at the far side, commissions 9.10, AI 0.0000: net -54.10 → balance 9960.70  (off; clean; 2 trades, realised -45.00 USD (simulated))
+  2026-05-07  max loss/trade 250.00: 1 trades, P&L -120.00 at the far side, commissions 3.90, AI 0.0000: net -123.90 → balance 9836.80  (off; clean; 1 trades, realised -120.00 USD (simulated))
+  2026-05-08  max loss/trade 250.00: 4 trades, P&L -152.00 at the far side, commissions 26.00, AI 0.0000: net -178.00 → balance 9658.80  (off; clean; 4 trades, realised -152.00 USD (simulated))
+  2026-05-11  max loss/trade 250.00: 3 trades, P&L +226.00 at the far side, commissions 15.60, AI 0.0000: net +210.40 → balance 9869.20  (off; clean; 3 trades, realised 226.00 USD (simulated))
+  2026-05-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9869.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-13  max loss/trade 250.00: 2 trades, P&L +114.00 at the far side, commissions 18.20, AI 0.0000: net +95.80 → balance 9965.00  (off; clean; 2 trades, realised 114.00 USD (simulated))
+  2026-05-14  max loss/trade 250.00: 2 trades, P&L -76.00 at the far side, commissions 9.10, AI 0.0000: net -85.10 → balance 9879.90  (off; clean; 2 trades, realised -76.00 USD (simulated))
+  2026-05-15  max loss/trade 250.00: 1 trades, P&L -140.00 at the far side, commissions 5.20, AI 0.0000: net -145.20 → balance 9734.70  (off; clean; 1 trades, realised -140.00 USD (simulated))
+  2026-05-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9734.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9734.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-20  max loss/trade 250.00: 2 trades, P&L +26.00 at the far side, commissions 2.60, AI 0.0000: net +23.40 → balance 9758.10  (off; clean; 2 trades, realised 26.00 USD (simulated))
+  2026-05-21  max loss/trade 250.00: 2 trades, P&L +91.00 at the far side, commissions 9.10, AI 0.0000: net +81.90 → balance 9840.00  (off; clean; 2 trades, realised 91.00 USD (simulated))
+  2026-05-22  max loss/trade 250.00: 1 trades, P&L +19.00 at the far side, commissions 1.30, AI 0.0000: net +17.70 → balance 9857.70  (off; clean; 1 trades, realised 19.00 USD (simulated))
+  2026-05-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9857.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-27  max loss/trade 250.00: 3 trades, P&L -50.00 at the far side, commissions 9.10, AI 0.0000: net -59.10 → balance 9798.60  (off; clean; 3 trades, realised -50.00 USD (simulated))
+  2026-05-28  max loss/trade 250.00: 2 trades, P&L -212.00 at the far side, commissions 18.20, AI 0.0000: net -230.20 → balance 9568.40  (off; clean; 2 trades, realised -212.00 USD (simulated))
+  2026-05-29  max loss/trade 250.00: 3 trades, P&L -141.00 at the far side, commissions 9.10, AI 0.0000: net -150.10 → balance 9418.30  (off; clean; 3 trades, realised -141.00 USD (simulated))
+  2026-06-01  max loss/trade 250.00: 2 trades, P&L +18.00 at the far side, commissions 15.60, AI 0.0000: net +2.40 → balance 9420.70  (off; clean; 2 trades, realised 18.00 USD (simulated))
+  2026-06-02  max loss/trade 250.00: 2 trades, P&L -207.00 at the far side, commissions 11.70, AI 0.0000: net -218.70 → balance 9202.00  (off; clean; 2 trades, realised -207.00 USD (simulated))
+  2026-06-03  max loss/trade 250.00: 1 trades, P&L -69.00 at the far side, commissions 3.90, AI 0.0000: net -72.90 → balance 9129.10  (off; clean; 1 trades, realised -69.00 USD (simulated))
+  2026-06-04  max loss/trade 250.00: 1 trades, P&L -104.00 at the far side, commissions 2.60, AI 0.0000: net -106.60 → balance 9022.50  (off; clean; 1 trades, realised -104.00 USD (simulated))
+  2026-06-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9022.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9022.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-09  max loss/trade 250.00: 1 trades, P&L -129.00 at the far side, commissions 1.30, AI 0.0000: net -130.30 → balance 8892.20  (off; clean; 1 trades, realised -129.00 USD (simulated))
+  2026-06-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-15  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8892.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-24  max loss/trade 250.00: 1 trades, P&L +218.00 at the far side, commissions 2.60, AI 0.0000: net +215.40 → balance 9107.60  (off; clean; 1 trades, realised 218.00 USD (simulated))
+  2026-06-25  max loss/trade 250.00: 1 trades, P&L +196.00 at the far side, commissions 2.60, AI 0.0000: net +193.40 → balance 9301.00  (off; clean; 1 trades, realised 196.00 USD (simulated))
+  2026-06-26  max loss/trade 250.00: 1 trades, P&L -78.00 at the far side, commissions 1.30, AI 0.0000: net -79.30 → balance 9221.70  (off; clean; 1 trades, realised -78.00 USD (simulated))
+  2026-06-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9221.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-30  max loss/trade 250.00: 1 trades, P&L -24.00 at the far side, commissions 3.90, AI 0.0000: net -27.90 → balance 9193.80  (off; clean; 1 trades, realised -24.00 USD (simulated))
+  2026-07-01  max loss/trade 250.00: 3 trades, P&L -241.00 at the far side, commissions 14.30, AI 0.0000: net -255.30 → balance 8938.50  (off; clean; 3 trades, realised -241.00 USD (simulated))
+  2026-07-02  max loss/trade 250.00: 3 trades, P&L -270.00 at the far side, commissions 5.20, AI 0.0000: net -275.20 → balance 8663.30  (off; clean; 3 trades, realised -270.00 USD (simulated))
+  2026-07-06  max loss/trade 250.00: 2 trades, P&L -112.00 at the far side, commissions 11.70, AI 0.0000: net -123.70 → balance 8539.60  (off; clean; 2 trades, realised -112.00 USD (simulated))
+  2026-07-07  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8539.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-07-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8539.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-07-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8539.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  ending balance 8539.60 USD (-14.60%); largest drawdown 1515.80 USD (15.16%); worst night -382.60; 112 trades, profit factor 0.78; commissions 530.40, AI 0.00
+  how often: 13.8 trades a month (21 nights), a trade on 36% of nights, the longest stretch without a trade 12 nights
+  trades and return: 0 trades on 108 nights, average net +0.00; 1 trade on 28 nights, average net -1.23; 2 trades on 19 nights, average net +12.66; 3 trades on 14 nights, average net -106.31; 4 trades on 1 nights, average net -178.00; correlation of a night's trades with its net -0.22
+  by order in the night: 1st trades 62, average net +2.33; 2nd trades 34, average net -11.28; 3rd trades 15, average net -72.54; 4th trades 1, average net -133.00
+  against cash over 249 calendar days: the bank at 5.00% a year would hold 10338.21 USD; this candidate 8539.60 USD after fixed costs of 0 USD a month: 1798.61 USD worse than cash
+  Sharpe -1.25, Sortino -1.75 (yearly scale, 252 trading days); average winning night +133.39, average losing night -136.90, payoff 0.97
+  by weekday: Mon 33 nights, 19 trades, net +547.40; Tue 36 nights, 13 trades, net -127.10; Wed 36 nights, 31 trades, net -698.60; Thu 33 nights, 27 trades, net -320.50; Fri 32 nights, 22 trades, net -861.60
+  by market events: none 170 nights, 112 trades, net -1460.40
+  by SPY's move that day: quiet 56 nights, 52 trades, net -1991.30; middle 57 nights, 39 trades, net +422.20; big move 57 nights, 21 trades, net +108.70
+    (quiet: a range under 0.77%; big move: 1.26% or more; each a third of these nights)
+
+rev-trend-wide-60 (spec c1ab96d288b2), starting balance 10000 USD
+  2025-11-03  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-04  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-07  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 10000.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-12  max loss/trade 250.00: 2 trades, P&L -241.00 at the far side, commissions 6.50, AI 0.0000: net -247.50 → balance 9752.50  (off; clean; 2 trades, realised -241.00 USD (simulated))
+  2025-11-13  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9752.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-14  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9752.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9752.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9752.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9752.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9752.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-21  max loss/trade 250.00: 1 trades, P&L -166.00 at the far side, commissions 1.30, AI 0.0000: net -167.30 → balance 9585.20  (off; clean; 1 trades, realised -166.00 USD (simulated))
+  2025-11-24  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9585.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-25  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9585.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9585.20  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-11-28  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9585.20  (live would not arm this night: flatten 15:50 ET is not 10 min before the 13:00 ET close on 2025-11-28)
+  2025-12-01  max loss/trade 250.00: 1 trades, P&L -189.00 at the far side, commissions 9.10, AI 0.0000: net -198.10 → balance 9387.10  (off; clean; 1 trades, realised -189.00 USD (simulated))
+  2025-12-02  max loss/trade 250.00: 1 trades, P&L -116.00 at the far side, commissions 2.60, AI 0.0000: net -118.60 → balance 9268.50  (off; clean; 1 trades, realised -116.00 USD (simulated))
+  2025-12-03  max loss/trade 250.00: 2 trades, P&L +65.00 at the far side, commissions 9.10, AI 0.0000: net +55.90 → balance 9324.40  (off; clean; 2 trades, realised 65.00 USD (simulated))
+  2025-12-04  max loss/trade 250.00: 3 trades, P&L -37.00 at the far side, commissions 11.70, AI 0.0000: net -48.70 → balance 9275.70  (off; clean; 3 trades, realised -37.00 USD (simulated))
+  2025-12-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9275.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9275.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9275.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9275.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9275.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-12  max loss/trade 250.00: 1 trades, P&L -99.00 at the far side, commissions 1.30, AI 0.0000: net -100.30 → balance 9175.40  (off; clean; 1 trades, realised -99.00 USD (simulated))
+  2025-12-15  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-24  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (live would not arm this night: flatten 15:50 ET is not 10 min before the 13:00 ET close on 2025-12-24)
+  2025-12-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-30  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2025-12-31  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9175.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-02  max loss/trade 250.00: 2 trades, P&L +21.00 at the far side, commissions 9.10, AI 0.0000: net +11.90 → balance 9187.30  (off; clean; 2 trades, realised 21.00 USD (simulated))
+  2026-01-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9187.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9187.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-07  max loss/trade 250.00: 3 trades, P&L -296.00 at the far side, commissions 36.40, AI 0.0000: net -332.40 → balance 8854.90  (off; clean; 3 trades, realised -296.00 USD (simulated))
+  2026-01-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8854.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8854.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8854.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-13  max loss/trade 250.00: 1 trades, P&L -42.00 at the far side, commissions 2.60, AI 0.0000: net -44.60 → balance 8810.30  (off; clean; 1 trades, realised -42.00 USD (simulated))
+  2026-01-14  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8810.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-15  max loss/trade 250.00: 2 trades, P&L -300.00 at the far side, commissions 15.60, AI 0.0000: net -315.60 → balance 8494.70  (off; clean; 2 trades, realised -300.00 USD (simulated))
+  2026-01-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8494.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8494.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-21  max loss/trade 250.00: 1 trades, P&L +44.00 at the far side, commissions 2.60, AI 0.0000: net +41.40 → balance 8536.10  (off; clean; 1 trades, realised 44.00 USD (simulated))
+  2026-01-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-26  max loss/trade 250.00: 1 trades, P&L -44.00 at the far side, commissions 14.30, AI 0.0000: net -58.30 → balance 8477.80  (off; clean; 1 trades, realised -44.00 USD (simulated))
+  2026-01-27  max loss/trade 250.00: 1 trades, P&L -66.00 at the far side, commissions 7.80, AI 0.0000: net -73.80 → balance 8404.00  (off; clean; 1 trades, realised -66.00 USD (simulated))
+  2026-01-28  max loss/trade 250.00: 1 trades, P&L -27.00 at the far side, commissions 1.30, AI 0.0000: net -28.30 → balance 8375.70  (off; clean; 1 trades, realised -27.00 USD (simulated))
+  2026-01-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8375.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-01-30  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8375.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-02  max loss/trade 250.00: 3 trades, P&L +77.00 at the far side, commissions 27.30, AI 0.0000: net +49.70 → balance 8425.40  (off; clean; 3 trades, realised 77.00 USD (simulated))
+  2026-02-03  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8425.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-04  max loss/trade 250.00: 1 trades, P&L -90.00 at the far side, commissions 1.30, AI 0.0000: net -91.30 → balance 8334.10  (off; clean; 1 trades, realised -90.00 USD (simulated))
+  2026-02-05  max loss/trade 250.00: 1 trades, P&L -32.00 at the far side, commissions 1.30, AI 0.0000: net -33.30 → balance 8300.80  (off; clean; 1 trades, realised -32.00 USD (simulated))
+  2026-02-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8300.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8300.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8300.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-11  max loss/trade 250.00: 1 trades, P&L +240.00 at the far side, commissions 3.90, AI 0.0000: net +236.10 → balance 8536.90  (off; clean; 1 trades, realised 240.00 USD (simulated))
+  2026-02-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-13  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-24  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8536.90  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-25  max loss/trade 250.00: 1 trades, P&L +12.00 at the far side, commissions 3.90, AI 0.0000: net +8.10 → balance 8545.00  (off; clean; 1 trades, realised 12.00 USD (simulated))
+  2026-02-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8545.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-02-27  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8545.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-02  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8545.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-03  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8545.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-04  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8545.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-05  max loss/trade 250.00: 2 trades, P&L +303.00 at the far side, commissions 2.60, AI 0.0000: net +300.40 → balance 8845.40  (off; clean; 2 trades, realised 303.00 USD (simulated))
+  2026-03-06  max loss/trade 250.00: 2 trades, P&L -38.00 at the far side, commissions 2.60, AI 0.0000: net -40.60 → balance 8804.80  (off; clean; 2 trades, realised -38.00 USD (simulated))
+  2026-03-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-13  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8804.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-19  max loss/trade 250.00: 1 trades, P&L +8.00 at the far side, commissions 1.30, AI 0.0000: net +6.70 → balance 8811.50  (off; clean; 1 trades, realised 8.00 USD (simulated))
+  2026-03-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8811.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-23  max loss/trade 250.00: 1 trades, P&L +182.00 at the far side, commissions 2.60, AI 0.0000: net +179.40 → balance 8990.90  (off; clean; 1 trades, realised 182.00 USD (simulated))
+  2026-03-24  max loss/trade 250.00: 1 trades, P&L +138.00 at the far side, commissions 2.60, AI 0.0000: net +135.40 → balance 9126.30  (off; clean; 1 trades, realised 138.00 USD (simulated))
+  2026-03-25  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-27  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-30  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-03-31  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-01  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-02  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-06  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-07  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9126.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-08  max loss/trade 250.00: 3 trades, P&L -276.00 at the far side, commissions 9.10, AI 0.0000: net -285.10 → balance 8841.20  (off; clean; 3 trades, realised -276.00 USD (simulated))
+  2026-04-09  max loss/trade 250.00: 2 trades, P&L +114.00 at the far side, commissions 7.80, AI 0.0000: net +106.20 → balance 8947.40  (off; clean; 2 trades, realised 114.00 USD (simulated))
+  2026-04-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8947.40  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-13  max loss/trade 250.00: 2 trades, P&L +458.00 at the far side, commissions 14.30, AI 0.0000: net +443.70 → balance 9391.10  (off; clean; 2 trades, realised 458.00 USD (simulated))
+  2026-04-14  max loss/trade 250.00: 2 trades, P&L -170.00 at the far side, commissions 13.00, AI 0.0000: net -183.00 → balance 9208.10  (off; clean; 2 trades, realised -170.00 USD (simulated))
+  2026-04-15  max loss/trade 250.00: 1 trades, P&L +39.00 at the far side, commissions 3.90, AI 0.0000: net +35.10 → balance 9243.20  (off; clean; 1 trades, realised 39.00 USD (simulated))
+  2026-04-16  max loss/trade 250.00: 2 trades, P&L -179.00 at the far side, commissions 6.50, AI 0.0000: net -185.50 → balance 9057.70  (off; clean; 2 trades, realised -179.00 USD (simulated))
+  2026-04-17  max loss/trade 250.00: 1 trades, P&L -123.00 at the far side, commissions 3.90, AI 0.0000: net -126.90 → balance 8930.80  (off; clean; 1 trades, realised -123.00 USD (simulated))
+  2026-04-20  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8930.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-21  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8930.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8930.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8930.80  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-24  max loss/trade 250.00: 1 trades, P&L +231.00 at the far side, commissions 9.10, AI 0.0000: net +221.90 → balance 9152.70  (off; clean; 1 trades, realised 231.00 USD (simulated))
+  2026-04-27  max loss/trade 250.00: 3 trades, P&L +77.00 at the far side, commissions 13.00, AI 0.0000: net +64.00 → balance 9216.70  (off; clean; 3 trades, realised 77.00 USD (simulated))
+  2026-04-28  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9216.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9216.70  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-04-30  max loss/trade 250.00: 1 trades, P&L +174.00 at the far side, commissions 2.60, AI 0.0000: net +171.40 → balance 9388.10  (off; clean; 1 trades, realised 174.00 USD (simulated))
+  2026-05-01  max loss/trade 250.00: 2 trades, P&L -196.00 at the far side, commissions 6.50, AI 0.0000: net -202.50 → balance 9185.60  (off; clean; 2 trades, realised -196.00 USD (simulated))
+  2026-05-04  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9185.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-05  max loss/trade 250.00: 2 trades, P&L +480.00 at the far side, commissions 23.40, AI 0.0000: net +456.60 → balance 9642.20  (off; clean; 2 trades, realised 480.00 USD (simulated))
+  2026-05-06  max loss/trade 250.00: 2 trades, P&L -45.00 at the far side, commissions 9.10, AI 0.0000: net -54.10 → balance 9588.10  (off; clean; 2 trades, realised -45.00 USD (simulated))
+  2026-05-07  max loss/trade 250.00: 1 trades, P&L -177.00 at the far side, commissions 3.90, AI 0.0000: net -180.90 → balance 9407.20  (off; clean; 1 trades, realised -177.00 USD (simulated))
+  2026-05-08  max loss/trade 250.00: 4 trades, P&L -192.00 at the far side, commissions 26.00, AI 0.0000: net -218.00 → balance 9189.20  (off; clean; 4 trades, realised -192.00 USD (simulated))
+  2026-05-11  max loss/trade 250.00: 3 trades, P&L +434.00 at the far side, commissions 15.60, AI 0.0000: net +418.40 → balance 9607.60  (off; clean; 3 trades, realised 434.00 USD (simulated))
+  2026-05-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9607.60  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-13  max loss/trade 250.00: 2 trades, P&L +162.00 at the far side, commissions 18.20, AI 0.0000: net +143.80 → balance 9751.40  (off; clean; 2 trades, realised 162.00 USD (simulated))
+  2026-05-14  max loss/trade 250.00: 2 trades, P&L -1.00 at the far side, commissions 9.10, AI 0.0000: net -10.10 → balance 9741.30  (off; clean; 2 trades, realised -1.00 USD (simulated))
+  2026-05-15  max loss/trade 250.00: 1 trades, P&L -200.00 at the far side, commissions 5.20, AI 0.0000: net -205.20 → balance 9536.10  (off; clean; 1 trades, realised -200.00 USD (simulated))
+  2026-05-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9536.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-19  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9536.10  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-20  max loss/trade 250.00: 2 trades, P&L +26.00 at the far side, commissions 2.60, AI 0.0000: net +23.40 → balance 9559.50  (off; clean; 2 trades, realised 26.00 USD (simulated))
+  2026-05-21  max loss/trade 250.00: 1 trades, P&L -72.00 at the far side, commissions 5.20, AI 0.0000: net -77.20 → balance 9482.30  (off; clean; 1 trades, realised -72.00 USD (simulated))
+  2026-05-22  max loss/trade 250.00: 1 trades, P&L +19.00 at the far side, commissions 1.30, AI 0.0000: net +17.70 → balance 9500.00  (off; clean; 1 trades, realised 19.00 USD (simulated))
+  2026-05-26  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 9500.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-05-27  max loss/trade 250.00: 2 trades, P&L -80.00 at the far side, commissions 5.20, AI 0.0000: net -85.20 → balance 9414.80  (off; clean; 2 trades, realised -80.00 USD (simulated))
+  2026-05-28  max loss/trade 250.00: 2 trades, P&L -172.00 at the far side, commissions 18.20, AI 0.0000: net -190.20 → balance 9224.60  (off; clean; 2 trades, realised -172.00 USD (simulated))
+  2026-05-29  max loss/trade 250.00: 2 trades, P&L -197.00 at the far side, commissions 6.50, AI 0.0000: net -203.50 → balance 9021.10  (off; clean; 2 trades, realised -197.00 USD (simulated))
+  2026-06-01  max loss/trade 250.00: 2 trades, P&L +18.00 at the far side, commissions 15.60, AI 0.0000: net +2.40 → balance 9023.50  (off; clean; 2 trades, realised 18.00 USD (simulated))
+  2026-06-02  max loss/trade 250.00: 2 trades, P&L -237.00 at the far side, commissions 11.70, AI 0.0000: net -248.70 → balance 8774.80  (off; clean; 2 trades, realised -237.00 USD (simulated))
+  2026-06-03  max loss/trade 250.00: 1 trades, P&L -69.00 at the far side, commissions 3.90, AI 0.0000: net -72.90 → balance 8701.90  (off; clean; 1 trades, realised -69.00 USD (simulated))
+  2026-06-04  max loss/trade 250.00: 1 trades, P&L -104.00 at the far side, commissions 2.60, AI 0.0000: net -106.60 → balance 8595.30  (off; clean; 1 trades, realised -104.00 USD (simulated))
+  2026-06-05  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8595.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8595.30  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-09  max loss/trade 250.00: 1 trades, P&L -181.00 at the far side, commissions 1.30, AI 0.0000: net -182.30 → balance 8413.00  (off; clean; 1 trades, realised -181.00 USD (simulated))
+  2026-06-10  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-11  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-12  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-15  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-16  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-17  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-18  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-22  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-23  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8413.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-24  max loss/trade 250.00: 1 trades, P&L +218.00 at the far side, commissions 2.60, AI 0.0000: net +215.40 → balance 8628.40  (off; clean; 1 trades, realised 218.00 USD (simulated))
+  2026-06-25  max loss/trade 250.00: 1 trades, P&L +196.00 at the far side, commissions 2.60, AI 0.0000: net +193.40 → balance 8821.80  (off; clean; 1 trades, realised 196.00 USD (simulated))
+  2026-06-26  max loss/trade 250.00: 1 trades, P&L -78.00 at the far side, commissions 1.30, AI 0.0000: net -79.30 → balance 8742.50  (off; clean; 1 trades, realised -78.00 USD (simulated))
+  2026-06-29  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8742.50  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-06-30  max loss/trade 250.00: 1 trades, P&L -24.00 at the far side, commissions 3.90, AI 0.0000: net -27.90 → balance 8714.60  (off; clean; 1 trades, realised -24.00 USD (simulated))
+  2026-07-01  max loss/trade 250.00: 3 trades, P&L -244.00 at the far side, commissions 14.30, AI 0.0000: net -258.30 → balance 8456.30  (off; clean; 3 trades, realised -244.00 USD (simulated))
+  2026-07-02  max loss/trade 250.00: 2 trades, P&L -186.00 at the far side, commissions 2.60, AI 0.0000: net -188.60 → balance 8267.70  (off; clean; 2 trades, realised -186.00 USD (simulated))
+  2026-07-06  max loss/trade 250.00: 2 trades, P&L +143.00 at the far side, commissions 11.70, AI 0.0000: net +131.30 → balance 8399.00  (off; clean; 2 trades, realised 143.00 USD (simulated))
+  2026-07-07  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8399.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-07-08  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8399.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  2026-07-09  max loss/trade 250.00: 0 trades, P&L +0.00 at the far side, commissions 0, AI 0.0000: net +0.00 → balance 8399.00  (off; clean; 0 trades, realised 0 USD (simulated))
+  ending balance 8399.00 USD (-16.01%); largest drawdown 1732.30 USD (17.32%); worst night -332.40; 102 trades, profit factor 0.74; commissions 494.00, AI 0.00
+  how often: 12.6 trades a month (21 nights), a trade on 36% of nights, the longest stretch without a trade 12 nights
+  trades and return: 0 trades on 108 nights, average net +0.00; 1 trade on 31 nights, average net -16.49; 2 trades on 23 nights, average net -20.85; 3 trades on 7 nights, average net -56.06; 4 trades on 1 nights, average net -218.00; correlation of a night's trades with its net -0.15
+  by order in the night: 1st trades 62, average net +2.84; 2nd trades 31, average net -30.12; 3rd trades 8, average net -83.80; 4th trades 1, average net -173.00
+  against cash over 249 calendar days: the bank at 5.00% a year would hold 10338.21 USD; this candidate 8399.00 USD after fixed costs of 0 USD a month: 1939.21 USD worse than cash
+  Sharpe -1.25, Sortino -1.78 (yearly scale, 252 trading days); average winning night +146.79, average losing night -142.45, payoff 1.03
+  by weekday: Mon 33 nights, 18 trades, net +1032.50; Tue 36 nights, 12 trades, net -286.90; Wed 36 nights, 29 trades, net -695.90; Thu 33 nights, 24 trades, net -558.60; Fri 32 nights, 19 trades, net -1092.10
+  by market events: none 170 nights, 102 trades, net -1601.00
+  by SPY's move that day: quiet 56 nights, 46 trades, net -1788.90; middle 57 nights, 37 trades, net +133.30; big move 57 nights, 19 trades, net +54.60
+    (quiet: a range under 0.77%; big move: 1.26% or more; each a third of these nights)
+
+By ending balance (the owner's objective; read the drawdown beside it):
+  1. rev-trend-single-60: 8539.60 USD, drawdown 15.16%, worst night -382.60; after fixed costs 8539.60, cash 10338.21
+  2. rev-trend-wide-60: 8399.00 USD, drawdown 17.32%, worst night -332.40; after fixed costs 8399.00, cash 10338.21

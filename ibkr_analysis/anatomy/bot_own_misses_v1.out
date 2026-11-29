@@ -1,0 +1,50 @@
+v3 leave-one-out: kappa +0.286, exact 54.2%
+right       missed  right  All
+note_class                    
+none             9      7   16
+sure            15     25   40
+unsure          20     20   40
+All             44     52   96
+
+misses by type and note:
+note_class           none  sure  unsure  All
+miss                                        
+held when he traded     3     4       6   13
+traded when he held     1     6      12   19
+wrong side              5     5       2   12
+All                     9    15      20   44
+
+WHAT-IF: bot fixes all its misses on his SURE-note calls -> kappa +0.531 | also on no-note calls -> +0.676 | (misses left only on his unsure calls)
+
+THE BOT'S OWN MISSES (his note sure), with what it saw:
+  m084: he SELL, bot HOLD (0.45) | High level on daily
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': 0.96, 'rev_setup': 0.0, 'D_tails': -0.47, '4h_tails': -0.47, 'sup_d': 4.01, 'res_d': 10.0}
+  m085: he SELL, bot BUY (0.47) | Overbought on 15m
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': 0.34, 'rev_setup': 0.0, 'D_tails': -0.08, '4h_tails': -0.08, 'sup_d': 2.85, 'res_d': 10.0}
+  m086: he BUY, bot HOLD (0.38) | Midline seems to hold for 1m 5m bollinger
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 0.0, 'long_pos': 0.73, 'rev_setup': 0.0, 'D_tails': 0.3, '4h_tails': 0.3, 'sup_d': 2.89, 'res_d': 10.0}
+  m088: he BUY, bot SELL (0.42) | Extreme over sold levels
+      bot saw {'solid1': -1.0, 'solid5': 0.0, 'short_dir': -2.0, 'long_pos': -1.5, 'rev_setup': 0.0, 'D_tails': 0.11, '4h_tails': 0.11, 'sup_d': 10.0, 'res_d': 8.77}
+  m101: he BUY, bot HOLD (0.50) | Upward momentumn on most timeframe and no doen trend on 5m 1m
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': 0.02, 'rev_setup': 0.0, 'D_tails': 0.16, '4h_tails': 0.16, 'sup_d': 0.44, 'res_d': 1.82}
+  m106: he HOLD, bot BUY (0.38) | 3% gap up
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': 0.89, 'rev_setup': 0.0, 'D_tails': 0.44, '4h_tails': 0.44, 'sup_d': 5.83, 'res_d': 10.0}
+  m110: he HOLD, bot SELL (0.63) | bearish on long trend,1h,4h near lower band bollinger. 1m no sign of reversal
+
+      bot saw {'solid1': 0.0, 'solid5': -1.0, 'short_dir': -2.0, 'long_pos': -0.81, 'rev_setup': 0.0, 'D_tails': -0.75, '4h_tails': -0.75, 'sup_d': 0.36, 'res_d': 4.63}
+  m112: he SELL, bot BUY (0.48) | bearish engulfing on 1m and 1hr, the other ones are neutral day seem like a down trend. sell 5m to be safe
+      bot saw {'solid1': -1.0, 'solid5': 0.0, 'short_dir': -2.0, 'long_pos': -0.16, 'rev_setup': 0.0, 'D_tails': -0.2, '4h_tails': -0.1, 'sup_d': 0.42, 'res_d': 2.47}
+  s014: he BUY, bot SELL (0.57) | engulfing candle on 1m,, 4h attempt to regain mid band,5m holded midband 
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': 0.14, 'rev_setup': 0.0, 'D_tails': 0.17, '4h_tails': 0.17, 'sup_d': 1.52, 'res_d': 2.78}
+  s015: he HOLD, bot BUY (0.52) | daily 4 hour both on lower bollinger badn,15m testing high on 12pm. 1m, 5m flat would hold seem bearish
+      bot saw {'solid1': -1.0, 'solid5': 0.0, 'short_dir': 0.0, 'long_pos': -0.72, 'rev_setup': 0.0, 'D_tails': 0.21, '4h_tails': 0.21, 'sup_d': 0.18, 'res_d': 2.27}
+  s026: he BUY, bot HOLD (0.49) | day rebounded from lower band,4h lowest opened all the way up bullish engulding. 1m 5m no bearish assume continuation of bullish trend 30m for now hol
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': -0.31, 'rev_setup': 1.0, 'D_tails': 0.44, '4h_tails': 0.44, 'sup_d': 1.81, 'res_d': 3.84}
+  s032: he HOLD, bot BUY (0.47) | gap up day, daily 4h, 1h over bought  1m 5m seem tp continue. hold as dont know when will retrace down
+      bot saw {'solid1': 0.0, 'solid5': 0.0, 'short_dir': 2.0, 'long_pos': 0.72, 'rev_setup': 0.0, 'D_tails': -0.01, '4h_tails': -0.01, 'sup_d': 2.21, 'res_d': 10.0}
+  s037: he SELL, bot BUY (0.39) | 1m downtrend, daily downtrend no sign of bottom yey sems to break previous low at 1113 soon
+      bot saw {'solid1': 0.0, 'solid5': -1.0, 'short_dir': 0.0, 'long_pos': -0.85, 'rev_setup': 0.0, 'D_tails': -0.17, '4h_tails': -0.17, 'sup_d': 2.23, 'res_d': 2.65}
+  s038: he HOLD, bot SELL (0.70) | all downtrend, 
+      bot saw {'solid1': -1.0, 'solid5': -1.0, 'short_dir': -2.0, 'long_pos': 0.3, 'rev_setup': -1.0, 'D_tails': -0.02, '4h_tails': -0.02, 'sup_d': 0.61, 'res_d': 0.16}
+  s040: he HOLD, bot SELL (0.73) | 1m,5m downtrend opened high today and started dropping lower
+      bot saw {'solid1': -1.0, 'solid5': -1.0, 'short_dir': -2.0, 'long_pos': -0.27, 'rev_setup': 0.0, 'D_tails': -0.28, '4h_tails': -0.1, 'sup_d': 1.47, 'res_d': 0.31}

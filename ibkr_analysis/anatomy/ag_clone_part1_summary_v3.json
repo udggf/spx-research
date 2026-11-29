@@ -1,0 +1,309 @@
+{
+  "random_in_mix": {
+    "exact_dec": 39.2,
+    "exact_joint": 19.5,
+    "bs_44": 43.2,
+    "h_44": 43.4,
+    "kappa3": 0.0,
+    "kappa9": 0.0
+  },
+  "models": {
+    "Most-Common + Always-60": {
+      "exact_dec": 45.1,
+      "exact_dec_ci90": [
+        33.3,
+        56.9
+      ],
+      "exact_joint": 17.6,
+      "exact_joint_ci90": [
+        9.8,
+        27.5
+      ],
+      "bs_44": 52.3,
+      "bs_44_ci90": [
+        40.0,
+        64.4
+      ],
+      "bs_both": 52.3,
+      "n_both": 44,
+      "h_44": 56.8,
+      "h_44_ci90": [
+        44.2,
+        68.9
+      ],
+      "kappa3": 0.0,
+      "kappa3_ci90": [
+        0.0,
+        0.0
+      ],
+      "kappa9": 0.0,
+      "n_pred_hold": 0,
+      "n_true_hold_hit": 0,
+      "n_pred_h60_on44": 44,
+      "pass_dec": false,
+      "pass_joint": false,
+      "pass_h": false,
+      "PASS_ALL": false
+    },
+    "v1-Refit51 (62 inputs)": {
+      "exact_dec": 62.7,
+      "exact_dec_ci90": [
+        51.0,
+        74.5
+      ],
+      "exact_joint": 39.2,
+      "exact_joint_ci90": [
+        27.5,
+        51.0
+      ],
+      "bs_44": 72.7,
+      "bs_44_ci90": [
+        61.4,
+        83.3
+      ],
+      "bs_both": 72.7,
+      "n_both": 44,
+      "h_44": 52.3,
+      "h_44_ci90": [
+        39.5,
+        64.4
+      ],
+      "kappa3": 0.344,
+      "kappa3_ci90": [
+        0.166,
+        0.517
+      ],
+      "kappa9": 0.201,
+      "n_pred_hold": 0,
+      "n_true_hold_hit": 0,
+      "n_pred_h60_on44": 40,
+      "pass_dec": false,
+      "pass_joint": true,
+      "pass_h": false,
+      "PASS_ALL": false
+    },
+    "Logit-2Stage (Desk 51)": {
+      "exact_dec": 49.0,
+      "exact_dec_ci90": [
+        37.3,
+        60.8
+      ],
+      "exact_joint": 29.4,
+      "exact_joint_ci90": [
+        19.6,
+        39.2
+      ],
+      "bs_44": 54.5,
+      "bs_44_ci90": [
+        42.2,
+        66.7
+      ],
+      "bs_both": 64.9,
+      "n_both": 37,
+      "h_44": 52.3,
+      "h_44_ci90": [
+        39.6,
+        64.4
+      ],
+      "kappa3": 0.171,
+      "kappa3_ci90": [
+        -0.001,
+        0.341
+      ],
+      "kappa9": 0.094,
+      "n_pred_hold": 8,
+      "n_true_hold_hit": 1,
+      "n_pred_h60_on44": 42,
+      "pass_dec": false,
+      "pass_joint": false,
+      "pass_h": false,
+      "PASS_ALL": false
+    },
+    "Logit-2Stage (Desk+TB)": {
+      "exact_dec": 49.0,
+      "exact_dec_ci90": [
+        37.3,
+        60.8
+      ],
+      "exact_joint": 27.5,
+      "exact_joint_ci90": [
+        17.6,
+        37.3
+      ],
+      "bs_44": 56.8,
+      "bs_44_ci90": [
+        44.4,
+        69.0
+      ],
+      "bs_both": 67.6,
+      "n_both": 37,
+      "h_44": 52.3,
+      "h_44_ci90": [
+        39.6,
+        64.4
+      ],
+      "kappa3": 0.161,
+      "kappa3_ci90": [
+        -0.004,
+        0.326
+      ],
+      "kappa9": 0.074,
+      "n_pred_hold": 7,
+      "n_true_hold_hit": 0,
+      "n_pred_h60_on44": 42,
+      "pass_dec": false,
+      "pass_joint": false,
+      "pass_h": false,
+      "PASS_ALL": false
+    },
+    "kNN-Clone k=7 (Desk 51)": {
+      "exact_dec": 41.2,
+      "exact_dec_ci90": [
+        29.4,
+        52.9
+      ],
+      "exact_joint": 29.4,
+      "exact_joint_ci90": [
+        19.6,
+        41.2
+      ],
+      "bs_44": 45.5,
+      "bs_44_ci90": [
+        33.3,
+        57.8
+      ],
+      "bs_both": 51.3,
+      "n_both": 39,
+      "h_44": 52.3,
+      "h_44_ci90": [
+        39.6,
+        64.4
+      ],
+      "kappa3": 0.022,
+      "kappa3_ci90": [
+        -0.158,
+        0.204
+      ],
+      "kappa9": 0.126,
+      "n_pred_hold": 6,
+      "n_true_hold_hit": 1,
+      "n_pred_h60_on44": 23,
+      "pass_dec": false,
+      "pass_joint": false,
+      "pass_h": false,
+      "PASS_ALL": false
+    },
+    "kNN-Clone k=7 (Desk+TB)": {
+      "exact_dec": 45.1,
+      "exact_dec_ci90": [
+        33.3,
+        56.9
+      ],
+      "exact_joint": 33.3,
+      "exact_joint_ci90": [
+        23.5,
+        45.1
+      ],
+      "bs_44": 50.0,
+      "bs_44_ci90": [
+        37.5,
+        62.5
+      ],
+      "bs_both": 56.4,
+      "n_both": 39,
+      "h_44": 59.1,
+      "h_44_ci90": [
+        46.5,
+        71.1
+      ],
+      "kappa3": 0.092,
+      "kappa3_ci90": [
+        -0.087,
+        0.269
+      ],
+      "kappa9": 0.173,
+      "n_pred_hold": 6,
+      "n_true_hold_hit": 1,
+      "n_pred_h60_on44": 27,
+      "pass_dec": false,
+      "pass_joint": false,
+      "pass_h": true,
+      "PASS_ALL": false
+    },
+    "StumpBoost-2Stage (Desk 51)": {
+      "exact_dec": 51.0,
+      "exact_dec_ci90": [
+        39.2,
+        62.7
+      ],
+      "exact_joint": 27.5,
+      "exact_joint_ci90": [
+        17.6,
+        37.3
+      ],
+      "bs_44": 59.1,
+      "bs_44_ci90": [
+        46.7,
+        71.1
+      ],
+      "bs_both": 63.4,
+      "n_both": 41,
+      "h_44": 45.5,
+      "h_44_ci90": [
+        33.3,
+        57.8
+      ],
+      "kappa3": 0.163,
+      "kappa3_ci90": [
+        -0.013,
+        0.338
+      ],
+      "kappa9": 0.106,
+      "n_pred_hold": 3,
+      "n_true_hold_hit": 0,
+      "n_pred_h60_on44": 30,
+      "pass_dec": false,
+      "pass_joint": false,
+      "pass_h": false,
+      "PASS_ALL": false
+    }
+  },
+  "early_check_exact_dec": 39.1,
+  "early_check_baseline": 55.1,
+  "top_weights": {
+    "stage1_trade_vs_hold": {
+      "eff_5m": -0.079,
+      "tf_disp": 0.077,
+      "eff_1m": -0.074,
+      "abs_gap": -0.072,
+      "abs_D_slope": 0.057,
+      "max_str": -0.053,
+      "abs_4h_slope": 0.052,
+      "comp_15m": -0.047
+    },
+    "stage2_buy_vs_sell": {
+      "5m_lwick": 0.15,
+      "1h_lwick": 0.128,
+      "D_n0l": -0.107,
+      "D_lwick": 0.102,
+      "4h_n0l": -0.085,
+      "D_slope": -0.076,
+      "D_n0m": -0.073,
+      "15m_lwick": 0.072,
+      "n_up_str": -0.071,
+      "1m_body": 0.068
+    },
+    "stage3_60m_vs_5m": {
+      "1h_slope_dir": -0.126,
+      "tod": -0.085,
+      "abs_gap": 0.084,
+      "D_band_dir": -0.082,
+      "room_cont": 0.074,
+      "conf_dir": 0.07,
+      "D_slope_dir": -0.066,
+      "4h_band_dir": -0.064,
+      "eff_15m": 0.063,
+      "eff_5m": 0.059
+    }
+  }
+}

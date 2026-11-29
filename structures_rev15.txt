@@ -1,0 +1,227 @@
+
+Structure lab: rev15-trend, 34 signals priced on 16 development nights. Bought at the ask, sold at the bid; closed after the hold the same way; commissions 0.65 a contract a leg each way. No stops or targets. Sorted by return on risk; earlier and later: the two halves of the nights (split at 2026-03-09); random: the same trades at the same times on random nights.
+
+Hold 15 minutes:
+  structure              trades   avg P&L   won  avg cost  return on risk  delta  earlier    later   random       one at a time
+  single 2 ITM               34     -7.68   41%    293.95           -2.6%   0.69    -4.7%    +0.1%    +5.7%    -2.6% (  34 tr)
+  single 1 ITM               34     -6.33   41%    224.51           -2.8%   0.60    -5.1%    +0.2%    +7.5%    -2.8% (  34 tr)
+  single ATM                 34     -5.24   41%    165.09           -3.2%   0.50    -5.7%    +0.3%    +8.4%    -3.2% (  34 tr)
+  single 1 OTM               34     -4.36   38%    116.42           -3.7%   0.40    -6.7%    +0.5%   +10.4%    -3.7% (  34 tr)
+  single 2 OTM               34     -3.62   35%     79.24           -4.6%   0.30    -7.6%    +0.1%   +12.6%    -4.6% (  34 tr)
+  spread 1 ITM +3            34     -7.39   38%    148.95           -5.0%   0.60    -6.6%    -2.9%    +1.2%    -5.0% (  34 tr)
+  spread ATM +3              34     -6.75   38%    116.07           -5.8%   0.50    -7.6%    -3.5%    +1.6%    -5.8% (  34 tr)
+  single 3 OTM               34     -3.15   32%     52.68           -6.0%   0.21    -9.5%    -0.2%   +13.9%    -6.0% (  34 tr)
+  spread 1 ITM +2            34     -6.95   38%    111.92           -6.2%   0.60    -7.5%    -4.6%    -0.9%    -6.2% (  34 tr)
+  spread ATM +2              34     -6.31   38%     89.54           -7.0%   0.50    -8.8%    -4.8%    -0.8%    -7.0% (  34 tr)
+  spread 1 OTM +3            34     -6.16   35%     85.22           -7.2%   0.40    -9.2%    -4.6%    +2.2%    -7.2% (  34 tr)
+  single 4 OTM               34     -2.80   32%     34.80           -8.0%   0.14   -12.1%    -0.8%   +14.6%    -8.0% (  34 tr)
+  spread 1 OTM +2            34     -5.86   35%     67.39           -8.7%   0.40   -10.7%    -6.1%    -0.6%    -8.7% (  34 tr)
+  spread 1 ITM +1            34     -6.45   35%     63.39          -10.2%   0.60   -11.2%    -9.0%    -5.5%   -10.2% (  34 tr)
+  spread ATM +1              34     -5.86   35%     52.51          -11.2%   0.50   -12.3%    -9.8%    -6.3%   -11.2% (  34 tr)
+  single 5 OTM               34     -2.71   24%     23.59          -11.5%   0.10   -15.6%    -3.8%   +12.3%   -11.5% (  34 tr)
+  spread 1 OTM +1            34     -5.42   35%     40.86          -13.3%   0.40   -15.3%   -10.6%    -7.2%   -13.3% (  34 tr)
+  single 6 OTM               34     -2.71   21%     16.51          -16.4%   0.07   -20.7%    -8.1%    +7.3%   -16.4% (  34 tr)
+
+Hold 30 minutes:
+  structure              trades   avg P&L   won  avg cost  return on risk  delta  earlier    later   random       one at a time
+  single 2 ITM               34    -23.48   44%    293.95           -8.0%   0.69    -9.5%    -6.0%    +1.2%    -8.6% (  20 tr)
+  spread 1 ITM +3            34    -12.81   44%    148.95           -8.6%   0.60    -8.9%    -8.2%    -2.4%    -9.0% (  20 tr)
+  spread 1 ITM +2            34    -10.19   44%    111.92           -9.1%   0.60    -9.3%    -8.9%    -3.7%    -9.4% (  20 tr)
+  single 1 ITM               34    -20.89   41%    224.51           -9.3%   0.60   -11.0%    -7.1%    +1.4%    -9.8% (  20 tr)
+  single ATM                 34    -18.33   41%    165.09          -11.1%   0.50   -13.0%    -8.4%    +1.8%   -11.9% (  20 tr)
+  spread ATM +3              34    -13.04   44%    116.07          -11.2%   0.50   -11.4%   -11.1%    -3.1%   -12.1% (  20 tr)
+  spread ATM +2              34    -10.25   44%     89.54          -11.4%   0.50   -11.5%   -11.3%    -4.4%   -12.2% (  20 tr)
+  spread 1 ITM +1            34     -7.86   35%     63.39          -12.4%   0.60   -12.3%   -12.5%    -7.7%   -12.5% (  20 tr)
+  single 1 OTM               34    -15.65   41%    116.42          -13.4%   0.40   -16.0%    -9.8%    +2.1%   -14.2% (  20 tr)
+  spread ATM +1              34     -7.63   35%     52.51          -14.5%   0.50   -14.3%   -14.8%    -8.7%   -15.4% (  20 tr)
+  spread 1 OTM +3            34    -12.89   41%     85.22          -15.1%   0.40   -15.2%   -15.1%    -4.5%   -15.9% (  20 tr)
+  spread 1 OTM +2            34    -10.36   41%     67.39          -15.4%   0.40   -15.4%   -15.3%    -6.6%   -16.2% (  20 tr)
+  single 2 OTM               34    -12.80   41%     79.24          -16.2%   0.30   -19.5%   -11.0%    +2.5%   -16.7% (  20 tr)
+  spread 1 OTM +1            34     -7.57   38%     40.86          -18.5%   0.40   -18.5%   -18.6%   -11.7%   -19.1% (  20 tr)
+  single 3 OTM               34     -9.98   26%     52.68          -18.9%   0.21   -23.5%   -11.3%    +3.0%   -19.2% (  20 tr)
+  single 4 OTM               34     -7.36   24%     34.80          -21.1%   0.14   -27.8%    -9.3%    +3.0%   -21.4% (  20 tr)
+  single 5 OTM               34     -5.89   15%     23.59          -25.0%   0.10   -33.2%    -9.5%    +1.4%   -24.6% (  20 tr)
+  single 6 OTM               34     -4.80   12%     16.51          -29.1%   0.07   -38.6%   -10.7%    -2.8%   -28.9% (  20 tr)
+
+Hold 60 minutes:
+  structure              trades   avg P&L   won  avg cost  return on risk  delta  earlier    later   random       one at a time
+  spread 1 ITM +2            34    -13.63   35%    111.92          -12.2%   0.60    -4.8%   -21.4%    +0.7%   -14.7% (  17 tr)
+  spread 1 ITM +3            34    -18.72   35%    148.95          -12.6%   0.60    -4.3%   -23.0%    +2.5%   -15.2% (  17 tr)
+  single 2 ITM               34    -38.80   35%    293.95          -13.2%   0.69    -6.2%   -22.4%    +6.8%   -15.8% (  17 tr)
+  spread 1 ITM +1            34     -8.95   35%     63.39          -14.1%   0.60    -8.0%   -21.6%    -3.8%   -16.6% (  17 tr)
+  single 1 ITM               34    -35.92   32%    224.51          -16.0%   0.60    -7.9%   -26.9%    +7.9%   -18.6% (  17 tr)
+  spread ATM +2              34    -15.10   35%     89.54          -16.9%   0.50    -7.1%   -29.2%    +0.6%   -19.6% (  17 tr)
+  spread ATM +3              34    -20.34   32%    116.07          -17.5%   0.50    -7.2%   -30.9%    +2.8%   -20.1% (  17 tr)
+  spread ATM +1              34    -10.01   35%     52.51          -19.1%   0.50   -10.3%   -30.0%    -4.6%   -21.7% (  17 tr)
+  single ATM                 34    -32.30   29%    165.09          -19.6%   0.50   -10.6%   -32.0%    +9.1%   -22.0% (  17 tr)
+  spread 1 OTM +2            34    -15.31   29%     67.39          -22.7%   0.40   -11.5%   -37.6%    -0.2%   -24.9% (  17 tr)
+  spread 1 OTM +3            34    -19.66   29%     85.22          -23.1%   0.40   -11.7%   -38.5%    +2.9%   -25.2% (  17 tr)
+  single 1 OTM               34    -27.27   26%    116.42          -23.4%   0.40   -14.4%   -36.7%   +10.4%   -25.5% (  17 tr)
+  spread 1 OTM +1            34    -10.07   29%     40.86          -24.6%   0.40   -14.3%   -38.1%    -6.7%   -27.1% (  17 tr)
+  single 2 OTM               34    -21.89   21%     79.24          -27.6%   0.30   -19.2%   -40.6%   +12.1%   -29.1% (  17 tr)
+  single 3 OTM               34    -16.62   15%     52.68          -31.6%   0.21   -24.8%   -42.8%   +13.2%   -32.6% (  17 tr)
+  single 4 OTM               34    -12.21   12%     34.80          -35.1%   0.14   -30.6%   -43.0%   +12.3%   -35.4% (  17 tr)
+  single 5 OTM               34     -9.30   12%     23.59          -39.4%   0.10   -37.2%   -43.6%    +9.1%   -39.7% (  17 tr)
+  single 6 OTM               34     -7.06    3%     16.51          -42.8%   0.07   -42.1%   -44.1%    +3.4%   -43.8% (  17 tr)
+
+Exits for rev15-trend: what each way of selling made, as a return on the money risked (commissions in, sold at the bid). * = money made in both halves of the nights and more than random entries at the same times, with at least 20 trades. Trades with less time left are sold a minute before the close.
+  When to sell (minutes after entry):
+    structure        trades        5m       10m       15m       20m       30m       45m       60m       90m      120m
+    single 1 ITM         34    -3.5%     -4.4%     -2.8%     -4.5%     -9.3%    -14.3%    -16.0%    -13.2%    -10.7% 
+    single ATM           34    -4.1%     -5.0%     -3.2%     -5.3%    -11.1%    -17.0%    -19.6%    -16.4%    -13.6% 
+    single 1 OTM         34    -4.9%     -5.9%     -3.7%     -6.2%    -13.4%    -20.0%    -23.4%    -19.6%    -16.5% 
+    single 3 OTM         34    -8.4%     -9.5%     -6.0%     -9.1%    -18.9%    -25.6%    -31.6%    -26.2%    -19.7% 
+    single 6 OTM         34   -18.9%    -18.7%    -16.4%    -18.4%    -29.1%    -33.2%    -42.8%    -33.7%    -20.7% 
+    spread ATM +1        34   -11.3%    -12.0%    -11.2%    -12.5%    -14.5%    -18.5%    -19.1%    -17.6%    -16.3% 
+    spread ATM +2        34    -7.2%     -8.1%     -7.0%     -8.5%    -11.4%    -16.1%    -16.9%    -15.1%    -14.1% 
+  Take profit once worth this much more than paid, else sell at 30 minutes:
+    structure             +20%      +30%      +50%      +75%     +100%     +200%
+    single 1 ITM        -8.3%     -7.2%     -6.2%     -8.1%     -9.3%     -9.3% 
+    single ATM         -10.7%     -9.5%     -6.6%     -8.0%    -11.1%    -11.1% 
+    single 1 OTM       -13.0%    -10.6%     -9.4%     -6.6%    -13.3%    -13.4% 
+    single 3 OTM       -17.5%    -15.6%    -14.2%     -8.5%    -16.6%    -18.9% 
+    single 6 OTM       -26.7%    -24.5%    -23.6%    -25.0%    -26.2%    -29.1% 
+    spread ATM +1      -13.1%    -12.0%    -13.7%    -14.5%    -14.5%    -14.5% 
+    spread ATM +2      -11.6%     -9.0%    -10.1%    -11.4%    -11.4%    -11.4% 
+  Take profit once worth this much more than paid, else sell at 60 minutes:
+    structure             +20%      +30%      +50%      +75%     +100%     +200%
+    single 1 ITM        -6.8%     -8.3%     -8.1%    -14.0%    -16.0%    -16.0% 
+    single ATM          -9.4%     -9.2%     -9.6%    -15.8%    -19.6%    -19.6% 
+    single 1 OTM       -11.8%     -6.6%    -13.1%     -9.9%    -22.4%    -23.4% 
+    single 3 OTM       -14.8%    -14.0%    -19.2%    -14.0%    -26.4%    -31.6% 
+    single 6 OTM       -27.9%    -25.1%    -24.3%    -30.1%    -35.3%    -42.8% 
+    spread ATM +1      -11.8%    -13.0%    -15.6%    -19.1%    -19.1%    -19.1% 
+    spread ATM +2      -10.6%    -10.6%    -12.9%    -16.9%    -16.9%    -16.9% 
+  Stop and take profit together, else sell at 60 minutes (single 1 ITM, the best at 30 minutes):
+                  take +30%  take +50% take +100%
+    stop -30%       -10.9%     -10.2%     -18.5% 
+    stop -50%       -10.5%     -10.3%     -18.2% 
+    stop -70%        -8.4%      -8.2%     -16.1% 
+  Each trade's best and worst moment within 60 minutes (what selling then would have got):
+    single 1 ITM     best +28% on average, at a median 16 min; worst -40%; reached +20% on 53% (median 9 min), +50% on 24% (median 18 min), +100% on 0%
+    single ATM       best +32% on average, at a median 16 min; worst -44%; reached +20% on 53% (median 9 min), +50% on 32% (median 15 min), +100% on 0%
+    single 1 OTM     best +35% on average, at a median 16 min; worst -48%; reached +20% on 53% (median 7 min), +50% on 32% (median 10 min), +100% on 3% (median 18 min)
+    single 3 OTM     best +35% on average, at a median 12 min; worst -54%; reached +20% on 53% (median 6 min), +50% on 29% (median 13 min), +100% on 6% (median 16 min)
+    single 6 OTM     best +10% on average, at a median 2 min; worst -51%; reached +20% on 29% (median 7 min), +50% on 18% (median 16 min), +100% on 6% (median 15 min)
+    spread ATM +1    best +20% on average, at a median 20 min; worst -40%; reached +20% on 50% (median 12 min), +50% on 15% (median 34 min), +100% on 0%
+    spread ATM +2    best +25% on average, at a median 19 min; worst -40%; reached +20% on 50% (median 11 min), +50% on 21% (median 23 min), +100% on 0%
+
+Structure lab: rev15-majority, 34 signals priced on 16 development nights. Bought at the ask, sold at the bid; closed after the hold the same way; commissions 0.65 a contract a leg each way. No stops or targets. Sorted by return on risk; earlier and later: the two halves of the nights (split at 2026-03-09); random: the same trades at the same times on random nights.
+
+Hold 15 minutes:
+  structure              trades   avg P&L   won  avg cost  return on risk  delta  earlier    later   random       one at a time
+  single 2 ITM               34     -7.68   41%    293.95           -2.6%   0.69    -4.7%    +0.1%    -3.3%    -2.6% (  34 tr)
+  single 1 ITM               34     -6.33   41%    224.51           -2.8%   0.60    -5.1%    +0.2%    -3.7%    -2.8% (  34 tr)
+  single ATM                 34     -5.24   41%    165.09           -3.2%   0.50    -5.7%    +0.3%    -4.3%    -3.2% (  34 tr)
+  single 1 OTM               34     -4.36   38%    116.42           -3.7%   0.40    -6.7%    +0.5%    -5.1%    -3.7% (  34 tr)
+  single 2 OTM               34     -3.62   35%     79.24           -4.6%   0.30    -7.6%    +0.1%    -6.7%    -4.6% (  34 tr)
+  spread 1 ITM +3            34     -7.39   38%    148.95           -5.0%   0.60    -6.6%    -2.9%    -5.4%    -5.0% (  34 tr)
+  spread ATM +3              34     -6.75   38%    116.07           -5.8%   0.50    -7.6%    -3.5%    -6.0%    -5.8% (  34 tr)
+  single 3 OTM               34     -3.15   32%     52.68           -6.0%   0.21    -9.5%    -0.2%    -8.7%    -6.0% (  34 tr)
+  spread 1 ITM +2            34     -6.95   38%    111.92           -6.2%   0.60    -7.5%    -4.6%    -6.7%    -6.2% (  34 tr)
+  spread ATM +2              34     -6.31   38%     89.54           -7.0%   0.50    -8.8%    -4.8%    -7.7%    -7.0% (  34 tr)
+  spread 1 OTM +3            34     -6.16   35%     85.22           -7.2%   0.40    -9.2%    -4.6%    -7.5%    -7.2% (  34 tr)
+  single 4 OTM               34     -2.80   32%     34.80           -8.0%   0.14   -12.1%    -0.8%   -12.0%    -8.0% (  34 tr)
+  spread 1 OTM +2            34     -5.86   35%     67.39           -8.7%   0.40   -10.7%    -6.1%    -9.2%    -8.7% (  34 tr)
+  spread 1 ITM +1            34     -6.45   35%     63.39          -10.2%   0.60   -11.2%    -9.0%   -10.0%   -10.2% (  34 tr)
+  spread ATM +1              34     -5.86   35%     52.51          -11.2%   0.50   -12.3%    -9.8%   -12.2%   -11.2% (  34 tr)
+  single 5 OTM               34     -2.71   24%     23.59          -11.5%   0.10   -15.6%    -3.8%   -16.3%   -11.5% (  34 tr)
+  spread 1 OTM +1            34     -5.42   35%     40.86          -13.3%   0.40   -15.3%   -10.6%   -14.5%   -13.3% (  34 tr)
+  single 6 OTM               34     -2.71   21%     16.51          -16.4%   0.07   -20.7%    -8.1%   -21.4%   -16.4% (  34 tr)
+
+Hold 30 minutes:
+  structure              trades   avg P&L   won  avg cost  return on risk  delta  earlier    later   random       one at a time
+  single 2 ITM               34    -23.48   44%    293.95           -8.0%   0.69    -9.5%    -6.0%    -2.9%    -8.6% (  20 tr)
+  spread 1 ITM +3            34    -12.81   44%    148.95           -8.6%   0.60    -8.9%    -8.2%    -5.6%    -9.0% (  20 tr)
+  spread 1 ITM +2            34    -10.19   44%    111.92           -9.1%   0.60    -9.3%    -8.9%    -7.2%    -9.4% (  20 tr)
+  single 1 ITM               34    -20.89   41%    224.51           -9.3%   0.60   -11.0%    -7.1%    -3.0%    -9.8% (  20 tr)
+  single ATM                 34    -18.33   41%    165.09          -11.1%   0.50   -13.0%    -8.4%    -2.9%   -11.9% (  20 tr)
+  spread ATM +3              34    -13.04   44%    116.07          -11.2%   0.50   -11.4%   -11.1%    -5.2%   -12.1% (  20 tr)
+  spread ATM +2              34    -10.25   44%     89.54          -11.4%   0.50   -11.5%   -11.3%    -7.4%   -12.2% (  20 tr)
+  spread 1 ITM +1            34     -7.86   35%     63.39          -12.4%   0.60   -12.3%   -12.5%   -10.9%   -12.5% (  20 tr)
+  single 1 OTM               34    -15.65   41%    116.42          -13.4%   0.40   -16.0%    -9.8%    -3.4%   -14.2% (  20 tr)
+  spread ATM +1              34     -7.63   35%     52.51          -14.5%   0.50   -14.3%   -14.8%   -12.2%   -15.4% (  20 tr)
+  spread 1 OTM +3            34    -12.89   41%     85.22          -15.1%   0.40   -15.2%   -15.1%    -6.1%   -15.9% (  20 tr)
+  spread 1 OTM +2            34    -10.36   41%     67.39          -15.4%   0.40   -15.4%   -15.3%    -8.4%   -16.2% (  20 tr)
+  single 2 OTM               34    -12.80   41%     79.24          -16.2%   0.30   -19.5%   -11.0%    -4.4%   -16.7% (  20 tr)
+  spread 1 OTM +1            34     -7.57   38%     40.86          -18.5%   0.40   -18.5%   -18.6%   -14.4%   -19.1% (  20 tr)
+  single 3 OTM               34     -9.98   26%     52.68          -18.9%   0.21   -23.5%   -11.3%    -6.1%   -19.2% (  20 tr)
+  single 4 OTM               34     -7.36   24%     34.80          -21.1%   0.14   -27.8%    -9.3%    -9.6%   -21.4% (  20 tr)
+  single 5 OTM               34     -5.89   15%     23.59          -25.0%   0.10   -33.2%    -9.5%   -14.9%   -24.6% (  20 tr)
+  single 6 OTM               34     -4.80   12%     16.51          -29.1%   0.07   -38.6%   -10.7%   -21.2%   -28.9% (  20 tr)
+
+Hold 60 minutes:
+  structure              trades   avg P&L   won  avg cost  return on risk  delta  earlier    later   random       one at a time
+  spread 1 ITM +2            34    -13.63   35%    111.92          -12.2%   0.60    -4.8%   -21.4%    -6.7%   -14.7% (  17 tr)
+  spread 1 ITM +3            34    -18.72   35%    148.95          -12.6%   0.60    -4.3%   -23.0%    -5.5%   -15.2% (  17 tr)
+  single 2 ITM               34    -38.80   35%    293.95          -13.2%   0.69    -6.2%   -22.4%    -3.2%   -15.8% (  17 tr)
+  spread 1 ITM +1            34     -8.95   35%     63.39          -14.1%   0.60    -8.0%   -21.6%   -10.1%   -16.6% (  17 tr)
+  single 1 ITM               34    -35.92   32%    224.51          -16.0%   0.60    -7.9%   -26.9%    -3.7%   -18.6% (  17 tr)
+  spread ATM +2              34    -15.10   35%     89.54          -16.9%   0.50    -7.1%   -29.2%    -8.2%   -19.6% (  17 tr)
+  spread ATM +3              34    -20.34   32%    116.07          -17.5%   0.50    -7.2%   -30.9%    -6.9%   -20.1% (  17 tr)
+  spread ATM +1              34    -10.01   35%     52.51          -19.1%   0.50   -10.3%   -30.0%   -12.6%   -21.7% (  17 tr)
+  single ATM                 34    -32.30   29%    165.09          -19.6%   0.50   -10.6%   -32.0%    -4.5%   -22.0% (  17 tr)
+  spread 1 OTM +2            34    -15.31   29%     67.39          -22.7%   0.40   -11.5%   -37.6%   -10.4%   -24.9% (  17 tr)
+  spread 1 OTM +3            34    -19.66   29%     85.22          -23.1%   0.40   -11.7%   -38.5%    -8.6%   -25.2% (  17 tr)
+  single 1 OTM               34    -27.27   26%    116.42          -23.4%   0.40   -14.4%   -36.7%    -5.3%   -25.5% (  17 tr)
+  spread 1 OTM +1            34    -10.07   29%     40.86          -24.6%   0.40   -14.3%   -38.1%   -15.3%   -27.1% (  17 tr)
+  single 2 OTM               34    -21.89   21%     79.24          -27.6%   0.30   -19.2%   -40.6%    -6.7%   -29.1% (  17 tr)
+  single 3 OTM               34    -16.62   15%     52.68          -31.6%   0.21   -24.8%   -42.8%    -7.8%   -32.6% (  17 tr)
+  single 4 OTM               34    -12.21   12%     34.80          -35.1%   0.14   -30.6%   -43.0%   -10.1%   -35.4% (  17 tr)
+  single 5 OTM               34     -9.30   12%     23.59          -39.4%   0.10   -37.2%   -43.6%   -12.7%   -39.7% (  17 tr)
+  single 6 OTM               34     -7.06    3%     16.51          -42.8%   0.07   -42.1%   -44.1%   -15.9%   -43.8% (  17 tr)
+
+Exits for rev15-majority: what each way of selling made, as a return on the money risked (commissions in, sold at the bid). * = money made in both halves of the nights and more than random entries at the same times, with at least 20 trades. Trades with less time left are sold a minute before the close.
+  When to sell (minutes after entry):
+    structure        trades        5m       10m       15m       20m       30m       45m       60m       90m      120m
+    single 1 ITM         34    -3.5%     -4.4%     -2.8%     -4.5%     -9.3%    -14.3%    -16.0%    -13.2%    -10.7% 
+    single ATM           34    -4.1%     -5.0%     -3.2%     -5.3%    -11.1%    -17.0%    -19.6%    -16.4%    -13.6% 
+    single 1 OTM         34    -4.9%     -5.9%     -3.7%     -6.2%    -13.4%    -20.0%    -23.4%    -19.6%    -16.5% 
+    single 3 OTM         34    -8.4%     -9.5%     -6.0%     -9.1%    -18.9%    -25.6%    -31.6%    -26.2%    -19.7% 
+    single 6 OTM         34   -18.9%    -18.7%    -16.4%    -18.4%    -29.1%    -33.2%    -42.8%    -33.7%    -20.7% 
+    spread ATM +1        34   -11.3%    -12.0%    -11.2%    -12.5%    -14.5%    -18.5%    -19.1%    -17.6%    -16.3% 
+    spread ATM +2        34    -7.2%     -8.1%     -7.0%     -8.5%    -11.4%    -16.1%    -16.9%    -15.1%    -14.1% 
+  Take profit once worth this much more than paid, else sell at 30 minutes:
+    structure             +20%      +30%      +50%      +75%     +100%     +200%
+    single 1 ITM        -8.3%     -7.2%     -6.2%     -8.1%     -9.3%     -9.3% 
+    single ATM         -10.7%     -9.5%     -6.6%     -8.0%    -11.1%    -11.1% 
+    single 1 OTM       -13.0%    -10.6%     -9.4%     -6.6%    -13.3%    -13.4% 
+    single 3 OTM       -17.5%    -15.6%    -14.2%     -8.5%    -16.6%    -18.9% 
+    single 6 OTM       -26.7%    -24.5%    -23.6%    -25.0%    -26.2%    -29.1% 
+    spread ATM +1      -13.1%    -12.0%    -13.7%    -14.5%    -14.5%    -14.5% 
+    spread ATM +2      -11.6%     -9.0%    -10.1%    -11.4%    -11.4%    -11.4% 
+  Take profit once worth this much more than paid, else sell at 60 minutes:
+    structure             +20%      +30%      +50%      +75%     +100%     +200%
+    single 1 ITM        -6.8%     -8.3%     -8.1%    -14.0%    -16.0%    -16.0% 
+    single ATM          -9.4%     -9.2%     -9.6%    -15.8%    -19.6%    -19.6% 
+    single 1 OTM       -11.8%     -6.6%    -13.1%     -9.9%    -22.4%    -23.4% 
+    single 3 OTM       -14.8%    -14.0%    -19.2%    -14.0%    -26.4%    -31.6% 
+    single 6 OTM       -27.9%    -25.1%    -24.3%    -30.1%    -35.3%    -42.8% 
+    spread ATM +1      -11.8%    -13.0%    -15.6%    -19.1%    -19.1%    -19.1% 
+    spread ATM +2      -10.6%    -10.6%    -12.9%    -16.9%    -16.9%    -16.9% 
+  Stop and take profit together, else sell at 60 minutes (single 1 ITM, the best at 30 minutes):
+                  take +30%  take +50% take +100%
+    stop -30%       -10.9%     -10.2%     -18.5% 
+    stop -50%       -10.5%     -10.3%     -18.2% 
+    stop -70%        -8.4%      -8.2%     -16.1% 
+  Each trade's best and worst moment within 60 minutes (what selling then would have got):
+    single 1 ITM     best +28% on average, at a median 16 min; worst -40%; reached +20% on 53% (median 9 min), +50% on 24% (median 18 min), +100% on 0%
+    single ATM       best +32% on average, at a median 16 min; worst -44%; reached +20% on 53% (median 9 min), +50% on 32% (median 15 min), +100% on 0%
+    single 1 OTM     best +35% on average, at a median 16 min; worst -48%; reached +20% on 53% (median 7 min), +50% on 32% (median 10 min), +100% on 3% (median 18 min)
+    single 3 OTM     best +35% on average, at a median 12 min; worst -54%; reached +20% on 53% (median 6 min), +50% on 29% (median 13 min), +100% on 6% (median 16 min)
+    single 6 OTM     best +10% on average, at a median 2 min; worst -51%; reached +20% on 29% (median 7 min), +50% on 18% (median 16 min), +100% on 6% (median 15 min)
+    spread ATM +1    best +20% on average, at a median 20 min; worst -40%; reached +20% on 50% (median 12 min), +50% on 15% (median 34 min), +100% on 0%
+    spread ATM +2    best +25% on average, at a median 19 min; worst -40%; reached +20% on 50% (median 11 min), +50% on 21% (median 23 min), +100% on 0%
+
+====================================================================================================
+Summary: 108 rows tried (2 strategy-and-way tables x up to 18 structures x 3 holds), every row priced at the real quotes.
+Passed (at least 20 trades, money made in both halves, better than random entries at the same times): 0
+  With this many rows some pass by luck alone: a pass is a lead for the bench and new nights, not a result.
+
+The best single option of each strategy (return on risk; earlier / later half):
+  strategy                                                             15 min                             30 min                             60 min
+  rev15-trend                                    2 ITM  -2.6% (-4.7% / +0.1%)       2 ITM  -8.0% (-9.5% / -6.0%)      2 ITM -13.2% (-6.2% / -22.4%)
+  rev15-majority                                 2 ITM  -2.6% (-4.7% / +0.1%)       2 ITM  -8.0% (-9.5% / -6.0%)      2 ITM -13.2% (-6.2% / -22.4%)
+
+Exit rules starred (money in both halves, better than random entries, at least 20 trades): 0 of 420 tried
+  Many exits were tried on the same trades, so some star by luck: a lead for the bench, not a result.

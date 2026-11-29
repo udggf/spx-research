@@ -1,0 +1,7 @@
+DIAGNOSTIC (descriptive): SPY move after the signal, in the predicted direction, 2022-25, all signals 10:00-15:00
+  full rule + hourly RSI         20 min: signals  134 | mean  +0.34 bp | moved the predicted way 53.0% | t +0.22
+  full rule + hourly RSI         60 min: signals  130 | mean  +3.68 bp | moved the predicted way 50.0% | t +1.27
+  full rule (no hourly)          20 min: signals  237 | mean  +0.24 bp | moved the predicted way 49.8% | t +0.22
+  full rule (no hourly)          60 min: signals  225 | mean  -0.01 bp | moved the predicted way 46.2% | t -0.00
+  calls without NEW0 + hourly    20 min: signals  167 | mean  -0.08 bp | moved the predicted way 50.9% | t -0.06
+  calls without NEW0 + hourly    60 min: signals  163 | mean  +3.31 bp | moved the predicted way 50.9% | t +1.27

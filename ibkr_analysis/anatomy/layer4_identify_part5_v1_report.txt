@@ -1,0 +1,110 @@
+LAYER 4 IDENTIFICATION PART 5 - REST OF ROUND 2: GAPS, LETF FLOW, GRIMES, BULKOWSKI 2ND ED. (vs every bar / day; z >= 2 both halves)
+
+daily 4B.6a gap UP 0.25-0.75% -> day continues up            n 210/244 | hit 55.7/52.5% vs base 53.7/55.5% (z +0.5/-0.9) | years 4/8 -> FAIL
+daily 4B.6a gap DOWN 0.25-0.75% -> day continues down        n 129/182 | hit 44.2/48.4% vs base 46.2/44.4% (z -0.4/+1.0) | years 4/8 -> FAIL
+daily 4B.6b positive gap 0.25-0.75% -> day reverses down     n 210/244 | hit 43.8/47.5% vs base 46.2/44.4% (z -0.6/+0.9) | years 4/8 -> FAIL
+daily 4B.6b positive gap 0.25-0.75% -> first hour down       n 210/244 | hit 45.2/52.5% vs base 47.0/47.0% (z -0.4/+1.5) | years 4/8 -> FAIL
+daily 4B.6a gap UP >= 0.75% -> day continues up              n 40/115 | hit 67.5/67.8% vs base 53.7/55.5% (z +1.7/+2.5) | years 7/7 -> FAIL
+daily 4B.6a gap DOWN >= 0.75% -> day continues down          n 36/106 | hit 44.4/44.3% vs base 46.2/44.4% (z -0.2/-0.0) | years 2/6 -> FAIL
+daily 4B.6b positive gap >= 0.75% -> day reverses down       n 40/115 | hit 32.5/32.2% vs base 46.2/44.4% (z -1.7/-2.5) | years 0/7 -> FAIL
+daily 4B.6b positive gap >= 0.75% -> first hour down         n 40/115 | hit 47.5/37.4% vs base 47.0/47.0% (z +0.1/-2.0) | years 1/7 -> FAIL
+daily 4B.22 Chan buy-on-gap (open > SMA20)                   n 1/0 | hit 0.0/-% vs base 53.7/55.5% (z -1.1/+nan) | years 0/0 | [info] 40/45% -> TOO RARE
+daily 4B.22 Chan short-on-gap (open < SMA20)                 n 4/2 | hit 25.0/0.0% vs base 46.2/44.4% (z -0.8/-1.3) | years 0/0 | [info] 55/33% -> TOO RARE
+daily 4B.10 up > 1% by 15:00 -> last hour up                 n 27/94 | hit 51.9/52.1% vs base 50.3/49.3% (z +0.2/+0.5) | years 3/6 -> TOO RARE
+daily 4B.10 down > 1% by 15:00 -> last hour down             n 45/93 | hit 55.6/52.7% vs base 49.2/50.5% (z +0.8/+0.4) | years 5/6 -> FAIL
+daily 4B.11 failure test same bar -> top                     n 52/61 | hit 51.9/39.3% vs base 34.9/34.1% (z +2.5/+0.8) | years 5/7 -> FAIL
+daily 4B.11 failure test same bar -> bottom                  n 32/41 | hit 50.0/39.0% vs base 37.1/36.0% (z +1.5/+0.4) | years 6/7 -> FAIL
+daily 4B.11 failure test next bar -> top (5-bar window)      n 22/31 | hit 40.9/45.2% vs base 43.1/42.5% (z -0.2/+0.3) | years 4/7 -> TOO RARE
+daily 4B.11 failure test next bar -> bottom (5-bar window)   n 17/24 | hit 76.5/62.5% vs base 46.0/44.4% (z +2.5/+1.8) | years 5/5 -> TOO RARE
+daily 4B.12 impulse pullback MACD hook LONG                  n 11/20 | hit 45.5/60.0% vs base 63.3/57.5% (z -1.2/+0.2) | years 1/2 | [info] 60/77% -> TOO RARE
+daily 4B.12 impulse pullback MACD hook SHORT                 n 8/11 | hit 37.5/36.4% vs base 33.4/40.2% (z +0.2/-0.3) | years 0/1 | [info] 45/49% -> TOO RARE
+daily 4B.13 the Anti LONG                                    n 14/28 | hit 57.1/82.1% vs base 63.3/57.5% (z -0.5/+2.6) | years 3/4 | [info] 64/64% -> TOO RARE
+daily 4B.13 the Anti SHORT                                   n 21/28 | hit 47.6/50.0% vs base 33.4/40.2% (z +1.4/+1.0) | years 4/5 | [info] 38/45% -> TOO RARE
+daily 4B.15 Keltner close outside -> EMA pullback LONG       n 10/14 | hit 80.0/21.4% vs base 63.3/57.5% (z +1.1/-2.7) | years 0/1 | [info] 60/51% -> TOO RARE
+daily 4B.15 Keltner close outside -> EMA pullback SHORT      n 6/12 | hit 33.3/58.3% vs base 33.4/40.2% (z -0.0/+1.3) | years 1/1 | [info] 39/35% -> TOO RARE
+daily 4B.16 buying climax -> up move does NOT continue       n 20/12 | hit 15.0/25.0% vs base 36.7/42.5% (z -2.0/-1.2) | years 1/3 -> TOO RARE
+daily 4B.16 selling climax -> down move does NOT continue    n 1/5 | hit 100.0/20.0% vs base 66.6/59.8% (z +0.7/-1.8) | years 0/0 -> TOO RARE
+daily 4B.31 pipe bottom                                      n 1/4 | hit 100.0/50.0% vs base 63.3/57.5% (z +0.8/-0.3) | years 0/0 | [info] 100/43% -> TOO RARE
+daily 4B.31 pipe top                                         n 1/1 | hit 0.0/100.0% vs base 33.4/40.2% (z -0.7/+1.2) | years 0/0 | [info] 67/60% -> TOO RARE
+daily 4B.31 island top                                       n 12/17 | hit 33.3/41.2% vs base 33.4/40.2% (z -0.0/+0.1) | years 2/3 -> TOO RARE
+daily 4B.31 island bottom                                    n 13/22 | hit 92.3/77.3% vs base 63.3/57.5% (z +2.2/+1.9) | years 4/4 -> TOO RARE
+daily 4B.32 flag UP                                          n 33/22 | hit 63.6/54.5% vs base 63.3/57.5% (z +0.0/-0.3) | years 2/5 | [info] 64/62% -> TOO RARE
+daily 4B.32 flag DOWN                                        n 6/12 | hit 66.7/58.3% vs base 33.4/40.2% (z +1.7/+1.3) | years 1/1 | [info] 48/68% -> TOO RARE
+daily 4B.32 high-and-tight flag UP                           n 6/5 | hit 66.7/60.0% vs base 63.3/57.5% (z +0.2/+0.1) | years 0/0 | [info] 64/62% -> TOO RARE
+daily 4B.32 high-and-tight flag DOWN                         n 1/0 | hit 100.0/-% vs base 33.4/40.2% (z +1.4/+nan) | years 0/0 | [info] 48/68% -> TOO RARE
+daily 4B.33 double bottom confirmed                          n 2/8 | hit 100.0/50.0% vs base 63.3/57.5% (z +1.1/-0.4) | years 0/0 | [info] 63/65% -> TOO RARE
+daily 4B.33 double top confirmed                             n 4/1 | hit 75.0/100.0% vs base 33.4/40.2% (z +1.8/+1.2) | years 0/0 | [info] 44/63% -> TOO RARE
+daily 4B.33 head-and-shoulders bottom confirmed              n 2/6 | hit 50.0/50.0% vs base 63.3/57.5% (z -0.4/-0.4) | years 0/0 | [info] 63/65% -> TOO RARE
+daily 4B.33 head-and-shoulders top confirmed                 n 4/3 | hit 75.0/66.7% vs base 33.4/40.2% (z +1.8/+0.9) | years 0/0 | [info] 44/63% -> TOO RARE
+daily 4B.34 rectangle break UP                               n 3/4 | hit 100.0/50.0% vs base 63.3/57.5% (z +1.3/-0.3) | years 0/0 | [info] 63/65% -> TOO RARE
+daily 4B.34 rectangle break DOWN                             n 1/1 | hit 0.0/100.0% vs base 33.4/40.2% (z -0.7/+1.2) | years 0/0 | [info] 44/63% -> TOO RARE
+daily 4B.34 descending triangle break UP                     n 3/7 | hit 100.0/71.4% vs base 63.3/57.5% (z +1.3/+0.7) | years 0/0 | [info] 63/65% -> TOO RARE
+daily 4B.34 ascending triangle break DOWN                    n 6/3 | hit 50.0/66.7% vs base 33.4/40.2% (z +0.9/+0.9) | years 0/0 | [info] 44/63% -> TOO RARE
+4h 4B.31 pipe bottom                                         n 4/3 | hit 75.0/33.3% vs base 57.8/54.5% (z +0.7/-0.7) | years 0/0 | [info] 71/25% -> TOO RARE
+4h 4B.31 pipe top                                            n 2/1 | hit 50.0/100.0% vs base 35.7/40.2% (z +0.4/+1.2) | years 0/0 | [info] 75/62% -> TOO RARE
+4h 4B.32 flag UP                                             n 59/48 | hit 55.9/68.8% vs base 57.8/54.5% (z -0.3/+2.0) | years 4/8 | [info] 60/62% -> FAIL
+4h 4B.32 flag DOWN                                           n 15/26 | hit 60.0/46.2% vs base 35.7/40.2% (z +1.9/+0.6) | years 3/4 | [info] 50/55% -> TOO RARE
+4h 4B.32 high-and-tight flag UP                              n 20/14 | hit 50.0/57.1% vs base 57.8/54.5% (z -0.7/+0.2) | years 1/3 | [info] 60/62% -> TOO RARE
+4h 4B.32 high-and-tight flag DOWN                            n 0/4 | hit -/50.0% vs base 35.7/40.2% (z +nan/+0.4) | years 0/0 | [info] 50/55% -> TOO RARE
+4h 4B.33 double bottom confirmed                             n 4/6 | hit 100.0/66.7% vs base 57.8/54.5% (z +1.7/+0.6) | years 0/0 | [info] 60/63% -> TOO RARE
+4h 4B.33 double top confirmed                                n 5/3 | hit 60.0/66.7% vs base 35.7/40.2% (z +1.1/+0.9) | years 0/0 | [info] 48/61% -> TOO RARE
+4h 4B.33 head-and-shoulders bottom confirmed                 n 8/6 | hit 37.5/83.3% vs base 57.8/54.5% (z -1.2/+1.4) | years 0/1 | [info] 60/63% -> TOO RARE
+4h 4B.33 head-and-shoulders top confirmed                    n 12/6 | hit 50.0/66.7% vs base 35.7/40.2% (z +1.0/+1.3) | years 0/0 | [info] 48/61% -> TOO RARE
+4h 4B.34 rectangle break UP                                  n 6/6 | hit 83.3/66.7% vs base 57.8/54.5% (z +1.3/+0.6) | years 0/0 | [info] 60/63% -> TOO RARE
+4h 4B.34 rectangle break DOWN                                n 8/5 | hit 25.0/80.0% vs base 35.7/40.2% (z -0.6/+1.8) | years 0/1 | [info] 48/61% -> TOO RARE
+4h 4B.34 descending triangle break UP                        n 10/9 | hit 80.0/66.7% vs base 57.8/54.5% (z +1.4/+0.7) | years 1/1 | [info] 60/63% -> TOO RARE
+4h 4B.34 ascending triangle break DOWN                       n 17/15 | hit 52.9/66.7% vs base 35.7/40.2% (z +1.5/+2.1) | years 4/4 | [info] 48/61% -> TOO RARE
+1h 4B.11 failure test same bar -> top                        n 298/332 | hit 37.6/37.3% vs base 31.3/29.6% (z +2.3/+3.0) | years 8/8 -> PASS
+1h 4B.11 failure test same bar -> bottom                     n 327/321 | hit 42.5/39.9% vs base 31.1/29.7% (z +4.3/+3.9) | years 8/8 -> PASS
+1h 4B.11 failure test next bar -> top (5-bar window)         n 116/154 | hit 57.8/53.2% vs base 39.2/37.0% (z +4.1/+4.1) | years 8/8 -> PASS
+1h 4B.11 failure test next bar -> bottom (5-bar window)      n 126/135 | hit 58.7/55.6% vs base 38.9/37.1% (z +4.5/+4.4) | years 8/8 -> PASS
+1h 4B.12 impulse pullback MACD hook LONG                     n 86/92 | hit 58.1/53.3% vs base 51.3/50.6% (z +1.3/+0.5) | years 7/8 | [info] 58/52% -> FAIL
+1h 4B.12 impulse pullback MACD hook SHORT                    n 106/97 | hit 44.3/52.6% vs base 39.7/42.0% (z +1.0/+2.1) | years 6/8 | [info] 48/47% -> FAIL
+1h 4B.13 the Anti LONG                                       n 190/184 | hit 54.2/51.6% vs base 51.3/50.6% (z +0.8/+0.3) | years 6/8 | [info] 66/52% -> FAIL
+1h 4B.13 the Anti SHORT                                      n 165/180 | hit 50.9/47.8% vs base 39.7/42.0% (z +2.9/+1.6) | years 8/8 | [info] 43/45% -> FAIL
+1h 4B.15 Keltner close outside -> EMA pullback LONG          n 87/82 | hit 47.1/42.7% vs base 51.3/50.6% (z -0.8/-1.4) | years 1/8 | [info] 51/46% -> FAIL
+1h 4B.15 Keltner close outside -> EMA pullback SHORT         n 69/79 | hit 40.6/34.2% vs base 39.7/42.0% (z +0.1/-1.4) | years 4/8 | [info] 38/40% -> FAIL
+1h 4B.16 buying climax -> up move does NOT continue          n 158/139 | hit 44.3/46.0% vs base 48.7/49.4% (z -1.1/-0.8) | years 4/8 -> FAIL
+1h 4B.16 selling climax -> down move does NOT continue       n 40/61 | hit 42.5/45.9% vs base 60.3/58.0% (z -2.3/-1.9) | years 1/7 -> FAIL
+1h 4B.31 pipe bottom                                         n 19/26 | hit 63.2/76.9% vs base 51.3/50.6% (z +1.0/+2.7) | years 6/6 | [info] 57/71% -> TOO RARE
+1h 4B.31 pipe top                                            n 6/20 | hit 50.0/55.0% vs base 39.7/42.0% (z +0.5/+1.2) | years 2/2 | [info] 45/45% -> TOO RARE
+1h 4B.32 flag UP                                             n 149/189 | hit 57.0/61.9% vs base 51.3/50.6% (z +1.4/+3.1) | years 6/8 | [info] 59/60% -> FAIL
+1h 4B.32 flag DOWN                                           n 71/108 | hit 46.5/50.0% vs base 39.7/42.0% (z +1.2/+1.7) | years 6/8 | [info] 43/54% -> FAIL
+1h 4B.32 high-and-tight flag UP                              n 51/49 | hit 60.8/49.0% vs base 51.3/50.6% (z +1.4/-0.2) | years 5/8 | [info] 59/60% -> FAIL
+1h 4B.32 high-and-tight flag DOWN                            n 13/20 | hit 38.5/60.0% vs base 39.7/42.0% (z -0.1/+1.6) | years 2/2 | [info] 43/54% -> TOO RARE
+1h 4B.33 double bottom confirmed                             n 24/32 | hit 62.5/59.4% vs base 51.3/50.6% (z +1.1/+1.0) | years 6/8 | [info] 54/54% -> TOO RARE
+1h 4B.33 double top confirmed                                n 16/26 | hit 56.2/73.1% vs base 39.7/42.0% (z +1.3/+3.2) | years 4/5 | [info] 43/54% -> TOO RARE
+1h 4B.33 head-and-shoulders bottom confirmed                 n 30/18 | hit 53.3/66.7% vs base 51.3/50.6% (z +0.2/+1.4) | years 3/5 | [info] 54/54% -> TOO RARE
+1h 4B.33 head-and-shoulders top confirmed                    n 20/21 | hit 40.0/61.9% vs base 39.7/42.0% (z +0.0/+1.8) | years 1/4 | [info] 43/54% -> TOO RARE
+1h 4B.34 rectangle break UP                                  n 18/10 | hit 66.7/60.0% vs base 51.3/50.6% (z +1.3/+0.6) | years 3/3 | [info] 54/54% -> TOO RARE
+1h 4B.34 rectangle break DOWN                                n 6/10 | hit 66.7/70.0% vs base 39.7/42.0% (z +1.3/+1.8) | years 0/0 | [info] 43/54% -> TOO RARE
+1h 4B.34 descending triangle break UP                        n 38/29 | hit 60.5/58.6% vs base 51.3/50.6% (z +1.1/+0.9) | years 7/8 | [info] 54/54% -> TOO RARE
+1h 4B.34 ascending triangle break DOWN                       n 36/40 | hit 38.9/70.0% vs base 39.7/42.0% (z -0.1/+3.6) | years 5/6 | [info] 43/54% -> FAIL
+15m 4B.11 failure test same bar -> top                       n 1131/1200 | hit 30.5/31.2% vs base 24.4/23.9% (z +4.7/+5.8) | years 8/8 -> PASS
+15m 4B.11 failure test same bar -> bottom                    n 1050/1115 | hit 34.3/35.4% vs base 24.2/24.2% (z +7.5/+8.5) | years 8/8 -> PASS
+15m 4B.11 failure test next bar -> top (5-bar window)        n 472/541 | hit 41.9/46.8% vs base 30.5/29.8% (z +5.4/+8.5) | years 8/8 -> PASS
+15m 4B.11 failure test next bar -> bottom (5-bar window)     n 443/475 | hit 47.0/50.3% vs base 30.2/30.2% (z +7.6/+9.4) | years 8/8 -> PASS
+15m 4B.12 impulse pullback MACD hook LONG                    n 368/368 | hit 53.5/51.6% vs base 46.8/47.2% (z +2.6/+1.7) | years 7/8 | [info] 52/52% -> FAIL
+15m 4B.12 impulse pullback MACD hook SHORT                   n 380/376 | hit 50.3/47.3% vs base 40.5/40.0% (z +3.8/+2.9) | years 7/8 | [info] 50/48% -> PASS
+15m 4B.13 the Anti LONG                                      n 668/643 | hit 52.7/51.5% vs base 46.8/47.2% (z +3.0/+2.2) | years 8/8 | [info] 52/54% -> PASS
+15m 4B.13 the Anti SHORT                                     n 707/664 | hit 48.9/47.9% vs base 40.5/40.0% (z +4.5/+4.1) | years 8/8 | [info] 52/49% -> PASS
+15m 4B.15 Keltner close outside -> EMA pullback LONG         n 248/256 | hit 37.9/43.4% vs base 46.8/47.2% (z -2.8/-1.2) | years 0/8 | [info] 43/43% -> FAIL
+15m 4B.15 Keltner close outside -> EMA pullback SHORT        n 248/263 | hit 34.3/39.9% vs base 40.5/40.0% (z -2.0/-0.0) | years 2/8 | [info] 39/37% -> FAIL
+15m 4B.16 buying climax -> up move does NOT continue         n 442/423 | hit 36.9/44.4% vs base 53.2/52.8% (z -6.8/-3.4) | years 0/8 -> FAIL
+15m 4B.16 selling climax -> down move does NOT continue      n 192/266 | hit 38.0/45.9% vs base 59.5/60.0% (z -6.0/-4.7) | years 0/8 -> FAIL
+15m 4B.31 pipe bottom                                        n 76/89 | hit 50.0/53.9% vs base 46.8/47.2% (z +0.6/+1.3) | years 7/8 | [info] 49/54% -> FAIL
+15m 4B.31 pipe top                                           n 35/47 | hit 62.9/44.7% vs base 40.5/40.0% (z +2.7/+0.6) | years 5/7 | [info] 54/48% -> FAIL
+15m 4B.32 flag UP                                            n 542/518 | hit 53.7/55.0% vs base 46.8/47.2% (z +3.2/+3.5) | years 7/8 | [info] 56/57% -> PASS
+15m 4B.32 flag DOWN                                          n 359/365 | hit 51.8/51.2% vs base 40.5/40.0% (z +4.3/+4.3) | years 7/8 | [info] 48/52% -> PASS
+15m 4B.32 high-and-tight flag UP                             n 219/205 | hit 53.4/52.7% vs base 46.8/47.2% (z +2.0/+1.6) | years 6/8 | [info] 56/57% -> FAIL
+15m 4B.32 high-and-tight flag DOWN                           n 91/116 | hit 57.1/53.4% vs base 40.5/40.0% (z +3.2/+2.9) | years 8/8 | [info] 48/52% -> PASS
+15m 4B.33 double bottom confirmed                            n 89/87 | hit 57.3/46.0% vs base 46.8/47.2% (z +2.0/-0.2) | years 4/8 | [info] 55/56% -> FAIL
+15m 4B.33 double top confirmed                               n 69/85 | hit 37.7/43.5% vs base 40.5/40.0% (z -0.5/+0.7) | years 4/8 | [info] 49/51% -> FAIL
+15m 4B.33 head-and-shoulders bottom confirmed                n 64/62 | hit 53.1/45.2% vs base 46.8/47.2% (z +1.0/-0.3) | years 4/8 | [info] 55/56% -> FAIL
+15m 4B.33 head-and-shoulders top confirmed                   n 62/63 | hit 54.8/49.2% vs base 40.5/40.0% (z +2.3/+1.5) | years 8/8 | [info] 49/51% -> FAIL
+15m 4B.34 rectangle break UP                                 n 21/32 | hit 66.7/34.4% vs base 46.8/47.2% (z +1.8/-1.4) | years 3/6 | [info] 55/56% -> TOO RARE
+15m 4B.34 rectangle break DOWN                               n 34/26 | hit 58.8/38.5% vs base 40.5/40.0% (z +2.2/-0.2) | years 6/7 | [info] 49/51% -> TOO RARE
+15m 4B.34 descending triangle break UP                       n 96/101 | hit 57.3/53.5% vs base 46.8/47.2% (z +2.1/+1.3) | years 6/8 | [info] 55/56% -> FAIL
+15m 4B.34 ascending triangle break DOWN                      n 102/119 | hit 39.2/47.9% vs base 40.5/40.0% (z -0.3/+1.7) | years 7/8 | [info] 49/51% -> FAIL
+
+TOTAL: 14 PASS, 38 FAIL, 54 TOO RARE (106 items)

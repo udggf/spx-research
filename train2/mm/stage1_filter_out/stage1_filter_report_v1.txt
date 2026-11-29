@@ -1,0 +1,49 @@
+================================================================================================================
+STAGE 1 FILTER RESULTS — PURGED CPCV 2016-23 (N=8, k=2 -> 28 SPLITS -> 7 OOS PATHS)
+Learner inputs: 926 cols | Strict trial ledger N = 428,554 | 2024+ Holdouts: SEALED
+Event look-ahead check (cut 2020-12-31): B=PASS | E=PASS
+================================================================================================================
+
+--- SLEEVE B (elapsed 377.2s) ---
+  Candidates: 123 | Embargo sessions (min/max): [8, 8]
+  Gate 1 (Paths & Holm): 7/7 paths mean>0 | day-clustered t=2.491 p=0.00636 (Holm adj=0.01272) -> PASS
+  Gate 2 (8k Random Engine): beats 46.34% (gate >= 90%) -> FAIL
+  Gate 3 (2.5k Bootstrap): P(total < 0) = 0.1596 (gate < 0.05), 95% DD = 22.27% -> FAIL
+  OVERALL VERDICT: FAIL
+  Diagnostics: PBO=0.26 | PSR=0.841 | DSR(strict N=428,554)=0.594 | HHI+=0.0129 HHI-=0.0239
+  Concentration: pooled total=$+13,112.14 | ex-2-best=$+8,393.91 | Carver cost speed={'ann_cost_usd': 18.09, 'cost_speed_sr': 0.0039, 'flag_gt_013': False}
+  Activity: 7.2 trades/yr | E x trades/day = $+6.51
+  Frozen 2016-23 refit: thr=0.45 | SHA-256=39da03e46076179c415d165f6fb4fbc8aaed459adef4bc79e6014609c20c5919 | file=/home/replay/mm/stage1_filter_out/FROZEN_stage1_B_v1.pkl
+  First 10 trades (Path 0, $100k account):
+    2016-03-24 16:00 -> 2016-03-29 16:00 | long   203.12 ->  205.12 sh=336 P&L=$ +668.98 eq=$100,668.98 (row958 L4_B_exit_now=1)
+    2016-04-29 16:00 -> 2016-05-09 16:00 | long   206.33 ->  205.89 sh=445 P&L=$ -199.81 eq=$100,469.17 (row958 L4_B_exit_now=1)
+    2016-06-13 16:00 -> 2016-06-20 16:00 | long   208.45 ->  207.85 sh=481 P&L=$ +225.81 eq=$100,694.98 (row958 L4_B_exit_now=1)
+    2016-08-25 16:00 -> 2016-08-29 16:00 | long   217.70 ->  218.36 sh=462 P&L=$ +300.76 eq=$100,995.74 (row958 L4_B_exit_now=1)
+    2016-10-28 16:00 -> 2016-11-07 16:00 | long   212.54 ->  213.15 sh=475 P&L=$ +285.48 eq=$101,281.21 (row958 L4_B_exit_now=1)
+    2016-12-29 16:00 -> 2017-01-03 16:00 | long   224.35 ->  225.24 sh=451 P&L=$ +397.33 eq=$101,678.55 (row958 L4_B_exit_now=1)
+    2017-01-31 16:00 -> 2017-02-03 16:00 | long   227.53 ->  229.34 sh=446 P&L=$ +803.24 eq=$102,481.79 (row958 L4_B_exit_now=1)
+    2017-03-08 16:00 -> 2017-03-10 16:00 | long   236.56 ->  237.69 sh=433 P&L=$ +485.40 eq=$102,967.19 (row958 L4_B_exit_now=1)
+    2017-03-21 16:00 -> 2017-03-28 16:00 | long   233.73 ->  235.32 sh=440 P&L=$ +695.65 eq=$103,662.83 (row958 L4_B_exit_now=1)
+    2017-04-13 16:00 -> 2017-04-17 16:00 | long   232.51 ->  234.57 sh=445 P&L=$ +912.70 eq=$104,575.53 (row958 L4_B_exit_now=1)
+
+--- SLEEVE E (elapsed 389.0s) ---
+  Candidates: 238 | Embargo sessions (min/max): [1, 1]
+  Gate 1 (Paths & Holm): 6/7 paths mean>0 | day-clustered t=1.59 p=0.05592 (Holm adj=0.05592) -> FAIL
+  Gate 2 (8k Random Engine): beats 61.45% (gate >= 90%) -> FAIL
+  Gate 3 (2.5k Bootstrap): P(total < 0) = 0.0836 (gate < 0.05), 95% DD = 6.47% -> FAIL
+  OVERALL VERDICT: FAIL
+  Diagnostics: PBO=0.379 | PSR=0.935 | DSR(strict N=428,554)=0.797 | HHI+=0.0255 HHI-=0.0172
+  Concentration: pooled total=$+7,423.13 | ex-2-best=$+3,003.58 | Carver cost speed={'ann_cost_usd': 57.1, 'cost_speed_sr': 0.0217, 'flag_gt_013': False}
+  Activity: 16.8 trades/yr | E x trades/day = $+3.50
+  Frozen 2016-23 refit: thr=0.55 | SHA-256=18bdbb7ba0021d229c7fc3dd4e01ab537935d5cd30364e3b13d53de081ddfddf | file=/home/replay/mm/stage1_filter_out/FROZEN_stage1_E_v1.pkl
+  First 10 trades (Path 0, $100k account):
+    2016-04-05 16:00 -> 2016-04-06 09:30 | long   204.19 ->  204.29 sh=365 P&L=$  +33.21 eq=$100,033.21 (next open (MOO))
+    2016-04-27 16:00 -> 2016-04-28 09:30 | long   209.35 ->  208.45 sh=448 P&L=$ -407.23 eq=$ 99,625.98 (next open (MOO))
+    2016-05-12 16:00 -> 2016-05-13 09:30 | long   206.56 ->  206.21 sh=438 P&L=$ -157.24 eq=$ 99,468.74 (next open (MOO))
+    2016-06-15 16:00 -> 2016-06-16 09:30 | long   207.75 ->  206.73 sh=478 P&L=$ -491.86 eq=$ 98,976.88 (next open (MOO))
+    2016-06-23 16:00 -> 2016-06-24 09:30 | short  210.81 ->  203.62 sh=469 P&L=$+3367.08 eq=$102,343.95 (next open (MOO))
+    2016-06-24 16:00 -> 2016-06-27 09:30 | long   203.24 ->  201.59 sh=307 P&L=$ -509.31 eq=$101,834.64 (next open (MOO))
+    2016-06-27 16:00 -> 2016-06-28 09:30 | long   199.60 ->  201.48 sh=298 P&L=$ +557.56 eq=$102,392.19 (next open (MOO))
+    2016-06-30 16:00 -> 2016-07-01 09:30 | short  209.48 ->  209.36 sh=258 P&L=$  +28.19 eq=$102,420.39 (next open (MOO))
+    2016-09-14 16:00 -> 2016-09-15 09:30 | long   213.15 ->  212.96 sh=379 P&L=$  -75.42 eq=$102,344.97 (next open (MOO))
+    2016-09-16 16:00 -> 2016-09-19 09:30 | long   213.37 ->  214.13 sh=379 P&L=$ +284.63 eq=$102,629.60 (next open (MOO))

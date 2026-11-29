@@ -23,16 +23,16 @@ rep("<h1>SPX Replay Desk</h1>", "<h1>Playback Desk</h1>")
 cut('<p class="note">SPY candles stand in', '<button class="jump"',
     '<p class="note">The chart plays forward one minute at a time from a random point of a day you have not seen. Press <b>Buy</b> (call) or '
     '<b>Sell</b> (put) at the minute you would really enter, and <b>Exit</b> when you would get out. Letting a chart run with no trade is a '
-    'real answer too. Pause whenever you like. SPY candles stand in for SPX; up candles red, down green; the date is hidden.</p>\n      ')
+    'real answer too. <b>What matters is the minute you enter.</b> Exit is optional: the bot will not copy exits (it uses its own disciplined exit), so press Exit only if you want to. Pause whenever you like. SPY candles stand in for SPX; up candles red, down green; the date is hidden.</p>\n      ')
 cut('<div class="lbl">Your call at', '<div class="card rec"', '''<div class="lbl">Now <span id="nowLbl" class="mono">--:--</span> (SPY <span id="nowPx" class="mono">—</span>) · <span id="posLbl" class="mut">flat</span></div>
         <div class="row" style="gap:6px;margin:8px 0;align-items:center">
           <button class="go" id="play" style="flex:1;margin:0">▶ Play</button>
-          <button id="step" class="chip">+1 min</button>
-          <select id="speed" aria-label="Speed"><option value="1500">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option><option value="120">Very fast</option></select>
+          <button id="step" class="chip">+1 min</button><button id="skip5" class="chip">+5 min</button><button id="skip60" class="chip">+1 h</button>
+          <select id="speed" aria-label="Speed"><option value="10000">1 min every 10 s</option><option value="6000">every 6 s</option><option value="4000" selected>every 4 s</option><option value="2500">every 2.5 s</option><option value="1500">every 1.5 s</option><option value="700">every 0.7 s</option><option value="250">every 0.25 s</option></select>
         </div>
         <div class="dir" role="group" aria-label="Trade">
           <button class="b" id="buy">Buy (call)</button>
-          <button class="h" id="exit" disabled>Exit</button>
+          <button class="h" id="exit" disabled>Exit (optional)</button>
           <button class="s" id="sell">Sell (put)</button>
         </div>
         <div class="lbl">Why (optional, tap before Buy / Sell / Exit)</div>
@@ -43,7 +43,7 @@ cut('<div class="lbl">Your call at', '<div class="card rec"', '''<div class="lbl
         <div id="res" class="res" hidden></div>
         <button id="next" class="go" hidden>Next chart</button>
         <div id="why" hidden></div><div id="tfread" hidden></div><div id="tfact" hidden></div>
-        <p class="note">Keys: Space = play / pause, → = +1 min, B = buy, S = sell, E = exit.</p>
+        <p class="note">Keys: Space = play / pause, → = +1 min, B = buy, S = sell, E = exit. Skipped minutes (+5 min / +1 h) are noted as skipped, not as watched.</p>
       </div>
       ''')
 rep('<div class="stats"><div class="stat"><b id="sN">0</b><span>decisions</span></div><div class="stat"><b id="sHit">—</b><span>right way (buy / sell)</span></div><div class="stat"><b id="sAvg">—</b><span>avg move your way</span></div></div>',
@@ -81,9 +81,12 @@ function stepOne(){ if(st.done) return false; if(st.cur>=st.mom.next.m.length){ 
 function startPlay(){ if(st.done||st.timer) return; st.playT=Date.now(); st.timer=setInterval(()=>{ if(!stepOne()) stopPlay(); }, +$("speed").value); $("play").textContent="❚❚ Pause"; }
 $("play").onclick=()=>{ if(st.timer) stopPlay(); else startPlay(); st.log.push([st.timer?"play":"pause", nowMin()]); };
 $("step").onclick=()=>{ stopPlay(); stepOne(); };
+function skip(n){ if(st.done) return; stopPlay(); const from=nowMin(); const k=Math.min(n, st.mom.next.m.length-st.cur); st.cur+=k; st.log.push(["skip", from, k]); draw(); updNow();
+  if(st.cur>=st.mom.next.m.length) finish(true); }
+$("skip5").onclick=()=>skip(5); $("skip60").onclick=()=>skip(60);
 $("speed").onchange=()=>{ st.log.push(["speed:"+$("speed").value, nowMin()]); if(st.timer){ stopPlay(); startPlay(); } };
-function enter(side){ if(st.done||st.open) return; st.open={side, m:nowMin(), px:lastPx(), why_in:rsnSel, tf_in:st.tf, playing:!!st.timer}; rsnClear(); $("exit").disabled=false; draw(); updNow(); }
-function exitT(auto){ if(!st.open) return; const o=st.open; st.trades.push({...o, exit_m:nowMin(), exit_px:lastPx(), why_out:auto?"chart end":rsnSel, tf_out:st.tf, move:o.side*(lastPx()/o.px-1)*100, auto:!!auto});
+function enter(side){ if(st.done) return; if(st.open) exitT(false, "new entry"); st.open={side, m:nowMin(), px:lastPx(), why_in:rsnSel, tf_in:st.tf, playing:!!st.timer}; rsnClear(); $("exit").disabled=false; draw(); updNow(); }
+function exitT(auto, why){ if(!st.open) return; const o=st.open; st.trades.push({...o, exit_m:nowMin(), exit_px:lastPx(), why_out:why||(auto?"chart end":rsnSel), pressed_exit:!auto&&!why, tf_out:st.tf, move:o.side*(lastPx()/o.px-1)*100, auto:!!auto});
   st.open=null; rsnClear(); $("exit").disabled=true; draw(); updNow(); }
 $("buy").onclick=()=>enter(1); $("sell").onclick=()=>enter(-1); $("exit").onclick=()=>exitT(false);
 document.addEventListener("keydown",e=>{ const tg=e.target&&e.target.tagName; if(tg==="TEXTAREA"||tg==="INPUT"||tg==="SELECT") return; const k=e.key.toLowerCase();

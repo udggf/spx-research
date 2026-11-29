@@ -24,3 +24,10 @@ Filed 2026-11-29 ~17:45 AEST, before any playback answer exists.
   3. His own playback trades are scored too (SPY move, real SPX options where quotes exist), so we learn whether the playback edge matches
      his real-trade edge (fast trades).
 - Caveat: playback is still not live trading (no money at stake, chosen speed). The log keeps pauses and speed so this can be checked.
+
+## Amendment 2026-11-29 ~18:05 AEST (owner, before any playback answer: his exits are where he loses)
+- The bot copies his ENTRIES only. Exits are never learned from his clicks: on his real trades, quick trades (< 15 min) made money and longer
+  holds lost it (figures stay local).
+- The bot exits by a fixed, disciplined rule, chosen and tested before training: out within 5-15 min or at the first reversal sign.
+- Exit on the page is optional. A new Buy / Sell while in a trade closes the open one ("new entry"). His exits are recorded only to compare
+  them with the bot's.

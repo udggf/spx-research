@@ -65,3 +65,7 @@ friend_spx_dates.txt
 GIT_FILE_LIST_*.txt
 ibkr_analysis/fills_report.txt
 ibkr_analysis/behaviour_report.txt
+
+# per-trade / per-week P&L printouts of the owner's real trades stay local
+ibkr_analysis/owner_*.out
+ibkr_analysis/anatomy/owner_real_trades_decompose_*.out

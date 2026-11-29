@@ -28,3 +28,4 @@ when none or both fire ("none_or_mixed" 50%).
 - **FAIL. The location gate does not hold on his real entries.** The 70-call effect (79% vs 50%) was most likely small-sample noise:
   it was one of several splits looked at, had no pass bar, and the "disagrees" bucket winning as much as "agrees" had no mechanism.
 - Caveat: real entries are scored on SPY 60 min in his direction, not on his own exits or option prices.
+- Deviation: the permutation shuffled single entries, not whole days as registered; the day-block bootstrap covers the clustering. Both are far from a pass, so the verdict does not depend on it.

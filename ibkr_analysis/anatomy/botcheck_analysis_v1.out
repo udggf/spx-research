@@ -1,0 +1,50 @@
+
+=== all 40: 40 charts
+agreed 33/40 (82%)  [anchored: he saw the bot's call first]
+bot -> his call: {'buy->buy': 14, 'buy->hold': 2, 'hold->buy': 2, 'hold->hold': 8, 'sell->hold': 3, 'sell->sell': 11}
+bot calls {'hold': 10, 'sell': 14, 'buy': 16} | his calls {'hold': 13, 'sell': 11, 'buy': 16}
+bot traded on 30; he held on 5 of those, flipped side on 0
+wait gate (bot trading only): flag | fires n, his Hold % | not fires n, his Hold % | diff | KEEP?
+  no solid candle        | 17,   24% | 13,    8% |   +16 pts | KEEP
+  level in the way       |  8,   25% | 22,   14% |   +11 pts | drop
+  chasing a stretch      |  5,   40% | 25,   12% |   +28 pts | drop
+  against short frames   | 10,   20% | 20,   15% |    +5 pts | drop
+  any flag               | 24,   21% |  6,    0%
+60 min later (descriptive): bot's trades 30, right way 15, avg -0.017% | his trades 27, right way 15, avg +0.005%
+  where he held and the bot traded (5): bot's trade right way 1, avg -0.111%
+
+=== without the post-reveal corrections ['b007', 'b010']: 38 charts
+agreed 33/38 (87%)  [anchored: he saw the bot's call first]
+bot -> his call: {'buy->buy': 14, 'buy->hold': 2, 'hold->buy': 2, 'hold->hold': 8, 'sell->hold': 1, 'sell->sell': 11}
+bot calls {'hold': 10, 'sell': 12, 'buy': 16} | his calls {'hold': 11, 'sell': 11, 'buy': 16}
+bot traded on 28; he held on 3 of those, flipped side on 0
+wait gate (bot trading only): flag | fires n, his Hold % | not fires n, his Hold % | diff | KEEP?
+  no solid candle        | 15,   13% | 13,    8% |    +6 pts | drop
+  level in the way       |  8,   25% | 20,    5% |   +20 pts | KEEP
+  chasing a stretch      |  4,   25% | 24,    8% |   +17 pts | drop
+  against short frames   | 10,   20% | 18,    6% |   +14 pts | drop
+  any flag               | 22,   14% |  6,    0%
+60 min later (descriptive): bot's trades 28, right way 15, avg -0.010% | his trades 27, right way 15, avg +0.005%
+  where he held and the bot traded (3): bot's trade right way 1, avg -0.112%
+
+reasons chosen: {None: 7}
+fast agrees (< 20 s): 12 ['b012', 'b018', 'b022', 'b023', 'b026', 'b029', 'b030', 'b031', 'b033', 'b035', 'b038', 'b039']
+
+notes:
+  chart  4 bot buy  agree            flags ['no solid candle']: 15m seem to be holding. 1m may need to wait as last 3 1m was down but highly like up still
+  chart  7 bot buy  DISAGREE -> hold flags ['no solid candle', 'against short frames']: 15m not looking good that candle was up but got pushed all the way down. would hold as longer and lower timeframe netiher shows reversal possible
+  chart  8 bot sell DISAGREE -> hold flags ['no solid candle']: i would 1h latest candle is neutral at 1130 its gone down from up but its hasnt lost all the way to bottom. 15m it pushed lower previously but tried to push up 1m and 5m trend is actually going up so long timeframe might be lagging. i would buy/hold
+  chart 11 bot sell DISAGREE -> hold flags ['no solid candle', 'chasing a stretch']: 1m was showing signs of potentially up especially the last 1m candle showing it trying to push up looking at size of the candle body and tail aspect ratio. so i would have holded rather than sell
+  chart 12 bot buy  agree            flags ['no solid candle']: daily big rejection, 15m seem like reversal possibly
+  chart 15 bot hold agree            flags []: daily trend from looks of three candles look good rised from lower band almost the day before. 1m trend unclear slight bearish hold
+  chart 16 bot buy  DISAGREE -> hold flags ['no solid candle', 'level in the way', 'chasing a stretch']: I will likely hold for this one thought it may go up and yes its chasing sstrectched when longer time frames and sdhort timeframes all suggest it too high.
+  chart 18 bot hold DISAGREE -> buy  flags []: still holding 1m bollinger, 5m 15m trend no change on candles all positive and holding. 1m seems like going down but holded midline contunuation expected but hold is not a bad choice ehre
+  chart 20 bot buy  agree            flags ['no solid candle', 'against short frames']: daily level ma 60 seem to be holding and kandi triggered 
+  chart 25 bot buy  agree            flags ['against short frames']: Ma support on daily level potential reversal on 1m 
+  chart 28 bot buy  agree            flags ['no solid candle']: 5m 15m bearish seems like gap high then falling down.1m reversal possible
+  chart 33 bot hold agree            flags []: gap up on daily, continuation of up trend but shd hold until reversal or no sign then potentially buy
+  chart 35 bot sell agree            flags ['level in the way', 'chasing a stretch']: 1m, 5m downtrend950 high was not reached when it tried recovering on 5m
+  chart 37 bot sell DISAGREE -> hold flags ['level in the way', 'against short frames']: on 1h the bar is almost red having dropped very low earlier. 1m touching lower band may revers upwards
+  chart 38 bot sell agree            flags ['no solid candle', 'level in the way', 'chasing a stretch']: over stetched on long tiemframe 4h daily 1m going down 
+
+KEPT flags: ['no solid candle'] | without post-reveal: ['level in the way']

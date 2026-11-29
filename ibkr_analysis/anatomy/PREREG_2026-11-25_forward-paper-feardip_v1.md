@@ -1,0 +1,14 @@
+# Forward paper: fear-dip calls on SPY (filed 2026-11-25 11:55 AEST; owner "Yep" to the paper record)
+- **Rule:** `STRATEGY_2026-11-25_fear-dip-calls_v1.md`.
+  - Signal: SPY 2-day RSI sum < 35 AND VIX close >= 30.
+  - Trade: buy a call at round(1.05 x close), first Friday >= 30 days out; sell at the close 5 trading days later.
+  - One position at a time.
+- **Tracker:** train2 `~/fwdF/fwd_feardip_tracker_v1.py`. Cron 21:45 / 22:45 / 23:45 UTC on weekdays, after `~/fwdD` refreshes SPY. Outputs `~/fwdF/out/fear.log`, `fear_summary.json`, `fear_trades.csv`.
+  - No orders, no key.
+  - Premiums are Black-Scholes ESTIMATES (VIX x a skew factor calibrated on 2014-25 real quotes: 0.70 at 5% OTM, about 0.80 at the money; buy 1.03 x, sell 0.97 x). No free option quote exists.
+  - Paper account $10,000, 10% of the account a trade.
+- **Forward start:** the 20 Nov 2026 signal (VIX 35.89), which would sell at the 30 Nov close (26 Nov is a holiday).
+- **Reading, fixed now:**
+  - At the first review with >= 8 forward trades (about 4-5 years at about 1.7 a year), the rule is KEPT if the forward winners are >= 55% and the mean estimated call return is > 0.
+  - Before that, no rule change; each trade is only reported.
+  - The backtest reference is 75% winners and +51% a trade (2014-25, real quotes).

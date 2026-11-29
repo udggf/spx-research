@@ -1,0 +1,9 @@
+{
+ "frozen": "2026-11-29",
+ "prereg": "PREREG_2026-11-29_two-part-bot_v1.md",
+ "result": "FAIL",
+ "k96": 0.20844327176780997,
+ "k90": 0.24412094064949608,
+ "k_botcheck": 0.3732718894009216,
+ "note": "rebuild with train(all) in bot_tp1_two_part_v1.py; features cached in tp1_feats_v1.parquet"
+}

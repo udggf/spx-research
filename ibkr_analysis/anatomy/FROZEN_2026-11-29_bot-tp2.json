@@ -1,0 +1,16 @@
+{
+ "frozen": "2026-11-29",
+ "prereg": "PREREG_2026-11-29_two-part-bot-tp2_v1.md",
+ "cutoff": "2025-10-13",
+ "side_auc": 0.48011363636363635,
+ "v3_side_auc": 0.5401278409090909,
+ "timing_ap": 0.3390226031163334,
+ "timing_base": 0.34177215189873417,
+ "e2_mean": 0.013555547363894783,
+ "n_trades": 58,
+ "p_random_timing": 0.5455,
+ "p_random_side": 0.6765,
+ "clone": false,
+ "edge": false,
+ "note": "rebuild: train on dates < cutoff with bot_tp2_two_part_v1.py; features cached in tp2_feats_v1.parquet"
+}

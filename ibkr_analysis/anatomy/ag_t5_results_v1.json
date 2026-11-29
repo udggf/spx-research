@@ -1,0 +1,1522 @@
+{
+  "counts": {
+    "total": 40,
+    "agree": 33,
+    "disagree": 7,
+    "fast_agrees_lt20s": 12,
+    "fast_all_lt20s": 12,
+    "med_secs_agree": 26.0,
+    "med_secs_disagree": 71.0,
+    "bot_calls": {
+      "buy": 16,
+      "sell": 14,
+      "hold": 10
+    },
+    "owner_calls": {
+      "buy": 16,
+      "hold": 13,
+      "sell": 11
+    },
+    "edited_mids": [
+      "b007",
+      "b010"
+    ],
+    "replaced_mids": [
+      "b000",
+      "b001",
+      "b002",
+      "b011"
+    ],
+    "confusion_bot_vs_owner": {
+      "buy": {
+        "buy": 14,
+        "hold": 2,
+        "sell": 0
+      },
+      "hold": {
+        "buy": 2,
+        "hold": 8,
+        "sell": 3
+      },
+      "sell": {
+        "buy": 0,
+        "hold": 0,
+        "sell": 11
+      }
+    },
+    "agree_inconsistencies": []
+  },
+  "a2_mismatches": [],
+  "a3_overlaps": {
+    "replay_desk_m000_119": {
+      "other_n_dates": 118,
+      "overlap_dates": [],
+      "overlap_mids": []
+    },
+    "spx_desk_s000_079": {
+      "other_n_dates": 80,
+      "overlap_dates": [],
+      "overlap_mids": []
+    },
+    "teachback_v1": {
+      "other_n_dates": 30,
+      "overlap_dates": [],
+      "overlap_mids": []
+    },
+    "teachback_orig": {
+      "other_n_dates": 30,
+      "overlap_dates": [],
+      "overlap_mids": []
+    },
+    "teachback_r2": {
+      "other_n_dates": 30,
+      "overlap_dates": [],
+      "overlap_mids": []
+    },
+    "live_key": {
+      "other_n_dates": 50,
+      "overlap_dates": [],
+      "overlap_mids": []
+    }
+  },
+  "a3_dup_dates_within_bc": [],
+  "a3_chart_leaks": [
+    {
+      "mid": "b000",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        550.68,
+        551.1,
+        550.4,
+        550.97
+      ],
+      "exp": [
+        550.685,
+        551.1,
+        550.405,
+        550.71
+      ]
+    },
+    {
+      "mid": "b000",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        550.29,
+        551.28,
+        549.62,
+        551.12
+      ],
+      "exp": [
+        550.29,
+        551.71,
+        549.62,
+        550.71
+      ]
+    },
+    {
+      "mid": "b001",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        590.28,
+        590.3,
+        589.76,
+        590.12
+      ],
+      "exp": [
+        590.28,
+        590.3,
+        589.76,
+        590.0601
+      ]
+    },
+    {
+      "mid": "b001",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        590.27,
+        590.44,
+        589.43,
+        590.12
+      ],
+      "exp": [
+        590.27,
+        590.44,
+        589.43,
+        590.0601
+      ]
+    },
+    {
+      "mid": "b003",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        658.31,
+        658.44,
+        653.83,
+        654.23
+      ],
+      "exp": [
+        658.31,
+        658.44,
+        653.667,
+        654.86
+      ]
+    },
+    {
+      "mid": "b005",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        681.34,
+        681.5,
+        679.25,
+        679.82
+      ],
+      "exp": [
+        681.34,
+        681.5,
+        679.25,
+        680.9
+      ]
+    },
+    {
+      "mid": "b005",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        685.74,
+        685.76,
+        679.25,
+        679.82
+      ],
+      "exp": [
+        685.74,
+        685.76,
+        679.25,
+        680.9
+      ]
+    },
+    {
+      "mid": "b006",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        652.22,
+        652.91,
+        651.98,
+        652.23
+      ],
+      "exp": [
+        652.22,
+        652.91,
+        651.58,
+        652.03
+      ]
+    },
+    {
+      "mid": "b006",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        652.06,
+        654.84,
+        650.73,
+        653.62
+      ],
+      "exp": [
+        652.06,
+        654.85,
+        650.73,
+        652.03
+      ]
+    },
+    {
+      "mid": "b009",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        439.42,
+        440.0,
+        439.22,
+        439.83
+      ],
+      "exp": [
+        439.42,
+        440.37,
+        439.22,
+        440.31
+      ]
+    },
+    {
+      "mid": "b009",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        436.33,
+        439.66,
+        436.23,
+        439.48
+      ],
+      "exp": [
+        436.33,
+        440.37,
+        436.23,
+        440.31
+      ]
+    },
+    {
+      "mid": "b010",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        528.73,
+        528.76,
+        527.71,
+        527.82
+      ],
+      "exp": [
+        528.725,
+        528.76,
+        527.69,
+        527.955
+      ]
+    },
+    {
+      "mid": "b010",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        528.56,
+        528.9,
+        528.05,
+        528.7
+      ],
+      "exp": [
+        528.5599,
+        528.9,
+        527.69,
+        527.955
+      ]
+    },
+    {
+      "mid": "b011",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        556.33,
+        556.87,
+        555.88,
+        556.78
+      ],
+      "exp": [
+        556.33,
+        557.08,
+        555.88,
+        556.88
+      ]
+    },
+    {
+      "mid": "b011",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        557.32,
+        557.59,
+        556.18,
+        557.21
+      ],
+      "exp": [
+        557.32,
+        557.77,
+        555.88,
+        556.88
+      ]
+    },
+    {
+      "mid": "b012",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        586.55,
+        587.29,
+        586.51,
+        587.24
+      ],
+      "exp": [
+        586.55,
+        587.38,
+        586.19,
+        586.23
+      ]
+    },
+    {
+      "mid": "b012",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        586.82,
+        587.6,
+        586.04,
+        587.24
+      ],
+      "exp": [
+        586.82,
+        587.6,
+        586.04,
+        586.23
+      ]
+    },
+    {
+      "mid": "b013",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        594.57,
+        594.92,
+        593.96,
+        594.03
+      ],
+      "exp": [
+        594.57,
+        595.13,
+        593.92,
+        595.13
+      ]
+    },
+    {
+      "mid": "b013",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        593.78,
+        595.9,
+        593.59,
+        594.59
+      ],
+      "exp": [
+        593.78,
+        595.8965,
+        593.5901,
+        595.13
+      ]
+    },
+    {
+      "mid": "b014",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        695.38,
+        695.66,
+        695.21,
+        695.48
+      ],
+      "exp": [
+        695.385,
+        695.66,
+        695.21,
+        695.315
+      ]
+    },
+    {
+      "mid": "b014",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        691.96,
+        694.76,
+        691.94,
+        694.69
+      ],
+      "exp": [
+        691.96,
+        695.66,
+        691.9387,
+        695.315
+      ]
+    },
+    {
+      "mid": "b015",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        421.5,
+        421.59,
+        421.31,
+        421.56
+      ],
+      "exp": [
+        421.5,
+        422.02,
+        421.31,
+        421.99
+      ]
+    },
+    {
+      "mid": "b015",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        421.75,
+        421.94,
+        421.26,
+        421.5
+      ],
+      "exp": [
+        421.75,
+        422.02,
+        421.2625,
+        421.99
+      ]
+    },
+    {
+      "mid": "b016",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        569.86,
+        569.87,
+        568.73,
+        569.22
+      ],
+      "exp": [
+        569.86,
+        569.87,
+        568.73,
+        569.05
+      ]
+    },
+    {
+      "mid": "b016",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        569.34,
+        570.33,
+        568.25,
+        569.79
+      ],
+      "exp": [
+        569.34,
+        570.3325,
+        568.25,
+        569.05
+      ]
+    },
+    {
+      "mid": "b017",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        694.81,
+        695.03,
+        694.48,
+        694.96
+      ],
+      "exp": [
+        694.81,
+        695.345,
+        694.48,
+        695.085
+      ]
+    },
+    {
+      "mid": "b017",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        693.94,
+        695.16,
+        692.99,
+        694.82
+      ],
+      "exp": [
+        693.94,
+        695.345,
+        692.99,
+        695.085
+      ]
+    },
+    {
+      "mid": "b018",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        593.02,
+        593.26,
+        590.21,
+        590.62
+      ],
+      "exp": [
+        593.02,
+        593.26,
+        590.2125,
+        590.41
+      ]
+    },
+    {
+      "mid": "b019",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        439.97,
+        440.07,
+        439.57,
+        439.76
+      ],
+      "exp": [
+        439.97,
+        440.075,
+        439.51,
+        439.54
+      ]
+    },
+    {
+      "mid": "b019",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        441.16,
+        441.43,
+        439.8,
+        440.15
+      ],
+      "exp": [
+        441.16,
+        441.43,
+        439.39,
+        439.54
+      ]
+    },
+    {
+      "mid": "b020",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        420.04,
+        420.26,
+        419.56,
+        420.14
+      ],
+      "exp": [
+        420.035,
+        420.96,
+        419.555,
+        420.16
+      ]
+    },
+    {
+      "mid": "b020",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        420.02,
+        420.41,
+        419.3,
+        419.82
+      ],
+      "exp": [
+        420.02,
+        420.96,
+        419.3,
+        420.16
+      ]
+    },
+    {
+      "mid": "b021",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        450.36,
+        450.56,
+        450.04,
+        450.48
+      ],
+      "exp": [
+        450.3588,
+        451.1494,
+        450.04,
+        451.005
+      ]
+    },
+    {
+      "mid": "b021",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        449.29,
+        450.67,
+        449.25,
+        450.48
+      ],
+      "exp": [
+        449.29,
+        451.1494,
+        449.25,
+        451.005
+      ]
+    },
+    {
+      "mid": "b022",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        556.93,
+        556.93,
+        555.73,
+        556.0
+      ],
+      "exp": [
+        556.93,
+        556.93,
+        555.7301,
+        556.28
+      ]
+    },
+    {
+      "mid": "b022",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        556.68,
+        557.18,
+        555.73,
+        556.0
+      ],
+      "exp": [
+        556.68,
+        557.18,
+        555.7301,
+        556.28
+      ]
+    },
+    {
+      "mid": "b023",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        412.56,
+        412.65,
+        411.89,
+        412.17
+      ],
+      "exp": [
+        412.56,
+        412.65,
+        411.89,
+        412.04
+      ]
+    },
+    {
+      "mid": "b024",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        540.79,
+        541.11,
+        540.44,
+        540.53
+      ],
+      "exp": [
+        540.79,
+        541.11,
+        540.25,
+        540.45
+      ]
+    },
+    {
+      "mid": "b024",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        544.98,
+        545.08,
+        541.21,
+        542.14
+      ],
+      "exp": [
+        544.98,
+        545.08,
+        540.25,
+        540.45
+      ]
+    },
+    {
+      "mid": "b025",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        737.9,
+        738.98,
+        737.44,
+        738.3
+      ],
+      "exp": [
+        737.9,
+        738.98,
+        737.44,
+        738.01
+      ]
+    },
+    {
+      "mid": "b025",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        735.71,
+        738.54,
+        733.89,
+        737.89
+      ],
+      "exp": [
+        735.71,
+        738.98,
+        733.89,
+        738.01
+      ]
+    },
+    {
+      "mid": "b026",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        750.27,
+        750.52,
+        748.93,
+        750.36
+      ],
+      "exp": [
+        750.27,
+        750.66,
+        748.93,
+        749.98
+      ]
+    },
+    {
+      "mid": "b026",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        752.39,
+        752.52,
+        749.93,
+        750.29
+      ],
+      "exp": [
+        752.39,
+        752.525,
+        748.93,
+        749.98
+      ]
+    },
+    {
+      "mid": "b030",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        454.8,
+        454.8,
+        454.23,
+        454.47
+      ],
+      "exp": [
+        454.8,
+        454.8,
+        454.2309,
+        454.5299
+      ]
+    },
+    {
+      "mid": "b030",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        454.65,
+        455.25,
+        454.08,
+        454.61
+      ],
+      "exp": [
+        454.65,
+        455.245,
+        454.0799,
+        454.5299
+      ]
+    },
+    {
+      "mid": "b031",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        751.43,
+        751.89,
+        751.08,
+        751.31
+      ],
+      "exp": [
+        751.43,
+        751.89,
+        750.89,
+        750.89
+      ]
+    },
+    {
+      "mid": "b031",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        751.94,
+        752.97,
+        751.59,
+        752.71
+      ],
+      "exp": [
+        751.94,
+        752.97,
+        750.89,
+        750.89
+      ]
+    },
+    {
+      "mid": "b032",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        570.9,
+        571.82,
+        570.05,
+        571.68
+      ],
+      "exp": [
+        570.9,
+        572.048,
+        570.05,
+        571.78
+      ]
+    },
+    {
+      "mid": "b033",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        435.53,
+        436.4,
+        435.47,
+        436.05
+      ],
+      "exp": [
+        435.53,
+        436.47,
+        435.47,
+        436.22
+      ]
+    },
+    {
+      "mid": "b033",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        435.05,
+        435.68,
+        434.41,
+        435.52
+      ],
+      "exp": [
+        435.05,
+        436.47,
+        434.41,
+        436.22
+      ]
+    },
+    {
+      "mid": "b034",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        436.36,
+        437.09,
+        436.32,
+        437.02
+      ],
+      "exp": [
+        436.36,
+        437.2,
+        436.32,
+        436.51
+      ]
+    },
+    {
+      "mid": "b035",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        523.68,
+        523.93,
+        523.6,
+        523.75
+      ],
+      "exp": [
+        523.68,
+        523.93,
+        523.596,
+        523.7899
+      ]
+    },
+    {
+      "mid": "b035",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        523.77,
+        523.98,
+        523.03,
+        523.4
+      ],
+      "exp": [
+        523.77,
+        523.98,
+        523.03,
+        523.7899
+      ]
+    },
+    {
+      "mid": "b038",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        692.72,
+        693.76,
+        692.57,
+        693.09
+      ],
+      "exp": [
+        692.72,
+        693.76,
+        692.5652,
+        693.63
+      ]
+    },
+    {
+      "mid": "b038",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        695.49,
+        696.09,
+        692.09,
+        692.73
+      ],
+      "exp": [
+        695.49,
+        696.09,
+        692.09,
+        693.63
+      ]
+    },
+    {
+      "mid": "b039",
+      "tf": "m15",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        411.81,
+        412.03,
+        410.65,
+        410.78
+      ],
+      "exp": [
+        411.815,
+        412.03,
+        410.31,
+        410.82
+      ]
+    },
+    {
+      "mid": "b039",
+      "tf": "m60",
+      "issue": "forming_bar_ohlc_mismatch_vs_pre_t",
+      "got": [
+        413.95,
+        414.02,
+        412.02,
+        412.52
+      ],
+      "exp": [
+        413.95,
+        414.025,
+        410.31,
+        410.82
+      ]
+    }
+  ],
+  "next_mismatches": [],
+  "wait_gate_variants": {
+    "bot_trades_all40 (n=30, b007=hold, b010=hold)": {
+      "no solid candle": {
+        "n_fired": 17,
+        "holds_fired": 4,
+        "rate_fired": 23.5,
+        "n_not": 13,
+        "holds_not": 1,
+        "rate_not": 7.7,
+        "diff_pts": 15.8,
+        "fisher_p": 0.3549,
+        "passes_plan_rule": true
+      },
+      "level in the way": {
+        "n_fired": 8,
+        "holds_fired": 2,
+        "rate_fired": 25.0,
+        "n_not": 22,
+        "holds_not": 3,
+        "rate_not": 13.6,
+        "diff_pts": 11.4,
+        "fisher_p": 0.5894,
+        "passes_plan_rule": false
+      },
+      "chasing a stretch": {
+        "n_fired": 5,
+        "holds_fired": 2,
+        "rate_fired": 40.0,
+        "n_not": 25,
+        "holds_not": 3,
+        "rate_not": 12.0,
+        "diff_pts": 28.0,
+        "fisher_p": 0.1833,
+        "passes_plan_rule": false
+      },
+      "against short frames": {
+        "n_fired": 10,
+        "holds_fired": 2,
+        "rate_fired": 20.0,
+        "n_not": 20,
+        "holds_not": 3,
+        "rate_not": 15.0,
+        "diff_pts": 5.0,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      },
+      "ANY_FLAG": {
+        "n_fired": 24,
+        "holds_fired": 5,
+        "rate_fired": 20.8,
+        "n_not": 6,
+        "holds_not": 0,
+        "rate_not": 0.0,
+        "diff_pts": 20.8,
+        "fisher_p": 0.5526,
+        "passes_plan_rule": true
+      }
+    },
+    "bot_trades_no_edits (n=28, drop b007 & b010)": {
+      "no solid candle": {
+        "n_fired": 15,
+        "holds_fired": 2,
+        "rate_fired": 13.3,
+        "n_not": 13,
+        "holds_not": 1,
+        "rate_not": 7.7,
+        "diff_pts": 5.6,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      },
+      "level in the way": {
+        "n_fired": 8,
+        "holds_fired": 2,
+        "rate_fired": 25.0,
+        "n_not": 20,
+        "holds_not": 1,
+        "rate_not": 5.0,
+        "diff_pts": 20.0,
+        "fisher_p": 0.188,
+        "passes_plan_rule": true
+      },
+      "chasing a stretch": {
+        "n_fired": 4,
+        "holds_fired": 1,
+        "rate_fired": 25.0,
+        "n_not": 24,
+        "holds_not": 2,
+        "rate_not": 8.3,
+        "diff_pts": 16.7,
+        "fisher_p": 0.3822,
+        "passes_plan_rule": false
+      },
+      "against short frames": {
+        "n_fired": 10,
+        "holds_fired": 2,
+        "rate_fired": 20.0,
+        "n_not": 18,
+        "holds_not": 1,
+        "rate_not": 5.6,
+        "diff_pts": 14.4,
+        "fisher_p": 0.2839,
+        "passes_plan_rule": false
+      },
+      "ANY_FLAG": {
+        "n_fired": 22,
+        "holds_fired": 3,
+        "rate_fired": 13.6,
+        "n_not": 6,
+        "holds_not": 0,
+        "rate_not": 0.0,
+        "diff_pts": 13.6,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      }
+    },
+    "bot_trades_b007_as_buy (n=30, b007=buy, b010=hold)": {
+      "no solid candle": {
+        "n_fired": 17,
+        "holds_fired": 3,
+        "rate_fired": 17.6,
+        "n_not": 13,
+        "holds_not": 1,
+        "rate_not": 7.7,
+        "diff_pts": 10.0,
+        "fisher_p": 0.6129,
+        "passes_plan_rule": false
+      },
+      "level in the way": {
+        "n_fired": 8,
+        "holds_fired": 2,
+        "rate_fired": 25.0,
+        "n_not": 22,
+        "holds_not": 2,
+        "rate_not": 9.1,
+        "diff_pts": 15.9,
+        "fisher_p": 0.2835,
+        "passes_plan_rule": true
+      },
+      "chasing a stretch": {
+        "n_fired": 5,
+        "holds_fired": 2,
+        "rate_fired": 40.0,
+        "n_not": 25,
+        "holds_not": 2,
+        "rate_not": 8.0,
+        "diff_pts": 32.0,
+        "fisher_p": 0.1188,
+        "passes_plan_rule": false
+      },
+      "against short frames": {
+        "n_fired": 10,
+        "holds_fired": 2,
+        "rate_fired": 20.0,
+        "n_not": 20,
+        "holds_not": 2,
+        "rate_not": 10.0,
+        "diff_pts": 10.0,
+        "fisher_p": 0.584,
+        "passes_plan_rule": false
+      },
+      "ANY_FLAG": {
+        "n_fired": 24,
+        "holds_fired": 4,
+        "rate_fired": 16.7,
+        "n_not": 6,
+        "holds_not": 0,
+        "rate_not": 0.0,
+        "diff_pts": 16.7,
+        "fisher_p": 0.5569,
+        "passes_plan_rule": true
+      }
+    },
+    "bot_trades_b007_buy_drop_b010 (n=29)": {
+      "no solid candle": {
+        "n_fired": 16,
+        "holds_fired": 2,
+        "rate_fired": 12.5,
+        "n_not": 13,
+        "holds_not": 1,
+        "rate_not": 7.7,
+        "diff_pts": 4.8,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      },
+      "level in the way": {
+        "n_fired": 8,
+        "holds_fired": 2,
+        "rate_fired": 25.0,
+        "n_not": 21,
+        "holds_not": 1,
+        "rate_not": 4.8,
+        "diff_pts": 20.2,
+        "fisher_p": 0.1762,
+        "passes_plan_rule": true
+      },
+      "chasing a stretch": {
+        "n_fired": 4,
+        "holds_fired": 1,
+        "rate_fired": 25.0,
+        "n_not": 25,
+        "holds_not": 2,
+        "rate_not": 8.0,
+        "diff_pts": 17.0,
+        "fisher_p": 0.3706,
+        "passes_plan_rule": false
+      },
+      "against short frames": {
+        "n_fired": 10,
+        "holds_fired": 2,
+        "rate_fired": 20.0,
+        "n_not": 19,
+        "holds_not": 1,
+        "rate_not": 5.3,
+        "diff_pts": 14.7,
+        "fisher_p": 0.2668,
+        "passes_plan_rule": false
+      },
+      "ANY_FLAG": {
+        "n_fired": 23,
+        "holds_fired": 3,
+        "rate_fired": 13.0,
+        "n_not": 6,
+        "holds_not": 0,
+        "rate_not": 0.0,
+        "diff_pts": 13.0,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      }
+    },
+    "all40_incl_bot_holds (n=40, literal PLAN wording)": {
+      "no solid candle": {
+        "n_fired": 17,
+        "holds_fired": 4,
+        "rate_fired": 23.5,
+        "n_not": 23,
+        "holds_not": 9,
+        "rate_not": 39.1,
+        "diff_pts": -15.6,
+        "fisher_p": 0.3326,
+        "passes_plan_rule": false
+      },
+      "level in the way": {
+        "n_fired": 8,
+        "holds_fired": 2,
+        "rate_fired": 25.0,
+        "n_not": 32,
+        "holds_not": 11,
+        "rate_not": 34.4,
+        "diff_pts": -9.4,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      },
+      "chasing a stretch": {
+        "n_fired": 5,
+        "holds_fired": 2,
+        "rate_fired": 40.0,
+        "n_not": 35,
+        "holds_not": 11,
+        "rate_not": 31.4,
+        "diff_pts": 8.6,
+        "fisher_p": 1.0,
+        "passes_plan_rule": false
+      },
+      "against short frames": {
+        "n_fired": 10,
+        "holds_fired": 2,
+        "rate_fired": 20.0,
+        "n_not": 30,
+        "holds_not": 11,
+        "rate_not": 36.7,
+        "diff_pts": -16.7,
+        "fisher_p": 0.4507,
+        "passes_plan_rule": false
+      },
+      "ANY_FLAG": {
+        "n_fired": 24,
+        "holds_fired": 5,
+        "rate_fired": 20.8,
+        "n_not": 16,
+        "holds_not": 8,
+        "rate_not": 50.0,
+        "diff_pts": -29.2,
+        "fisher_p": 0.0857,
+        "passes_plan_rule": false
+      }
+    }
+  },
+  "outcomes_spy60": {
+    "bot_all_trades": {
+      "n": 30,
+      "wins": 15,
+      "win_pct": 50.0,
+      "mean_ret": -0.017,
+      "med_ret": -0.0038
+    },
+    "bot_trades_where_owner_held_all5": {
+      "n": 5,
+      "wins": 1,
+      "win_pct": 20.0,
+      "mean_ret": -0.1108,
+      "med_ret": -0.1561
+    },
+    "bot_trades_where_owner_held_unedited3": {
+      "n": 3,
+      "wins": 1,
+      "win_pct": 33.3,
+      "mean_ret": -0.1117,
+      "med_ret": -0.1561
+    },
+    "bot_held_where_owner_traded_2": {
+      "n": 2,
+      "wins": 1,
+      "win_pct": 50.0,
+      "mean_ret": 0.0507,
+      "med_ret": 0.0507
+    },
+    "owner_all_trades": {
+      "n": 27,
+      "wins": 15,
+      "win_pct": 55.6,
+      "mean_ret": 0.0054,
+      "med_ret": 0.0114
+    },
+    "owner_unedited_trades": {
+      "n": 27,
+      "wins": 15,
+      "win_pct": 55.6,
+      "mean_ret": 0.0054,
+      "med_ret": 0.0114
+    },
+    "bot_trades_v31_no_flags": {
+      "n": 6,
+      "wins": 3,
+      "win_pct": 50.0,
+      "mean_ret": -0.0069,
+      "med_ret": -0.0316
+    },
+    "bot_trades_v31_any_flag": {
+      "n": 24,
+      "wins": 12,
+      "win_pct": 50.0,
+      "mean_ret": -0.0195,
+      "med_ret": -0.001
+    },
+    "bot_trades_conf_ge_055": {
+      "n": 13,
+      "wins": 5,
+      "win_pct": 38.5,
+      "mean_ret": -0.039,
+      "med_ret": -0.0575
+    },
+    "bot_trades_conf_lt_055": {
+      "n": 17,
+      "wins": 10,
+      "win_pct": 58.8,
+      "mean_ret": -0.0002,
+      "med_ret": 0.0114
+    }
+  },
+  "disagreements": [
+    {
+      "mid": "b004",
+      "date": "2024-08-06",
+      "t": 810,
+      "src_bot_call": "hold",
+      "owner_dir": "buy",
+      "also_ok": null,
+      "edited_after_reveal": false,
+      "src_bot_wait": [],
+      "secs": 74.0,
+      "spy60_ret": 0.1971,
+      "note": ""
+    },
+    {
+      "mid": "b006",
+      "date": "2026-03-26",
+      "t": 685,
+      "src_bot_call": "buy",
+      "owner_dir": "hold",
+      "also_ok": null,
+      "edited_after_reveal": false,
+      "src_bot_wait": [
+        "no solid candle",
+        "against short frames"
+      ],
+      "secs": 295.0,
+      "spy60_ret": -0.2561,
+      "note": "15m not looking good that candle was up but got pushed all the way down. would hold as longer and lower timeframe netiher shows reversal possible"
+    },
+    {
+      "mid": "b007",
+      "date": "2025-06-06",
+      "t": 690,
+      "src_bot_call": "sell",
+      "owner_dir": "hold",
+      "also_ok": "buy",
+      "edited_after_reveal": true,
+      "src_bot_wait": [
+        "no solid candle"
+      ],
+      "secs": 85.0,
+      "spy60_ret": 0.0134,
+      "note": "i would 1h latest candle is neutral at 1130 its gone down from up but its hasnt lost all the way to bottom. 15m it pushed lower previously but tried to push up 1m and 5m trend is actually going up so long timeframe might be lagging. i would buy/hold"
+    },
+    {
+      "mid": "b010",
+      "date": "2024-05-17",
+      "t": 860,
+      "src_bot_call": "sell",
+      "owner_dir": "hold",
+      "also_ok": null,
+      "edited_after_reveal": true,
+      "src_bot_wait": [
+        "no solid candle",
+        "chasing a stretch"
+      ],
+      "secs": 29.0,
+      "spy60_ret": 0.2055,
+      "note": "1m was showing signs of potentially up especially the last 1m candle showing it trying to push up looking at size of the candle body and tail aspect ratio. so i would have holded rather than sell"
+    },
+    {
+      "mid": "b015",
+      "date": "2023-06-01",
+      "t": 835,
+      "src_bot_call": "buy",
+      "owner_dir": "hold",
+      "also_ok": null,
+      "edited_after_reveal": false,
+      "src_bot_wait": [
+        "no solid candle",
+        "level in the way",
+        "chasing a stretch"
+      ],
+      "secs": 60.0,
+      "spy60_ret": 0.077,
+      "note": "I will likely hold for this one thought it may go up and yes its chasing sstrectched when longer time frames and sdhort timeframes all suggest it too high."
+    },
+    {
+      "mid": "b017",
+      "date": "2026-01-15",
+      "t": 715,
+      "src_bot_call": "hold",
+      "owner_dir": "buy",
+      "also_ok": null,
+      "edited_after_reveal": false,
+      "src_bot_wait": [],
+      "secs": 71.0,
+      "spy60_ret": -0.0957,
+      "note": "still holding 1m bollinger, 5m 15m trend no change on candles all positive and holding. 1m seems like going down but holded midline contunuation expected but hold is not a bad choice ehre"
+    },
+    {
+      "mid": "b036",
+      "date": "2024-10-08",
+      "t": 615,
+      "src_bot_call": "sell",
+      "owner_dir": "hold",
+      "also_ok": null,
+      "edited_after_reveal": false,
+      "src_bot_wait": [
+        "level in the way",
+        "against short frames"
+      ],
+      "secs": 55.0,
+      "spy60_ret": 0.1561,
+      "note": "on 1h the bar is almost red having dropped very low earlier. 1m touching lower band may revers upwards"
+    }
+  ]
+}

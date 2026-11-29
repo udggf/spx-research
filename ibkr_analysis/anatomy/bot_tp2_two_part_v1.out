@@ -1,0 +1,12 @@
+cutoff C = 2025-10-13 | real entries train 533 / test 108 on 121 days | waits train 365 / test 208 | desk in training 175 of 195 | test grid 2479 | bot check 40
+  features 0/3891  1s
+  features 1000/3891  74s
+  features 2000/3891  134s
+  features 3000/3891  193s
+inputs: 60
+
+1. CLONING (TEST days from 2025-10-13): side AUC 0.480 acc 47.2% (buy share 59.3%; frozen v3 AUC 0.540) | timing PR-AUC 0.339 vs chance 0.342 (x0.99), timing AUC 0.482
+2. ECONOMIC (TEST days): bot trades 58 on 22 days (1.6/day; his train rate 4.2/day) | E2 mean +0.014% right 47% | 15m -0.011% | 60m +0.013% | beats random timing in 54.5% (random mean +0.009%), random side in 67.7%
+Bot Check 40 (descriptive, anchored to v3): kappa +0.198, calls [18, 11, 11]
+
+RESULT: CLONE FAIL | EDGE FAIL -> TP2 NOT GOOD

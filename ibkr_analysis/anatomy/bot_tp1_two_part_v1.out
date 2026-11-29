@@ -1,0 +1,12 @@
+labels: desk 195 (96-set 96), real entries 372 on 121 days, waits 848, bot check 40
+  features 0/1453  1s
+  features 500/1453  38s
+  features 1000/1453  62s
+inputs: 38
+
+TEST 1, the 96 (leave-one-out): kappa +0.208 | unedited 90 +0.244 | calls [40, 30, 26] (his [40, 24, 32]) | same side where both trade 76% (50)   [v3 +0.286 / +0.317; Antigravity +0.325]
+TEST 2, Bot Check 40: TP1 kappa +0.373 | v3 (the call he saw) +0.736 | TP1 calls [13, 5, 22] (his [16, 13, 11])
+diagnostics (held-out real-trade days): timing AUC 0.529 [0.548, 0.472, 0.545, 0.547, 0.535] | side accuracy 63.7% (buy share 53.0%)
+
+RESULT: FAIL
+FROZEN_2026-11-29_bot-tp1.json written

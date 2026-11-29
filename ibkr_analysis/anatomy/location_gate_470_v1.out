@@ -1,0 +1,14 @@
+Antigravity's numbers (full-screen, ex-edited): {'agrees': (12, np.float64(83.3)), 'disagrees': (16, np.float64(75.0)), 'none_or_mixed': (42, np.float64(50.0))}
+
+=== REAL ENTRIES (the test): n=372, days=121
+  agrees         n= 101  right way  53.5%  mean -0.034%
+  disagrees      n=  97  right way  43.3%  mean -0.015%
+  none_or_mixed  n= 174  right way  50.0%  mean +0.010%
+  ACTIVE n=198 48.5% vs INACTIVE n=174 50.0%  diff -1.5 pts
+  permutation p (one-sided) 0.653 | day-bootstrap P(diff > 0) 39.2%
+
+RESULT: FAIL (flag active on 53% of entries)
+  2024: active n=1 0% | inactive n=0 nan%
+  2025: active n=166 52% | inactive n=146 51%
+  2026: active n=31 29% | inactive n=28 43%
+reproduced 72 of 72

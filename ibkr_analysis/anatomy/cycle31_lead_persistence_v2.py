@@ -159,6 +159,11 @@ print(f"half days cut at 13:00: {len(HALF)}; bars {n:,}, days {len(days)}, event
 print("events per type:", E.groupby("ev").size().rename(index=dict(enumerate(NAMES))).to_dict(), flush=True)
 
 
+# second review, fix 1: events built on another event are one family, so they cannot "agree" with their own parent in the stack
+_fam = dict(thesis15_1m="mid1", thesisD_1m="mid1", thesisD_15m="bb15", engulf15="bb15", tp_reentry="mid_hold")
+FAM = np.array([NAMES.index(_fam.get(nm, nm)) for nm in NAMES])
+
+
 def ct(sd, nd):
     """mean and day-clustered t from per-day sums and counts"""
     sd, nd = np.asarray(sd, float), np.asarray(nd, float); m = sd.sum() / max(nd.sum(), 1); return float(m), float(sd.sum() / np.sqrt(max(((sd - m * nd) ** 2).sum(), 1e-12)))
@@ -217,7 +222,7 @@ def run(col, ycol="y", full=True):
     for j in range(len(L)):                                                     # stack: another lead of a DIFFERENT event, same direction, in the last 5 bars
         a = j - 1
         while a >= 0 and tt_[j] - tt_[a] <= 5:
-            if ev_[a] != ev_[j] and d_[a] == d_[j]: stk[j] = True; break
+            if FAM[ev_[a]] != FAM[ev_[j]] and d_[a] == d_[j]: stk[j] = True; break
             a -= 1
     res["31b stack: two different leads agree within 5 bars, one position at a time"] = one_at_a_time(L[stk])
     if full:                                                               # exits on the lead events that have a full 30-minute path

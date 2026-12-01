@@ -1,6 +1,6 @@
 # PREREG Cycle A12: ContextSwitch-MoE v2 (within-day ranking, 5-minute decisions)
 
-**Status:** written 09:58 AEST, 2 Dec 2026, by Claude, continuing Antigravity's A-line after its usage ran out. Owner said "Go" to this design (two changes to A11) at about 10:05 AEST. Committed to git BEFORE the first run.
+**Status:** written 09:58 AEST, 2 Dec 2026, by Claude, continuing Antigravity's A-line after its usage ran out. Owner said "Go" to this design (two changes to A11) at about 09:56 AEST. Committed to git BEFORE the first run.
 **Compute and privacy:** pure market data only (train2, then Modal A100 through `~/mm/modal_venv`); no owner trade or replay file leaves the laptop. Estimated Modal spend under US$1 (21 short A100 runs; A11's took 12-26 s each); hard cap US$3.50; the chain stops if one run takes over 180 s.
 
 ## 1. Why, nearest earlier tests, and how this differs

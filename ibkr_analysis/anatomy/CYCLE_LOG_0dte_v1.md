@@ -1576,3 +1576,32 @@ Full handover written to `ag_HANDOVER_CLAUDE_2026-12-01_v2_2309AEST.md`:
   - Net about 1 cent. This matches the owner's own record: timing skill, no direction edge at 15 minutes (decompose v3).
 - **Limits:** trade rate was 3.5 a day, above the 1-1.5 assumed in the design (so the test had more power, not less). Not coded: forming 4h / D candle shape, NEW0, gaps, 1h flip. This is the tenth copy / method attempt; the family is closed and gets no rescue variant.
 - **Next:** direction A result (pull at 800 of 1,179 requests at 23:58 AEST), then direction B. The 0DTE / 1DTE lines whose lean is larger than their cost are the dip-buy forms, measured in hundreds of cents a session, not single cents.
+
+## Direction A RESULT (2 Dec 2026, 00:37 AEST, Claude): QQQ and DIA pass their bar weakly; the three-fund book is NOT preferred (drawdown)
+- Dip-buy calls v2.0 on QQQ / DIA with real OPRA quotes, 2016 to Nov 2026 (`PREREG_2026-11-26_dipcalls-qqq-dia_v1.md` with amendments 1 and 1b; `dipcalls_qqq_dia_v1_1.py`; train2 `~/dipq/out/result.json`, `sim_v1_1.log`). These are multi-day calls (7 to 30 day expiries, held 5 or 10 days): the dip-buy toolkit leg, not a same-day or next-day trade.
+- **Pull:** 1,179 requests, US$0.0091 on the second friend's credit, 0 failed days. The simulation finished 00:35 AEST on 2 Dec.
+- **Output checks (Claude, because Antigravity was offline):** 30 equity files with no NaN or non-positive value; 0 signal days without a contract; the commission, whole-contract and one-third-size lines are all present; drop counts are per run. Signal days taken while that fund already held a position are skipped and are not in the drop counts (SPY: 147 signals, 93 trades, 2 too wide).
+- **Per fund, mean return a trade at ask / bid (the pre-registered reading):**
+
+| Fund | 2016-19 | 2020-23 | 2024-26 | All years | Bar (> 0 in both 2016-19 and 2020-23) |
+|---|---|---|---|---|---|
+| SPY (reference) | +4.8% (n 26) | +47.2% (n 41, t 2.9) | +23.3% (n 26) | +28.6% (n 93, t 3.1) | - |
+| QQQ | +4.9% (n 28, t 0.3) | +7.7% (n 33, t 0.7) | +19.6% (n 30) | +10.8% (n 91, t 1.3) | **PASS, weak:** neither period is distinguishable from zero |
+| DIA | +19.6% (n 25, t 1.3) | +11.3% (n 31, t 0.8) | +15.7% (n 25) | +15.2% (n 81, t 1.8) | **PASS, weak** |
+
+- **Three-fund book against SPY alone** (ask / bid, fractional, no commission: the pre-registered line): yearly return 15.2% against 6.1% in 2016-19 and 62.2% against 51.6% in 2020-23, both higher. Worst drop 47.3% against a limit of 35.1% (1.25 x SPY's 28.1%). **NOT preferred: the drawdown bar fails.**
+- **At $5,000 with whole contracts and $1.40 a contract (ask / bid):**
+
+| Book | Yearly return | Worst drop | Trades a year | 2024-26 a year |
+|---|---|---|---|---|
+| SPY alone | 18.1% | 22.4% | 7.9 | 14.9% |
+| QQQ alone | 6.3% | 22.7% | 6.0 (52 signals too small for one contract) | 8.0% |
+| DIA alone | 8.1% | 22.8% | 7.2 | 4.5% |
+| SPY + QQQ + DIA | 33.1% | 41.6% | 23.1 | 40.9% |
+| Three funds at one-third size | 10.3% | 12.6% | 10.6 (248 too small for one contract) | 1.5% |
+
+- **Is the three-fund book one bet taken three times? Largely yes.** 59% of QQQ's and 51% of DIA's holding days overlap a SPY holding, and returns of same-day entries correlate 0.8 (QQQ) and 0.7 (DIA) with SPY's.
+- **Descriptive, found after the result:** QQQ / DIA trades that do NOT overlap a SPY holding did better (DIA +27.6%, n 31, t 2.7; QQQ +21.6%, n 31, t 1.3) than overlapping ones (+7.5% and +5.2%). A "QQQ / DIA only when SPY is flat" book is a hypothesis for forward paper, not a result.
+- **Reading by the rules written first:** both funds go to forward paper beside SPY (the prereg says forward paper before any money, and no setting is tuned on this result). The three-fund book is not adopted at full size.
+- **Against the goal ($5,000 to $50,000 a year):** this leg gives about 18% a year on SPY alone and about 33% on three funds with a 42% worst drop. It is a real toolkit leg, not the ten-times leg.
+- **Antigravity:** audit `~/dipq/out/` on the morning of 2 Dec (queue item 2 of the morning brief).

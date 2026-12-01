@@ -1835,3 +1835,25 @@ Design committed before first run (`de8f49e`). Saved outputs: `ag_a10_results_v1
 - **One fix made before the run:** events built on another event (the three thesis events, the come-back event, and the 15m engulfing inside the daily thesis) counted as a "different indicator" in the stacking line and could agree with their own parent. They are now one family each.
 - **Left as they are, stated:** the shuffled check did not shuffle the exit paths (no further shuffled run is needed); a 15m band position of exactly -0.5 falls in the middle bucket; removing the average drift cannot remove drift that is specific to one condition.
 - **The real run starts now** on train2 (`cycle31_results_v2.json`). The design, four amendments, the script and both reviews are in git before it.
+
+## Cycle 31 RESULT (09:19 AEST, 2 Dec 2026, Claude): leads do NOT persist. The minute-scale switching model has nothing to switch between
+- `cycle31_lead_persistence_v2.py` at git `187ccee` (design, four amendments and two clean reviews committed before the run). Output `cycle31_results_v2.json`, `cycle31_lead_persistence_v2.out`. SPY 1-minute bars, 1,869 days, 258,504 events (138 a day), 29 event types, trading months December 2020 - April 2026 (65 months). Nothing after 30 April 2026 was read.
+
+| Line (cents a trade at $680, 15-minute hold) | Scheme A: time x VIX x trend | Scheme B: cross-timeframe |
+|---|---|---|
+| Lead book, every event, past t at least 1.5 | **-1.57** (t -1.69, 18,202 events) | **-0.82** (t -0.88, 22,871 events) |
+| Same with market drift removed | -1.37 (t -1.41) | -0.51 (t -0.54) |
+| Random-cell control, 95th percentile | +0.86 | +1.01 |
+| Past t against next-month result, rank correlation | -0.011 (9,378 cell-months) | +0.005 (13,230) |
+| Tradeable, one position at a time | -0.55 (t -0.58, 8.3 a day) | -0.11 (t -0.12, 9.4 a day) |
+| Stacking, two different indicators agree | -2.80 (t -1.42) | -0.99 (t -0.55) |
+| Verdicts | NO PERSISTENCE; under the cost wall | NO PERSISTENCE; under the cost wall |
+
+- **Thresholds 1.0 and 2.0 agree:** A -0.83 and -1.03, B +0.07 and -0.26. The persistence curve is flat: cells with a past t above 2 made -0.78 (A) and -2.74 (B) the month after; cells with a past t under -2 made +1.23 and -0.88.
+- **Why it failed, in one fact:** each month about 65 (A) and 70 (B) cells qualified as leads. The shuffled runs, where there is nothing to find, produced 64 and 68. The number of leads the market shows is the number chance alone produces, and a past lead says nothing about the next month.
+- **The owner's own readings, as lead events:** none carries over in both schemes. Daily / 4-hour thesis with a 1-minute sign +3.3 (A) and -0.9 (B); with a 15-minute sign +14.1 (62 events) and -11.3 (73 events); 15-minute thesis with 1-minute support -14.7 and -9.9; come-back after a take profit -11.7 and -0.6; midline hold -5.0 and -2.2; two failed pushes +0.9 and -0.8.
+- **Exits:** on the lead events, a planned stop changes the result by -0.03 (A) and +0.36 (B) cents against simply holding 30 minutes, take profit by +0.34 and -0.33, both together by -0.05 and +0.08, each cell's own choice by -0.06 and +0.09. None is distinguishable from zero. Stops and take-profits neither help nor hurt here.
+- **Against what was written first:** I expected +1 to +2 cents the month after and about a one-in-three chance of persistence. The result is about -1 cent: no carry-over at all. The cost wall is 5.7 cents.
+- **Closed by the written rule:** the cell-switching form at the 1-15 minute scale; no finer cells, no other windows. May-November 2026 stays sealed and was not needed.
+- **What this does not say:** it is a statement about indicator events on market data. It does not test the owner's own discretionary entries (Antigravity's imitation board), and it does not test the day scale, where the dip-buy signal has held across 2016-2026.
+- **Next test, named now (cycle 32):** the same question at the scale where something has already held: do END-OF-DAY leads persist? End-of-day conditions (2-day RSI, band position, VIX level and change, close location in the day's range, gap, streak, day of week, month-end, expiry week) with the overnight and next-day SPY move as outcome, walk-forward over daily history from 1993, then priced as next-day calls and puts on the quotes already owned. Design to be written and committed first. Cycle 30 (the overnight call on 2016-2022) is the first piece of that scale and is pulling now.

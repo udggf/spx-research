@@ -1537,3 +1537,25 @@ Full handover written to `ag_HANDOVER_CLAUDE_2026-12-01_v2_2309AEST.md`:
 
 - **Reading, by the rule written before the run:** not closed (the rule exit and +10 min are above zero) and not "clearly above zero" either (best t 1.26 on 89 trades, and this is a best case). It earns only the forward log from 2 Dec: his real first entry of each day, priced at a fixed exit on live quotes.
 - **Clearer finding:** his later moomoo trades of the day lose under every strict exit (+5 min -1.9%, t -1.97; 449 trades). The first trade of the day carries whatever edge there is.
+
+## Step zero design (1 Dec 2026, 23:57 AEST, Claude; owner "Sure" to the review's replacement; committed to git BEFORE the first run)
+- **What:** the owner's method as ONE frozen rule set, run directly on real SPY minutes. Script `stepzero_teacher_v1.py` (train2 CPU, pure market data, no owner records). This replaces the Transformer pilot's steps 1-3: a learner trained on these labels could at best equal them.
+- **Earlier work on the day, committed first:** git `3453117` (cycle log, cycles 7-28, A1-A8, both independent reviews).
+- **Nearest earlier tests:** MB1 / MB1.1 (29 Nov: his written process as rules, 629,856 versions searched; best reversal setup +0.07% a trade in 2017-24, then -0.023% on 2025-26) and cycle A8 (1 Dec: learned two-playbook copy, +3.0 cents at 15 minutes, t 0.39).
+- **Why this differs:** one version, no search and no fitted number; it includes his clarifications 1-3, 8, 10 and 11 and teach-back notes 2, 5 and 6, which MB1 was coded without. It is still the same family: the tenth copy / method attempt.
+- **Rules (call; puts mirrored), at each 1-minute close 09:50-15:30:**
+  - 1m closes above its middle line for two bars after being below it within the last 10;
+  - a solid up candle (body at least half its range and at least the 20-bar median body);
+  - lower lows stopped;
+  - not chasing (1m and 5m band position under 0.9);
+  - not all higher frames stretched;
+  - not within 0.10% below yesterday's high or today's earlier high;
+  - and one playbook: **R** stretched reversal (at least two of 15m / 1h / 4h / D at or below -0.7 in their bands) or **T** trend pullback (daily above its rising middle line, 1h above its middle, a dip to the 5m middle line in the last 15 bars).
+- **Not coded:** the forming 4h / D candle shape (clarification 9), NEW0, gaps, the 1h candle flip, the 2-3 candle rejection plans (clarification 6).
+- **Trade:** entry one minute late, one position at a time. **Scored exit: fixed 15 minutes.** Secondary: his reversal exit, capped at 60 minutes.
+- **Score:** signed SPY move in cents at $680, day-clustered t. Control: same days, sides and trade counts at random minutes, 500 draws.
+- **Blocks:** (a) 3 Dec 2018 to 31 Jul 2024 (moomoo 1-minute history starts 20 Nov 2018, so not 2017 as the review suggested); (b) 1 Aug 2024 to 30 Apr 2026. Nothing after 30 Apr 2026 is read.
+- **Expected t, written first:** about 1,400 days; at 1-1.5 trades a day that is 1,400-2,100 trades in (a). A 15-minute SPY move has a standard deviation of about 130-150 cents at $680, so the standard error is about 3-4 cents and a true 12-cent lean gives t about 3-4.
+- **Bars:** (a) at least 12 cents with t >= 3, and (b) at least 5.7 cents. **Under 5.7 cents in (a): the Transformer pilot is closed.** Between: not a pass; no Transformer; forward paper only if (a) is above 5.7 with t >= 2.
+- **Caveats, stated now:** block (a) is not untouched (MB1 searched 2017-24). A pass would earn 20 trading days of forward paper, not the word PASS. Claude's prior, from the review: about 5% that the lean is 12 cents or more.
+- **Privacy note:** the rule file is Claude's coding of the owner's process notes. It runs on the owner's own train2 server, not on any outside service.

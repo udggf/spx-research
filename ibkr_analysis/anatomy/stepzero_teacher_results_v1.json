@@ -1,0 +1,81 @@
+{
+ "(a) 2018-12-03 .. 2024-07-31": {
+  "trades": 5022,
+  "days_in_block": 1423,
+  "trades_a_day": 3.53,
+  "x15_cents": 0.93,
+  "x15_t": 0.55,
+  "right": 0.51,
+  "without_best_5_days": -0.59,
+  "control_mean": -3.96,
+  "share_of_random_draws_at_or_above": 0.004,
+  "xr_cents": -2.05,
+  "xr_t": -1.17,
+  "xr_mean_hold_min": 16.2,
+  "by_playbook_side": {
+   "R-": [
+    1815,
+    2.71
+   ],
+   "R+": [
+    1024,
+    -0.03
+   ],
+   "T-": [
+    562,
+    7.13
+   ],
+   "T+": [
+    1621,
+    -2.59
+   ]
+  },
+  "by_year": {
+   "2018": 29.73,
+   "2019": 2.52,
+   "2020": 0.68,
+   "2021": -4.2,
+   "2022": 7.36,
+   "2023": 1.43,
+   "2024": -5.2
+  }
+ },
+ "(b) 2024-08-01 .. 2026-04-30": {
+  "trades": 1491,
+  "days_in_block": 438,
+  "trades_a_day": 3.4,
+  "x15_cents": 0.39,
+  "x15_t": 0.09,
+  "right": 0.508,
+  "without_best_5_days": -4.1,
+  "control_mean": -3.54,
+  "share_of_random_draws_at_or_above": 0.1,
+  "xr_cents": 1.53,
+  "xr_t": 0.59,
+  "xr_mean_hold_min": 16.6,
+  "by_playbook_side": {
+   "R-": [
+    482,
+    -5.6
+   ],
+   "R+": [
+    320,
+    16.93
+   ],
+   "T-": [
+    178,
+    -6.0
+   ],
+   "T+": [
+    511,
+    -2.08
+   ]
+  },
+  "by_year": {
+   "2024": 6.19,
+   "2025": 0.64,
+   "2026": -7.26
+  }
+ },
+ "verdict": "CLOSED: under the 5.7-cent cost wall in block (a)"
+}

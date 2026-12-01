@@ -1559,3 +1559,20 @@ Full handover written to `ag_HANDOVER_CLAUDE_2026-12-01_v2_2309AEST.md`:
 - **Bars:** (a) at least 12 cents with t >= 3, and (b) at least 5.7 cents. **Under 5.7 cents in (a): the Transformer pilot is closed.** Between: not a pass; no Transformer; forward paper only if (a) is above 5.7 with t >= 2.
 - **Caveats, stated now:** block (a) is not untouched (MB1 searched 2017-24). A pass would earn 20 trading days of forward paper, not the word PASS. Claude's prior, from the review: about 5% that the lean is 12 cents or more.
 - **Privacy note:** the rule file is Claude's coding of the owner's process notes. It runs on the owner's own train2 server, not on any outside service.
+
+## Step zero RESULT (1 Dec 2026, 23:58 AEST): CLOSED. His method as frozen rules makes about 1 cent a trade; the Transformer pilot is closed
+- `stepzero_teacher_v1.py` at git `b12aedc` (design committed before the run), train2, results in `stepzero_teacher_results_v1.json`. First and only run; no parameter changed.
+
+| Block | Trades (a day) | 15-min exit | t | Right | W/o best 5 days | Random-minute control | Random draws at or above it | His reversal exit |
+|---|---|---|---|---|---|---|---|---|
+| (a) Dec 2018 - Jul 2024 | 5,022 (3.5) | **+0.93 cents** | +0.55 | 51.0% | -0.59 | -3.96 | 0.4% | -2.05 (t -1.17) |
+| (b) Aug 2024 - Apr 2026 | 1,491 (3.4) | **+0.39 cents** | +0.09 | 50.8% | -4.10 | -3.54 | 10% | +1.53 (t +0.59) |
+
+- **Bars:** (a) needed 12 cents with t >= 3; it is under the 5.7-cent cost wall. **By the rule written first, the Transformer pilot is CLOSED:** a learner trained on these labels cannot beat them.
+- **By playbook and side, block (a) then (b), cents (descriptive):** reversal puts +2.7 / -5.6; reversal calls 0.0 / +16.9; pullback puts +7.1 / -6.0; pullback calls -2.6 / -2.1. No cell holds its sign across both blocks except pullback calls (negative).
+- **What it does show:**
+  - The WAIT-and-confirm part is real: against random minutes on the same days with the same sides, the rules are about 5 cents better (random draws matched them 0.4% of the time in (a), 10% in (b)).
+  - The SIDE part costs about 4 cents: the same sides at random minutes lose 3.5 to 4 cents.
+  - Net about 1 cent. This matches the owner's own record: timing skill, no direction edge at 15 minutes (decompose v3).
+- **Limits:** trade rate was 3.5 a day, above the 1-1.5 assumed in the design (so the test had more power, not less). Not coded: forming 4h / D candle shape, NEW0, gaps, 1h flip. This is the tenth copy / method attempt; the family is closed and gets no rescue variant.
+- **Next:** direction A result (pull at 800 of 1,179 requests at 23:58 AEST), then direction B. The 0DTE / 1DTE lines whose lean is larger than their cost are the dip-buy forms, measured in hundreds of cents a session, not single cents.

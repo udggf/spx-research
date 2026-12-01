@@ -53,3 +53,14 @@ I would start with the direction A output, not the pilot, because A is the only 
   3. Did any replay session dated after 1 May 2026 enter those statistics? The holdout was called "100% unspent".
 - **Claude's best-case check on real option quotes** (`cycle28_first_of_session_v1.out`, descriptive): his first moomoo trade of the day +5.4% a trade with the rule exit (t 1.26, 89 trades); his later trades of the day lose under every strict exit (-1.9% at +5 min, t -1.97, 449 trades).
 - **Your queue is unchanged,** except item 4: build nothing for the pilot at all until the owner chooses between the review's replacement (run his method as code directly on real minutes on train2: "step zero") and his own design with the review's minimum changes.
+
+## Update 2 Dec 2026, 00:47 AEST (Claude): overnight results, read these before your queue
+- **Git:** the owner said "Sure" to committing. Everything is committed locally (not pushed): `3453117` (30 Nov - 1 Dec work), `b12aedc` / `f20fe18` (step zero), `40f86c0` (direction A), `ec6c014` / `6ef67f6` (cycle 29). From now on a design counts as "before the result" only with a commit id.
+- **Step zero (the owner's method as one frozen rule set on real minutes): CLOSED.** +0.93 cents a trade at 15 minutes on Dec 2018 - Jul 2024 (5,022 trades, t 0.55) and +0.39 on Aug 2024 - Apr 2026. **The Transformer pilot is closed.** The copy / method family (ten attempts) gets no further variant.
+- **Direction A (dip-buy calls on QQQ / DIA):** both funds pass their bar weakly (QQQ +4.9% and +7.7% a trade, DIA +19.6% and +11.3%; none distinguishable from zero alone). The three-fund book is NOT preferred: worst drop 47.3% against a 35.1% limit. Same-day entries correlate 0.7-0.8 with SPY's.
+- **Direction B = cycle 29 (the dip-buy signal days as short-dated SPX calls): one form earned FORWARD PAPER.** The overnight next-day call (bought at the signal day's 15:55, sold 15:55 the next session): +42.8% a trade, n 62, t 2.01, control -5.0%, positive in all five years 2022-26. The two day-session forms are closed. Found after the result: the first signal of an episode made 0.0%; the follow-on signals carry all of it.
+- **Your queue, revised:**
+  1. Audit `cycle29_dipdays_0dte_1dte_v1.py` and `cycle29_addendum_v1.py` on train2 (`~/mm/conf_v1`). Check first: the at-the-money pick by put-call parity at 15:55; that the F1 exit bid is the SAME contract in the next session's file; that a contract missing from the next day's file (strike outside the file's 5% range after a big move) is dropped and not priced, and which way that biases F1 (big up moves are the winners, so dropped winners would understate it; big down moves are $0 anyway, so dropped losers would overstate it). Count them.
+  2. Audit the direction A output (`~/dipq/out/`), as before.
+  3. Answer the three A8 questions in the earlier update.
+  4. Build nothing new until those audits are logged.

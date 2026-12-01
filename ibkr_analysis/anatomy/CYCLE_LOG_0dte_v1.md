@@ -1617,3 +1617,27 @@ Full handover written to `ag_HANDOVER_CLAUDE_2026-12-01_v2_2309AEST.md`:
 - **Expected t, written first:** about 55-65 signal sessions. A short-dated at-the-money call's return has a standard deviation of roughly 100-150% of premium, so the standard error is about 15-20 points. A true +40% a trade gives t about 2 to 2.7; a true +20% gives t about 1.
 - **Reading rule (a measurement):** a form earns forward paper only if its signal-day mean is > 0 with t >= 2 AND signal minus control has Welch t >= 2. Otherwise the form is closed. No rescue variants: three forms are the whole family.
 - **Caveats, stated now:** signal days cluster in sell-offs, so they are not independent and the plain t is generous. The v2.0 signal rule was built on data that includes these years (the rule is frozen; the option forms are new).
+
+## Cycle 29 RESULT = direction B (2 Dec 2026, 00:46 AEST, Claude): the overnight next-day call after a dip-buy signal earns FORWARD PAPER; the two day-session forms are closed
+- `cycle29_dipdays_0dte_1dte_v1.py` at git `6ef67f6` (design `ec6c014` before the first run; one fix before any number: keep SPXW only, because duplicate SPX / SPXW strikes crashed the first run). train2; `cycle29_results_v1.json`. 1,148 sessions, 2 May 2022 - 25 Nov 2026; 63 signal sessions (A 17, B 13, C 33), 13.6 a year.
+
+| Form | n | Mean a trade | t | Wins | Median | W/o best 3 | Control (other days) | Signal minus control, t | Verdict by the written rule |
+|---|---|---|---|---|---|---|---|---|---|
+| **F1 overnight next-day call** (bought at the signal day's 15:55, sold 15:55 the next session) | 62 | **+42.8%** | **2.01** | 48% | -29.4% | +22.3% | -5.0% (n 1,067) | **2.21** | **FORWARD PAPER** |
+| F2 same-day call (09:36 to 15:55 the next session) | 62 | +30.9% | 1.25 | 39% | -79.5% | +1.4% | -4.0% | 1.40 | closed |
+| F3 next-day call, day session only | 62 | +19.0% | 1.43 | 42% | -13.9% | +2.7% | -4.4% | 1.73 | closed |
+
+- **F1 by year:** 2022 +2.5% (9), 2023 +84.7% (11), 2024 +30.4% (13), 2025 +30.1% (16), 2026 +63.5% (13): positive in all five. **By trigger:** A +54.2% (16), B +40.5% (13), C +38.3% (33). Leaving any one year out: +33.8% to +49.7%.
+- **This is NOT a pass, and the caveats are large:**
+  - It clears the bar by a hair (t 2.01 against 2), and three forms were tried, so one clearing by luck is more likely than 5%.
+  - The payoff is very skewed: a quarter of trades lose 100%, the median trade loses 29%, the worst run was 5 losses in a row, and **78% of the total gain came from the best 5 trades.**
+  - The signal rule was built on data that includes these years.
+- **Addendum, written after the result (`cycle29_addendum_v1.py`, descriptive):**
+  - Treating signal days within 5 sessions as one episode (38 episodes): t 2.59; 66% of episodes positive.
+  - **The first signal of an episode made 0.0% (n 38). All of the gain came from the 24 follow-on signals inside a sell-off** (about +110% each). This was found after the result: a hypothesis for the forward record, not a rule.
+  - Per SPX contract: median premium $2,435, mean +$1,644 a signal. At $5,000 that is too large for one SPX contract; the practical form is XSP or SPY options (about $240 a contract).
+- **Scoreboard:** 13.6 trades a year at +43% of premium with a per-trade swing of about 168 points: q about 0.25, N x q2 about 0.9 a year. Beside dip-buy v2.0 (0.6-1.0) this is the first 0DTE / 1DTE-type leg of comparable size. Ten times a year needs about 4.6 in total.
+- **Next (no money, no new data cost):**
+  1. Antigravity audits the script and the result.
+  2. Forward paper: at every v2.0 signal close, record the next-expiry at-the-money call (SPX and SPY) at 15:55 and its 15:55 bid the next session, split into first-of-episode and follow-on signals.
+  3. One older-data check, if the SPY chain exists before May 2022: the same F1 on 2016-2021 SPY options (Mon / Wed / Fri expiries), as the only out-of-period test available.

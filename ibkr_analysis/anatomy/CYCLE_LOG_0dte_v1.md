@@ -1704,3 +1704,14 @@ Script: `ag_audit_dipcalls_and_c29_v1.py` (ran on `train2`, `nice -n 10`, zero s
 - **Live test, does not count:** the 20 Nov 2026 signal (fear dip, bought after the close, sold 15:55 on 23 Nov): SPY call +226%, SPX call +221%. Cost US$0.00015. This row was recorded with the outcome already known; only signal days from 2 Dec count.
 - One change after the test, to the requested strike range only (SPY within $6, SPX within 60 points): on 20 Nov the at-the-money strike after the close sat at the edge of the $3 range. The rule itself (at-the-money by put-call parity) is unchanged.
 - The cycle 30 pull is queued on train2 (`~/mm/conf_v1/c30/after_cost.sh`): it starts when the free cost step ends and buys nothing above the costed total + 2%, or above US$0.50.
+
+## Cycle 30: independent code review and fixes BEFORE any quote was bought or scored (2 Dec 2026, 08:33 AEST, Claude)
+A fresh reviewer read `cycle30_f1_older_spy_v1.py` against the design while the free listing step ran. **Verdict: fix before the result step.** All five faults are fixed in the script before the cost step, the pull and the result step ran; the reading rule is unchanged.
+1. **13:00 closes were not detected.** One-minute rows can be carried forward after the close, so the "no data at 15:54" test could miss an early close and read a frozen quote. Fix: the 12 early-close days of 2016-2021 are named in the script and always priced at 13:01 / 12:55. About 24 trades touched, two of them signal trades (21 and 24 Dec 2018).
+2. **The request window ended one minute short** (the end is exclusive). Fix: end at 16:05.
+3. **An exit with no quote row scored -100% even when the whole day had no data.** Fix: if no call of that expiry has an exit row that day, the trade is dropped and counted (`exit_day_has_no_quotes`); if other calls have rows and this one has none, it stays $0 as designed and its date is listed.
+4. **An expiry on a closed day** (5 Dec 2018) would have scored -100%. Fix: skipped and counted.
+5. **Verdicts used rounded figures.** Fix: unrounded figures decide.
+- Also added: strike, entry bid and exit bid are saved per trade, so quote quality after the close can be checked.
+- Reviewer's note on the pooled line: it joins cycle 30's 16:01 entry with cycle 29's 15:55 entry and ignores episode clustering. It stays as designed and will be read with that caveat.
+- Smoke test on made-up random quotes (no real data): the result step runs end to end.

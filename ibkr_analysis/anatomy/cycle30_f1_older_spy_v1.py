@@ -19,6 +19,8 @@ HOME = os.path.expanduser("~"); HERE = os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(HOME, "mm", "gex"))
 DATASET, SCHEMA, NY = "OPRA.PILLAR", "cbbo-1m", "America/New_York"
 T0, T1 = "2016-01-04", "2022-04-28"; MAX_USD = 0.50; COMM = 0.014
+# review fix 1 (before any result): 13:00 closes are named, because one-minute rows can be carried forward after the close
+EARLY = {"2016-11-25", "2017-07-03", "2017-11-24", "2018-07-03", "2018-11-23", "2018-12-24", "2019-07-03", "2019-11-29", "2019-12-24", "2020-11-27", "2020-12-24", "2021-11-26"}
 F2LEDGER = os.path.join(HOME, "mm", "gex", "friend2_spend.json")
 J = lambda n: os.path.join(HERE, n)                                             # noqa: E731
 
@@ -67,7 +69,7 @@ def requests():
 
 def window(day, early):
     h = 12 if early else 15
-    return (pd.Timestamp(f"{day} {h}:54", tz=NY).tz_convert("UTC").isoformat(), pd.Timestamp(f"{day} {h + 1}:03", tz=NY).tz_convert("UTC").isoformat())
+    return (pd.Timestamp(f"{day} {h}:54", tz=NY).tz_convert("UTC").isoformat(), pd.Timestamp(f"{day} {h + 1}:05", tz=NY).tz_convert("UTC").isoformat())
 
 
 def cost():
@@ -76,8 +78,8 @@ def cost():
         if dd in C: continue
         kw = dict(dataset=DATASET, symbols=syms, schema=SCHEMA, stype_in="raw_symbol")
         try:
-            s, e = window(dd, False); c = float(cl.metadata.get_cost(start=s, end=e, **kw))
-            if c == 0: s, e = window(dd, True); c = float(cl.metadata.get_cost(start=s, end=e, **kw))
+            s, e = window(dd, dd in EARLY); c = float(cl.metadata.get_cost(start=s, end=e, **kw))
+            if c == 0 and dd not in EARLY: s, e = window(dd, True); c = float(cl.metadata.get_cost(start=s, end=e, **kw))
             C[dd] = c
         except Exception as exc:
             miss[dd] = f"{type(exc).__name__}: {str(exc)[:160]}"; print("NOT PRICED", dd, miss[dd], flush=True)
@@ -104,7 +106,7 @@ def pull(approved):
         if os.path.exists(fn): continue
         try:
             df = None
-            for early in (False, True):
+            for early in ((True,) if dd in EARLY else (False, True)):
                 s, e = window(dd, early); kw = dict(dataset=DATASET, symbols=syms, schema=SCHEMA, stype_in="raw_symbol", start=s, end=e)
                 c = float(cl.metadata.get_cost(**kw))
                 if c == 0 and not early: continue
@@ -132,16 +134,16 @@ def load(day):
     t = pd.to_datetime(q.ts_recv, utc=True).dt.tz_convert(NY); s = q.symbol.astype(str)
     q = pd.DataFrame(dict(exp=s.str[6:12], cp=s.str[12], K=s.str[13:21].astype(int) / 1000, qm=(t.dt.hour * 60 + t.dt.minute).astype(int),
                           bid=q.bid_px_00.astype(float), ask=q.ask_px_00.astype(float))).drop_duplicates(["exp", "cp", "K", "qm"])
-    return q, (-180 if q.qm.max() < 900 else 0)                                   # a 13:00 close: every stamp three hours earlier
+    return q, (-180 if day in EARLY or q.qm.max() < 900 else 0)                                   # a 13:00 close: every stamp three hours earlier
 
 
 def atm(q, exp, minute):
-    """(strike, call ask) by put-call parity at the first of minute .. minute + 2 that has a valid pair, or None"""
+    """(strike, call ask, call bid) by put-call parity at the first of minute .. minute + 2 that has a valid pair, or None"""
     for m in (minute, minute + 1, minute + 2):
         g = q[(q.exp == exp) & (q.qm == m) & (q.ask > 0) & (q.bid >= 0) & (q.bid <= q.ask)]
         c = g[g.cp == "C"].set_index("K"); p = g[g.cp == "P"].set_index("K"); ks = c.index.intersection(p.index)
         if len(ks):
-            K = ((c.bid + c.ask).reindex(ks) / 2 - (p.bid + p.ask).reindex(ks) / 2).abs().idxmin(); return float(K), float(c.ask[K])
+            K = ((c.bid + c.ask).reindex(ks) / 2 - (p.bid + p.ask).reindex(ks) / 2).abs().idxmin(); return float(K), float(c.ask[K]), float(c.bid[K])
     return None
 
 
@@ -155,10 +157,12 @@ def welch(a, b):
 
 
 def score():
-    P = json.load(open(J("plan.json"))); SG = signal_days(); rows = []; drop = dict(no_expiry=0, no_file=0, no_entry=0)
+    P = json.load(open(J("plan.json"))); SG = signal_days(); rows = []; drop = dict(no_expiry=0, expiry_before_next_session=0, no_file=0, no_entry=0, exit_day_has_no_quotes=0)
     for i, (d, v) in enumerate(sorted(P.items())):
         r = dict(date=d, x=v["x"], tg=SG.get(d), i=i)
         if not v["exp"]: drop["no_expiry"] += 1; rows.append(r); continue
+        if "20" + v["exp"][:2] + "-" + v["exp"][2:4] + "-" + v["exp"][4:] < v["x"]:                # review fix 4: the expiry fell on a closed day
+            drop["expiry_before_next_session"] += 1; rows.append(r); continue
         a = load(d); b = load(v["x"])
         if a is None or b is None: drop["no_file"] += 1; rows.append(r); continue
         (qd, od), (qx, ox) = a, b; r["next_day"] = ("20" + v["exp"][:2] + "-" + v["exp"][2:4] + "-" + v["exp"][4:]) == v["x"]
@@ -167,9 +171,12 @@ def score():
             if e is None:
                 if nm == "r1601": drop["no_entry"] += 1
                 continue
-            g = qx[(qx.exp == v["exp"]) & (qx.cp == "C") & (qx.K == e[0]) & (qx.qm >= 955 + ox) & (qx.qm <= 958 + ox)].sort_values("qm")
+            w = qx[(qx.exp == v["exp"]) & (qx.cp == "C") & (qx.qm >= 955 + ox) & (qx.qm <= 958 + ox)]
+            if not len(w):                                                         # review fix 3: no call of this expiry has an exit row = a data gap, dropped and counted
+                drop["exit_day_has_no_quotes"] += nm == "r1601"; continue
+            g = w[w.K == e[0]].sort_values("qm")                                  # other calls have rows but this one has none: $0 as designed, listed below
             bid = float(g.bid.iloc[0]) if len(g) else np.nan; bid = bid if np.isfinite(bid) and bid > 0 else 0.0
-            r[nm] = (bid - e[1] - COMM) / e[1] * 100; r[nm + "_prem"] = e[1]; r[nm + "_exit_row"] = bool(len(g))
+            r[nm] = (bid - e[1] - COMM) / e[1] * 100; r[nm + "_prem"] = e[1]; r[nm + "_exit_row"] = bool(len(g)); r[nm + "_K"] = e[0]; r[nm + "_entry_bid"] = e[2]; r[nm + "_exit_bid"] = bid
         rows.append(r)
     R = pd.DataFrame(rows).set_index("date"); R.to_csv(J("cycle30_sessions_v1.csv")); res = dict(drops=drop, sessions=int(len(R)), signal_days=int(R.tg.notna().sum()))
     sig = R[R.tg.notna()].copy(); sig["first"] = sig.i.diff().fillna(99) > 5      # a new episode: more than 5 sessions since the last signal (as cycle 29's addendum)
@@ -179,7 +186,8 @@ def score():
         a, b = f(sig), f(R[R.tg.isna()]); fi = sig["first"].reindex(a.index)
         res[lab] = dict(signal_n=int(len(a)), signal_mean_pct=round(float(a.mean()), 1), signal_t=round(tstat(a), 2), win=round(float((a > 0).mean()), 2),
                         median_pct=round(float(a.median()), 1), without_best_3=round(float(a.sort_values().iloc[:-3].mean()), 1), median_premium=round(float(sig[col + "_prem"].reindex(a.index).median()), 2),
-                        exits_with_no_row=int((~sig[col + "_exit_row"].reindex(a.index).astype(bool)).sum()),
+                        exits_with_no_row=[x for x in a.index if not bool(sig.loc[x, col + "_exit_row"])],
+                        raw=[float(a.mean()), welch(a, b), welch(a[~fi], a[fi])],
                         control_n=int(len(b)), control_mean_pct=round(float(b.mean()), 1), signal_minus_control_welch_t=round(welch(a, b), 2),
                         first_of_episode=[int(fi.sum()), round(float(a[fi].mean()), 1)], follow_on=[int((~fi).sum()), round(float(a[~fi].mean()), 1)],
                         follow_on_minus_first_welch_t=round(welch(a[~fi], a[fi]), 2),
@@ -187,9 +195,9 @@ def score():
                         by_trigger={k: [int(len(g)), round(float(g.mean()), 1)] for k, g in a.groupby(sig.tg.reindex(a.index))})
         print(lab); [print("   ", k, x) for k, x in res[lab].items()]
     p1 = res["P1 next-day expiry, 16:01 entry (PRIMARY)"]; p2 = res["P2 all expiries, 16:01 entry"]
-    res["verdict_H1"] = ("SUPPORTS" if p1["signal_mean_pct"] > 0 and p1["signal_minus_control_welch_t"] >= 1 and p2["signal_mean_pct"] > 0
-                         else "CONTRADICTS" if p1["signal_mean_pct"] <= 0 or p1["signal_minus_control_welch_t"] <= 0 else "UNCLEAR")
-    res["verdict_H2_split"] = "SUPPORTED" if p2["follow_on_minus_first_welch_t"] >= 1 else "NOT SUPPORTED"
+    res["verdict_H1"] = ("SUPPORTS" if p1["raw"][0] > 0 and p1["raw"][1] >= 1 and p2["raw"][0] > 0                 # review fix 5: unrounded figures decide
+                         else "CONTRADICTS" if p1["raw"][0] <= 0 or p1["raw"][1] <= 0 else "UNCLEAR")
+    res["verdict_H2_split"] = "SUPPORTED" if p2["raw"][2] >= 1 else "NOT SUPPORTED"
     c29 = os.path.join(HOME, "mm", "conf_v1", "cycle29_sessions_v1.csv")
     if os.path.exists(c29):
         o = pd.read_csv(c29); o = o[o.tg.notna()].f1.dropna(); a = sig[sig.next_day == True].r1601.dropna(); al = np.concatenate([a.values, o.values])   # noqa: E712

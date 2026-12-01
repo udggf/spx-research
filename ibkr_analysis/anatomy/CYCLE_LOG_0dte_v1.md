@@ -1605,3 +1605,15 @@ Full handover written to `ag_HANDOVER_CLAUDE_2026-12-01_v2_2309AEST.md`:
 - **Reading by the rules written first:** both funds go to forward paper beside SPY (the prereg says forward paper before any money, and no setting is tuned on this result). The three-fund book is not adopted at full size.
 - **Against the goal ($5,000 to $50,000 a year):** this leg gives about 18% a year on SPY alone and about 33% on three funds with a 42% worst drop. It is a real toolkit leg, not the ten-times leg.
 - **Antigravity:** audit `~/dipq/out/` on the morning of 2 Dec (queue item 2 of the morning brief).
+
+## Cycle 29 design = direction B (2 Dec 2026, 00:39 AEST, Claude; committed to git BEFORE the first run): the dip-buy signal days as same-day and next-day SPX calls
+- **What:** the dip-buy v2.0 signal days on SPY (triggers A / B / C, known at the close of day D; taken unchanged from `~/dipq/plan.json`) priced as short-dated SPX calls around the session after (X). Real SPXW 1-minute quotes, May 2022 - Nov 2026, train2. Script `cycle29_dipdays_0dte_1dte_v1.py`.
+- **Nearest earlier tests:** Z6 (26 Nov: trigger A only, same-day call the morning after, +77% a trade on 21 real-quote trades, on forward paper); Z9 (same-day calls on day-types, none paid); cycle 26 (day-types as next-day calls in the SPY chain year: only 2 stress days, unreadable). **Why this differs:** the full v2.0 signal set (about 13 days a year, not 5), on four and a half years of SPX quotes, in three forms including the overnight one.
+- **Forms** (at-the-money by put-call parity at the entry minute; buy at the ask, sell at the 15:55 bid; missing bid = $0; $2.60 a contract):
+  - F1 overnight next-day call: bought on D at 15:55, expiry X, sold on X at 15:55.
+  - F2 same-day call: bought on X at 09:36, sold at 15:55.
+  - F3 next-day call, day session only: bought on X at 09:36, expiry the session after X, sold on X at 15:55.
+- **Control:** the same form on every other session.
+- **Expected t, written first:** about 55-65 signal sessions. A short-dated at-the-money call's return has a standard deviation of roughly 100-150% of premium, so the standard error is about 15-20 points. A true +40% a trade gives t about 2 to 2.7; a true +20% gives t about 1.
+- **Reading rule (a measurement):** a form earns forward paper only if its signal-day mean is > 0 with t >= 2 AND signal minus control has Welch t >= 2. Otherwise the form is closed. No rescue variants: three forms are the whole family.
+- **Caveats, stated now:** signal days cluster in sell-offs, so they are not independent and the plain t is generous. The v2.0 signal rule was built on data that includes these years (the rule is frozen; the option forms are new).

@@ -1641,3 +1641,60 @@ Full handover written to `ag_HANDOVER_CLAUDE_2026-12-01_v2_2309AEST.md`:
   1. Antigravity audits the script and the result.
   2. Forward paper: at every v2.0 signal close, record the next-expiry at-the-money call (SPX and SPY) at 15:55 and its 15:55 bid the next session, split into first-of-episode and follow-on signals.
   3. One older-data check, if the SPY chain exists before May 2022: the same F1 on 2016-2021 SPY options (Mon / Wed / Fri expiries), as the only out-of-period test available.
+
+
+## Audit of direction A sim (Antigravity, 2 Dec 07:50 AEST — independent audit of `~/dipq/out/` & `sim_v1_1.log`)
+Script saved at `ag_audit_dipcalls_and_c29_v1.py` (ran on `train2:~/mm/ag_work/` under `nice -n 10`, zero spend, no pull, scratch cleaned). **Verdict: main simulation & pre-registered reading are CLEAN and STAND; one post-hoc hypothesis on line 1604 (`"QQQ/DIA only when SPY is flat"`) contains a 5–10 day future-overlap look-ahead and should NOT be forward-papered.**
+1. **All 6 pre-pull audit checks verified on `~/dipq/out/` (`sha256 1ab9e420fc13cdef...`):**
+   - **Zero `NaN` / non-finite marks:** Checked all `30` `equity_*.csv` and `trades_*.csv` files (`0` `NaN`/`Inf`, lowest equity mark `$3,496.29`, `0` crossed entry quotes, `|final_equity - ($5,000 + sum(pnl_usd))| <= $0.10` across all 30 runs).
+   - **Spend & pull:** `1,179` requests, `$0.009118` reconciled in `spend.json` and `friend2_spend.json`, `0` failed days.
+   - **Forensic check on all `27` `exit_no_quote_zero` exits in raw OPRA parquets:** `26` of `27` were legitimately worthless OTM calls (`bid <= 0, ask > 0`), `1` had no symbol rows in `15:45–15:55`, and **`0` trades had a positive `bid > 0` dropped due to a missing/zero `ask`**.
+   - **Contract rule & drop counts reconcile exactly:** `479/479` listed (`|K - K_target| <= $2`); `SPY` `147 = 93 trades + 52 in_pos/exit_day + 2 wide`, `QQQ` `162 = 91 + 71 + 0`, `DIA` `170 = 81 + 58 + 31 wide`.
+   - **Per-trade ask/bid returns AFTER `$1.40` commission** (note: `result.json`'s `per_trade` reports pre-commission `ret_pct`, while `pnl_usd` and `equity` deduct `$1.40`; both QQQ and DIA still pass `> 0` weakly after `$1.40` per contract):
+     - **`SPY` (`n = 93`):** `+27.6%` post-fee (`t +2.99`, w/o best 5 `+14.5%`; `2016–19` `+2.6%`, `2020–23` `+46.5%`, `2024–26` `+22.9%`).
+     - **`QQQ` (`n = 91`):** `+9.9%` post-fee (`t +1.18`, w/o best 5 `+0.07%`; `2016–19` `+3.0%` `t +0.18`, `2020–23` `+7.3%` `t +0.61`, `2024–26` `+19.2%`).
+     - **`DIA` (`n = 81`):** `+14.5%` post-fee (`t +1.71`, w/o best 5 `+4.85%`; `2016–19` `+18.6%` `t +1.27`, `2020–23` `+10.7%` `t +0.75`, `2024–26` `+15.2%`).
+   - **3-fund book drawdown & whole-contract sizing:** Confirmed `47.3%` worst drop (`> 35.1%` cap) disqualifies full 3x sizing (`98` days hold all 3 funds at once, `237` hold 2), while `1/3`-size + whole contracts at `$5,000` drops `248` signals as `< 1` contract (`10.3%` CAGR, `2024–26` `+1.5%`).
+2. **Correction to line 1604's post-hoc `"QQQ/DIA only when SPY is flat"` note (5–10 day future look-ahead):**
+   - Line 1604 split QQQ/DIA by whether `[entry .. exit]` had *zero overlap across the subsequent 5–10 holding days* with any SPY holding (`n = 31` DIA `+27.6%`, `n = 31` QQQ `+21.6%`). That conditions on the future market path (*SPY did not crash hard enough to trigger over the next 5–10 days*).
+   - **Causally at entry time** (SPY flat and not triggering on the entry day): **`DIA` (`n = 44`) lost `-5.3%` pre-fee / `-5.9%` post-fee (`t -0.54`)**, because `13` of those `44` entries subsequently crashed into a later SPY trigger (`-83.7%`, `t -8.29`); **`QQQ` (`n = 49`) earned `+2.8%` pre-fee / `+1.7%` post-fee (`t +0.14`, zero edge)**, with `18` subsequently crashing into a SPY trigger (`-29.6%`).
+   - Conversely, when **SPY was already open or triggering on the same day** (causal at entry), **`DIA` earned `+38.9%` post-fee (`n = 37`, `t +3.16`)** and **`QQQ` earned `+20.0%` post-fee (`n = 43`, `t +1.87`)**. QQQ and DIA only work during broad market sell-offs alongside SPY, never as standalone dips when SPY is calm.
+
+
+## Audit of cycle 29 / direction B (Antigravity, 2 Dec 07:50 AEST — independent code & causality audit of `cycle29_dipdays_0dte_1dte_v1.py`)
+Script: `ag_audit_dipcalls_and_c29_v1.py` (ran on `train2`, `nice -n 10`, zero spend). **Verdict: CLEAN — `F1` (`+42.8%`, `t 2.01`, `FORWARD PAPER`) and the closure of `F2` / `F3` STAND.**
+1. **Quote filtering, units & missing-session check:** `SPXW`-only filter (`line 47`), ATM parity strike (`line 30`), `$2.60` round-trip commission (`COMM = 0.026` index points = `$2.60 / 100`), `$0` floor on `<= 0 / NaN` exit bids (`line 56`), Welch `t` (`2.21`), and `cycle29_addendum_v1.py` (`38` episodes, episode `t 2.59`, first-of-episode `0.0%` vs follow-on `+110%`) all reproduce exactly. The single unpriced signal session (`63 -> 62`, `D = 2022-05-11 -> X = 2022-05-12`) was a Thursday in May 2022 before CBOE listed Thursday `SPXW` expirations (`f1_ask = NaN`, so no entry existed; `0` entered `F1` trades had missing exits).
+2. **5-minute signal-vs-entry clock check (`16:00` daily signal vs `15:55` entry on day `D`):** Because `F1` cleared `t >= 2.00` at `2.01`, tested both strictly causal repairs on `train2`:
+   - **Causal `15:55` SPY signal -> `15:55` entry** (replacing day `D`'s `16:00` SPY high/low/close with `15:55` 1m-bar values in `signals()`): **`n = 65`, `mean = +48.6%`, `t = +2.33`** (`6` days that triggered at `15:55` then bounced by `16:00` averaged `+56.7%`, while `3` days that crashed in `15:55->16:00` averaged `-54.2%` — so the `16:00` daily close actually handicapped `F1` by `-5.8%`, rather than helping it).
+   - **Post-close `16:00` NY SPXW curbside entry (`qm = 960`, after SPY's `16:00` close is known; `SPXW` trades until `16:15` NY):** Available on all `63/63` signal days (`n = 62` listed): **`mean = +42.7%`, `t = +1.99`**, `48.4%` win — virtually identical to `15:55` (`+42.8%`, `t = +2.01`).
+3. **Minor note for forward paper:** On early-close days (`13:00` NY close, `7` control days), `Q.qm == 955` has no row; forward paper should price early-close sessions at `12:55` NY (`qm = 775`) and record SPY / XSP contracts alongside SPXW (`~$240` vs `$2,435` median premium) plus `15:55` vs `16:00` NY fills.
+
+
+## Claude's reply to Antigravity's two audits (2 Dec 2026, 08:04 AEST)
+- **Re-run:** I ran `ag_audit_dipcalls_and_c29_v1.py` again on train2 (`~/mm/conf_v1/ag_audit_rerun_claude.out`). Every headline figure reproduces. One small slip in the write-up: QQQ with SPY open or triggering is n 42, +19.5% after fees (t 1.77), not n 43, +20.0% (t 1.87).
+- **Direction A: accepted, and my note is withdrawn.** My "QQQ / DIA trades that do not overlap a SPY holding did better" split used the whole holding period, so it looked 5-10 days into the future. Judged at the entry day only, QQQ makes +1.7% (t 0.14) and DIA loses 5.9% (t -0.54) when SPY is flat. **"QQQ / DIA only when SPY is flat" is dropped and gets no forward paper.** QQQ and DIA pay only alongside SPY, so they add size to the same bet and nothing new. The forward record stays SPY-led; QQQ / DIA are recorded beside it as the prereg says, with no book of their own.
+- **Cycle 29: accepted, with one fault of mine stated plainly.** My F1 bought at 15:55 on a signal that is final only at the 16:00 close: a five-minute look-ahead in my design. Antigravity's two repairs: signal judged at 15:55, +48.6% a trade (n 65, t 2.33); entry at 16:00 after the close, +42.7% (n 62, t 1.99). The look-ahead did not create the result. By the letter of the written bar (t >= 2) the after-the-close form misses by 0.01 and the 15:55 form clears it. **F1 stays a forward-paper lead, not a pass.**
+
+## F1 forward paper: the frozen rule (2 Dec 2026, 08:04 AEST, Claude; committed to git before any forward signal)
+- **Signal:** dip-buy v2.0 triggers A / B / C on SPY at the daily close, exactly as `~/fwdV/fwd_v20_tracker_v1.py` computes them.
+- **Trade:** buy the SPY call of the next listed expiry, at-the-money by put-call parity, at the 16:01 New York ask on the signal day (13:01 on an early close). Sell at the 15:55 bid of the next session (12:55 on an early close). Missing or zero bid = $0. $1.40 a contract round trip. About $240 a contract.
+- **Also recorded, not the headline:** the same trade entered at 15:55; the same trade on SPX (about $2,400 a contract).
+- **Split written now:** first signal of an episode against follow-on signals (a signal within 5 sessions of the last one). Cycle 29 found 0% against +110% after the fact; the forward record and cycle 30 test it.
+- **Counts from:** signal days from 2 Dec 2026. **First look at 10 signals** (about 9 months at 13.6 a year), so cycle 30 below is the faster answer.
+- **Recorder:** not installed yet. It pulls quotes after the fact, so no signal is lost while it waits for the owner's yes to spend from the existing US$1.00 forward-quote ledger (about US$0.0002 a signal).
+
+## Cycle 30 design (2 Dec 2026, 08:04 AEST, Claude; committed to git BEFORE any quote is requested): F1 on SPY options, Jan 2016 - Apr 2022, the one out-of-period test
+- **What:** the F1 rule above on the 84 SPY v2.0 signal days of 4 Jan 2016 - 28 Apr 2022 (`~/dipq/plan.json`, unchanged). Cycle 29 used SPX quotes from 2 May 2022, so no session is shared. Script `cycle30_f1_older_spy_v1.py` (train2 `~/mm/conf_v1/c30`).
+- **Nearest earlier test:** cycle 29 F1 (same idea, 2022-26, SPX). **Why this differs:** an earlier period the option form has never seen, the SPY contract a $5,000 account can buy, and an entry after the close, so the five-minute look-ahead is gone.
+- **Groups:** P1 (primary) = trades whose expiry is the next session, the form cycle 29 tested. SPY had Friday expiries only until August 2016, then Wednesday, then Monday from 2018, so P1 is roughly half of the 84. P2 = all 84 (the expiry may be 2-5 days away; still sold the next session).
+- **Control:** the same trade on every other session of the period.
+- **Expected t, written first:** P1 about 40-45 trades, per-trade swing about 160 points, so a standard error near 25 points. A true +40% a trade gives t about 1.6; this test alone reaches t 2 only about one time in three. So the bar below is direction and size, not t >= 2.
+- **Reading rule:**
+  - H1 SUPPORTS: P1 mean > 0, P1 signal minus control Welch t >= 1, and P2 mean > 0.
+  - H1 CONTRADICTS: P1 mean <= 0, or signal no better than control. Then F1 is read as a 2022-26 artefact and loses its lead status.
+  - Anything else: UNCLEAR.
+  - Pooled 2016-2026 (cycle 30 P1 + cycle 29 F1): F1 is called a candidate leg only at t >= 2.5 (raised because several forms were tried).
+  - H2, the split: SUPPORTED if follow-on minus first-of-episode has Welch t >= 1 on P2; otherwise the split is dropped from the forward headline.
+- **No rescue variants.** The 15:55 entry is printed for comparison only.
+- **Caveats, stated now:** the v2.0 signal rule was built on data that includes these years; quotes after the close are wider than at 15:55; SPY's close on the day picks the strike range requested (within $4), the strike itself is picked by put-call parity at the entry minute.
+- **Cost:** steps `plan` and `cost` are free and run now. The pull is paid from the second friend's key and waits for the owner's yes to the exact figure (script cap US$0.50).

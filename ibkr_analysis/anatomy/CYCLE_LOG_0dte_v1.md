@@ -1762,3 +1762,16 @@ Design committed before first run (`baeffee`). Scripts & saved outputs: `ag_a9_c
   - No persistence: the cell-switching form is closed; no finer cells, no other windows.
 - **Sealed:** nothing after 30 April 2026 is read. May-November 2026 stays for one final check of whatever survives.
 - **Pipeline check:** the script has a mode that shuffles outcomes across all bars; every figure must then be near zero.
+
+## Cycle 31 amendment 1 (08:46 AEST, 2 Dec 2026, Claude; BEFORE the first real run; only shuffled-outcome checks have run): the owner's own readings added as events
+- **Owner, in his words (2 Dec):** Bollinger band reversals with the must-have rules; "do they hold the midline or are they losing it and going down after several attempts to push higher"; "if 1m is keeping going is 5m overstretched? Same for 15m"; "if I think 15m will reverse I may also enter but does 1m support it? If not then wait"; on daily or 4-hourly "if it's oversold I come with an initial thesis and see if sign of reversal show up on minute charts, 15m or hourly; if it does I enter, if not I wait".
+- **Six events added** (call version; the put version is the exact mirror), making 23 events and 1,104 cells. Higher frames use the forming candle (current price as its close), as in step zero:
+  1. `mid_hold`: the last 5 one-minute closes were above the middle line, this bar dips to the line and closes back above it as an up candle.
+  2. `mid_fail2`: two attempts lower failed (the low of bars t-20..t-11 and the low of bars t-10..t-1 are within 0.03% of each other), then the close crosses above the middle line. Mirror: several pushes higher fail, then the middle line is lost.
+  3. `stretch_no_turn`: 5m at or below its lower band and 15m at or below -0.8, while 1m is still under its middle line. This is his "wait" case: it measures what entering before the 1-minute turn is worth.
+  4. `thesis15_1m`: 15m was at or below -0.9 of its band within the last 15 minutes, and 1m supports it (two closes above the middle line after a close below, on a solid up candle).
+  5. `thesisD_15m`: daily or 4-hour at or below -0.7 of its band (the thesis), and a 15-minute sign: a close back inside the lower band, or a bullish engulfing bar.
+  6. `thesisD_1m`: the same daily / 4-hour thesis with the 1-minute sign (middle-line reclaim).
+- **Nearest earlier test:** step zero ran all of his rules fused into one rule set (+0.9 cents a trade). **Why this differs:** each reading stands alone, and the walk-forward finds the conditions where it leads; nothing requires all gates at once.
+- **Not coded, said plainly:** candle-shape judgement on the forming 4-hour / daily candle, the hourly sign (15m and 1m signs only), NEW0.
+- **Unchanged:** the walk-forward, the thresholds, the reading rule, the sealed months. The code change is made together with the reviewer's fixes, and committed before the real run.

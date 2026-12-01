@@ -1698,3 +1698,9 @@ Script: `ag_audit_dipcalls_and_c29_v1.py` (ran on `train2`, `nice -n 10`, zero s
 - **No rescue variants.** The 15:55 entry is printed for comparison only.
 - **Caveats, stated now:** the v2.0 signal rule was built on data that includes these years; quotes after the close are wider than at 15:55; SPY's close on the day picks the strike range requested (within $4), the strike itself is picked by put-call parity at the entry minute.
 - **Cost:** steps `plan` and `cost` are free and run now. The pull is paid from the second friend's key and waits for the owner's yes to the exact figure (script cap US$0.50).
+
+## F1 forward recorder installed (2 Dec 2026, 08:18 AEST, Claude; owner said "Yes" at 08:10 AEST to both spends)
+- `fwd_f1_recorder_v1.py` on train2 `~/fwdQ`, cron 11:58 and 13:58 UTC daily (21:58 and 23:58 AEST). It shares the US$1.00 forward-quote ledger, lock and limits of `fwd_realquotes_v1.py`. Output `~/fwdQ/out/f1/` (`f1_record.csv`, `f1_summary.json`).
+- **Live test, does not count:** the 20 Nov 2026 signal (fear dip, bought after the close, sold 15:55 on 23 Nov): SPY call +226%, SPX call +221%. Cost US$0.00015. This row was recorded with the outcome already known; only signal days from 2 Dec count.
+- One change after the test, to the requested strike range only (SPY within $6, SPX within 60 points): on 20 Nov the at-the-money strike after the close sat at the edge of the $3 range. The rule itself (at-the-money by put-call parity) is unchanged.
+- The cycle 30 pull is queued on train2 (`~/mm/conf_v1/c30/after_cost.sh`): it starts when the free cost step ends and buys nothing above the costed total + 2%, or above US$0.50.

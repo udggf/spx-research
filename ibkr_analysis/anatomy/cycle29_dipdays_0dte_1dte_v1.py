@@ -43,7 +43,8 @@ def one(d):
     Q = pd.read_parquet(FILES[d], columns=["ts_recv", "symbol", "bid_px_00", "ask_px_00"]).rename(columns={"bid_px_00": "bid", "ask_px_00": "ask"})
     s = Q.symbol.astype(str); Q["exp"] = s.str[6:12]; Q["cp"] = s.str[12]; Q["K"] = s.str[13:21].astype(int) / 1000
     t = Q.ts_recv.dt.tz_convert(NY); Q["qm"] = (t.dt.hour * 60 + t.dt.minute).astype(int)
-    Q = Q[Q.qm.isin([576, 577, 578, 579, 955, 956, 957, 958])]
+    # fix before any result (2 Dec 2026): some days hold SPX (AM-settled monthly) and SPXW at the same strike; keep SPXW only
+    Q = Q[Q.qm.isin([576, 577, 578, 579, 955, 956, 957, 958]) & (s.str[:6].str.strip() == "SPXW")].drop_duplicates(["exp", "cp", "K", "qm"])
     out = dict(date=d); n1 = NEXT.get(d)
     for nm, exp in (("f2", d), ("f3", n1)):
         a = atm(Q, exp, 576) if exp else None

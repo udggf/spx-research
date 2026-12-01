@@ -1,0 +1,256 @@
+{
+  "block_A_spy": {
+    "name": "Block_A_2018_Jul2024",
+    "market_days": 1411,
+    "n": 1824,
+    "trades_per_day": 1.29,
+    "win_sm_pct": 34.9,
+    "med_hold_m": 9.0,
+    "mean_hold_m": 14.0,
+    "sm_c": -5.13,
+    "sm_t": -1.93,
+    "sm_wo5_c": -7.71,
+    "rand_mean_c": -3.04,
+    "beat_rand_pct": 20.4,
+    "fixed_15m_c": -0.11,
+    "fixed_15m_t": -0.04,
+    "e3_15m_c": -1.43,
+    "e3_15m_t": -0.64,
+    "sm_minus_15m_c": -5.02,
+    "calls": {
+      "n": 865,
+      "sm_c": -5.73
+    },
+    "puts": {
+      "n": 959,
+      "sm_c": -4.59
+    },
+    "by_playbook": {
+      "R": {
+        "n": 1402,
+        "sm_c": -3.66,
+        "m15_c": 1.23
+      },
+      "T": {
+        "n": 422,
+        "sm_c": -10.02,
+        "m15_c": -4.57
+      }
+    },
+    "by_exit_reason": {
+      "EOD": {
+        "n": 18,
+        "sm_c": 130.3,
+        "med_hold_m": 29.5
+      },
+      "STOP_SWING": {
+        "n": 154,
+        "sm_c": -83.78,
+        "med_hold_m": 4.0
+      },
+      "STOP_UNDERWATER_MA": {
+        "n": 1126,
+        "sm_c": -47.15,
+        "med_hold_m": 9.0
+      },
+      "TP_HTF_CLIMAX": {
+        "n": 9,
+        "sm_c": 238.5,
+        "med_hold_m": 20.0
+      },
+      "TRAIL_5M_MID": {
+        "n": 358,
+        "sm_c": 86.38,
+        "med_hold_m": 8.0
+      },
+      "TRAIL_BANDWALK_EMA5": {
+        "n": 159,
+        "sm_c": 133.44,
+        "med_hold_m": 41.0
+      }
+    }
+  },
+  "block_B_spy": {
+    "name": "Block_B_Aug2024_Oct2025",
+    "market_days": 315,
+    "n": 392,
+    "trades_per_day": 1.24,
+    "win_sm_pct": 40.3,
+    "med_hold_m": 9.0,
+    "mean_hold_m": 14.4,
+    "sm_c": 4.48,
+    "sm_t": 0.81,
+    "sm_wo5_c": -2.77,
+    "rand_mean_c": -0.36,
+    "beat_rand_pct": 79.0,
+    "fixed_15m_c": 8.11,
+    "fixed_15m_t": 1.31,
+    "e3_15m_c": 2.73,
+    "e3_15m_t": 0.63,
+    "sm_minus_15m_c": -3.63,
+    "calls": {
+      "n": 192,
+      "sm_c": 9.87
+    },
+    "puts": {
+      "n": 200,
+      "sm_c": -0.7
+    },
+    "by_playbook": {
+      "R": {
+        "n": 300,
+        "sm_c": 7.6,
+        "m15_c": 9.78
+      },
+      "T": {
+        "n": 92,
+        "sm_c": -5.69,
+        "m15_c": 2.66
+      }
+    },
+    "by_exit_reason": {
+      "EOD": {
+        "n": 6,
+        "sm_c": 96.5,
+        "med_hold_m": 18.0
+      },
+      "STOP_SWING": {
+        "n": 21,
+        "sm_c": -58.04,
+        "med_hold_m": 4.0
+      },
+      "STOP_UNDERWATER_MA": {
+        "n": 230,
+        "sm_c": -43.56,
+        "med_hold_m": 8.0
+      },
+      "TP_HTF_CLIMAX": {
+        "n": 1,
+        "sm_c": 121.53,
+        "med_hold_m": 22.0
+      },
+      "TRAIL_5M_MID": {
+        "n": 89,
+        "sm_c": 70.5,
+        "med_hold_m": 7.0
+      },
+      "TRAIL_BANDWALK_EMA5": {
+        "n": 45,
+        "sm_c": 133.71,
+        "med_hold_m": 43.0
+      }
+    }
+  },
+  "block_C_spy": {
+    "name": "Block_C_Nov2025_Apr2026",
+    "market_days": 123,
+    "n": 149,
+    "trades_per_day": 1.21,
+    "win_sm_pct": 34.2,
+    "med_hold_m": 9.0,
+    "mean_hold_m": 12.5,
+    "sm_c": -10.23,
+    "sm_t": -1.46,
+    "sm_wo5_c": -18.45,
+    "rand_mean_c": -2.13,
+    "beat_rand_pct": 11.2,
+    "fixed_15m_c": -9.15,
+    "fixed_15m_t": -1.28,
+    "e3_15m_c": -11.59,
+    "e3_15m_t": -1.73,
+    "sm_minus_15m_c": -1.08,
+    "calls": {
+      "n": 98,
+      "sm_c": -16.6
+    },
+    "puts": {
+      "n": 51,
+      "sm_c": 2.0
+    },
+    "by_playbook": {
+      "R": {
+        "n": 104,
+        "sm_c": -13.68,
+        "m15_c": -14.61
+      },
+      "T": {
+        "n": 45,
+        "sm_c": -2.28,
+        "m15_c": 3.47
+      }
+    },
+    "by_exit_reason": {
+      "EOD": {
+        "n": 3,
+        "sm_c": 72.82,
+        "med_hold_m": 10.0
+      },
+      "STOP_SWING": {
+        "n": 8,
+        "sm_c": -67.41,
+        "med_hold_m": 4.5
+      },
+      "STOP_UNDERWATER_MA": {
+        "n": 94,
+        "sm_c": -50.94,
+        "med_hold_m": 9.0
+      },
+      "TP_HTF_CLIMAX": {
+        "n": 1,
+        "sm_c": 56.71,
+        "med_hold_m": 6.0
+      },
+      "TRAIL_5M_MID": {
+        "n": 28,
+        "sm_c": 70.78,
+        "med_hold_m": 7.0
+      },
+      "TRAIL_BANDWALK_EMA5": {
+        "n": 15,
+        "sm_c": 103.06,
+        "med_hold_m": 36.0
+      }
+    }
+  },
+  "block_C_opt_1dte_primary": {
+    "label": "SPY_1DTE_ATM_Primary",
+    "n": 149,
+    "days": 87,
+    "win_pct": 28.9,
+    "sm_net_pct": -3.8,
+    "sm_med_net_pct": -5.92,
+    "sm_t": -4.09,
+    "sm_wo3_net_pct": -4.46,
+    "fixed15_net_pct": -3.43,
+    "fixed15_t": -3.07,
+    "drops": {
+      "no_day_file": 0,
+      "no_atm_entry": 0,
+      "exit_missing_set0": 0
+    }
+  },
+  "block_C_opt_0dte_comparison": {
+    "label": "SPY_0DTE_ATM_Comparison",
+    "n": 149,
+    "days": 87,
+    "win_pct": 28.9,
+    "sm_net_pct": -8.35,
+    "sm_med_net_pct": -16.31,
+    "sm_t": -3.58,
+    "sm_wo3_net_pct": -10.29,
+    "fixed15_net_pct": -8.6,
+    "fixed15_t": -3.35,
+    "drops": {
+      "no_day_file": 0,
+      "no_atm_entry": 0,
+      "exit_missing_set0": 0
+    }
+  },
+  "may_oct_2026_sealed": true,
+  "bars": {
+    "pass_A": false,
+    "pass_B": false,
+    "pass_C": false,
+    "earns_sealed_read": false
+  }
+}

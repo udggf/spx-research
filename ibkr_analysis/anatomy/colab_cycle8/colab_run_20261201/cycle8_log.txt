@@ -1,0 +1,24 @@
+device: cuda Tesla T4 | data: /content/cycle8_data.npz
+days 247 (2025-11-03..2026-10-29) | train 78 | check 43 | later (not scored here) 126
+[flow ] epoch 1/6 loss 0.3790 | check-period correlation 1m +0.003 5m +0.024 15m +0.046 | strongest tenth right way (5m) 52.4% | 777s | about 65 min left for this model (1 of 3)
+[flow ] epoch 2/6 loss 0.3587 | check-period correlation 1m +0.009 5m +0.030 15m +0.028 | strongest tenth right way (5m) 53.0% | 1564s | about 52 min left for this model (1 of 3)
+[flow ] epoch 3/6 loss 0.3110 | check-period correlation 1m -0.002 5m +0.016 15m +0.020 | strongest tenth right way (5m) 51.8% | 2352s | about 39 min left for this model (1 of 3)
+[flow ] epoch 4/6 loss 0.2676 | check-period correlation 1m -0.008 5m +0.008 15m +0.000 | strongest tenth right way (5m) 52.4% | 3140s | about 26 min left for this model (1 of 3)
+[flow ] epoch 5/6 loss 0.2443 | check-period correlation 1m -0.008 5m +0.007 15m +0.002 | strongest tenth right way (5m) 52.2% | 3927s | about 13 min left for this model (1 of 3)
+[flow ] epoch 6/6 loss 0.2369 | check-period correlation 1m -0.007 5m +0.008 15m +0.005 | strongest tenth right way (5m) 52.8% | 4715s | about 0 min left for this model (1 of 3)
+[flow] best check-period mean correlation +0.0244; weights saved
+[chart] epoch 1/6 loss 0.3474 | check-period correlation 1m -0.019 5m -0.046 15m -0.065 | strongest tenth right way (5m) 42.8% | 3s | about 0 min left for this model (2 of 3)
+[chart] epoch 2/6 loss 0.2846 | check-period correlation 1m -0.017 5m -0.039 15m -0.057 | strongest tenth right way (5m) 42.1% | 7s | about 0 min left for this model (2 of 3)
+[chart] epoch 3/6 loss 0.2601 | check-period correlation 1m -0.013 5m -0.034 15m -0.052 | strongest tenth right way (5m) 42.9% | 11s | about 0 min left for this model (2 of 3)
+[chart] epoch 4/6 loss 0.2487 | check-period correlation 1m -0.011 5m -0.031 15m -0.051 | strongest tenth right way (5m) 42.3% | 14s | about 0 min left for this model (2 of 3)
+[chart] epoch 5/6 loss 0.2433 | check-period correlation 1m -0.011 5m -0.030 15m -0.049 | strongest tenth right way (5m) 42.9% | 18s | about 0 min left for this model (2 of 3)
+[chart] epoch 6/6 loss 0.2420 | check-period correlation 1m -0.011 5m -0.029 15m -0.049 | strongest tenth right way (5m) 43.1% | 21s | about 0 min left for this model (2 of 3)
+[chart] best check-period mean correlation -0.0295; weights saved
+[both ] epoch 1/6 loss 0.3497 | check-period correlation 1m -0.014 5m -0.035 15m -0.055 | strongest tenth right way (5m) 44.1% | 785s | about 65 min left for this model (3 of 3)
+[both ] epoch 2/6 loss 0.2845 | check-period correlation 1m -0.011 5m -0.028 15m -0.052 | strongest tenth right way (5m) 44.0% | 1571s | about 52 min left for this model (3 of 3)
+[both ] epoch 3/6 loss 0.2528 | check-period correlation 1m -0.013 5m -0.027 15m -0.043 | strongest tenth right way (5m) 44.2% | 2359s | about 39 min left for this model (3 of 3)
+[both ] epoch 4/6 loss 0.2270 | check-period correlation 1m -0.007 5m -0.013 15m -0.033 | strongest tenth right way (5m) 45.9% | 3146s | about 26 min left for this model (3 of 3)
+[both ] epoch 5/6 loss 0.2117 | check-period correlation 1m -0.004 5m -0.009 15m -0.028 | strongest tenth right way (5m) 47.5% | 3934s | about 13 min left for this model (3 of 3)
+[both ] epoch 6/6 loss 0.2057 | check-period correlation 1m -0.004 5m -0.008 15m -0.028 | strongest tenth right way (5m) 47.9% | 4722s | about 0 min left for this model (3 of 3)
+[both] best check-period mean correlation -0.0131; weights saved
+saved /content/cycle8_preds.csv 85462 rows

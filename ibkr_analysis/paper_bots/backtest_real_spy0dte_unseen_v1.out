@@ -1,0 +1,13 @@
+{'A': 106, 'B': 524, 'C': 106, 'D': 577, 'R': 370, 'E': 349, 'F': 115, 'G': 166, 'H': 287} signals before the book rules
+
+REAL SPY same-day option quotes, 2025-11-03 to 2026-10-29 (236 days with trades); ask in / bid out; $ per SPX-size contract
+A v3 as written          n   56 win  52% | mean  -0.9% (mid  +0.1%) | vs R  -0.9 pts | halves  +0.6% (n 29) /  -2.6% (n 27) | w/o best 3  -2.3% | calls  +1.4% (n 30) puts  -3.7% (n 26) | $+1,240 | fail
+B looser V1              n  197 win  45% | mean  -2.0% (mid  -1.0%) | vs R  -2.0 pts | halves  -1.8% (n 97) /  -2.3% (n 100) | w/o best 3  -2.5% | calls  +0.1% (n 123) puts  -5.6% (n 74) | $-4,020 | fail
+C v3 no take-profit      n   50 win  34% | mean  -1.6% (mid  -0.6%) | vs R  -1.6 pts | halves  -2.8% (n 25) /  -0.4% (n 25) | w/o best 3  -5.5% | calls  +2.5% (n 27) puts  -6.5% (n 23) | $-1,100 | fail
+D 1-minute style         n  133 win  41% | mean  -3.8% (mid  -2.7%) | vs R  -3.7 pts | halves  -3.2% (n 63) /  -4.3% (n 70) | w/o best 3  -4.5% | calls  -4.5% (n 82) puts  -2.7% (n 51) | $-6,080 | fail
+E D calls only           n   81 win  40% | mean  -4.4% (mid  -3.4%) | vs R  -4.3 pts | halves  -1.9% (n 43) /  -7.2% (n 38) | w/o best 3  -5.5% | calls  -4.4% (n 81) puts  +nan% (n 0) | $-4,510 | fail
+F D first signal of day  n  107 win  41% | mean  -3.5% (mid  -2.5%) | vs R  -3.4 pts | halves  -2.2% (n 49) /  -4.6% (n 58) | w/o best 3  -4.4% | calls  -4.0% (n 64) puts  -2.7% (n 43) | $-4,420 | fail
+G D 10-11am only         n   56 win  36% | mean  -4.5% (mid  -3.6%) | vs R  -4.4 pts | halves  -5.3% (n 28) /  -3.6% (n 28) | w/o best 3  -6.2% | calls  -4.3% (n 35) puts  -4.8% (n 21) | $-3,610 | fail
+H D wide-range days      n   67 win  42% | mean  -2.9% (mid  -1.9%) | vs R  -2.8 pts | halves  -3.5% (n 32) /  -2.3% (n 35) | w/o best 3  -3.9% | calls  -2.7% (n 46) puts  -3.2% (n 21) | $-1,840 | fail
+R random control         n  267 win  50% | mean  -0.1% (mid  +1.1%) | vs R  +0.0 pts | halves  +1.6% (n 144) /  -2.0% (n 123) | w/o best 3  -0.8% | calls  +0.5% (n 132) puts  -0.6% (n 135) | $-130 | fail
+exit reasons: {'A': {'cut': 27, 'take': 28, 'time': 1}, 'B': {'cut': 107, 'take': 87, 'time': 3}, 'C': {'cut': 31, 'take': 0, 'time': 19}, 'D': {'cut': 77, 'take': 51, 'time': 5}, 'E': {'cut': 48, 'take': 31, 'time': 2}, 'F': {'cut': 62, 'take': 41, 'time': 4}, 'G': {'cut': 35, 'take': 20, 'time': 1}, 'H': {'cut': 36, 'take': 28, 'time': 3}, 'R': {'cut': 131, 'take': 131, 'time': 5}}

@@ -1,0 +1,361 @@
+{
+  "in_sample_warning": "ALL NUMBERS IN THIS FILE ARE IN-SAMPLE ON OWNER TRADES (AGGREGATE TOTALS ONLY).",
+  "median_unit_usd": 2305.0,
+  "w6_wednesday_fomc_cpi": {
+    "All_Wednesdays": {
+      "n": 133,
+      "days": 21,
+      "actual_usd": -10605.0,
+      "actual_avg": -79.7,
+      "flat_usd": -6201.0,
+      "flat_avg": -46.6,
+      "spy_avg": -0.0129,
+      "win_pct": 54.1
+    },
+    "FOMC_or_CPI_Wed": {
+      "n": 24,
+      "days": 3,
+      "actual_usd": -2790.0,
+      "actual_avg": -116.2,
+      "flat_usd": -1503.0,
+      "flat_avg": -62.6,
+      "spy_avg": -0.0064,
+      "win_pct": 54.2
+    },
+    "FOMC_Wed_AllDay": {
+      "n": 14,
+      "days": 2,
+      "actual_usd": -2030.0,
+      "actual_avg": -145.0,
+      "flat_usd": -1032.0,
+      "flat_avg": -73.7,
+      "spy_avg": -0.0158,
+      "win_pct": 50.0
+    },
+    "FOMC_Wed_Afternoon_ge1330": {
+      "n": 1,
+      "days": 1,
+      "actual_usd": 320.0,
+      "actual_avg": 320.0,
+      "flat_usd": 195.0,
+      "flat_avg": 195.1,
+      "spy_avg": 0.0091,
+      "win_pct": 100.0
+    },
+    "CPI_Wed_AllDay": {
+      "n": 10,
+      "days": 1,
+      "actual_usd": -760.0,
+      "actual_avg": -76.0,
+      "flat_usd": -471.0,
+      "flat_avg": -47.1,
+      "spy_avg": 0.0068,
+      "win_pct": 60.0
+    },
+    "Normal_Wed_NoNews": {
+      "n": 109,
+      "days": 18,
+      "actual_usd": -7815.0,
+      "actual_avg": -71.7,
+      "flat_usd": -4697.0,
+      "flat_avg": -43.1,
+      "spy_avg": -0.0144,
+      "win_pct": 54.1
+    },
+    "Non_Wednesday_US": {
+      "n": 508,
+      "days": 100,
+      "actual_usd": 18737.0,
+      "actual_avg": 36.9,
+      "flat_usd": 11356.0,
+      "flat_avg": 22.4,
+      "spy_avg": 0.0276,
+      "win_pct": 60.6
+    }
+  },
+  "w9_ibkr_vs_moomoo": {
+    "IBKR_ALL": {
+      "n": 86,
+      "days": 28,
+      "actual_usd": -4449.0,
+      "actual_avg": -51.7,
+      "flat_usd": -3338.0,
+      "flat_avg": -38.8,
+      "spy_avg": -0.0132,
+      "win_pct": 57.0,
+      "med_cost": 1234.0,
+      "p90_cost": 3443.0,
+      "date_span": "2025-10..2026-09"
+    },
+    "moomoo_ALL": {
+      "n": 555,
+      "days": 94,
+      "actual_usd": 12581.0,
+      "actual_avg": 22.7,
+      "flat_usd": 8493.0,
+      "flat_avg": 15.3,
+      "spy_avg": 0.0242,
+      "win_pct": 59.6,
+      "med_cost": 2520.0,
+      "p90_cost": 10996.0,
+      "date_span": "2024-08..2025-11"
+    },
+    "IBKR_2025H2": {
+      "n": 27,
+      "days": 8,
+      "actual_usd": 2502.0,
+      "actual_avg": 92.7,
+      "flat_usd": 5740.0,
+      "flat_avg": 212.6,
+      "spy_avg": 0.04,
+      "win_pct": 63.0,
+      "med_cost": 1518.0
+    },
+    "IBKR_2026": {
+      "n": 59,
+      "days": 20,
+      "actual_usd": -6951.0,
+      "actual_avg": -117.8,
+      "flat_usd": -9078.0,
+      "flat_avg": -153.9,
+      "spy_avg": -0.0375,
+      "win_pct": 54.2,
+      "med_cost": 1133.0
+    },
+    "moomoo_2024H2-2025H1": {
+      "n": 198,
+      "days": 26,
+      "actual_usd": -10633.0,
+      "actual_avg": -53.7,
+      "flat_usd": -12593.0,
+      "flat_avg": -63.6,
+      "spy_avg": 0.0437,
+      "win_pct": 52.5,
+      "med_cost": 1630.0
+    },
+    "moomoo_2025H2": {
+      "n": 357,
+      "days": 68,
+      "actual_usd": 23214.0,
+      "actual_avg": 65.0,
+      "flat_usd": 21086.0,
+      "flat_avg": 59.1,
+      "spy_avg": 0.0133,
+      "win_pct": 63.6,
+      "med_cost": 2840.0
+    }
+  },
+  "individual_guards": {
+    "Base_All_830": {
+      "n": 830,
+      "days": 161,
+      "actual_usd": 97.0,
+      "actual_avg": 0.1,
+      "flat_usd": 5767.0,
+      "flat_avg": 6.9,
+      "spy_avg": 0.0161,
+      "win_pct": 59.4
+    },
+    "W7_US_Hours_Only_641": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 8132.0,
+      "actual_avg": 12.7,
+      "flat_usd": 5155.0,
+      "flat_avg": 8.0,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "W1a_Fixed_1x_Unit_2305": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 5155.0,
+      "actual_avg": 8.0,
+      "flat_usd": 5155.0,
+      "flat_avg": 8.0,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "W1b_Hard_2x_Cap_4610": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 18589.0,
+      "actual_avg": 29.0,
+      "flat_usd": 5155.0,
+      "flat_avg": 8.0,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "W2_Downsize_0.75x_After_Win": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 6065.0,
+      "actual_avg": 9.5,
+      "flat_usd": 6065.0,
+      "flat_avg": 9.5,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "W3_Max7_Pause2nd_3rdCallHalf": {
+      "n": 424,
+      "days": 121,
+      "actual_usd": 11099.0,
+      "actual_avg": 26.2,
+      "flat_usd": 7753.0,
+      "flat_avg": 18.3,
+      "spy_avg": 0.014,
+      "win_pct": 59.7
+    },
+    "W5a_No_Puts_Top3rd": {
+      "n": 563,
+      "days": 118,
+      "actual_usd": 11731.0,
+      "actual_avg": 20.8,
+      "flat_usd": 10334.0,
+      "flat_avg": 18.4,
+      "spy_avg": 0.0212,
+      "win_pct": 59.7
+    },
+    "W5b_Puts_Bottom3rd_Only": {
+      "n": 494,
+      "days": 116,
+      "actual_usd": 16911.0,
+      "actual_avg": 34.2,
+      "flat_usd": 7812.0,
+      "flat_avg": 15.8,
+      "spy_avg": 0.0215,
+      "win_pct": 59.7
+    },
+    "W8_No_Calls_After12_ExTrend": {
+      "n": 620,
+      "days": 119,
+      "actual_usd": 12578.0,
+      "actual_avg": 20.3,
+      "flat_usd": 14796.0,
+      "flat_avg": 23.9,
+      "spy_avg": 0.0204,
+      "win_pct": 60.2
+    },
+    "W4_SPY_Cap15m": {
+      "n": 641,
+      "spy_his": 0.0192,
+      "spy_cap15": 0.014,
+      "spy_cap10": 0.0116,
+      "spy_cap5": 0.0095
+    }
+  },
+  "cumulative_guard_stack": {
+    "G0_Raw_All_830": {
+      "n": 830,
+      "days": 161,
+      "actual_usd": 97.0,
+      "actual_avg": 0.1,
+      "flat_usd": 5767.0,
+      "flat_avg": 6.9,
+      "spy_avg": 0.0161,
+      "win_pct": 59.4
+    },
+    "G1_No_PreMarket_W7": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 8132.0,
+      "actual_avg": 12.7,
+      "flat_usd": 5155.0,
+      "flat_avg": 8.0,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "G2_Plus_FixedUnit_2305_W1": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 5155.0,
+      "actual_avg": 8.0,
+      "flat_usd": 5155.0,
+      "flat_avg": 8.0,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "G3_Plus_NoWinUpsize_W2": {
+      "n": 641,
+      "days": 121,
+      "actual_usd": 6065.0,
+      "actual_avg": 9.5,
+      "flat_usd": 6065.0,
+      "flat_avg": 9.5,
+      "spy_avg": 0.0192,
+      "win_pct": 59.3
+    },
+    "G4_Plus_Max7_Pause_3rdCall_W3": {
+      "n": 426,
+      "days": 121,
+      "actual_usd": 6584.0,
+      "actual_avg": 15.5,
+      "flat_usd": 6584.0,
+      "flat_avg": 15.5,
+      "spy_avg": 0.0153,
+      "win_pct": 58.2
+    },
+    "G5a_Plus_NoPutTop3rd_W5": {
+      "n": 382,
+      "days": 118,
+      "actual_usd": 6018.0,
+      "actual_avg": 15.8,
+      "flat_usd": 6018.0,
+      "flat_avg": 15.8,
+      "spy_avg": 0.0139,
+      "win_pct": 57.1
+    },
+    "G6a_Plus_NoLateCall_W8": {
+      "n": 366,
+      "days": 116,
+      "actual_usd": 13474.0,
+      "actual_avg": 36.8,
+      "flat_usd": 13474.0,
+      "flat_avg": 36.8,
+      "spy_avg": 0.0153,
+      "win_pct": 57.7
+    },
+    "G6b_Strict_PutBot3rdOnly_W5b_W8": {
+      "n": 329,
+      "days": 114,
+      "actual_usd": 10023.0,
+      "actual_avg": 30.5,
+      "flat_usd": 10023.0,
+      "flat_avg": 30.5,
+      "spy_avg": 0.0161,
+      "win_pct": 58.1
+    },
+    "G7_SPY_Cap15_on_G6a": {
+      "n": 366,
+      "spy_own_hold": 0.0153,
+      "spy_cap15": 0.009,
+      "spy_cap10": 0.0072
+    }
+  },
+  "w4_databento_cap_check": {
+    "Own_Hold_SimATM": {
+      "n": 85,
+      "mean_pct": -10.93,
+      "flat_usd": -21414.0,
+      "win_pct": 31.8
+    },
+    "Cap_15m_SimATM": {
+      "n": 85,
+      "mean_pct": -8.95,
+      "flat_usd": -17544.0,
+      "win_pct": 32.9
+    },
+    "Cap_10m_SimATM": {
+      "n": 85,
+      "mean_pct": -8.74,
+      "flat_usd": -17126.0,
+      "win_pct": 31.8
+    },
+    "Cap_5m_SimATM": {
+      "n": 85,
+      "mean_pct": -8.57,
+      "flat_usd": -16784.0,
+      "win_pct": 31.8
+    }
+  }
+}

@@ -1803,3 +1803,15 @@ Full spec in `PREREG_2026-12-02_ag-a10-calm-target-trend-bot_v1.md`; scripts `ag
 - **Take-profit exit, added to the exit comparison:** sell when the short frames are stretched in the trade's direction (1m at or beyond its band and 5m at or beyond 0.9 of its band, both on the trade's side), at the next bar's close; otherwise the 30-minute exit. Scored alone and together with the planned stop. The paired differences against the plain 30-minute exit are reported for stop, take profit, and both; the per-cell line of amendment 2 now chooses between the plain exit and stop + take profit on the cell's own previous 24 months.
 - **One more event, `tp_reentry` (29 events):** 5m was at or beyond 0.9 of its band on the trade's side within the last 15 minutes (the stretch that took profit), the hour is still on the trade's side of its middle line (trend intact), and the 1-minute bar dips to its middle line and closes back above it as an up candle (the come-back). Put version = exact mirror.
 - **Unchanged:** thresholds, windows, the reading rule, the sealed months.
+
+## Cycle 31 amendment 4 (09:02 AEST, 2 Dec 2026, Claude; BEFORE the first real run): independent review of the base script, and script v2
+- **Review of `cycle31_lead_persistence_v1.py`: CLEAN.** No look-ahead found (40 random truncations left every earlier event flag unchanged; the put mirror matched independent put definitions for 16 of 17 events; outcome index, trailing window, clustered t and cell coding checked by hand). 97 shuffled-outcome runs gave false verdicts: PERSIST 1, PAYS 0, stacking line PAYS 3. **So a pass on the stacking line alone is weak evidence.**
+- **Five small fixes, all made in script v2 before any real run:**
+  1. 17 half-days kept after-hours bars with almost no volume (0.4% of events). Bars from 13:00 are dropped on days whose median volume after 13:00 is under 5% of the morning's.
+  2. **Long tilt.** A 15-minute hold drifts up by about +0.6 cents on average, so a book that just learns "calls" looks like a lead. Added, and written here first: a second walk-forward on outcomes with that all-bar mean removed (leads re-chosen on it), and the share of lead events that are calls. **Reading rule tightened: PERSIST also needs the drift-removed lead book above 0 with t >= 2.** Otherwise the verdict reads "no persistence (the lead is market drift)".
+  3. The shuffle now mixes outcomes among decision bars only.
+  4. Stable ordering of trades that fall on the same bar.
+  5. The sealed months' files are not even opened.
+- **Script v2 = `cycle31_lead_persistence_v2.py`:** the base script plus amendments 1-3 (29 events, scheme B, exit comparison) and these fixes. Shuffled-outcome check of v2 before the fixes: every line near zero in both schemes; 259,593 events (139 a day).
+- **Not covered by the review, so a second review of v2's new parts runs before the real run:** the forming-candle bands, scheme B, the exit paths.
+- **Caveat carried:** whether the 1-minute prices are dividend-adjusted is unknown; it matters only for the yesterday's-high event.

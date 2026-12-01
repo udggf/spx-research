@@ -1,0 +1,178 @@
+{
+  "note": "Calm non-emotional Replay/Playback/SPX(s000-044)/Teachback ONLY; ZERO moomoo/IBKR real trades; ZERO outcome weights; May-Oct 2026 UNREAD.",
+  "thr_oof": 0.08608,
+  "thr_frozen": 0.07151,
+  "oof_pre_nov2025_spy": {
+    "label": "OOF_PreNov2025_1734d",
+    "market_days": 1726,
+    "active_days": 588,
+    "zero_trade_uncertain_days": 1138,
+    "n": 786,
+    "trades_per_day": 0.46,
+    "win_tt_pct": 45.9,
+    "med_hold_m": 22.0,
+    "p75_hold_m": 36.0,
+    "tt_c": 6.89,
+    "tt_t": 1.09,
+    "tt_wo5_c": 0.92,
+    "rand_mean_c": 3.19,
+    "beat_rand_pct": 75.4,
+    "fixed15_c": 7.91,
+    "fixed15_t": 1.63,
+    "pb_R": {
+      "n": 240,
+      "tt_c": 23.69
+    },
+    "pb_T": {
+      "n": 546,
+      "tt_c": -0.49
+    },
+    "by_exit": {
+      "EOD": {
+        "n": 5,
+        "mean_c": 80.93,
+        "med_hold_m": 21.0
+      },
+      "STRUCT_BREAK": {
+        "n": 214,
+        "mean_c": -148.16,
+        "med_hold_m": 12.0
+      },
+      "MULTI_PUSH_MID_LOST": {
+        "n": 443,
+        "mean_c": 23.6,
+        "med_hold_m": 27.0
+      },
+      "HIT_TARGET": {
+        "n": 58,
+        "mean_c": 238.55,
+        "med_hold_m": 22.0
+      },
+      "OVERSTRETCH_5M15M_TP": {
+        "n": 64,
+        "mean_c": 177.09,
+        "med_hold_m": 19.5
+      },
+      "RUN_5M_BREAK": {
+        "n": 2,
+        "mean_c": 545.84,
+        "med_hold_m": 75.5
+      }
+    }
+  },
+  "oof_pre_nov2025_copy": {
+    "label": "OOF_Calm_Copy_PreNov2025",
+    "n_events": 233,
+    "n_acts": 138,
+    "n_waits": 95,
+    "side_auc_model": 0.548,
+    "side_auc_baseline_rev_1m20ma": 0.289,
+    "side_auc_baseline_trend_1h20ma": 0.4,
+    "timing_auc_act_vs_calm_wait": 0.475,
+    "timing_ap": 0.611,
+    "timing_base": 0.592,
+    "recall_pm3m_at_thr_pct": 1.4
+  },
+  "forward_blockC_spy": {
+    "label": "FWD_BlockC_Nov2025_Apr2026",
+    "market_days": 123,
+    "active_days": 42,
+    "zero_trade_uncertain_days": 81,
+    "n": 55,
+    "trades_per_day": 0.45,
+    "win_tt_pct": 43.6,
+    "med_hold_m": 17.0,
+    "p75_hold_m": 28.0,
+    "tt_c": 11.83,
+    "tt_t": 0.78,
+    "tt_wo5_c": -12.1,
+    "rand_mean_c": 10.52,
+    "beat_rand_pct": 53.0,
+    "fixed15_c": 1.27,
+    "fixed15_t": 0.11,
+    "pb_R": {
+      "n": 16,
+      "tt_c": -1.82
+    },
+    "pb_T": {
+      "n": 39,
+      "tt_c": 17.43
+    },
+    "by_exit": {
+      "STRUCT_BREAK": {
+        "n": 14,
+        "mean_c": -93.71,
+        "med_hold_m": 14.0
+      },
+      "MULTI_PUSH_MID_LOST": {
+        "n": 28,
+        "mean_c": -5.18,
+        "med_hold_m": 18.5
+      },
+      "HIT_TARGET": {
+        "n": 5,
+        "mean_c": 219.64,
+        "med_hold_m": 17.0
+      },
+      "OVERSTRETCH_5M15M_TP": {
+        "n": 8,
+        "mean_c": 126.17,
+        "med_hold_m": 14.0
+      }
+    }
+  },
+  "forward_blockC_copy": {
+    "label": "FWD_Calm_Copy_Nov2025_Apr2026",
+    "n_events": 93,
+    "n_acts": 67,
+    "n_waits": 26,
+    "side_auc_model": 0.509,
+    "side_auc_baseline_rev_1m20ma": 0.118,
+    "side_auc_baseline_trend_1h20ma": 0.459,
+    "timing_auc_act_vs_calm_wait": 0.476,
+    "timing_ap": 0.736,
+    "timing_base": 0.72,
+    "recall_pm3m_at_thr_pct": 1.5
+  },
+  "forward_blockC_opt_1dte_primary": {
+    "label": "FWD_SPY_1DTE_ATM_Primary",
+    "n": 55,
+    "days": 42,
+    "win_pct": 40.0,
+    "tt_net_pct": 1.03,
+    "tt_med_net_pct": -5.94,
+    "tt_t": 0.35,
+    "tt_wo3_net_pct": -2.35,
+    "fixed15_net_pct": -0.16,
+    "fixed15_t": -0.08,
+    "drops": {
+      "no_quote_day": 0,
+      "no_atm_entry": 0,
+      "exit_missing_set0": 0
+    }
+  },
+  "forward_blockC_opt_0dte_compare": {
+    "label": "FWD_SPY_0DTE_ATM_Compare",
+    "n": 55,
+    "days": 42,
+    "win_pct": 40.0,
+    "tt_net_pct": 3.1,
+    "tt_med_net_pct": -12.08,
+    "tt_t": 0.5,
+    "tt_wo3_net_pct": -4.25,
+    "fixed15_net_pct": 0.75,
+    "fixed15_t": 0.18,
+    "drops": {
+      "no_quote_day": 0,
+      "no_atm_entry": 0,
+      "exit_missing_set0": 0
+    }
+  },
+  "may_oct_2026_sealed": true,
+  "bars": {
+    "b1_copy": false,
+    "b2_oof": false,
+    "b3_opt": false,
+    "earns_sealed_read": false
+  }
+}

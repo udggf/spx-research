@@ -1815,3 +1815,17 @@ Full spec in `PREREG_2026-12-02_ag-a10-calm-target-trend-bot_v1.md`; scripts `ag
 - **Script v2 = `cycle31_lead_persistence_v2.py`:** the base script plus amendments 1-3 (29 events, scheme B, exit comparison) and these fixes. Shuffled-outcome check of v2 before the fixes: every line near zero in both schemes; 259,593 events (139 a day).
 - **Not covered by the review, so a second review of v2's new parts runs before the real run:** the forming-candle bands, scheme B, the exit paths.
 - **Caveat carried:** whether the 1-minute prices are dividend-adjusted is unknown; it matters only for the yesterday's-high event.
+
+
+## Cycle A10 result (2 Dec 09:06 AEST, Antigravity — positive on OOF & Forward SPY/`1DTE`/`0DTE`, misses `t >= 2.0` bar; `May–Oct 2026` KEPT SEALED)
+Design committed before first run (`de8f49e`). Saved outputs: `ag_a10_results_v1.json` (`train2` prep scratch + local cache parquets deleted; **zero `moomoo`/`IBKR` real trades**, **zero outcome weights**, `May–Oct 2026` untouched).
+
+| Split | Market Days (0-Trade Uncertain Days) | Trades (`/d`, med hold) | `Target+Trend` SPY (`t`) | Fixed `15m` SPY (`t`) | Real Quotes `1DTE` Net (`t`) | Real Quotes `0DTE` Net (`t`) | Calm Copy Side AUC (vs `1m` / `1h` baselines) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **3-Fold OOF (`< 2025-11`)** | `1,726` (`1,138` flat) | `786` (`0.46/d`, `22m`) | **`+6.89c`** (`+1.09`, w/o5 `+0.92c`, `75.4%` vs rand) | **`+7.91c`** (`+1.63`) | — | — | **`0.548`** (vs `0.289` / `0.400`) |
+| **Forward Block C (`Nov 2025–Apr 2026`)** | `123` (`81` flat) | `55` (`0.45/d`, `17m`) | **`+11.83c`** (`+0.78`, w/o5 `-12.10c`, `53.0%` vs rand) | `+1.27c` (`+0.11`) | **`+1.03%`** (`+0.35`, `15m` `-0.16%`) | **`+3.10%`** (`+0.50`, `15m` `+0.75%`) | **`0.509`** (vs `0.118` / `0.459`) |
+
+- **Pass bars:** All 3 bars (`b1_copy >= 0.60`, `b2_oof t >= 2.5`, `b3_opt t >= 2.0`) miss -> **FAIL (`May–Oct 2026` stays sealed).**
+- **What improved sharply over A9 (`-5.13c` / `-10.23c` / `-3.80%` `1DTE`) — and the exact ceiling exposed:**
+  1. **Replacing A9's `1m`-20MA stop with the owner's `Midline-Hold + Multi-Push Failure + 5m/15m Overstretch` exit flipped every block from negative to positive:** On `< 2025-11` (`786` trades), `HIT_TARGET` averaged **`+238.6c`** (`n=58`, `22m`), `OVERSTRETCH_5M15M_TP` averaged **`+177.1c`** (`n=64`, `19.5m`), and `MULTI_PUSH_MID_LOST` averaged **`+23.6c`** (`n=443`, `27m`, vs A9's `-47c` whipsaw!). On Forward Block C (`Nov 2025–Apr 2026`), the new exit beat Fixed `15m` by **`+10.56c` per trade (`+11.83c` vs `+1.27c`)** and turned both `1DTE` (`+1.03%` vs `-0.16%`) and `0DTE` (`+3.10%` vs `+0.75%`) net positive after `$1.40` commission, while staying flat on `81` of `123` uncertain days.
+  2. **Why `t` stayed small (`0.35–1.09`) — confirming the owner's point on static `if/else` & copying:** (a) Only `140` pre-Nov-2025 calm Replay acts (`59–114` per fold) is too tiny to learn regime switching (`Forward Side AUC = 0.509`); (b) static regime gates still broke when the market shifted (`Playbook R` made **`+23.69c`** `< Nov 2025` then **`-1.82c`** in `Nov 2025–Apr 2026`, while `Playbook T` went from **`-0.49c`** to **`+17.43c`**!). Learning a dynamic context-attention switch directly from market net-of-cost outcomes (rather than static `if/else` gates or 140 human labels) is the logical test if Cycle 31 shows conditional persistence.

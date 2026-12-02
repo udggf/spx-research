@@ -109,3 +109,32 @@ The design fits the outcome in volatility units, so the cap and check A move the
 - **The cap:** one symmetric bound on the absolute scaled outcome, all actions and symbols together. Tried in this order: the 99th percentile, the 99.8th, none. The first that passes A1 is used.
 - **A1 (does the cap move the mean?):** per action and symbol: mean of (capped scaled outcome times the unit) minus mean of the real cents. Pass: within 3 cents in every cell.
 - **A2 (does fitting in volatility units misstate cents?):** per action, symbols together, in each third of `dec_vol`: (the mean of the capped scaled outcome over all rows, times the mean unit of that third) minus the real mean cents of that third, with a day-clustered standard error on the real mean. Fails only where the gap is above 3 cents AND above two standard errors. If any cell fails, the volatility third becomes an input of the design.
+
+## 11. The checks on the NEW dataset (2 Dec 2026, about 22:55 AEST): A passes, D clean, B and C tripped by a half-cent effect
+`ag_n1_dataset.npz` (sha256 c6ec53c8b21172f1; 425,088 allowed rows, 1,476 days, four symbols, eight actions; Antigravity's frozen-future test: 0 mismatches on 12 allowed cases). Script `n1_checks_abcd_train2_v2.py`, numbers `n1_checks_new_dataset_v2.json` (train2). Nothing fitted.
+
+**The eight actions in real cents (all rows, before cost):**
+
+| Action | Winners | Mean | Average win / loss | Held | Swing (sd) |
+|---|---|---|---|---|---|
+| Call scalp | 53.7% | +0.46 | +61 / -70 | 7 min | 94 |
+| Call target | 40.0% | +1.10 | +138 / -91 | 24 min | 164 |
+| Call midline | 44.9% | -0.36 | +111 / -91 | 23 min | 165 |
+| Call runner | 38.6% | +2.65 | +204 / -124 | 56 min | 244 |
+| Put scalp | 51.3% | +0.01 | +63 / -67 | 7 min | 94 |
+| Put target | 37.8% | -0.91 | +140 / -87 | 21 min | 162 |
+| Put midline | 42.9% | -1.08 | +111 / -85 | 21 min | 162 |
+| Put runner | 34.4% | -1.44 | +213 / -114 | 47 min | 234 |
+
+- **The trap shape is gone.** No action has many small wins beside a few large losses: the scalp wins and loses about the same size, the other three win more than they lose and win less often. Every mean is within 3 cents of zero, as it should be for an exit applied to every moment.
+- **A: PASS.** Cap rule chosen by A1: the 99.8th percentile of the scaled outcome (711 volatility units); worst gap 1.9 cents. (The 99th fails for the runner, 4 to 5.4 cents.) A2 passes for that rule: fitting in volatility units does not misstate cents in any third of volatility, so the volatility third is NOT added to the inputs.
+- **D: nothing flagged.** No cell has more than 60% winners with a mean at or below zero. By band of the within-day 5-minute band, every action's mean stays between -5.1 and +6.1 cents.
+- **B: TRIPPED by the scalp.** Call plus put: scalp +0.47 cents (z +4.4), target +0.02 (z 0.0), midline -1.57 (z -2.1, the known cost), runner +0.78 (z 0.4). By the written rule a positive sum beyond 2 standard errors stops the build.
+- **C: TRIPPED for the same two reasons.** 5 of 40 cells beyond 2 standard errors (the limit is 4): three scalp cells positive (z 2.2 to 3.0), two midline cells negative. None positive beyond 3.
+
+**What the scalp's half cent is (diagnosed from the exit minutes, same file):**
+- When both sides leave at the same minute (48.6% of moments, the 10-minute clock) the sum is exactly zero.
+- When the call takes its target first (25.8%) the sum is +0.5 cents; when the put takes its target first (24.4%) it is +1.2 cents (z 3.9). In words: after a quick move of 0.30 of a 15-minute range, price gives back about a cent before the other side leaves. A small real pull-back after a quick move, stronger after a quick drop.
+- It is not a look-ahead (the frozen-future test is clean for all eight outcomes) and it is not a scoring artefact (this is plain cents). It is about one twentieth of the 9-cent cost.
+
+**Where this leaves the build:** the rule as written says stop, so the build is stopped at this point and NOT waved through. Proposed amendment, made AFTER seeing the result and therefore put to Antigravity for an independent check and to the owner before it counts: B and C stop the build only for a positive sum that is beyond 2 standard errors AND larger than 3 cents (the same materiality line check A uses). Under that line B and C pass. If Antigravity finds a fault in the scalp code instead, that is fixed first.

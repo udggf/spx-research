@@ -36,10 +36,10 @@ def main():
     vx = pd.read_csv(os.path.join(DD, "VIX_daily.csv")); vmap = dict(zip(vx.date.astype(str).str[:10], vx.close))
     px, G, vix, sspy = load("SPY", vmap, trk); ac = G["ac"]; f = ac / px.close.to_numpy(float); d = px.date.values
     y = (sh(ac, -1) / ac - 1) * 100; on = (sh(px.open.to_numpy(float) * f, -1) / ac - 1) * 100
-    cnt = np.zeros(len(d), int); avail = np.zeros(len(d), int)
+    cnt = np.zeros(len(d), int); avail = np.zeros(len(d), int); holes = {}
     for t in NAMES:
         p2, G2, _, s2 = load(t, vmap, trk); m = dict(zip(p2.date.values, s2)); first = p2.date.values[260] if len(p2) > 260 else "9999"
-        cnt += np.array([bool(m.get(x, False)) for x in d], int); avail += (d >= first).astype(int)
+        cnt += np.array([bool(m.get(x, False)) for x in d], int); avail += (d >= first).astype(int); holes[t] = int(sum((x not in m) for x in d[d >= max(first, START)]))
     ok = (d >= START) & np.isfinite(y) & np.isfinite(vix) & (avail == len(NAMES)); pos_all = np.arange(len(d))
     if SMOKE:
         w = np.flatnonzero(ok); pm = np.random.default_rng(int(SMOKE)).permutation(w); y, on = y.copy(), on.copy(); y[w], on[w] = y[pm], on[pm]
@@ -61,9 +61,11 @@ def main():
             w = idx[grp[idx] == g_]; e2[w] = ex[w[rng.permutation(len(w))]]
         null[j] = e2[m].mean()
     b["shuffle_95th_pct"] = round(float(np.percentile(null, 95)), 3); b["above_pct_of_shuffles"] = round(float((null < b.get("next_day_pct", -9)).mean() * 100), 1)
-    lead = (b.get("n", 0) >= 3 and b["next_day_pct"] >= 0.20 and b["t_episode"] >= 2.0 and (b["first_half"][1] or -1) > 0 and (b["second_half"][1] or -1) > 0
-            and (b["without_2_best"] or -1) > 0 and b["next_day_pct"] > b["shuffle_95th_pct"])
-    res = dict(setup=dict(span=[str(d[ok][0]), str(d[ok][-1])], years=round(yrs, 1), days=int(ok.sum()), smoke=SMOKE, spy_avg_daily_move_pct=round(float(y[ok].mean()), 4)),
+    lead = False
+    if m.sum() >= 5:                                                             # the verdict uses the unrounded figures
+        mean5, t5 = epi_t(ex[m], pos_all[m]); h1, h2 = m & (d < "2020-01-01"), m & (d >= "2020-01-01"); v = np.sort(ex[m])
+        lead = bool(mean5 >= 0.20 and t5 >= 2.0 and h1.sum() and h2.sum() and ex[h1].mean() > 0 and ex[h2].mean() > 0 and v[:-2].mean() > 0 and mean5 > np.percentile(null, 95))
+    res = dict(setup=dict(span=[str(d[ok][0]), str(d[ok][-1])], years=round(yrs, 1), days=int(ok.sum()), smoke=SMOKE, spy_avg_daily_move_pct=round(float(y[ok].mean()), 4), spy_dates_missing_in_a_name=holes),
                signal_day_at_least_5_not_spy=b, verdict="LEAD" if lead else "NO LEAD",
                information=dict(spy_own_signal_days=book(sspy), at_least_5_including_spy_days=book(cnt >= THR), spy_days_among_at_least_5_pct=round(float((sspy & ok & (cnt >= THR)).sum() / max((ok & (cnt >= THR)).sum(), 1) * 100), 1),
                                 other_thresholds_not_spy={k: book((cnt >= k) & ~sspy) for k in (3, 4, 6, 7, 8)},

@@ -43,3 +43,5 @@ The cost of an option trade is roughly fixed in cents; the move it is betting on
 
 ## 7. Cost
 - None. train2 CPU, 3 workers, about 20 minutes.
+
+## RESULT (2 Dec 2026): NO LEVER by the written rule (fastest tenth below the all-points break-even hit rate by 1.35 and 2.52 points in the two halves; 1.5 needed in both for even a weak lever). The slope is steady in every cell: slowest tenth 58.06%, all points 54.84%, fastest tenth 52.63% (SPX same-day, 15 minutes). Full text in `CYCLE_LOG_0dte_v1.md`, "CS1 RESULT"; numbers in `cs1_results_v1.json`.

@@ -1,0 +1,463 @@
+{
+ "setup": {
+  "window_months": 60,
+  "lead_t": 1.5,
+  "days": 6013,
+  "events": 12781,
+  "event_types": [
+   "DAX_dn",
+   "DAX_up",
+   "FTSE_dn",
+   "FTSE_up",
+   "GLD_dn",
+   "GLD_up",
+   "HYG_vs_spy_dn",
+   "HYG_vs_spy_up",
+   "IWM_vs_spy_dn",
+   "IWM_vs_spy_up",
+   "NIK_dn",
+   "NIK_up",
+   "RSP_vs_spy_dn",
+   "RSP_vs_spy_up",
+   "TLT_dn",
+   "TLT_up",
+   "UUP_dn",
+   "UUP_up",
+   "vix9d_over_vix_high",
+   "vix9d_over_vix_low",
+   "vix_high",
+   "vix_low",
+   "vix_over_vix3m_high",
+   "vix_over_vix3m_low",
+   "vvix_high",
+   "vvix_low",
+   "yield_dn",
+   "yield_up"
+  ],
+  "mean_next_day_pct": 0.048576100572870914
+ },
+ "result": {
+  "lead_cells_a_month": [
+   0,
+   4,
+   12
+  ],
+  "lead book |t|>=1.0, every event": {
+   "events": 3844,
+   "mean_pct": 0.026,
+   "day_clustered_t": 0.58,
+   "by_period": {
+    "2008-2014": [
+     0.009,
+     0.094
+    ],
+    "2015-2019": [
+     0.052,
+     0.828
+    ],
+    "2020-2026": [
+     0.017,
+     0.237
+    ]
+   },
+   "raw": [
+    0.025821404274960352,
+    0.575829268095563
+   ]
+  },
+  "lead book |t|>=1.5, every event": {
+   "events": 1774,
+   "mean_pct": -0.021,
+   "day_clustered_t": -0.35,
+   "by_period": {
+    "2008-2014": [
+     -0.154,
+     -0.823
+    ],
+    "2015-2019": [
+     0.035,
+     0.393
+    ],
+    "2020-2026": [
+     0.011,
+     0.161
+    ]
+   },
+   "raw": [
+    -0.021126623792235136,
+    -0.3472242856612889
+   ]
+  },
+  "lead book |t|>=2.0, every event": {
+   "events": 573,
+   "mean_pct": 0.045,
+   "day_clustered_t": 0.59,
+   "by_period": {
+    "2008-2014": [
+     0.068,
+     0.368
+    ],
+    "2015-2019": [
+     -0.03,
+     -0.174
+    ],
+    "2020-2026": [
+     0.078,
+     0.906
+    ]
+   },
+   "raw": [
+    0.0447093644078815,
+    0.585672107450995
+   ]
+  },
+  "control random eligible cells": {
+   "mean_pct": -0.003,
+   "pct95": 0.044,
+   "raw95": 0.043552045141038664
+  },
+  "persistence curve: next-month % by trailing t": {
+   "t -inf .. -2": [
+    44,
+    -0.09
+   ],
+   "t -2 .. -1": [
+    564,
+    0.041
+   ],
+   "t -1 .. 1": [
+    6743,
+    0.067
+   ],
+   "t 1 .. 2": [
+    2707,
+    0.036
+   ],
+   "t 2 .. inf": [
+    529,
+    0.041
+   ]
+  },
+  "rank correlation trailing t vs next-month mean": [
+   1330,
+   0.013
+  ],
+  "long_share_of_lead_events_pct": 85.0,
+  "lead events by type [n, mean %, long share %]": {
+   "DAX_dn": [
+    30,
+    -0.081,
+    100.0
+   ],
+   "DAX_up": [
+    37,
+    -0.065,
+    3.0
+   ],
+   "FTSE_dn": [
+    47,
+    0.075,
+    100.0
+   ],
+   "FTSE_up": [
+    18,
+    -0.27,
+    100.0
+   ],
+   "GLD_dn": [
+    26,
+    -0.133,
+    100.0
+   ],
+   "GLD_up": [
+    51,
+    0.095,
+    67.0
+   ],
+   "HYG_vs_spy_dn": [
+    8,
+    -0.23,
+    0.0
+   ],
+   "HYG_vs_spy_up": [
+    96,
+    0.208,
+    100.0
+   ],
+   "IWM_vs_spy_dn": [
+    30,
+    -0.563,
+    100.0
+   ],
+   "IWM_vs_spy_up": [
+    45,
+    -0.124,
+    84.0
+   ],
+   "NIK_dn": [
+    39,
+    0.044,
+    100.0
+   ],
+   "NIK_up": [
+    165,
+    0.148,
+    100.0
+   ],
+   "RSP_vs_spy_up": [
+    47,
+    -0.261,
+    100.0
+   ],
+   "TLT_dn": [
+    46,
+    -0.986,
+    30.0
+   ],
+   "TLT_up": [
+    47,
+    -0.208,
+    100.0
+   ],
+   "UUP_up": [
+    51,
+    -0.142,
+    0.0
+   ],
+   "vix9d_over_vix_high": [
+    103,
+    0.017,
+    100.0
+   ],
+   "vix9d_over_vix_low": [
+    51,
+    -0.037,
+    100.0
+   ],
+   "vix_high": [
+    130,
+    -0.01,
+    100.0
+   ],
+   "vix_low": [
+    203,
+    0.038,
+    100.0
+   ],
+   "vix_over_vix3m_high": [
+    58,
+    -0.022,
+    100.0
+   ],
+   "vix_over_vix3m_low": [
+    19,
+    0.043,
+    100.0
+   ],
+   "vvix_high": [
+    136,
+    0.089,
+    100.0
+   ],
+   "vvix_low": [
+    72,
+    -0.017,
+    100.0
+   ],
+   "yield_dn": [
+    102,
+    0.138,
+    100.0
+   ],
+   "yield_up": [
+    117,
+    -0.09,
+    7.0
+   ]
+  },
+  "lead book split: overnight / day session mean %": [
+   0.005,
+   -0.026
+  ],
+  "lead events off dip-buy signal days [mean %, day-clustered t]": [
+   -0.094,
+   -2.073
+  ],
+  "share of lead events on dip-buy signal days %": 8.8,
+  "tradeable: one trade a day in the leads' net direction": {
+   "per_year": 66.5,
+   "long_share_pct": 86.0,
+   "all": [
+    1258,
+    -0.018,
+    -0.42
+   ],
+   "y2008_2014": [
+    298,
+    -0.13,
+    -1.1
+   ],
+   "y2015_2019": [
+    326,
+    0.04,
+    0.68
+   ],
+   "y2020_2026": [
+    634,
+    0.004,
+    0.07
+   ]
+  },
+  "stack: net of at least 3 leads one way": {
+   "all": [
+    96,
+    0.004,
+    0.01
+   ],
+   "y2008_2014": [
+    15,
+    0.076,
+    0.06
+   ],
+   "y2015_2019": [
+    40,
+    -0.019,
+    -0.08
+   ],
+   "y2020_2026": [
+    41,
+    0.001,
+    0.0
+   ]
+  },
+  "verdict_persist": "NO PERSISTENCE",
+  "verdict_money": "UNDER THE BAR",
+  "drift removed (every outcome minus the traded-months mean of +0.049%; leads re-chosen on it)": {
+   "lead book |t|>=1.0, every event": {
+    "events": 3044,
+    "mean_pct": -0.009,
+    "day_clustered_t": -0.25,
+    "by_period": {
+     "2008-2014": [
+      -0.044,
+      -0.471
+     ],
+     "2015-2019": [
+      0.01,
+      0.234
+     ],
+     "2020-2026": [
+      -0.001,
+      -0.021
+     ]
+    },
+    "raw": [
+     -0.008887588733273702,
+     -0.2455846638489603
+    ]
+   },
+   "lead book |t|>=1.5, every event": {
+    "events": 1374,
+    "mean_pct": 0.011,
+    "day_clustered_t": 0.24,
+    "by_period": {
+     "2008-2014": [
+      0.038,
+      0.384
+     ],
+     "2015-2019": [
+      -0.013,
+      -0.228
+     ],
+     "2020-2026": [
+      0.015,
+      0.188
+     ]
+    },
+    "raw": [
+     0.010547129422737339,
+     0.23524743207303878
+    ]
+   },
+   "lead book |t|>=2.0, every event": {
+    "events": 333,
+    "mean_pct": -0.032,
+    "day_clustered_t": -0.41,
+    "by_period": {
+     "2008-2014": [
+      0.073,
+      0.454
+     ],
+     "2015-2019": [
+      -0.047,
+      -0.81
+     ],
+     "2020-2026": [
+      -0.213,
+      -0.774
+     ]
+    },
+    "raw": [
+     -0.03245609891730904,
+     -0.4084954595020649
+    ]
+   },
+   "long_share_of_lead_events_pct": 44.0,
+   "lead book split: overnight / day session mean %": [
+    -0.002,
+    0.007
+   ],
+   "lead events off dip-buy signal days [mean %, day-clustered t]": [
+    -0.029,
+    -0.738
+   ],
+   "share of lead events on dip-buy signal days %": 8.1,
+   "tradeable: one trade a day in the leads' net direction": {
+    "per_year": 53.9,
+    "long_share_pct": 42.0,
+    "all": [
+     1019,
+     0.017,
+     0.39
+    ],
+    "y2008_2014": [
+     292,
+     0.029,
+     0.26
+    ],
+    "y2015_2019": [
+     352,
+     0.018,
+     0.43
+    ],
+    "y2020_2026": [
+     375,
+     0.007,
+     0.09
+    ]
+   },
+   "stack: net of at least 3 leads one way": {
+    "all": [
+     31,
+     -0.216,
+     -0.78
+    ],
+    "y2008_2014": [
+     2,
+     null,
+     null
+    ],
+    "y2015_2019": [
+     22,
+     -0.295,
+     -0.86
+    ],
+    "y2020_2026": [
+     7,
+     0.009,
+     0.01
+    ]
+   }
+  }
+ }
+}

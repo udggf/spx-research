@@ -2220,3 +2220,24 @@ Plan `PREREG_2026-12-02_ag-a16-pool-seeds-tree-freeze_v1.md` and five scripts co
 - **Scoped review of the new input code: FIX BEFORE RUN, one real fault.** The download stamps bars in New York time, so every Tokyo session was labelled one calendar day early (no Friday bars; the 5 August 2024 crash sat on 4 August). The Nikkei event on US day D was therefore the Tokyo session that opens AFTER the US close of D, inside the overnight outcome. It would have inflated a Nikkei lead and could have produced a false independent lead.
 - **Fix:** the Nikkei dates are moved forward one calendar day before its moves are built. The shuffled runs made before the fix are discarded and redone.
 - **Checked clean by the reviewer:** the three event builders (no look-ahead), DAX and FTSE dating, holiday handling, the yield change, SPY's outcome and overnight split, the dip-buy flags, both shuffle modes.
+
+## Cycle 37 RESULT (13:08 AEST, 2 Dec 2026, Claude): leads from inputs that are not SPY's own price do NOT persist
+- `cycle37_nonprice_leads_v1.py` at git `b79bca0` (design, then one review fix before the run: the Nikkei date look-ahead). SPY daily 2003 - 25 Nov 2026, 6,013 usable days, 12,781 events of 28 types, traded months from 2008. Output `cycle37_results_v1.json`.
+
+| Line (SPY's move to the next close, % of price) | Result |
+|---|---|
+| Lead book, past t at least 1.5 | -0.021% (t -0.35, 1,774 events) |
+| Random-cell control, 95th percentile | +0.044% |
+| Lead book with drift removed | +0.011% (t 0.24) |
+| Same against 100 shuffles within year x VIX range x trend | 95th percentile of their t 1.48; the real 0.24 sits at the 61st percentile |
+| Past t against next-month result, rank correlation | +0.013 (1,330 cell-months) |
+| Tradeable, one trade a day | -0.018% (t -0.42, 67 a year) |
+| Lead events on days that are not dip-buy signal days | -0.094% (t -2.07); drift removed -0.029% (t -0.74) |
+| Share of lead events on dip-buy signal days | 8.8% |
+| Verdict | NO PERSISTENCE; under the bar |
+
+- **By period, lead book:** 2008-2014 -0.154%, 2015-2019 +0.035%, 2020-2026 +0.011%. Thresholds 1.0 and 2.0: +0.026% (t 0.6) and +0.045% (t 0.6).
+- **Against what was written first:** as expected (about three chances in four of no independent persistence).
+- **What it says:** big days in bonds, gold, the dollar, yields and overseas indices, relative moves in credit, small caps and equal weight, and extremes in the VIX family do fall on different days from the dip-buy signal (only 9% overlap), but a lead in the past five years of any of them says nothing about SPY's next day. The few single events that look positive (a big up day in the Nikkei +0.15% on 165 events, a big fall in yields +0.14% on 102) are what 28 events produce by chance.
+- **Closed by the written rule:** non-price end-of-day inputs in this form.
+- **Next test, named now (cycle 38): the exit time.** Cycle 32 showed four fifths of the move after a weak close happens overnight, and cycle 29's day-session forms earned little. The overnight call has so far been sold at 15:55 the next session, carrying a whole day session that adds swing and almost no mean. Same dip-buy days, same SPX quotes already owned: sell at 09:36, 10:30, 12:00 or 15:55 the next session, for the next-day expiry and the one after. Free; design first.

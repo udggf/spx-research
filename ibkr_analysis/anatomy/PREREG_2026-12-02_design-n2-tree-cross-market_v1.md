@@ -1,6 +1,6 @@
 # PREREG design N2: the honestly scored tree with cross-market inputs added. One change to N1, same gate
 
-**Status:** plan, committed before any fit. Claude, 2 Dec 2026, about 00:10 AEST on 3 Dec by the server clock (14:10 UTC not yet read; times here are approximate). train2 CPU only.
+**Status:** plan, committed before any fit. Claude, 2 Dec 2026, 23:13 AEST by the server clock (13:13 UTC read). train2 CPU only.
 **Owner (going to sleep):** "Sure all approved ... leave you to do the refit new frozen tree adjustment enhancements etc." Read as: go on fitting an improved tree overnight, without asking each step. **Not read as:** a go on reading a reserved year; that stays his decision in the morning.
 
 ## Why this and not a re-tune of N1

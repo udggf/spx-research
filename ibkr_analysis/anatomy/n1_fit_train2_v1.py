@@ -14,7 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as H
 
 STAGE = sys.argv[1]
-OUT = os.path.join(HERE, "n1_out"); os.makedirs(os.path.join(OUT, "model"), exist_ok=True)
+XMKT = os.environ.get("N1_XMKT") == "1"        # design N2: N1 plus the 42 cross-market columns of cycle A15 (PREREG_2026-12-02_design-n2-tree-cross-market_v1.md)
+OUT = os.path.join(HERE, "n2_out" if XMKT else "n1_out"); os.makedirs(os.path.join(OUT, "model"), exist_ok=True)
 DS = os.path.join(HERE, "ag_n1_dataset.npz")
 T0 = time.time()
 P = lambda *a: print(*a, flush=True)  # noqa: E731
@@ -26,7 +27,13 @@ Y = D["Y_moves"].astype(np.float64); EXM = D["Y_exm"].astype(np.int64)
 XRAW = np.concatenate([D["Xctx"][:, :48].astype(np.float32), D["X1m"][gk].astype(np.float32), D["X5m"][gk].astype(np.float32)], axis=1)
 assert XRAW.shape[1] == 70 and Y.shape[1] == 8
 assert float(np.abs(XRAW[:, 54] - XRAW[:, 64]).max()) < 1e-3 and float(np.abs(XRAW[:, 1] - XRAW[:, 66]).max()) < 1e-3, "positions 64 / 66 are not the duplicates the specification names"
-KEEP_COLS = [i for i in range(70) if i not in (64, 66)]                       # 68 inputs
+if XMKT:
+    A15 = np.load(os.path.join(HERE, "ag_a15_dataset.npz")); adt = A15["dec_dt"].astype(np.int64); atm = A15["dec_tm"].astype(np.int64)
+    ix = pd.Series(np.arange(len(adt)), index=pd.MultiIndex.from_arrays([adt, atm])).reindex(pd.MultiIndex.from_arrays([dt, tm])).to_numpy()
+    assert np.isfinite(ix).all(), "cross-market rows are missing for some decisions"
+    XC = A15["Xctx"][:, 48:90].astype(np.float32)[ix.astype(np.int64)]; assert XC.shape[1] == 42 and np.isfinite(XC).all()
+    XRAW = np.concatenate([XRAW, XC], axis=1)
+KEEP_COLS = [i for i in range(XRAW.shape[1]) if i not in (64, 66)]            # 68 inputs (N1) or 110 (N2)
 DAY_COLS = (13, 43, 44, 45)                                                   # daily RSI, prior-day VIX, its 5-day change, the opening gap
 ACT = ["call_scalp", "call_target", "call_midline", "call_runner", "put_scalp", "put_target", "put_midline", "put_runner"]
 SPY = 0; COST = 9.0; SEEDS = (11, 22, 33, 44, 55)

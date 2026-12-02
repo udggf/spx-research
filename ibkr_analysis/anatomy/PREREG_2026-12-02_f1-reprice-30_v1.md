@@ -24,10 +24,10 @@ That the signal days themselves are right (the rule that picks them), or that qu
 
 ## RESULT (2 Dec 2026, about 23:45 AEST by the server clock): PRICES CONFIRMED, 30 of 30 exact
 Script `f1rp_reprice_train2_v1.py`, numbers `f1rp_results_v1.json` (train2). The 0DTE session's script was not read; its stores were read only.
-- **30 drawn at random from the 118:** 20 from 2016 to Apr 2022 and 10 from 2013-2015, spread over every year from 2013 to 2022.
+- **30 drawn at random from the 118:** 22 from 2016 to Apr 2022 and 8 from 2013-2015, spread over every year from 2013 to 2022.
 - **Level 1, fully independent (my strike, my prices): my code picks the same strike in 30 of 30 and gives the same return in 30 of 30. The largest difference is 0.00 of a point.** Mean return of the 30: +31.93% by my pricing, +31.93% in the file.
 - **Level 2** was therefore the same comparison: 30 of 30 MATCH; mean difference 0.000.
-- The exit quote at 15:55 was found in the next session's file for 28 of the 30; for the other 2 there was no quote for that contract at that minute and the bid was counted as zero, as the rule says, and the file agrees.
-- Expiry of the 30 trades: 1 to 5 calendar days after the signal day in every case but the 2013 to early 2015 monthlies dated on a Saturday.
+- The exit quote at 15:55 was found in the file of the next session for 29 of the 30; for the other 1 there was no quote for that contract at that minute and the bid was counted as zero, as the rule says, and the file agrees.
+- Expiry of the 30 trades: 1 to 7 calendar days after the signal day (1 day for 10 of them, 2 to 5 days for 15, 6 or 7 days for 5).
 - **What this confirms:** the step from stored quotes to returns in the two older files is right: expiry, strike, entry ask, exit bid, commission.
 - **What it does not confirm:** the signal days themselves, and whether quotes one minute after the close could be traded at the size needed.

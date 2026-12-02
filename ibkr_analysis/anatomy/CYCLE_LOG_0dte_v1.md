@@ -2832,3 +2832,14 @@ After the fact, on the 179 trades of the sealed read (months already spent; ten 
 **Limits, stated first:** the 178 were chosen for their option activity in 2022, so earlier years carry some hindsight in which names are present; measuring each stock against the average stock removes most of it. This is the stock move only; option prices come after a pass, and the option files for these stocks hold trades, not quotes.
 **The goal case, as the owner's rule asks:** a pass at +0.5% on a five-day swing of about 4.5%, on about 110 signals a year, scores about 1.4 before option costs. With the one lead (about 1) that is roughly half of what ten times a year needs. So a pass is a second leg with separate days, not the goal. It is a hold of several days, so the option would have about a week to run, not zero or one day.
 **Expected, written first:** FAIL, about 85 in 100. Published results put this effect mostly in small stocks and in earlier decades.
+
+## Cycle 50 RESULT (19:55 AEST, 2 Dec 2026, Claude): the move after an earnings report, 178 stocks. FAIL: it paid in 2016 to 2021 and reversed in 2022 to 2023. The locked years stay closed
+Design and script committed first (`a467256`). 177 stocks, 4,336 earnings events 2016 to 2023, 1,877 signals (235 a year; the median surprise is 7.6%); swing of the five-day result 9.2%. Results `cycle50_results_v1.json`. No independent review (a 60-line event study on daily bars); no shuffled run.
+| Period | Signals | To the close of R+1 | To the close of R+5 (primary) | To the close of R+10 |
+|---|---|---|---|---|
+| Discovery 2016 to 2021 | 1,251 | +0.28% (t 3.18) | **+0.56% (t 2.67)** | +0.55% (t 2.40) |
+| Validation 2022 to 2023 | 626 | +0.16% (t 0.75) | **-0.88% (t -1.68)** | -0.32% (t -0.52) |
+- Discovery meets its bar (+0.30% with t 2.5). Validation needed +0.15% with t 1.5 and came out negative: **FAIL**. By year the five-day result runs -0.09, +0.72, -0.19, +1.13, +0.13, +1.26 (2016 to 2021), then -0.45 and -1.24 (2022, 2023). Without the 5 best weeks the discovery mean halves to +0.28%.
+- In 2022 to 2023 the drift after bad surprises reversed hardest (-1.67%); after good surprises it was flat.
+- **Reading:** the same picture as cycle 43 and the 19 Nov tests: an earnings effect that existed before about 2022 and is gone, or reversed, since. It is not confirmed on unseen data, so 2024 to 2026 is not downloaded.
+- **Closed:** the post-earnings move as a second leg. With the 19 Nov results this closes the many-stocks direction on every form that the data on hand can test: cross-sectional reversal and momentum, option pricing across stocks, the run-up before earnings, selling through earnings, and the drift after them.

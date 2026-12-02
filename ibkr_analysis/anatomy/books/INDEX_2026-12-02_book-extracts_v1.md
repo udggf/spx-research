@@ -131,3 +131,21 @@ The owner: "we had their summary from Antigravity and you saved it". Correct. Th
 - **Tested from these:** Zarattini's SPY intraday momentum = Playbook H1 (24 Nov): FAIL on 2016-23 (+0.033% a traded day, 5 of 8 years positive). Bulkowski harmonics, flags, Tharp, Grimes, Carver, Crabel: Layer 4 identification (22 Nov; `LAYER4_IDENTIFICATION_PASSES_v1.md`). Nison / Bulkowski candles on SPY: the 28 Nov screen (398 cells, none survived).
 - **Bulkowski's own warnings in the saved file:** his numbers are daily single stocks 1996-2006 and he says they do not carry to ETFs or futures; 31% of textbook candles work the opposite way to the textbook (36 of 103 in the table); only 13 are "investment grade"; a high reversal rate does not mean a large move (bearish engulfing reverses 79% of the time and ranks 91st of 103 for the move that follows); and he rejects the idea that weak candles become strong in combination.
 - **Truly not on file as of 2 Dec 2026:** Morris (market breadth), Murphy (intermarket), the Stock Trader's Almanac, Kaufman's full book.
+
+## Added 3 Dec 2026: Huang Weizhong, Master Control Strategy Volume (2nd ed., 2015; Taiwan original 2005)
+- File: `huang_zhukong_zhanlue_chengjiaoliang_GEMINI_EXTRACT_2026-12-03.md` (copied from `0dte-workbench/docs/research/books/zhukong_zhanlue_chengjiaoliang_complete.md`; 214 rule rows with pages, 348 scanned pages read by Gemini).
+- **What Claude has read:** the inventory, the three summaries (E.1-E.3) and the final check. The 214 rows have NOT been read line by line; read the chapter table before coding any single rule.
+- **The book has no measured statistics at all** (0 rows in every statistics table). Every example is one Taiwan stock or index on a daily chart, 1990-2005. The percentages in the prose are the author's experience, with no sample.
+
+| Claim (page) | Status against our tests |
+|---|---|
+| Volume alone cannot time an entry or exit; it must be read with the candle and with where price sits in the move (pp. 1, 58, 123) | Consistent with ours: volume codes alone gave nothing (Layer 3c sweep 26 Nov; NB-E 2 Dec) |
+| The second "attack volume" bar, after the low of the first has held, is safer than the first (pp. 87-88) | Not coded as written. Same shape as the re-entry lead under test in N4 (first trade of a day loses, later ones pay) |
+| Volume-average cross MV5 over MV21 counts only when MV21 itself is rising and price is not under a falling 65-day average (pp. 65-68, 297-306) | Not found in our log under this form: unchecked |
+| OBV(21) zero-line crosses, used normally or inverted by the 21-day trend (pp. 135-139); VPT divergence at index bottoms (pp. 146-147); VR above 150% with averages aligned (p. 151) | Not found in our log: unchecked. All daily |
+| In a bull market watch for volume ebbing, in a bear market watch for the start of a swing (pp. 64-65) | Unchecked; regime-conditional reading, daily |
+| Accumulation, washout and distribution patterns of a "main force" in one stock (ch. 4-6); price targets from (H - L) x 1.618 / 2.618 / 4.236 | Single-stock operator behaviour: does not carry to SPY as written. The author himself says his stock parameters must not be used on an index (p. 124) |
+| Volume versions of W%R, KD, MACD are unproven (p. 123); OBV fails long-term and in bear rebounds (pp. 134-139); VR under 10 days is unreliable (p. 148) | The author is against them: no reason to test |
+| Intraday confirmation: first 30 minutes, inner / outer tape, volume-backed gaps on the 5-minute chart (pp. 92, 291, 322-323) | The time-of-day family went through SPY in round 1 (26 Nov): no more than luck. Tape data we do not hold |
+| Good news at a high lags price by two to three months and often covers distribution (pp. 313-331) | Not testable with our data |
+- **Reading for the 0DTE / 1DTE work:** a daily single-stock book. What could carry over is daily, for the next-day call: the volume-average filter (MV5 / MV21 with the slope condition) and the second-attempt idea. Neither comes with a number from the author, so any threshold would be ours and would need a search range.

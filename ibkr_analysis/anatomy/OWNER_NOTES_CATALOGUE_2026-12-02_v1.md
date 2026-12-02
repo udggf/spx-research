@@ -61,3 +61,20 @@
 
 ## 5. To close the gap in this list
 - The 83 Replay Desk decisions without a note, the 45 SPX desk answers, the 66 Playback Desk trades with their "why in / why out" fields and the chat messages (135 KB) were summarised on 27-28 Nov and 1 Dec, not re-read today. Before Batch A runs, the "why in / why out" fields and the notes are read once more against this table, and any read not in it is added as R27 onward. The raw files stay on the laptop.
+
+## 6. Added after re-reading the raw notes (2 Dec 2026, about 21:35 AEST)
+All 175 typed notes in the desk files were read against the table (120 Replay Desk, 45 SPX desk, 30 teach-back, 40 bot-check and 66 Playback answers; the raw files stayed on the laptop). Most notes are instances of R1 to R26. Six reads were missing or only half captured:
+
+| # | His read, in his words | How the models see it today | Tested? | Status |
+|---|---|---|---|---|
+| R2b | The forming higher-timeframe candle "opened lower then pushed higher" (s004, s009, s039), or "opened higher, now lower" (s018, s040, b027) | Gap and the day's push from the open, as two separate numbers | Batch A coded R2 by the TAILS only, so this half of his read was not tested | INPUT ONLY; goes into Batch B |
+| R27 | A daily moving average holding as support: "daily level MA 60 seem to be holding" (b019), "MA support on daily level, potential reversal on 1m" (b024) | Only the ORDER of the daily EMAs (the stack); nothing says price is sitting on one | Never | NOT CODED; Batch C |
+| R28 | Volume on the hourly bars: "volume on hourly 11 and 10 are huge, suggesting many swapped hands, now pumping" (s016); "not much volume" (t015) | 1-minute and 5-minute volume only, and the tree does not use them (0.00%) | Never | NOT CODED; Batch C |
+| R29 | A failed retest of a named earlier swing: "950 high was not reached when it tried recovering on 5m" (b034); "see how 1m goes if it breaks the previous high made at 1403" (s024); "may break lower from the previous low set 930" (s017) | Distance to the nearest pivot | Never as he states it | NOT CODED; Batch C (with R17) |
+| R30 | A failed breakdown: "1m attempted to drop at 1226 but regained the lower band" (t016); "attempt to claim mid band but getting squashed down" (s012, s020, the mirror) | Failed-push counts, loosely | Never as he states it | NOT CODED; Batch C (with R18) |
+| R31 | The last few daily candles as a sequence: "daily trend from the look of three candles looks good, rose from the lower band" (b014); "one up candle on the day chart could be the beginning of a good trend" (t000) | Daily band position and RSI; no candle sequence | Never | NOT CODED; Batch C |
+
+**What the re-read confirms about his method:**
+- **He holds far more often than the desk buttons show.** A large share of the notes end in "hold", "wait one more candle", "no clear sign yet", "can also hold". The catalogue's R7 and R23 (waiting, and a plan with branches) are the core of how he trades, not an add-on.
+- **Almost every note names two or three timeframes and what each is doing.** The unit of his read is "long frames say X, short frames say Y", which no single input in the models expresses.
+- **Named price levels with a time attached** ("the 10:15 high", "the low made at 13:08") recur. He remembers specific swings; the models get one "distance to the nearest pivot".

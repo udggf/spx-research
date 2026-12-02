@@ -27,3 +27,5 @@
 
 ## 5. Cost
 - None. Seconds of train2 CPU.
+
+## RESULT (2 Dec 2026): Q1 NOT SHOWN; Q2 a weak early hint when the hour is flat, a failed turn more often than not when the hour is opposite. The difference statistic of section 4 was biased (it selected days containing both kinds of moment) and was replaced after the first read by a difference over all rows with a day-clustered standard error; the first figures are discarded. Full text in `CYCLE_LOG_0dte_v1.md`, "TF1 RESULT"; numbers in `tf1_results_v1.json` under `corrected_differences_all_rows_day_clustered`.

@@ -113,3 +113,33 @@ for nm, tt, cc in (("hour_flat", T_[T_["L"] == 0], Cb[Cb["L"] == 0]), ("hour_opp
 out["Q2_short_turns_first"] = q2
 json.dump(out, open(os.path.join(HERE, "tf1_results_v1.json"), "w"), indent=1)
 print(json.dumps(out, indent=1))
+
+
+# ---- CORRECTION ADDED AFTER THE FIRST READ (2 Dec 2026). The planned `diff` pairs the two groups on days that contain BOTH. That is a
+# selection on the future: a day that has an "agree" moment is a day on which price did move that way, so the silent moments of the same
+# day look good by construction (the planned figures, -25 to -75 cents with t of -11 to -16, against group means that differ by 3 cents,
+# are that artefact). The honest comparison uses every row of each group, with a day-clustered standard error for the difference of means.
+def cdiff(a, b, col):
+    ya = a[col].to_numpy(float); yb = b[col].to_numpy(float); da = a["date"].to_numpy(); dbb = b["date"].to_numpy()
+    oka, okb = np.isfinite(ya), np.isfinite(yb); ya, da, yb, dbb = ya[oka], da[oka], yb[okb], dbb[okb]
+    if len(ya) < 30 or len(yb) < 30: return (None, None)
+    y = np.concatenate([ya, yb]); x = np.concatenate([np.ones(len(ya)), np.zeros(len(yb))]); d = np.concatenate([da, dbb])
+    beta = ya.mean() - yb.mean(); e = y - np.where(x == 1, ya.mean(), yb.mean()); xt = x - x.mean()
+    se = np.sqrt((pd.Series(xt * e).groupby(d).sum() ** 2).sum()) / (xt ** 2).sum()
+    return (round(float(beta), 2), round(float(beta / se), 2))
+
+
+cor = {"Q1": {}, "Q2": {}}
+for H in (15, 30, 60):
+    c = "g%d" % H
+    cor["Q1"]["%dm" % H] = {"agree_minus_silent": {"all": cdiff(grp["agree"], grp["silent"], c), "2019_2021": cdiff(grp["agree"][grp["agree"]["dt"] < 20220101], grp["silent"][grp["silent"]["dt"] < 20220101], c),
+                                                  "2022_Apr2026": cdiff(grp["agree"][grp["agree"]["dt"] >= 20220101], grp["silent"][grp["silent"]["dt"] >= 20220101], c)},
+                            "against_minus_silent": {"all": cdiff(grp["against"], grp["silent"], c), "2019_2021": cdiff(grp["against"][grp["against"]["dt"] < 20220101], grp["silent"][grp["silent"]["dt"] < 20220101], c),
+                                                    "2022_Apr2026": cdiff(grp["against"][grp["against"]["dt"] >= 20220101], grp["silent"][grp["silent"]["dt"] >= 20220101], c)}}
+    for nm, tt, cc in (("hour_flat", T_[T_["L"] == 0], Cb[Cb["L"] == 0]), ("hour_opposite", T_[T_["L"] == -T_["ask"]], Cb[Cb["L"] == -Cb["ask2"]])):
+        cor["Q2"].setdefault(nm, {})["%dm" % H] = {"all": cdiff(tt, cc, c), "2019_2021": cdiff(tt[tt["dt"] < 20220101], cc[cc["dt"] < 20220101], c), "2022_Apr2026": cdiff(tt[tt["dt"] >= 20220101], cc[cc["dt"] >= 20220101], c)}
+tt, cc = T_[T_["L"] == 0], Cb[Cb["L"] == 0]
+cor["Q2"]["hour_flat"]["hour_follows_60m_points"] = cdiff(tt.assign(v=tt["fol60"].astype(float) * 100), cc.assign(v=cc["fol60"].astype(float) * 100), "v")
+out["corrected_differences_all_rows_day_clustered"] = cor
+json.dump(out, open(os.path.join(HERE, "tf1_results_v1.json"), "w"), indent=1)
+print("CORRECTED:", json.dumps(cor))

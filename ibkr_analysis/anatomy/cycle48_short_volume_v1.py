@@ -1,10 +1,11 @@
 """Cycle 48 (design: CYCLE_LOG_0dte_v1.md, "Cycle 48 design"; committed to git BEFORE the first run). Free public data, train2.
-An end-of-day input class not used before: off-exchange short-sale volume, from the regulator's daily files (FINRA Reg SHO, two reporting
-facilities FNSQ + FNYX, which together equal the consolidated file where that exists). The file for day D is published on the evening of D,
+An end-of-day input class not used before: off-exchange short-sale volume, from the regulator's daily files (FINRA Reg SHO: the two main reporting
+facilities FNSQ + FNYX, plus the small third one FNQC where it has rows; a day counts when both main ones have the symbol). The file for day D is published on the evening of D,
 after the option market has closed, so the earliest trade is on D+1.
 Inputs for day D:
   SPY_SH    SPY short volume / SPY off-exchange volume
-  MEGA_SH   mean of the same ratio over AAPL AMZN GOOGL META MSFT NVDA TSLA (those with data that day; FB = META, GOOG = GOOGL before April 2014)
+  MEGA_SH   mean of the same ratio over AAPL AMZN GOOGL META MSFT NVDA TSLA, only on days when all seven have data (so from May 2012);
+            FB = META until 8 June 2022 (a different fund used the symbol META before that and is dropped); GOOG = GOOGL before April 2014
   SPY_OFF   SPY off-exchange volume / SPY total volume of the day (Yahoo daily volume)
 Events (12): each input in the top / bottom fifth of its own last 60 days (today included), or its daily change beyond +/- 1.5 x the sd of
 the previous 60 daily changes.
@@ -20,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 
 H = os.path.expanduser("~"); HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "c48"); DD = os.path.join(H, "mm", "conf_v1", "c34", "data")
-START, END = "2010-01-04", "2026-11-25"; SMOKE = os.environ.get("C48_SMOKE"); FAC = ("FNSQ", "FNYX"); MEGA = ["AAPL", "AMZN", "GOOGL", "META", "MSFT", "NVDA", "TSLA"]
+START, END = "2010-01-04", "2026-11-25"; SMOKE = os.environ.get("C48_SMOKE"); FAC = ("FNSQ", "FNYX", "FNQC"); MAIN = ("FNSQ", "FNYX"); MEGA = ["AAPL", "AMZN", "GOOGL", "META", "MSFT", "NVDA", "TSLA"]
 KEEP = {"SPY", "QQQ", "IWM", "FB", "GOOG", *MEGA}; URL = "https://cdn.finra.org/equity/regsho/daily/{f}shvol{d}.txt"
 S = pd.Series; sh = lambda x, m: S(x).shift(m).to_numpy()                       # noqa: E731
 BL = lambda x: np.nan_to_num(np.asarray(x, dtype=float), nan=0).astype(bool)    # noqa: E731
@@ -53,21 +54,24 @@ def get1(job):
 def fetch():
     os.makedirs(W, exist_ok=True); days = [x for x in spy().date if START <= x <= END]; st_fn = os.path.join(W, "status.json"); st = json.load(open(st_fn)) if os.path.exists(st_fn) else {}
     pq = os.path.join(W, "shvol.parquet"); have = pd.read_parquet(pq) if os.path.exists(pq) else pd.DataFrame(columns=["date", "fac", "sym", "short", "total"])
-    jobs = [(f, d) for d in days for f in FAC if st.get(f"{f}{d}") not in ("ok", "empty", "http403", "http404")]; print("to fetch", len(jobs), "of", len(days) * len(FAC), flush=True); new = []
+    jobs = [(f, d) for d in days for f in FAC if st.get(f"{f}{d}") not in (("ok",) if f in MAIN else ("ok", "empty", "http403", "http404"))]; print("to fetch", len(jobs), "of", len(days) * len(FAC), flush=True); new = []
     with ThreadPoolExecutor(4) as ex:
         for i, (f, d, s, rows) in enumerate(ex.map(get1, jobs)):
             st[f"{f}{d}"] = s; new.extend(rows)
             if i % 500 == 499:
                 have = pd.concat([have, pd.DataFrame(new, columns=have.columns)], ignore_index=True); new = []; have.to_parquet(pq, index=False); json.dump(st, open(st_fn, "w")); print(i + 1, "done", flush=True)
     have = pd.concat([have, pd.DataFrame(new, columns=have.columns)], ignore_index=True).drop_duplicates(["date", "fac", "sym"]); have.to_parquet(pq, index=False); json.dump(st, open(st_fn, "w"))
-    c = pd.Series(list(st.values())).value_counts().to_dict(); print("status", c, "| rows", len(have), "| SPY days with both facilities", int((have[have.sym == "SPY"].groupby("date").fac.nunique() == 2).sum()), "of", len(days), flush=True)
+    bad = sorted(k for k, v in st.items() if v != "ok" and k[:4] in MAIN); print("main-facility files not ok:", len(bad), bad[:40], flush=True)
+    c = pd.Series(list(st.values())).value_counts().to_dict(); print("status", c, "| rows", len(have), "| SPY days with both facilities", int((have[(have.sym == "SPY") & have.fac.isin(MAIN)].groupby("date").fac.nunique() == 2).sum()), "of", len(days), flush=True)
 
 
 def inputs(P):
-    V = pd.read_parquet(os.path.join(W, "shvol.parquet")); V["sym"] = V.sym.replace({"FB": "META"}); V.loc[(V.sym == "GOOG") & (V.date < "2014-04-03"), "sym"] = "GOOGL"; V = V[V.sym != "GOOG"]
-    n = V.groupby(["date", "sym"]).fac.nunique(); T = V.groupby(["date", "sym"])[["short", "total"]].sum(); T = T[(n == 2) & (T.total > 0)]; T["ratio"] = T.short / T.total; R = T.ratio.unstack("sym"); TV = T.total.unstack("sym")
-    X = pd.DataFrame(index=P.date.values); X["SPY_SH"] = R["SPY"].reindex(X.index); X["MEGA_SH"] = R[[m for m in MEGA if m in R]].reindex(X.index).mean(axis=1, skipna=True)
-    X["SPY_OFF"] = TV["SPY"].reindex(X.index).to_numpy() / P.volume.to_numpy(float); X.loc[(X.SPY_OFF <= 0) | (X.SPY_OFF > 1.5), "SPY_OFF"] = np.nan; return X
+    V = pd.read_parquet(os.path.join(W, "shvol.parquet")).drop_duplicates(["date", "fac", "sym"])
+    V = V[~((V.sym == "META") & (V.date < "2022-06-09")) & ~((V.sym == "FB") & (V.date >= "2022-06-09"))].copy()      # before 9 June 2022 "META" was another fund; after it "FB" is not Facebook
+    V["sym"] = V.sym.replace({"FB": "META"}); V.loc[(V.sym == "GOOG") & (V.date < "2014-04-03"), "sym"] = "GOOGL"; V = V[V.sym != "GOOG"]
+    n = V[V.fac.isin(MAIN)].groupby(["date", "sym"]).fac.nunique().reindex(V.groupby(["date", "sym"]).size().index).fillna(0); T = V.groupby(["date", "sym"])[["short", "total"]].sum(); T = T[(n == 2) & (T.total > 0)]; T["ratio"] = T.short / T.total; R = T.ratio.unstack("sym"); TV = T.total.unstack("sym")
+    X = pd.DataFrame(index=P.date.values); X["SPY_SH"] = R["SPY"].reindex(X.index); X["MEGA_SH"] = R.reindex(columns=MEGA).reindex(X.index).mean(axis=1, skipna=False)      # all seven or nothing
+    X["SPY_OFF"] = TV["SPY"].reindex(X.index).to_numpy() / P.volume.to_numpy(float); X.loc[(X.SPY_OFF <= 0) | (X.SPY_OFF > 1.0), "SPY_OFF"] = np.nan; return X
 
 
 def run():
@@ -86,14 +90,15 @@ def run():
 
     def tstat(v):
         return float(v.mean() / (v.std(ddof=1) / np.sqrt(len(v)))) if len(v) >= 30 else 0.0
-    res = dict(setup=dict(span=[str(d[ok][0]), str(d[ok][-1])], days=int(ok.sum()), smoke=SMOKE, coverage={k_: int((X[k_].notna().to_numpy() & ok).sum()) for k_ in X.columns},
+    rn = lambda v: None if not np.isfinite(v) else round(float(v), 3)            # noqa: E731
+    res = dict(setup=dict(span=[str(d[ok][0]), str(d[ok][-1])], days=int(ok.sum()), smoke=SMOKE, days_dropped_for_no_vix=int(((d >= START) & np.isfinite(O1) & np.isfinite(O2) & ~np.isfinite(vix)).sum()), coverage={k_: int((X[k_].notna().to_numpy() & ok).sum()) for k_ in X.columns},
                           by_year_spy_days={str(y): int(((np.array([x[:4] for x in d]) == str(y)) & ok & X.SPY_SH.notna().to_numpy()).sum()) for y in range(2010, 2027)}), tests={})
     raw = {}
     for en, m0 in ev.items():
         m = m0 & ok
         for yn, y in Y.items():
             k_ = f"{en} | {yn}"; raw[k_] = (float(y[m].mean()) if m.sum() else 0.0, tstat(y[m]), float(y[m & half].mean()) if (m & half).sum() else np.nan, float(y[m & ~half].mean()) if (m & ~half).sum() else np.nan)
-            res["tests"][k_] = dict(n=int(m.sum()), mean_pct=round(raw[k_][0], 3), t=round(raw[k_][1], 2), first_half=[int((m & half).sum()), round(raw[k_][2], 3)], second_half=[int((m & ~half).sum()), round(raw[k_][3], 3)])
+            res["tests"][k_] = dict(n=int(m.sum()), mean_pct=round(raw[k_][0], 3), t=round(raw[k_][1], 2), first_half=[int((m & half).sum()), rn(raw[k_][2])], second_half=[int((m & ~half).sum()), rn(raw[k_][3])])
     rng = np.random.default_rng(20261202); idx = np.flatnonzero(ok); mx = np.empty(500); M = [m0 & ok for m0 in ev.values()]
     for j in range(500):                                                        # both outcomes shuffled together within year x VIX range x trend
         pm = np.arange(len(d))

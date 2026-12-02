@@ -2648,3 +2648,11 @@ Plan and script committed before the run (`0ee9af4`). SPX 772 days (3 Apr 2023 -
 **Expected, written first:** NO LEAD, about 9 in 10. The published effect of this data is on returns over weeks, not the next day. With about 4,000 days the test can see an effect of 0.10% (t about 3), so a miss is informative.
 **Checks before the result is read:** an independent review of the script; a shuffled-outcome run; coverage by year.
 **Cost:** none. About 8,500 small downloads on train2, 4 at a time, keeping 11 symbols and discarding the rest.
+
+## Cycle 48: independent review and amendment 1 (17:20 AEST, 2 Dec 2026, Claude; BEFORE any result is read; the download was running, no outcome computed)
+The reviewer found **no look-ahead** (events end at day D, outcomes start at D+1's open and D+1's close) and two data faults, both fixed:
+- **Wrong security under the symbol META.** Before 9 June 2022 "META" was a different fund while Facebook traded as FB; the script would have added that fund's volume to Facebook's for about seven months. Fixed: META rows before 9 June 2022 and FB rows from that day are dropped.
+- **My statement that two facilities equal the consolidated file is false in later years.** A third facility (FNQC) carries about 1% of the volume from some point after 2019 (on 3 Nov 2025 it is exactly the gap). Fixed: FNQC is downloaded too and added where it has rows; a day still counts only when both main facilities have the symbol.
+- Also fixed: a refused or unreadable main-facility file is retried on the next fetch and listed, not dropped for good; duplicates are removed when the inputs are built; SPY's off-exchange share is kept only between 0 and 1; days without a VIX value are counted in the output.
+- **Change to the design's words:** the seven-stock mean is computed only on days when all seven have data (so from May 2012, after Facebook listed), because a change in membership is a step in the level that could fire events by itself. The other two inputs still start in 2010.
+- **Limit that cannot be fixed:** the regulator serves today's version of each file, which may include later corrections, not the first evening's version.

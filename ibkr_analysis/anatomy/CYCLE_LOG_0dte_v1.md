@@ -3096,3 +3096,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 ### OWNER DECISIONS for the next tree design (09:00 AEST 3 Dec 2026, recorded by Claude, A-line)
 - In reply to three questions: (1) the single final confirmation may use **2 Dec 2025 to 25 Nov 2026** ("2025 to 2026"); calendar 2021 stays reserved and untouched; (2) **yes**, Antigravity audits the plan and the code before any run; (3) the cap is **confirm only**: other markets may confirm or cancel a chart signal, never start one.
 - Added as section 8 of `PROMPT_2026-12-03_antigravity_n5-design-ideas-and-audit_v1.md`. Nothing is fitted until Antigravity has replied, the full plan is written and audited, and the owner says go.
+
+### WHILE ANTIGRAVITY REVIEWS (09:05 AEST 3 Dec 2026, Claude, A-line): two papers written, nothing run
+- Owner: "Lets do it 1 2 3 4" (the crypto read due today; which nightly books to keep and move; the confirmation data, inputs only; the tree's day-type reading as a filter, on paper).
+- `SPEC_2026-12-03_confirmation-dataset-dec2025-nov2026_DRAFT_v1.md`: how the dataset for 2 Dec 2025 to 25 Nov 2026 is to be built (same code with a two-change diff, inputs and outcomes in separate files with the outcomes closed, counts-only build log, six acceptance checks that read no outcome, open points). Raw one-minute files exist to 2026-11 for all 14 symbols (listed, not opened). Nothing built.
+- `QUESTION_2026-12-03_day-type-reading-as-filter-for-dip-call_v1.md`: one pre-fixed breadth measure at 15:55 on dip-signal days as a filter for the next-day call. Only 79 signal days are usable (113 from 2019, less 19 in 2021 with margins and 15 from 20 Nov 2025), so only a difference of about 60 points a trade could be seen: recommended not to run on history; the number can be noted beside the forward record (the 0DTE session and the owner decide). Not run.
+- Rows-only check of last night: the nine A17 ledgers wrote their 2 Dec row at 22:13 UTC; the quote recorder wrote the full 2 Dec session (no folder for 1 Dec).
+- Pending: the crypto LP Step A read is registered for 3 Dec from 10:10 AEST (not before); the choice of nightly books is the owner's.

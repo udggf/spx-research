@@ -32,3 +32,26 @@ If either fails, the read does not happen.
 - **If the truth is the 12 cents seen on the allowed years, the read passes about one time in four** and otherwise reads UNCLEAR. I expect UNCLEAR more than anything else.
 - **Could a pass reach the goal?** Not by itself: an edge of 12 to 17 cents is close to an option's cost. A pass would show the intraday effects are real and persisting into a year they were not built on; it would be a reason to look for a cheaper way to trade them, not a strategy.
 - After this read the window is spent for any scorecard of these votes. Calendar 2021 remains.
+
+## RESULT (2 Dec 2026, 22:56 AEST by the train2 clock; earlier stamps in this file ran about an hour ahead): the read FAILS
+**Step 1, build (allowed rows 10 Jan 2022 to 19 Nov 2025; 69,840 decisions, 970 days).** Five votes kept: F1 hourly turn (+4.7 cents; halves +5.0 / +4.3), F3 solid candle (+4.5; +6.0 / +3.0), F4 short stretch with the daily on the far side (+24.3, t 2.2; +27.1 / +21.5), G2 contraction-day breakout (+8.9; +8.6 / +9.3), G3 with a heavy-volume candle (+6.8, t 2.7; +6.8 / +6.7). Dropped: G1 VWAP reclaim (-2.2 in 2022-2023), G4 quiet wide bar (too few in the first half), G5 pre-FOMC (-0.8). In the build period: one vote +4.2 cents, two +16.4 (t 3.5), three or more +28.3 (t 2.6), two or more +17.5 (t 3.7; 5,529 moments, about 6 a day). Frozen: `s3_frozen.json`, sha256 0ac7cff6d9011116, committed (`3b98f86`) before any reserved row was opened.
+**Step 2, dry run:** the inputs rebuilt through 25 Nov 2026 are identical to the old file on every shared row (largest difference 0), and the read code gives the same figure as the build code on 2024 to 19 Nov 2025 (+13.86 cents on 2,765 moments, both paths). PASS.
+**Step 3, the one read: 2 Dec 2025 to 25 Nov 2026, 17,856 decisions on 248 days.**
+
+| | Moments (days) | Mean at 60 min | t |
+|---|---|---|---|
+| **Two or more votes agreeing (the frozen rule)** | 1,272 (233) | **-8.6 cents** | -1.23 |
+| Exactly one vote | 6,801 (248) | -3.7 | -1.04 |
+| One position at a time | 531 trades, 2.1 a day | -8.2 | -1.05 |
+| Without its 2 best days | | -12.5 | |
+| F1 hourly candle turn | 5,258 | +4.0 | 0.82 |
+| F3 solid candle through mid | 1,037 | -13.9 | -1.60 |
+| F4 short stretch, daily far side | 303 | -13.4 | -0.95 |
+| G2 contraction-day breakout | 3,206 (72 days) | -14.4 | -1.69 |
+| G3 with a heavy-volume candle | 2,050 | -3.5 | -1.14 |
+
+- **By the written bar: FAIL** (the mean for two or more votes is below zero; none of the three pass conditions is met).
+- **What it shows:** the scorecard read +17.5 cents with a t of 3.7 on the years it was built on and -8.6 on the year after. Four of the five votes turned negative; only the hourly turn kept its sign, at a third of its size. The leans were mostly selection: votes were picked because they leaned the right way, and a t near 2 on picked items does not survive a new year. The hypothesis that these effects belong to the period since 2022 and persist is not supported.
+- **What the reserved year did:** it stopped a t of 3.7 from being believed. That is what it was kept for.
+- **Spent:** 2 Dec 2025 to 25 Nov 2026 for any scorecard of these votes. **Untouched:** calendar 2021. The rebuilt input file held 2021 and reserved rows; it was deleted after the read.
+- **Closed by this read:** the 5-minute additive scorecard on SPY. With the tree (gate, 2 Dec) and the 36 single checks, the 5-minute SPY-candle line has now failed its three cleanest tests.

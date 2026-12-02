@@ -3005,3 +3005,13 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - Plan `PREREG_2026-12-02_scorecard-s2-more-families_v1.md` (commit `3e6da56`, before the run), script `s2_scorecard_train2_v1.py`. Eight candidate votes from six families (three from S1; VWAP reclaim and Crabel contraction breakout from the 26 Nov rule tests; two volume votes; pre-FOMC). Seven kept by the build rule.
 - Size 1: +6.7 build / +5.7 gate (t 2.5 / 2.0). Size 2: +12.3 / +12.2 (t 2.8 / 2.1). Size 3: +3.3 / +13.5 (699 / 308 moments). Judged (gate, 3+ against 1): +6.3 cents, t 0.48: NO PASS. No threshold reaches 18 cents. The 5-minute additive line is closed by the written rule; reserved years not read.
 - Structural reading: the 5-minute leans found tonight are 1 to 2 hundredths of a percent an hour; same-day options need several times that. Checked before naming anything as next: the Fed eve as a next-day call (cycle 41), holiday eves (42), earnings eves (43), straddles by forecast move (cycle 4) were all run by the 0DTE session already.
+
+
+### S3 RESULT (22:56 AEST by the train2 clock, 2 Dec 2026, Claude): the recent-era scorecard read ONCE on the reserved year - FAIL
+- **Owner:** offered this test with the warning that it uses one reserved year; he said to wait for two books, then "Just do them some issue with those books". Taken as the go. Calendar 2021 not touched.
+- Plan `PREREG_2026-12-02_scorecard-s3-recent-era-reserved-read_v1.md` (commit `4508941`) before the build; frozen rule committed (`3b98f86`, sha256 0ac7cff6d9011116) before any reserved row; dry run PASS (inputs identical, read path = build path on 2024 to Nov 2025).
+- Build (2022 to 19 Nov 2025): five votes kept (hourly turn, solid candle, short stretch with the daily on the far side, contraction-day breakout, with a heavy-volume candle); two or more agreeing +17.5 cents (t 3.7); one +4.2; three or more +28.3.
+- **Read (2 Dec 2025 to 25 Nov 2026, 248 days): two or more agreeing -8.6 cents (t -1.23; 1,272 moments); one vote -3.7; one position at a time -8.2 on 531 trades. Votes alone: hourly turn +4.0, solid candle -13.9, short stretch -13.4, contraction breakout -14.4 (t -1.7), heavy-volume -3.5. FAIL by the written bar.**
+- The in-sample t of 3.7 did not survive one new year: the leans were mostly selection. The 5-minute additive scorecard on SPY is closed. With the tree's gate and the 36 single checks, the 5-minute SPY-candle line has failed its three cleanest tests today.
+- The rebuilt input file `s3_reserved_prep.npz` (it held 2021 and reserved rows) was deleted from train2 after the read. `holdout_2021.py` unchanged.
+- **Clock:** my stamps since the NB-D entry drifted ahead again by about an hour; this entry's time is read from the server (12:56 UTC).

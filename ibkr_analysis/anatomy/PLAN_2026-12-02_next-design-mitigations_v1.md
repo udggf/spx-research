@@ -82,3 +82,6 @@ Order kept: the null run starts at once (it only exercises the code on shuffled 
 
 ## 9. Outcome of design N1 (2 Dec 2026, 22:28 AEST)
 Null run PASS. Gate G NO PASS: 13 trades in four test years (0, 2, 7, 4), mean -102.9 cents (t -0.98). No final models. **The reserved years were not read and stay reserved.** Full result: `PREREG_2026-12-02_design-n1-tree-real-cents_v1.md` section 13.
+
+## 10. One reserved year used (2 Dec 2026, 22:56 AEST)
+On the owner's word ("Just do them"), the frozen scorecard S3 was read once on 2 Dec 2025 to 25 Nov 2026: FAIL (-8.6 cents for two or more agreeing votes, t -1.2; +17.5 on its build years). `PREREG_2026-12-02_scorecard-s3-recent-era-reserved-read_v1.md`. **Calendar 2021 is still reserved and untouched.** `holdout_2021.py` is unchanged: the 2025-2026 window stays blocked for ordinary scripts, so nothing drifts onto it by accident.

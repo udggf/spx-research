@@ -28,3 +28,38 @@ Files (train2, read-only): `~/mm/conf_v1/c47/cycle47_sessions_v1.csv`, `c30/cycl
 - Part A: the log's figures reproduce. The pooled mean is real in sign; grouped by episode the pooled t falls to somewhere between 1.5 and 2.2.
 - Part B: **weighting will most likely NOT help out of period** (about one chance in four that it does). The triggers do not agree across periods, and 180 trades are too few to learn weights from. The base stake picked on two periods will land between 7.5% and 15%.
 - Goal case, as the owner's rule asks: this cannot turn the lead into ten times a year; cycle 40 already showed about 30% a year at the best flat stake. The value of this run is to know how far the one surviving lead can be trusted, and whether a simple flat stake is the right way to hold it.
+
+## RESULT (2 Dec 2026, about 23:15 AEST by the server clock)
+Script `f1ra_recheck_allocation_train2_v1.py`, numbers `f1ra_results_v1.json` (train2). The 0DTE session's files were read only.
+
+### Part A. The figures reproduce exactly
+| Period | Trades | Mean a trade | t | Winners | Median | Without best 3 | Same call on other days | Welch t |
+|---|---|---|---|---|---|---|---|---|
+| 2013-2015 | 34 | +14.9% | 0.85 | 50% | +2.5% | -6.3% | -5.9% (630) | 1.17 |
+| 2016 to Apr 2022 | 84 | +24.1% | 1.99 | 49% | -5.6% | +14.5% | -3.6% (1,507) | 2.24 |
+| May 2022 to Nov 2026 | 62 | +42.8% | 2.01 | 48% | -29.4% | +22.3% | -5.0% (1,067) | 2.21 |
+
+No discrepancy with the log in any figure. One signal day without a price in the first and third files, as the log states.
+
+**The 180 trades together (new):**
+- Mean +28.8% a trade; t 2.94 plain, 3.32 with trades grouped into 111 sell-off episodes. Resampling whole episodes: the mean is above zero in every draw and above +10% in 99% of them; 5th to 95th percentile +15% to +44%. (I expected the grouped t to fall to 1.5 to 2.2. It did not: I was wrong on that.)
+- **It leans on a few trades:** the median trade loses 6.5%; 49% win; the 10 best trades make 67% of the total gain; without the best 5 the mean is +17.8%, without the best 10 it is +9.9%.
+- By trigger: A +58.3% (37), B +32.7% (50), C +15.0% (93). C, half of all trades, made +2.6% and +2.0% in the two older periods and +38.3% in the newest.
+- First signal of a sell-off +14.0% (111); later signals +52.6% (69).
+
+### Part B. Weighting the stake by trigger or by place in the sell-off does NOT help out of period
+| Held out | Picked on the other two | Picked: growth a year (worst drop) | Flat 10%: growth a year (worst drop) | Flat stake picked on the other two |
+|---|---|---|---|---|
+| 2013-2015 | 20% base, A doubled, first halved | +21.5% (-48%) | +13.7% (-28%) | 20%: +16.3% |
+| 2016 to Apr 2022 | 25% base, A doubled, first skipped | +23.7% (-84%) | +27.5% (-47%) | 20%: +41.6% |
+| May 2022 to Nov 2026 | 25% base, C skipped | +41.7% (-83%) | +50.5% (-37%) | 20%: +71.7% |
+
+- **By the written rule: WEIGHTING DOES NOT HELP.** The picked weighting beats the flat 10% stake in 1 of 3 held-out periods and loses over the three together (total growth 3.47 against 3.76), with drops of 48% to 84%.
+- **Why:** the weightings that look best on two periods (skip the ordinary dip; skip or halve the first signal; double the fear dip) are not the ones that are best on the third. With every one of the 180 trades at once the best weighting shows +77% a year: that figure is fitted to the same trades it is scored on and the leave-one-out test says not to believe it.
+- **The size of the flat stake is a real choice, and it is a trade between growth and drops, not a free gain.** On all 180 trades, growth a year by flat stake: 5% +17.7%, 7.5% +25.2%, 10% +31.7%, 12.5% +37.1%, 15% +41.1%, 20% +45.2%, 25% +43.7%. Growth peaks near 20% and held up out of period in all three folds, but the 0DTE session's account test (cycle 40, whole contracts, 2016-2026) found a worst drop of about 81% at 20% against 41% at 10%. This run does not model whole contracts, so its growth figures are a little flattering.
+- **Note on 2021:** the 19 dip-call trades of 2021 are in the 0DTE session's file from cycle 30 and were already public in the log; nothing of the A-line's reserved 2021 minute data was opened.
+
+### What this says about the lead
+- The arithmetic is right, and pooled over three separate stretches it is the strongest thing on file (t about 3; positive in each stretch; clearly above the same call on other days).
+- It is a lumpy bet: half the trades lose, the middle trade loses, and a handful of very large winners carry it. That is why the stake matters more than any weighting.
+- Unchecked by anyone outside the 0DTE session: the option prices in the two older files. **Next test, named:** re-price a random 30 of the 118 older trades from the raw quotes with separately written code, and compare trade by trade.

@@ -2100,3 +2100,25 @@ Plan `PREREG_2026-12-02_ag-a16-pool-seeds-tree-freeze_v1.md` and five scripts co
 - **Review: CLEAN to run.** No look-ahead in the eight weak-close events or the dip-buy rule; next-day and overnight outcomes are on the dividend-adjusted series; Yahoo's prices are split-adjusted only, so nothing is adjusted twice; all 18 files line up with SPY's dates. 300 fresh shuffles gave a pooled t centred on zero (spread 0.96 and 0.88) and a t of 2.5 or more once in 300 for each rule; my 13 shuffles gave no false pass.
 - **Two conditions added to BREADTH, written now:** (1) the two period conditions must also hold without each period's 2 best days, because one market-wide day can carry a period (15 names flagged on 20 Nov 2026, before a very large up day); (2) the scoreboard ratio counts only if both books have a mean above 0, because the scoreboard ignores sign.
 - **To quote beside the period means:** the whole-sample drift makes the signal-day figure look about +0.03% better in 2016-2021 and about 0.01-0.02% worse in 2022-2026 than each period's own drift would.
+
+## Cycle 34 RESULT (11:36 AEST, 2 Dec 2026, Claude): the lead is on other equity names too, but mostly on the SAME days as SPY. NO BREADTH by the written rule
+- `cycle34_breadth_by_instrument_v1.py` at git `3ccc491` (design, amendment and a clean review before the run). 18 instruments, Yahoo daily, results 2006 - 25 Nov 2026 (20.9 years). Output `cycle34_results_v1.json`. Figures are the next-day move minus the instrument's own average daily move.
+
+| Dip-buy v2.0 rule on each name's own bars | Events | Next-day move | Day-clustered t |
+|---|---|---|---|
+| SPY | 307 (14.7 a year) | +0.39% | 3.28 |
+| Equity funds (QQQ, DIA, IWM, SMH, XLE, XLF, XLK) | 2,263 | +0.32% | 3.16 |
+| Single stocks (AAPL, AMZN, GOOGL, META, MSFT, NVDA, TSLA) | 2,113 | +0.45% | 4.46 |
+| Gold, long bonds, credit (GLD, TLT, HYG) | 848 | +0.04% | 0.88 |
+| All 17 non-SPY names | 5,224 | **+0.33%** | **4.09** |
+| ... on days when SPY also signals | 1,922 | +0.71% | 3.77 |
+| ... on days when SPY does not signal (the new days) | 3,302 | +0.11% | 1.75 |
+
+- **By period, all 17 non-SPY:** 2006-2015 +0.22% (t 1.7); 2016-2021 +0.36% (t 2.7); 2022-2026 +0.51% (t 3.3). Without each period's 2 best days: +0.14%, +0.26% (t 2.3), +0.36% (t 3.2). The lead is not fading; it is larger in recent years. (The whole-sample drift flatters 2016-2021 by about 0.03% and understates 2022-2026 by about 0.01%.)
+- **Per name, v2.0 rule:** QQQ +0.37% (t 3.2), DIA +0.31% (3.0), IWM +0.26% (2.2), SMH +0.46% (3.4), XLK +0.37% (3.1), XLE +0.25% (1.4), XLF +0.21% (1.1); AAPL +0.34% (2.3), AMZN +0.55% (3.2), GOOGL +0.18% (1.4), META +0.54% (3.2), MSFT +0.45% (3.3), NVDA +0.62% (2.9), TSLA +0.66% (1.7); GLD +0.06%, TLT 0.00%, HYG +0.05%. Each name signals 12-19 times a year; 36-55% of a fund's signal days and 26-39% of a stock's are SPY signal days.
+- **The books (one row a day):** SPY only 14.7 days a year, +0.39%, scoreboard 0.52. All 18 names, equal weight, 99.7 days a year, +0.15%, scoreboard 0.48. Non-SPY signals on days with no SPY signal: 85 days a year, +0.09% (t 1.8), scoreboard 0.16. **Ratio all-18 over SPY-only 0.93; the rule needed 2.**
+- **Verdict by the written rule: NO BREADTH**, for both rules. The generic weak-close rule (W3) is weaker everywhere and fades in 2022-2026 (+0.06% without the 2 best days; nothing on the new days).
+- **Against what was written first:** funds as expected (the lead is there, on shared days). Single stocks are stronger than I expected (+0.45% against +0.05% to +0.15%), but two thirds of that comes from the days SPY also signals. Gold, bonds and credit as expected: nothing. Ratio expected 1.3 to 1.8; the equal-weight book gives 0.93, and adding the new days to SPY as a second, separate book gives about 1.3.
+- **What it says:** the dip-buy signal is a market-wide event. On those days the dipped stocks and funds bounce more than SPY in % (+0.71% against +0.39%; +1.11% in 2022-2026), but they are the same bet. A name's own dip on a day when the market is calm is worth about +0.1%, which cycle 32 stage 2 showed an at-the-money option does not survive.
+- **Where the goal stands, plainly:** one lead family. At the underlying level its scoreboard is about 0.5; as an overnight call about 0.9. The new days would add about 0.16. Ten times a year needs about 4.6. Today's cycles closed four routes to more: minute indicators (31), daily indicators (32), strike (33), instruments (34).
+- **Next tests, named now:** (1) cycle 30 (the overnight call on 2016 - April 2022, with the in-the-money line): scored when its pull ends. (2) Cycle 35, the vehicle on SPY's signal days: the dipped names bounce 1.8 times as much as SPY on those days. Measured against each name's own typical swing (which is what its option costs), is any vehicle better than SPY itself on the same days? Free, on the data already downloaded; only if one is clearly better does a paid quote pull for that name go to the owner.

@@ -17,7 +17,7 @@ import fwd_realquotes_v1 as base  # noqa: E402
 import fwd_v20_tracker_v1 as trk  # noqa: E402
 
 OUT = base.OUT; F1 = os.path.join(OUT, "f1"); NY = "America/New_York"; DATASET, SCHEMA = base.DATASET, base.SCHEMA
-FIRST_DAY, FORWARD_FROM = "2026-11-20", "2026-12-02"; FAIL_LIMIT = 5; MAX_PAID_PER_DAY = 8; REVIEW_AT = 10
+FIRST_DAY, FORWARD_FROM = "2026-11-20", "2026-12-02"; FAIL_LIMIT = 5; MAX_PAID_PER_DAY = 16; REVIEW_AT = 10
 # widths widened 2 Dec 2026 (after cycle 33) so the strikes 1% and 2% in the money are requested too
 BOOKS = dict(SPY=dict(root="SPY", mult=1.0, step=1.0, width=18, comm=0.014), SPX=dict(root="SPXW", mult=10.04, step=5.0, width=34, comm=0.026))
 STOP = object()
@@ -153,6 +153,19 @@ def main():
                     capped = True; break
                 if qx is None:
                     continue
+                # cycle 38 (2 Dec 2026): the morning exits are recorded beside the 15:55 exit: the bid at 09:36, 10:30 and 12:00 (first row within 3 minutes)
+                qa = paid(X, dict(dataset=DATASET, symbols=[sym(cfg["root"], X, "C", k) for k in ks], schema=SCHEMA, stype_in="raw_symbol", start=ts(X, "09:36").isoformat(), end=ts(X, "12:04").isoformat()), f"{key} morning 09:36-12:03")
+                if qa is STOP:
+                    capped = True; break
+                for nm in ("1601", "itm1", "itm2"):
+                    v = e.get("a" + nm)
+                    if not v or qa is None:
+                        continue
+                    ga = qa[qa.symbol == sym(cfg["root"], X, "C", v[0])]
+                    for xn, lo_, hi_ in (("0936", "09:36", "09:39"), ("1030", "10:30", "10:33"), ("1200", "12:00", "12:03")):
+                        gg = ga[(ga.hm >= lo_) & (ga.hm <= hi_)]
+                        if len(gg):
+                            bb = float(gg.bid.iloc[0]); bb = bb if math.isfinite(bb) and bb > 0 else 0.0; row[f"ret_{nm}_x{xn}_pct"] = round((bb - v[1] - cfg["comm"]) / v[1] * 100, 2)
                 for nm in ("1601", "1555", "itm1", "itm2"):
                     v = e.get("a" + nm)
                     if not v:

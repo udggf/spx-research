@@ -81,3 +81,8 @@ That is the owner's point in his own words ("it may not work under certain circu
 2. **Give it the candle and sequence reads in a form it can use.** It leans 2% on candles because they reach it as crude numbers; the catalogue's Batch B and C and the re-presentation work address that.
 3. **Remove the cap on how bad a loss counts in training** (it was -150 cents; real losers reached -465).
 4. **Do not build a filter from the buckets in section 4.** The VIX reversal shows why. A filter is only worth building from conditions that hold in every year separately, and it is judged on new days.
+
+## 7. Corrections after Antigravity's audit (2 Dec 2026)
+- **Section 2, "candle and bar shape on 1 and 5 minutes 2%":** that family wrongly included the hourly candle scores, which are 1.6 of the 1.8. The one-, five- and fifteen-minute candle inputs carry about 0.2%. Volume (0.3%) was counted under volatility.
+- **Section 4's table pools two things that are not alike:** 1,181 trades made under the two-a-day cap by five different fold models, and 179 made with no cap and no gap by the saved model. The thirds of VIX, band width and score are cut on the pooled set, and the fold models' scores are on different scales, so the "score" rows and the "2026" row should not be relied on. Section 5 (the VIX reversal) splits the two periods and stands.
+- The fuller list is section 9 of `TREE_AUTOPSY_2026-12-02_v1.md`.

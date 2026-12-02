@@ -29,3 +29,27 @@
 ## What a result changes
 - A read that passes goes to Antigravity for audit, then to the list of reads to be encoded the way he states them (plan item 4). Nothing is built from it before that.
 - A read that fails is not dressed up. Its gate stays out of the next design unless the owner gives a wording that differs from the coding above; a new wording is a new check with its own plan.
+
+## RESULT (2 Dec 2026, about 21:10 AEST): no check passes the written rule; one finding goes the OPPOSITE way
+106,272 decisions on 1,476 days (20 Dec 2018 to 22 Dec 2020; 10 Jan 2022 to 19 Nov 2025). Difference against the matched base at 60 minutes, cents.
+
+| # | Check | Moments (days) | Read | Base | Diff (t) | 2019-2020 / 2022-Nov 2025 | 30 min diff (t) | Reading |
+|---|---|---|---|---|---|---|---|---|
+| 1 | R3 hourly candle turns up, fair base | 16,173 (1,397) | +11.0 | -1.2 | +12.2 (2.53) | -0.1 / +18.4 | +8.3 (2.88) | NOT SHOWN by the rule: nothing in 2019-2020. The nearest miss |
+| 2 | R3 hourly candle turns down, fair base | 15,049 (1,394) | +3.1 | -3.6 | +6.7 (1.28) | +14.4 / +2.8 | +2.2 (0.78) | NOT SHOWN |
+| 3 | R2b opened lower, pushed higher | 8,517 (270) | +1.1 | +2.2 | -1.2 (-0.09) | -6.5 / +2.8 | -5.5 (-0.85) | NOT SHOWN |
+| 4 | R2b opened higher, now lower | 9,180 (318) | +8.1 | -6.1 | +14.2 (1.60) | +7.4 / +15.2 | +9.1 (2.02) | NOT SHOWN (same sign in both periods, under the bar) |
+| 5 | R5a stretch + short-frame turn, against stretch without the turn | 433 (148) | -44.9 | +0.8 | -45.7 (-2.25) | -97.4 / -10.8 | -26.3 (-2.25) | OPPOSITE |
+| 6 | R5b the same moments, against the turn without a stretch | 433 (148) | -44.9 | +2.0 | -47.0 (-2.29) | -96.4 / -13.1 | -26.8 (-2.29) | OPPOSITE (the same 433 moments as check 5: one finding, not two) |
+| 7 | R9 solid candle against a star | 5,630 (1,448) | +1.6 | +1.6 | +0.1 (0.02) | +8.2 / -4.2 | -3.6 (-1.25) | NOT SHOWN |
+| 8 | R12 entering into a stretch against not (he expects negative) | 2,940 (1,156) | -0.3 | -1.6 | +1.3 (0.25) | -16.4 / +10.1 | +2.5 (0.67) | NOT SHOWN |
+| 8i | R12 stretch against a pullback to the 1-minute midline (not judged) | 2,940 | -0.3 | -0.9 | +0.6 (0.11) | -17.8 / +9.9 | +2.2 (0.58) | info: no difference |
+| 9 | R13 everything stretched, 3 of 4 (he expects negative) | 1,500 (579) | +13.1 | +6.8 | +6.3 (0.83) | +36.8 / -9.8 | +2.6 (0.56) | NOT SHOWN |
+| 9i | R13 all 4 of 4 (not judged) | 682 (308) | +17.8 | +25.8 | -8.0 (-0.64) | +43.6 / -31.5 | -1.8 (-0.25) | info: no difference |
+| 10 | R15 lower lows stopped against still breaking | 13,078 (1,455) | +2.1 | -0.1 | +2.2 (0.79) | +0.7 / +2.9 | +1.4 (0.71) | NOT SHOWN |
+
+**Reading.**
+- **R3 (hourly candle turning up) survives the fair base overall** (+12.2 cents, t 2.5; 30 minutes t 2.9; to the close t 2.2) **but not the both-periods test:** it is zero in 2019-2020 and +18 cents from 2022. By the written rule it is NOT SHOWN. Batch A had passed it with 2021 inside its first period and an easier base; the 2021 figure cannot be looked at (reserved). It stays the best candidate among his reads and is the one to re-test on the reserved years inside a design, not alone.
+- **R5 as coded loses:** when 2 or more higher frames are stretched and the 1-minute and 5-minute midlines have both turned against the stretch, the next hour went WITH the stretch by about 45 cents. Limits: 433 moments on 148 days, most of the size from 2019-2020 (the 2020 crash is in it), and the coding needs the 100-minute midline to have turned while the higher frames are still stretched, which is rare (0.46% of moments) and may be later than the turn he means. It agrees with step zero and MB1 (his reversal playbook did not hold).
+- **The entry gates add nothing when taken alone:** solid against star (0.1 cents), entering into a stretch against not (+1.3; so the stretch entry the frozen tree makes 98% of the time is not worse than any other, and not better), everything stretched (not worse), lower lows stopped (+2.2).
+- **Ten checks, no pass.** Together with Batch A (one pass that this batch weakened), sixteen of his reads coded as a condition at one moment do not identify the next hour. Section 3 of the catalogue already said why this could happen: his reads are sequences with memory and named levels, and these codings are snapshots. Batch C codes the sequence reads as he states them and is the next test.

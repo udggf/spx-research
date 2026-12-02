@@ -75,3 +75,7 @@ Approved: the bar of the reserved-year read, and the dataset rebuild with checks
 | R2 | Claude | Checks A to D on the new dataset (`n1_checks_abcd_train2_v1.py`, already written and tried on the old outcomes); the input step (68 inputs, day-level inputs in three bands with terciles from allowed rows); audit of the new prep |
 | R3 | Claude writes, Antigravity audits | The design plan: model family, settings, the leaf audit, the stopping months inside the allowed rows, what is frozen and hashed |
 | R4 | Owner | Go on fitting |
+
+## 8. R4: the owner's go on fitting (2 Dec 2026, "yes")
+Asked: "Reply yes to both" (the amendment to checks B and C, and the go on fitting). Answer: "yes". So: checks A to D count as passed on `ag_n1_dataset.npz`; design N1 may be fitted in the order of its plan: Stage 0 (null run), Stage 1 (gate G), Stage 2 (final models) only if G passes. **The read of the reserved years is NOT covered by this go.**
+Order kept: the null run starts at once (it only exercises the code on shuffled outcomes); the gate waits for Antigravity's read of `n1_fit_train2_v1.py`.

@@ -2969,3 +2969,8 @@ Design `e508d57`, amendment 1 `ff1380f` (Saturday-dated monthly expiries), both 
 - **SPEC section 12:** B stops only for a positive sum beyond 2 standard errors AND above 1.5 cents; C only for a positive cell beyond 2 standard errors AND above 3 cents. Under it both pass. Waits for the owner's yes.
 - **`n1_fit_train2_v1.py` written and syntax-checked only** (stages null / gate / final as the design plan and its section 12 state). Not run. Sent to Antigravity for a read before any run.
 - Open decisions for the owner: (1) the B / C amendment; (2) R4, the go on fitting (stage 0 and stage 1; final models only if gate G passes).
+
+
+### A-line (2 Dec 2026, Claude): R4 - the owner said yes to the B / C amendment and to fitting N1; Stage 0 started
+- **Owner:** "yes" (to: the amended stop rule of checks B and C, SPEC section 12; and the go on fitting in the order null run, gate, final models only if the gate passes). The reserved-year read is not covered.
+- Stage 0 (the null run, `n1_fit_train2_v1.py null`) started on train2 under nice, log `n1_out/null.log`. It uses shuffled, side-flipped outcomes only. Stage 1 waits for Antigravity's read of the script, as said to the owner.

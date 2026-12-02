@@ -2974,3 +2974,9 @@ Design `e508d57`, amendment 1 `ff1380f` (Saturday-dated monthly expiries), both 
 ### A-line (2 Dec 2026, Claude): R4 - the owner said yes to the B / C amendment and to fitting N1; Stage 0 started
 - **Owner:** "yes" (to: the amended stop rule of checks B and C, SPEC section 12; and the go on fitting in the order null run, gate, final models only if the gate passes). The reserved-year read is not covered.
 - Stage 0 (the null run, `n1_fit_train2_v1.py null`) started on train2 under nice, log `n1_out/null.log`. It uses shuffled, side-flipped outcomes only. Stage 1 waits for Antigravity's read of the script, as said to the owner.
+
+### N1 Stage 0 RESULT (22:12 AEST by the train2 clock, 2 Dec 2026, Claude): the null run PASSES
+- `n1_fit_train2_v1.py null`, 218 seconds, log `n1_out/null.log`, numbers `n1_out/n1_null_results_v1.json` (train2). Outcomes shuffled by day block within symbol and calls / puts swapped at random by day; fold with test year 2024.
+- Leaf audit worked as designed: at 1,500 rows a leaf the smallest leaf covered 23 days, so the minimum was raised to 2,250 for all eight actions and the fit repeated: 32 days. Trees kept (median by action): 1 to 47, as expected where there is nothing to learn.
+- (a) With the 9-cent bar: 15 trades on 4 days (fewer than 30 = pass at once); mean +39 cents, t 0.9. (b) Without the bar: 76 trades on 31 days, mean +4.5 cents, t 0.27: within two standard errors of zero. **STAGE 0 PASS: the pipeline finds no edge where there is none.**
+- Stage 1 (gate G) has NOT been started: it waits for Antigravity's read of the script, as told to the owner.

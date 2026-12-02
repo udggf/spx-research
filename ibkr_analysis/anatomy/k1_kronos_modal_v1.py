@@ -68,7 +68,7 @@ def forecast(model_key: str, lo: int, hi: int, amp: bool = True) -> dict:
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, models: str = "base"):
+def main(smoke: bool = False, models: str = "base", amp: bool = False):
     import numpy as np
     os.makedirs(os.path.join(K1, "preds"), exist_ok=True)
     n = json.load(open(os.path.join(K1, "k1_meta.json")))["n_decisions"]
@@ -84,7 +84,7 @@ def main(smoke: bool = False, models: str = "base"):
         print("first forecasts (close 15 minutes ahead):", [round(x, 2) for x in r["pc"][:5]], flush=True)
         return
     edges = [int(round(x)) for x in np.linspace(0, n, 5)]
-    jobs = [(mk, edges[i], edges[i + 1]) for mk in models.split(",") for i in range(4)]
+    jobs = [(mk, edges[i], edges[i + 1], amp) for mk in models.split(",") for i in range(4)]  # full precision unless --amp
     print("[K1 Modal] launching %d jobs for %d decisions" % (len(jobs), n), flush=True)
     tot = 0.0
     for r in forecast.starmap(jobs, return_exceptions=True):

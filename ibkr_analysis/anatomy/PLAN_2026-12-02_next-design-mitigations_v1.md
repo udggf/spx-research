@@ -79,3 +79,6 @@ Approved: the bar of the reserved-year read, and the dataset rebuild with checks
 ## 8. R4: the owner's go on fitting (2 Dec 2026, "yes")
 Asked: "Reply yes to both" (the amendment to checks B and C, and the go on fitting). Answer: "yes". So: checks A to D count as passed on `ag_n1_dataset.npz`; design N1 may be fitted in the order of its plan: Stage 0 (null run), Stage 1 (gate G), Stage 2 (final models) only if G passes. **The read of the reserved years is NOT covered by this go.**
 Order kept: the null run starts at once (it only exercises the code on shuffled outcomes); the gate waits for Antigravity's read of `n1_fit_train2_v1.py`.
+
+## 9. Outcome of design N1 (2 Dec 2026, 22:28 AEST)
+Null run PASS. Gate G NO PASS: 13 trades in four test years (0, 2, 7, 4), mean -102.9 cents (t -0.98). No final models. **The reserved years were not read and stay reserved.** Full result: `PREREG_2026-12-02_design-n1-tree-real-cents_v1.md` section 13.

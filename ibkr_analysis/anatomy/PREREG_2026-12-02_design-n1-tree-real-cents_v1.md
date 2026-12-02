@@ -72,3 +72,30 @@ Its verdict: sound in structure, four small fixes. `dec_vol` confirmed causal (t
 5. **Leaf audit:** distinct training dates per leaf are counted on the fit's full training rows; if any action fails, the row minimum is raised for ALL eight actions of that fit, so calls and puts never get different settings.
 6. **Stated explicitly:** early stopping uses squared error on the scaled outcome in the stop block, never a trading result. The 60-session bar of the entry rule uses sessions strictly before today.
 7. Stage 2 gap, Stage 1 gaps and the fourth gate condition are corrected in the text above.
+
+## 13. RESULT (2 Dec 2026, 22:28 AEST by the train2 clock): Stage 0 PASS, Stage 1 gate G NO PASS. The reserved years are not read; no final models
+`n1_fit_train2_v1.py` (read by Antigravity before the gate: matches the plan), dataset sha256 c6ec53c8b21172f1. Logs and numbers on train2 `~/mm/ag_work/n1_out/` (`null.log`, `gate.log`, `n1_gate_results_v1.json`, `n1_gate_trades_v1.csv`).
+
+**Stage 0 (null run):** with the 9-cent bar 15 trades (fewer than 30 = pass); without it 76 trades, +4.5 cents, t 0.27. PASS.
+
+**Stage 1 (walk-forward, SPY trades, real cents):**
+
+| Test year | Counted sessions | Trees kept (median by action) | Rows a leaf after the leaf audit | Trades | Mean a trade |
+|---|---|---|---|---|---|
+| 2022 | 226 | 1 for every action | 3,375 | 0 | - |
+| 2023 | 230 | 1 to 26 | 2,250 | 2 | -75 cents |
+| 2024 | 232 | 1 to 26 | 3,375 | 7 | +3.5 cents |
+| 2025 to 19 Nov | 202 | 1 to 10 | 2,250 | 4 | -303 cents |
+| All four | 890 | | | **13** | **-102.9 cents (t -0.98)** |
+
+- **Gate G: none of the four conditions is met** (30 trades in each year: no; mean above the 9-cent cost: no; 3 of 4 years positive: no; t at least 1.5: no).
+- **Why it barely trades:** fitted on real cents with squared error, the trees stop after a handful of rounds (often one), so the predicted cents are close to zero almost everywhere. Only 13 moments in four years had a prediction above 9 cents, most of them just above it (9.0 to 9.4) and on high-volatility days (median volatility of traded days 0.0149 against 0.008 to 0.018 for all days), which is the limit Antigravity named in its audit (a prediction times the volatility unit clears a flat bar more easily on volatile days). All 13 were puts.
+- **Beside it, the plain reversal benchmark on the same sessions** (`n1_benchmark_gate_train2_v1.py`): 1,791 trades, -1.4 cents a trade (t -0.3); 2022 -24.0 (t -2.9), 2023 +0.1, 2024 -3.3, 2025 +23.3 (t 1.6). By day and net of 9 cents a trade the tree is at -1.6 cents a day and the benchmark at -21.0; the paired difference (+19.4, t 2.0) only says that not trading loses less than trading a rule with no edge. It is not evidence for the tree.
+- **The leaf audit did its work in every fit** (smallest leaf 15 to 25 days at 1,500 rows, raised until every leaf covered 30 or more).
+
+**Reading.** This is the outcome section 8 named as the more likely one. Taught honestly, these 68 inputs do not let a tree predict a move larger than the cost: what the frozen tree appeared to earn came from how it was scored. The "these inputs with a tree" family is closed. **Both reserved years (2021; 2 Dec 2025 to 2 Dec 2026) are untouched** and remain for whatever comes next.
+
+**Next test (already named in section 8, adjusted for tonight's other results):**
+- The plain reversal rule is NOT the next candidate after all: on 2022 to Nov 2025 it is zero before cost and its good months were 2025 only.
+- The additive scorecard is the open line from this session: step 1 showed the right shape in both periods (two agreeing factors +13 cents against +4 to +7 for one) and was short of independent factors, not refuted. Its next version needs factors from families other than candles and volume, added in one batch with the plan first.
+- From the owner's four books: five claims not yet tested as stated (spring / upthrust by trend, low-volume retest, no-supply test bar, reversal candle with volume at a level, wide move on low volume), one batch, no model, on the owner's go.

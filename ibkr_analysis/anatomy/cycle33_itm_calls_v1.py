@@ -37,6 +37,7 @@ def one(d):
                 out.update(F=F, entry_min=m)
                 for nm, off in FORMS.items():
                     K = float(K0) if off == 0 else float(c.index[np.argmin(np.abs(c.index.to_numpy() - F * (1 - off)))])
+                    if off and abs(K - F * (1 - off)) > 0.003 * F: continue        # review fix 1: no listed strike within 0.3% of the target (big down days): the form is skipped and counted
                     out[nm] = [K, float(c.ask[K]), float(c.bid[K])]
                 break
     x = Q[(Q.exp == osi(d)) & (Q.cp == "C") & (Q.qm >= 955) & (Q.qm <= 958)].sort_values("qm").drop_duplicates("K")     # exits of calls expiring today: first row 15:55-15:58
@@ -65,8 +66,9 @@ if __name__ == "__main__":
         if "F" not in r: drop["no_entry"] += 1; continue
         row = dict(date=d, x=x, F=r["F"])
         for nm in FORMS:
+            if nm not in r: drop[nm + "_no_strike_near_target"] = drop.get(nm + "_no_strike_near_target", 0) + 1; continue
             K, ask, bid_in = r[nm]; b = R[x]["exit_c"].get(K)
-            if b is None: drop["strike_not_in_exit_file"] += 1; continue
+            if b is None: drop[nm + "_strike_not_in_exit_file"] = drop.get(nm + "_strike_not_in_exit_file", 0) + 1; continue      # review fix 2: counted per form (after a big rally the deep strike leaves the next file: winners lost, biases ITM2 down)
             row.update({nm + "_K": K, nm + "_ask": ask, nm + "_spread_pct_of_ask": (ask - bid_in) / ask * 100, nm + "_money_pct": (1 - K / r["F"]) * 100,
                         nm: (b - ask - COMM) / ask * 100, nm + "_idx": (b - ask - COMM) / r["F"] * 100})                 # return on premium (%), and the same P&L in % of the index
         rows.append(row)

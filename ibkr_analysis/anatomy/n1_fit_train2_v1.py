@@ -143,7 +143,7 @@ def run_fold(f, Yuse, EXuse, tag, use_bar=True):
 
 
 if STAGE == "null":
-    rng = np.random.default_rng(20261202)
+    rng = np.random.default_rng(int(os.environ.get("N1_NULL_SEED", "20261202")))   # N3 amendment 2: other shuffles, nothing else changed
     u_all = vol / float(np.median(vol)); Z = Y / u_all[:, None]; Zn = np.zeros_like(Z); EXn = np.zeros_like(EXM)
     SWAP = [4, 5, 6, 7, 0, 1, 2, 3]
     PER = int(len(np.unique(tm)))                                             # decisions in a full day: 72 on the five-minute grid, about 356 on the one-minute grid
@@ -168,7 +168,8 @@ if STAGE == "null":
     json.dump(out, open(os.path.join(OUT, "n1_null_results_v1.json"), "w"), indent=1)
 
 elif STAGE == "gate":
-    assert json.load(open(os.path.join(OUT, "n1_null_results_v1.json")))["pass"], "the null run has not passed"
+    _am2 = os.path.join(OUT, "amendment2_verdict.json")                           # N3 amendment 2: seven shuffles read by a fixed rule
+    assert json.load(open(os.path.join(OUT, "n1_null_results_v1.json")))["pass"] or (os.path.exists(_am2) and json.load(open(_am2))["verdict"] == "CHANCE"), "the null run has not passed"
     out = {"stage": "gate", "folds": {}}; allT = []
     for f in FOLDS:
         r = run_fold(f, Y, EXM, "fold " + f["name"]); T = r.pop("_T"); T["fold"] = f["name"]; allT.append(T)

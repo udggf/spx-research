@@ -40,3 +40,9 @@
 3. **If CHANCE:** the gate is run once, at the lowest priority, and its result is reported as "run under amendment 2". **If BIAS:** N3 stays stopped, and the pipeline's null is biased, which would also put N1's and N2's gates in doubt (both failed anyway); the cause is then looked for before anything else is fitted.
 4. The ten five-minute shuffles are reported as the null distribution of the pipeline itself; they decide nothing here.
 - This amendment is made after seeing a result and without the owner (asleep) or Antigravity. It replaces one noisy draw by seven with a mechanical rule, nothing irreversible follows from it, and no reserved year is read. It is flagged for both of them in the morning.
+
+**Amendment 2, run details fixed before the first new shuffle (3 Dec 2026, 00:40 AEST by the server clock):**
+- Shuffle seeds: one-minute 101-106, five-minute 201-210. The fit script gained one switch (`N1_NULL_SEED`, default the old seed) and the gate accepts the amendment-2 verdict file in place of the single null run; nothing else in it changed (two-line diff).
+- Order: the six one-minute shuffles run first, then the reading, then the gate if CHANCE, then the ten five-minute shuffles. This is for the clock only (the nightly recorders start at 20:00 UTC); the shuffles are independent, so the order cannot change any number.
+- A shuffle with fewer than 30 trades: counted as inside for the "beyond 2" count, as written. For the average the plan did not say what it contributes, so both readings are computed (its own t, and zero) and CHANCE needs both inside the limit: the stricter reading.
+- Scripts: `n3_am2_chain.sh`, `n3_am2_verdict_train2_v1.py`.

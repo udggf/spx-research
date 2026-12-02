@@ -1916,3 +1916,15 @@ Plan `PREREG_2026-12-02_ag-a12-context-switch-within-day_v1.md` and scripts `ag_
 - **Reading, by the rule written first:** the timing edge is not "clearly above zero" (that needed t of at least 2; it is 1.20), so A12 does not show usable timing information. Five folds with the same sign is a weak lead, not a result. About +9.6 cents of timing before costs sits next to a cost wall of about 5.7-7 cents, and the real-quote line is still negative.
 - **Open question from the owner (10:01 AEST): "did you do a full thing?"** Every run trained on all rows for 8 passes and predicted every validation and test row, but the scripts save no training curve, so under-training cannot be ruled out from the files.
 - **Next test named: A13 = A12 with one change:** 40 passes instead of 8 (same early stop on the validation window), with the training and validation loss saved for every pass. It answers the under-training question directly. Same bars. To be written and committed before any run, on the owner's "Go".
+
+## Cycle 32 amendment 1 (10:19 AEST, 2 Dec 2026, Claude; BEFORE the first real run): independent review, fixes, and one more condition for a pass
+- **Review of `cycle32_eod_lead_persistence_v1.py`: CLEAN on look-ahead and arithmetic.** A truncation test at 11 cut points gave no mismatch on any of the 34 event flags or the outcome; the expiry-week arithmetic matched the calendar on every row; an independent slow recomputation matched the script exactly; the two price files join without a gap or a duplicate.
+- **Shuffled runs (reviewer's and mine):** 0 false passes in 58 with outcomes shuffled across all days; 1 in 60 shuffled within VIX range and trend; 0 in 60 shuffled within year x VIX range x trend. Drift that differs by regime and era pulls the drift-removed t down by about half a t, so the rule errs on the strict side: a real effect needs roughly 2.5 to show as 2.
+- **Fixes made before the run:**
+  1. The lead book is now also printed by period (1998-2009, 2010-2019, 2020-2026), raw and drift-removed, because the reading rule reads 2020-2026 on its own.
+  2. Before 2015 the price file has no dividends, and every ex-dividend day was a third Friday of March, June, September or December. Those 84 days and the day before each are left out, so the Thursday and expiry-week events are not distorted.
+  3. The gap events add the dividend back (14 false gaps removed).
+  4. The drift that is removed is now the average over the traded months only (+0.037%, not +0.042%).
+- **One more condition for PERSIST, written now:** the real drift-removed lead-book t must be above the 95th percentile of 100 runs with outcomes shuffled within year x VIX range x trend (the better null: it keeps each regime's own drift). The 100 runs do not depend on the real result and start with it.
+- **Also added:** the lead days of each set are saved for stage 2.
+- **Minor, left as is:** 26 October 2012 counts as a month-end day because of the storm closure; the VIX file ends 26 November 2026.

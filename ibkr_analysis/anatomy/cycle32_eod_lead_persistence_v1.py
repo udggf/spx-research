@@ -17,7 +17,7 @@ Usage (train2): nice -n 10 ~/mm/venv/bin/python cycle32_eod_lead_persistence_v1.
 import json, os
 import numpy as np, pandas as pd
 
-H = os.path.expanduser("~"); rng = np.random.default_rng(20261202); SMOKE = os.environ.get("C32_SMOKE"); WIN, THR, ND, PAYS, GOAL = 60, 1.5, 500, 0.20, 0.35
+H = os.path.expanduser("~"); rng = np.random.default_rng(20261202); SMOKE = os.environ.get("C32_SMOKE"); WIN, THR, ND, PAYS, GOAL = 60, 1.5, int(os.environ.get("C32_ND", 500)), 0.20, 0.35; HERE = os.path.dirname(os.path.abspath(__file__))
 a = pd.read_csv(f"{H}/mm/in/long_hist/spy_daily_1993_2014_yahoo.csv"); b = pd.read_csv(f"{H}/fwdD/data/SPY_daily_current.csv")
 for x in (a, b): x["date"] = x.date.astype(str).str[:10]
 D = pd.concat([a[a.date < "2015-01-01"], b[b.date >= "2015-01-01"]], ignore_index=True).drop_duplicates("date").sort_values("date").reset_index(drop=True)
@@ -37,7 +37,7 @@ EV = dict(
     rsi2_lo=rsi2 < 10, rsi2_hi=rsi2 > 90, rsi2sum_lo=rsi2 + sh(rsi2, 1) < 35, rsi2sum_hi=rsi2 + sh(rsi2, 1) > 165,
     bb_lo=c < ma20 - 2 * sd20, bb_hi=c > ma20 + 2 * sd20,
     streak3_dn=(ret < 0) & (sh(ret, 1) < 0) & (sh(ret, 2) < 0), streak3_up=(ret > 0) & (sh(ret, 1) > 0) & (sh(ret, 2) > 0),
-    big_dn=ret <= -1.5 * rsd, big_up=ret >= 1.5 * rsd, gap_dn=o / sh(c, 1) - 1 <= -0.005, gap_up=o / sh(c, 1) - 1 >= 0.005,
+    big_dn=ret <= -1.5 * rsd, big_up=ret >= 1.5 * rsd, gap_dn=(o + div) / sh(c, 1) - 1 <= -0.005, gap_up=(o + div) / sh(c, 1) - 1 >= 0.005,                 # review fix 3: the dividend is not a gap
     clv_lo=(rg > 0) & (clv <= 0.2), clv_hi=(rg > 0) & (clv >= 0.8), vix_up=vch >= 0.10, vix_dn=vch <= -0.10,
     ext20_lo=c <= S(c).rolling(20).min().to_numpy(), ext20_hi=c >= S(c).rolling(20).max().to_numpy(),
     ma20x_dn=(c < ma20) & (sh(c, 1) >= sh(ma20, 1)), ma20x_up=(c > ma20) & (sh(c, 1) <= sh(ma20, 1)),
@@ -48,13 +48,20 @@ EV = dict(
     **{f"dow{w}": (dt.dt.weekday == w).to_numpy() for w in range(5)})
 NAMES = sorted(EV); EV = {k_: BL(v) for k_, v in EV.items()}
 last_full = D.date.str[:7] < D.date.iloc[-1][:7]                                # the file's last month is incomplete: month-end flags are unknown there
-ok = np.isfinite(y) & np.isfinite(vix) & np.isfinite(ma200) & np.isfinite(rsd) & last_full.to_numpy()
-if SMOKE:                                                                       # pipeline check: outcomes shuffled across days, so every figure must be near zero
-    ix = np.flatnonzero(ok); pm = np.random.default_rng(int(SMOKE)).permutation(ix); y[ix], y_on[ix], y_day[ix] = y[pm], y_on[pm], y_day[pm]
-MU = float(np.nanmean(y[ok])); vb = np.digitize(np.nan_to_num(vix, nan=0), [16, 22]); tr = (c > ma200).astype(int)
+# review fix 2: before 2015 the file has no dividends; ex-dates were the third Fridays of Mar / Jun / Sep / Dec. Those days and the day before are left out.
+ex_old = ((D.date < "2015-01-01") & dt.dt.month.isin([3, 6, 9, 12]) & (dt.dt.weekday == 4) & (dt.dt.day >= 15) & (dt.dt.day <= 21)).to_numpy(); bad_div = ex_old | BL(sh(ex_old, -1))
+ok = np.isfinite(y) & np.isfinite(vix) & np.isfinite(ma200) & np.isfinite(rsd) & last_full.to_numpy() & ~bad_div
+vb = np.digitize(np.nan_to_num(vix, nan=0), [16, 22]); tr = (c > ma200).astype(int); mi = (dt.dt.year * 12 + dt.dt.month - 1).to_numpy()
+if SMOKE:                                                                       # null runs: "<seed>" shuffles outcomes across all days; "yr<seed>" only among days of the same year, VIX range and trend
+    sr = np.random.default_rng(int(SMOKE.lstrip("yr"))); ix = np.flatnonzero(ok); pm = ix.copy()
+    grp = (dt.dt.year.to_numpy() * 10 + vb * 2 + tr)[ix] if SMOKE.startswith("yr") else np.zeros(len(ix), int)
+    for g_ in np.unique(grp):
+        w_ = np.flatnonzero(grp == g_); pm[w_] = ix[w_][sr.permutation(len(w_))]
+    y[ix], y_on[ix], y_day[ix] = y[pm], y_on[pm], y_day[pm]
+MU = float(np.nanmean(y[ok & (mi - mi[ok].min() >= WIN)]))                      # review fix 4: the drift over the traded months only
 rows = [pd.DataFrame(dict(di=np.flatnonzero(EV[nm] & ok), ev=ei)) for ei, nm in enumerate(NAMES)]
 E = pd.concat(rows, ignore_index=True); E["y"] = y[E.di]; E["yd"] = E.y - MU; E["on"] = y_on[E.di]; E["dy"] = y_day[E.di]
-E["cellU"] = E.ev; E["cellC"] = E.ev * 6 + vb[E.di] * 2 + tr[E.di]; mi = (dt.dt.year * 12 + dt.dt.month - 1).to_numpy(); E["m"] = mi[E.di] - mi[ok].min(); NM = int(E.m.max()) + 1
+E["cellU"] = E.ev; E["cellC"] = E.ev * 6 + vb[E.di] * 2 + tr[E.di]; E["m"] = mi[E.di] - mi[ok].min(); NM = int(E.m.max()) + 1
 print(f"days {n} ({D.date.iloc[0]} .. {D.date.iloc[-1]}), usable {int(ok.sum())}, events {len(E):,}, mean next-day move {MU:+.3f}%, months {NM}", flush=True)
 print("events per type:", E.groupby("ev").size().rename(index=dict(enumerate(NAMES))).to_dict(), flush=True)
 
@@ -95,8 +102,9 @@ def run(col, NC, MIN_N, ycol="y"):
         L.append(pd.DataFrame(dict(di=x.di.to_numpy(), ev=x.ev.to_numpy(), d=g.astype(int), pnl=x[ycol].to_numpy() * g, on=x.on.to_numpy() * g, dy=x.dy.to_numpy() * g)))
     res = dict(lead_cells_a_month=[int(np.min(nlead)), int(np.median(nlead)), int(np.max(nlead))])
     for thr, parts in book.items():
-        g = pd.concat(parts).groupby("di").sum(); mean, tt = ct(g.s, g.n)
-        res[f"lead book |t|>={thr}, every event"] = dict(events=int(g.n.sum()), mean_pct=round(mean, 3), day_clustered_t=round(tt, 2), raw=[mean, tt])
+        g = pd.concat(parts).groupby("di").sum(); mean, tt = ct(g.s, g.n); yr_ = D.date.str[:4].to_numpy()[g.index.to_numpy()]                # review fix 1: the lead book by period, [mean %, t]
+        by = {lab: [round(v_, 3) for v_ in ct(g.s[mk_], g.n[mk_])] for lab, mk_ in (("1998-2009", yr_ <= "2009"), ("2010-2019", (yr_ >= "2010") & (yr_ <= "2019")), ("2020-2026", yr_ >= "2020"))}
+        res[f"lead book |t|>={thr}, every event"] = dict(events=int(g.n.sum()), mean_pct=round(mean, 3), day_clustered_t=round(tt, 2), by_period=by, raw=[mean, tt])
     cm = ctl[:, 0] / np.maximum(ctl[:, 1], 1); res["control random eligible cells"] = dict(mean_pct=round(float(cm.mean()), 3), pct95=round(float(np.percentile(cm, 95)), 3), raw95=float(np.percentile(cm, 95)))
     res["persistence curve: next-month % by trailing t"] = {f"t {BUCK[j]} .. {BUCK[j + 1]}": [int(curve[j][1]), round(float(curve[j][0] / max(curve[j][1], 1)), 3)] for j in range(5)}
     P = pd.concat(pairs); res["rank correlation trailing t vs next-month mean"] = [int(len(P)), round(float(P.t.rank().corr(P.nx.rank())), 3)]
@@ -104,6 +112,7 @@ def run(col, NC, MIN_N, ycol="y"):
     res["lead events by type [n, mean %, long share %]"] = {NAMES[e]: [int(len(q)), round(float(q.pnl.mean()), 3), round(float((q.d > 0).mean() * 100), 0)] for e, q in L.groupby("ev")}
     res["lead book split: overnight / day session mean %"] = [round(float(L.on.mean()), 3), round(float(L.dy.mean()), 3)]
     G = L.groupby("di").d.sum().rename("net").reset_index(); G["dir"] = np.sign(G.net); G = G[G.dir != 0].copy(); G["pnl"] = G.dir * (y[G.di] - (MU if ycol == "yd" else 0))
+    if ycol == "y" and not SMOKE: G.assign(date=D.date.to_numpy()[G.di.to_numpy()]).to_csv(os.path.join(HERE, f"cycle32_lead_days_{col}.csv"), index=False)      # for stage 2
     res["tradeable: one trade a day in the leads' net direction"] = dict(per_year=round(len(G) / ((NM - WIN) / 12), 1), long_share_pct=round(float((G.dir > 0).mean() * 100), 0), **per(G, "pnl"))
     res["stack: net of at least 3 leads one way"] = per(G[np.abs(G.net) >= 3], "pnl")
     lb = res["lead book |t|>=1.5, every event"]; tr_ = res["tradeable: one trade a day in the leads' net direction"]["all"]
@@ -119,4 +128,4 @@ for col, NC, mn, lab in (("cellU", len(NAMES), 40, "U: each event alone"), ("cel
     if r["verdict_persist"] == "PERSIST" and not (lbd["raw"][0] > 0 and lbd["raw"][1] >= 2): r["verdict_persist"] = "NO PERSISTENCE (the lead is market drift)"
     OUT[lab] = r; print("\n== " + lab, flush=True)
     for kx, vv in r.items(): print(kx, vv, flush=True)
-json.dump(OUT, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cycle32_smoke_v1.json" if SMOKE else "cycle32_results_v1.json"), "w"), indent=1)
+json.dump(OUT, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"cycle32_smoke_{SMOKE}.json" if SMOKE else "cycle32_results_v1.json"), "w"), indent=1)

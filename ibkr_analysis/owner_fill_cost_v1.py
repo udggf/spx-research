@@ -112,3 +112,16 @@ for und in ("SPX", "SPY"):
         same = band(s0) == band(s1) == band(s)
         print(" READING (%d calm fills): share of the half-spread paid %.0f%% -> %s%s" % (n, s, band(s), "" if same else " | BUT the earlier-quote (%.0f%%) and later-quote (%.0f%%) figures fall in different bands, so the answer lies between them" % (s0, s1)))
 print("\ncommission: the moomoo deals file has no fee column, so commission is not in these figures.")
+
+# ---- ADDED AFTER THE FIRST READ (2 Dec 2026), NOT part of the pre-set reading: the first read showed fills scattered far on both
+# sides of the quote (a third "through the quote", half "better than mid"), which means the option moved more inside the minute than
+# the spread is wide. This diagnostic keeps only QUIET minutes, where the mid moved by no more than the half-spread between the two
+# quotes around the fill, so the reference price is known to within the spread.
+print("\n==== diagnostic added after the first read: quiet minutes only (SPX) ====")
+U = F[F.und == "SPX"].copy(); U["move"] = (U.mid1 - U.mid0).abs(); U["quiet"] = U.move <= np.minimum(U.hs0, U.hs1)
+c = U[~U.emotional]
+print("  calm fills: the mid moved a median %.1fc inside the fill's minute against a median half-spread of %.1fc (ratio median %.1fx); quiet minutes: %.0f%% of calm fills" % (
+    100 * float(c.move.median()), 100 * float(c.hs.median()), float((c.move / c.hs.clip(lower=1e-9)).median()), 100 * float(c.quiet.mean())))
+line("CALM, quiet minutes", c[c.quiet]); line("  entry (buy)", c[c.quiet & (c.sgn > 0)]); line("  exit (sell)", c[c.quiet & (c.sgn < 0)])
+line("EMOTIONAL, quiet minutes", U[U.emotional & U.quiet])
+line("CALM, busy minutes", c[~c.quiet])

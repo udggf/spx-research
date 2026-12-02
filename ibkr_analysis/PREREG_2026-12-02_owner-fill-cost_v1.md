@@ -58,6 +58,21 @@ Looking at the files' layout (row counts and column names only, no price compare
   - "Third call" uses only round trips that had already closed when the trade was opened (he could not know an open trade had lost).
 - Fills in the SPX root (third-Friday morning-settled) and short-side fills (10 in the record) are dropped and counted.
 
+## RESULT (2 Dec 2026, one local run; `owner_fill_cost_v1.out`, not in git): INCONCLUSIVE on the number; one-minute quotes are too coarse for it
+- **Matched:** 1,230 of 1,439 SPX / SPXW option fills on 89 days (2 Aug 2024 to 19 Nov 2025; so no sealed month was read). Dropped: 108 contracts outside the quote band, 93 on days outside the files, 6 SPX-root, 2 outside hours. SPY: no matched fills. Round trips: 581 kept, 226 calm and 355 emotional (oversize 171, chase 221, third call 72, long hold 48).
+- **The pre-set reading, calm fills (445):** cost against the reference mid -3.4 cents of premium a share (standard error 2.8) on a half-spread of 9.4 cents = -36% of the half-spread; against the earlier quote -33%, against the later quote +51%. All three are in the band "60% or less: real cost clearly under the assumed one".
+- **Why Claude does not act on that reading.** The rule did not foresee a negative share, and the detail shows the measurement is mostly noise:
+  - Inside the minute of a fill the option's mid moved a median 65 cents; the half-spread is 10 cents. The price moved about 7 times further than the thing being measured.
+  - A third of calm fills are "through the quote" and half are "better than mid", which cannot both be execution facts.
+  - By leg the two brackets disagree completely: entries 97% (earlier quote) against -8% (later quote); exits -166% against +112%.
+  - In the 8% of calm fills where the minute was quiet (added after the first read, labelled as such in the script): 35 fills, -10.8 cents (standard error 6.3).
+  - **So the cost references (5.7 and 9 cents) are NOT restated.** A departure from the pre-set rule, on the cautious side, stated here.
+- **What does hold:**
+  - Crossing the full quoted spread on these trades would cost a round trip 1.81% of the premium on average (median 1.47%). That matches the size assumed in the tests.
+  - His calm fills are not worse than the quote on average: the reference figure's 95% range is about -9 to +2 cents on a 9.4-cent half-spread, and the less favourable bracket is +51% of the half-spread. He does not pay the full spread on a calm trade; how much less is not measurable here.
+  - **Emotional trades are filled worse than calm ones:** +4.4 cents against -3.4 cents, a gap of 7.8 cents of premium a share (about $8 a contract), t about 1.5. In quiet minutes +5.7 against -10.8. Same direction in every cut, not statistically firm. The owner's instinct to filter first was right.
+- **What would settle the number:** quotes by the second around each fill (Databento has them for part of the span). That would mean sending his trade times and contracts to a data vendor, so it is the owner's decision; or live quote logging on the paper books when OpenD is up (declined for now).
+
 ## 7. The run
 - One script, `owner_fill_cost_v1.py`, in `D:\0dte\ibkr_analysis`, run once on the laptop (a few seconds; an exception to the rule that work runs on train2, because the record is local only).
 - Nothing is uploaded. The script and this plan are committed; the output file and the trade record stay out of git, as the other owner studies do.

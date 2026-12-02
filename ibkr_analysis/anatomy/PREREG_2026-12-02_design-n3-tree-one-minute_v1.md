@@ -46,3 +46,23 @@
 - Order: the six one-minute shuffles run first, then the reading, then the gate if CHANCE, then the ten five-minute shuffles. This is for the clock only (the nightly recorders start at 20:00 UTC); the shuffles are independent, so the order cannot change any number.
 - A shuffle with fewer than 30 trades: counted as inside for the "beyond 2" count, as written. For the average the plan did not say what it contributes, so both readings are computed (its own t, and zero) and CHANCE needs both inside the limit: the stricter reading.
 - Scripts: `n3_am2_chain.sh`, `n3_am2_verdict_train2_v1.py`.
+
+## RESULT (03:49 AEST 3 Dec 2026 by the server clock): amendment 2 read CHANCE; gate G run once under amendment 2: NO PASS
+**Amendment 2 reading (seven one-minute shuffles, with the 9-cent bar):** original 72 trades, t 2.57; the six new shuffles (seeds 101-106) made 0, 0, 0, 0, 1 and 0 trades. Average t 0.37 (limit 0.76), one of seven beyond 2 -> CHANCE by the written rule. Caution: the rule was met mostly because six shuffles did not trade at all with the bar, so the with-bar check carries little information; the without-bar check is the fuller one and is clean: 112 to 337 trades a shuffle, t +1.13, +0.99, -0.99, +0.80, +0.81, +0.22, -0.81 (average +0.31, none beyond 2). No sign of a leak.
+
+**Gate G (real outcomes, cents before the 9-cent cost unless said):**
+| test year | trades | days | mean | t |
+|---|---|---|---|---|
+| 2022 | 0 | 0 | - | - |
+| 2023 | 25 | 4 | -14.5 | -0.46 |
+| 2024 | 81 | 30 | +22.5 | 1.31 |
+| 2025 (to 19 Nov) | 96 | 30 | +44.4 | 0.96 |
+| pooled | 202 | 64 | +28.3 (+19.3 after cost) | 1.18 |
+- Conditions: 30 trades each year NO (0 and 25); pooled mean above cost yes; 3 of 4 years positive NO (2); t at least 1.5 NO. **NO PASS. No models frozen. Reserved years not read. By the plan: no further variant.**
+- Fragility: the whole after-cost total (+3,902 cents) is negative (-1,458) without the two best days.
+
+**The re-entry question (owner: "check possibility of renetering ajy minute rather than every 5m"), descriptive, from the gate trades:**
+- 160 of the 202 entries were at minutes off the five-minute marks: +31.3 cents, against +17.0 on the 42 entries on the marks.
+- First entry of a day: 64 trades, -55.9 cents. Re-entry within 5 minutes of an exit: 98 trades on 29 days, +33.4 cents (85 of them within one minute: +18.2). Later entries the same day: 40 trades, +150.6 cents.
+- Against the five-minute tree with the same inputs (N2: 162 trades, -35.4 cents): paired by day over the 100 days either traded, the one-minute tree was +111 cents a day better after cost, t 1.53. The difference is almost all 2025 (N2 -8,396 cents, N3 +3,394).
+- Reading: the direction agrees with the owner's own record (the first call often fails, the quick re-entry is where the money is), but every split here was looked at after the result, rests on 29 to 64 days and on two very good days, and none reaches two standard errors. It is a lead, not a finding.

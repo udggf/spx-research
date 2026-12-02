@@ -105,3 +105,17 @@ Nothing that is both new and usable as printed. One idea worth a single test bec
 | No-supply / no-demand test bar | Villahermosa, Coulling | checked: -0.8 cents (t -0.2). Not shown |
 | Reversal candle needs high volume, at a level | Coulling | checked: -2.1 cents (t -0.4). Not shown |
 | Wide move on low volume: continuation (Chen) or trap (Wyckoff, Coulling) | all | checked: the quiet wide bar reversed by 26 cents, 30 cents worse than a loud one (t -1.85, same sign in both periods, 188 moments). Leans to "trap"; contradicts Chen; not firm |
+
+## Earlier extracts already on file and already tested (26-27 Nov 2026). Check here before asking for a book
+| Source | File | Tested in | Result on SPY |
+|---|---|---|---|
+| Fisher, The Logical Trader (33 setups) | `SETUPS_EXTRACT_2026-11-26.md`, `r3_fisher_NOTES.md` | `PREREG_2026-11-26_specialist-book-r3_v1.md` | 0 of 28 pass |
+| Larry Williams, Long-Term Secrets to Short-Term Trading (29) | same, `r3_williams_NOTES.md` | round 3 | 0 of 31 pass; the long multi-day holds are SPY's up-drift |
+| Carter, Mastering the Trade (26); Raschke, Trading Sardines (14) | same, `r3_carter_NOTES.md` | round 3 | 0 of 25 pass |
+| Connors and Raschke, Street Smarts; Crabel; Grimes; Trader's Toolkit | `book_extracts/EXTRACT_2026-11-26_*.md` | `PREREG_2026-11-26_specialist-book-r2-books_v1.md` | 0 of 28 pass. Positive in all periods but weak: Crabel contraction breakout, VWAP reclaim 10:00-11:30, three down closes then buy (the dip-buy family) |
+| Eight papers on the overnight session and the intraday clock: Boyarchenko-Larsen-Whelan; Bondarenko-Muravyev; Lou-Polk-Skouras; Heston-Korajczyk-Sadka; Lucca-Moench; Baltussen-Da-Lammers-Martens (market intraday momentum); Hendershott-Livdan-Rosch; Bogousslavsky | `SETUPS_EXTRACT_2026-11-26.md` (Source 6), `r3_papers_NOTES.md` | round 3 | 7 of 116 pass = 3 findings: the plain overnight drift (+3.6 / +3.3 / +2.1 bp a night); the pre-FOMC drift (+6.9 / +34.6 / +17.8 bp, about 8 a year; went to forward paper); jump continuation (fails 2024-25). Last-half-hour momentum: coded, did not pass |
+| 6,155 time-of-day "specialists" (a time window, a condition, a side) | `PREREG_2026-11-26_specialist-book_v1.md` | round 1 | No more than luck (1 confirmed against a luck level of 2.4) |
+| Volman (5-minute), Beggs (YTC) | `ag_intraday/*_EXTRACT_2026-11-27.md` | Antigravity's intraday line | see its files |
+| Augen (two books), Passarelli, McMillan, Elder | `book_skills/` and `book_skills/SYNTHESIS.md` | the option tests of 24-27 Nov | see SYNTHESIS |
+- **Not accessed in those rounds:** Kaufman, Trading Systems and Methods; Gao-Han-Li-Zhou 2018; Cliff-Cooper-Gulen 2008.
+- **What this means for new requests:** the time-of-day and calendar family, the classic short-term setup books and the overnight papers have been through SPY already. What they left standing is overnight and daily, not intraday: the overnight drift, the pre-FOMC day, and buying after down closes.

@@ -137,13 +137,16 @@ def load(day):
     return q, (-180 if day in EARLY or q.qm.max() < 900 else 0)                                   # a 13:00 close: every stamp three hours earlier
 
 
-def atm(q, exp, minute):
+def atm(q, exp, minute, off=0.0):
     """(strike, call ask, call bid) by put-call parity at the first of minute .. minute + 2 that has a valid pair, or None"""
     for m in (minute, minute + 1, minute + 2):
         g = q[(q.exp == exp) & (q.qm == m) & (q.ask > 0) & (q.bid >= 0) & (q.bid <= q.ask)]
         c = g[g.cp == "C"].set_index("K"); p = g[g.cp == "P"].set_index("K"); ks = c.index.intersection(p.index)
         if len(ks):
-            K = ((c.bid + c.ask).reindex(ks) / 2 - (p.bid + p.ask).reindex(ks) / 2).abs().idxmin(); return float(K), float(c.ask[K]), float(c.bid[K])
+            cm, pm_ = (c.bid + c.ask).reindex(ks) / 2, (p.bid + p.ask).reindex(ks) / 2; K = (cm - pm_).abs().idxmin()
+            if off:                                                             # cycle 33 line: the listed call strike nearest to `off` below the forward (in the money)
+                K = c.index[np.argmin(np.abs(c.index.to_numpy() - (K + cm[K] - pm_[K]) * (1 - off)))]
+            return float(K), float(c.ask[K]), float(c.bid[K])
     return None
 
 
@@ -166,8 +169,8 @@ def score():
         a = load(d); b = load(v["x"])
         if a is None or b is None: drop["no_file"] += 1; rows.append(r); continue
         (qd, od), (qx, ox) = a, b; r["next_day"] = ("20" + v["exp"][:2] + "-" + v["exp"][2:4] + "-" + v["exp"][4:]) == v["x"]
-        for nm, minute in (("r1601", 961), ("r1555", 955)):
-            e = atm(qd, v["exp"], minute + od)
+        for nm, minute, off in (("r1601", 961, 0.0), ("r1555", 955, 0.0), ("ritm", 961, 0.01)):
+            e = atm(qd, v["exp"], minute + od, off)
             if e is None:
                 if nm == "r1601": drop["no_entry"] += 1
                 continue
@@ -181,7 +184,8 @@ def score():
     R = pd.DataFrame(rows).set_index("date"); R.to_csv(J("cycle30_sessions_v1.csv")); res = dict(drops=drop, sessions=int(len(R)), signal_days=int(R.tg.notna().sum()))
     sig = R[R.tg.notna()].copy(); sig["first"] = sig.i.diff().fillna(99) > 5      # a new episode: more than 5 sessions since the last signal (as cycle 29's addendum)
     for lab, col, mask in (("P1 next-day expiry, 16:01 entry (PRIMARY)", "r1601", True), ("P2 all expiries, 16:01 entry", "r1601", False),
-                           ("P1 next-day expiry, 15:55 entry (comparison only)", "r1555", True)):
+                           ("P1 next-day expiry, 15:55 entry (comparison only)", "r1555", True),
+                           ("P1 next-day expiry, 16:01 entry, call about 1% in the money (cycle 33 line; the pulled strikes reach $4 below the close)", "ritm", True)):
         f = (lambda X: X[(X.next_day == True) if mask else X.next_day.notna()][col].dropna())   # noqa: E712
         a, b = f(sig), f(R[R.tg.isna()]); fi = sig["first"].reindex(a.index)
         res[lab] = dict(signal_n=int(len(a)), signal_mean_pct=round(float(a.mean()), 1), signal_t=round(tstat(a), 2), win=round(float((a > 0).mean()), 2),

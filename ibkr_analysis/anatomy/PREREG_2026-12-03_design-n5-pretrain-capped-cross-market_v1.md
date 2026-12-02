@@ -45,3 +45,6 @@ The same strength table as in section 1 for N5 in 2025 (is the top still upside 
 - Pass: nothing booked or frozen by me; reported; 2021 is the decision of the owner.
 - Fail: logged with numbers; the next concrete test named.
 - Script `n5_fit_train2_v1.py` (runs the N1 code itself for stage 1), output `n5_out/`.
+
+## STOPPED (08:49 AEST 3 Dec 2026 by the server clock): no gate result exists
+The owner: "We got to carefully design this new test". The chain was killed while the gate was fitting its first fold: the null run had finished (pass, not otherwise read), `gate.log` holds no result line, no trade file was written. This plan is therefore a draft only. Next: audit and ideas from Antigravity (`PROMPT_2026-12-03_antigravity_n5-design-ideas-and-audit_v1.md`), then one full plan for the owner and Antigravity to read before anything is fitted.

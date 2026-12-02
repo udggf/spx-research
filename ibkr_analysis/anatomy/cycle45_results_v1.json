@@ -1,0 +1,220 @@
+{
+ "setup": {
+  "span": [
+   "2013-06-04",
+   "2026-11-24"
+  ],
+  "years": 13.5,
+  "days": 3391,
+  "smoke": null,
+  "spy_avg_daily_move_pct": 0.0561,
+  "spy_dates_missing_in_a_name": {
+   "QQQ": 0,
+   "DIA": 0,
+   "IWM": 0,
+   "SMH": 0,
+   "XLE": 0,
+   "XLF": 0,
+   "XLK": 0,
+   "AAPL": 0,
+   "AMZN": 0,
+   "GOOGL": 0,
+   "META": 0,
+   "MSFT": 0,
+   "NVDA": 0,
+   "TSLA": 0
+  }
+ },
+ "signal_day_at_least_5_not_spy": {
+  "n": 58,
+  "per_year": 4.3,
+  "next_day_pct": -0.217,
+  "t_episode": -1.22,
+  "overnight_pct": -0.034,
+  "first_half": [
+   26,
+   0.04
+  ],
+  "second_half": [
+   32,
+   -0.426
+  ],
+  "without_2_best": -0.297,
+  "since_may_2022": [
+   16,
+   -0.069
+  ],
+  "winners_pct": 56.9,
+  "shuffle_95th_pct": 0.215,
+  "above_pct_of_shuffles": 4.2
+ },
+ "verdict": "NO LEAD",
+ "information": {
+  "spy_own_signal_days": {
+   "n": 181,
+   "per_year": 13.4,
+   "next_day_pct": 0.458,
+   "t_episode": 4.23,
+   "overnight_pct": 0.183,
+   "first_half": [
+    77,
+    0.161
+   ],
+   "second_half": [
+    104,
+    0.678
+   ],
+   "without_2_best": 0.355,
+   "since_may_2022": [
+    63,
+    0.563
+   ],
+   "winners_pct": 60.8
+  },
+  "at_least_5_including_spy_days": {
+   "n": 150,
+   "per_year": 11.1,
+   "next_day_pct": 0.368,
+   "t_episode": 3.55,
+   "overnight_pct": 0.153,
+   "first_half": [
+    58,
+    0.289
+   ],
+   "second_half": [
+    92,
+    0.418
+   ],
+   "without_2_best": 0.268,
+   "since_may_2022": [
+    53,
+    0.493
+   ],
+   "winners_pct": 60.0
+  },
+  "spy_days_among_at_least_5_pct": 61.3,
+  "other_thresholds_not_spy": {
+   "3": {
+    "n": 208,
+    "per_year": 15.4,
+    "next_day_pct": 0.097,
+    "t_episode": 1.09,
+    "overnight_pct": 0.093,
+    "first_half": [
+     98,
+     0.096
+    ],
+    "second_half": [
+     110,
+     0.098
+    ],
+    "without_2_best": 0.044,
+    "since_may_2022": [
+     68,
+     0.112
+    ],
+    "winners_pct": 61.1
+   },
+   "4": {
+    "n": 114,
+    "per_year": 8.5,
+    "next_day_pct": 0.016,
+    "t_episode": 0.11,
+    "overnight_pct": -0.002,
+    "first_half": [
+     52,
+     0.039
+    ],
+    "second_half": [
+     62,
+     -0.004
+    ],
+    "without_2_best": -0.084,
+    "since_may_2022": [
+     36,
+     -0.016
+    ],
+    "winners_pct": 61.4
+   },
+   "6": {
+    "n": 30,
+    "per_year": 2.2,
+    "next_day_pct": -0.274,
+    "t_episode": -0.91,
+    "overnight_pct": 0.041,
+    "first_half": [
+     14,
+     0.127
+    ],
+    "second_half": [
+     16,
+     -0.625
+    ],
+    "without_2_best": -0.438,
+    "since_may_2022": [
+     7,
+     0.327
+    ],
+    "winners_pct": 56.7
+   },
+   "7": {
+    "n": 20,
+    "per_year": 1.5,
+    "next_day_pct": -0.465,
+    "t_episode": -1.15,
+    "overnight_pct": 0.09,
+    "first_half": [
+     10,
+     0.004
+    ],
+    "second_half": [
+     10,
+     -0.935
+    ],
+    "without_2_best": -0.709,
+    "since_may_2022": [
+     5,
+     0.462
+    ],
+    "winners_pct": 50.0
+   },
+   "8": {
+    "n": 8,
+    "per_year": 0.6,
+    "next_day_pct": 0.008,
+    "t_episode": 0.01,
+    "overnight_pct": 0.623,
+    "first_half": [
+     3,
+     0.557
+    ],
+    "second_half": [
+     5,
+     -0.321
+    ],
+    "without_2_best": -0.564,
+    "since_may_2022": [
+     2,
+     1.36
+    ],
+    "winners_pct": 62.5
+   }
+  },
+  "per_year": {
+   "2013": 6,
+   "2014": 4,
+   "2015": 3,
+   "2016": 6,
+   "2017": 3,
+   "2018": 3,
+   "2019": 1,
+   "2020": 6,
+   "2021": 7,
+   "2022": 4,
+   "2023": 6,
+   "2024": 4,
+   "2025": 4,
+   "2026": 1
+  }
+ }
+}

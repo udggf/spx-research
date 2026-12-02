@@ -1,0 +1,971 @@
+{
+ "fit": {
+  "train_rows": 322848,
+  "stop_rows": 35424,
+  "median_dec_vol_train": 0.013803109060972929,
+  "cap_vol_units": 733.2985111597611,
+  "terciles": {
+   "13": [
+    -0.11307067424058914,
+    0.6073847413063049
+   ],
+   "43": [
+    -0.32124999165534973,
+    0.6037499904632568
+   ],
+   "44": [
+    -0.21799999475479126,
+    0.10400000214576721
+   ],
+   "45": [
+    -0.19186492264270782,
+    0.2995619475841522
+   ]
+  },
+  "min_child_samples": 2250,
+  "trees_median_by_action": {
+   "call_scalp": 3,
+   "call_target": 27,
+   "call_midline": 13,
+   "call_runner": 6,
+   "put_scalp": 23,
+   "put_target": 60,
+   "put_midline": 18,
+   "put_runner": 18
+  },
+  "fewest_days_in_a_leaf": 38
+ },
+ "gain_pct": {
+  "call_scalp": [
+   [
+    "x_MSFT_open",
+    8.7
+   ],
+   [
+    "x_TLT_r30",
+    8.3
+   ],
+   [
+    "x_IWM_r5",
+    6.8
+   ],
+   [
+    "x_DIA_r5",
+    4.3
+   ],
+   [
+    "x_SPY_r30",
+    4.0
+   ],
+   [
+    "x_TLT_r5",
+    3.8
+   ],
+   [
+    "x_AAPL_open",
+    3.8
+   ],
+   [
+    "x_XLE_open",
+    3.6
+   ],
+   [
+    "bw5",
+    2.8
+   ],
+   [
+    "x_DIA_r30",
+    2.8
+   ],
+   [
+    "x_GLD_open",
+    2.7
+   ],
+   [
+    "x_HYG_open",
+    2.7
+   ]
+  ],
+  "call_target": [
+   [
+    "x_HYG_open",
+    9.6
+   ],
+   [
+    "x_MSFT_open",
+    9.1
+   ],
+   [
+    "x_GLD_open",
+    6.2
+   ],
+   [
+    "x_XLE_open",
+    4.4
+   ],
+   [
+    "x_XLE_r30",
+    3.5
+   ],
+   [
+    "x_VXX_open",
+    3.2
+   ],
+   [
+    "x_NVDA_open",
+    3.1
+   ],
+   [
+    "x_IWM_open",
+    2.9
+   ],
+   [
+    "x_DIA_open",
+    2.6
+   ],
+   [
+    "x_QQQ_open",
+    2.4
+   ],
+   [
+    "x_XLF_open",
+    2.4
+   ],
+   [
+    "h4_push",
+    2.1
+   ]
+  ],
+  "call_midline": [
+   [
+    "x_HYG_open",
+    10.4
+   ],
+   [
+    "x_MSFT_open",
+    8.0
+   ],
+   [
+    "x_XLE_open",
+    7.4
+   ],
+   [
+    "x_SPY_open",
+    5.3
+   ],
+   [
+    "x_IWM_open",
+    4.7
+   ],
+   [
+    "bw5",
+    4.1
+   ],
+   [
+    "x_NVDA_open",
+    4.0
+   ],
+   [
+    "x_XLE_r30",
+    3.9
+   ],
+   [
+    "x_GLD_open",
+    3.9
+   ],
+   [
+    "x_VXX_open",
+    3.6
+   ],
+   [
+    "x_DIA_open",
+    3.5
+   ],
+   [
+    "x_DIA_r5",
+    3.1
+   ]
+  ],
+  "call_runner": [
+   [
+    "x_MSFT_open",
+    10.5
+   ],
+   [
+    "x_HYG_open",
+    9.2
+   ],
+   [
+    "x_IWM_open",
+    8.1
+   ],
+   [
+    "x_XLE_open",
+    8.0
+   ],
+   [
+    "x_GLD_open",
+    7.9
+   ],
+   [
+    "x_XLF_open",
+    5.6
+   ],
+   [
+    "x_NVDA_open",
+    5.4
+   ],
+   [
+    "x_TLT_open",
+    3.8
+   ],
+   [
+    "n0_1h",
+    3.8
+   ],
+   [
+    "n0_4h",
+    3.2
+   ],
+   [
+    "x_DIA_open",
+    3.1
+   ],
+   [
+    "htf_dn",
+    2.9
+   ]
+  ],
+  "put_scalp": [
+   [
+    "x_MSFT_open",
+    5.8
+   ],
+   [
+    "x_TLT_r30",
+    5.1
+   ],
+   [
+    "x_XLE_open",
+    4.1
+   ],
+   [
+    "x_VXX_open",
+    4.0
+   ],
+   [
+    "x_HYG_open",
+    3.6
+   ],
+   [
+    "x_TLT_r5",
+    3.1
+   ],
+   [
+    "x_XLE_r30",
+    3.0
+   ],
+   [
+    "bw5",
+    2.7
+   ],
+   [
+    "x_DIA_r5",
+    2.7
+   ],
+   [
+    "x_IWM_r30",
+    2.4
+   ],
+   [
+    "x_IWM_r5",
+    2.4
+   ],
+   [
+    "x_XLF_r5",
+    2.3
+   ]
+  ],
+  "put_target": [
+   [
+    "x_XLE_open",
+    5.6
+   ],
+   [
+    "x_HYG_open",
+    5.5
+   ],
+   [
+    "x_MSFT_open",
+    5.4
+   ],
+   [
+    "x_TLT_open",
+    5.4
+   ],
+   [
+    "x_NVDA_open",
+    5.3
+   ],
+   [
+    "x_IWM_open",
+    4.9
+   ],
+   [
+    "x_VXX_open",
+    4.3
+   ],
+   [
+    "x_GLD_open",
+    3.5
+   ],
+   [
+    "rsi60",
+    3.0
+   ],
+   [
+    "x_IWM_r5",
+    2.9
+   ],
+   [
+    "bdp",
+    2.8
+   ],
+   [
+    "x_AAPL_open",
+    2.7
+   ]
+  ],
+  "put_midline": [
+   [
+    "x_MSFT_open",
+    6.2
+   ],
+   [
+    "x_VXX_open",
+    6.1
+   ],
+   [
+    "x_TLT_open",
+    5.8
+   ],
+   [
+    "n0_4h",
+    4.9
+   ],
+   [
+    "x_XLE_open",
+    4.7
+   ],
+   [
+    "x_HYG_open",
+    4.3
+   ],
+   [
+    "x_NVDA_open",
+    4.3
+   ],
+   [
+    "x_AAPL_open",
+    3.6
+   ],
+   [
+    "x_XLF_open",
+    3.5
+   ],
+   [
+    "rsi60",
+    2.6
+   ],
+   [
+    "bdp",
+    2.5
+   ],
+   [
+    "x_GLD_open",
+    2.2
+   ]
+  ],
+  "put_runner": [
+   [
+    "x_HYG_open",
+    9.2
+   ],
+   [
+    "x_IWM_open",
+    7.1
+   ],
+   [
+    "x_MSFT_open",
+    6.7
+   ],
+   [
+    "bdp",
+    6.5
+   ],
+   [
+    "x_VXX_open",
+    6.1
+   ],
+   [
+    "x_GLD_open",
+    5.8
+   ],
+   [
+    "x_XLE_open",
+    4.6
+   ],
+   [
+    "x_TLT_open",
+    4.3
+   ],
+   [
+    "x_NVDA_open",
+    3.5
+   ],
+   [
+    "vix",
+    3.3
+   ],
+   [
+    "x_SMH_open",
+    3.2
+   ],
+   [
+    "n0_4h",
+    2.6
+   ]
+  ],
+  "ALL ACTIONS": [
+   [
+    "x_MSFT_open",
+    7.5
+   ],
+   [
+    "x_HYG_open",
+    6.8
+   ],
+   [
+    "x_XLE_open",
+    5.3
+   ],
+   [
+    "x_GLD_open",
+    4.3
+   ],
+   [
+    "x_IWM_open",
+    3.9
+   ],
+   [
+    "x_VXX_open",
+    3.8
+   ],
+   [
+    "x_NVDA_open",
+    3.5
+   ],
+   [
+    "x_TLT_open",
+    3.5
+   ],
+   [
+    "x_XLF_open",
+    2.6
+   ],
+   [
+    "bdp",
+    2.4
+   ],
+   [
+    "x_AAPL_open",
+    2.4
+   ],
+   [
+    "x_TLT_r30",
+    2.1
+   ]
+  ]
+ },
+ "family_pct": {
+  "call_scalp": {
+   "other markets (all 14)": 84.9,
+   "band position / stretch": 5.8,
+   "intraday momentum": 3.5,
+   "candle patterns / failures": 2.8,
+   "time of day": 0.9,
+   "hourly / 4-hour context": 0.8,
+   "last 5-minute bar": 0.7,
+   "last 1-minute bar": 0.4,
+   "daily context (VIX, gap, daily candle)": 0.2
+  },
+  "call_target": {
+   "other markets (all 14)": 70.5,
+   "hourly / 4-hour context": 6.6,
+   "intraday momentum": 6.2,
+   "band position / stretch": 5.8,
+   "daily context (VIX, gap, daily candle)": 3.3,
+   "time of day": 2.6,
+   "candle patterns / failures": 1.9,
+   "last 1-minute bar": 1.6,
+   "last 5-minute bar": 1.5
+  },
+  "call_midline": {
+   "other markets (all 14)": 76.7,
+   "band position / stretch": 6.6,
+   "hourly / 4-hour context": 4.3,
+   "daily context (VIX, gap, daily candle)": 3.2,
+   "intraday momentum": 3.2,
+   "last 1-minute bar": 2.5,
+   "time of day": 1.8,
+   "last 5-minute bar": 0.9,
+   "candle patterns / failures": 0.7
+  },
+  "call_runner": {
+   "other markets (all 14)": 74.8,
+   "hourly / 4-hour context": 10.4,
+   "band position / stretch": 7.7,
+   "daily context (VIX, gap, daily candle)": 2.4,
+   "intraday momentum": 2.2,
+   "candle patterns / failures": 1.1,
+   "last 1-minute bar": 0.6,
+   "time of day": 0.4,
+   "last 5-minute bar": 0.4
+  },
+  "put_scalp": {
+   "other markets (all 14)": 79.1,
+   "band position / stretch": 7.5,
+   "intraday momentum": 4.3,
+   "daily context (VIX, gap, daily candle)": 2.1,
+   "time of day": 1.9,
+   "candle patterns / failures": 1.6,
+   "last 1-minute bar": 1.5,
+   "hourly / 4-hour context": 1.4,
+   "last 5-minute bar": 0.7
+  },
+  "put_target": {
+   "other markets (all 14)": 65.8,
+   "band position / stretch": 9.1,
+   "intraday momentum": 8.3,
+   "hourly / 4-hour context": 7.5,
+   "daily context (VIX, gap, daily candle)": 2.8,
+   "time of day": 2.1,
+   "last 5-minute bar": 1.9,
+   "candle patterns / failures": 1.6,
+   "last 1-minute bar": 0.8
+  },
+  "put_midline": {
+   "other markets (all 14)": 63.0,
+   "hourly / 4-hour context": 11.1,
+   "band position / stretch": 8.2,
+   "intraday momentum": 6.7,
+   "daily context (VIX, gap, daily candle)": 3.4,
+   "time of day": 3.3,
+   "candle patterns / failures": 2.0,
+   "last 5-minute bar": 1.7,
+   "last 1-minute bar": 0.6
+  },
+  "put_runner": {
+   "other markets (all 14)": 61.7,
+   "band position / stretch": 12.1,
+   "hourly / 4-hour context": 8.8,
+   "intraday momentum": 7.0,
+   "daily context (VIX, gap, daily candle)": 6.3,
+   "time of day": 2.3,
+   "last 5-minute bar": 1.2,
+   "last 1-minute bar": 0.3,
+   "candle patterns / failures": 0.2
+  },
+  "ALL ACTIONS": {
+   "other markets (all 14)": 72.1,
+   "band position / stretch": 7.8,
+   "hourly / 4-hour context": 6.4,
+   "intraday momentum": 5.2,
+   "daily context (VIX, gap, daily candle)": 3.0,
+   "time of day": 1.9,
+   "candle patterns / failures": 1.5,
+   "last 5-minute bar": 1.1,
+   "last 1-minute bar": 1.0
+  }
+ },
+ "fifths": {
+  "x_XLE_open": {
+   "cuts": [
+    -0.913,
+    -0.267,
+    0.23,
+    0.831
+   ],
+   "low_to_high": [
+    [
+     -1.03,
+     -1.87,
+     10.94,
+     2787
+    ],
+    [
+     -0.23,
+     -0.18,
+     5.71,
+     2905
+    ],
+    [
+     -0.59,
+     0.97,
+     2.38,
+     2829
+    ],
+    [
+     -0.72,
+     -0.72,
+     -0.31,
+     3616
+    ],
+    [
+     -0.74,
+     -0.82,
+     -6.56,
+     3847
+    ]
+   ]
+  },
+  "x_HYG_open": {
+   "cuts": [
+    -0.758,
+    -0.177,
+    0.262,
+    0.809
+   ],
+   "low_to_high": [
+    [
+     1.86,
+     3.7,
+     11.65,
+     2596
+    ],
+    [
+     -0.5,
+     0.63,
+     0.21,
+     3362
+    ],
+    [
+     -1.27,
+     -2.79,
+     5.48,
+     3422
+    ],
+    [
+     -1.57,
+     -0.26,
+     -7.35,
+     3081
+    ],
+    [
+     -1.82,
+     -3.9,
+     0.1,
+     3523
+    ]
+   ]
+  },
+  "x_MSFT_open": {
+   "cuts": [
+    -0.848,
+    -0.231,
+    0.263,
+    0.84
+   ],
+   "low_to_high": [
+    [
+     3.28,
+     5.32,
+     10.04,
+     2986
+    ],
+    [
+     -0.35,
+     0.02,
+     -1.27,
+     3240
+    ],
+    [
+     -1.87,
+     -3.87,
+     -1.57,
+     3062
+    ],
+    [
+     -2.02,
+     -0.79,
+     -2.47,
+     3400
+    ],
+    [
+     -2.34,
+     -3.3,
+     4.48,
+     3296
+    ]
+   ]
+  },
+  "x_TLT_open": {
+   "cuts": [
+    -0.827,
+    -0.208,
+    0.258,
+    0.846
+   ],
+   "low_to_high": [
+    [
+     0.05,
+     0.17,
+     -3.48,
+     2999
+    ],
+    [
+     -0.96,
+     -1.39,
+     -0.46,
+     3207
+    ],
+    [
+     -0.93,
+     -0.05,
+     -0.5,
+     3469
+    ],
+    [
+     -0.89,
+     -1.28,
+     10.79,
+     2967
+    ],
+    [
+     -0.59,
+     -0.07,
+     2.72,
+     3342
+    ]
+   ]
+  },
+  "x_NVDA_open": {
+   "cuts": [
+    -0.8,
+    -0.208,
+    0.316,
+    0.907
+   ],
+   "low_to_high": [
+    [
+     2.03,
+     4.22,
+     8.32,
+     3150
+    ],
+    [
+     -0.42,
+     -1.31,
+     3.53,
+     3090
+    ],
+    [
+     -1.13,
+     -0.35,
+     1.11,
+     3871
+    ],
+    [
+     -1.63,
+     -3.46,
+     -3.08,
+     3201
+    ],
+    [
+     -2.17,
+     -1.73,
+     -1.54,
+     2672
+    ]
+   ]
+  },
+  "x_IWM_open": {
+   "cuts": [
+    -0.891,
+    -0.259,
+    0.271,
+    0.841
+   ],
+   "low_to_high": [
+    [
+     1.07,
+     1.33,
+     8.69,
+     2574
+    ],
+    [
+     -0.18,
+     0.93,
+     5.27,
+     3530
+    ],
+    [
+     -0.91,
+     0.78,
+     -0.37,
+     3346
+    ],
+    [
+     -1.43,
+     -3.86,
+     2.75,
+     3428
+    ],
+    [
+     -1.87,
+     -1.79,
+     -7.0,
+     3106
+    ]
+   ]
+  },
+  "x_VXX_open": {
+   "cuts": [
+    -0.815,
+    -0.248,
+    0.079,
+    0.682
+   ],
+   "low_to_high": [
+    [
+     -1.96,
+     -3.96,
+     -5.72,
+     3008
+    ],
+    [
+     -1.52,
+     0.28,
+     -2.15,
+     3707
+    ],
+    [
+     -1.56,
+     -2.09,
+     0.83,
+     2580
+    ],
+    [
+     -0.76,
+     -0.96,
+     2.07,
+     3461
+    ],
+    [
+     2.49,
+     4.11,
+     13.41,
+     3228
+    ]
+   ]
+  },
+  "x_GLD_open": {
+   "cuts": [
+    -0.75,
+    -0.176,
+    0.241,
+    0.797
+   ],
+   "low_to_high": [
+    [
+     -0.17,
+     1.23,
+     -0.07,
+     3073
+    ],
+    [
+     -0.47,
+     0.52,
+     1.28,
+     3024
+    ],
+    [
+     -1.08,
+     -1.93,
+     3.35,
+     2963
+    ],
+    [
+     -1.09,
+     -0.01,
+     6.88,
+     3321
+    ],
+    [
+     -0.5,
+     -2.43,
+     -2.5,
+     3603
+    ]
+   ]
+  }
+ },
+ "profile": {
+  "x_MSFT_open": [
+   -0.743,
+   21
+  ],
+  "x_HYG_open": [
+   -1.008,
+   12
+  ],
+  "x_XLE_open": [
+   -0.161,
+   39
+  ],
+  "x_GLD_open": [
+   -0.168,
+   38
+  ],
+  "x_IWM_open": [
+   -0.701,
+   22
+  ],
+  "x_VXX_open": [
+   0.81,
+   83
+  ],
+  "x_NVDA_open": [
+   -0.772,
+   20
+  ],
+  "x_TLT_open": [
+   0.312,
+   63
+  ],
+  "x_XLF_open": [
+   -0.662,
+   22
+  ],
+  "bdp": [
+   -0.743,
+   10
+  ],
+  "x_AAPL_open": [
+   -0.565,
+   25
+  ],
+  "x_TLT_r30": [
+   0.095,
+   54
+  ],
+  "n0_4h": [
+   -0.614,
+   12
+  ],
+  "bw5": [
+   2.229,
+   87
+  ]
+ }
+}

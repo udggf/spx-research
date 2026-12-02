@@ -9,7 +9,9 @@ import pandas as pd
 C = os.path.expanduser("~/mm/conf_v1"); HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = (("2013-2015 (cycle 47)", C + "/c47/cycle47_sessions_v1.csv", "r1601", 2.75),
        ("2016-Apr 2022 (cycle 30)", C + "/c30/cycle30_sessions_v1.csv", "r1601", 6.33),
-       ("May 2022-Nov 2026 (cycle 29)", C + "/cycle29_sessions_v1.csv", "f1", 4.57))
+       ("May 2022-Nov 2026 (cycle 33 file, 16:01 entry)", C + "/cycle33_sessions_v1.csv", "ATM", 4.57))
+# Amendment 1 (after the 0DTE session's note): the 2022-2026 leg is read from cycle33_sessions_v1.csv, rows grp == "DIP", column ATM
+# (entry at the 16:01 ask). The cycle 29 file's f1 column was entered at 15:55, before the signal's 16:00 close was known.
 rng = np.random.default_rng(20261202); out = {"periods": {}}
 
 
@@ -24,7 +26,12 @@ def welch(a, b):
 T = []
 print("PART A  re-check from the trade files (returns in % of the premium paid)")
 for pi, (nm, path, col, yrs) in enumerate(SRC):
-    d = pd.read_csv(path).sort_values("date").reset_index(drop=True); d["pos"] = np.arange(len(d))
+    d = pd.read_csv(path).sort_values("date").reset_index(drop=True)
+    if "grp" in d.columns:                                               # the cycle 33 file: trigger letters live in the cycle 29 file, keyed by the next session
+        c29 = pd.read_csv(C + "/cycle29_sessions_v1.csv")[["date", "tg"]].rename(columns={"date": "x"})
+        d = d.merge(c29[c29["tg"].notna()], on="x", how="left"); d.loc[d["grp"] != "DIP", "tg"] = np.nan
+        assert int((d["grp"] == "DIP").sum()) == int(d["tg"].notna().sum()) == 62, "trigger letters did not match the 62 dip days"
+    d["pos"] = np.arange(len(d))
     scale = 1.0 if d[col].abs().max() > 20 else 100.0                      # files hold percent; guard in case one holds fractions
     sig = d[d["tg"].notna() & d[col].notna()].copy(); ctl = d[d["tg"].isna() & d[col].notna()]
     r = sig[col].to_numpy(float) * scale; rc = ctl[col].to_numpy(float) * scale

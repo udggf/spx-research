@@ -19,3 +19,10 @@
 ## What I expect, said first
 - **G most likely fails (about one chance in ten of a pass).** The one-minute rows are five times as many but mostly repeat the five-minute ones (outcomes overlap almost entirely), so the tree has little more to learn from; with honest scoring it has found almost nothing to predict. More decisions a day do give more chances for a score to clear 9 cents, so the trade count should rise above 13; I do not expect those trades to be better.
 - Cost: about an hour of prep and one to three hours of fitting on train2 CPU.
+
+## Amendment 1 (2 Dec 2026, about 23:40 AEST by the server clock; BEFORE the dataset was finished and before any N3 fit)
+**Owner:** "1m version should be same as cross market; the key I wanted to say is check possibility of re-entering any minute rather than every 5m."
+1. **N3 now carries the 42 cross-market columns as well,** so it is N2 at one-minute decisions and the like-for-like comparison is N2 (five-minute, cross-market) against N3 (one-minute, cross-market). The columns are recomputed at every one-minute decision by `n3_xmkt_1m_train2_v1.py` with the same arithmetic as cycle A15; on every (date, minute) the A15 file also holds they must be identical, or nothing is fitted. 110 inputs.
+2. **The question to answer is his:** does being able to enter, and to re-enter, at any minute help. On the one-minute grid the entry rule already allows it (a new trade may start at the first decision at or after the previous exit, which is now any minute). Reported for it, beside the gate: how many entries fall off the five-minute marks and their mean; how many are re-entries within 5 minutes of the previous exit and their mean; the same for later entries the same day; and N2's figures on the same lines.
+3. Nothing else changes: the same null run, gate G, rows-a-leaf start of 7,500 and leaf audit. The queued chain was stopped before it had run anything and replaced.
+- **Expectation, unchanged:** a pass is unlikely (about one chance in ten). The re-entry lines may show a difference in the count of trades; with trade counts this small a difference in their mean will not be readable.

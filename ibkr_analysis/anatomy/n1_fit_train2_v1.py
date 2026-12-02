@@ -29,10 +29,11 @@ XRAW = np.concatenate([D["Xctx"][:, :48].astype(np.float32), D["X1m"][gk].astype
 assert XRAW.shape[1] == 70 and Y.shape[1] == 8
 assert float(np.abs(XRAW[:, 54] - XRAW[:, 64]).max()) < 1e-3 and float(np.abs(XRAW[:, 1] - XRAW[:, 66]).max()) < 1e-3, "positions 64 / 66 are not the duplicates the specification names"
 if XMKT:
-    A15 = np.load(os.path.join(HERE, "ag_a15_dataset.npz")); adt = A15["dec_dt"].astype(np.int64); atm = A15["dec_tm"].astype(np.int64)
+    A15 = np.load(os.path.join(HERE, os.environ.get("N1_XMKT_FILE", "ag_a15_dataset.npz"))); adt = A15["dec_dt"].astype(np.int64); atm = A15["dec_tm"].astype(np.int64)
     ix = pd.Series(np.arange(len(adt)), index=pd.MultiIndex.from_arrays([adt, atm])).reindex(pd.MultiIndex.from_arrays([dt, tm])).to_numpy()
     assert np.isfinite(ix).all(), "cross-market rows are missing for some decisions"
-    XC = A15["Xctx"][:, 48:90].astype(np.float32)[ix.astype(np.int64)]; assert XC.shape[1] == 42 and np.isfinite(XC).all()
+    XMS = A15["XM"] if "XM" in A15.files else A15["Xctx"][:, 48:90]           # the one-minute file (N3) stores the 42 columns as XM
+    XC = XMS.astype(np.float32)[ix.astype(np.int64)]; assert XC.shape[1] == 42 and np.isfinite(XC).all()
     XRAW = np.concatenate([XRAW, XC], axis=1)
 KEEP_COLS = [i for i in range(XRAW.shape[1]) if i not in (64, 66)]            # 68 inputs (N1) or 110 (N2)
 DAY_COLS = (13, 43, 44, 45)                                                   # daily RSI, prior-day VIX, its 5-day change, the opening gap
@@ -102,9 +103,10 @@ def simulate(rows, pred, Yres, EXres, use_bar=True):
         prior = np.concatenate([score[byday[y]] for y in days[max(0, i - 60):i]]); thr = float(np.quantile(prior, 0.98)); busy = -1
         for j in byday[x]:
             if score[j] >= thr and (score[j] > COST or not use_bar) and tm[rows[j]] >= busy:
-                r = rows[j]; a = int(act[j]); busy = int(EXres[r, a])
-                tr.append((int(x), int(tm[r]), a, float(score[j]), float(Yres[r, a]), float(vol[r])))
-    T = pd.DataFrame(tr, columns=["date", "tm", "action", "score_c", "result_c", "dec_vol"])
+                r = rows[j]; a = int(act[j]); since = (int(tm[r]) - busy) if busy >= 0 else -1      # minutes since the previous exit that day (-1 = first trade of the day)
+                busy = int(EXres[r, a])
+                tr.append((int(x), int(tm[r]), a, float(score[j]), float(Yres[r, a]), float(vol[r]), since))
+    T = pd.DataFrame(tr, columns=["date", "tm", "action", "score_c", "result_c", "dec_vol", "since_exit"])
     return T, int(len(days)) - 20
 
 
@@ -115,6 +117,9 @@ def stats(T):
     return {"trades": int(len(v)), "days_with_a_trade": int(T["date"].nunique()), "mean_c": round(float(m), 2), "after_cost_c": round(float(m - COST), 2), "se_c": round(se, 2), "t_before_cost": round(float(m / se), 2) if se and se == se and se > 0 else None,
             "winners_pct": round(100 * float(w.mean()), 1), "avg_win_c": round(float(v[w].mean()), 1) if w.any() else None, "avg_loss_c": round(float(v[~w].mean()), 1) if (~w).any() else None,
             "action_share_pct": {ACT[a]: round(100 * float((T["action"] == a).mean()), 1) for a in sorted(T["action"].unique())},
+            "entries_off_5min_marks": [int((T["tm"] % 5 != 0).sum()), (round(float(v[(T["tm"] % 5 != 0).to_numpy()].mean()), 2) if (T["tm"] % 5 != 0).any() else None)],
+            "reentries_within_5m_of_an_exit": [int(((T["since_exit"] >= 0) & (T["since_exit"] <= 5)).sum()), (round(float(v[((T["since_exit"] >= 0) & (T["since_exit"] <= 5)).to_numpy()].mean()), 2) if ((T["since_exit"] >= 0) & (T["since_exit"] <= 5)).any() else None)],
+            "later_entries_same_day": [int((T["since_exit"] > 5).sum()), (round(float(v[(T["since_exit"] > 5).to_numpy()].mean()), 2) if (T["since_exit"] > 5).any() else None)],
             "median_dec_vol_traded": round(float(T["dec_vol"].median()), 5)}
 
 

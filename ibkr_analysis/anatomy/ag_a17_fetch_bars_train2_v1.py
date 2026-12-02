@@ -44,6 +44,26 @@ def yahoo_1m(sym="SPY"):
     return df.loc[closed, COLS].reset_index(drop=True)
 
 
+def clean_volume(df, k):
+    """Bring Yahoo volume to what moomoo reports (measured on the days both have, `ag_a17_feed_check_train2_v1.py`):
+    Yahoo counts the opening auction in the 09:31 bar and large block prints inside the day; moomoo does not.
+      - every bar x vol_scale; the 09:31 bar x open_factor;
+      - any other bar (not 16:00) above block_mult x the median of the previous 20 cleaned bars is a block print: set to that median.
+    The raw value is kept in `volume_raw`."""
+    df = df.sort_values("time_key").reset_index(drop=True)
+    df["volume_raw"] = df["volume"]
+    v = df["volume"].to_numpy(float) * float(k["vol_scale"]); m = df["m"].to_numpy()
+    for i in range(len(v)):
+        if m[i] == 571:
+            v[i] *= float(k["open_factor"])
+        elif m[i] != 960 and i >= 5:
+            med = float(pd.Series(v[max(0, i - 20):i]).median())
+            if v[i] > float(k["block_mult"]) * max(med, 1.0):
+                v[i] = med
+    df["volume"] = v
+    return df
+
+
 def vix():
     cb = pd.read_csv(io.BytesIO(get("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv")))
     old = pd.read_csv(VIX_OLD)
@@ -62,12 +82,15 @@ def main():
         new.to_parquet(os.path.join(FWD, "yahoo_raw_first_fetch.parquet"), index=False)
         print("[A17 fetch] raw fetch written:", new.groupby("date").size().to_dict(), flush=True)
         return 0
-    new["volume"] *= float(json.load(open(SCALE_JSON))["vol_scale"])
+    if "--clean-first-fetch" in sys.argv:  # the same first fetch, cleaned, for the feed parity test (no new download)
+        clean_volume(pd.read_parquet(os.path.join(FWD, "yahoo_raw_first_fetch.parquet")), json.load(open(SCALE_JSON))).to_parquet(os.path.join(FWD, "yahoo_clean_first_fetch.parquet"), index=False)
+        return 0
+    new = clean_volume(new, json.load(open(SCALE_JSON)))
     old = pd.read_parquet(STORE) if os.path.exists(STORE) else new.iloc[:0]
     n = new.groupby("date").size(); have = set(old["date"])
-    ok_days = [d for d in n.index if n[d] >= 200 and d not in have]
-    short = {d: int(n[d]) for d in n.index if n[d] < 200 and d not in have}
-    if short: print("[A17 fetch] NOT stored (under 200 bars, will retry):", short, flush=True)
+    ok_days = [d for d in n.index if n[d] >= 180 and d not in have]
+    short = {d: int(n[d]) for d in n.index if n[d] < 180 and d not in have}
+    if short: print("[A17 fetch] NOT stored (under 180 bars, will retry):", short, flush=True)
     vix()
     if not ok_days:
         print("[A17 fetch] nothing new; last stored day", old["date"].max() if len(old) else None, flush=True)

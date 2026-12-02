@@ -22,11 +22,13 @@ def rep(a, b):
 
 
 freeze = os.environ.get("A17_FREEZE", "")
-out_name = ("freeze_%s.npz" % freeze.replace(",", "_")) if freeze else "fwd_SPY.npz"
-start = freeze.split(",")[0] if freeze else "2026-11-02"
+parity = os.environ.get("A17_PARITY", "")  # "raw" or "clean": feed parity test, the Yahoo first fetch wins over moomoo on 20-25 Nov
+out_name = ("freeze_%s.npz" % freeze.replace(",", "_")) if freeze else (("parity_%s.npz" % parity) if parity else "fwd_SPY.npz")
+start = freeze.split(",")[0] if freeze else ("2026-11-20" if parity else "2026-11-02")
 rep('VIX_CSV = os.path.join(MM, "oos", "VIX_History_ext.csv")', 'FWD_DIR = os.path.join(MM, "ag_work", "a17_fwd")\nVIX_CSV = os.path.join(FWD_DIR, "VIX_History_fwd.csv")')
 rep('CUTOFF_SEALED = "2026-05-01"', 'CUTOFF_SEALED = "2999-01-01"')
 rep('mfiles = [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7] <= "2026-04"]',
+    ('mfiles = [os.path.join(FWD_DIR, "yahoo_%s_first_fetch.parquet")] + [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7]]' % parity) if parity else
     'mfiles = [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7]] + [os.path.join(FWD_DIR, "yahoo_SPY_1m.parquet")]')
 rep('    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n',
     '    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n'
@@ -41,6 +43,6 @@ rep('chunks = [target_days[i::18] for i in range(18)]', 'chunks = [c for c in (t
 rep('npz_p = os.path.join(OUT_DIR, f"ag_a16_{SYM}.npz")', 'npz_p = os.path.join(FWD_DIR, "%s")' % out_name)
 
 os.makedirs(FWD, exist_ok=True)
-gen = os.path.join(FWD, "_prep_forward_generated.py" if not freeze else "_prep_freeze_generated.py")
+gen = os.path.join(FWD, "_prep_freeze_generated.py" if freeze else ("_prep_parity_%s_generated.py" % parity if parity else "_prep_forward_generated.py"))
 open(gen, "w").write(src)
 os.execv(sys.executable, [sys.executable, "-I", gen] + sys.argv[1:])

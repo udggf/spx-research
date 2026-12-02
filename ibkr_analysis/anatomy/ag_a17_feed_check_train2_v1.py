@@ -29,8 +29,12 @@ scale = float(ratio.median())
 day_tot = j.groupby("date")[["volume_m", "volume_y"]].sum()
 print("day totals moomoo/Yahoo:", (day_tot["volume_m"] / day_tot["volume_y"]).round(5).to_dict())
 print("correlation of log volume per bar:", round(float(np.corrcoef(np.log(j.loc[ok, "volume_m"].clip(lower=1e-9)), np.log(j.loc[ok, "volume_y"]))[0, 1]), 4))
-json.dump({"vol_scale": scale, "common_bars": int(ok.sum()), "days": sorted(j["date"].unique().tolist())}, open(os.path.join(FWD, "yahoo_vol_scale.json"), "w"))
-print("volume factor written:", scale, flush=True)
+op = j[j["m"] == 571]; open_factor = float((op["volume_m"] / op["volume_y"]).median())
+# block prints: Yahoo bars far above their own trailing median where moomoo shows a normal bar (moomoo 2024-Apr 2026: 99.9% of bars are under 20.3x)
+BLOCK_MULT = 40.0
+json.dump({"vol_scale": scale, "open_factor": open_factor, "block_mult": BLOCK_MULT, "common_bars": int(ok.sum()), "days": sorted(j["date"].unique().tolist()),
+           "open_bar_ratios": (op["volume_m"] / op["volume_y"]).round(3).tolist()}, open(os.path.join(FWD, "yahoo_vol_scale.json"), "w"))
+print("volume factors written: scale %.5f, 09:31 bar factor %.3f (days: %s), block-print rule above %.0fx the trailing median" % (scale, open_factor, (op["volume_m"] / op["volume_y"]).round(3).tolist(), BLOCK_MULT), flush=True)
 # dividend adjustment of the moomoo history: raw daily close from Yahoo on 17-18 Jun 2025 against the moomoo 16:00 bar
 u = "https://query1.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&period1=1750118400&period2=1750377600"
 r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())["chart"]["result"][0]

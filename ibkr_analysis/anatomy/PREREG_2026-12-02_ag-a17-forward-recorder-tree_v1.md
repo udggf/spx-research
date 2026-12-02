@@ -55,3 +55,11 @@
 
 ## 10. Cost
 - None. Free data, train2 CPU only, no Modal.
+
+## 11. Amendment after the feed check, before any forward score (2 Dec 2026, about 13:00 AEST)
+The feed check (section 3) found two things the one-factor volume rule did not cover. Both rules below were set from the feed comparison only (no outcome was read) and are in `clean_volume` of the fetch script.
+- **Prices agree:** mean close difference 0.1 to 0.5 cents on the four common days; bar times line up. The moomoo history is not dividend-adjusted, so nothing is done for dividends.
+- **Volume differs on about 3% of bars.** Yahoo counts the opening auction in the 09:31 bar (moomoo shows 13% to 28% of it) and large block prints inside the day (55 to 760 times a normal bar; moomoo shows a normal bar). Otherwise the two agree bar for bar (median ratio 1.000).
+- **Rule added:** the 09:31 bar is multiplied by 0.184 (the median of the four days). Any other bar except 16:00 that is above 40 times the median of the previous 20 cleaned bars is set to that median (in the moomoo history 99.9% of bars are under 20 times). The raw value is kept in the store.
+- **A stored day needs 180 bars** (the feature code's own rule for a valid day), not 200: the half day of 27 Nov has 197 bars on Yahoo (its last 14 minutes are missing there).
+- **Parity test added** (`ag_a17_feed_parity_train2_v1.py`): the four common days built from Yahoo bars and from moomoo bars, scored by the frozen model.

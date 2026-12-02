@@ -2055,3 +2055,8 @@ Plan `PREREG_2026-12-02_ag-a15-cross-market-rolling-threshold_v1.md` and scripts
   4. Six reads of the same years, two arms: a t of 2.25 here is not what a t of 2.25 on fresh days would be.
 - **Modal spend so far in the A-line (A11-A15), estimated, not read from the bill:** about 1.2 A100-hours of training plus start-up time, roughly US$3 to US$4.
 - **Next test named: A16 = A15 with 20 seeds an arm instead of 4, nothing else changed.** It measures the seed-to-seed spread of the result (five separate 4-seed groups) and scores the 20-seed average. Point 2 above says the 4-seed results cannot separate designs; this is the direct test of that and the cheapest way to steadier picks. Estimated US$1.5 to US$2.5. On the owner's word.
+
+## Owner pause and review (10:49 AEST, 2 Dec 2026, Claude, A-line)
+- **Owner:** "Pause have a review what we can try change for failures then xommit". No A-line run is started.
+- **Review written:** `REVIEW_2026-12-02_a-line-failures-and-changes_v1.md`: the nine failures of A11-A15 with their evidence, eight candidate changes ranked, what not to try again, and a recommendation (one more round with 20 seeds + four-symbol pool + a tree-model control, then freeze one design and judge it on new days only).
+- **A16 is NOT started.** It waits for the owner to pick the items and the Modal ceiling.

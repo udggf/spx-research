@@ -26,3 +26,17 @@
 2. **The question to answer is his:** does being able to enter, and to re-enter, at any minute help. On the one-minute grid the entry rule already allows it (a new trade may start at the first decision at or after the previous exit, which is now any minute). Reported for it, beside the gate: how many entries fall off the five-minute marks and their mean; how many are re-entries within 5 minutes of the previous exit and their mean; the same for later entries the same day; and N2's figures on the same lines.
 3. Nothing else changes: the same null run, gate G, rows-a-leaf start of 7,500 and leaf audit. The queued chain was stopped before it had run anything and replaced.
 - **Expectation, unchanged:** a pass is unlikely (about one chance in ten). The re-entry lines may show a difference in the count of trades; with trade counts this small a difference in their mean will not be readable.
+
+## Stage 0 result and Amendment 2 (3 Dec 2026, 00:26 AEST by the server clock): the null run FAILED its rule; the run is stopped; a diagnostic is defined before it is run
+- **Checks before the fit: both PASS.** Every one-minute row on a five-minute mark equals the N1 file exactly; the cross-market columns are identical on all 106,272 shared moments.
+- **Null run (one shuffle, test year 2024):** with the 9-cent bar 72 trades on 25 days, **+48.2 cents, t 2.57: outside two standard errors, so FAIL by the written rule.** Without the bar 112 trades, +18.3 cents, t 1.13: inside. The gate was not run.
+- **What I can and cannot say about it:** I can find no way for a shuffled outcome to reach the inputs, and 72 trades on 25 days with very large single outcomes (80% are the runner, 41 of the 72 are re-entries within 5 minutes on the same days) make one shuffle a noisy test. But the earlier null runs on the same shuffle were also positive with the bar (N1 +39 cents on 15 trades, N2 +33 on 47), so I do not wave it through. One shuffle cannot tell a leak from chance; several can.
+
+**Amendment 2, written before any of it is run:**
+1. **The null run is repeated with new shuffles and nothing else changed:** ten new shuffles on the five-minute cross-market configuration (N2), then six new shuffles on the one-minute configuration (N3). Only the shuffle seed differs.
+2. **Reading, fixed now, on the with-bar check of the one-minute configuration** (the six new shuffles and the original, seven in all; a shuffle with fewer than 30 trades is counted as inside):
+   - **CHANCE** if the average t of the seven is between -0.76 and +0.76 (two over the square root of seven) AND at most two of the seven are beyond 2 either way.
+   - **BIAS** otherwise.
+3. **If CHANCE:** the gate is run once, at the lowest priority, and its result is reported as "run under amendment 2". **If BIAS:** N3 stays stopped, and the pipeline's null is biased, which would also put N1's and N2's gates in doubt (both failed anyway); the cause is then looked for before anything else is fitted.
+4. The ten five-minute shuffles are reported as the null distribution of the pipeline itself; they decide nothing here.
+- This amendment is made after seeing a result and without the owner (asleep) or Antigravity. It replaces one noisy draw by seven with a mechanical rule, nothing irreversible follows from it, and no reserved year is read. It is flagged for both of them in the morning.

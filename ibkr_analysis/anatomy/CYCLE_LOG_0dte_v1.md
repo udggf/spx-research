@@ -2011,3 +2011,25 @@ Plan `PREREG_2026-12-02_ag-a14-context-switch-clean-target_v1.md` and scripts co
 - **Reading rule (a measurement on days whose at-the-money result is already known, so not new evidence about the signal):** ITM1 earns forward paper for a group only with a mean above 0, t >= 2, and Welch t >= 2 against the control. For DIP days a pass means the in-the-money strike is recorded beside the at-the-money one in the F1 forward record; it does not make F1 a pass. No other strikes are tried after the result.
 - **Out-of-period check, written now:** cycle 30's pulled quotes hold SPY strikes within $4 of the close, which covers 1% in the money while SPY is under about $400. Cycle 30's scoring gets one added line before it is run: the in-the-money call on 2016 - April 2022.
 - **What a pass would mean in dollars:** an SPY call 1% in the money costs about $900-1,000 a contract at today's price, so a $5,000 account can hold 1-2 within the half-account ceiling.
+
+## Cycle 33 RESULT (10:38 AEST, 2 Dec 2026, Claude): in-the-money next-day calls. The form does not add edge; it reshapes the same edge into a smoother one. Closed by the written rule
+- `cycle33_itm_calls_v1.py` at git `2394628` (design before the run; scoped review clean for the verdict line, two small fixes). 1,127 sessions; DIP 62, STACK-NEW 97, CONTROL 968. Drops: 18 around half days, 2 with no entry; 1% in the money: 3 with no listed strike near the target and 1 missing at exit; 2%: 6 and 5. Output `cycle33_results_v1.json`.
+
+| Days, strike (bought 16:01, sold 15:55 next session, after $2.60) | n | Mean of premium | t | Welch t v control | Wins | Median | P&L in % of the index | Premium a contract |
+|---|---|---|---|---|---|---|---|---|
+| DIP, at the money | 62 | +43.7% | 1.99 | 2.07 | 47% | -41% | +0.28% | $2,355 |
+| DIP, 1% in the money (the verdict line) | 60 | +16.6% | 1.57 | 1.69 | 53% | +5.5% | +0.18% | $6,345 |
+| DIP, 2% in the money | 58 | +13.3% | 1.96 | 2.20 | 55% | +5.7% | +0.28% | $11,585 |
+| STACK-NEW, at the money | 97 | -25.2% | -2.02 | -1.71 | 29% | -90% | -0.15% | $2,180 |
+| STACK-NEW, 1% in the money | 97 | -13.0% | -2.14 | -1.77 | 42% | -14% | -0.17% | $6,920 |
+| STACK-NEW, 2% in the money | 97 | -8.9% | -2.13 | -1.58 | 44% | -5% | -0.19% | $12,130 |
+| CONTROL, at the money / 1% / 2% | 968 | -2.6% / -1.6% / -2.0% | -0.6 / -0.7 / -1.4 | | 36% / 47% / 49% | -82% / -4% / -1% | 0.00% / -0.01% / -0.04% | $1,740 / $5,935 / $11,300 |
+
+- **Verdicts by the written rule (1% in the money, t >= 2 and Welch >= 2):** DIP closed in this form (t 1.57); STACK-NEW closed (it loses).
+- **Against what was written first:** DIP as expected (+10% to +18% expected, +16.6% found, wins above half, t in the expected range). STACK-NEW expected about nothing; it loses at every strike.
+- **What the strike does:** about the same dollars a contract (roughly $1,030 at the money, $1,050 at 1%, $1,540 at 2%) for 2.7 to 5 times the premium. Strength of the edge (mean over swing a trade): 0.25 at the money, 0.20 at 1%, 0.26 at 2%, so the scoreboard does not move (about 0.9, 0.6 and 0.9 a year). What changes is the shape: the median trade goes from a 41% loss to a 5% gain.
+- **The in-the-money figures are understated by a known hole:** the three days with no listed strike near the target are the biggest down days, and those were among the best trades at the money (for example 8 April 2025).
+- **The STACK-NEW days fell on their own:** even the 2% in-the-money call, which is nearly pure index, lost 0.19% of the index. So in 2022-2026 the index itself went down after generic weak closes that were not dip-buy signals, in every year. The loss is the days, not the option form. Within weakness, only the dip-buy selection paid in this period.
+- **Use, not a pass:** for sizing. An SPY call 2% in the money (about $1,150 a contract) holds the same edge with a far gentler trade-by-trade path than the at-the-money call. Both strikes will be recorded in the F1 forward record.
+- **Where the goal stands:** one lead family of size about 1 on the scoreboard; ten times a year needs about 4.6. Changing indicators (cycles 31, 32) or the strike (33) did not add to it.
+- **Next tests, named now:** (1) cycle 30, the overnight call on 2016 - April 2022 with the in-the-money line, scored when its pull ends: it decides whether the dip-buy selection holds out of period. (2) Cycle 34, breadth by instrument: the same weak-close overnight lead on other liquid optionable names (QQQ, IWM, GLD, TLT, the large single stocks), walk-forward on free daily history, measuring how often their signal days fall on different days from SPY's. More independent days is the one route to breadth that cycles 31-33 leave open.

@@ -60,7 +60,7 @@ def forecast(model_key: str, lo: int, hi: int) -> dict:
     readme = open("/kronos/README.md", encoding="utf-8", errors="ignore").read()
     notes = [ln.strip()[:200] for ln in readme.splitlines() if re.search(r"20(24|25|26)|cut-?off|pre-?train", ln, re.I)][:12]
     return {"model": model_key, "lo": lo, "hi": hi, "pc": pc, "ph": ph, "pl": pl, "pred_seconds": round(sec, 1), "all_seconds": round(time.time() - t0, 1),
-            "commit": open("/kronos/COMMIT").read().strip(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+            "commit": open("/kronos/COMMIT").read().strip(), "torch": str(torch.__version__) + "", "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
             "readme_notes": notes}
 
 

@@ -2262,3 +2262,25 @@ Plan `PREREG_2026-12-02_ag-a17-forward-recorder-tree_v1.md` and scripts committe
 - **Expected, written first:** the earlier exits keep roughly half to two thirds of the mean with less swing, so the strength is about the same as the 15:55 exit or up to 20% higher. About one chance in four that an earlier exit clears +25%. Opening spreads at 09:36 are wider, which works against the earliest exit.
 - **Reading rule (a measurement on days already seen):** an exit time is a BETTER EXIT only if on the dip-buy days its mean is above 0 with t >= 2, Welch t >= 2 against the same form on all other days, and its strength is at least 25% above the 15:55 exit's on the same days and expiry. A better exit is added to the forward record; it does not make the overnight call a pass. No other times are tried after the result.
 - **Not independently reviewed:** the pricing code is cycle 33's reviewed code; the exit loop is new and is covered by the self-check on the 15:55 lines.
+
+## Cycle 38 RESULT (13:15 AEST, 2 Dec 2026, Claude): selling the next morning is better than holding to the close. The 10:30 exit of the next-day call is a BETTER EXIT by the written rule
+- `cycle38_exit_time_v1.py` at git `34008cd` (design before the run). Self-check passed: the 15:55 lines reproduce cycle 36 exactly (E1 62 days +43.66%, E2 61 days +33.07%). 1,127 sessions, 62 dip-buy days. Output `cycle38_results_v1.json`.
+
+| Dip-buy days, at-the-money SPX call bought at 16:01, sold the next session at | n | Mean of premium | t | Welch t v control | Wins | Median | W/o best 3 | Strength | 15:55 exit's strength, same days |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 (expires next session), 09:36 | 62 | +20.2% | 2.43 | 2.55 | 61% | +16% | +14% | 0.308 | 0.253 |
+| **E1, 10:30** | 62 | **+33.9%** | **2.97** | **3.13** | 58% | +18% | +24% | **0.378** | 0.253 |
+| E1, 12:00 | 62 | +31.3% | 2.28 | 2.44 | 52% | +11% | +21% | 0.289 | 0.253 |
+| E1, 15:55 (the form so far) | 62 | +43.7% | 1.99 | 2.17 | 47% | -41% | +21% | 0.253 | |
+| E2 (one session later), 09:36 | 61 | +10.9% | 1.88 | 1.97 | 62% | +12% | +7% | 0.240 | 0.310 |
+| E2, 10:30 | 61 | +22.7% | 2.94 | 3.08 | 61% | +14% | +16% | 0.376 | 0.310 |
+| E2, 12:00 | 61 | +20.8% | 2.28 | 2.45 | 57% | +18% | +13% | 0.292 | 0.310 |
+| E2, 15:55 | 61 | +33.1% | 2.42 | 2.63 | 49% | -6% | +19% | 0.310 | |
+
+- **Control (all other days):** -1.8%, -2.8%, -3.2%, -4.7% for E1 at the four times: the earlier the sale, the less the ordinary day costs.
+- **Verdicts by the written rule:** E1 sold at 10:30 is a BETTER EXIT (mean above 0, t 2.97, Welch t 3.13, strength 49% above the 15:55 exit's on the same days). The other five are not: E1 at 09:36 (+22%) and 12:00 (+14%), E2 at 10:30 (+21%), 12:00 (-6%) and 09:36 (-23%).
+- **Against what was written first:** I expected the same strength up to +20%, with one chance in four of clearing +25%. One of six cleared it, by a wide margin, so this is the better-than-expected case.
+- **What it means:** after a dip-buy signal the overnight gap and the first hour carry the move; holding the next-day call through the afternoon turns a median gain of 18% into a median loss of 41% for about ten more points of mean, all of it from a few large days. In scoreboard terms the family goes from about 0.9 (sold at 15:55) to about 1.9 (sold at 10:30).
+- **How much to believe, plainly:** this is a measurement on 62 days whose 15:55 result was already known; six alternatives were tried and one passed. All three morning and midday exits of the next-day call beat the close (0.29 to 0.38 against 0.25), which is the solid part. That 10:30 beats 09:36 and 12:00 is not established: the gaps between them are within what 62 days can show.
+- **By the rule, the 10:30 exit is added to the forward record** (with 09:36 and 12:00 recorded beside it).
+- **Next test, named now (cycle 39): the morning exit out of period.** Cycle 30's pull holds only the 16:00 and 15:55 quotes of 2016 - April 2022. The morning quotes of the same contracts on the 84 next sessions are a very small paid pull (second friend's key); the free cost step gives the exact figure for the owner's yes. Reading rule written with the design.

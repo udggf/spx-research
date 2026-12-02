@@ -34,3 +34,30 @@
 
 ## Cost
 A few minutes of train2 CPU. Nothing else.
+
+## RESULT, step 1 (2 Dec 2026, about 22:20 AEST): NO PASS. The direction is as the owner expects in both periods; the size is not firm
+Build 72,144 decisions on 1,002 days; gate 34,128 on 474 days. Cents, vote times the next move.
+
+| Factor | Votes | Build 60 min (t) | Gate 60 min (t) | Kept |
+|---|---|---|---|---|
+| F1 hourly candle turn | 33.1% | +8.5 (2.3) | +4.3 (1.0) | yes |
+| F2 fade a strong 15-minute move | 9.9% | -0.5 (-0.1); at 15 minutes -0.6 | -15.8 (-1.9); at 15 minutes -2.2 | no |
+| F3 solid candle through the mid band | 7.0% | +2.9 (0.5) | +3.0 (0.5) | yes |
+| F4 short stretch, daily on the far side | 2.5% | +8.0 (0.8) | +21.5 (1.2) | yes |
+| F5 shape of the day | 19.6% | -1.7 (-0.2) | +18.7 (1.3) | no |
+| F6 against a heavy-volume candle | 17.0% | -0.8 (-0.3) | -6.7 (-2.1) | no |
+
+- **Three factors kept** (F1, F3, F4). Their votes are nearly unrelated to each other (correlations 0.01 to 0.10), so they are separate pieces of evidence as intended.
+- **Score size:** 0 in 61.1% of moments, 1 in 36.8%, 2 in 2.1%, 3 in 0.03%. The high group is size 2 or more (gate: 609 moments on 284 days).
+
+| Agreeing factors | Build 60 min | Gate 60 min | Gate 30 min | Gate 15 min |
+|---|---|---|---|---|
+| 1 | +7.3 (t 2.3; 23,678) | +4.4 (t 1.3; 10,885) | +2.9 | +2.1 |
+| 2 or more | +12.8 (t 1.4; 1,317) | +13.3 (t 1.1; 609) | +8.6 | +3.2 |
+
+- **Judged (gate, 60 minutes): two or more agreeing minus one = +8.9 cents, t 0.86.** The means rise with the count in both periods, as additivity predicts, and the size of the step is about what the single factors would add. It does not reach t 2. NO PASS.
+- **Why it cannot reach the bar as built:** only three factors survived, so two agree in 2% of moments and three almost never. The test has too few high-agreement moments to tell +9 cents from zero. The idea is not refuted; it is short of independent factors that each carry a lean.
+- **Two findings beside the main one:**
+  - **The plain 15-minute fade shows nothing on the allowed years in this form** (-0.6 cents at 15 minutes on the build period, -2.2 on the gate period; every 5-minute moment, all of them counted). The benchmark book that made about +12 cents on May to Oct 2026 and the K1 control (+13 on Jul 2024 to Apr 2026) use a 15-minute grid and one position at a time. The two do not agree, so the benchmark is NOT yet a candidate; its exact rule has to be run on the allowed years first.
+  - **The volume claim leans the other way:** voting against a heavy-volume candle lost 6.7 cents on the gate (t -2.1): after heavy volume the move more often continued than reversed.
+- **The gate period has now been used once for a scorecard.** A second version must add its new factors in one batch with its plan written first, or the gate stops being a test.

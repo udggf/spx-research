@@ -2387,3 +2387,22 @@ Script `ag_oc1_databento_pull_train2_v1.py`, committed before the first paid req
   4. A permutation test gives a one-sided p of 0.078; the Welch t passes partly because decision eves swing less than ordinary days.
   5. Almost all of the move is the overnight gap (+0.221% of the +0.245%); the morning adds +0.024%.
 - **Standing after the review:** a LEAD by the letter of the rule written first; by the stricter checks above it is not established. **It goes to stage 2 as the rule said, with one condition added before any option is priced:** forward paper also needs Welch t >= 2 against the same trade on other Tuesdays.
+
+## Cycle 41 RESULT, stage 2 (13:45 AEST, 2 Dec 2026, Claude): the decision eve as a next-day SPX call. Positive, far from a pass; kept as a lead on the forward record only
+- `cycle41b_fomc_eve_options_v1.py` at git `54cceb1` (stage 2 lines declared and the script committed before any option was priced; the Tuesday-only control added from the stage 1 review). Pricing function: cycle 38's, unchanged. 1,127 sessions, 37 decision eves, May 2022 - November 2026. Output `cycle41b_results_v1.json`.
+
+| Decision eve: at-the-money SPX call bought at 16:01 the evening before | n | Mean of premium | t | Wins | Median | W/o best 3 | Welch t v all other days | Welch t v other Tuesdays |
+|---|---|---|---|---|---|---|---|---|
+| **PRIMARY: expires decision day, sold 13:55** | 37 | **+5.3%** | 0.52 | 51% | +0.2% | -8.3% | 0.58 | 0.58 |
+| Expires decision day, sold 09:36 (information) | 37 | +3.2% | 0.45 | 43% | -1.7% | -5.6% | 0.53 | -0.04 |
+| Expires one session later, sold 13:55 (information) | 36 | +7.0% | 0.93 | 50% | +2.0% | -3.1% | 0.90 | 0.76 |
+| Expires decision day, held to 15:55 (reference) | 37 | -14.1% | -0.67 | 32% | -97% | -40% | -0.58 | -0.55 |
+
+- **Control, same trades on other days:** -1.1% sold at 13:55; other Tuesdays -2.3%.
+- **Verdict by the written rule:** not a pass (t 0.52 against 2). The mean is above 0, so by the rule it stays a lead for the forward record.
+- **Against what was written first:** as expected (a t of about 1 at best; a pass unlikely).
+- **Why so little reaches the option:** the call is 40% dearer on a decision eve (median premium $2,510 against $1,790), because the market prices the event. The +0.2% drift pays for the event premium and little more. By year: 2022 +34%, 2023 -3%, 2024 +43%, 2025 -8%, 2026 -38%. Holding through the statement loses.
+- **Standing of the decision-eve lead:** the underlying drift passes the letter of the stage 1 rule and fails the stricter checks of the review; as an option it is +5% a trade with no statistical weight. It is the first lead found on days that are not dip days, and it is not a second leg.
+- **Forward record:** no new recorder. The rule is frozen here (the call expiring on decision day, at the money by parity, bought at the 16:01 ask the evening before, sold at the 13:55 bid; scheduled decisions only). Quotes are bought after the fact for cents; it is priced at the review after the next 8 decisions (9 December 2026 onward).
+- **Where the search stands after cycles 30-41:** one lead that holds (the overnight call after a dip-buy signal: about 30% a year at its best size, cycle 40); one weak independent lead (the decision eve); twelve routes closed by rules written first.
+- **Next tests, named now:** (1) cycle 42, the last documented calendar effect not yet tested: the session before a market holiday (about 9 a year), on daily history from 1993 with cycle 32's guards, then options only if it passes. (2) After it, a new input class with real event premium behind it: the eve of earnings for the largest stocks, which needs a free source of earnings dates and, for pricing, a paid quote pull that would be the owner's decision.

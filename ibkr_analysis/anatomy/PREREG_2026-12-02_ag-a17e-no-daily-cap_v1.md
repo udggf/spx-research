@@ -28,3 +28,8 @@
 - Claude asked the owner whether to remove the 10-minute gap after an exit as well. His reply began "Yes please" and went on to another request, so it is not certain the "yes" was for the gap.
 - So that either answer is honoured from the first counted day, each book also gets a ledger **with no daily cap and no gap** (`a17_fwd/a17ncg_<book>_forward_*`): a new entry is allowed at the first decision at or after the exit. One position at a time is still kept.
 - **Which one is judged, fixed now so it cannot be picked after results:** the judged ledger is "no cap, gap kept" (section 1) **unless the owner confirms before 09:30 New York on 2 Dec (00:30 AEST, 3 Dec) that the gap goes too**; then it is "no cap, no gap". The other is shown beside it as information. His confirmation, or its absence, is logged with the time.
+
+## 6. The owner's confirmation, before the first counted session: NO GAP
+- At 19:01 AEST on 2 Dec 2026 (09:01 UTC), asked in the 0DTE session "10 minute gap versus no 10 minute gap", the owner answered "No gaap" (no gap). Logged by that session in `CYCLE_LOG_0dte_v1.md` ("Owner confirmation (19:01 AEST ...)", git `e9ad494`) and passed to this one.
+- This is the confirmation section 5 asked for, given five and a half hours before the session opens. **The judged ledger of each book is `a17_fwd/a17ncg_<book>_forward_*`: no daily cap, no 10-minute gap after an exit, one position at a time.** The "no cap, gap kept" and the capped ledgers are shown beside it as information.
+- It supersedes the reading Claude logged of his "I agree" in this session (that entry gave the time as about 19:10 AEST; by the clock it was before 19:01, so his "no gap" is the later and the explicit statement).

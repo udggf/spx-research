@@ -2567,3 +2567,6 @@ The pause of about 14:06 AEST is lifted. Order: cycle 46 (a free measurement, ca
 - One shuffled-outcome run of the script first (every figure near zero), and an independent review before the result is read.
 **Stage 2 (only after a LEAD):** the 2022 to 2026 signal days as next-day SPXW at-the-money calls, bought at the 16:01 ask and sold at the 15:55 bid, on quotes already held (the cycle 33 pricing code).
 **Expected, written before the run:** NO LEAD is more likely (about 4 in 5): the names' own new-day effect was +0.11%, and cycle 32's non-dip weak closes lost as calls. Whatever the result, no second threshold and no second list of names.
+
+## Cycle 45 amendment 1 (16:53 AEST, 2 Dec 2026, Claude; BEFORE the first run): the span starts when all 14 names have 260 daily bars
+The design gave 2 Jan 2013 as the first day "with a year of history" for all 14 names. META listed in May 2012, and the signal needs 260 bars (its 250-day average), so the first usable day is about the end of May 2013. The script counts a day only when all 14 names have 260 bars; nothing else changes. Also for cycle 46: the script reports p\* by the design's formula and, beside it, the exact figure from the bought-at-ask / sold-at-bid results of each side (they differ only if the right side's spread differs from the wrong side's).

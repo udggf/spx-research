@@ -1984,3 +1984,20 @@ Plan `PREREG_2026-12-02_ag-a14-context-switch-clean-target_v1.md` and scripts co
 - **Secondary, added now because stage 1 showed the effect sits in the stack and in the weakness events:** the stack days as calls, split into the 50 dip-buy signal days (not new evidence) and the 98 other days (new evidence). **The stack earns forward paper on its own only if the 98 new days have a mean above 0 with t >= 2 and Welch t >= 2 against all other days.** Otherwise it is the dip-buy overnight call again, already on forward paper.
 - **Expected, written first:** primary close to the control (between -5% and +3% a trade), so closed: most lead days are ordinary up-drift days. Stack about +15% to +25% a trade with the dip-buy days carrying most of it; the 98 new days positive but with t under 2.
 - **Not independently reviewed line by line:** the pricing code is cycle 29's audited logic with the 16:01 entry, a put leg, and named half days. A scoped review runs before the result is read.
+
+## Cycle 32 RESULT, stage 2 (10:32 AEST, 2 Dec 2026, Claude): the lead days as next-day SPX calls. Closed in this form; the new evidence is negative
+- `cycle32b_stage2_options_v1.py` at git `0617a17` (addendum and script committed before any option was priced; scoped review clean, two small fixes). 1,126 sessions, 2 May 2022 - 24 Nov 2026; dropped: 18 around half days, 2 with no entry quote, 1 strike missing at exit. Median call premium $1,815 a contract. Output `cycle32b_results_v1.json`.
+
+| Line (at-the-money call bought at 16:01, sold 15:55 the next session, after $2.60) | n | Mean a trade | t | Median |
+|---|---|---|---|---|
+| Control: the call on days with no lead | 405 | -3.1% | -0.48 | -73% |
+| PRIMARY: every lead day | 721 | -2.1% | -0.42 | -86% |
+| Stack days (3 or more leads up) | 146 | -4.2% | -0.36 | -86% |
+| Stack days that are dip-buy v2.0 signal days (not new: cycle 29 priced them) | 49 | +37.5% | 1.61 | -47% |
+| Stack days that are NOT dip-buy signal days (the new evidence) | 97 | **-25.2%** | -2.02 | -90% |
+
+- **Verdicts by the written rules:** primary closed (Welch t 0.12 against the control). The stack does not earn forward paper: its 97 new days lose 25% a trade (Welch t -1.75 against all other days).
+- **Against what was written first:** primary as expected. The stack was expected at +15% to +25% with the new days positive; they are clearly negative. I was wrong on that.
+- **Why, as far as the numbers show:** stage 1's lead is about +0.1% of price on these days. An at-the-money next-day call costs about 0.3% of price and its median outcome is a loss of 86-90%. A +0.1% drift cannot pay for that; only the much larger bounce after a dip-buy signal has.
+- **What this does to the overnight call (F1):** it narrows it. The lead is not "weakness" in general; it is the dip-buy selection specifically, and that rule was built on data that includes these years. So F1's standing now rests on cycle 30 (the same trade on 2016 - April 2022, pulling now) and on the forward record.
+- **Next test, named now (cycle 33):** the form, not the signal. The overnight drift after weak closes is real but small, and an at-the-money call wastes it on time value. An in-the-money next-day call (about 1% in the money, mostly intrinsic value, moves nearly one-for-one with the index) pays far less for time. Same days, same quotes already owned, no cost: dip-buy days and stack days as in-the-money calls against at-the-money. Design to be written and committed first.

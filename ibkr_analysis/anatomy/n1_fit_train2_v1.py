@@ -15,8 +15,9 @@ import holdout_2021 as H
 
 STAGE = sys.argv[1]
 XMKT = os.environ.get("N1_XMKT") == "1"        # design N2: N1 plus the 42 cross-market columns of cycle A15 (PREREG_2026-12-02_design-n2-tree-cross-market_v1.md)
-OUT = os.path.join(HERE, "n2_out" if XMKT else "n1_out"); os.makedirs(os.path.join(OUT, "model"), exist_ok=True)
-DS = os.path.join(HERE, "ag_n1_dataset.npz")
+OUT = os.path.join(HERE, os.environ.get("N1_OUT", "n2_out" if XMKT else "n1_out")); os.makedirs(os.path.join(OUT, "model"), exist_ok=True)
+DS = os.path.join(HERE, os.environ.get("N1_DS", "ag_n1_dataset.npz"))        # design N3 reads the one-minute file ag_n1m_dataset.npz
+MCS0 = int(os.environ.get("N1_MCS", "1500"))                                  # rows a leaf to start from (N3: 7,500)
 T0 = time.time()
 P = lambda *a: print(*a, flush=True)  # noqa: E731
 
@@ -40,13 +41,14 @@ SPY = 0; COST = 9.0; SEEDS = (11, 22, 33, 44, 55)
 PARAMS = dict(objective="regression", learning_rate=0.03, num_leaves=15, subsample=0.7, subsample_freq=1, colsample_bytree=0.7, reg_lambda=5.0,
               n_estimators=2000, n_jobs=6, verbose=-1)
 SESS = np.unique(dt)
+ROWOK = np.ones(len(dt), bool)                                                # the null run switches off rows of incomplete days (it needs equal days)
 
 
 def block(lo, hi, drop_tail=0):
     """Rows dated lo..hi, with the last `drop_tail` sessions of that stretch left out."""
     s = SESS[(SESS >= lo) & (SESS <= hi)]
     if drop_tail: s = s[:-drop_tail]
-    return np.isin(dt, s)
+    return np.isin(dt, s) & ROWOK
 
 
 def fit_block(m_tr, m_st, Yuse, tag):
@@ -58,7 +60,7 @@ def fit_block(m_tr, m_st, Yuse, tag):
     X = X[:, KEEP_COLS]
     Z = Yuse / u[:, None]; B = float(np.quantile(np.abs(Z[m_tr]), 0.998)); Zc = np.clip(Z, -B, B)
     codes = pd.factorize(dt[m_tr])[0].astype(np.int64); nd = int(codes.max()) + 1
-    mcs = 1500
+    mcs = MCS0
     for attempt in range(4):
         models = {}; its = np.zeros((len(SEEDS), 8), int)
         for si, seed in enumerate(SEEDS):
@@ -125,7 +127,7 @@ FOLDS = [dict(name="2022", tr=(20181201, 20200630), st=(20200701, 20201222), te=
 def run_fold(f, Yuse, EXuse, tag, use_bar=True):
     m_tr = block(f["tr"][0], f["tr"][1], drop_tail=5); m_st = block(f["st"][0], f["st"][1], drop_tail=f["st_drop"])
     pc, info, _, _ = fit_block(m_tr, m_st, Yuse, tag)
-    rows = np.where((dt >= f["te"][0]) & (dt <= f["te"][1]) & (sym == SPY))[0]
+    rows = np.where((dt >= f["te"][0]) & (dt <= f["te"][1]) & (sym == SPY) & ROWOK)[0]
     pred = pc(rows)
     res = {"info": info}
     T, counted = simulate(rows, pred, Yuse, EXuse, use_bar=True); res["with_bar"] = stats(T); res["counted_sessions"] = counted; res["_T"] = T
@@ -139,10 +141,13 @@ if STAGE == "null":
     rng = np.random.default_rng(20261202)
     u_all = vol / float(np.median(vol)); Z = Y / u_all[:, None]; Zn = np.zeros_like(Z); EXn = np.zeros_like(EXM)
     SWAP = [4, 5, 6, 7, 0, 1, 2, 3]
+    PER = int(len(np.unique(tm)))                                             # decisions in a full day: 72 on the five-minute grid, about 356 on the one-minute grid
     for s in np.unique(sym):
-        idx = np.where(sym == s)[0]; idx = idx[np.lexsort((tm[idx], dt[idx]))]
-        ndays = len(idx) // 72; assert len(idx) == ndays * 72 and (tm[idx].reshape(ndays, 72) == tm[idx][:72]).all(), "days are not 72 aligned decisions"
-        perm = rng.permutation(ndays); z = Z[idx].reshape(ndays, 72, 8)[perm]; e = EXM[idx].reshape(ndays, 72, 8)[perm]
+        ids = np.where(sym == s)[0]; cnt = pd.Series(1, index=dt[ids]).groupby(level=0).sum(); full = set(cnt.index[cnt == PER].tolist())
+        okd = np.isin(dt[ids], list(full)); ROWOK[ids[~okd]] = False
+        idx = ids[okd]; idx = idx[np.lexsort((tm[idx], dt[idx]))]
+        ndays = len(idx) // PER; assert len(idx) == ndays * PER and (tm[idx].reshape(ndays, PER) == tm[idx][:PER]).all(), "full days are not aligned decisions"
+        perm = rng.permutation(ndays); z = Z[idx].reshape(ndays, PER, 8)[perm]; e = EXM[idx].reshape(ndays, PER, 8)[perm]
         flip = rng.random(ndays) < 0.5; z[flip] = z[flip][:, :, SWAP]; e[flip] = e[flip][:, :, SWAP]
         Zn[idx] = z.reshape(-1, 8); EXn[idx] = e.reshape(-1, 8)
     Yn = Zn * u_all[:, None]

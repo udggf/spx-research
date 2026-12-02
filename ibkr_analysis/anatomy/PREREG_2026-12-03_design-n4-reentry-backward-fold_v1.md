@@ -30,3 +30,21 @@ Reported beside it, deciding nothing: the first trades of a day, and J split int
 - **Fail:** the re-entry lead is closed for this tree; logged with the numbers and the next concrete test named.
 - My expectation, said before the run: less likely than not to pass (the split rested on two very good days in 2025).
 - Scripts: `n1_fit_train2_v1.py` stages `backnull` and `back` (added; the existing stages are untouched), output `n4_out/`.
+
+## RESULT (08:45 AEST 3 Dec 2026 by the server clock): NO PASS. The re-entry lead does not hold on 2019-2020
+- Stage 0 (shuffled outcomes, judged set): with the bar 22 trades (under 30); without the bar 150 trades, +42.5 cents, t 1.32 (limit 2.8). PASS.
+- Backward fold, real outcomes, cents before the 9-cent cost:
+
+| set | trades | days | mean | t |
+|---|---|---|---|---|
+| all trades | 212 | 45 | -48.4 | -1.58 |
+| first trade of a day (not judged) | 45 | 45 | -61.0 | -0.71 |
+| **judged: every later trade** | **167** | 34 | **-45.0** | **-1.41** |
+| judged, 2019 | 42 | 12 | -24.6 | -1.81 |
+| judged, 2020 | 125 | 22 | -51.8 | -1.22 |
+| judged, within 5 minutes of an exit | 132 | 25 | -18.6 | -0.83 |
+| judged, later the same day | 35 | 21 | -144.5 | -1.27 |
+- Rule: 30 judged trades each year yes; pooled mean above cost NO; both years positive NO; t at least 2.1 NO; positive without the two best days NO (after-cost total -9,015 cents; -12,597 without them).
+- Reading: on years this tree was never scored on, the later trades of a day lose like the first ones. The split seen in the N3 gate (first -56, later positive) was the two good days of April 2025, not a property of re-entries. **The re-entry lead is closed for this tree.** The fold ran backwards (fitted on 2022-2025, tested on 2019-2020), which also shows the tree does not carry across periods in that direction.
+- The run was paused twice (SIGSTOP / SIGCONT) to give the server to the tree-opening runs the owner asked for; a pause does not change a result.
+- Next concrete test, already running on the owner's go: design N5 (pre-train on chart inputs, other markets banded and capped), `PREREG_2026-12-03_design-n5-pretrain-capped-cross-market_v1.md`.

@@ -37,3 +37,11 @@ After the run the 0DTE session sent the details of its rule that a plain reading
 - **116 of 118 identical** to the file with my plain reading (same strike, same return, largest difference 0.00).
 - **The other 2 are the two special cases it had described, and both match exactly once handled by hand:** 24 Dec 2018, an early-close day (entry 13:01: strike 235, ask 2.33, exit bid 9.00, +285.67%); 16 Aug 2013, where the nearest symbol is a Saturday-dated monthly that stopped trading that day, so the next expiry is the following week (strike 166, ask 1.18, exit bid 0.55, -54.58%).
 - **So 118 of 118 older trades are confirmed from the raw quotes.**
+
+## Addendum 2 (2 Dec 2026, about 23:25 AEST by the server clock): the signal days re-derived from daily prices. 182 of 182
+Owner: "Sure all approved". Script `f1sd_signal_days_train2_v1.py`, numbers `f1sd_results_v1.json` (train2).
+- The dip-buy v2.0 rule as written in `PREREG_2026-11-26_forward-paper-v20_v1.md` (2-day RSI sum under 35; fear = VIX at 30 or more; the v1.2 dip conditions on the 200-day average and the 20 / 60 / 120 / 250-day averages; deep = below the lower band or a fall of 1.5 times the usual; ordinary = the rest), coded separately on SPY daily prices from 1993, dividends and the VIX close.
+- **Every signal day and every trigger letter matches the trade files:** 2013-2015 35 of 35; 2016 to Apr 2022 84 of 84; May 2022 to Nov 2026 63 of 63. No day only in mine, none only in theirs, no letter different.
+- **Disclosure:** while locating the data files I saw the tracker's signal function, so this is a replication with separately written code and my own RSI, not a blind one.
+- **With this the chain is checked end to end by someone other than its author:** daily prices to signal days (this), signal days and quotes to returns (118 older trades here; the 2022-2026 file by Antigravity), returns to period and pooled figures (F1-RA).
+- **What no check can remove:** the rule was shaped on data that includes most of these years, and the newest stretch is where the option form was found.

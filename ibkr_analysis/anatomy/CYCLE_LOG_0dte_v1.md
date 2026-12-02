@@ -3038,3 +3038,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### F1-RP addendum (about 23:55 AEST by the server clock, 2 Dec 2026, Claude, A-line): all 118 older trades confirmed from raw quotes
 - An extension made after the 30-trade result, on the 0DTE session's note of its fallback rules: my same code on all 118 trades of `c30` and `c47`. 116 identical with a plain reading (largest difference 0.00); the other 2 are the special cases it described (24 Dec 2018 early close; 16 Aug 2013 Saturday-dated monthly) and match exactly when handled by hand (+285.67% and -54.58%). 118 of 118 confirmed.
+
+### F1-SD RESULT (about 23:25 AEST by the server clock, 2 Dec 2026, Claude, A-line): the dip-signal days re-derived from daily prices - 182 of 182 days and trigger letters match
+- Owner: "Sure all approved i am going to sleep leave you to do the refit new frozen tree adjustment enhancments etc". Script `f1sd_signal_days_train2_v1.py`: the written v2.0 rule coded separately on SPY daily prices, dividends and VIX. 2013-2015 35 / 35; 2016 to Apr 2022 84 / 84; May 2022 to Nov 2026 63 / 63; no day or letter differs. Disclosure: I saw the tracker's signal function while locating the data, so it is a replication, not a blind re-derivation.
+- The F1 chain is now checked end to end outside its author: days (this), quotes to returns (118 of 118 older trades; Antigravity for 2022-2026), period and pooled figures (F1-RA).
+- Overnight, on the same instruction: design N2 (N1 plus the 42 cross-market columns of A15), plan `PREREG_2026-12-02_design-n2-tree-cross-market_v1.md` (commit `4091577`), null run and gate running on train2; a pass freezes models but no reserved year is read without the owner.

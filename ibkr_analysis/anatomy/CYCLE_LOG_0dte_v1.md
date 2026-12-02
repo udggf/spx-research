@@ -2323,3 +2323,25 @@ Plan `PREREG_2026-12-02_ag-a17-forward-recorder-tree_v1.md` and scripts committe
 - **Expected, written first:** at a 10% stake a median year of about +30% to +50% with a worst drop of 40-50%; at 20% a median of +50% to +90% with drops of 60-80%; the chance of ten times in a year under 2% at every stake up to 50%.
 - **Reading:** a measurement, no pass or fail. It uses the history both periods were tested on, and the 2022-2026 half is the period the signal's option form was found on, so it is the favourable case, not a forecast.
 - **Not independently reviewed:** arithmetic on saved results; the per-period mean returns printed first must match cycles 30 and 33.
+
+## Cycle 40 RESULT (13:36 AEST, 2 Dec 2026, Claude): the account test. The lead as it stands is worth about 30% a year at its best size, with drops of 40-55%. It cannot make ten times in a year at any size that survives
+- `cycle40_account_test_v1.py` at git `33a3343` (design before the run). 146 at-the-money trades and 144 one-percent-in-the-money trades, January 2016 - November 2026 (10.9 years). Self-check passed: mean returns match cycles 30 and 33 (at the money +24.1% and +43.2%; 1% in the money +15.9% and +16.4%). Output `cycle40_results_v1.json`.
+
+| Form, stake a signal | $5,000 becomes (10.9 years) | Growth a year | Worst drop | Worst year | Losing years | 2016-22 / 2022-26 a year | One resampled year: median (10th to 90th) | Chance of ten times in a year |
+|---|---|---|---|---|---|---|---|---|
+| At the money, 5% | $12,226 | +8.8% | -21% | -14% | 3 of 11 | +3.6% / +19.9% | +2% (-14% to +32%) | 0% |
+| **At the money, 10%** | **$90,892** | **+31.3%** | -41% | -20% | 2 of 11 | +18.8% / +30.2% | +21% (-24% to +108%) | 0% |
+| At the money, 20% | $70,471 | +28.2% | -81% | -68% | 3 of 11 | +5.3% / +59.9% | +43% (-49% to +354%) | 1.9% |
+| At the money, 35% | $24,508 | +16.1% | -93% | -79% | 5 of 11 | | +22% (-80% to +872%) | 9.6% |
+| At the money, 50% | $86 | ruin | -98% | -91% | | | -32% | 10.6% |
+| 1% in the money, 10% | $16,535 | +12.1% | -25% | -21% | 3 of 11 | +11.5% / +5.8% | +4% (-15% to +35%) | 0% |
+| **1% in the money, 20%** | **$68,120** | **+28.4%** | -56% | -37% | 3 of 11 | +26.4% / +27.4% | +27% (-26% to +125%) | 0% |
+| 1% in the money, 35% | $71,162 | +28.9% | -81% | -63% | 4 of 11 | +28.2% / +33.6% | +35% (-51% to +311%) | 1.3% |
+| 1% in the money, 50% | $22,307 | +15.4% | -94% | -84% | 4 of 11 | | +18% (-73% to +551%) | 5.2% |
+
+- **Against what was written first:** close. Expected at a 10% stake a median year of +30% to +50% with a 40-50% worst drop: found +21% median, +31% a year over the history, -41% worst drop. Expected under 2% chance of ten times at stakes up to 50%: it is 0% at 5-10%, 1.9% at 20%, and about 10% only at stakes that also ruin the account.
+- **What it says in dollars:** in a typical year $5,000 becomes about $6,000 to $6,500. The best growth is about 30% a year (at the money at 10% a signal, or 1% in the money at 20% a signal), and pushing the stake higher lowers the growth and deepens the drop. $50,000 in a year needs ten times; this lead gives that only as a lottery (a 10% chance bought with a 45% chance of losing half).
+- **The in-the-money call at a 20% stake is the steadier way to hold it:** the same 28% a year in both periods (+26.4% and +27.4%), a worst year of -37% against -68% for the at-the-money call at the same stake.
+- **Caveats:** this is the favourable case, because half the history is the period the option form was found on; whole SPY contracts skip signals when the account is small (35 skipped at a 5% stake); no tax, no interest.
+- **What the goal needs from here:** about three or four more leads of this size on DIFFERENT days. Everything built from price bars, other instruments and other markets' daily moves has now been tested and collapses into this one lead or into nothing.
+- **Next test, named now (cycle 41): scheduled-event days.** A kind of input not yet used: the calendar. The best documented case is the drift in the day before a Federal Reserve decision, 8 days a year that are not dip days. Test: the published meeting dates since 1994 on SPY's daily history for persistence (close before the decision day to the decision-day close, and to 13:55 where minute data exists), then next-day SPX calls on the quotes already owned for 2022-2026. Nearest earlier test: Z9 (day types as same-day calls, none paid); cycle 32 found the month-end, turn-of-month and expiry-week leads worth nothing. Free; design first.

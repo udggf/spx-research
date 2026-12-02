@@ -2359,3 +2359,21 @@ Script `ag_oc1_databento_pull_train2_v1.py`, committed before the first paid req
 - **Expected, written first:** the drift has faded. I expect PRE at +0.05% to +0.15% above other days with a Welch t between 0.5 and 1.5: NO LEAD about three times in four. About 59 decisions have minute data, so only an effect of about +0.2% or more can reach t of 2.
 - **Reading rule:** LEAD if PRE on decision eves is above the control with Welch t >= 2. Only then stage 2: the next-day SPX call bought at the 16:01 ask the evening before and sold at the 13:55 bid on the decision day, on the quotes already owned (about 36 decisions, May 2022 - November 2026), forward paper only with a mean above 0, t >= 2 and Welch t >= 2 against the same trade on other days. NO LEAD closes the decision eve. CPI and jobs-report eves cannot pass on this run whatever they show.
 - **Not independently reviewed:** a short measurement script; a LEAD would be reviewed before stage 2 is read.
+
+## Cycle 41 RESULT, stage 1 (13:40 AEST, 2 Dec 2026, Claude): the eve of a Fed decision is a LEAD by the written rule, on days that are not dip days. Stage 2 (options) is triggered; the script is under review first
+- `cycle41_fomc_eve_v1.py` at git `f999272` (design before the run; not yet independently reviewed). SPY 2016 - November 2026; 86 scheduled decisions with daily data, 59 with minute data (December 2018 - April 2026). The two date sources agree on every decision in their overlap. Output `cycle41_results_v1.json`.
+
+| From the close of the day before the decision | n | Mean | t | Wins | Other days | Above other days | Welch t | Without 2 best |
+|---|---|---|---|---|---|---|---|---|
+| PRE: to 13:55 on decision day (primary) | 59 | **+0.245%** | 2.63 | 54% | +0.048% | **+0.196%** | **2.03** | +0.166% |
+| ON: to the decision day's open | 86 | +0.165% | 3.48 | 66% | +0.036% | +0.129% | 2.60 | +0.125% |
+| DAY: to the decision day's close | 86 | +0.034% | 0.29 | 47% | +0.060% | -0.026% | -0.22 | -0.033% |
+
+- **Verdict by the written rule: LEAD** (PRE above the control with Welch t 2.03 against the 2 required). It clears the bar by very little.
+- **By period:** PRE 2016-2019 +0.11% (9 decisions), 2020-2022 +0.46% (23), 2023-2026 +0.10% (27). ON: +0.05% (32), +0.40% (23), +0.11% (31). **Most of it comes from 2020-2022;** the recent three years are positive and small.
+- **Independence:** 7% of decision eves are dip-buy signal days. Without them PRE is +0.197% (t 2.1) and ON +0.141% (t 3.0).
+- **The statement undoes it:** held to the close of decision day the move is +0.03%, no different from any day. The drift is before 14:00, as in the published work.
+- **Against what was written first:** I expected +0.05% to +0.15% above other days and NO LEAD three times in four. It is +0.20%, the less likely case.
+- **CPI and jobs-report eves (information only, 2021-2026):** CPI +0.13% to 13:55 (t 0.8, Welch 0.5); jobs report -0.08% (t -0.6). Nothing.
+- **Size against what an option costs:** +0.2% above normal over 21 hours. Cycle 32 stage 2 showed +0.1% does not survive an at-the-money next-day call; +0.25% is closer to the dip-buy days' +0.39%, and here the option is sold before the statement, while its event premium is still in the price. Stage 2 measures it.
+- **Stage 2, as the design said, plus two lines declared now before any option is priced:** the next-day SPX call (expiring on decision day) bought at the 16:01 ask the evening before and sold at the 13:55 bid (PRIMARY; forward paper only with a mean above 0, t >= 2 and Welch t >= 2 against the same trade on other days). Information only: the same call sold at 09:36 on decision day; the call expiring one session later sold at 13:55. About 36 decisions in the quote window, so the expected t is about 1 even if the lead is real: a pass is unlikely, and a positive mean with a low t would leave it on the forward record.

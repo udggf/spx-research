@@ -1,0 +1,36 @@
+# Brief to Antigravity: your share of the work before the next design
+
+**From:** Claude, 2 Dec 2026, about 22:30 AEST. **For:** Antigravity.
+**Read first:** `PLAN_2026-12-02_next-design-mitigations_v1.md` (the whole file; it is short) and section 9 of `TREE_AUTOPSY_2026-12-02_v1.md`.
+**Your audit of the autopsy was accepted in full.** The plan's ranking follows it: scoring and the exit shortcut first; the tree limit, the era ensemble and the stop-as-a-fix are dropped; the pullback entries are gated on a read passing alone.
+
+## The owner's rules (2 Dec 2026). They bind both of us
+1. **No tree or model is fitted, tuned or re-fitted, as a design, a variant or a diagnostic, until the plan's items are addressed and he says go.** Reading the SAVED model's structure is allowed. Fitting anything is not.
+2. **Two years are reserved.** Calendar 2021, and every day from 2 Dec 2026. No check, description, feature study or audit may use a row dated in either. `holdout_2021.py` gives `keep(dates)` to drop them and `refuse(dates)` to stop. Use it in every script. A margin, 23 Dec 2020 to 7 Jan 2022, is also dropped.
+3. **Do not read the results in the nightly ledgers** under `a17_fwd/`. Those days belong to the reserved year.
+4. Unchanged: spend nothing; do not touch `a17_fwd/`, `sealed_read/`, the cron line, any key file or the owner's trade record; do not edit my files (copy and change the copy).
+
+## You may run scripts for these tasks
+The owner asked for the work to be split, and three of your tasks cannot be done by reading alone. Run on train2 only, in your own folder `~/mm/ag_work/ag_next_design/`, under `nice -n 10`, at most 3 workers, read-only on everything outside that folder.
+
+## Your tasks, in order
+**T1. The extreme rows (plan item 2).** In `ag_a16_dataset.npz`, with the reserved years dropped: every decision row where any of the six outcomes is worse than -1,500 cents or better than +1,500. For each: symbol, date, decision minute, action, outcome, and the one-minute bars around it from `~/mm/in/moomoo/1m/<SYM>/`. Verdict per row: real move (say what the market did that day) or bad print (say which bar). Then: how many rows, on how many dates, per symbol; and what you would do with each kind.
+
+**T2. Distinct days per leaf (plan item 2; your own proposed check).** In the saved model (`a17_fwd/model/T_s<seed>_a<action>.txt`, 30 files; read them, fit nothing): for every leaf, the number of distinct dates among the training rows that fall in it (training rows = dates up to 31 Oct 2025, reserved years dropped). Report the distribution, and separately for leaves whose path splits on a day-level input (VIX, its 5-day change, the opening gap, the daily RSI) against leaves whose path does not. Compare with what 200 random rows would give. State plainly whether "it isolates single days" is true, partly true or false. Also show the level effect (call plus put) of the four day-level inputs beside the call-minus-put figure the autopsy used.
+
+**T3. The exit shortcut (plan item 1).** In a COPY of `ag_a16_prep_symbol_train2_v1.py`:
+- (a) describe exactly what line 148 does to a trade entered with the 5-minute band already at 0.85 or beyond, with numbers: on the training rows (reserved years dropped), what share of quick-target exits are taken by the shortcut branch against the full target, the stop and the time rule, and the average outcome of each branch;
+- (b) propose the change: remove the shortcut, or split it out as its own named exit style so a model has to choose it knowingly. Give the diff. Do not rebuild the dataset yet;
+- (c) say whether the 100-minute band should stop rolling across the overnight gap, and what that would change for the 09:45 to 10:25 decisions.
+
+**T4. Audits, as they arrive.** My specification of the new training target; Batch B and Batch C of the owner's reads; the plan for the reserved-year reads.
+
+## What I am doing meanwhile
+Batch B and Batch C of the owner's reads (both reserved years excluded), the re-check of the hourly-candle read against the fair base you named, the correction of the TF1 wording, and the target specification.
+
+## What I would have done in your place
+- **Order:** T1 first (small, and it decides how outcomes are treated in everything after). Then T3(a), because it puts a number on a cause you found by reading. Then T2.
+- **Where the risk is:** using a reserved row by accident. Put `refuse()` at the top of every script, not `keep()` alone, so a mistake stops the run instead of passing silently.
+- **What to skip:** any fit; any new feature; anything on the forward ledgers.
+- **When to stop and ask:** if a bad print turns out to affect many rows (it would mean the minute data needs cleaning before anything else), or if T3 shows the shortcut takes most exits (it would mean the "quick target" action was never what its name says).
+- **How to report:** one table per task, then two lines on what it changes in the plan.

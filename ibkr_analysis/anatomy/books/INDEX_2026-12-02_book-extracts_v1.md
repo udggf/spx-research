@@ -95,3 +95,13 @@ Nothing that is both new and usable as printed. One idea worth a single test bec
 - **What they agree on, and what our data says:** (1) trade with the larger trend: in the inputs already; (2) do not buy the breakout bar, wait for the retest: our plain breakout checks found nothing either way; (3) a reversal candle counts only with volume and at a level: the pieces were tested apart, never all three together.
 - **Unchecked claims that can be coded, in one batch if the owner wants it:** (a) spring / upthrust split by the larger trend (Weis); (b) low-volume retest of a broken level (Weis, Coulling, Villahermosa); (c) the no-supply / no-demand test bar (Villahermosa, Coulling); (d) reversal candle with high volume at a level (Coulling); (e) a wide move on low volume: continuation (Chen) or trap (Wyckoff, Coulling).
 - **Still missing for the scorecard:** families other than volume: time of day and calendar, breadth and other markets, volatility state, and any book with measured statistics.
+
+## Batch NB-E (2 Dec 2026): the five unchecked claims are now CHECKED
+`PREREG_2026-12-02_notes-batch-e-book-claims_v1.md`. SPY, 5-minute decisions, 60 minutes ahead, against a matched base.
+| Claim | Books | Result |
+|---|---|---|
+| Springs / upthrusts work with the larger trend | Weis | checked: +1.6 cents (t 0.2). Not shown |
+| Low-volume retest of a broken level | Weis, Coulling, Villahermosa | checked: -7.4 cents (t -0.8). Not shown, leans the other way |
+| No-supply / no-demand test bar | Villahermosa, Coulling | checked: -0.8 cents (t -0.2). Not shown |
+| Reversal candle needs high volume, at a level | Coulling | checked: -2.1 cents (t -0.4). Not shown |
+| Wide move on low volume: continuation (Chen) or trap (Wyckoff, Coulling) | all | checked: the quiet wide bar reversed by 26 cents, 30 cents worse than a loud one (t -1.85, same sign in both periods, 188 moments). Leans to "trap"; contradicts Chen; not firm |

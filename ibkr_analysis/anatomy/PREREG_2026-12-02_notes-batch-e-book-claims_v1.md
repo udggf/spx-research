@@ -39,3 +39,20 @@ SPY, every 5-minute decision 09:45 to 15:40, allowed rows (Dec 2018 to 22 Dec 20
 ## What a result leads to
 - A VALID claim becomes a candidate vote for the second scorecard (volume family, at most two votes from this batch however many pass) after Antigravity's audit.
 - Claims that are not shown are marked `checked` in the books index with their numbers. None is re-coded to make it pass.
+
+## RESULT (2 Dec 2026, about 22:55 AEST): none of the five is VALID; one leans toward "a wide move on low volume is a trap"
+106,272 decisions on 1,476 days. Difference against the matched base at 60 minutes, cents.
+
+| # | Claim | Read moments (days) | Read | Base | Diff (t) | 2019-2020 / 2022-Nov 2025 | 30 min diff (t) | Reading |
+|---|---|---|---|---|---|---|---|---|
+| E1 | Spring / upthrust WITH the hourly trend (vs against it) | 3,809 (774) | +3.7 | +2.1 | +1.6 (0.2) | +10.9 / -3.4 | +5.7 (1.2) | NOT SHOWN |
+| E2 | LOW-volume retest of a broken session level (vs high-volume) | 736 (463) | -8.8 | -1.4 | -7.4 (-0.8) | -2.1 / -10.4 | -3.7 (-0.6) | NOT SHOWN (leans the other way) |
+| E3 | No-supply / no-demand test bar (vs an ordinary counter bar) | 3,282 (1,291) | -3.0 | -2.3 | -0.8 (-0.2) | +9.3 / -5.0 | +1.0 (0.4) | NOT SHOWN |
+| E4 | Hammer / shooting star at the range edge WITH high volume (vs without) | 2,265 (1,152) | -6.3 | -4.3 | -2.1 (-0.4) | +10.3 / -10.4 | -1.9 (-0.5) | NOT SHOWN; the candle itself loses a little either way |
+| E5 | QUIET wide bar (vs a loud one), side = the bar | 188 (175) | -26.1 | +4.1 | -30.3 (-1.85) | -34.5 / -26.5 | -12.5 (-1.3) | NOT SHOWN by the bar (t under 2), same sign in both periods |
+
+**Reading.**
+- **E5 is the only one with a consistent lean:** a wide bar on low volume was followed by a move of about 26 cents the OTHER way over the next hour, in both periods, while a wide bar on normal or high volume went on by about 4 cents. That sides with Wyckoff and Coulling ("a trap") against Chen ("continuation"). It rests on 188 moments in six years (such bars are rare: about one day in eight), so it is a lean, not a finding.
+- **E1 to E4: nothing.** The hourly trend does not make springs or upthrusts work better; a quiet retest is not better than a loud one (it leans worse); the no-supply bar adds nothing; a hammer or shooting star at the range edge loses a little whether or not it has volume.
+- **With this batch, 36 judged checks of the owner's reads and his books' rules have been run on SPY five-minute decisions: 1 pass (weakened), the rest at chance.** The volume-and-price family, as single events on one-minute bars, does not predict the next 30 to 60 minutes.
+- **One thing does repeat across the batches,** each time under the bar: volume goes with continuation, and its absence with reversal (S1 factor F6: fading a heavy-volume candle lost 6.7 cents, t -2.1; the 26 Nov sweep's one standout was a heavy-volume up sequence continuing; E5 here). Three weak leans the same way from three codings are worth one pre-registered test as a single factor, not three.

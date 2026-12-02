@@ -12,16 +12,16 @@ PY="$HOME/mm/venv/bin/python"
   behind=$("$PY" -I -c "
 import pandas as pd, os
 s = pd.read_parquet('a17_fwd/yahoo_SPY_1m.parquet', columns=['date'])['date'].max().replace('-', '')
-books = ['a17', 'a17s', 'a17ctl', 'a17nc_T', 'a17nc_S'] + ['a17' + t for t in ('ts', 'tq') if os.path.exists('a17_fwd/model/start_%s.json' % t.upper())]
+books = ['a17', 'a17ctl', 'a17nc_T']   # owner 3 Dec 2026: books S, TS, TQ stopped (they lost on unseen months); T and the benchmark continue
 print(int(any((not os.path.exists('a17_fwd/%s_forward_days.csv' % b)) or str(pd.read_csv('a17_fwd/%s_forward_days.csv' % b)['date_int'].max()) < s for b in books)))" 2>/dev/null || echo 1)
   if [ "$rc" -eq 0 ] || { [ "$rc" -eq 3 ] && [ "$behind" = "1" ]; }; then
     if nice -n 10 "$PY" -I ag_a17_forward_prep_train2_v1.py SPY > a17_fwd/prep.log 2>&1; then
       nice -n 10 "$PY" -I -W ignore ag_a17_forward_score_train2_v1.py || echo "SCORE T FAILED"
-      nice -n 10 "$PY" -I -W ignore ag_a17b_forward_score_s_train2_v1.py || echo "SCORE S FAILED"
-      nice -n 10 "$PY" -I -W ignore ag_a17c_forward_score_gaps_train2_v1.py || echo "SCORE TS/TQ FAILED"
+      # owner 3 Dec 2026: book S stopped (ledger kept, no new rows): ag_a17b_forward_score_s_train2_v1.py
+      # owner 3 Dec 2026: books TS and TQ stopped (ledgers kept, no new rows): ag_a17c_forward_score_gaps_train2_v1.py
       nice -n 10 "$PY" -I -W ignore ag_a17d_control_reversal_train2_v1.py || echo "CONTROL FAILED"
       # A17e (2 Dec 2026, owner: no cap on the number of trades): the same books without the two-a-day cap, in their own ledgers
-      nice -n 10 "$PY" -I -W ignore ag_a17e_forward_score_nocap_train2_v1.py || echo "SCORE NO-CAP FAILED"
+      A17E_BOOKS=T nice -n 10 "$PY" -I -W ignore ag_a17e_forward_score_nocap_train2_v1.py || echo "SCORE NO-CAP FAILED"
     else
       echo "PREP FAILED (see a17_fwd/prep.log): no ledger written on this run"
     fi

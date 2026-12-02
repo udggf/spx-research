@@ -118,6 +118,6 @@ if __name__ == "__main__":
         describe()
     else:
         F = np.load(os.path.join(FWD, "fwd_SPY.npz"))
-        for book in ("T", "S", "TS", "TQ"):
+        for book in os.environ.get("A17E_BOOKS", "T,S,TS,TQ").split(","):   # owner 3 Dec 2026: the nightly job passes A17E_BOOKS=T
             ledger(book, F, 10, "nc")
             ledger(book, F, 0, "ncg")   # owner 2 Dec: also without the 10-minute gap after an exit (recorded from the first counted day)

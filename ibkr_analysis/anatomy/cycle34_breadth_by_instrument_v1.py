@@ -41,9 +41,13 @@ def ct(sd, nd):
     m = sd.sum() / nd.sum(); return [int(nd.sum()), round(float(m), 3), round(float(sd.sum() / np.sqrt(max(((sd - m * nd) ** 2).sum(), 1e-12))), 2)]
 
 
-def pooled(X, col="ex"):
+def pooled(X, col="ex", drop2=False):
     """[events, mean %, day-clustered t] of rows pooled over instruments, overall and by period"""
-    f = lambda Y: ct(*[Y.groupby("date")[col].agg(a).to_numpy() for a in ("sum", "size")]) if len(Y) else [0, None, None]   # noqa: E731
+    def f(Y):
+        if not len(Y): return [0, None, None]
+        g = Y.groupby("date")[col].agg(["sum", "size"])
+        if drop2: g = g.drop(g["sum"].nlargest(2).index)                        # review note 2: without the 2 best days of the span (one market-wide day can carry a period)
+        return ct(g["sum"].to_numpy(), g["size"].to_numpy())
     return dict(all=f(X), **{lab: f(X[(X.date.str[:4] >= a) & (X.date.str[:4] <= b)]) for lab, a, b in PER})
 
 
@@ -85,13 +89,15 @@ def run():
                             overnight_pct=None if not len(x) else round(float(x.ex_on.mean()), 3), share_on_spy_signal_days_pct=None if not len(x) else round(float(x.date.isin(spy_days).mean() * 100), 0))
         res["per instrument (drift-removed next-day move)"] = per_t
         for g in GROUPS: res["pooled " + g] = pooled(X[X.tick.isin(GROUPS[g])])
-        N = X[X.tick != "SPY"]; res["pooled all 17 non-SPY"] = pooled(N); res["pooled non-SPY, overnight part"] = pooled(N, "ex_on")
+        N = X[X.tick != "SPY"]; res["pooled all 17 non-SPY"] = pooled(N); res["pooled all 17 non-SPY, without the 2 best days of each span"] = pooled(N, drop2=True); res["pooled non-SPY, overnight part"] = pooled(N, "ex_on")
         res["pooled non-SPY on days with NO SPY signal"] = pooled(N[~N.date.isin(spy_days)]); res["pooled non-SPY on SPY signal days"] = pooled(N[N.date.isin(spy_days)])
         b_spy, b_all, b_new = book(X[X.tick == "SPY"], years), book(X, years), book(N[~N.date.isin(spy_days)], years)
         res["book SPY only"], res["book all 18"], res["book non-SPY signals on days with no SPY signal"] = b_spy, b_all, b_new
         ratio = b_all.get("scoreboard_days_a_year_x_strength_sq", 0) / max(b_spy.get("scoreboard_days_a_year_x_strength_sq", 0), 1e-9); res["scoreboard ratio, all 18 over SPY only"] = round(float(ratio), 2)
         p = res["pooled all 17 non-SPY"]; okp = lambda v: v[1] is not None and v[1] > 0                                    # noqa: E731
-        res["verdict"] = "BREADTH" if okp(p["all"]) and p["all"][2] >= 2.5 and okp(p["2016-2021"]) and okp(p["2022-2026"]) and ratio >= 2 else "NO BREADTH"
+        p2 = res["pooled all 17 non-SPY, without the 2 best days of each span"]; both_up = b_spy.get("mean_pct", -1) > 0 and b_all.get("mean_pct", -1) > 0     # review note 3: the ratio ignores sign
+        res["verdict"] = ("BREADTH" if okp(p["all"]) and p["all"][2] >= 2.5 and okp(p["2016-2021"]) and okp(p["2022-2026"]) and okp(p2["2016-2021"]) and okp(p2["2022-2026"])
+                          and both_up and ratio >= 2 else "NO BREADTH")
         out[rule] = res; print("\n== rule " + rule, flush=True)
         for k_, v in res.items():
             if k_.startswith("per instrument"):

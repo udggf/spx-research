@@ -2797,3 +2797,24 @@ Design and script committed first (`4a54f41`). Stored A16 walk-forward predictio
 ## Owner timing audit RESULT (19:46 AEST, 2 Dec 2026, Claude; owner "I mean, sure"; local only): GATE = STOP. Copying the owner's trades cannot reach the goal, because the trades themselves net to about zero
 Plan and script committed before the run (`ibkr_analysis\PREREG_2026-12-02_owner-timing-audit_v1.md`, git `5e002bf`; result appended there). Step 1 of the research document the owner pasted (`RESEARCH_owner_2026-12-02_sceptical-assessment-representations_v1.md`); a second document on an imitation pipeline is saved beside it.
 494 of his 546 real SPXW long round trips (87 days, Apr to Nov 2025), priced on real SPXW one-minute quotes; the quote pricing ranks his real results at 0.91. In % of the entry premium a trade: his real result +0.65% before commission (t 0.59); entry timing against 5 to 15 minutes earlier or later +1.34% (t 1.43); his exit against a 15-minute exit +1.29% (t 0.91); his side against the opposite side +4.19% (t 1.96). Every part is slightly better than its alternative, none reaches t 2, and the sum is about what a round trip costs. By the rule written first: STOP. No screener, no vision-model judge and no weekly labelling loop are built. No independent review of this script; its validity line is the check.
+
+## A-line description (19:50 AEST, 2 Dec 2026, Claude; owner asked why the frozen tree holds its losers longer and when to cut): the shape comes from the exit rule, and no earlier cut changes the average on these trades
+After the fact, on the 179 trades of the sealed read (months already spent; ten variants tried, so nothing here is a tested rule). Script `~/claude_tmp/t_stops.py` on train2; paths rebuilt from one-minute closes reproduce every recorded result exactly.
+- **The shape:** 120 winners averaging +79 cents held a median 11 minutes; 59 losers averaging -153 cents held a median 31 minutes. At that ratio the break-even win rate is 65.9%; the tree won 67.0%.
+- **Why losers are held longer: it is the exit rule, not something learned.** All 179 trades used the "quick target" exit, a fixed rule written by Antigravity in A11 from the owner's stated method. It takes profit at about one 15-minute range; it cuts a loss only after two one-minute closes beyond the low of the previous 15 minutes minus a cushion, or after 20 minutes with no progress and price on the wrong side of the 100-minute average. The stop is further away than the target, so winners leave early and losers wait. The model never saw the owner's trades; it only chooses the side and which of three fixed exits to use.
+- **Claude's part in it:** the training target (A14) counted no loss as worse than -150 cents; 43 of the 59 losers here were worse than -100 and the worst was -465. That teaches the model to underrate large losses and favours this small-win exit.
+- **Would cutting earlier have helped? On these trades, no.**
+  | Rule on the same 179 trades | Mean a trade | Winners | Average loser | Worst |
+  |---|---|---|---|---|
+  | As recorded | +2.6 | 67.0% | -153 | -465 |
+  | Cut at 5 minutes if not in profit | -1.5 | 41.9% | -53 | -287 |
+  | Cut at 10 minutes if not in profit | -3.2 | 52.0% | -85 | -395 |
+  | Cut at 15 minutes if not in profit | -7.1 | 53.1% | -97 | -373 |
+  | Cut at 20 minutes if not in profit | +0.9 | 57.5% | -100 | -373 |
+  | Cut at the first close 30 cents against | -1.7 | 40.2% | -47 | -152 |
+  | Cut at the first close 50 cents against | -1.7 | 49.2% | -66 | -152 |
+  | Cut at the first close 75 cents against | -0.2 | 55.9% | -88 | -152 |
+  | Cut at the first close 100 cents against | -2.6 | 58.1% | -106 | -206 |
+  | Cut at the first close 150 cents against | -0.8 | 63.1% | -132 | -220 |
+- **Why not:** eventual winners also spend time under water. Five to fifteen minutes in, 86-91% of the eventual losers are under water, but so are 40-56% of the eventual winners; one winner in ten was more than 109 cents down at its worst. An earlier cut shrinks the losers and turns many winners into small losers. The average stays near zero whatever the stop, because the entries carry almost no edge; the stop only moves the result between "many small losses" and "few large ones". Cycle 31 found the same on other signals (stops and take-profits changed nothing).
+- **What an earlier cut does change:** the worst trade (-465 to about -152) and the swings. For a small account and for options, where a long losing hold also loses time value, that matters even at the same average. It is a risk choice, not an edge.

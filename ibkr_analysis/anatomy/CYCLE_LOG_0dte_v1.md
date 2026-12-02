@@ -2781,3 +2781,15 @@ Cents a trade (number of trades). Per day, no cap and no gap minus capped: T +14
 **Statements:** H1 per day, (no cap, no gap) minus (capped) is above zero. H2 trades entered within 10 minutes of the previous exit have a higher mean than all other trades. H3 the first trade of a day has a lower mean than the later ones.
 **Rule:** each REPLICATES if it has the stated sign with t of at least 2.0 on arm T (the frozen design); arm S is shown beside it. Script `order_in_day_check_train2_v1.py` rebuilds the trades as A17e's `describe()` does and stops unless its capped trades equal the A16 scorer's count.
 **Expected, written first:** H1 about 1 in 3, H2 about 1 in 3, H3 about 1 in 4. If none replicates, the cap and the gap are closed as a way to improve these models. If H2 or H3 replicates, a "skip the first signal, take the re-entries" rule is a candidate; every year to October 2026 is then seen, so I say at once whether its size could reach the goal before anything is recorded forward.
+
+## Order-in-day check RESULT (19:35 AEST, 2 Dec 2026, Claude): NOT REPLICATED, all three. The pattern in the six-month trades was noise; lifting the cap and the gap adds trades that earn about the cost
+Design and script committed first (`4a54f41`). Stored A16 walk-forward predictions, SPY, test folds 1 to 5, 1,085 days (2022 to April 2026). The rebuilt capped trades equal the A16 scorer's count for both arms. Results `order_in_day_check_results_v1.json`. No independent review (the script reuses A17e's `describe()` code and has the count check built in).
+| | Capped (2 a day, gap) | No cap, gap kept | No cap, no gap |
+|---|---|---|---|
+| Arm T, trades / cents a trade (t) | 1,181 / +11.22 (2.47) | 1,727 / +7.21 (1.85) | 2,252 / +9.35 (2.73) |
+| Arm S | 724 / +10.58 (1.09) | 850 / +11.65 (1.34) | 1,009 / +12.14 (1.59) |
+- **H1, no cap and no gap against capped, per day:** T +7.2 cents (t 1.28), S +4.2 (t 1.35). Above zero, not shown. NOT REPLICATED.
+- **H2, quick re-entries against other trades:** T +9.6 against +9.2 (difference +0.5, t 0.07); S +19.7 against +9.6 (t 0.72). NOT REPLICATED.
+- **H3, the first trade of the day is worse:** T first +11.4, later about +9 (difference +2.9 the wrong way, t 0.39); S first +13.4. NOT REPLICATED. By fold the first trade is better in some years and worse in others.
+- **After the 9-cent cost, arm T:** capped keeps +2.2 cents on 1,181 trades (about +2,600 cents in four years); no cap and no gap keeps +0.35 on 2,252 (about +800). The extra trades earn about what they cost.
+- **Reading:** the "first trade loses, re-entries win" picture of May to October 2026 does not exist on four other years with ten times the trades. The cap and the gap are not what holds these models back; removing them does no harm before cost and no good after it. Closed as a way to improve them. The owner's choice of "no gap" for tonight's judged ledger stands as recorded.

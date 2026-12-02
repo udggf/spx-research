@@ -84,3 +84,8 @@ One file, `AG_REPLY_2026-12-03_n5-design-ideas-and-audit_v1.md`, in `D:\0dte\ibk
 8. Gate: 30 trades a test year, mean above 9 cents, 3 of 4 years positive, t at least 2.1, positive without the two best days, plus the ranking criterion.
 9. Develop on folds up to 2024 only; one confirmation on a reserved period chosen by the owner; nothing else read.
 10. Expectation written before the run: likely few trades; more likely to fail on trade count than to lose money.
+
+## 8. Owner decisions, 3 Dec 2026 (added after the prompt was written; they settle three points)
+1. **The single confirmation will be on 2 Dec 2025 to 25 Nov 2026.** Calendar 2021 stays reserved and untouched. For B3: plan the development so that this one period is read exactly once, at the end, by a frozen design; say what has to be built for it (the N-family dataset stops at 19 Nov 2025) and how the build is kept from leaking (the guard, the frozen-future test).
+2. **Antigravity audits before any run:** the full plan and the code, not only this review.
+3. **The cap is "confirm" only:** other markets may confirm or cancel a chart signal and never start one. For B2: take that as fixed and say only how best to implement it.

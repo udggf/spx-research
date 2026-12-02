@@ -46,6 +46,18 @@ Output: `owner_fill_cost_v1.out`, aggregates only. No account id, no dollar prof
 - **What this does not change:** no backtest is re-scored (the freeze on 2022 to April 2026 stands), and the pass / fail numbers written in the A17 plans are not edited. A restated cost is shown beside them at each forward read.
 - **Limits, stated now:** quotes are one a minute while the option moves several cents inside a minute, so one fill says little and only averages mean something. His fills are small retail orders in SPY same-day options; nothing here says what a next-day or an SPX order would pay.
 
+## 6b. Amendment after scoping, before any cost number (2 Dec 2026; owner "Go" given on the plan above)
+Looking at the files' layout (row counts and column names only, no price compared) showed two errors in section 3:
+- **The moomoo record is mostly SPX, not SPY:** 1,349 SPX / SPXW option fills against 104 on SPY, 29 Jan 2024 to 17 Jun 2026. A SPY-only study would be under the 100-fill minimum.
+- **SPX minute quotes do exist:** train2 `~/mm/gex/friend_spx` (SPXW, best bid / ask at the end of each minute, strikes within 5% of the 09:30 level, 3 Apr 2023 to 29 Oct 2026). Section 3's "not covered: his SPX trades" was wrong.
+- **So SPX is added and is the main result.** The quotes were reduced on train2 (market data only; no trade information went there) to the same-day and next expiry within 2% of the 09:30 level, Jan 2024 to Jun 2026, and copied to the laptop (`exit_style_data\spx01dte_atm2pct_v1\`, 141 MB). SPY same-day fills use `exit_style_data\spy0dte_atm2pct_v1.parquet` (path corrected) and are reported separately.
+- **SPX and SPY are never mixed:** each gets its own tables and its own band reading; each needs 100 calm fills.
+- **Spread groups for SPX:** quoted spread up to $0.10, $0.10 to $0.20, above $0.20 (SPX quotes in 5 and 10 cent steps). SPY keeps 1 / 2 / 3+ cents.
+- **Two readings fixed here because section 5 left them open:**
+  - The share of the half-spread is the ratio of the averages (average cost / average half-spread), every fill counted once. The median of the per-fill shares is shown beside it. The band is read on the ratio of averages.
+  - "Third call" uses only round trips that had already closed when the trade was opened (he could not know an open trade had lost).
+- Fills in the SPX root (third-Friday morning-settled) and short-side fills (10 in the record) are dropped and counted.
+
 ## 7. The run
 - One script, `owner_fill_cost_v1.py`, in `D:\0dte\ibkr_analysis`, run once on the laptop (a few seconds; an exception to the rule that work runs on train2, because the record is local only).
 - Nothing is uploaded. The script and this plan are committed; the output file and the trade record stay out of git, as the other owner studies do.

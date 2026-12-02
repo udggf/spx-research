@@ -1943,3 +1943,24 @@ A13 plan and scripts committed before the run (`65c71e5`): A12 with 40 passes an
 - **Diagnosis 5: the runner exit adds noise, not profit.** Same A12 entries with a fixed 15-minute exit: +9.64 cents, standard deviation 176 (t 1.80); with the chosen exits: +7.31, standard deviation 281 (t 0.78).
 - **Ruled out as "new":** real outcomes show mild same-day continuation (call-runner +19.9 cents when the day is already up by half a daily range), but the published noise-band intraday momentum rule was tested on 24 Nov (Playbook H) and failed.
 - **Next: A14**, an improved design from these five points (clean target, cost hurdle at the measured 9 cents, risk-adjusted scores, a random control without hindsight, a no-skill check before any run). Plan to be committed before the run.
+
+## Cycle 32 RESULT, stage 1 (10:25 AEST, 2 Dec 2026, Claude): end-of-day leads DO persist when each event stands alone, and it is one family: weakness bought and held overnight. Splitting by VIX and trend adds nothing. Too small on its own for the money bar
+- `cycle32_eod_lead_persistence_v1.py` at git `d3253b1` (design, amendment and a clean review before the run). SPY daily, 8,148 usable days, 38,696 events, trading months February 1998 - November 2026. Output `cycle32_results_v1.json`, `cycle32_eod_lead_persistence_v1.out`.
+
+| Line (% of price to the next close) | U: each event alone | C: event x VIX range x trend |
+|---|---|---|
+| Lead book, past t at least 1.5 | **+0.075%** (t 2.90, 9,323 events) | +0.039% (t 1.58) |
+| Random-cell control, 95th percentile | +0.061% | +0.042% |
+| Lead book with drift removed | **+0.076%** (t 2.42) | +0.017% (t 0.67) |
+| Same against 101 shuffles within year x VIX x trend (95th percentile of their t) | 0.83; the real 2.42 is above all 101 | 0.75; the real 0.67 is at the 93rd percentile |
+| Verdict by the written rule | **PERSIST** | NO PERSISTENCE |
+| Tradeable, one trade a day | +0.045% (t 2.46, 167 a year): under the +0.20% bar | +0.033% (t 1.53): under the bar |
+| Stack, at least 3 leads one way | +0.117% (t 2.58, 1,077 trades) | +0.070% (t 1.23) |
+
+- **By period, set U lead book (drift removed in brackets):** 1998-2009 +0.108% (t 2.2) [+0.108%, t 2.0]; 2010-2019 +0.035% (t 1.3) [+0.025%, t 0.7]; **2020-2026 +0.074% (t 1.5) [+0.078%, t 1.2]**. The recent years show the same size as the whole history but are not distinguishable from zero on their own: seven years is too short for an effect this small.
+- **What the leads are (set U, the month after they qualified, all traded long):** three closes down +0.27% (408 events); 2-day RSI under 10 +0.26% (491); 2-day RSI sum under 35 +0.25% (290); lowest close of 20 days +0.21% (279); a big down day +0.17% (262); close under the lower Bollinger band +0.17% (186); VIX up 10% +0.16% (217); widest range of 7 days +0.16% (162); close in the bottom fifth of the range +0.15% (992); month-end +0.11% (170). **It is one effect seen through ten windows: weakness, bought at the close.** The weekday, expiry-week and turn-of-month leads earn about nothing (-0.03% to +0.02%). Short leads after strength do not pay (three up closes -0.11%, gap up -0.10%).
+- **Where the move happens:** overnight +0.060%, day session +0.015%. Four fifths of it is in the overnight gap, which is why cycle 29's overnight call held and its two day-session forms did not.
+- **Set C (conditions):** no persistence, and the persistence curve is flat. Cutting each event by VIX range and trend thins the data and adds nothing, the same finding as cycle 31 at the minute scale.
+- **Against what was written first:** expected PERSIST at about 60%, a lead-book mean of +0.03% to +0.06%, weaker recent years, and the tradeable line under the bar in five cases of six. Result: PERSIST in set U at +0.075%, recent years not weaker in size but unproven alone, tradeable line under the bar.
+- **What it means for the owner's idea:** many indicators do not give many independent leads. At the day scale there is one lead that carries (buy weakness, hold overnight), found here with no hand-picking, and at the minute scale there is none. Breadth has to come from more instruments or more forms of that one lead, not from more indicators.
+- **Stage 2 is triggered for set U** (lead days from May 2022 priced as next-day SPX options). Its design addendum and script are committed before it runs.

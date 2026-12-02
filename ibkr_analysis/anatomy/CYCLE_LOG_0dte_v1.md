@@ -2414,3 +2414,17 @@ Script `ag_oc1_databento_pull_train2_v1.py`, committed before the first paid req
 - **Expected, written first:** the effect was large in data before the 1990s and has been reported as faded since. I expect +0.03% to +0.10% above the same weekday with a t between 0.5 and 1.5, and about nothing in 2016-2026: NO LEAD about four times in five.
 - **Reading rule:** LEAD if PRE-HOL is above its same-weekday control with t >= 2.5 over the whole sample (2.5, not 2, because two windows are looked at) and is above 0 with t >= 1 in 2016-2026 alone. Only a LEAD goes on to an independent review and then to next-day SPX calls on the quotes already owned. NO LEAD closes it. OVER-HOL is information only.
 - **Not independently reviewed** unless it shows a lead.
+
+## Cycle 42 RESULT (13:50 AEST, 2 Dec 2026, Claude): the session before a market holiday. NO LEAD
+- `cycle42_pre_holiday_v1.py` at git `e89ef6d` (design before the run). SPY 2000 - November 2026, 246 pre-holiday sessions (9.2 a year; 133 of them Fridays before a Monday holiday). Output `cycle42_results_v1.json`.
+
+| Window | n | Mean | Above the same weekday | t | Without 2 best | 2000-2009 | 2010-2015 | 2016-2026 |
+|---|---|---|---|---|---|---|---|---|
+| PRE-HOL: the pre-holiday session itself (primary) | 246 | +0.097% | +0.082% | 1.35 | +0.051% | +0.10% (t 0.8) | 0.00% | +0.10% (t 1.3) |
+| OVER-HOL: held over the holiday | 246 | 0.00% | -0.061% | -0.76 | -0.098% | -0.06% | +0.15% | -0.17% (t -1.6) |
+
+- **Verdict by the written rule: NO LEAD** (t 1.35 against 2.5). As expected (+0.03% to +0.10% and a t of 0.5-1.5 were written first).
+- **What it says:** the pre-holiday session is slightly better than its weekday (+0.08%), which is real-looking and far too small to pay for an option. Holding over the holiday adds nothing.
+- **Closed by the written rule:** the calendar as a source of leads. Weekdays, month-end, turn of the month, expiry week (cycle 32), the Fed decision eve (41: weak), CPI and jobs-report eves (41: nothing), pre-holiday sessions (42: nothing).
+- **Where the search stands after cycles 30-42:** one lead that holds (the overnight call after a dip-buy signal, about 30% a year at its best size); one weak independent lead (the Fed decision eve); thirteen routes closed by rules written first. Every route that costs nothing and uses data already held has now been tested.
+- **Next test, named now (cycle 43): earnings eves of the largest stocks.** The one event class left with a real, repeated repricing behind it: about 28 events a year across the seven largest names, on their own days. It needs two things that are the owner's decisions: a source of past earnings dates (free sources exist; to be checked and stated), and a paid option-quote pull for those names on those days (an exact figure from a free cost step first). Stage 1, the underlying move into and over the announcement on free daily data, costs nothing and comes first.

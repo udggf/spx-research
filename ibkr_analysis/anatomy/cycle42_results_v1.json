@@ -1,0 +1,75 @@
+{
+ "holiday_sessions": 246,
+ "a_year": 9.2,
+ "weekday_of_H": {
+  "0": 13,
+  "1": 14,
+  "2": 40,
+  "3": 46,
+  "4": 133
+ },
+ "PRE-HOL: the pre-holiday session itself": {
+  "n": 246,
+  "mean_pct": 0.097,
+  "control_mean_pct": 0.038,
+  "above_same_weekday_pct": 0.082,
+  "matched_t": 1.35,
+  "welch_t_all_days": 0.94,
+  "win": 0.59,
+  "without_2_best_above_pct": 0.051,
+  "raw": [
+   0.08191070737782398,
+   1.3489522276282284
+  ],
+  "by_period": {
+   "2000-2009": {
+    "n": 90,
+    "above_same_weekday_pct": 0.103,
+    "matched_t": 0.83
+   },
+   "2010-2015": {
+    "n": 54,
+    "above_same_weekday_pct": 0.001,
+    "matched_t": 0.01
+   },
+   "2016-2026": {
+    "n": 102,
+    "above_same_weekday_pct": 0.104,
+    "matched_t": 1.33
+   }
+  },
+  "share_entered_on_a_dip_buy_day_pct": 4.0
+ },
+ "OVER-HOL: held over the holiday": {
+  "n": 246,
+  "mean_pct": -0.002,
+  "control_mean_pct": 0.038,
+  "above_same_weekday_pct": -0.061,
+  "matched_t": -0.76,
+  "welch_t_all_days": -0.49,
+  "win": 0.5,
+  "without_2_best_above_pct": -0.098,
+  "raw": [
+   -0.06083013459798538,
+   -0.7629798879149207
+  ],
+  "by_period": {
+   "2000-2009": {
+    "n": 89,
+    "above_same_weekday_pct": -0.061,
+    "matched_t": -0.36
+   },
+   "2010-2015": {
+    "n": 54,
+    "above_same_weekday_pct": 0.151,
+    "matched_t": 1.22
+   },
+   "2016-2026": {
+    "n": 103,
+    "above_same_weekday_pct": -0.171,
+    "matched_t": -1.64
+   }
+  }
+ },
+ "verdict": "NO LEAD"
+}

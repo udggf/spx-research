@@ -21,7 +21,7 @@ _C = {}
 IDS = {"base": "NeoQuasar/Kronos-base", "small": "NeoQuasar/Kronos-small"}
 
 
-@app.function(gpu="L4", timeout=3300)
+@app.function(gpu="A100", timeout=3300)  # owner 2 Dec: time it on a faster GPU, full run if the projection is under about US$2 (the L4 smoke projected about US$3.50)
 def forecast(model_key: str, lo: int, hi: int) -> dict:
     import inspect, re, sys, time
     sys.path.insert(0, "/kronos")
@@ -45,7 +45,7 @@ def forecast(model_key: str, lo: int, hi: int) -> dict:
     extra = {"verbose": False} if "verbose" in pb else {}
     torch.manual_seed(1000 + lo)
     pc, ph, pl = [], [], []
-    t_pred = time.time(); CH = 48
+    t_pred = time.time(); CH = 96
     gs = D["g"].to_numpy()
     for i in range(0, len(gs), CH):
         dfs, xts, yts = [], [], []
@@ -70,9 +70,9 @@ def main(smoke: bool = False, models: str = "base"):
     os.makedirs(os.path.join(K1, "preds"), exist_ok=True)
     n = json.load(open(os.path.join(K1, "k1_meta.json")))["n_decisions"]
     if smoke:
-        r = forecast.remote("base", 0, 64)
+        r = forecast.remote("base", 0, 192)
         print("SMOKE: %d forecasts, prediction time %.1fs = %.4f s a forecast (whole call %.1fs) | gpu %s | torch %s | commit %s" % (
-            len(r["pc"]), r["pred_seconds"], r["pred_seconds"] / 64.0, r["all_seconds"], r["gpu"], r["torch"], r["commit"]), flush=True)
+            len(r["pc"]), r["pred_seconds"], r["pred_seconds"] / len(r["pc"]), r["all_seconds"], r["gpu"], r["torch"], r["commit"]), flush=True)
         print("README lines with dates / pre-training:", r["readme_notes"], flush=True)
         print("first forecasts (close 15 minutes ahead):", [round(x, 2) for x in r["pc"][:5]], flush=True)
         return

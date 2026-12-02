@@ -2759,3 +2759,25 @@ The one thing in today's sealed read that was above zero is the no-model rule. T
 - **The owner's no-cap, no-gap rule on those months:** the tree made -12.45 cents capped at two a day and +2.61 with no cap and no gap (112 against 179 trades). One sample; not evidence either way.
 - **Open, the owner's call:** whether the nightly ledgers of S, TS and TQ keep running. They cost nothing, but they can no longer earn anything: Claude's recommendation is to stop them and keep book T and the benchmark, so the record stays readable.
 - **May-Oct 2026 is spent** for every A-line model. `BRIEF_2026-12-02_to-antigravity_a-line-feedback_v1.md` section 4 rule 3 ("stays sealed") no longer applies from this entry on; the months may not be called unseen again.
+
+## Owner (19:34 AEST, 2 Dec 2026): the four books are NOT rejected yet; they stay for tonight's session; standing rule on forward records; and a question on the cap and the gap
+- **His rule, to apply from now:** nothing is booked as "recording forward, waiting for validation" unless it is expected to pass and a pass could reach the goal. Before any forward record: say whether I expect a pass, and whether a pass is big enough.
+- **Tonight:** all four books and the benchmark run as set (he will reconnect moomoo himself). Tomorrow, if the night looks like the six-month test, they come out. One night is one sample; it is his decision rule.
+- **His question:** "is no gap in the number of trade going to help improve those model by any chance?"
+
+## Description from the six-month trades (after the fact, same sample; not a test)
+From the saved trades of the sealed read, May to October 2026, the no-cap, no-gap ledger:
+| Book | 1st trade of the day | 2nd | 3rd | 4th or later | Entered within 10 minutes of the previous exit | All other trades |
+|---|---|---|---|---|---|---|
+| T | -30.4 (80) | +26.5 (51) | +40.4 (23) | +24.8 (25) | +27.3 (59) | -9.5 (120) |
+| S | -93.4 (51) | -44.3 (24) | +92.6 (10) | +78.9 (11) | +35.7 (28) | -74.1 (68) |
+| TS | -46.4 (50) | +5.9 (26) | -2.2 (11) | +58.8 (11) | +29.9 (27) | -33.1 (71) |
+| TQ | -31.5 (118) | +3.1 (93) | +11.5 (70) | +0.6 (104) | +19.3 (138) | -21.1 (247) |
+Cents a trade (number of trades). Per day, no cap and no gap minus capped: T +14.7 cents (t 1.91), S +6.3 (0.86), TS +6.1 (0.89), TQ +5.8 (0.43). In every book the first trade of the day lost and quick re-entries won. The four books share the same days and inputs, so this is one observation seen four times, found after looking. It matches the owner's own record (his quick re-entry after a failed call was his best money).
+
+## Order-in-day check: design (19:34 AEST, 2 Dec 2026, Claude; committed BEFORE the run)
+**Why:** the description above cannot be judged on the sample it came from. The stored A16 walk-forward predictions hold different data: arms T and S on SPY, test folds 1 to 5 (2022 to April 2026, 1,085 days), where each fold's model had not seen its test window. The split by order in the day and by re-entry was never looked at there.
+**The freeze:** no design is chosen on 2022 to April 2026 (owner, 2 Dec). This chooses no design: three statements fixed now are checked once. It does read the uncapped ledgers on those years, which the A17e plan said would not be done; the owner's question today is the reason, and it is recorded here.
+**Statements:** H1 per day, (no cap, no gap) minus (capped) is above zero. H2 trades entered within 10 minutes of the previous exit have a higher mean than all other trades. H3 the first trade of a day has a lower mean than the later ones.
+**Rule:** each REPLICATES if it has the stated sign with t of at least 2.0 on arm T (the frozen design); arm S is shown beside it. Script `order_in_day_check_train2_v1.py` rebuilds the trades as A17e's `describe()` does and stops unless its capped trades equal the A16 scorer's count.
+**Expected, written first:** H1 about 1 in 3, H2 about 1 in 3, H3 about 1 in 4. If none replicates, the cap and the gap are closed as a way to improve these models. If H2 or H3 replicates, a "skip the first signal, take the re-entries" rule is a candidate; every year to October 2026 is then seen, so I say at once whether its size could reach the goal before anything is recorded forward.

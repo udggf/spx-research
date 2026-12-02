@@ -1,14 +1,16 @@
 # Specification for the next design: what it is scored on, the exits, data hygiene, the entry bar
 
-**Status:** on paper. Claude, 2 Dec 2026, about 22:05 AEST (train2 clock). Plan items 1, 2 and 3 of `PLAN_2026-12-02_next-design-mitigations_v1.md`. Nothing here is fitted or run. Antigravity audits it; the owner says go before anything is built.
-**Rules in force:** no fitting; both reserved years (2021; 2 Dec 2025 to 2 Dec 2026) excluded from everything; numbers below that come from data are to be taken from the allowed training rows only (Dec 2018 to 22 Dec 2020; 10 Jan 2022 to 19 Nov 2025).
+**Status:** on paper. Claude, 2 Dec 2026, about 22:05 AEST (train2 clock). **Revised about 22:40 AEST after Antigravity's tasks T1, T2, T3 and its audit of this file** (section 8 lists every change). Plan items 1, 2 and 3 of `PLAN_2026-12-02_next-design-mitigations_v1.md`. Nothing here is fitted or run. The owner says go before anything is built.
+**Rules in force:** no fitting; both reserved years (2021; 2 Dec 2025 to 2 Dec 2026) excluded from everything; numbers below that come from data are taken from the allowed training rows only (Dec 2018 to 22 Dec 2020; 10 Jan 2022 to 19 Nov 2025).
 
 ## 0. The owner's decision on the scalp exit (2 Dec 2026)
 "It is allowed. Quick scalp might exist for a sudden rebound or drop within a minute, from low to high or vice versa, and quick exits."
 **How this specification reads it (for him to correct):** the scalp stays, as a trade of its own for one situation: price snaps off an extreme within a minute or a few, he takes the snap and is out quickly. It is NOT the default way out of any trade that happens to be entered at the edge of the band, which is what the old exit code made it.
 
-## 1. What went wrong, in one paragraph (from the autopsy and Antigravity's audit)
-The old "quick target" exit left as soon as the 5-minute band was stretched 0.85 in the trade's favour with a profit of 0.30 of a 15-minute range and a stalling bar. A trade entered at the band's edge had that way out armed from the first bar, with a stop far away (below the 15-bar low, two closes through). Outcome: many small wins, a few large losses, mean about zero. The fitting loss (Huber, width 75 cents) counted a 150-cent loss and a 450-cent loss the same, so the model saw that shape as profitable (+33 where the true mean was -7). The exit made the trap; the loss hid it.
+## 1. What went wrong, now with numbers (autopsy; Antigravity T3a)
+- The old "quick target" exit left as soon as the 5-minute band was stretched 0.85 in the trade's favour with a profit of 0.30 of a 15-minute range and a stalling bar, with a stop far away. On entries made at the band's edge (98% of the old tree's trades) **that shortcut took 43% of all exits and 75% of the winning exits.**
+- **It added no money and changed the shape.** On stretched SPY entries: with the shortcut 58.8% winners, +96 / -132 cents, mean +1.8; without it 46.0% winners, +149 / -124, mean +1.5. Over all 31,763 SPY rows the shortcut took, the mean before and after removing it is +88.95 against +88.96.
+- The fitting loss (Huber, width 75 cents) counted a 150-cent loss and a 450-cent loss the same, so the model read the first shape as profitable (+33 where the true mean was -7). The exit made the shape; the loss mistook it for an edge.
 
 ## 2. Item 1a. The exits
 Four named exit styles for each side (eight actions, was six):
@@ -20,44 +22,54 @@ Four named exit styles for each side (eight actions, was six):
 | **Midline hold** | As now | Unchanged |
 | **Runner** | As now | Unchanged |
 
-**Scalp rules (requirements; Antigravity proposes the code and the diff):**
-1. **A target and a stop of the same order.** Take profit at 0.30 of a 15-minute range (the size the old shortcut took). Stop no further away than 1.5 times that, measured from entry, on a close. This is the fix: a small win may no longer sit beside a loss five times its size.
-2. **A clock.** Out at the close of the 10th minute if neither was hit. A scalp that is held is not a scalp.
-3. **No hard-coded situation.** The scalp is available at every decision. Whether it is worth taking after a sudden snap, and only then, is for the model to learn from the outcomes; a rule written by hand ("only when the band is at 0.85") is how the trap was built.
-4. **Outcomes do not look ahead.** The frozen-future test passes for all eight actions (Antigravity).
-- The three numbers (0.30, 1.5, 10 minutes) are stated here before any outcome is computed and are not tuned. If the owner's own numbers differ, his replace them before the dataset is built, not after.
+**Scalp rules:**
+1. **A target and a stop of the same order.** Take profit at 0.30 of a 15-minute range. Stop at 1.5 times that from entry (0.45 of a 15-minute range), on a close.
+2. **A clock.** Out at the close of the 10th minute if neither was hit. In Antigravity's diff (`sim_4_exit_styles`): `q - ent_k >= 9 -> ex_k0 = q + 1`, with the same end-of-day guard as the other styles.
+3. **No hard-coded situation.** The scalp is available at every decision; when it is worth taking is for the model to learn.
+4. **Outcomes do not look ahead.** The frozen-future test passes for all eight actions.
+- The three numbers (0.30, 1.5, 10 minutes) were stated before any outcome was computed and are not tuned. If the owner's own numbers differ, his replace them before the dataset is built, not after.
 
 ## 3. Item 1b. What the model is scored on
 1. **The target is the real outcome in cents.** No floor at -150. No transformation that treats a large loss as a small one.
-2. **Extreme values:** rows judged bad prints by Antigravity's task T1 are removed. Real moves stay. After that, outcomes are capped symmetrically at the 0.5% and 99.5% points of the allowed training rows (one absolute bound, the same on both sides, computed once and written down). Symmetric is the point: a cap on losses only is a built-in answer.
-3. **The loss is squared error.** It fits the mean, and the mean is the money. If a robust loss is ever wanted, it must first pass check A below; Huber with a width of 75 does not.
+2. **Extreme values.** Antigravity's T1 inspected every outcome beyond 1,500 cents (1,662 decision rows on 86 dates): **all are real moves, none a bad print** (March 2020, the April 2025 tariff days). No row is removed. Outcomes are capped symmetrically at the 0.5% and 99.5% points of the allowed training rows, **one absolute bound for each symbol** (IWM holds 41% of the extremes, so a single bound would clip it more than SPY). Symmetric is the point: a cap on losses only is a built-in answer.
+3. **The loss is squared error.** It fits the mean, and the mean is the money. A robust loss may be used only if it passes check A; Huber with a width of 75 does not.
 4. **The model is chosen on the mean cents of the trades it takes**, reported with the average winner, the average loser and the break-even win rate. Win rate alone is never a criterion.
 
-**The "no built-in answer" checks, done on the outcomes before any fit:**
-- **A. Location.** For each action, the constant that minimises the chosen loss must be within 3 cents of the plain mean of that action's outcomes. (Under Huber 75 the old payoff of 67% at +70 and 33% at -162 gave +33 against a mean of -7: a failure of 40 cents.)
-- **B. The sum of the two sides.** For each exit style, the mean outcome of the call action plus the mean outcome of the put action over all rows must be zero within its day-clustered error. Any exit rule applied to both sides of the same moments cannot make money on average; if the scored target says it does, the answer is built in.
-- **C. By band position.** The same sum, in ten bands of the 5-minute band position. This is where the old trap lived (the edge of the band). Each band must be zero within its error.
-- **D. Win rate against mean.** For each action and band, the win rate and the mean are printed side by side. A cell with a win rate above 60% and a mean at or below zero is listed by name in the design plan, so nobody mistakes it for an edge later.
+**The "no built-in answer" checks, done on the outcomes before any fit (allowed rows only):**
+- **A. Location.** For each action and symbol: the constant that minimises the chosen loss on the CAPPED target must be within 3 cents of the plain mean of the UNCAPPED real outcomes. So a cap cannot hide a shift of the mean on a lopsided action such as the runner. If it fails because of the cap, the cap is widened to the 0.1% and 99.9% points, then removed; the loss is not changed to make it pass.
+- **B. The sum of the two sides.** For each exit style: the mean outcome of the call action plus the mean of the put action, over all rows, minus the drift allowance, must be zero within two day-clustered standard errors. **Drift allowance** = the average move of the symbol per minute over the allowed rows, times (average minutes held by the call minus average minutes held by the put). Without it a market that drifts up, held a little longer on one side, would stop the build for half a cent to two cents that is not a fault.
+- **C. By band position.** The same as B in ten bands of the 5-minute band position. This is where the old trap lived.
+- **D. Win rate against mean.** For each action and band the win rate and the mean are printed side by side. A cell with a win rate above 60% and a mean at or below zero is listed by name in the design plan.
 - A, B and C are pass / fail. A failure stops the build until the target or the exit is fixed.
 
 ## 4. Item 2. Data and day-memory hygiene
-1. **Duplicate inputs removed:** the second copy of "price against the 5-minute band" and of the 30-minute band (Antigravity's indices 64 and 66). 68 inputs.
-2. **Day-level inputs** (prior-day VIX, its 5-day change, the opening gap, the daily RSI) are constant for all of a day's rows and gave the old tree a way to single out days. They become coarse: three bands each, the two boundaries being the terciles of the allowed training rows, computed once. A model can still learn "calm market" against "nervous market"; it can no longer learn "the 14th of March".
-3. **A leaf must cover many days.** After any fit, every leaf is audited for the number of distinct dates among its training rows; the minimum is 30. The fitting minimum of rows per leaf starts at 1,500 (four symbols times 72 decisions is 288 rows a day, so 200 rows could be one day). If the audit finds a leaf under 30 days the row minimum is raised and the fit repeated. This is a structural rule, never tuned on results.
-4. **Extreme rows** as Antigravity's T1 finds them; **the 5-minute band across the overnight gap** as its T3c recommends. Both are data decisions taken before the dataset is built.
+1. **Duplicate inputs removed** (Antigravity's indices 64 and 66). 68 inputs.
+2. **Day-level inputs** (prior-day VIX, its 5-day change, the opening gap, the daily RSI) become three bands each, the boundaries being the terciles of the allowed training rows, computed once.
+   - Why, from T2: 68.5% of the old tree's leaves sit under a split on one of these inputs; of those, 10.7% cover 10 days or fewer and 21.4% cover 20 or fewer (against 0.1% and 0.8% for leaves that use none). Among small leaves under such a split the median is 11 days. "It isolates single days" is partly true: one-day leaves are rare (0.11%); clusters of a few days are common.
+   - What is kept, also from T2: as a LEVEL (calls plus puts) these inputs carry a real, steady meaning (how big moves are when VIX is high, and so on). Three bands keep that and remove the ability to pick out dates.
+3. **A leaf must cover many days.** After any fit every leaf is audited for distinct dates among its training rows; the minimum is 30. The fitting minimum of rows per leaf starts at 1,500. If the audit finds a leaf under 30 days the row minimum is raised and the fit repeated. A structural rule, never tuned on results. Antigravity's T2 checks this floor against the measured rows per day and agrees with it.
+4. **The 100-minute ("5-minute") band restarts each day** (T3c). Its average and width are computed within the trading day only (at least 10 bars, so valid by 09:45, full by 11:10).
+   - Why: carried across the overnight gap it called 34% of 09:45-10:25 moments "stretched", tracked the opening gap (correlation 0.47; 0.67 on gap days), and on gap days pointed the OPPOSITE way to the within-day picture 19% of the time. Within the day the share is 23% and the tie to the gap is gone (0.02).
+   - This changes every input built on that band (position, width, slope, midline hold) and the midline exit that reads it. It is part of the dataset rebuild.
 
 ## 5. Item 3. The entry bar, fixed in advance
-The old bar was one of four candidates and was picked on a t of 0.75. The next design has one, written here:
-1. **Score = the predicted cents of the best of the eight actions**, the average over the seeds. (The old "70% of seeds agree" rule is dropped: the seeds agreed 99.6% of the time, so it did nothing.)
-2. **Enter when both hold:** the score is in the top 2% of the scores of the previous 60 scored days (about 1.4 entries a day at 72 decisions a day), and the score is above the cost of the trade (5.7 cents). The second condition has a meaning now because the target is real cents.
+1. **Score = the predicted cents of the best of the eight actions**, the average over the seeds. The old "70% of seeds agree" rule is dropped (the seeds agreed 99.6% of the time).
+2. **Enter when both hold:** the score is in the top 2% of the scores of the previous 60 scored days (about 1.4 entries a day), and the score is above the cost of the trade. **Cost = 9 cents of SPY move a trade**, the reference the running books and the reserved-year plan use (1.3% of the next-day at-the-money SPY option's price). The earlier draft's 5.7 cents was the same-day SPX figure and is not used.
 3. **One position at a time. No daily cap and no gap** (the owner's rule).
-4. No other rate is tried. If the design is later judged to trade too little to reach the goal, that is a new design with its own plan, not a retune of this one.
+4. **Logged, not gated:** the share of each of the eight actions among the entries. Under squared error a high-variance action (the runner) can win the "best of eight" more often than it should; if one style takes over, that is reported at the read, not tuned away before it.
+5. No other rate is tried. A design that trades too little to reach the goal is a new design with its own plan.
 
 ## 6. What is not in this specification
-- The model family and its settings: the design plan, after items 1 to 5 are addressed.
-- The owner's reads: Batches A, B and C found none that works alone (29 checks, chance level). None goes in as proven information. "Hourly candle turning up" and "stay in when the short frames are stretched your way and the daily is low" are the two worth a place as ordinary inputs.
-- The reads of the two reserved years and their bar: plan item 5, a document of its own.
+- The model family and its settings: the design plan, written after the owner's go on items 1 to 5.
+- The owner's reads: Batches A, B and C found none that works alone (29 checks, chance level; Batches B and C audited by Antigravity: hold). None goes in as new information. The two worth a place are ALREADY among the 68 inputs: the hourly flip flag ("hourly candle turning up") and the 1-minute, 5-minute and daily band positions ("stay in when the short frames are stretched your way and the daily is low"). Nothing is added for them.
+- The reads of the two reserved years and their bar: `PREREG_2026-12-02_reserved-year-reads_v1.md` (plan item 5).
 
 ## 7. For Antigravity
-- T3(b) is decided by the owner: split the scalp out as its own named exit (section 2), and remove the shortcut from the target exit. Give the diff against a copy of the prep.
-- Audit sections 2 to 5: is anything here still a built-in answer? Is check B sound for exits that depend on the side (stops under lows against above highs)? Is 1,500 rows and 30 days the right structural floor, given T2?
+Re-check section 8 against your four points, then audit the reserved-year plan.
+
+## 8. Changes after Antigravity's audit (2 Dec 2026, about 22:40 AEST)
+1. Check A now compares the capped target's loss-minimising constant with the mean of the UNCAPPED outcomes, with a stated fallback (widen the cap, then remove it).
+2. Checks B and C carry a drift allowance.
+3. The cost hurdle of the entry bar is 9 cents (SPY, next-day option), aligned with the reserved-year plan; action shares are logged.
+4. Section 4.4 adopts the within-day band (T3c); section 6 notes the two reads are already among the inputs.
+5. From T1: no row removed; the cap is one bound per symbol. From T2: the numbers behind the three-band rule and the 30-day floor. From T3a: the numbers in section 1. From T3b: the scalp's clock index.

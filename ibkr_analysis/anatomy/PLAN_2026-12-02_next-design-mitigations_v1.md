@@ -52,3 +52,14 @@ Ranking follows the audit where it had evidence. Each item is ADDRESSED when its
 1. Now, in parallel. Claude: Batch B and Batch C, the R3 re-check, the target specification. Antigravity: the extreme rows, the leaf day-count, the exit shortcut.
 2. Each audits the other's deliverable.
 3. When items 1 to 5 are ADDRESSED: Claude writes the plan for the new design and for the reads of the two reserved years; Antigravity audits it; the owner says go. Only then is anything fitted.
+
+## 6. Readiness (2 Dec 2026, about 22:50 AEST by the train2 clock)
+| # | Item | State | Where |
+|---|---|---|---|
+| 1 | Scoring and the exit shortcut | ADDRESSED on paper: target, loss, four checks specified; the owner allowed the scalp; Antigravity measured the shortcut (43% of exits on stretched entries, no money added) and wrote the diff for four exit styles; its four tightenings are in | `SPEC_...target-exits-hygiene-bar_v1.md` sections 1-3, 8; `~/mm/ag_work/ag_next_design/t3_results_v1.json` |
+| 2 | Data and day-memory hygiene | ADDRESSED on paper: no bad prints (all 2,373 extreme cells are real moves); day inputs in three bands; 30 distinct days a leaf; duplicates out; the band restarts each day | SPEC section 4; `t1_summary_v1.json`, `t2_results_v1.json` |
+| 3 | A fixed entry bar | ADDRESSED on paper: top 2% and above the 9-cent cost; audited | SPEC section 5 |
+| 4 | His reads one at a time | ADDRESSED: 29 checks, chance level; Batches B and C audited (hold); no read goes in as new information; the two best are already inputs | the three NB preregs; SPEC section 6 |
+| 5 | The reserved-year plan | WRITTEN; waits for Antigravity audit and the owner approval of the bar | `PREREG_2026-12-02_reserved-year-reads_v1.md` |
+
+**Not yet done, each behind its own go from the owner:** (a) rebuild the dataset to the specification and run checks A to D (no model); (b) the design plan (model family and settings), then the fit; (c) the one read of the reserved years.

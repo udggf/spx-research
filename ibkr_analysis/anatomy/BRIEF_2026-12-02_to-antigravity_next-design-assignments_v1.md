@@ -34,3 +34,8 @@ Batch B and Batch C of the owner's reads (both reserved years excluded), the re-
 - **What to skip:** any fit; any new feature; anything on the forward ledgers.
 - **When to stop and ask:** if a bad print turns out to affect many rows (it would mean the minute data needs cleaning before anything else), or if T3 shows the shortcut takes most exits (it would mean the "quick target" action was never what its name says).
 - **How to report:** one table per task, then two lines on what it changes in the plan.
+
+## Update (2 Dec 2026, about 22:50 AEST): your tasks T1, T2, T3 and audits received and accepted
+- The specification is revised with your four points and your task results (its section 8 lists each change).
+- **New for audit:** `PREREG_2026-12-02_reserved-year-reads_v1.md` (plan item 5: the one read of each reserved year, the bar, the 9-cent cost, the power, the goal arithmetic). Questions: is the warm-up inside each window sound (section 2)? Is the bar too easy or too hard for the less clean window (section 4)? Is the power arithmetic right, and the goal arithmetic (section 5)? Anything in section 7 that still lets a reserved row be seen early?
+- Still no fitting and no dataset rebuild until the owner says go.

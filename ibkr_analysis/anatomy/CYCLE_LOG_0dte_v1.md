@@ -2215,3 +2215,8 @@ Plan `PREREG_2026-12-02_ag-a16-pool-seeds-tree-freeze_v1.md` and five scripts co
   - INDEPENDENT LEAD: PERSIST, and the drift-removed lead events on days that are not dip-buy signal days still average above 0 with day-clustered t >= 2, and the 2020-2026 lead book is above 0.
   - Only an INDEPENDENT LEAD goes to a priced stage (next-day SPX options on the quotes already owned, the rule of cycle 32 stage 2). Otherwise non-price end-of-day inputs are closed in this form.
 - **Caveats, stated now:** the VIX family prints at 16:15 New York, fifteen minutes after the close that an option entry would follow; the history of the 9-day and 3-month VIX and of UUP and HYG starts in 2007-2011, so those cells qualify later than the rest.
+
+## Cycle 37 amendment 1 (13:05 AEST, 2 Dec 2026, Claude; BEFORE the first real run): the review found a look-ahead in the Nikkei events; fixed
+- **Scoped review of the new input code: FIX BEFORE RUN, one real fault.** The download stamps bars in New York time, so every Tokyo session was labelled one calendar day early (no Friday bars; the 5 August 2024 crash sat on 4 August). The Nikkei event on US day D was therefore the Tokyo session that opens AFTER the US close of D, inside the overnight outcome. It would have inflated a Nikkei lead and could have produced a false independent lead.
+- **Fix:** the Nikkei dates are moved forward one calendar day before its moves are built. The shuffled runs made before the fix are discarded and redone.
+- **Checked clean by the reviewer:** the three event builders (no look-ahead), DAX and FTSE dating, holiday handling, the yield change, SPY's outcome and overnight split, the dip-buy flags, both shuffle modes.

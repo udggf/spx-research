@@ -42,7 +42,10 @@ def load(nm):
 
 def tot_ret(nm):
     """daily total-return move (%), by the name's own calendar"""
-    px = load(nm); dv = pd.read_csv(os.path.join(DD, f"{nm}_div.csv")); m = dict(zip(dv.ex_date.astype(str).str[:10], dv.amount)); d = px.date.map(m).fillna(0).to_numpy(float)
+    px = load(nm); dv = pd.read_csv(os.path.join(DD, f"{nm}_div.csv"))
+    if nm == "NIK":                                                             # review fix: the download labels each Tokyo session one day early (New York time);
+        px["date"] = (pd.to_datetime(px.date) + pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d")     # without this the event would use the NEXT Tokyo session
+    m = dict(zip(dv.ex_date.astype(str).str[:10], dv.amount)); d = px.date.map(m).fillna(0).to_numpy(float)
     c_ = px.close.to_numpy(float); return S(((c_ + d) / sh(c_, 1) - 1) * 100, index=px.date.values)
 
 

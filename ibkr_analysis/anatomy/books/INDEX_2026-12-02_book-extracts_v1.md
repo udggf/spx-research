@@ -56,3 +56,42 @@ From this book: at most two new votes, both from the volume family (the no-suppl
 
 ### For the scorecard
 Nothing that is both new and usable as printed. One idea worth a single test because the two books disagree about it: a wide move on low volume through an earlier high-volume zone (continuation according to Chen, reversal warning according to Wyckoff).
+
+## 3. Trades About to Happen (David Weis, 2013, 232 pages)
+- **File:** `weis_trades_about_to_happen_GEMINI_EXTRACT_2026-12-02.md` (from the owner, 2 Dec 2026). 37 rule rows, every chapter accounted for, page numbers throughout.
+- **Statistics: none.** The author says so himself: he has "made no statistical study" (p. 80). 42 years of chart reading, no measured numbers.
+- **What it holds:** the same Wyckoff family as book 1, told through four setups at the edge of a trading range (spring, upthrust, absorption, test of a breakout), hand-drawn channel lines, and volume by swing (the Weis wave).
+
+| Rule (page) | Status on SPY |
+|---|---|
+| Spring / upthrust: a poke through a range edge that fails (pp. 95, 119) | Checked: Crabel spring / upthrust and the failure test (Layer 4), R30 failed breakdown (NB-C, +2.7 cents, t 1.1): no better than "after a 3-bar move" |
+| **Springs work in uptrends and fail in downtrends; upthrusts the reverse (pp. 110, 132)** | **Unchecked.** A conditional claim that joins two families (a level event and the larger trend); codable |
+| **Low-volume retest of a broken level, then continuation (pp. 142, 149)** | **Unchecked as stated.** Related: R17 broke-and-held +2.9 cents (t 0.5), without the volume condition |
+| Effort against reward on a bar; ease of movement (pp. 68, 88) | Checked in Layer 3b / 3c and the 26 Nov sweep: nothing alone |
+| Inside day / narrowest range of 7 as a continuation precursor (p. 77) | Checked: Crabel NR4 / NR7 / inside-day columns were in the sweep; the 4-hour inside day predicts a wider range (59% against 49%), not a direction |
+| Weis wave volume by swing (p. 198) | Checked in the 26 Nov sweep: nothing alone |
+| Net up-volume minus down-volume (p. 154); volume at each price (p. 182) | SPY option order flow and volume-profile levels were in the sweep: nothing alone |
+| Channel lines, "nexus" of several lines (pp. 16-42) | Drawn by eye; cannot be coded without judgement |
+- **On combining:** never trade one line alone; look for two or three independent lines meeting at one price, then a reversal bar there; always inside the larger trend. No weights.
+
+## 4. A Complete Guide to Volume Price Analysis (Anna Coulling, 2013, 222 pages)
+- **File:** `coulling_volume_price_analysis_GEMINI_EXTRACT_2026-12-02.md` (from the owner, 2 Dec 2026). 28 rule rows, every chapter accounted for.
+- **Statistics: none.** The author: "VPA is an art, it is not a science" and does not lend itself to automation (p. 54).
+- **What it holds:** the same family again. Wide candle with high volume = genuine; wide with low volume = a trap; narrow with high volume = a struggle; hammer or shooting star only with high volume AND at a level.
+
+| Rule (page) | Status on SPY |
+|---|---|
+| The four volume-and-spread cases (pp. 55-66) | Checked in Layer 3b (21 Nov) and the 26 Nov sweep: nothing alone. Ours: heavy volume went with continuation |
+| Hammer / shooting star with high volume at support or resistance (pp. 100-104) | Candle plus volume: Layer 3b. Candle at a level: the 28 Nov screen (398 cells, none survived). All three together as she states: **unchecked** |
+| Stopping volume / topping-out volume: wicks with very high volume inside a trend (pp. 112-116) | Climax codes in Layer 3c, swept 26 Nov: nothing alone |
+| Low-volume test of the range floor (p. 88) | Same as book 1's no-supply test: **unchecked as stated** |
+| A breakout is real only on high volume; then buy the low-volume retest (p. 132) | Same as Weis: **unchecked as stated** |
+| Three timeframes in agreement (p. 198) | In the models' inputs; waiting for the short frames to agree did not help (TF1) |
+| Risk 1% a trade, reward at least twice the risk (p. 202) | A sizing rule |
+| Wide candle on low volume is a trap (p. 63) | Agrees with Wyckoff, disagrees with Chen (book 2): **unchecked** |
+
+## Across the four books (2 Dec 2026)
+- **One family.** All four are about volume against price, read through trading ranges and their edges. Three give no statistics at all; the fourth gives its vendor's in-sample figures on Chinese stocks. So they add definitions to test, not evidence, and for the scorecard they are one or two votes together, not four books' worth.
+- **What they agree on, and what our data says:** (1) trade with the larger trend: in the inputs already; (2) do not buy the breakout bar, wait for the retest: our plain breakout checks found nothing either way; (3) a reversal candle counts only with volume and at a level: the pieces were tested apart, never all three together.
+- **Unchecked claims that can be coded, in one batch if the owner wants it:** (a) spring / upthrust split by the larger trend (Weis); (b) low-volume retest of a broken level (Weis, Coulling, Villahermosa); (c) the no-supply / no-demand test bar (Villahermosa, Coulling); (d) reversal candle with high volume at a level (Coulling); (e) a wide move on low volume: continuation (Chen) or trap (Wyckoff, Coulling).
+- **Still missing for the scorecard:** families other than volume: time of day and calendar, breadth and other markets, volatility state, and any book with measured statistics.

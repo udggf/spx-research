@@ -2980,3 +2980,6 @@ Design `e508d57`, amendment 1 `ff1380f` (Saturday-dated monthly expiries), both 
 - Leaf audit worked as designed: at 1,500 rows a leaf the smallest leaf covered 23 days, so the minimum was raised to 2,250 for all eight actions and the fit repeated: 32 days. Trees kept (median by action): 1 to 47, as expected where there is nothing to learn.
 - (a) With the 9-cent bar: 15 trades on 4 days (fewer than 30 = pass at once); mean +39 cents, t 0.9. (b) Without the bar: 76 trades on 31 days, mean +4.5 cents, t 0.27: within two standard errors of zero. **STAGE 0 PASS: the pipeline finds no edge where there is none.**
 - Stage 1 (gate G) has NOT been started: it waits for Antigravity's read of the script, as told to the owner.
+
+## Owner (22:27 AEST, 2 Dec 2026): the SPY recorders move from train2 to the new VPS tomorrow, after the 08:12 AEST results
+The weather and crypto side moved from the old VPS to a new one this evening (weather-bot repo, `docs/handovers/MIGRATION_2026-11-30_checklist.md`). Owner: "move all across, spy as well", then "yes move spy tomorrow after results". Nothing on train2 is touched tonight: the four forward books and the benchmark record their first counted session from there at 22:12 UTC. On 3 Dec: read that night beside the six-month figures first (his rule: if it looks the same, the four models come out), then move what he keeps.

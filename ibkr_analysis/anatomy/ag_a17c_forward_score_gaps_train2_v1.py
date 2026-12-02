@@ -14,7 +14,11 @@ import ag_a17_final_tree_train2_v1 as T
 import ag_a17c_final_tree_gaps_train2_v1 as G
 
 FWD = os.path.join(HERE, "a17_fwd")
-COUNT_FROM = 20261202   # valid only because the model files were saved and their hashes committed before 09:30 New York on 2 Dec 2026
+# A book runs only once it is STARTED: `model/start_<book>.json` holds its first counted day, written when its model hash and
+# feed-parity result are committed (audit of 2 Dec 2026: no shared constant, and a book held back must not break the others).
+def started(tag):
+    p = os.path.join(T.MODEL_DIR, "start_%s.json" % tag)
+    return int(json.load(open(p))["count_from"]) if os.path.exists(p) else None
 COLS = ["date_int", "date", "tm", "ent_m", "ex_m", "hold_m", "act", "side", "style", "score", "mv_c", "mv_nodrift_c", "mv_15m_c"]
 
 
@@ -24,6 +28,9 @@ def scores(F, tag, rows=None):
 
 
 def ledger(tag, F):
+    COUNT_FROM = started(tag)
+    if COUNT_FROM is None:
+        print("[A17c %s] not started (no start file): skipped" % tag, flush=True); return
     meta = json.load(open(os.path.join(T.MODEL_DIR, "meta_%s.json" % tag)))
     pre = os.path.join(FWD, "a17%s_forward_" % tag.lower()); DAYS_CSV, TRADES_CSV = pre + "days.csv", pre + "trades.csv"
     dt = F["dec_dt"].astype(np.int32)

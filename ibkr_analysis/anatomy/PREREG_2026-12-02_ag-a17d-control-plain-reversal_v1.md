@@ -19,3 +19,10 @@
 ## 4. How it is used at each read
 - Each book is shown with: its own mean against the cost; and its paired day-by-day difference against the benchmark (every counted day, no trade = 0).
 - "Our model works best" will be claimed only for a book that is above the cost AND above the benchmark by the paired difference with t at least 2. Until then the honest statement is that it is not shown.
+
+## 5. Amendment after Antigravity's audit, written before the first counted session opens (2 Dec 2026, about 16:50 AEST)
+These tighten the reading for all books. They are written before any counted day exists, so they change no result.
+- **Secondary books need more.** Arm T is the frozen design and keeps the forward pass at day-by-day t of 2.0. Books S, TS and TQ were added afterwards, so each needs **t of at least 2.5** for a forward pass (the other conditions of A17 section 8 unchanged). Reason: four books give four chances of a lucky pass.
+- **The comparison with the benchmark is after cost.** The benchmark has no cap on trades a day and trades about twice as often as a book (which is capped at 2 a day). So each side's daily result is taken net of the cost reference (9 cents a trade) before the paired difference is computed, and both trade counts are shown.
+- **Each read shows two lines per book:** all counted days, and only the days where the rolling threshold had its full 60 days of history (the first 39 counted days do not).
+- **Known weakness, not changed tonight:** the Yahoo volume cleaning (the 16:00 bar is not cleaned and feeds the next morning's 5-bar and 20-bar volume windows; block prints between 20 and 40 times normal pass; the 09:31 factor rests on four days). Books S and TQ read bar sequences and are the most exposed. Changing the cleaning alters the inputs of books that passed their feed check with the present rule, so it needs its own parity run and its own amendment at the first read, not a change between a book's start and its first counted day.

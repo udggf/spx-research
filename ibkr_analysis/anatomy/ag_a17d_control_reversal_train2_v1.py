@@ -13,9 +13,10 @@ import ag_a15_score_train2_v1 as B
 MM = os.path.expanduser("~/mm"); FWD = os.path.join(HERE, "a17_fwd"); COUNT_FROM = 20261202
 PRE = os.path.join(FWD, "a17ctl_forward_")
 
-fs = [f for f in sorted(glob.glob(MM + "/in/moomoo/1m/SPY/*.parquet")) if os.path.basename(f)[:7] >= "2026-11"] + [os.path.join(FWD, "yahoo_SPY_1m.parquet")]
-raw = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "close"]) for f in fs], ignore_index=True)
+fs = [f for f in sorted(glob.glob(MM + "/in/moomoo/1m/SPY/*.parquet")) if os.path.basename(f)[:7] == "2026-11"] + [os.path.join(FWD, "yahoo_SPY_1m.parquet")]
+raw = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "close"]).assign(_y=("yahoo_" in os.path.basename(f))) for f in fs], ignore_index=True)
 ts = pd.to_datetime(raw["time_key"].astype(str)); raw["date"] = ts.dt.strftime("%Y-%m-%d"); raw["m"] = ts.dt.hour * 60 + ts.dt.minute
+raw = raw[raw["_y"] | (raw["date"] <= "2026-11-25")]  # moomoo history frozen at 25 Nov 2026 (audit of 2 Dec 2026)
 b = raw[(raw["date"] >= "2026-11-02") & (raw["m"] >= 571) & (raw["m"] <= 960)].drop_duplicates(["date", "m"]).sort_values(["date", "m"])
 o = {(d, int(m)): v for d, m, v in zip(b["date"], b["m"], b["open"])}; c = {(d, int(m)): v for d, m, v in zip(b["date"], b["m"], b["close"])}
 rows = []

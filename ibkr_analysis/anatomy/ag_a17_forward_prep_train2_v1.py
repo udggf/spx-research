@@ -29,9 +29,13 @@ rep('VIX_CSV = os.path.join(MM, "oos", "VIX_History_ext.csv")', 'FWD_DIR = os.pa
 rep('CUTOFF_SEALED = "2026-05-01"', 'CUTOFF_SEALED = "2999-01-01"')
 rep('mfiles = [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7] <= "2026-04"]',
     ('mfiles = [os.path.join(FWD_DIR, "yahoo_%s_first_fetch.parquet")] + [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7]]' % parity) if parity else
-    'mfiles = [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7]] + [os.path.join(FWD_DIR, "yahoo_SPY_1m.parquet")]')
+    'mfiles = [f for f in mfiles if "2018-11" <= os.path.basename(f)[:7] <= "2026-11"] + [os.path.join(FWD_DIR, "yahoo_SPY_1m.parquet")]')
+# the moomoo history is frozen at 25 Nov 2026 (audit of 2 Dec 2026): a later moomoo file or refresh must never replace Yahoo bars on days already scored
+rep('raw = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "high", "low", "close", "volume"]) for f in mfiles], ignore_index=True)',
+    'raw = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "high", "low", "close", "volume"]).assign(_y=("yahoo_" in os.path.basename(f))) for f in mfiles], ignore_index=True)')
 rep('    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n',
     '    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n'
+    '    raw = raw[raw["_y"] | (raw["date"] <= "2026-11-25")].copy()\n'
     '    if os.environ.get("A17_FREEZE"):\n'
     '        _fd, _ft = os.environ["A17_FREEZE"].split(","); _ft = int(_ft)\n'
     '        raw = raw[raw["date"] <= _fd].copy()\n'

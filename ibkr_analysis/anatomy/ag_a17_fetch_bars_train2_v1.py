@@ -17,6 +17,8 @@ SCALE_JSON = os.path.join(FWD, "yahoo_vol_scale.json")
 VIX_OLD = os.path.join(MM, "oos", "VIX_History_ext.csv")
 VIX_OUT = os.path.join(FWD, "VIX_History_fwd.csv")
 COLS = ["time_key", "date", "m", "open", "high", "low", "close", "volume"]
+# NYSE 13:00 closes (from the exchange calendar; extend each year). Only on these days may a short day be stored.
+EARLY_CLOSE = {"2026-11-27", "2026-12-24", "2027-11-26"}
 
 
 def get(url):
@@ -71,8 +73,10 @@ def vix():
     both = old.merge(cb, on="k", suffixes=("_o", "_c")).tail(250)
     add = cb[cb["k"] > old["k"].max()]
     pd.concat([old[["DATE", "CLOSE"]], add[["DATE", "CLOSE"]]], ignore_index=True).to_csv(VIX_OUT, index=False)
+    vix_last = max(old["k"].max(), cb["k"].max()).strftime("%Y-%m-%d")
     print("[A17 fetch] VIX: training file to %s, +%d CBOE days to %s; largest close difference on the last 250 common days %.3f" % (
         old["k"].max().strftime("%Y-%m-%d"), len(add), cb["k"].max().strftime("%Y-%m-%d"), float((both["CLOSE_o"] - both["CLOSE_c"]).abs().max())), flush=True)
+    return vix_last
 
 
 def main():
@@ -88,10 +92,21 @@ def main():
     new = clean_volume(new, json.load(open(SCALE_JSON)))
     old = pd.read_parquet(STORE) if os.path.exists(STORE) else new.iloc[:0]
     n = new.groupby("date").size(); have = set(old["date"])
-    ok_days = [d for d in n.index if n[d] >= 180 and d not in have]
-    short = {d: int(n[d]) for d in n.index if n[d] < 180 and d not in have}
-    if short: print("[A17 fetch] NOT stored (under 180 bars, will retry):", short, flush=True)
-    vix()
+    # A day is stored only when it is complete (audit of 2 Dec 2026): 380+ bars and a last bar at 15:58 or later;
+    # 180+ bars only on a listed early close. A short delivery is never stored: it is retried while Yahoo still serves the day.
+    last_m = new.groupby("date")["m"].max()
+    full = lambda d: (n[d] >= 180) if d in EARLY_CLOSE else (n[d] >= 380 and last_m[d] >= 958)
+    ok_days = [d for d in n.index if full(d) and d not in have]
+    short = {d: (int(n[d]), int(last_m[d])) for d in n.index if not full(d) and d not in have}
+    if short: print("[A17 fetch] NOT stored (incomplete day: bars, last minute; will retry):", short, flush=True)
+    vix_last = vix()
+    # the day before each new day must be in the VIX file, or the build would use a two-day-old VIX
+    sessions = sorted(have | set(n.index)); late = []
+    for d in list(ok_days):
+        prev = [x for x in sessions if x < d]
+        if prev and vix_last < prev[-1]:
+            ok_days.remove(d); late.append(d)
+    if late: print("[A17 fetch] NOT stored (the VIX file ends %s, before the prior session; will retry):" % vix_last, late, flush=True)
     if not ok_days:
         print("[A17 fetch] nothing new; last stored day", old["date"].max() if len(old) else None, flush=True)
         return 3

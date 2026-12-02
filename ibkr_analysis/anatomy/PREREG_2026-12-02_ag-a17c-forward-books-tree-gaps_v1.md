@@ -37,3 +37,5 @@
 - **Change, for book TQ only:** the cap is raised from 400 to 2000 trees. Everything else is unchanged, and the early-stopping rule now sets the length. The first fit is discarded; no forward day was scored with it.
 - This uses the validation loss only, which the recipe already used. No trade result on 2022 to April 2026 is computed.
 - **Not changed:** arm T (the frozen design keeps its 400 cap, as scored in A16; a few of its models also end near the cap, which is part of what was frozen) and book TS (its models stop well below the cap).
+
+## 8. Amendment before the first counted session (2 Dec 2026): books TS and TQ each need t of at least 2.5 for a forward pass (arm T keeps 2.0), and the comparison with the no-model benchmark is after cost. Full text: `PREREG_2026-12-02_ag-a17d-control-plain-reversal_v1.md` section 5. Each book now starts through its own start file (`a17_fwd/model/start_<book>.json`, first counted day inside), written when its hash and feed-parity figure are committed.

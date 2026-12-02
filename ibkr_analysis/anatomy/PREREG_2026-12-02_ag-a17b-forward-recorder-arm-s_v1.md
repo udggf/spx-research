@@ -36,3 +36,5 @@ The A17 checks covered arm T's 70 values at the decision bar. The network reads 
 
 ## 7. Cost
 - None. About one to two hours of train2 CPU once, then a few seconds a day.
+
+## 8. Amendment before the first counted session (2 Dec 2026): this book needs t of at least 2.5 for a forward pass (arm T keeps 2.0), and the comparison with the no-model benchmark is after cost. Full text: `PREREG_2026-12-02_ag-a17d-control-plain-reversal_v1.md` section 5.

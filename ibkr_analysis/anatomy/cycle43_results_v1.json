@@ -1,0 +1,246 @@
+{
+ "events_per_name": {
+  "AAPL": {
+   "filings": 46,
+   "events": 46,
+   "released_during_a_session_dropped": 0,
+   "first": "2015-10-27",
+   "last": "2026-11-02"
+  },
+  "AMZN": {
+   "filings": 45,
+   "events": 45,
+   "released_during_a_session_dropped": 0,
+   "first": "2015-10-22",
+   "last": "2026-10-29"
+  },
+  "GOOGL": {
+   "filings": 46,
+   "events": 46,
+   "released_during_a_session_dropped": 0,
+   "first": "2015-10-22",
+   "last": "2026-10-28"
+  },
+  "META": {
+   "filings": 45,
+   "events": 45,
+   "released_during_a_session_dropped": 0,
+   "first": "2015-11-04",
+   "last": "2026-10-21"
+  },
+  "MSFT": {
+   "filings": 45,
+   "events": 45,
+   "released_during_a_session_dropped": 0,
+   "first": "2015-10-22",
+   "last": "2026-10-28"
+  },
+  "NVDA": {
+   "filings": 47,
+   "events": 47,
+   "released_during_a_session_dropped": 0,
+   "first": "2015-11-05",
+   "last": "2026-11-17"
+  },
+  "TSLA": {
+   "filings": 93,
+   "events": 91,
+   "released_during_a_session_dropped": 2,
+   "first": "2015-10-02",
+   "last": "2026-10-21"
+  }
+ },
+ "RUNUP": {
+  "raw_mean_pct": 0.293,
+  "above_own_average": [
+   365,
+   0.156,
+   0.97
+  ],
+  "against_spy": [
+   365,
+   0.181,
+   1.51
+  ],
+  "control_against_spy_mean_pct": 0.05,
+  "win_pct": 56.0,
+  "sd_pct": 2.62,
+  "against_spy_minus_control_without_2_best_days_pct": 0.052,
+  "by_period_against_spy": {
+   "2015-2018": [
+    105,
+    0.215,
+    0.77
+   ],
+   "2019-2021": [
+    99,
+    0.472,
+    2.27
+   ],
+   "2022-2026": [
+    161,
+    -0.02,
+    -0.13
+   ]
+  },
+  "by_name_against_spy": {
+   "AAPL": [
+    46,
+    0.158
+   ],
+   "AMZN": [
+    45,
+    0.378
+   ],
+   "GOOGL": [
+    46,
+    0.444
+   ],
+   "META": [
+    45,
+    0.293
+   ],
+   "MSFT": [
+    45,
+    0.154
+   ],
+   "NVDA": [
+    47,
+    -0.201
+   ],
+   "TSLA": [
+    91,
+    0.116
+   ]
+  }
+ },
+ "THROUGH": {
+  "raw_mean_pct": 0.593,
+  "above_own_average": [
+   365,
+   0.455,
+   1.15
+  ],
+  "against_spy": [
+   365,
+   0.589,
+   1.63
+  ],
+  "control_against_spy_mean_pct": 0.043,
+  "win_pct": 51.0,
+  "sd_pct": 7.4,
+  "against_spy_minus_control_without_2_best_days_pct": 0.403,
+  "by_period_against_spy": {
+   "2015-2018": [
+    105,
+    1.657,
+    2.34
+   ],
+   "2019-2021": [
+    99,
+    0.421,
+    0.76
+   ],
+   "2022-2026": [
+    161,
+    -0.003,
+    -0.01
+   ]
+  },
+  "by_name_against_spy": {
+   "AAPL": [
+    46,
+    0.527
+   ],
+   "AMZN": [
+    45,
+    0.317
+   ],
+   "GOOGL": [
+    46,
+    0.414
+   ],
+   "META": [
+    45,
+    0.646
+   ],
+   "MSFT": [
+    45,
+    0.964
+   ],
+   "NVDA": [
+    47,
+    2.232
+   ],
+   "TSLA": [
+    91,
+    -0.217
+   ]
+  }
+ },
+ "RUNUP5": {
+  "raw_mean_pct": 0.706,
+  "above_own_average": [
+   365,
+   0.011,
+   0.04
+  ],
+  "against_spy": [
+   365,
+   0.411,
+   1.85
+  ],
+  "control_against_spy_mean_pct": 0.255,
+  "win_pct": 59.0,
+  "sd_pct": 4.89,
+  "against_spy_minus_control_without_2_best_days_pct": 0.048,
+  "by_period_against_spy": {
+   "2015-2018": [
+    105,
+    0.462,
+    1.16
+   ],
+   "2019-2021": [
+    99,
+    1.021,
+    2.34
+   ],
+   "2022-2026": [
+    161,
+    0.003,
+    0.01
+   ]
+  },
+  "by_name_against_spy": {
+   "AAPL": [
+    46,
+    0.551
+   ],
+   "AMZN": [
+    45,
+    0.324
+   ],
+   "GOOGL": [
+    46,
+    0.793
+   ],
+   "META": [
+    45,
+    0.366
+   ],
+   "MSFT": [
+    45,
+    0.59
+   ],
+   "NVDA": [
+    47,
+    1.016
+   ],
+   "TSLA": [
+    91,
+    -0.186
+   ]
+  }
+ },
+ "verdict": "NO LEAD"
+}

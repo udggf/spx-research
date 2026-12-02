@@ -2447,3 +2447,20 @@ Antigravity checked `BRIEF_2026-12-02_to-antigravity_a-line-feedback_v1.md` agai
 - **Expected, written first:** a run-up of about +0.1% to +0.25% against SPY on about 300 events with a swing near 1.8%, so a day-clustered t between 1 and 2.5. LEAD about three chances in ten. THROUGH positive on average and far too wide to matter.
 - **Reading rule:** LEAD if RUNUP against SPY is above the control with a day-clustered t >= 2.5 over 2015-2026 and above 0 in 2022-2026 alone. Only a LEAD goes to an independent review and then to stage 2, a priced test that needs a paid option-quote pull for these names (the owner's decision on an exact figure from a free cost step). NO LEAD closes it.
 - **Not independently reviewed** unless it shows a lead.
+
+## Cycle 43 RESULT, stage 1 (13:57 AEST, 2 Dec 2026, Claude): earnings eves of the seven largest stocks. NO LEAD; the premium was there until 2021 and is gone since
+- `cycle43_earnings_eve_v1.py` at git `89829c5` (design before the run). Earnings dates from the SEC's public feed: 44-47 filings a name from October 2015 to November 2026, 365 events in all. Output `cycle43_results_v1.json`.
+
+| Window (the stock's move against SPY) | Events | Mean | Day-clustered t | Other days | 2015-2018 | 2019-2021 | 2022-2026 |
+|---|---|---|---|---|---|---|---|
+| RUNUP: the day into the release, sold before it (primary) | 365 | +0.181% | 1.51 | +0.050% | +0.22% (t 0.8) | +0.47% (t 2.3) | **-0.02% (t -0.1)** |
+| THROUGH: held over the announcement | 365 | +0.589% | 1.63 | +0.043% | +1.66% (t 2.3) | +0.42% (t 0.8) | 0.00% (t 0.0) |
+| RUNUP5: the week into the release | 365 | +0.411% | 1.85 | +0.255% | +0.46% | +1.02% (t 2.3) | 0.00% |
+
+- **Verdict by the written rule: NO LEAD** (t 1.51 against 2.5, and not above 0 in 2022-2026). Without its 2 best days the run-up is +0.05% above the control.
+- **Against what was written first:** as expected in size over the whole span (+0.1% to +0.25% and a t of 1 to 2.5 were written); the new fact is that all three windows are flat to zero in 2022-2026.
+- **Data note:** Tesla files item 2.02 for its delivery reports as well as its earnings, so its 91 events are about half delivery reports. It does not change the verdict (Tesla's run-up is +0.12%, the others' +0.16% to +0.44% except NVDA at -0.20%).
+- **No paid quote pull is proposed.** Stage 2 needed a lead and there is none.
+- **Closed by the written rule:** company earnings eves for these names.
+- **Where the search stands after cycles 30-43:** one lead that holds (the overnight call after a dip-buy signal, about 30% a year at its best size); one weak independent lead (the Fed decision eve); fourteen routes closed by rules written first. Several of the closed effects were real before about 2021 and have faded since: the earnings premium (this cycle), the pre-decision drift (41), generic weak-close reversal as an option (32).
+- **Next test, named now (cycle 44): the option surface as an input.** The one input class on data already held that has not been used as a signal: the SPX option quotes themselves (1,148 days, six expiries, strikes within 5%). End-of-day readings known at the close, such as the steepness of put prices against call prices, the next-day implied move against its own recent range, and the gap between the first and second expiry, tested for SPX's next-day move with the same drift and shuffle guards. Four and a half years is short, so only a strong effect could show. Free; design first.

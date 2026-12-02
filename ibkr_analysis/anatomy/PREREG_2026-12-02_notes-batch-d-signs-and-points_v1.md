@@ -38,3 +38,19 @@ Each sign alone inside the context (present against absent): ten figures, to see
 ## What a result changes
 - **D1 or D2 VALID:** the combination is information the tree does not have. The ten signs go to Antigravity for audit and then into the next design as inputs, where the tree learns the points itself (his idea). That is a design change with its own plan and the owner's go.
 - **Neither:** the signs as coded do not make the turn more likely, alone or counted. The write-up says which definitions are most likely wrong and asks the owner about those only.
+
+## RESULT (2 Dec 2026, about 21:50 AEST by the train2 clock): D1 NOT SHOWN, D2 NOT SHOWN
+72,937 moments in the context (68.6% of all decisions, 1,474 days; reversal side down in 60.7%). Move toward the reversal over 60 minutes, cents.
+
+| Points | Moments (days) | 60 min | 30 min | 2019-2020 / 2022-Nov 2025 |
+|---|---|---|---|---|
+| 0-1 | 28,094 (1,469) | -2.2 | -1.1 | -0.6 / -3.0 |
+| 2-3 | 25,010 (1,459) | -2.3 | -1.4 | -4.4 / -1.1 |
+| 4-5 | 9,733 (1,406) | +0.4 | +1.4 | -3.6 / +2.5 |
+| 6+ | 1,087 (706) | -13.3 | -6.7 | -8.0 / -16.4 |
+
+- **D1 (4+ points against 0-1):** +1.2 cents (t 0.46), periods -3.5 / +3.7; the groups do not rise with the points, and the highest group is the worst. NOT SHOWN.
+- **D2 (big engulfing, then continuation, breaks the mid band, no claim back: all four):** 470 moments on 384 days, -15.9 against -1.9 for the rest: -14.0 cents (t -1.34), -17.9 / -12.0 by period; to the close -31.6 (t -1.8). NOT SHOWN, and it leans the OTHER way: once all four have happened, the next hour more often bounced than continued.
+- **Each sign alone (not judged):** solid candle through the mid band +5.5 (t 1.7); no claim back +2.9 (t 1.1); no more new extremes +2.1; breaks the mid band +1.2; first close back +0.5; candles accumulating -0.9; big engulfing -1.9; failed pushes -2.3; volume on the move -3.3 (t -1.1); sudden snap +5.1 on 146 moments (t 0.2). None reaches 2.
+- **Limits:** the context is wide (two thirds of all moments have at least one higher frame at 0.70), so it is closer to "any time" than to his "higher frames stretched"; the snap is too rare to judge (146 moments).
+- **Reading:** counted with equal points, his signs do not make the turn more likely, and his strongest combination comes after most of the move is done. This agrees with Layer 5 (22 Nov): his confirmation finds true turns 71-76% of the time against 55%, but enters 1.7 ranges from the extreme against 0.8.

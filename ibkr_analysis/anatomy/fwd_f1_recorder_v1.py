@@ -18,7 +18,8 @@ import fwd_v20_tracker_v1 as trk  # noqa: E402
 
 OUT = base.OUT; F1 = os.path.join(OUT, "f1"); NY = "America/New_York"; DATASET, SCHEMA = base.DATASET, base.SCHEMA
 FIRST_DAY, FORWARD_FROM = "2026-11-20", "2026-12-02"; FAIL_LIMIT = 5; MAX_PAID_PER_DAY = 8; REVIEW_AT = 10
-BOOKS = dict(SPY=dict(root="SPY", mult=1.0, step=1.0, width=6, comm=0.014), SPX=dict(root="SPXW", mult=10.04, step=5.0, width=12, comm=0.026))
+# widths widened 2 Dec 2026 (after cycle 33) so the strikes 1% and 2% in the money are requested too
+BOOKS = dict(SPY=dict(root="SPY", mult=1.0, step=1.0, width=18, comm=0.014), SPX=dict(root="SPXW", mult=10.04, step=5.0, width=34, comm=0.026))
 STOP = object()
 log = lambda *a: base.log("[f1]", *a)  # noqa: E731
 
@@ -39,7 +40,7 @@ def frame(df):
     return y.sort_values(["hm", "symbol"]).drop_duplicates(["hm", "symbol"])
 
 
-def atm(q, lo, hi):
+def atm(q, lo, hi, off=0.0):
     """[strike, call ask, stamp] by put-call parity at the first stamp in lo..hi that has a valid call and put at one strike, or None"""
     v = q[(q.ask > 0) & (q.bid >= 0) & (q.bid <= q.ask) & (q.hm >= lo) & (q.hm <= hi)]
     for hm in sorted(v.hm.unique()):
@@ -47,7 +48,12 @@ def atm(q, lo, hi):
         p = {s[13:21]: (b, a) for s, b, a in zip(g.symbol, g.bid, g.ask) if s[12] == "P"}
         both = sorted(set(c) & set(p), key=lambda k: abs(sum(c[k]) / 2 - sum(p[k]) / 2))
         if both:
-            return [int(both[0]) / 1000, float(c[both[0]][1]), hm]
+            k0 = both[0]
+            if off:                                                             # the call strike nearest to `off` below the forward (in the money); none within 0.3% = no trade in this form
+                F = int(k0) / 1000 + sum(c[k0]) / 2 - sum(p[k0]) / 2; k0 = min(c, key=lambda k: abs(int(k) / 1000 - F * (1 - off)))
+                if abs(int(k0) / 1000 - F * (1 - off)) > 0.003 * F:
+                    return None
+            return [int(k0) / 1000, float(c[k0][1]), hm]
     return None
 
 
@@ -137,7 +143,8 @@ def main():
                     capped = True; break
                 if q is None:
                     continue
-                e = dict(a1601=atm(q, f"{hd + 1}:01", f"{hd + 1}:03"), a1555=atm(q, f"{hd}:55", f"{hd}:57")); ST["entry"][key] = e; save_state()
+                e = dict(a1601=atm(q, f"{hd + 1}:01", f"{hd + 1}:03"), a1555=atm(q, f"{hd}:55", f"{hd}:57"),
+                         aitm1=atm(q, f"{hd + 1}:01", f"{hd + 1}:03", 0.01), aitm2=atm(q, f"{hd + 1}:01", f"{hd + 1}:03", 0.02)); ST["entry"][key] = e; save_state()
             row = dict(signal_day=D, trade_day=X, book=b, trigger=s["tg"], first_of_episode=s["first"], forward=bool(D >= FORWARD_FROM), spy_close=round(s["close"], 2))
             ks = sorted({v[0] for v in e.values() if v})
             if ks:
@@ -146,8 +153,8 @@ def main():
                     capped = True; break
                 if qx is None:
                     continue
-                for nm in ("1601", "1555"):
-                    v = e["a" + nm]
+                for nm in ("1601", "1555", "itm1", "itm2"):
+                    v = e.get("a" + nm)
                     if not v:
                         continue
                     g = qx[qx.symbol == sym(cfg["root"], X, "C", v[0])]; bid = float(g.bid.iloc[0]) if len(g) else float("nan"); bid = bid if math.isfinite(bid) and bid > 0 else 0.0

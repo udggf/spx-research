@@ -1,0 +1,915 @@
+{
+ "rows": 106272,
+ "days": 1476,
+ "first": 20181220,
+ "last": 20251119,
+ "1 R10 lost the midline, failed to recover": {
+  "share_of_moments_pct": 43.4,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 44049,
+    "base_n": 15402,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -0.66,
+    "base_c": -0.3,
+    "diff_c": -0.36,
+    "t": -0.21
+   },
+   "2019_2020": {
+    "n": 15449,
+    "base_n": 5065,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -1.81,
+    "base_c": -0.42,
+    "diff_c": -1.39,
+    "t": -0.41
+   },
+   "2022_Nov2025": {
+    "n": 28600,
+    "base_n": 10337,
+    "days": 970,
+    "base_days": 970,
+    "read_c": -0.04,
+    "base_c": -0.24,
+    "diff_c": 0.2,
+    "t": 0.1
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 40091,
+    "base_n": 13942,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": 1.0,
+    "base_c": -0.25,
+    "diff_c": 1.25,
+    "t": 0.52
+   },
+   "2019_2020": {
+    "n": 14063,
+    "base_n": 4590,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -0.85,
+    "base_c": 0.55,
+    "diff_c": -1.4,
+    "t": -0.31
+   },
+   "2022_Nov2025": {
+    "n": 26028,
+    "base_n": 9352,
+    "days": 970,
+    "base_days": 970,
+    "read_c": 2.0,
+    "base_c": -0.64,
+    "diff_c": 2.64,
+    "t": 0.93
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 46118,
+    "base_n": 16107,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": 0.37,
+    "base_c": -6.36,
+    "diff_c": 6.73,
+    "t": 1.58
+   },
+   "2019_2020": {
+    "n": 16154,
+    "base_n": 5297,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -4.42,
+    "base_c": -5.63,
+    "diff_c": 1.21,
+    "t": 0.15
+   },
+   "2022_Nov2025": {
+    "n": 29964,
+    "base_n": 10810,
+    "days": 970,
+    "base_days": 970,
+    "read_c": 2.95,
+    "base_c": -6.72,
+    "diff_c": 9.67,
+    "t": 1.91
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "2 R17/R29 broke the earlier extreme and held": {
+  "share_of_moments_pct": 3.65,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 3761,
+    "base_n": 6586,
+    "days": 1285,
+    "base_days": 1316,
+    "read_c": 4.76,
+    "base_c": 4.68,
+    "diff_c": 0.07,
+    "t": 0.02
+   },
+   "2019_2020": {
+    "n": 1225,
+    "base_n": 2087,
+    "days": 433,
+    "base_days": 435,
+    "read_c": -1.67,
+    "base_c": -1.04,
+    "diff_c": -0.63,
+    "t": -0.07
+   },
+   "2022_Nov2025": {
+    "n": 2536,
+    "base_n": 4499,
+    "days": 852,
+    "base_days": 881,
+    "read_c": 7.86,
+    "base_c": 7.34,
+    "diff_c": 0.52,
+    "t": 0.12
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 3450,
+    "base_n": 6119,
+    "days": 1244,
+    "base_days": 1293,
+    "read_c": 7.5,
+    "base_c": 4.63,
+    "diff_c": 2.87,
+    "t": 0.46
+   },
+   "2019_2020": {
+    "n": 1109,
+    "base_n": 1926,
+    "days": 419,
+    "base_days": 426,
+    "read_c": -4.43,
+    "base_c": -11.07,
+    "diff_c": 6.64,
+    "t": 0.53
+   },
+   "2022_Nov2025": {
+    "n": 2341,
+    "base_n": 4193,
+    "days": 825,
+    "base_days": 867,
+    "read_c": 13.14,
+    "base_c": 11.84,
+    "diff_c": 1.3,
+    "t": 0.19
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 3877,
+    "base_n": 6799,
+    "days": 1294,
+    "base_days": 1323,
+    "read_c": 3.11,
+    "base_c": 12.54,
+    "diff_c": -9.43,
+    "t": -0.91
+   },
+   "2019_2020": {
+    "n": 1277,
+    "base_n": 2165,
+    "days": 435,
+    "base_days": 441,
+    "read_c": -30.75,
+    "base_c": 2.0,
+    "diff_c": -32.75,
+    "t": -1.61
+   },
+   "2022_Nov2025": {
+    "n": 2600,
+    "base_n": 4634,
+    "days": 859,
+    "base_days": 882,
+    "read_c": 19.73,
+    "base_c": 17.46,
+    "diff_c": 2.27,
+    "t": 0.2
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "3 R18 two or more rejections (vs one)": {
+  "share_of_moments_pct": 24.49,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 24982,
+    "base_n": 26828,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -0.22,
+    "base_c": 1.18,
+    "diff_c": -1.4,
+    "t": -0.85
+   },
+   "2019_2020": {
+    "n": 8582,
+    "base_n": 9393,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -3.23,
+    "base_c": 1.37,
+    "diff_c": -4.6,
+    "t": -1.47
+   },
+   "2022_Nov2025": {
+    "n": 16400,
+    "base_n": 17435,
+    "days": 970,
+    "base_days": 970,
+    "read_c": 1.35,
+    "base_c": 1.08,
+    "diff_c": 0.27,
+    "t": 0.14
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 22798,
+    "base_n": 24389,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -0.92,
+    "base_c": 0.06,
+    "diff_c": -0.99,
+    "t": -0.43
+   },
+   "2019_2020": {
+    "n": 7837,
+    "base_n": 8522,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -2.03,
+    "base_c": -0.63,
+    "diff_c": -1.4,
+    "t": -0.3
+   },
+   "2022_Nov2025": {
+    "n": 14961,
+    "base_n": 15867,
+    "days": 970,
+    "base_days": 970,
+    "read_c": -0.34,
+    "base_c": 0.44,
+    "diff_c": -0.78,
+    "t": -0.31
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 26030,
+    "base_n": 28110,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -2.62,
+    "base_c": -3.11,
+    "diff_c": 0.49,
+    "t": 0.12
+   },
+   "2019_2020": {
+    "n": 8946,
+    "base_n": 9842,
+    "days": 506,
+    "base_days": 506,
+    "read_c": 0.84,
+    "base_c": -4.28,
+    "diff_c": 5.12,
+    "t": 0.65
+   },
+   "2022_Nov2025": {
+    "n": 17084,
+    "base_n": 18268,
+    "days": 970,
+    "base_days": 970,
+    "read_c": -4.43,
+    "base_c": -2.48,
+    "diff_c": -1.95,
+    "t": -0.44
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "4 R30 failed breakdown / breakout": {
+  "share_of_moments_pct": 21.03,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 21373,
+    "base_n": 30647,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -2.17,
+    "base_c": -1.68,
+    "diff_c": -0.49,
+    "t": -0.29
+   },
+   "2019_2020": {
+    "n": 7173,
+    "base_n": 10425,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -2.78,
+    "base_c": 3.6,
+    "diff_c": -6.38,
+    "t": -2.06
+   },
+   "2022_Nov2025": {
+    "n": 14200,
+    "base_n": 20222,
+    "days": 970,
+    "base_days": 970,
+    "read_c": -1.86,
+    "base_c": -4.41,
+    "diff_c": 2.55,
+    "t": 1.3
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 19392,
+    "base_n": 27872,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -1.27,
+    "base_c": -3.94,
+    "diff_c": 2.67,
+    "t": 1.05
+   },
+   "2019_2020": {
+    "n": 6486,
+    "base_n": 9446,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -3.59,
+    "base_c": 4.95,
+    "diff_c": -8.55,
+    "t": -1.86
+   },
+   "2022_Nov2025": {
+    "n": 12906,
+    "base_n": 18426,
+    "days": 970,
+    "base_days": 970,
+    "read_c": -0.1,
+    "base_c": -8.5,
+    "diff_c": 8.4,
+    "t": 2.78
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 22353,
+    "base_n": 32051,
+    "days": 1476,
+    "base_days": 1476,
+    "read_c": -2.39,
+    "base_c": -7.44,
+    "diff_c": 5.05,
+    "t": 1.19
+   },
+   "2019_2020": {
+    "n": 7526,
+    "base_n": 10966,
+    "days": 506,
+    "base_days": 506,
+    "read_c": -0.01,
+    "base_c": 2.56,
+    "diff_c": -2.57,
+    "t": -0.33
+   },
+   "2022_Nov2025": {
+    "n": 14827,
+    "base_n": 21085,
+    "days": 970,
+    "base_days": 970,
+    "read_c": -3.6,
+    "base_c": -12.65,
+    "diff_c": 9.05,
+    "t": 1.81
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "5 R22 short stretch with the daily on the far side": {
+  "share_of_moments_pct": 2.54,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 2548,
+    "base_n": 4967,
+    "days": 923,
+    "base_days": 1330,
+    "read_c": 7.95,
+    "base_c": 3.27,
+    "diff_c": 4.68,
+    "t": 0.72
+   },
+   "2019_2020": {
+    "n": 979,
+    "base_n": 1666,
+    "days": 342,
+    "base_days": 458,
+    "read_c": 1.1,
+    "base_c": -11.91,
+    "diff_c": 13.02,
+    "t": 1.28
+   },
+   "2022_Nov2025": {
+    "n": 1569,
+    "base_n": 3301,
+    "days": 581,
+    "base_days": 872,
+    "read_c": 12.22,
+    "base_c": 10.94,
+    "diff_c": 1.28,
+    "t": 0.15
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 2283,
+    "base_n": 4401,
+    "days": 881,
+    "base_days": 1290,
+    "read_c": 12.3,
+    "base_c": 1.17,
+    "diff_c": 11.13,
+    "t": 1.15
+   },
+   "2019_2020": {
+    "n": 854,
+    "base_n": 1474,
+    "days": 323,
+    "base_days": 446,
+    "read_c": -7.7,
+    "base_c": -20.41,
+    "diff_c": 12.72,
+    "t": 0.83
+   },
+   "2022_Nov2025": {
+    "n": 1429,
+    "base_n": 2927,
+    "days": 558,
+    "base_days": 844,
+    "read_c": 24.25,
+    "base_c": 12.05,
+    "diff_c": 12.21,
+    "t": 0.98
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 2697,
+    "base_n": 5224,
+    "days": 950,
+    "base_days": 1344,
+    "read_c": 25.95,
+    "base_c": 1.45,
+    "diff_c": 24.5,
+    "t": 1.17
+   },
+   "2019_2020": {
+    "n": 1046,
+    "base_n": 1764,
+    "days": 352,
+    "base_days": 464,
+    "read_c": 33.66,
+    "base_c": -31.3,
+    "diff_c": 64.97,
+    "t": 1.77
+   },
+   "2022_Nov2025": {
+    "n": 1651,
+    "base_n": 3460,
+    "days": 598,
+    "base_days": 880,
+    "read_c": 21.07,
+    "base_c": 18.15,
+    "diff_c": 2.92,
+    "t": 0.11
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "6 R27 hold at a daily average (vs placebo level)": {
+  "share_of_moments_pct": 3.32,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 3421,
+    "base_n": 5505,
+    "days": 250,
+    "base_days": 377,
+    "read_c": -4.36,
+    "base_c": -4.12,
+    "diff_c": -0.24,
+    "t": -0.03
+   },
+   "2019_2020": {
+    "n": 946,
+    "base_n": 1698,
+    "days": 71,
+    "base_days": 110,
+    "read_c": 0.57,
+    "base_c": 0.63,
+    "diff_c": -0.05,
+    "t": -0.0
+   },
+   "2022_Nov2025": {
+    "n": 2475,
+    "base_n": 3807,
+    "days": 179,
+    "base_days": 267,
+    "read_c": -6.25,
+    "base_c": -6.24,
+    "diff_c": -0.01,
+    "t": -0.0
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 3250,
+    "base_n": 5158,
+    "days": 238,
+    "base_days": 366,
+    "read_c": -7.04,
+    "base_c": -8.78,
+    "diff_c": 1.74,
+    "t": 0.12
+   },
+   "2019_2020": {
+    "n": 896,
+    "base_n": 1620,
+    "days": 66,
+    "base_days": 109,
+    "read_c": 9.24,
+    "base_c": -4.8,
+    "diff_c": 14.04,
+    "t": 0.45
+   },
+   "2022_Nov2025": {
+    "n": 2354,
+    "base_n": 3538,
+    "days": 172,
+    "base_days": 257,
+    "read_c": -13.24,
+    "base_c": -10.6,
+    "diff_c": -2.64,
+    "t": -0.17
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 3528,
+    "base_n": 5648,
+    "days": 256,
+    "base_days": 382,
+    "read_c": -21.12,
+    "base_c": -15.39,
+    "diff_c": -5.73,
+    "t": -0.15
+   },
+   "2019_2020": {
+    "n": 982,
+    "base_n": 1723,
+    "days": 74,
+    "base_days": 111,
+    "read_c": 43.15,
+    "base_c": -34.04,
+    "diff_c": 77.19,
+    "t": 0.96
+   },
+   "2022_Nov2025": {
+    "n": 2546,
+    "base_n": 3925,
+    "days": 182,
+    "base_days": 271,
+    "read_c": -45.91,
+    "base_c": -7.2,
+    "diff_c": -38.7,
+    "t": -0.89
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "7 R28 move after a huge-volume hour (vs not huge)": {
+  "share_of_moments_pct": 10.4,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 10473,
+    "base_n": 52998,
+    "days": 587,
+    "base_days": 1412,
+    "read_c": 6.45,
+    "base_c": 2.57,
+    "diff_c": 3.88,
+    "t": 0.84
+   },
+   "2019_2020": {
+    "n": 4491,
+    "base_n": 17313,
+    "days": 219,
+    "base_days": 476,
+    "read_c": 5.82,
+    "base_c": -1.25,
+    "diff_c": 7.07,
+    "t": 0.99
+   },
+   "2022_Nov2025": {
+    "n": 5982,
+    "base_n": 35685,
+    "days": 368,
+    "base_days": 936,
+    "read_c": 6.92,
+    "base_c": 4.42,
+    "diff_c": 2.5,
+    "t": 0.41
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 9464,
+    "base_n": 48975,
+    "days": 505,
+    "base_days": 1399,
+    "read_c": 7.17,
+    "base_c": 4.61,
+    "diff_c": 2.56,
+    "t": 0.27
+   },
+   "2019_2020": {
+    "n": 4093,
+    "base_n": 15913,
+    "days": 198,
+    "base_days": 471,
+    "read_c": 10.61,
+    "base_c": -3.36,
+    "diff_c": 13.97,
+    "t": 1.04
+   },
+   "2022_Nov2025": {
+    "n": 5371,
+    "base_n": 33062,
+    "days": 307,
+    "base_days": 928,
+    "read_c": 4.54,
+    "base_c": 8.44,
+    "diff_c": -3.9,
+    "t": -0.29
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 11056,
+    "base_n": 55459,
+    "days": 589,
+    "base_days": 1413,
+    "read_c": 34.18,
+    "base_c": 1.18,
+    "diff_c": 32.99,
+    "t": 1.58
+   },
+   "2019_2020": {
+    "n": 4709,
+    "base_n": 18201,
+    "days": 219,
+    "base_days": 477,
+    "read_c": 38.77,
+    "base_c": -13.27,
+    "diff_c": 52.04,
+    "t": 1.82
+   },
+   "2022_Nov2025": {
+    "n": 6347,
+    "base_n": 37258,
+    "days": 370,
+    "base_days": 936,
+    "read_c": 30.76,
+    "base_c": 8.25,
+    "diff_c": 22.52,
+    "t": 0.76
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "8 R31 three daily candles off the band": {
+  "share_of_moments_pct": 6.64,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 6762,
+    "base_n": 56994,
+    "days": 98,
+    "base_days": 826,
+    "read_c": -5.25,
+    "base_c": 1.58,
+    "diff_c": -6.83,
+    "t": -1.24
+   },
+   "2019_2020": {
+    "n": 2208,
+    "base_n": 21183,
+    "days": 32,
+    "base_days": 307,
+    "read_c": 0.4,
+    "base_c": 4.32,
+    "diff_c": -3.92,
+    "t": -0.36
+   },
+   "2022_Nov2025": {
+    "n": 4554,
+    "base_n": 35811,
+    "days": 66,
+    "base_days": 519,
+    "read_c": -7.99,
+    "base_c": -0.04,
+    "diff_c": -7.94,
+    "t": -1.27
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 6174,
+    "base_n": 52038,
+    "days": 98,
+    "base_days": 826,
+    "read_c": -8.88,
+    "base_c": 2.07,
+    "diff_c": -10.95,
+    "t": -0.97
+   },
+   "2019_2020": {
+    "n": 2016,
+    "base_n": 19341,
+    "days": 32,
+    "base_days": 307,
+    "read_c": -3.29,
+    "base_c": 5.33,
+    "diff_c": -8.62,
+    "t": -0.36
+   },
+   "2022_Nov2025": {
+    "n": 4158,
+    "base_n": 32697,
+    "days": 66,
+    "base_days": 519,
+    "read_c": -11.59,
+    "base_c": 0.14,
+    "diff_c": -11.74,
+    "t": -0.97
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 7056,
+    "base_n": 59472,
+    "days": 98,
+    "base_days": 826,
+    "read_c": -46.44,
+    "base_c": 16.74,
+    "diff_c": -63.18,
+    "t": -1.6
+   },
+   "2019_2020": {
+    "n": 2304,
+    "base_n": 22104,
+    "days": 32,
+    "base_days": 307,
+    "read_c": -80.2,
+    "base_c": 23.95,
+    "diff_c": -104.15,
+    "t": -1.2
+   },
+   "2022_Nov2025": {
+    "n": 4752,
+    "base_n": 37368,
+    "days": 66,
+    "base_days": 519,
+    "read_c": -30.07,
+    "base_c": 12.47,
+    "diff_c": -42.54,
+    "t": -1.04
+   }
+  },
+  "reading": "NOT SHOWN"
+ },
+ "9 R16 hold at yesterday's long-tail extreme": {
+  "share_of_moments_pct": 2.67,
+  "expect": 1,
+  "30m": {
+   "all": {
+    "n": 2764,
+    "base_n": 7539,
+    "days": 189,
+    "base_days": 504,
+    "read_c": -6.33,
+    "base_c": -3.03,
+    "diff_c": -3.31,
+    "t": -0.42
+   },
+   "2019_2020": {
+    "n": 899,
+    "base_n": 2374,
+    "days": 63,
+    "base_days": 144,
+    "read_c": -5.92,
+    "base_c": 1.98,
+    "diff_c": -7.89,
+    "t": -0.54
+   },
+   "2022_Nov2025": {
+    "n": 1865,
+    "base_n": 5165,
+    "days": 126,
+    "base_days": 360,
+    "read_c": -6.53,
+    "base_c": -5.32,
+    "diff_c": -1.21,
+    "t": -0.13
+   }
+  },
+  "60m": {
+   "all": {
+    "n": 2594,
+    "base_n": 7193,
+    "days": 179,
+    "base_days": 491,
+    "read_c": -14.09,
+    "base_c": -8.45,
+    "diff_c": -5.64,
+    "t": -0.36
+   },
+   "2019_2020": {
+    "n": 840,
+    "base_n": 2262,
+    "days": 60,
+    "base_days": 140,
+    "read_c": -33.52,
+    "base_c": 0.67,
+    "diff_c": -34.19,
+    "t": -1.4
+   },
+   "2022_Nov2025": {
+    "n": 1754,
+    "base_n": 4931,
+    "days": 119,
+    "base_days": 351,
+    "read_c": -4.78,
+    "base_c": -12.63,
+    "diff_c": 7.85,
+    "t": 0.4
+   }
+  },
+  "to_close": {
+   "all": {
+    "n": 2838,
+    "base_n": 7702,
+    "days": 194,
+    "base_days": 510,
+    "read_c": -92.19,
+    "base_c": 9.32,
+    "diff_c": -101.51,
+    "t": -1.9
+   },
+   "2019_2020": {
+    "n": 924,
+    "base_n": 2433,
+    "days": 64,
+    "base_days": 146,
+    "read_c": -129.86,
+    "base_c": 44.86,
+    "diff_c": -174.72,
+    "t": -2.09
+   },
+   "2022_Nov2025": {
+    "n": 1914,
+    "base_n": 5269,
+    "days": 130,
+    "base_days": 364,
+    "read_c": -74.01,
+    "base_c": -7.09,
+    "diff_c": -66.92,
+    "t": -0.99
+   }
+  },
+  "reading": "NOT SHOWN"
+ }
+}

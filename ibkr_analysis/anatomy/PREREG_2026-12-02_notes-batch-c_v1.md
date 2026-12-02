@@ -47,3 +47,24 @@
 
 ## What a result changes
 As Batch B: a pass goes to Antigravity for audit and then to the list of reads to encode; a failure is not dressed up; a new wording from the owner is a new check with its own plan.
+
+## RESULT (2 Dec 2026, about 21:50 AEST): no check passes; all nine NOT SHOWN
+106,272 decisions on 1,476 days. Difference against the matched base at 60 minutes, cents.
+
+| # | Check | Read moments (days) | Read | Base | Diff (t) | 2019-2020 / 2022-Nov 2025 | 30 min diff (t) | To close diff (t) | Reading |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | R10 lost the midline, failed to recover | 40,091 (1,476) | +1.0 | -0.3 | +1.3 (0.52) | -1.4 / +2.6 | -0.4 (-0.21) | +6.7 (1.58) | NOT SHOWN |
+| 2 | R17 / R29 broke the earlier extreme and held, against failed | 3,450 (1,244) | +7.5 | +4.6 | +2.9 (0.46) | +6.6 / +1.3 | +0.1 (0.02) | -9.4 (-0.91) | NOT SHOWN |
+| 3 | R18 two or more rejections, against one | 22,798 (1,476) | -0.9 | +0.1 | -1.0 (-0.43) | -1.4 / -0.8 | -1.4 (-0.85) | +0.5 (0.12) | NOT SHOWN |
+| 4 | R30 failed breakdown / breakout | 19,392 (1,476) | -1.3 | -3.9 | +2.7 (1.05) | -8.6 / +8.4 | -0.5 (-0.29) | +5.1 (1.19) | NOT SHOWN |
+| 5 | R22 short frames stretched your way, daily on the far side | 2,283 (881) | +12.3 | +1.2 | +11.1 (1.15) | +12.7 / +12.2 | +4.7 (0.72) | +24.5 (1.17) | NOT SHOWN (same sign and size in both periods, under the bar) |
+| 6 | R27 hold at a daily average, against a placebo level | 3,250 (238) | -7.0 | -8.8 | +1.7 (0.12) | +14.0 / -2.6 | -0.2 (-0.03) | -5.7 (-0.15) | NOT SHOWN |
+| 7 | R28 move after a huge-volume hour, against not huge | 9,464 (505) | +7.2 | +4.6 | +2.6 (0.27) | +14.0 / -3.9 | +3.9 (0.84) | +33.0 (1.58) | NOT SHOWN |
+| 8 | R31 three daily candles off the band | 6,174 (98) | -8.9 | +2.1 | -11.0 (-0.97) | -8.6 / -11.7 | -6.8 (-1.24) | -63.2 (-1.60) | NOT SHOWN (leans the other way) |
+| 9 | R16 hold at the long-tail extreme of yesterday, against a short tail | 2,594 (179) | -14.1 | -8.5 | -5.6 (-0.36) | -34.2 / +7.9 | -3.3 (-0.42) | -101.5 (-1.90) | NOT SHOWN (to the close it leans the other way) |
+
+**Reading.**
+- **Nothing passes.** The nearest is R22 (+11 cents, the same in both periods, t 1.15): too weak to count, and it is a hold rule, not an entry.
+- **Two codings are too loose to be the event he means, and that is a fault of the coding, stated plainly:** check 1 fires on 43% of all moments and check 3 on 24%. A thing that is true almost half the time is not a signal. His R10 and R18 are rarer events seen in a context (after a call is already on, at a level he has named). The level-based checks (2, 4, 6, 9) and the daily ones (7, 8) are selective and still show nothing.
+- **Count so far:** 29 checks of his reads taken one at a time (Batch A 10, Batch B 10, Batch C 9): 1 pass (the hourly candle turning up, weakened in Batch B), 1 opposite (the reversal read as coded). That is what chance alone gives. Taken one at a time, as conditions on the chart, his reads do not predict the next 30 to 60 minutes of SPY.
+- **What this does not say:** that his method is empty. Step zero found that his rules TOGETHER pick better moments than random minutes on the same side (about 5 cents) and his exits beat a simple stop. The evidence is in the combination and the timing, not in any one read; and the size found there is below the cost of trading it.

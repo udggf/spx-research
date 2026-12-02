@@ -2295,3 +2295,22 @@ Plan `PREREG_2026-12-02_ag-a17-forward-recorder-tree_v1.md` and scripts committe
 ## F1 forward recorder: morning exits added (13:19 AEST, 2 Dec 2026, Claude)
 - By cycle 38's rule, `fwd_f1_recorder_v1.py` now also records the bid at 09:36, 10:30 and 12:00 on the next session for the at-the-money and the two in-the-money calls (one more small request a book and signal). The non-counting 20 Nov test row was recorded again with the new columns. Cycle 39 free cost step: 84 requests, **US$0.001990**; the pull waits for the owner's yes.
 - **Databento exact quote (13:45 AEST, `ag_a17_databento_full_quote_v1.py`, friend2 account, metadata only, nothing spent):** OPRA.PILLAR `cbbo-1m`, SPY 0DTE + 1DTE calls and puts, 21 strikes around the 09:36 price, 09:30-16:00 New York, every trading day 3 Jan 2022 to 30 Oct 2025: **US$4.3579 for 961 days** (0 days failed to quote; largest day US$0.0050). File on train2 `~/mm/ag_work/a17_fwd/databento_full_quote.json`. The pull waits for the owner's yes to this amount; it would open a new line with its own plan.
+
+## Cycle 39 RESULT (13:31 AEST, 2 Dec 2026, Claude): the morning exit does NOT hold out of period. CONTRADICTS
+- `cycle39_morning_exit_older_v1.py` at git `dd322dd` (design and rule before any quote). Owner said "Yes" to the exact figure; pull: 84 requests, **US$0.001990**, 0 failed, second friend's key. Output `cycle39_results_v1.json`, `cycle39_sessions_v1.csv` on train2.
+
+| SPY call bought at 16:01 on the signal day, 2016 - April 2022, sold the next session at | 43 next-day-expiry trades: mean, t, median, strength | All 84 trades: mean, t, median, strength |
+|---|---|---|
+| 09:36 | -1.0%, t -0.09, -12%, -0.01 | +4.1%, t 0.65, +8%, 0.07 |
+| 10:30 | **-5.4%, t -0.43, -28%, -0.07** | +5.2%, t 0.69, -7%, 0.08 |
+| 12:00 | +20.8%, t 1.24, -9%, 0.19 | +19.7%, t 2.04, +12%, 0.22 |
+| 15:55 (cycle 30) | +19.4%, t 0.93, -40%, 0.14 | +24.1%, t 1.99, -6%, 0.22 |
+
+- **Verdict by the written rule: CONTRADICTS.** On the 43 next-day trades the 10:30 exit loses 5.4% a trade where the 15:55 exit made 19.4%; its strength is below the 15:55 exit's, and negative.
+- **Against what was written first:** I expected SUPPORTS at about 60%. It contradicts. Cycle 38's 10:30 result was the best of six alternatives on days already seen, and it did not survive trades it had not seen.
+- **What this changes:** the scoreboard figure of about 1.9 from cycle 38 is withdrawn. The lead is back to about 0.9 to 1.3 in its best forms. In 2016-2022 the gain after a dip-buy signal came later in the next session, not in the gap and first hour.
+- **What is left of the exit question, as information only:** the 12:00 exit is at least as strong as the 15:55 exit in both periods (2022-2026: 0.29 against 0.25; 2016-2022: 0.19 against 0.14 on the 43 trades, 0.22 against 0.22 on the 84) with a better median trade in each. That was seen after the fact in both, so it is not promoted; the forward record now holds all four exit times and will show it.
+- **Forward record:** unchanged. It keeps recording 09:36, 10:30, 12:00 and 15:55; the headline stays the 15:55 exit.
+- **Closed by the written rule:** the exit time as a way to raise the edge.
+- **Where the search stands after cycles 30-39:** one lead (the overnight call after a dip-buy signal), positive in both periods at the 15:55 exit (+19% and +43%, pooled t 2.2), on forward paper with four strikes and four exit times. Closed, each by a rule written first: minute indicators, daily indicators, generic weak closes as options, the strike, other instruments, the vehicle, the expiry, non-price inputs, the exit time.
+- **Next test, named now (cycle 40): the account test.** What does the lead as it stands do to a $5,000 account? Both periods' real trade lists (2016 - Nov 2026, about 105 next-day trades plus the wider forms), whole SPY contracts, sizes of 5%, 10% and 20% of the account a signal: growth a year, worst drop, worst year. It measures the distance to the goal in dollars and says how much a second lead would have to add. Free, on results already held; design first.

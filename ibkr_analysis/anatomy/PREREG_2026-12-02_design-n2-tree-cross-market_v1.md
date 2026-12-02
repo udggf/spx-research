@@ -20,3 +20,21 @@ N1 (the tree on real cents, the exit shortcut removed) failed its gate: the tree
 - **G most likely fails (about one chance in seven of a pass).** The cross-market columns did not survive the newest months in A15, and N1 shows that with honest scoring the trees find little to predict. If it passes it will be on few trades.
 - **Goal case:** a pass alone could not reach the goal; it would earn the one read of the remaining reserved year.
 - Cost: about 20 minutes of train2 CPU.
+
+## RESULT (3 Dec 2026, 00:01 AEST by the server clock): null run PASS, gate G NO PASS. No final models; no reserved year read
+`N1_XMKT=1 n1_fit_train2_v1.py null / gate`; logs and numbers on train2 `~/mm/ag_work/n2_out/`.
+- **Null run:** with the 9-cent bar 47 trades, +32.8 cents, t 1.78 (inside two standard errors); without it 94 trades, +2.0 cents, t 0.16. PASS. (A reminder of the noise: shuffled outcomes gave +33 cents on 47 trades.)
+- **Gate, SPY trades, real cents:**
+
+| Test year | Trades | Mean a trade | t |
+|---|---|---|---|
+| 2022 | 24 | +29.5 cents | 1.08 |
+| 2023 | 2 | +53.5 | 0.73 |
+| 2024 | 21 | +38.8 | 1.01 |
+| 2025 to 19 Nov | 115 | -64.0 | -1.47 |
+| All four | **162** | **-35.4 cents** | -1.08 |
+
+- **Gate G: NO PASS** (30 trades in each year: no, 2023 has 2; mean above the 9-cent cost: no; 3 of 4 years positive: yes; t at least 1.5: no).
+- **Against N1 (no cross-market inputs: 13 trades, -103 cents):** the cross-market inputs make the tree trade twelve times as often and three of the four years are positive, but the one year with many trades (2025, 115 of the 162) loses 64 cents a trade and decides the total. This is the same shape cycle A15 showed with a network: the cross-market columns helped in the earlier years and hurt in the newest.
+- Leaf audit: every fit needed one raise of the row minimum (to 2,250) to reach 30 days a leaf.
+- By the plan: no final models, no forward book, and the 5-minute tree gets no further variant. The one-minute version (N3, same inputs) is the only run left, on the owner's instruction.

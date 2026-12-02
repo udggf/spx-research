@@ -73,3 +73,4 @@ ibkr_analysis/anatomy/owner_real_trades_decompose_*.out
 # NotebookLM pack (rebuilt by build_notebooklm_pack_v1.py; holds summary figures of the owner's results: never commit)
 ibkr_analysis/anatomy/NOTEBOOKLM_PACK/
 ibkr_analysis/anatomy/NOTEBOOKLM_PACK.zip
+ibkr_analysis/anatomy/NOTEBOOKLM_PACK_TXT/

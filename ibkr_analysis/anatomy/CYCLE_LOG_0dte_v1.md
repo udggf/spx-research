@@ -2152,3 +2152,20 @@ Plan `PREREG_2026-12-02_ag-a16-pool-seeds-tree-freeze_v1.md` and five scripts co
 - **Expected, written first:** no basket better than SPY (about 70%): a paired difference between -0.05 and +0.10 of a daily swing, t under 2. Higher-swing names bounce more in % and about the same in swings.
 - **Reading rule:** VEHICLE for a basket if its paired difference against SPY is above 0 with t >= 2.5 (days as units), above 0 in 2016-2021 and 2022-2026, and above 0 without its 2 best days. A single name counts only as information, and only at t >= 3.5 (14 comparisons). A VEHICLE verdict leads to a priced test on real option quotes for that basket, which is a paid pull and the owner's decision on an exact figure. Otherwise SPY stays the vehicle.
 - **Not independently reviewed:** a short measurement script on the data and signal code that cycle 34's review covered. A pass would be reviewed before any paid step.
+
+## Cycle 35 RESULT (12:27 AEST, 2 Dec 2026, Claude): no vehicle is better than SPY on SPY's signal days
+- `cycle35_vehicle_on_spy_days_v1.py` at git `ddd7c17` (design before the run; not independently reviewed, as stated). 307 SPY signal days, 2006 - 25 Nov 2026. Output `cycle35_results_v1.json`.
+- **SPY on its own signal days:** +0.39% next day, which is +0.28 of its typical daily swing (t 2.95).
+
+| Basket on the same days | Its move in own daily swings | Paired difference against SPY | t | Without 2 best days |
+|---|---|---|---|---|
+| Dipped equity names, all | +0.23 | -0.04 | -1.2 | -0.06 |
+| Dipped funds | +0.24 | -0.03 | -1.2 | -0.05 |
+| Dipped stocks | +0.33 | -0.08 | -1.2 | -0.11 |
+| All 14 equity names | +0.20 | -0.08 | -2.0 | -0.10 |
+| 3 most oversold names | +0.22 | -0.06 | -1.7 | -0.08 |
+
+- **Verdict by the written rule: no basket is a better vehicle.** Every paired difference is negative, in every period for most baskets. Single names (information): none better; NVDA +0.07 (t 0.9), META -0.01, SMH 0.00, IWM -0.01, QQQ -0.03; clearly worse AAPL -0.19, AMZN -0.18, MSFT -0.15, TSLA -0.25, XLE -0.15 (t -2.2 to -2.5).
+- **Against what was written first:** as expected (no basket better, differences between -0.05 and +0.10 expected; found -0.03 to -0.08).
+- **What it says:** the bigger % bounce of the other names on those days is just their bigger swing. Measured in what an option costs, SPY is the best vehicle of the 15, so no paid quote pull for other names is proposed.
+- **Control note:** on days when SPY has no signal, the dipped names beat SPY by +0.07 of a swing (t 2.6). That is cycle 34's "new days" lead again: real, and too small for an option.

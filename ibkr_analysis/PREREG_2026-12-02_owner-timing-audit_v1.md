@@ -30,3 +30,22 @@ Every attempt to copy the owner's trading assumes some part of it is worth copyi
 
 ## 6. Expected, written first
 Entry timing: not shown. Exit timing: positive against the fixed exits, perhaps shown. Side: not shown. Quote-priced base: below zero. GATE: STOP, about 4 in 5.
+
+## RESULT (19:46 AEST, 2 Dec 2026, one local run; `owner_timing_audit_v1.out`, not in git): GATE = STOP. Every part is a little better than the alternative, none is shown, and the whole is about zero
+- **Priced:** 494 of 546 SPXW long round trips on 87 days, 3 Apr 2025 to 18 Nov 2025 (47 contracts outside the quote band, 5 with no quote at his minutes). **Validity is good:** for trips held 2 minutes or more the quote-priced result ranks his real result at 0.91 and has the same sign on 87%.
+- **All priced round trips, % of the entry premium a trade (day-clustered t):**
+  | Measure | Mean | t |
+  |---|---|---|
+  | His real result from his own fills, before commission | +0.65% | 0.59 |
+  | The same trades priced on end-of-minute quotes | -0.07% | -0.06 |
+  | Entry timing lift (against 5 to 15 minutes earlier or later) | +1.34% | 1.43 |
+  | Exit timing lift against a 5-minute exit | +1.77% | 1.89 |
+  | Exit timing lift against a 15-minute exit (the reference) | +1.29% | 0.91 |
+  | Exit timing lift against a 30-minute exit | +3.38% | 1.46 |
+  | Exit timing lift against holding to 15:55 | -3.81% | -0.31 |
+  | Side lift (against the opposite side) | +4.19% | 1.96 |
+- **By the rule:** entry timing NOT SHOWN, exit timing NOT SHOWN, side NOT SHOWN (1.96 against a bar of 2.0), quote-priced net result not above zero. **GATE: STOP.**
+- **Plain reading:** his entries, his exits and his side are each 1% to 4% of premium better than the alternative, which is about the size of what a round trip costs (the fill-cost study put the full spread at 1.8% of premium). What is left is zero: +0.65% a trade on his own fills before commission, on 494 trades. A perfect copy of these trades would earn about nothing, and no copy is perfect.
+- **Not what the research document assumed:** it took "timing has value, side does not" as given. Here the side has the largest lift (+4.2%) and the timing lifts are smaller. None is firm.
+- **Groups:** calm trades (204) are not better than emotional ones (290) on the base (-0.68% against +0.36%). Trades held 5 minutes or more show his exit beating a 5-minute exit (+4.67%, t 2.32), one of 25 group readings, so not a finding.
+- **Consequence:** no further work on copying his trades from this record: neither the screener of the first document nor the recipe of the second is built.

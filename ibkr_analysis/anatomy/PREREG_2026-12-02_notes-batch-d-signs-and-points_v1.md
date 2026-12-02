@@ -1,7 +1,7 @@
 # PREREG NB-D: the owner's reversal signs counted as points. Is the combination the signal?
 
-**Status:** plan, committed before the run. Claude, 3 Dec 2026, about 00:15 AEST (train2 clock). Identification check. No model is fitted: every sign counts one point. No book touched. Both reserved years excluded (`holdout_2021`), no 2021 price even as lookback.
-**Why:** Batches A, B and C tested his reads one at a time (29 checks, chance level). Asked what makes him enter a reversal, the owner answered (3 Dec):
+**Status:** plan, committed before the run. Claude, 2 Dec 2026, 21:37 AEST (read from the train2 clock). Identification check. No model is fitted: every sign counts one point. No book touched. Both reserved years excluded (`holdout_2021`), no 2021 price even as lookback.
+**Why:** Batches A, B and C tested his reads one at a time (29 checks, chance level). Asked what makes him enter a reversal, the owner answered (2 Dec):
 - "those could all be signs but I have seen a confirmation usually be a combination of those";
 - "worse ones are bearish engulfing candles that are really big, first one, then continuation of 2 or 3 more candles ... especially if it breaks the mid band within 5 candles, strong bearish, and if no claim back, very bad";
 - "if there was significant volume ... people are swapping hands and usually may mean reverse";

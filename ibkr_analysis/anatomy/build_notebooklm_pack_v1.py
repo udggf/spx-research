@@ -62,6 +62,7 @@ def js(f):
 if os.path.isdir(OUT): shutil.rmtree(OUT, ignore_errors=True); time.sleep(1)      # Windows can hold the folder for a moment (or while a shell sits in it)
 os.makedirs(OUT, exist_ok=True)
 for old in glob.glob(os.path.join(OUT, "*")): os.remove(old)
+used.update(os.path.abspath(f) for f in glob.glob(os.path.join(AN, "HANDOVER_NOTEBOOKLM_*.md")))      # the guide goes in once, as its own file
 log = os.path.join(AN, "CYCLE_LOG_0dte_v1.md"); merge("01_CYCLE_LOG", "Cycle log: every cycle's design, result and decision, in order", [log])
 heads = [f"{i + 1}. {ln[3:].strip()}" for i, ln in enumerate(x for x in read(log).split("\n") if x.startswith("## "))]
 open(os.path.join(OUT, "02_CYCLE_LOG_INDEX.md"), "w", encoding="utf-8", newline="\n").write("# Index of the cycle log: every section heading, in order\n\n" + "\n".join(heads) + "\n"); manifest.append(("02_CYCLE_LOG_INDEX.md", len(heads), 0))

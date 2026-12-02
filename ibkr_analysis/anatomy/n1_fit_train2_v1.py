@@ -127,6 +127,7 @@ FOLDS = [dict(name="2022", tr=(20181201, 20200630), st=(20200701, 20201222), te=
          dict(name="2023", tr=(20181201, 20220630), st=(20220701, 20221231), te=(20230101, 20231231), st_drop=5),
          dict(name="2024", tr=(20181201, 20230630), st=(20230701, 20231231), te=(20240101, 20241231), st_drop=5),
          dict(name="2025", tr=(20181201, 20240630), st=(20240701, 20241231), te=(20250101, 20251119), st_drop=5)]
+BACK = dict(name="back", tr=(20220711, 20251119), st=(20220110, 20220630), te=(20181201, 20201222), st_drop=0)   # N4: one backward fold
 
 
 def run_fold(f, Yuse, EXuse, tag, use_bar=True):
@@ -138,11 +139,11 @@ def run_fold(f, Yuse, EXuse, tag, use_bar=True):
     T, counted = simulate(rows, pred, Yuse, EXuse, use_bar=True); res["with_bar"] = stats(T); res["counted_sessions"] = counted; res["_T"] = T
     res["median_dec_vol_all_days"] = round(float(np.median(vol[rows])), 5)
     if not use_bar:
-        T2, _ = simulate(rows, pred, Yuse, EXuse, use_bar=False); res["without_bar"] = stats(T2)
+        T2, _ = simulate(rows, pred, Yuse, EXuse, use_bar=False); res["without_bar"] = stats(T2); res["_T2"] = T2
     return res
 
 
-if STAGE == "null":
+if STAGE in ("null", "backnull"):
     rng = np.random.default_rng(int(os.environ.get("N1_NULL_SEED", "20261202")))   # N3 amendment 2: other shuffles, nothing else changed
     u_all = vol / float(np.median(vol)); Z = Y / u_all[:, None]; Zn = np.zeros_like(Z); EXn = np.zeros_like(EXM)
     SWAP = [4, 5, 6, 7, 0, 1, 2, 3]
@@ -157,11 +158,15 @@ if STAGE == "null":
         Zn[idx] = z.reshape(-1, 8); EXn[idx] = e.reshape(-1, 8)
     Yn = Zn * u_all[:, None]
     P("[N1 null] shuffled-outcome means by action (should be near zero): %s" % dict(zip(ACT, np.round(Yn.mean(axis=0), 2).tolist())))
-    r = run_fold(FOLDS[2], Yn, EXn, "null 2024", use_bar=False)
+    r = run_fold(BACK if STAGE == "backnull" else FOLDS[2], Yn, EXn, "null back" if STAGE == "backnull" else "null 2024", use_bar=False)
     a, b = r["with_bar"], r["without_bar"]
     ok_a = a["trades"] < 30 or (a["t_before_cost"] is not None and abs(a["t_before_cost"]) <= 2)
     ok_b = b["trades"] >= 1 and b["t_before_cost"] is not None and abs(b["t_before_cost"]) <= 2
-    out = {"stage": "null", "info": r["info"], "with_bar": a, "without_bar": b, "pass_a": bool(ok_a), "pass_b": bool(ok_b), "pass": bool(ok_a and ok_b)}
+    ja = stats(r["_T"][r["_T"]["since_exit"] >= 0].reset_index(drop=True)); jb = stats(r["_T2"][r["_T2"]["since_exit"] >= 0].reset_index(drop=True))   # N4: trades that are not the first of their day
+    if STAGE == "backnull":                                                    # N4 section 4: judged set, limit 2.8
+        ok_a = ja["trades"] < 30 or (ja["t_before_cost"] is not None and abs(ja["t_before_cost"]) <= 2.8); ok_b = jb["trades"] < 30 or (jb["t_before_cost"] is not None and abs(jb["t_before_cost"]) <= 2.8)
+        P("[N4 backnull] judged set with the bar: %s" % ja); P("[N4 backnull] judged set without the bar: %s" % jb)
+    out = {"stage": STAGE, "info": r["info"], "with_bar": a, "without_bar": b, "judged_with_bar": ja, "judged_without_bar": jb, "pass_a": bool(ok_a), "pass_b": bool(ok_b), "pass": bool(ok_a and ok_b)}
     P("[N1 null] with the 9-cent bar: %s -> %s" % (a, "PASS" if ok_a else "FAIL"))
     P("[N1 null] without the bar: %s -> %s" % (b, "PASS" if ok_b else "FAIL"))
     P("[N1 null] STAGE 0 %s [%.0fs]" % ("PASS" if out["pass"] else "FAIL: something leaks; everything stops", time.time() - T0))
@@ -184,6 +189,21 @@ elif STAGE == "gate":
     P("[N1 gate] pooled: %s" % pooled)
     P("[N1 gate] GATE G: %s -> %s [%.0fs]" % (out["gate"], "PASS" if out["gate"]["pass"] else "NO PASS: the reserved years are not read", time.time() - T0))
     json.dump(out, open(os.path.join(OUT, "n1_gate_results_v1.json"), "w"), indent=1)
+
+elif STAGE == "back":                                                          # N4 (PREREG_2026-12-03_design-n4-reentry-backward-fold_v1.md)
+    assert json.load(open(os.path.join(OUT, "n1_null_results_v1.json")))["pass"], "the backward null run has not passed"
+    r = run_fold(BACK, Y, EXM, "back"); T = r.pop("_T"); T["fold"] = "back"; T.to_csv(os.path.join(OUT, "n4_back_trades_v1.csv"), index=False)
+    J = T[T["since_exit"] >= 0].reset_index(drop=True); F = T[T["since_exit"] < 0].reset_index(drop=True)
+    yr = {str(y): stats(J[J["date"] // 10000 == y].reset_index(drop=True)) for y in (2019, 2020)}; pj = stats(J)
+    day = (J["result_c"] - COST).groupby(J["date"]).sum().sort_values(ascending=False); wo2 = float(day.iloc[2:].sum()) if len(day) > 2 else float("nan")
+    g1 = all(v["trades"] >= 30 for v in yr.values()); g2 = pj["trades"] > 0 and pj["mean_c"] > COST; g3 = all(v["trades"] > 0 and v["mean_c"] > 0 for v in yr.values())
+    g4 = pj["trades"] > 0 and pj.get("t_before_cost") is not None and pj["t_before_cost"] >= 2.1; g5 = bool(wo2 > 0)
+    out = {"stage": "back", "info": r["info"], "all_trades": r["with_bar"], "first_of_day": stats(F), "judged": pj, "judged_by_year": yr, "judged_after_cost_total_c": round(float(day.sum()), 1) if len(day) else 0.0,
+           "judged_after_cost_total_without_2_best_days_c": None if wo2 != wo2 else round(wo2, 1), "judged_within_5m": stats(J[J["since_exit"] <= 5].reset_index(drop=True)), "judged_later": stats(J[J["since_exit"] > 5].reset_index(drop=True)),
+           "counted_sessions": r["counted_sessions"], "rule": {"30_judged_trades_each_year": bool(g1), "pooled_mean_above_cost": bool(g2), "both_years_positive": bool(g3), "t_at_least_2.1": bool(g4), "positive_without_2_best_days": g5, "pass": bool(g1 and g2 and g3 and g4 and g5)}}
+    for k in ("all_trades", "first_of_day", "judged", "judged_by_year", "judged_within_5m", "judged_later", "judged_after_cost_total_c", "judged_after_cost_total_without_2_best_days_c"): P("[N4 back] %s: %s" % (k, out[k]))
+    P("[N4 back] RULE: %s -> %s [%.0fs]" % (out["rule"], "PASS" if out["rule"]["pass"] else "NO PASS", time.time() - T0))
+    json.dump(out, open(os.path.join(OUT, "n4_back_results_v1.json"), "w"), indent=1)
 
 elif STAGE == "final":
     assert json.load(open(os.path.join(OUT, "n1_gate_results_v1.json")))["gate"]["pass"], "gate G has not passed: no final models"

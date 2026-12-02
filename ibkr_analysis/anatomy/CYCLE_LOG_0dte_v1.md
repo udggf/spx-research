@@ -3015,3 +3015,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - The in-sample t of 3.7 did not survive one new year: the leans were mostly selection. The 5-minute additive scorecard on SPY is closed. With the tree's gate and the 36 single checks, the 5-minute SPY-candle line has failed its three cleanest tests today.
 - The rebuilt input file `s3_reserved_prep.npz` (it held 2021 and reserved rows) was deleted from train2 after the read. `holdout_2021.py` unchanged.
 - **Clock:** my stamps since the NB-D entry drifted ahead again by about an hour; this entry's time is read from the server (12:56 UTC).
+
+## Note on the lead's trade files and its pooled figure (23:01 AEST, 2 Dec 2026, Claude; the A-line session is re-checking the lead on the owner's word)
+- `cycle29_sessions_v1.csv` column `f1` is the original 15:55 entry (the look-ahead Antigravity found). The 2022-2026 leg at the 16:01 entry is `cycle33_sessions_v1.csv`, `grp == "DIP"`, column `ATM`. Cycle 30's entry pooled its 43 next-day trades with the 15:55 leg (t 2.19); with the 16:01 leg it is t 2.18 (105 trades, +33.7%). Cycle 40's account test already used the 16:01 file.
+- Description, not a pass: all three periods at 16:01 entries (34 + 84 + 62 = 180 trades; two different forms; 2022-2026 is where the lead was found, so the pool leans upward): +29.1% a trade, plain t 2.92; without the best 5 trades +17.3%, without the best 10 +9.5%.

@@ -2177,3 +2177,25 @@ Plan `PREREG_2026-12-02_ag-a16-pool-seeds-tree-freeze_v1.md` and five scripts co
 - **Expected, written first:** the mean of premium falls with the expiry (E2 about +25% to +30%, E5 about +12% to +18%) because the premium is larger; the strength (mean over swing) rises a little, from 0.25 to perhaps 0.28-0.32; the median trade improves from -41% to about -15% to 0%.
 - **Reading rule (a measurement on days already seen, so not new evidence about the signal):** an expiry is a BETTER FORM only if on the dip-buy days its mean is above 0 with t >= 2, Welch t >= 2 against the same expiry on all other days, and its strength is at least 25% above the next-day call's on the same days. A better form is added to the forward record; it does not make the overnight call a pass. No other expiries are tried after the result.
 - **Not independently reviewed:** the pricing code is cycle 33's reviewed code; the expiry loop is new and is covered by the self-check.
+
+## Cycle 36 RESULT (12:30 AEST, 2 Dec 2026, Claude): a little more time to expiry is modestly stronger and much smoother, but under the +25% written for "better form"
+- `cycle36_expiry_form_v1.py` at git `90fe964` (design before the run). Self-check passed: E1 reproduces cycle 33's at-the-money line exactly (62 days, +43.66%). 1,127 sessions; 62 dip-buy days. E5 has fewer days (48) because the furthest expiry is often not in the file. Output `cycle36_results_v1.json`.
+
+| Dip-buy days, at-the-money SPX call bought 16:01, sold 15:55 the NEXT session | n | Mean of premium | t | Welch t v control | Median | W/o best 3 | Strength (mean / swing) | Next-day call's strength on the same days | Premium |
+|---|---|---|---|---|---|---|---|---|---|
+| E1: expires the next session | 62 | +43.7% | 1.99 | 2.17 | -41% | +21% | 0.253 | | $2,355 |
+| E2: expires one session later | 61 | +33.1% | 2.42 | 2.63 | -6% | +19% | 0.310 | 0.266 | $3,320 |
+| E3: two sessions later | 62 | +24.5% | 2.38 | 2.60 | -5% | +14% | 0.303 | 0.253 | $4,355 |
+| E5: four sessions later | 48 | +17.7% | 2.07 | 2.14 | -2% | +9% | 0.299 | 0.245 | $5,315 |
+
+- **Control (all other days):** -4.7%, -3.4%, -2.7%, -0.9% for E1, E2, E3, E5: the cost of the spread, falling with the expiry.
+- **Verdict by the written rule:** none is a BETTER FORM. Each longer expiry clears t >= 2 and Welch t >= 2, but its strength is 17-22% above the next-day call's on the same days, and the rule asked for 25%.
+- **Against what was written first:** as expected (strength 0.28-0.32 expected, 0.30-0.31 found; the median trade improves from -41% to about -5%).
+- **What it adds, as information:** on the same days, a call with one or two more sessions to run earns about the same dollars a contract, with a median trade near break-even instead of a 41% loss, and a scoreboard of about 1.3 against 0.9. It agrees with cycle 30's wider line on 2016-2022 (a call with 2-5 days left, +24.1%, t 1.99, Welch 2.24). Two periods, two instruments, the same picture: **the edge is the overnight move after a dip-buy signal, and the next-day expiry is the roughest way to hold it.**
+- **Forward record:** by the rule these expiries are not added. The quotes can be pulled after the fact at any time, so nothing is lost.
+
+## Where the search stands after cycles 30-36 (12:30 AEST, 2 Dec 2026, Claude)
+- **One lead family:** the overnight move after a dip-buy v2.0 signal. Positive in both periods as a next-day call (+19% on 2016-2022, +43% on 2022-2026, pooled t 2.2); smoother with more intrinsic value (cycle 33) or one or two more sessions to expiry (cycles 30 and 36). On forward paper, recording four strikes and forms.
+- **Closed today, by rules written first:** minute-scale indicator leads and the owner's own readings as events (31); day-scale leads beyond that one family, and conditions on VIX and trend (32); generic weak-close days as options (32 stage 2); the in-the-money strike as a new edge (33); other instruments as independent days (34); other instruments as a better vehicle (35); the expiry as a better form (36).
+- **Scoreboard:** about 0.9 to 1.3 for the family in its best forms. Ten times a year needs about 4.6. The leg is real enough for forward paper and worth perhaps tens of percent a year at sensible size; it is not the ten-times leg.
+- **Next test, named now (cycle 37): inputs that are not SPY's own price.** Every lead tested today was built from the price bars of the thing traded. Cycle 32's walk-forward, with its drift and shuffle guards, can test any end-of-day event at no cost. Events to build from free daily data: the VIX term structure (9-day, 1-month, 3-month), credit against stocks (HYG), long bonds (TLT), small caps and equal weight against SPY (breadth), and the overnight moves of Europe and Asia known before the US close. The question is the same: do any of these leads persist, and are they on different days from the dip-buy signal?

@@ -37,14 +37,15 @@ if __name__ == "__main__":
     S1 = pd.read_csv(os.path.join(HERE, "cycle41_sessions_v1.csv")); eve = set(S1[S1.FOMC.astype(str) == "True"].date)
     T["grp"] = np.where(T.index.isin(eve), "EVE", "CONTROL"); T.to_csv(os.path.join(HERE, "cycle41b_sessions_v1.csv"))
     res = dict(sessions=int(len(T)), drops=drop, days=T.grp.value_counts().to_dict(), median_premium_usd=dict(EVE=round(float(T[T.grp == "EVE"].E1_ask.median() * 100)), CONTROL=round(float(T[T.grp == "CONTROL"].E1_ask.median() * 100))))
-    ctl = T[T.grp == "CONTROL"]
+    ctl = T[T.grp == "CONTROL"]; ctl2 = ctl[pd.to_datetime(ctl.index).dayofweek == 1]      # review of stage 1: decision eves are Tuesdays (83 of 86), so a Tuesday-only control is printed and required too
     for grp in ("EVE", "CONTROL"):
         X = T[T.grp == grp]; res[grp] = {}
         for nm in FORMS:
-            a = st(X[nm]); a["welch_t_vs_control"] = round(welch(X[nm], ctl[nm]), 2) if grp == "EVE" else None; a["pnl_pct_of_index"] = st(X[nm + "_idx"]).get("mean")
+            a = st(X[nm]); a["welch_t_vs_control"] = round(welch(X[nm], ctl[nm]), 2) if grp == "EVE" else None; a["welch_t_vs_tuesday_control"] = round(welch(X[nm], ctl2[nm]), 2) if grp == "EVE" else None; a["pnl_pct_of_index"] = st(X[nm + "_idx"]).get("mean")
             if grp == "EVE": a["by_year"] = {y: [int(q.notna().sum()), round(float(q.mean()), 1)] for y, q in X[nm].groupby(X.index.str[:4])}
             res[grp][nm] = a
         print(chr(10) + "== " + grp, flush=True); [print(nm, {k_: v for k_, v in a.items() if k_ != "raw"}, flush=True) for nm, a in res[grp].items()]
     a = res["EVE"]["E1_X1355"]
-    res["verdict"] = "FORWARD PAPER" if a.get("raw", [0, 0])[0] > 0 and a.get("raw", [0, 0])[1] >= 2 and welch(T[T.grp == "EVE"]["E1_X1355"], ctl["E1_X1355"]) >= 2 else ("lead kept on the forward record, not a pass" if a.get("raw", [0, 0])[0] > 0 else "closed in this form")
+    res["verdict"] = "FORWARD PAPER" if a.get("raw", [0, 0])[0] > 0 and a.get("raw", [0, 0])[1] >= 2 and welch(T[T.grp == "EVE"]["E1_X1355"], ctl["E1_X1355"]) >= 2 and welch(T[T.grp == "EVE"]["E1_X1355"], ctl2["E1_X1355"]) >= 2 else ("lead kept on the forward record, not a pass" if a.get("raw", [0, 0])[0] > 0 else "closed in this form")
+    res["tuesday_control"] = {nm: st(ctl2[nm]) for nm in FORMS}; print("Tuesday control:", {nm: [v.get("n"), v.get("mean")] for nm, v in res["tuesday_control"].items()})
     print({k_: v for k_, v in res.items() if k_ in ("verdict", "drops", "days", "sessions", "median_premium_usd")}); json.dump(res, open(os.path.join(HERE, "cycle41b_results_v1.json"), "w"), indent=1)

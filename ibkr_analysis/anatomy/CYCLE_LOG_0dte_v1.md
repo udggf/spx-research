@@ -2377,3 +2377,13 @@ Script `ag_oc1_databento_pull_train2_v1.py`, committed before the first paid req
 - **CPI and jobs-report eves (information only, 2021-2026):** CPI +0.13% to 13:55 (t 0.8, Welch 0.5); jobs report -0.08% (t -0.6). Nothing.
 - **Size against what an option costs:** +0.2% above normal over 21 hours. Cycle 32 stage 2 showed +0.1% does not survive an at-the-money next-day call; +0.25% is closer to the dip-buy days' +0.39%, and here the option is sold before the statement, while its event premium is still in the price. Stage 2 measures it.
 - **Stage 2, as the design said, plus two lines declared now before any option is priced:** the next-day SPX call (expiring on decision day) bought at the 16:01 ask the evening before and sold at the 13:55 bid (PRIMARY; forward paper only with a mean above 0, t >= 2 and Welch t >= 2 against the same trade on other days). Information only: the same call sold at 09:36 on decision day; the call expiring one session later sold at 13:55. About 36 decisions in the quote window, so the expected t is about 1 even if the lead is real: a pass is unlikely, and a positive mean with a low t would leave it on the forward record.
+
+## Cycle 41 stage 1: independent review (13:43 AEST, 2 Dec 2026, Claude). HOLDS WITH CAVEATS: the code is right, the pass is fragile
+- **Checked clean:** all 86 dates are statement days (the second day of a scheduled meeting, 14:00, trading days; March 2020's unscheduled meetings are excluded); only eves are flagged; the 13:55 bar precedes the statement; the figures reproduce exactly (59 decisions, +0.2445%, control +0.0482% on 1,809 days, Welch t 2.033).
+- **Caveats that weaken the stage 1 reading, stated plainly:**
+  1. Without the single best day (28-29 April 2020, +2.75%) the Welch t is 1.75; without the best two, 1.45. The second best (4-5 November 2020) is the post-election rally, not the Fed.
+  2. It is concentrated in 2020-2022: 2020 +0.90%, 2022 +0.81%, 2021 -0.26%, 2025-26 -0.02%. Outside 2020-2022 it is +0.105% on 36 decisions.
+  3. Decision eves are Tuesdays. Against other Tuesday-close to Wednesday-13:55 windows (323 days, +0.119%) the excess is +0.126% with Welch t 1.12, not 2.03.
+  4. A permutation test gives a one-sided p of 0.078; the Welch t passes partly because decision eves swing less than ordinary days.
+  5. Almost all of the move is the overnight gap (+0.221% of the +0.245%); the morning adds +0.024%.
+- **Standing after the review:** a LEAD by the letter of the rule written first; by the stricter checks above it is not established. **It goes to stage 2 as the rule said, with one condition added before any option is priced:** forward paper also needs Welch t >= 2 against the same trade on other Tuesdays.

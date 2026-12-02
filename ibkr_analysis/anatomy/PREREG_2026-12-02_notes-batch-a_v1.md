@@ -26,3 +26,5 @@
 - **R20. Caution after a gap** ("caution after a gap up"; "big gap = hold").
   - Big gap: the open is at least 0.5% from the prior close. Window: decisions from 09:45 to 11:00.
   - Read: the move in the gap's direction. Base: the same window on days with a gap under 0.5%, signed by that day's gap. His caution is right if following the gap earns nothing or loses.
+
+## RESULT (2 Dec 2026): of ten checks, R3 "hourly candle turns up" is a VALID READ (+8.0 cents over the base at 60 minutes, t 2.2, same sign in both periods); R19 reaches t 2.0 in the direction OPPOSITE to the read as coded (the script's label for it is wrong, and the coding may not match his words); the other eight are NOT SHOWN. Two hits in ten checks is about one-in-eleven by chance. Full table in `CYCLE_LOG_0dte_v1.md`, "NB-A RESULT".

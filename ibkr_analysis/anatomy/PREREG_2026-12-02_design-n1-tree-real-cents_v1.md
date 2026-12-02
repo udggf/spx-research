@@ -1,0 +1,64 @@
+# PREREG design N1 (rebuild step R3): the tree, taught on real money results. One design, no variants
+
+**Status:** plan on paper, for Antigravity's audit and the owner's go (R4). Claude, 2 Dec 2026, about 23:45 AEST (train2 clock). **Nothing is fitted until the owner says go.**
+**Rests on:** `SPEC_2026-12-02_next-design-target-exits-hygiene-bar_v1.md` (exits, target, checks, hygiene, entry bar), `PREREG_2026-12-02_reserved-year-reads_v1.md` (the one read and its bar), `PLAN_2026-12-02_next-design-mitigations_v1.md`.
+**Data:** `ag_n1_dataset.npz` once Antigravity has built it (R1) and checks A to D have passed on it (R2). Allowed rows only: Dec 2018 to 22 Dec 2020, and 10 Jan 2022 to 19 Nov 2025. DIA, IWM, QQQ, SPY. Eight actions.
+
+## 1. What N1 is, in one paragraph
+The same kind of model as the frozen tree (gradient-boosted trees, one model per action), with the four things the autopsy found wrong put right: it is fitted on real cents with squared error; the exits are the four named styles without the built-in shortcut; the day-level inputs are coarse and every leaf must cover 30 days; the entry bar is fixed. Nothing else is new. No new inputs, no network, no search over settings. It answers one question: **taught honestly, do these inputs hold an edge?**
+
+## 2. Inputs
+- The 70 decision-bar values of book T (48 context, 12 one-minute, 10 five-minute), built by the new prep, minus the two duplicates (positions 64 and 66): **68 inputs.**
+- Prior-day VIX, its 5-day change, the opening gap and the daily RSI each replaced by a band number 0 / 1 / 2. The two boundaries are the terciles of the TRAINING rows of the fit in hand (each fold its own), so no boundary is set with later data.
+
+## 3. Target and loss
+- Outcome of each action in real cents, capped per symbol as check A allows (the 99th percentile of the absolute outcome, or the wider cap, or none: whatever A passes on the new dataset, decided by A alone).
+- **Fitted in volatility units, scored in cents.** The capped outcome is divided by the row's volatility unit (the one the old books used, `dec_vol` relative to its training median; known at the decision), fitted with squared error, and the prediction is multiplied back by the same unit to give predicted cents.
+  - Why: a March 2020 day swings five times a calm day. In plain cents a handful of such days would decide where the trees split. Dividing by a number known at the decision gives every day a comparable say and takes nothing away: the prediction times the unit is still the expected cents. It involves no clip and no robust loss, so it cannot rebuild the old trap; check A is run on the scaled target as well (its mean against the unscaled mean times the unit must agree within 3 cents on average).
+  - **For Antigravity to confirm:** that `dec_vol` uses nothing after the decision bar.
+- Loss: squared error (`objective = regression`). No Huber, no asymmetric clip.
+
+## 4. Settings, fixed here and not searched
+`learning_rate 0.03, num_leaves 15, min_child_samples 1500, subsample 0.7 every tree, colsample_bytree 0.7, reg_lambda 5.0`, up to 2,000 trees with early stopping (patience 50) on the stop block. Five seeds; the score is their average. These are the frozen tree's settings except the loss, the leaf minimum (200 before) and the tree limit (400 before; the owner's "don't undertrain").
+- **Leaf audit after every fit:** distinct training dates per leaf, every tree. If any leaf has fewer than 30, `min_child_samples` is multiplied by 1.5 and that fit repeated (at most three times; if it still fails the design stops and says so). Never adjusted for any other reason.
+
+## 5. The entry rule (SPEC section 5, restated)
+Score = the largest of the eight predicted cents (average of seeds); the action is the one that gives it. Enter when the score is in the top 2% of the scores of the previous 60 scored sessions AND above 9 cents. One position at a time: no new entry until the exit minute of the open trade. No daily cap, no gap. SPY only. The first 20 sessions of any test stretch are warm-up: scored, not traded. The share of each action among the entries is logged.
+
+## 6. The stages
+**Stage 0. A null run (the pipeline must find nothing where there is nothing).** One fold (test year 2024) fitted on outcomes whose days have been shuffled within each symbol (each day's outcomes moved to another day as a block), same code end to end. Its trades must show a mean before cost within two standard errors of zero. If it shows an edge, something leaks and everything stops.
+
+**Stage 1. Walk-forward inside the allowed rows. This is a GATE, not evidence.**
+| Fold | Train | Stop block (early stopping) | Test |
+|---|---|---|---|
+| 1 | Dec 2018 to Jun 2020 | Jul to 22 Dec 2020 | 10 Jan to Dec 2022 |
+| 2 | Dec 2018 to 22 Dec 2020, Jan to Jun 2022 | Jul to Dec 2022 | 2023 |
+| 3 | all allowed rows to Jun 2023 | Jul to Dec 2023 | 2024 |
+| 4 | all allowed rows to Jun 2024 | Jul to Dec 2024 | Jan to 19 Nov 2025 |
+- Five sessions are dropped between each block and the next.
+- **Gate G, all three:** at least 30 counted SPY trades in each test year; the mean of all test trades together is above the 9-cent cost; at least 3 of the 4 years have a mean above zero.
+- **If G fails, the reserved years are NOT read.** The design is closed, the two years stay untouched for whatever comes next, and the write-up names the next test.
+- **What G is worth:** little by itself. These are the years the old tree was studied on and the fixes were drawn from. G only stops a design that has learned nothing from spending the one clean read.
+
+**Stage 2. The final models.** Train: all allowed rows to 19 May 2025. Stop block: 20 May to 19 Nov 2025. Five seeds, eight actions, leaf audit, model files hashed and logged with the dataset hash, the tercile boundaries, the cap and the number of trees. From this point nothing can change.
+
+**Stage 3. The one read of the two reserved years**, exactly as `PREREG_2026-12-02_reserved-year-reads_v1.md`, on the owner's separate go.
+- Stated now: the final models have seen 2022 to 2025, so the 2021 window is unseen days but not a walk forward in time. The Dec 2025 to Nov 2026 window is both.
+
+## 7. What is reported at each stage
+Trades, mean cents before and after cost, day-clustered t, winners %, average winner and loser, break-even win rate, action shares, the number of trees each model kept, and the plain reversal benchmark on the same sessions beside it. At Stage 1 also by year.
+
+## 8. What I expect, said before any fit
+- **More likely than not, gate G fails.** In real cents the old outcomes show no pay-off in any band of the 5-minute band position, which was the tree's main input; 29 checks of the owner's reads found nothing that works alone; and what the frozen tree appeared to earn was made by its scoring. A tree fitted honestly on noisy outcomes usually stops after a few dozen trees with predictions close to zero, and then few scores clear 9 cents.
+- **Why run it anyway:** it has never been done. Every A-line model so far was scored the old way. This is the first honest answer to whether these 68 inputs hold an edge, it costs a few hours of train2 CPU and nothing else, and a fail closes the "these inputs with a tree" family cleanly while keeping both reserved years.
+- **If G fails, the next test is already named:** the plain reversal rule (the benchmark: fade a strong 15-minute move, no model) is the only thing that stayed positive on data it was not built on (about +12 cents on May to Oct 2026 and about +13 on Jul 2024 to Apr 2026, neither firm). Its own plan would read it once on 2021, the year nothing has been tested on, with a bar written first. Beside it: the owner's reversal entry in his own words, coded and tested alone.
+- **If G passes:** Stage 2, then the owner's go for the read.
+
+## 9. What N1 does not do
+No search over settings, no second loss, no added inputs, no network arm, no filter by regime, no change after any result. Any of those is a new design with its own plan.
+
+## 10. Cost
+train2 CPU only, `nice -n 10`, 6 threads: about 6 fits of 8 actions and 5 seeds (null, four folds, final), a few hours at most. No Modal, no data purchase.
+
+## 11. For Antigravity
+Audit before any fit: (1) is fitting in volatility units and scoring in cents free of a built-in answer, and is `dec_vol` causal? (2) are the fold boundaries and the five-session gaps enough to stop outcomes leaking across blocks (the runner can hold to the close; nothing holds overnight)? (3) is gate G placed right: strict enough to protect the reserved years, not so strict it blocks a real edge of 20 cents? (4) the null run: is a day-block shuffle within symbol the right null? (5) anything in sections 2 to 6 that is still chosen with results in view.

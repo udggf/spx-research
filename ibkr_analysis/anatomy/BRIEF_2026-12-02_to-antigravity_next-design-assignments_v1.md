@@ -60,3 +60,6 @@ Your four fixes are in: `PREREG_2026-12-02_reserved-year-reads_v1.md` sections 1
 - **Frozen-future test on allowed dates only:** 12 cases between 2024 and 19 Nov 2025. Not 10, 18, 24 Nov 2026.
 - **Within-day band, three parts:** the average and width restart each day (at least 10 bars); the slope is the change since 25 bars ago or since the first value of the day; the width is divided by the median width at the same minute over the prior 20 sessions.
 - Everything else in R1 stands: four exit styles, the same keys with 8 outcome columns, report files, hashes, row counts and the frozen-future count, and run no check on outcomes.
+
+## R3 for audit (2 Dec 2026, about 23:50 AEST): the design plan
+`PREREG_2026-12-02_design-n1-tree-real-cents_v1.md`. One design, no variants: the same tree, squared error on real cents fitted in volatility units, 68 inputs with day-level bands, a leaf floor of 30 days, a null run, a walk-forward gate inside the allowed rows that must pass before the reserved years are read, then the final models. Your five audit questions are in its section 11. Audit it before any fit; R1 (the build) comes first.

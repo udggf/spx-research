@@ -31,3 +31,11 @@ A trade swings about 173 cents. With 200 to 300 trades the standard error is 10 
 
 ## 6. Checks before the result is read
 An independent review of the three scripts against this plan. The inputs are built first (the row counts and dates are checked, no outcome is printed). The result is read once, in full, and logged whatever it is.
+
+## 7. After the independent review, before the read (2 Dec 2026)
+The reviewer found no fault in the scoring logic (same calls as the forward scorer, counting from 1 May only, threshold from earlier days only, benchmark as A17d, verdict as section 3). Changes made before the read:
+- Everything that can fail (loading and scoring all four books, the thresholds, the benchmark) now runs before the first trade is simulated, so a crash cannot leave one book's trades on disk without the others.
+- Guards: at least 60 warm-up days and exactly 127 counted sessions (1 May to 30 Oct 2026), or the script stops.
+- The VIX file is the training file (`oos/VIX_History_ext.csv`, to 25 Nov 2026), not the forward copy: section 1's "same replacements as the forward prep" is wrong on that one point. The check prints any input day missing from it.
+- The option pricing function rounds its net figure to 0.01%. If a book's next-day option net lies within 0.005% of zero the verdict says so and the trades file decides.
+- 30 Oct 2026 has no option quotes in the cache: its trades count in cents and are listed as dropped in the option lines.

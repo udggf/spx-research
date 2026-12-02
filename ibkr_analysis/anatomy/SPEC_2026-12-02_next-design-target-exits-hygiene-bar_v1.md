@@ -138,3 +138,17 @@ The design fits the outcome in volatility units, so the cap and check A move the
 - It is not a look-ahead (the frozen-future test is clean for all eight outcomes) and it is not a scoring artefact (this is plain cents). It is about one twentieth of the 9-cent cost.
 
 **Where this leaves the build:** the rule as written says stop, so the build is stopped at this point and NOT waved through. Proposed amendment, made AFTER seeing the result and therefore put to Antigravity for an independent check and to the owner before it counts: B and C stop the build only for a positive sum that is beyond 2 standard errors AND larger than 3 cents (the same materiality line check A uses). Under that line B and C pass. If Antigravity finds a fault in the scalp code instead, that is fixed first.
+
+## 12. Antigravity's independent check of the scalp sum, and the amendment to checks B and C (2 Dec 2026, about 23:10 AEST). WAITS FOR THE OWNER'S YES
+**Its findings (owner paste; its own script on the same file):**
+- **No fault in the scalp code.** The order of the stop, target and clock tests cannot change a row; the end-of-day guard is hit on 0 of 425,088 rows; the exit is causal (0 of 96 mismatches under shocks).
+- **Why the sum is positive, exactly:** because the target (0.30) is nearer than the stop (0.45), a side can never be stopped before the other side has taken its target. So whenever the two sides leave at different minutes (51.4% of rows) the WINNER left first, and the sum is the give-back of that move until the other side leaves (2 minutes at the median). A small pull-back after a sharp move on one-minute index bars makes it +0.47 cents. It reads as z 4.4 only because the error is tiny (0.11 cents): 48.6% of rows are exactly zero and the rest cover 2 to 3 minutes.
+- **The split, corrected** (mine left 1.2% unclassified): same exit minute 48.63% (the 10-minute clock 32.85%, both sides stopped out or filled on the same jump 15.78%), sum exactly 0; call takes its target first 26.34%, +0.67 cents after the drift allowance (z 2.4); put first 25.03%, +1.17 (z 3.8). By symbol +0.44 to +0.51 cents.
+- **A materiality line is sound,** logged openly as made after the result, with one tightening: tighter on the pooled check B than on the per-band check C.
+
+**The amendment (replaces the stop conditions of B and C in section 9):**
+- **B stops the build** only for a POSITIVE sum that is beyond 2 standard errors AND above 1.5 cents (pooled over symbols, per exit style).
+- **C stops the build** only for a cell that is POSITIVE beyond 2 standard errors AND above 3 cents.
+- Negative sums stay a reported cost of the exit. The frozen-future test (0 mismatches) stays the hard gate against look-ahead.
+- **Under the amendment:** B passes (largest positive: scalp +0.47 cents); C passes (largest positive cell +0.80 cents). Reported beside it: the midline exit costs about 1.6 cents on the two sides together.
+- **Stated plainly:** this line was drawn after seeing the result. It is defensible because the effect is one twentieth of the cost and its cause is identified, and because an independent audit looked for a code fault and found none. It counts only if the owner agrees.

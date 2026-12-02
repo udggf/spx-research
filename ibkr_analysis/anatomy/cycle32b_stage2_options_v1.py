@@ -15,7 +15,7 @@ from multiprocessing import Pool
 import numpy as np, pandas as pd
 
 H = os.path.expanduser("~"); NY = "America/New_York"; COMM = 0.026; HERE = os.path.dirname(os.path.abspath(__file__))
-HALF = {"2022-11-25", "2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03", "2025-11-28", "2025-12-24", "2026-07-02", "2026-11-27"}
+HALF = {"2022-11-25", "2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27"}        # review: 2 July 2026 was a full session
 FILES = {}
 for sub in ("friend2_spx", "friend_spx"):                                       # friend_spx wins where both exist (as cycle 29)
     for f in glob.glob(os.path.join(H, "mm", "gex", sub, "*.cbbo.parquet")): FILES[os.path.basename(f)[:10]] = f
@@ -78,6 +78,6 @@ if __name__ == "__main__":
                                                          by_year={y: [int(len(q)), round(float(q.mean()), 1)] for y, q in S3.call.groupby(S3.index.str[:4])})
     res["all days, call / put (information)"] = dict(call=st(T.call), put=st(T.put))
     pm = res["PRIMARY every lead day"]
-    res["verdict_primary"] = "FORWARD PAPER" if pm["raw"][0] > 0 and pm["raw"][1] >= 2 and pm["welch_t_vs_control"] >= 2 else "closed in this form"
+    res["verdict_primary"] = "FORWARD PAPER" if pm["raw"][0] > 0 and pm["raw"][1] >= 2 and welch(L.lead_trade, ctl) >= 2 else "closed in this form"
     for k_, v in res.items(): print(k_, v, flush=True)
     json.dump(res, open(os.path.join(HERE, "cycle32b_results_v1.json"), "w"), indent=1)

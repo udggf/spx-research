@@ -63,3 +63,15 @@ Ranking follows the audit where it had evidence. Each item is ADDRESSED when its
 | 5 | The reserved-year plan | WRITTEN; waits for Antigravity audit and the owner approval of the bar | `PREREG_2026-12-02_reserved-year-reads_v1.md` |
 
 **Not yet done, each behind its own go from the owner:** (a) rebuild the dataset to the specification and run checks A to D (no model); (b) the design plan (model family and settings), then the fit; (c) the one read of the reserved years.
+
+## 7. Owner go (2 Dec 2026, about 23:00 AEST): "all approved split work work together"
+Approved: the bar of the reserved-year read, and the dataset rebuild with checks A to D. **Not asked and not approved: fitting.** That stays behind the design plan and its own go.
+
+**Split of the rebuild:**
+
+| Step | Who | Deliverable |
+|---|---|---|
+| R1 | Antigravity | The new prep (a copy of its own `ag_a16_prep_symbol_train2_v1.py`): four exit styles (`sim_4_exit_styles`), the shortcut out of the target exit, the 100-minute band restarted each day, all four symbols; the frozen-future test on the eight outcomes and on the changed inputs; the dataset `ag_n1_dataset.npz` |
+| R2 | Claude | Checks A to D on the new dataset (`n1_checks_abcd_train2_v1.py`, already written and tried on the old outcomes); the input step (68 inputs, day-level inputs in three bands with terciles from allowed rows); audit of the new prep |
+| R3 | Claude writes, Antigravity audits | The design plan: model family, settings, the leaf audit, the stopping months inside the allowed rows, what is frozen and hashed |
+| R4 | Owner | Go on fitting |

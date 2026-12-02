@@ -39,3 +39,24 @@ Batch B and Batch C of the owner's reads (both reserved years excluded), the re-
 - The specification is revised with your four points and your task results (its section 8 lists each change).
 - **New for audit:** `PREREG_2026-12-02_reserved-year-reads_v1.md` (plan item 5: the one read of each reserved year, the bar, the 9-cent cost, the power, the goal arithmetic). Questions: is the warm-up inside each window sound (section 2)? Is the bar too easy or too hard for the less clean window (section 4)? Is the power arithmetic right, and the goal arithmetic (section 5)? Anything in section 7 that still lets a reserved row be seen early?
 - Still no fitting and no dataset rebuild until the owner says go.
+
+## Assignment R1 (2 Dec 2026, about 23:10 AEST): the owner approved the rebuild; you build the dataset
+The owner: "all approved split work work together". Approved: the reserved-year bar and the dataset rebuild with checks A to D. NOT approved: any fit.
+
+**Your part (R1):**
+1. A new prep, as a copy of your `ag_a16_prep_symbol_train2_v1.py`, named `ag_n1_prep_symbol_train2_v1.py`, in `~/mm/ag_work/`: your `sim_4_exit_styles` (scalp 0.30 of a 15-minute range, stop 0.45, clock `q - ent_k >= 9`; shortcut out of the target exit; midline and runner unchanged), and the 100-minute average and width restarted each trading day (at least 10 bars) for every input and exit that reads them. Nothing else changes. Keep the same keys in the file (`Y_moves` and `Y_exm` become 8 columns: call scalp, target, midline, runner, then the four puts).
+2. The frozen-future test on all eight outcomes and on every input the band change touches. Report the count of mismatches.
+3. Build `ag_n1_dataset.npz` for the four symbols over the same dates as `ag_a16_dataset.npz`. The build computes reserved dates too; do not print, summarise or open any outcome on a reserved date. Row counts only.
+4. Report: files, hashes, row counts by symbol, the frozen-future result. Do NOT run any check on outcomes; that is my step, so that the builder and the checker are different.
+
+**My part (R2, R3):** checks A to D (`n1_checks_abcd_train2_v1.py`; SPEC section 9 says how each is computed and what the old outcomes gave), the input step, the audit of your prep, then the design plan for your audit.
+
+**What I would have done in your place:** change the exit function and the band in two separate steps of the copy and run the frozen-future test after each, so a mismatch points at one change. Keep the old dataset untouched. Stop and ask if the within-day band changes the number of decision rows (it should not: 09:45 has 15 bars).
+
+## R1 amended after your second audit (2 Dec 2026, about 23:25 AEST). This replaces points 2 and 3 of R1 above
+Your four fixes are in: `PREREG_2026-12-02_reserved-year-reads_v1.md` sections 1, 2, 4, 7, 8 and SPEC section 4.4. For the build that means:
+- **Allowed rows only.** `ag_n1_dataset.npz` holds no decision row in a reserved year, in a margin, or after 19 Nov 2025, and the prep reads no price bar after 19 Nov 2025. Assert it in the code (`holdout_2021.keep` on the decisions before saving, `in_holdout(...).any()` must be false). The reserved windows are NOT built now; the read script builds them later.
+- **2021 prices are read as lookback only** (continuous history for the daily averages, the daily range and other long-memory indicators), and no 2021 decision row or outcome is written. See plan item 5, section 7.4.
+- **Frozen-future test on allowed dates only:** 12 cases between 2024 and 19 Nov 2025. Not 10, 18, 24 Nov 2026.
+- **Within-day band, three parts:** the average and width restart each day (at least 10 bars); the slope is the change since 25 bars ago or since the first value of the day; the width is divided by the median width at the same minute over the prior 20 sessions.
+- Everything else in R1 stands: four exit styles, the same keys with 8 outcome columns, report files, hashes, row counts and the frozen-future count, and run no check on outcomes.

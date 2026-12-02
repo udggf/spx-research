@@ -50,7 +50,9 @@ Four named exit styles for each side (eight actions, was six):
 3. **A leaf must cover many days.** After any fit every leaf is audited for distinct dates among its training rows; the minimum is 30. The fitting minimum of rows per leaf starts at 1,500. If the audit finds a leaf under 30 days the row minimum is raised and the fit repeated. A structural rule, never tuned on results. Antigravity's T2 checks this floor against the measured rows per day and agrees with it.
 4. **The 100-minute ("5-minute") band restarts each day** (T3c). Its average and width are computed within the trading day only (at least 10 bars, so valid by 09:45, full by 11:10).
    - Why: carried across the overnight gap it called 34% of 09:45-10:25 moments "stretched", tracked the opening gap (correlation 0.47; 0.67 on gap days), and on gap days pointed the OPPOSITE way to the within-day picture 19% of the time. Within the day the share is 23% and the tie to the gap is gone (0.02).
-   - This changes every input built on that band (position, width, slope, midline hold) and the midline exit that reads it. It is part of the dataset rebuild.
+   - This changes every input built on that band (position, width, slope, midline hold) and the exits that read it. It is part of the dataset rebuild.
+   - **The slope stays within the day too** (Antigravity, second audit): the change of the within-day average since 25 bars ago, or since its first value of the day while the day is younger than that. It never reaches back to yesterday's close.
+   - **The width is compared with its own time of day:** the within-day band is narrow early by construction, so its width is divided by the median width at the same minute over the prior 20 sessions (not by a long-run median across all minutes, which would turn the input into a clock).
 
 ## 5. Item 3. The entry bar, fixed in advance
 1. **Score = the predicted cents of the best of the eight actions**, the average over the seeds. The old "70% of seeds agree" rule is dropped (the seeds agreed 99.6% of the time).
@@ -73,3 +75,30 @@ Re-check section 8 against your four points, then audit the reserved-year plan.
 3. The cost hurdle of the entry bar is 9 cents (SPY, next-day option), aligned with the reserved-year plan; action shares are logged.
 4. Section 4.4 adopts the within-day band (T3c); section 6 notes the two reads are already among the inputs.
 5. From T1: no row removed; the cap is one bound per symbol. From T2: the numbers behind the three-band rule and the 30-day floor. From T3a: the numbers in section 1. From T3b: the scalp's clock index.
+
+## 9. How the checks are computed, and what the dry run on the OLD outcomes showed (2 Dec 2026, about 23:10 AEST)
+Script `n1_checks_abcd_train2_v1.py` (allowed rows only; nothing fitted). Written before the new dataset exists and tried on the old one (`ag_a16_dataset.npz`, 425,088 rows, 1,476 days, six actions). Numbers: `n1_checks_old_dataset_v1.json`.
+**Definitions fixed here, before the new dataset is built:**
+- **The cap:** one bound per symbol = the 99th percentile of the absolute outcome over all that symbol's actions (about half a percent beyond on each side).
+- **A:** per action and symbol, mean of the capped outcomes minus mean of the uncapped; pass within 3 cents in every cell. Fallback as in section 3: the 99.8th percentile, then no cap.
+- **B:** per exit style, pooled over symbols: the row-by-row sum of call and put outcomes minus the drift allowance, with a day-clustered standard error. **A POSITIVE sum beyond 2 standard errors stops the build** (money from nowhere: a look-ahead or a built-in answer). **A negative sum beyond 2 standard errors is reported as a cost of that exit and does not stop the build** (it means the exit loses a little on both sides, which is a real property of exiting after adverse closes, not a fault in the data). This one-sided reading was added after the dry run below showed a small negative sum; it is stated before any new outcome exists.
+- **C:** the same in ten equal-count bands of the 5-minute band position. Stops the build if any cell is POSITIVE beyond 3 standard errors, or if more than 10% of cells are beyond 2 either way.
+- **D:** printed; cells above 60% winners with a mean at or below zero are listed.
+
+**The dry run on the old outcomes (real cents, before cost):**
+- **A fails for the runner** with this cap: the capped mean is 3 to 4.3 cents below the true mean (its large wins are cut). The other actions are within 1 cent. So the new dataset will most likely need the wider cap or none; the check does its job.
+- **B:** quick target -0.3 cents (z -0.6), runner +0.8 (z 0.4), midline -1.5 (z -2.1): a small cost on both sides, not money from nowhere.
+- **C passes** (2 of 30 cells beyond 2 standard errors, none beyond 3). **D flags nothing.**
+- **In real cents no band of the 5-minute band position pays for any exit style.** Every one of the 60 cell means lies between -3.3 and +6.2 cents before the 9-cent cost. The band position by itself is not an edge, at the edge or anywhere else.
+
+**What the OLD scoring made of the same outcomes** (its target: scaled by volatility, cost taken off, clipped at -150 / +250, fitted with Huber 75; the level it would fit, against the plain mean of what it scored):
+
+| Action | Where | Plain mean after cost | Level the old scoring fitted | Lift from the scoring |
+|---|---|---|---|---|
+| Call, quick target | price in the TOP tenth of its 5-minute band | -9.5 | +18.8 | +28.4 |
+| Put, quick target | price in the BOTTOM tenth | -8.9 | +26.8 | +35.6 |
+| Call, midline | top tenth | -10.4 | -1.0 | +9.3 |
+| Put, midline | bottom tenth | -10.0 | -0.2 | +9.8 |
+| Every other band, every action | | -5 to -14 | -16 to -38 | -5 to -30 |
+
+**Reading:** the old scoring turned a loss of about 9 cents a trade into an apparent gain of 19 to 27 cents in exactly one place: a quick-target trade taken in the direction of a stretched 5-minute band. Everywhere else it pushed the level down. That one place is where the frozen tree made 98% of its trades. The tree did what it was scored to do.

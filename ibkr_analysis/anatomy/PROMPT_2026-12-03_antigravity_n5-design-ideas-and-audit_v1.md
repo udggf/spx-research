@@ -89,3 +89,30 @@ One file, `AG_REPLY_2026-12-03_n5-design-ideas-and-audit_v1.md`, in `D:\0dte\ibk
 1. **The single confirmation will be on 2 Dec 2025 to 25 Nov 2026.** Calendar 2021 stays reserved and untouched. For B3: plan the development so that this one period is read exactly once, at the end, by a frozen design; say what has to be built for it (the N-family dataset stops at 19 Nov 2025) and how the build is kept from leaking (the guard, the frozen-future test).
 2. **Antigravity audits before any run:** the full plan and the code, not only this review.
 3. **The cap is "confirm" only:** other markets may confirm or cancel a chart signal and never start one. For B2: take that as fixed and say only how best to implement it.
+
+## 9. Added 3 Dec 2026 after talking the inputs through with the owner: the inputs of stage 1 (audit this list and design the interaction work)
+**Owner, in his words:** "Candle read and momentum are inseparable" and "we need to explore how those interact with each other, not in isolation; all those should ideally be presented together".
+
+**What the frozen tree did with its 70 inputs** (`TREE_AUTOPSY_2026-12-02_v1.md`, section 3): band position about 40% of the gain (the 5-minute band entered three times and supplied 60% of the score at the trades); four day-level inputs 22%, used in a zig-zag; the candle inputs 0.00% to 0.2% each. A tree chooses one input at a time, a candle alone says too little to be chosen, so the tree never reached the point of combining candle and momentum.
+
+**Proposal for stage 1 (to be audited, nothing coded):**
+1. About 25 inputs instead of 68: one version of each band position (no near-copies), a short momentum set, the day-so-far and larger-frame reads, the day-level inputs in three bands, time of day, one volume input.
+2. Candle and momentum enter as **joint reads**, each on the 1-minute and 5-minute frames for timing with the daily and 4-hour frames for the side:
+
+| Joint read | Candle part | Momentum part |
+|---|---|---|
+| Reversal sign at exhaustion | reversal candle (engulfing, long tail) | price stretched at the band and RSI at an extreme |
+| Follow-through | a big candle, then 2 or 3 more the same way | the slope turning with it |
+| Mid-band break, no reclaim | break of the middle line within 5 candles, no close back | momentum stays against the old trend |
+| Stall | highs stop rising on 1m, upper tails appear | 5m or 15m overstretched, slope flattening |
+| Volume turn | a big candle on heavy volume | after a long push one way |
+| With the larger frame | any of the above | agreeing or disagreeing with the daily and 4-hour side |
+
+3. Two ways to make them inseparable, to be chosen between or combined: build the joint reads as inputs; and / or interaction constraints so that a candle input may only be asked about in a branch that has already asked about momentum.
+4. A forced single direction (monotone constraint) on inputs where one direction is the only sensible one (price against the 1-minute middle line, the push from the open), to block the zig-zag use seen with VIX.
+
+**What I ask of you here:**
+- B8. Audit the list: what is missing, what is still a near-copy, what is slow enough inside a day to need banding (this joins A7).
+- B9. For each joint read, a definition with no hindsight and no free number: reuse the definitions already coded (the `pat*` scores and failed-push counts of your prep script, the sequence reads of `nbc_*_train2_v1.py`, the signs of `nbd_*_train2_v1.py`, the Layer 3b / 3c candle and volume codes). Where a number is needed and none is on file, say so; it must be fixed in the plan, not searched.
+- B10. **How to study interactions without spending the data.** The owner wants to see how the reads work together, not one at a time. Those reads were tested alone and as a points score on 2 Dec (36 checks at chance level; four or more points against none or one: +1.2 cents, t 0.46). Propose: which block of days is for exploring interactions and which block stays untouched to check what the exploration finds; the method (for example pair and triple tables with a fixed minimum of days a cell, or the interaction strength measured inside the fitted stage-1 tree); and how the number of combinations looked at is counted and paid for in the pass bar.
+- B11. Whether presenting the reads together is better done by the tree (inputs side by side, the tree finds the combinations) or by a pre-built combined state (for example a small table of "side from the larger frame x momentum state x candle sign"), and what each risks.

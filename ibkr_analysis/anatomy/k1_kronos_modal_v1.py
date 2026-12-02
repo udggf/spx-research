@@ -22,7 +22,7 @@ IDS = {"base": "NeoQuasar/Kronos-base", "small": "NeoQuasar/Kronos-small"}
 
 
 @app.function(gpu="A100", timeout=3300)  # owner 2 Dec: time it on a faster GPU, full run if the projection is under about US$2 (the L4 smoke projected about US$3.50)
-def forecast(model_key: str, lo: int, hi: int) -> dict:
+def forecast(model_key: str, lo: int, hi: int, amp: bool = True) -> dict:
     import inspect, re, sys, time
     sys.path.insert(0, "/kronos")
     import numpy as np
@@ -44,6 +44,8 @@ def forecast(model_key: str, lo: int, hi: int) -> dict:
     pb = inspect.signature(pred.predict_batch).parameters
     extra = {"verbose": False} if "verbose" in pb else {}
     torch.manual_seed(1000 + lo)
+    # speed only (the weights are untouched): TF32 matmuls and, when amp is on, half-precision autocast
+    torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
     pc, ph, pl = [], [], []
     t_pred = time.time(); CH = 96
     gs = D["g"].to_numpy()
@@ -53,7 +55,8 @@ def forecast(model_key: str, lo: int, hi: int) -> dict:
             dfs.append(Bv.iloc[g - 399:g + 1].reset_index(drop=True))
             xts.append(ts.iloc[g - 399:g + 1].reset_index(drop=True))
             yts.append(pd.Series(pd.date_range(ts.iloc[g] + pd.Timedelta(minutes=1), periods=15, freq="1min")))
-        out = pred.predict_batch(df_list=dfs, x_timestamp_list=xts, y_timestamp_list=yts, pred_len=15, T=1.0, top_p=0.9, sample_count=5, **extra)
+        with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
+            out = pred.predict_batch(df_list=dfs, x_timestamp_list=xts, y_timestamp_list=yts, pred_len=15, T=1.0, top_p=0.9, sample_count=5, **extra)
         for o in out:
             pc.append(float(o["close"].iloc[-1])); ph.append(float(o["high"].max())); pl.append(float(o["low"].min()))
     sec = time.time() - t_pred
@@ -70,7 +73,11 @@ def main(smoke: bool = False, models: str = "base"):
     os.makedirs(os.path.join(K1, "preds"), exist_ok=True)
     n = json.load(open(os.path.join(K1, "k1_meta.json")))["n_decisions"]
     if smoke:
-        r = forecast.remote("base", 0, 192)
+        r32 = forecast.remote("base", 0, 96, False)
+        r = forecast.remote("base", 0, 96, True)
+        import numpy as _np
+        a = _np.array(r32["pc"]); b = _np.array(r["pc"])
+        print("PARITY full precision vs half precision, same 96 decisions: full %.4f s a forecast, half %.4f s | forecast closes: correlation %.5f, mean |difference| %.3f dollars, non-finite in half %d" % (r32["pred_seconds"] / 96.0, r["pred_seconds"] / 96.0, float(_np.corrcoef(a, b)[0, 1]), float(_np.abs(a - b).mean()), int((~_np.isfinite(b)).sum())), flush=True)
         print("SMOKE: %d forecasts, prediction time %.1fs = %.4f s a forecast (whole call %.1fs) | gpu %s | torch %s | commit %s" % (
             len(r["pc"]), r["pred_seconds"], r["pred_seconds"] / len(r["pc"]), r["all_seconds"], r["gpu"], r["torch"], r["commit"]), flush=True)
         print("README lines with dates / pre-training:", r["readme_notes"], flush=True)

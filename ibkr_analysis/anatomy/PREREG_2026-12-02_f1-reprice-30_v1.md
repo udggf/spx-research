@@ -31,3 +31,9 @@ Script `f1rp_reprice_train2_v1.py`, numbers `f1rp_results_v1.json` (train2). The
 - Expiry of the 30 trades: 1 to 7 calendar days after the signal day (1 day for 10 of them, 2 to 5 days for 15, 6 or 7 days for 5).
 - **What this confirms:** the step from stored quotes to returns in the two older files is right: expiry, strike, entry ask, exit bid, commission.
 - **What it does not confirm:** the signal days themselves, and whether quotes one minute after the close could be traded at the size needed.
+
+## Addendum, done after the result and labelled as an extension (about 23:55 AEST): all 118, not only the 30
+After the run the 0DTE session sent the details of its rule that a plain reading would miss (entry at the first of 16:01 to 16:03 with a valid pair; exit at the first quote of 15:55 to 15:58; both windows three hours earlier on early-close days; Saturday-dated monthly expiries). I then ran my same code on every one of the 118 trades.
+- **116 of 118 identical** to the file with my plain reading (same strike, same return, largest difference 0.00).
+- **The other 2 are the two special cases it had described, and both match exactly once handled by hand:** 24 Dec 2018, an early-close day (entry 13:01: strike 235, ask 2.33, exit bid 9.00, +285.67%); 16 Aug 2013, where the nearest symbol is a Saturday-dated monthly that stopped trading that day, so the next expiry is the following week (strike 166, ask 1.18, exit bid 0.55, -54.58%).
+- **So 118 of 118 older trades are confirmed from the raw quotes.**

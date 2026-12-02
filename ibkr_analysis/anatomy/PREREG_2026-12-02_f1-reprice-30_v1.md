@@ -1,0 +1,23 @@
+# PREREG F1-RP: re-pricing a random 30 of the 118 older dip-call trades from the raw quotes, with separately written code
+
+**Status:** plan, committed before the run. Claude (A-line session), 2 Dec 2026, about 23:35 AEST by the server clock. Read-only on the 0DTE session's quote stores (`~/mm/conf_v1/c30/quotes`, `c47/quotes`). No quote is bought. No model.
+**Owner:** "Go" (to the offer: nobody outside the 0DTE session has checked the option prices in the 2013-2015 and 2016-2022 files).
+
+## What is checked
+The 118 priced signal rows of `c30/cycle30_sessions_v1.csv` (84) and `c47/cycle47_sessions_v1.csv` (34), column `r1601`. **30 are drawn at random** (seed 20261202, without replacement, from the 118 in date order).
+For each, my own code, written from the rule as the log states it and without reading the 0DTE session's script:
+1. Open the signal day's quote file; take the quotes stamped 16:01 New York.
+2. Expiry = the earliest listed expiry after the signal day among those quotes.
+3. Strike = the one where the call and the put are closest in price at that minute (mid prices), among strikes that have both.
+4. Entry = that call's ask at 16:01. Exit = the same contract's bid at 15:55 New York in the next session's file; no bid = 0.
+5. Return = (exit bid minus entry ask minus $1.40 a contract) over the entry ask.
+
+## How it is compared
+- **Level 1, fully independent:** my strike, my prices, against the file's `r1601`.
+- **Level 2, their strike:** where my strike differs from `r1601_K`, the same pricing on their strike, so a difference in strike choice is not mistaken for a difference in prices. Entry ask against `r1601_prem`, exit bid against `r1601_exit_bid`.
+- A trade MATCHES at level 2 if the return is within 0.5 of a percentage point.
+- **PRICES CONFIRMED** if at least 28 of the 30 match at level 2 and the average difference is within 1 point either way. Otherwise every mismatch is listed with both sets of numbers, and the 0DTE session is asked before anything is concluded.
+- Also reported: how often my strike equals theirs, and the mean return of the 30 under my fully independent pricing beside theirs.
+
+## What it cannot show
+That the signal days themselves are right (the rule that picks them), or that quotes after the close could really be traded at the size needed. It checks the arithmetic from stored quotes to returns.

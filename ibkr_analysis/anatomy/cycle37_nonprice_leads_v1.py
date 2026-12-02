@@ -48,7 +48,7 @@ def tot_ret(nm):
 
 D = load("SPY"); dvs = pd.read_csv(os.path.join(DD, "SPY_div.csv")); lv = lambda nm: load(nm).set_index("date").close.reindex(D.date.values).to_numpy(float)   # noqa: E731
 vix = lv("VIX"); G = trk.signals(D, dvs, vix); ac = G["ac"]; c = D.close.to_numpy(float); o = D.open.to_numpy(float); f_ = ac / c; n = len(D); dt = pd.to_datetime(D.date)
-rs = (ac / sh(ac, 1) - 1) * 100; y = sh(rs, -1); y_on = (sh(o * f_, -1) / ac - 1) * 100; y_day = y - y_on                    # SPY: next close-to-close, overnight, day session (%)
+rs = (ac / sh(ac, 1) - 1) * 100; y = sh(rs, -1); y_on = (sh(o * f_, -1) / ac - 1) * 100; y_day = y - y_on; y, y_on, y_day = y.copy(), y_on.copy(), y_day.copy()                    # SPY: next close-to-close, overnight, day session (%)
 DIP = BL(G["A"]) | BL(G["B"]) | BL(G["C"]); ma200 = S(ac).rolling(200).mean().to_numpy(); mv = lambda nm: tot_ret(nm).reindex(D.date.values).to_numpy(float)   # noqa: E731
 
 

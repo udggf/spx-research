@@ -103,3 +103,12 @@ for col in ("src", "side_name", "time", "hour", "daily trend", "stretch", "vix",
     for r in out["D_where_it_loses"][col]:
         print("   %-13s %-34s trades %4d | winners %4.1f%% | mean %+6.1f (t %s) | avg winner %s, avg loser %s" % (col, r["bucket"], r["trades"], r["winners_pct"], r["mean_c"], r["t"], r["avg_winner_c"], r["avg_loser_c"]))
 json.dump(out, open(os.path.join(HERE, "tree_open_results_v1.json"), "w"), indent=1)
+
+# ---- added after the first look: is "calm market" the same thing as "the sealed months"? cross-table of period x VIX third, and by year
+ALL["year"] = (ALL["date_int"] // 10000).astype(str)
+print("E. period x VIX third:")
+for (s_, v_), g in ALL.groupby(["src", "vix"], observed=True):
+    print("   %-13s %-9s trades %4d | winners %4.1f%% | mean %+6.1f" % (s_, v_, len(g), 100 * g["win"].mean(), g["mv_c"].mean()))
+print("   VIX third cut points (prior-day VIX, standardised input):", [round(float(x), 2) for x in np.quantile(XA[:, 43], [1 / 3, 2 / 3])], "-> VIX about", [round(18 + 8 * float(x), 1) for x in np.quantile(XA[:, 43], [1 / 3, 2 / 3])])
+for y, g in ALL.groupby("year"):
+    print("   year %s: trades %4d | winners %4.1f%% | mean %+6.1f | share of trades in the low-VIX third %4.0f%%" % (y, len(g), 100 * g["win"].mean(), g["mv_c"].mean(), 100 * (g["vix"] == "VIX low").mean()))

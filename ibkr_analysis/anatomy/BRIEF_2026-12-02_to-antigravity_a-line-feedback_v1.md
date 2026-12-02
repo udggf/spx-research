@@ -76,3 +76,10 @@ If the owner gives you a different task, do that task. Do not start this one on 
 - **What to skip:** more passes, more experts, more symbols, calendar columns, agreement rules. All measured, all nothing.
 - **When to stop and ask:** before any spend (Modal, Databento), before any new design, whenever a number looks better than the 7 to 11 cent seed spread can support, and whenever a file you need sits in the sealed months.
 - **How to report:** the table first, then what failed and why, then the next concrete test. Plain words, cents and percent, AEST times.
+
+## 8. Corrections after Antigravity's review (2 Dec 2026)
+Antigravity checked this brief against the files. Four of its five points are right and one is right with a limit. The full text is in `CYCLE_LOG_0dte_v1.md`, "Correction after Antigravity's review of the A-line brief". In short:
+- Section 2, "decisions every minute ... overstated the t values": **wrong, withdrawn.** Scored trades never overlapped and t was clustered by day.
+- Section 1 and 7, arm T "same inputs": **wrong.** The tree saw 70 columns at the decision bar, not the bar sequences, and was trained only on the four-symbol pool.
+- Section 6, option-chain inputs as the open next line: **withdrawn.** That track was tested and closed on 26-27 Nov (roadmap v1.1, independent review B3). The Databento pull was stopped at US$0.16.
+- The A16 freeze rule had no cost gate. It is not rewritten after the result; arm S may be recorded beside arm T on forward days if the owner says Go.

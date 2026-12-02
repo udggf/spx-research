@@ -51,6 +51,20 @@ def plan():
     print(f"signal function against cycle 30's list, 24 Mar 2016 - 28 Apr 2022: both {len(old & new)}, only cycle 30's list {len(old - new)}, only the function {len(new - old)}", flush=True)
     sg = signal_days(); print(f"signal days 1 Apr 2013 - 31 Dec 2015: {len(sg)} | by year", {y: sum(d[:4] == y for d in sg) for y in ("2013", "2014", "2015")}, "| by weekday (0 = Monday)", {w: sum(pd.Timestamp(d).weekday() == w for d in sg) for w in range(5)}, flush=True)
     c.plan()
+    # amendment 1 (before any quote is bought): until February 2015 the monthly expiry was dated on a SATURDAY (last trade on the Friday), which
+    # cycle 30's weekday-only list cannot see, so the sessions of each monthly-expiry week had no expiry. Add it where its last trading day is
+    # the next session or later.
+    cl = c.client(); D, NX, C = c.days(); P = json.load(open(c.J("plan.json"))); n = 0
+    for d in D:
+        if P[d]["exp"]: continue
+        sat = [e.strftime("%y%m%d") for e in pd.date_range(pd.Timestamp(d) + pd.Timedelta(days=1), pd.Timestamp(d) + pd.Timedelta(days=7)) if e.weekday() == 5 and (e - pd.Timedelta(days=1)).strftime("%Y-%m-%d") >= NX[d]]
+        if not sat: continue
+        ks = [round(C[d] * 2) / 2 + 0.5 * j for j in range(-8, 9)]; cand = [f"{'SPY':<6s}{e}{r}{int(round(k * 1000)):08d}" for e in sat for k in ks for r in "CP"]
+        res = cl.symbology.resolve(dataset=c.DATASET, symbols=cand, stype_in="raw_symbol", stype_out="instrument_id", start_date=d, end_date=(pd.Timestamp(d) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")).get("result", {})
+        live = [x for x in cand if res.get(x)]
+        if live: P[d] = dict(x=NX[d], exp=sat[0], syms=live); n += 1
+    json.dump(P, open(c.J("plan.json"), "w")); sg = signal_days()
+    print(f"amendment 1: Saturday-dated monthly expiry added on {n} sessions; sessions with an expiry now {sum(1 for v in P.values() if v['exp'])} of {len(P)}; signal days with an expiry {sum(1 for x in sg if P[x]['exp'])} of {len(sg)}", flush=True)
 
 
 def score():

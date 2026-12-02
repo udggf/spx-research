@@ -47,3 +47,6 @@
 ## 8. What needs the owner's yes before the run
 - **Download, inside the Modal container only:** the Kronos code (github.com/shiyu-coder/Kronos, MIT licence, a few MB) and three files sets from Hugging Face: `NeoQuasar/Kronos-base` (about 400 MB), `NeoQuasar/Kronos-small` (about 100 MB), `NeoQuasar/Kronos-Tokenizer-base` (tens of MB). Sizes are estimates from the parameter counts; the licence of the weights is not stated on the page read (the code is MIT).
 - **Modal cost:** a hard cap of US$1.00, on a small GPU. A smoke run of 64 forecasts is timed first; the full run starts only if the projected cost is under the cap. Modal spend so far on this work is an estimated US$6 to US$7 of the roughly US$8 limit, so this would reach the limit.
+
+## RESULT (2 Dec 2026): NO LEAD; closed without variants
+Full text in `CYCLE_LOG_0dte_v1.md`, "K1 RESULT". Kronos-base: 755 trades, +12.24 cents a trade, day-clustered t 1.32, halves +20.33 / +3.27, above 96.2% of random draws; the plain reversal control made +13.10 cents (t 1.73) on the same rule, so Kronos does not beat it. All decisions: rank correlation with the realised move -0.011, hit rate 48.9%. Section 6's precision estimate was wrong: the traded moments have a standard deviation of 195 cents, not 65, so the standard error was about 9 cents, not 2. Only Kronos-base was run (cost cap). Cost about US$1.20.

@@ -31,3 +31,9 @@
 
 ## 6. Cost
 - None. About one hour of train2 CPU once, then a few seconds a day.
+
+## 7. Amendment before any forward day exists (2 Dec 2026, about 16:27 AEST; owner: "I approve dont undertrain")
+- The first fit of book TQ ran into arm T's cap of 400 trees on most of its models (for example 384 to 400 on four of six actions), so the early-stopping rule (stop after 30 rounds without a better validation loss) never got to decide. With 416 inputs the tree needs more rounds than with 70.
+- **Change, for book TQ only:** the cap is raised from 400 to 2000 trees. Everything else is unchanged, and the early-stopping rule now sets the length. The first fit is discarded; no forward day was scored with it.
+- This uses the validation loss only, which the recipe already used. No trade result on 2022 to April 2026 is computed.
+- **Not changed:** arm T (the frozen design keeps its 400 cap, as scored in A16; a few of its models also end near the cap, which is part of what was frozen) and book TS (its models stop well below the cap).

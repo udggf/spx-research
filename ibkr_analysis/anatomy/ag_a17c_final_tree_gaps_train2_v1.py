@@ -15,6 +15,9 @@ import ag_a17_final_tree_train2_v1 as T
 import ag_a17b_net_lib_v1 as N
 
 BOOKS = ("TS", "TQ")
+# Tree cap per book. TS keeps arm T's 400. TQ: owner 2 Dec 2026 ("I approve dont undertrain") after its first fit ran into the 400 cap on most
+# models (416 inputs need more trees): cap 2000, so the recipe's own early stopping (30 rounds on the validation loss) decides the length.
+CAP = {"TS": 400, "TQ": 2000}
 
 
 def X_of(F, tag, rows=None):
@@ -35,7 +38,8 @@ def main():
     Y = D["Y_moves"].astype(np.float32); vol = D["dec_vol"].astype(np.float64)
     tm = D["dec_tm"]; entm = D["dec_entm"]; yex = D["Y_exm"]; m15 = D["mv_15m"]
     in_val = (dt >= 20251101) & (dt <= 20260430)
-    for tag in BOOKS:
+    for tag in ([a for a in sys.argv[1:] if a in BOOKS] or BOOKS):
+        T.PARAMS = dict(T.PARAMS, n_estimators=CAP[tag])
         ok = (sym == 0) if tag == "TS" else np.ones(len(dt), bool)
         X = X_of(D, tag)
         m_tr = (dt <= 20251031) & ok; m_val = in_val & ok
@@ -65,7 +69,7 @@ def main():
                     tag, "SPY rows only, 70 decision-bar inputs" if tag == "TS" else "four-symbol pool, 416 inputs with the bar sequences"),
                 "seeds": list(T.SEEDS), "agree": S.AGREE, "q_star": q_star, "quantile_selection": tried, "drift_raw_cents": [float(x) for x in drift],
                 "trees_per_action": trees, "train_rows": int(m_tr.sum()), "inputs": int(X.shape[1]), "val_score_level_at_q_star": float(np.quantile(sc_v, q_star)),
-                "model_files_sha256_16": allh}
+                "model_files_sha256_16": allh, "tree_cap": CAP[tag], "models_within_30_of_cap": int(sum(1 for v in trees.values() for x in v if x > CAP[tag] - 30))}
         json.dump(meta, open(os.path.join(T.MODEL_DIR, "meta_%s.json" % tag), "w"), indent=1)
         print("[A17c %s] DONE: inputs %d, train rows %d, quantile %.3f, selection %s, score level %.2f, files hash %s [%.0fs]" % (
             tag, X.shape[1], int(m_tr.sum()), q_star, tried, meta["val_score_level_at_q_star"], allh, time.time() - t0), flush=True)

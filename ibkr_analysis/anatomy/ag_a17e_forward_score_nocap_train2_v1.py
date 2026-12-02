@@ -20,7 +20,7 @@ FWD = os.path.join(HERE, "a17_fwd")
 COLS = ["date_int", "date", "tm", "ent_m", "ex_m", "hold_m", "act", "side", "style", "score", "mv_c", "mv_nodrift_c", "mv_15m_c"]
 
 
-def sim(dt_arr, tm_arr, entm_arr, ymv_arr, yex_arr, m15_arr, score_arr, act_arr, drift_vec, thr, max_per_day=None):
+def sim(dt_arr, tm_arr, entm_arr, ymv_arr, yex_arr, m15_arr, score_arr, act_arr, drift_vec, thr, max_per_day=None, gap=10):
     """`ag_a15_score_train2_v1.sim_trades_on_split` with the daily cap as a parameter (None = no cap). Nothing else differs."""
     picks = []
     u_days, st = np.unique(dt_arr, return_index=True); en = np.append(st[1:], len(dt_arr))
@@ -35,7 +35,7 @@ def sim(dt_arr, tm_arr, entm_arr, ymv_arr, yex_arr, m15_arr, score_arr, act_arr,
             a = int(act_arr[k]); side = 1 if a < 3 else -1; mv = float(ymv_arr[k, a]); ex_m = int(yex_arr[k, a]); ent_m = int(entm_arr[k])
             picks.append(dict(date_int=int(d_i), date=B.dt_str(d_i), tm=tm, ent_m=ent_m, ex_m=ex_m, hold_m=ex_m - ent_m, act=a, side=side, style=a % 3, score=sc,
                               mv_c=mv, mv_nodrift_c=mv - float(drift_vec[a]), mv_15m_c=float(side * m15_arr[k])))
-            taken += 1; nxt_m = ex_m + 10
+            taken += 1; nxt_m = ex_m + gap
     return pd.DataFrame(picks, columns=COLS)
 
 
@@ -56,7 +56,7 @@ def book_scores(F, book):
     return meta["q_star"], np.array(meta["drift_raw_cents"], np.float32), cf, sc, sct, act
 
 
-def ledger(book, F):
+def ledger(book, F, gap=10, tag="nc"):
     r = book_scores(F, book)
     if r is None:
         print("[A17e %s] not started: skipped" % book, flush=True); return
@@ -68,8 +68,8 @@ def ledger(book, F):
     same = (len(ref) == len(chk)) and (len(ref) == 0 or (ref[["date_int", "tm", "act"]].to_numpy() == chk[["date_int", "tm", "act"]].to_numpy()).all())
     if not same:
         sys.exit("[A17e %s] STOP: with the cap at 2 this does not reproduce the capped scorer" % book)
-    tr = sim(*a, drift, thr, max_per_day=None); tr["counted"] = (tr["date_int"] >= COUNT_FROM).astype(int)
-    pre = os.path.join(FWD, "a17nc_%s_forward_" % book); DAYS_CSV, TRADES_CSV = pre + "days.csv", pre + "trades.csv"
+    tr = sim(*a, drift, thr, max_per_day=None, gap=gap); tr["counted"] = (tr["date_int"] >= COUNT_FROM).astype(int)
+    pre = os.path.join(FWD, "a17%s_%s_forward_" % (tag, book)); DAYS_CSV, TRADES_CSV = pre + "days.csv", pre + "trades.csv"
     stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()); rows = []
     for d in np.unique(dt):
         t_d = tr[tr["date_int"] == d]; c_d = chk[chk["date_int"] == d]
@@ -86,11 +86,11 @@ def ledger(book, F):
         t_new = tr[tr["date_int"].isin(set(new_days["date_int"]))]
         if len(t_new): t_new.assign(recorded_utc=stamp).to_csv(TRADES_CSV, mode="a", header=not os.path.exists(TRADES_CSV), index=False)
     led = pd.read_csv(DAYS_CSV); led = led[led["counted"] == 1]
-    json.dump({"book": book + " (no daily cap)", "updated_utc": stamp, "counted_from": COUNT_FROM, "counted_days": int(len(led)), "trades": int(led["trades"].sum()), "trades_capped": int(led["trades_capped"].sum()),
+    json.dump({"book": book + " (no daily cap, %d-minute gap after an exit)" % gap, "updated_utc": stamp, "counted_from": COUNT_FROM, "counted_days": int(len(led)), "trades": int(led["trades"].sum()), "trades_capped": int(led["trades_capped"].sum()),
                "total_c": round(float(led["pnl_c"].sum()), 2), "total_capped_c": round(float(led["pnl_capped_c"].sum()), 2), "ledger_mismatch_days": int(len(bad))}, open(pre + "summary.json", "w"), indent=1)
     wu = days[days["counted"] == 0]
-    print("[A17e %s] %s | new days written %d | counted days %d: trades %d uncapped, %d capped | warm-up days: %d uncapped, %d capped | mismatch days %d" % (
-        book, stamp, len(new_days), len(led), int(led["trades"].sum()), int(led["trades_capped"].sum()), int(wu["trades"].sum()), int(wu["trades_capped"].sum()), len(bad)), flush=True)
+    print("[A17e %s %s] %s | new days written %d | counted days %d: trades %d uncapped, %d capped | warm-up days: %d uncapped, %d capped | mismatch days %d" % (
+        book, tag, stamp, len(new_days), len(led), int(led["trades"].sum()), int(led["trades_capped"].sum()), int(wu["trades"].sum()), int(wu["trades_capped"].sum()), len(bad)), flush=True)
 
 
 def describe():
@@ -119,4 +119,5 @@ if __name__ == "__main__":
     else:
         F = np.load(os.path.join(FWD, "fwd_SPY.npz"))
         for book in ("T", "S", "TS", "TQ"):
-            ledger(book, F)
+            ledger(book, F, 10, "nc")
+            ledger(book, F, 0, "ncg")   # owner 2 Dec: also without the 10-minute gap after an exit (recorded from the first counted day)

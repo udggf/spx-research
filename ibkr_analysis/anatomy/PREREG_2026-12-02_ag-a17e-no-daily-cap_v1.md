@@ -23,3 +23,8 @@
 - The pass and fail rules are unchanged (A17 section 8; A17d section 5: arm T t of 2.0, books S / TS / TQ t of 2.5; comparison with the benchmark after cost), now applied to the **uncapped** ledger of each book.
 - Each read shows, per book: uncapped, capped, and the paired day-by-day difference between them net of 9 cents a trade (what the extra trades added or lost).
 - Capped and uncapped are the same model and mostly the same trades, so they are one book read two ways, not two chances.
+
+## 5. Amendment before the first counted session (2 Dec 2026, about 18:40 AEST): a third reading, without the 10-minute gap
+- Claude asked the owner whether to remove the 10-minute gap after an exit as well. His reply began "Yes please" and went on to another request, so it is not certain the "yes" was for the gap.
+- So that either answer is honoured from the first counted day, each book also gets a ledger **with no daily cap and no gap** (`a17_fwd/a17ncg_<book>_forward_*`): a new entry is allowed at the first decision at or after the exit. One position at a time is still kept.
+- **Which one is judged, fixed now so it cannot be picked after results:** the judged ledger is "no cap, gap kept" (section 1) **unless the owner confirms before 09:30 New York on 2 Dec (00:30 AEST, 3 Dec) that the gap goes too**; then it is "no cap, no gap". The other is shown beside it as information. His confirmation, or its absence, is logged with the time.

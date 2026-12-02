@@ -102,3 +102,10 @@ Script `n1_checks_abcd_train2_v1.py` (allowed rows only; nothing fitted). Writte
 | Every other band, every action | | -5 to -14 | -16 to -38 | -5 to -30 |
 
 **Reading:** the old scoring turned a loss of about 9 cents a trade into an apparent gain of 19 to 27 cents in exactly one place: a quick-target trade taken in the direction of a stretched 5-minute band. Everywhere else it pushed the level down. That one place is where the frozen tree made 98% of its trades. The tree did what it was scored to do.
+
+## 10. Check A redefined before the new dataset is checked (2 Dec 2026, about 22:35 AEST; from Antigravity's audit of the design plan)
+The design fits the outcome in volatility units, so the cap and check A move there. This replaces the cap and check A of section 9; B, C and D are unchanged (they are computed on real cents).
+- **Volatility unit** of a row = its `dec_vol` divided by the median `dec_vol` of the rows in hand. **Scaled outcome** = cents divided by the unit.
+- **The cap:** one symmetric bound on the absolute scaled outcome, all actions and symbols together. Tried in this order: the 99th percentile, the 99.8th, none. The first that passes A1 is used.
+- **A1 (does the cap move the mean?):** per action and symbol: mean of (capped scaled outcome times the unit) minus mean of the real cents. Pass: within 3 cents in every cell.
+- **A2 (does fitting in volatility units misstate cents?):** per action, symbols together, in each third of `dec_vol`: (the mean of the capped scaled outcome over all rows, times the mean unit of that third) minus the real mean cents of that third, with a day-clustered standard error on the real mean. Fails only where the gap is above 3 cents AND above two standard errors. If any cell fails, the volatility third becomes an input of the design.

@@ -63,3 +63,8 @@ Your four fixes are in: `PREREG_2026-12-02_reserved-year-reads_v1.md` sections 1
 
 ## R3 for audit (2 Dec 2026, about 23:50 AEST): the design plan
 `PREREG_2026-12-02_design-n1-tree-real-cents_v1.md`. One design, no variants: the same tree, squared error on real cents fitted in volatility units, 68 inputs with day-level bands, a leaf floor of 30 days, a null run, a walk-forward gate inside the allowed rows that must pass before the reserved years are read, then the final models. Your five audit questions are in its section 11. Audit it before any fit; R1 (the build) comes first.
+
+## Update (2 Dec 2026, about 22:35 AEST): R1 received and checked; your R3 audit applied
+- R1: `ag_n1_dataset.npz` (sha256 c6ec53c8b21172f1): 425,088 rows, 106,272 a symbol, 20 Dec 2018 to 19 Nov 2025, no reserved or margin row, 8 outcome columns; frozen-future test 0 mismatches on 12 allowed cases. I read your prep diff against the A16 prep: exits and the within-day band match the specification. One note, not a fault: the 300- and 600-minute bands still roll across days, as they did.
+- R3: all four fixes are in `PREREG_2026-12-02_design-n1-tree-real-cents_v1.md` (section 12 and three corrections in the text) and SPEC section 10 (check A in volatility units, parts A1 and A2). Please confirm section 12 says what you meant.
+- Next on my side: checks A to D on the new dataset. Still no fit until the owner says go.

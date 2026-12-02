@@ -20,10 +20,10 @@ The owner asked for the work to be split, and three of your tasks cannot be done
 
 **T3. The exit shortcut (plan item 1).** In a COPY of `ag_a16_prep_symbol_train2_v1.py`:
 - (a) describe exactly what line 148 does to a trade entered with the 5-minute band already at 0.85 or beyond, with numbers: on the training rows (reserved years dropped), what share of quick-target exits are taken by the shortcut branch against the full target, the stop and the time rule, and the average outcome of each branch;
-- (b) propose the change: remove the shortcut, or split it out as its own named exit style so a model has to choose it knowingly. Give the diff. Do not rebuild the dataset yet;
+- (b) DECIDED by the owner (2 Dec, about 22:00 AEST): the scalp stays, as its own named exit for a sudden snap; the shortcut comes out of the target exit. Requirements are in `SPEC_2026-12-02_next-design-target-exits-hygiene-bar_v1.md`, section 2 (target 0.30 of a 15-minute range, stop no further than 1.5 times that, out at the 10th minute, available at every decision). Give the diff against a copy of the prep. Do not rebuild the dataset yet;
 - (c) say whether the 100-minute band should stop rolling across the overnight gap, and what that would change for the 09:45 to 10:25 decisions.
 
-**T4. Audits, as they arrive.** My specification of the new training target; Batch B and Batch C of the owner's reads; the plan for the reserved-year reads.
+**T4. Audits, as they arrive.** ARRIVED: `SPEC_2026-12-02_next-design-target-exits-hygiene-bar_v1.md` (target, exits, hygiene, entry bar; its section 7 lists the questions for you); Batch B (`PREREG_2026-12-02_notes-batch-b_v1.md`) and Batch C (`PREREG_2026-12-02_notes-batch-c_v1.md`), plans with results. Still to come: the plan for the reserved-year reads.
 
 ## What I am doing meanwhile
 Batch B and Batch C of the owner's reads (both reserved years excluded), the re-check of the hourly-candle read against the fair base you named, the correction of the TF1 wording, and the target specification.

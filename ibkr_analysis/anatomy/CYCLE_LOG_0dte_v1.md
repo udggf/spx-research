@@ -3247,3 +3247,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 ### Antigravity re-audit of N6 part 2, the freeze and the forward code (evening 3 Dec 2026; recorded by Claude, A-line)
 - `AG_REAUDIT_2026-12-03_n6-part2-freeze_v1.md`: "A RESULT IS AFFECTED". The gate's day permutation tested the before-cost mean (cost subtracted on both sides): after-cost p is 0.020-0.026, not below 0.001. Gate verdict unchanged (NO PASS). Freeze clean; null drift is noise; forward guards safe; four forward fixes (D-S1 to D-S4) applied, reload and parity tests PASS again. Recommendation: do not read the reserved year now; forward paper. Plan section 20.
 - Owner, 3 Dec 2026: "1. sure. dont read 2 yet". N6 forward record in cron on train2 (40 22,23 * * 1-5 UTC, after the A17 fetch); reserved year not read. Plan section 21.
+
+### Daily turn signs C1 / C2 / C7 from the Gemini divergence report (3 Dec 2026, about 20:30 AEST; Claude, A-line): all NO PASS
+- `PREREG_2026-12-03_daily-turn-signs-c1-c2-c7_v1.md` (commit `90872a6` before the run). C1 hidden counter-selling: right direction 2022-2025 (-0.24% next day, p 0.10) but only 31 signal days in the check block. C2 overstretched trend: wrong way everywhere (stretched SPY trends continue). C7 late-day run reverses: +0.27% over 2 days in 2022-2024, p 0.051, but reversed in 2025.

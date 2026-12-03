@@ -3253,3 +3253,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Late-day selloff (C7) as a filter on the dip-call F1 (3 Dec 2026 evening AEST; Claude, A-line): NO PASS, wrong way
 - `PREREG_2026-12-03_late-selloff-filter-on-dip-call-f1_v1.md` (commit `f80655e` before the run). 70 F1 trades on allowed days; the 20 with a strong late selloff earned +0.4% a trade against +53.4% on the rest (p 0.92). Not a filter for F1.
+
+### Volume x down day (V), drift burst (B), 15-minute jumps (J) from the Gemini cross-market report (3 Dec 2026 evening AEST; Claude, A-line): all NO PASS
+- `PREREG_2026-12-03_volume-burst-jump-reversals_v1.md` (commit `98949e3` before the run). V: high-volume down days bounce more in 1993-2020 and 2025 but less in 2022-2024; no lift for the dip-call F1 (+10.6% vs +30.2% a trade). B: no reversal after SPY minute drift bursts (5 and 15 minutes about zero). J: 15-minute jumps without a scheduled event did not fade; in 2022-2024 they ran on over the hour (observation only; the look block disagrees).

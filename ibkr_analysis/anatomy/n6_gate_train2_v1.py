@@ -11,8 +11,9 @@ clip((outcome - p1) / p1, -2, 2) with weight p1 squared, from 14 inputs (five da
 factors). Final prediction: stage 1 untouched when it is zero or negative; otherwise stage 1 x clip(1 + stage 2, 0, 2).
 Entry: one SPY position at a time; score in the top 2% of the previous 60 scored sessions AND above max(6, 9 x volatility against
 normal) cents; first 20 sessions of a test stretch scored but not traded.
-ENTRY_ACTIONS is the fixed list of actions that may be entered. It is a constant to be settled by the owner and Antigravity before
-the audit closes (step 0 found that the best-of-eight choice is where the old ranking broke); nothing searches over it.
+ENTRY_ACTIONS = call target and put target only (Antigravity, audit of 3 Dec, section F): the pair that step 1 validated; step 0 found
+that the best-of-eight choice is where the old ranking broke. Tree models are fitted for these two actions only. The 60-day top-2%
+bar is taken on the score in volatility units; the cost hurdle max(6, 9 x volatility) stays in cents.
 Choices made where the SPEC left room, flagged for the audit: the weekly bootstrap and the day permutation test the AFTER-COST mean
 (result minus 9 cents) against zero; the training rows of a fold are all allowed rows before the test year less the last 5 sessions."""
 import json, os, sys, time
@@ -27,7 +28,7 @@ import n6_inputs_lib as L
 STAGE = sys.argv[1]; T0 = time.time(); P = lambda *a: print(*a, flush=True)  # noqa: E731
 OUT = os.path.join(HERE, "n6_out"); COST = 9.0
 ACT = ["call_scalp", "call_target", "call_midline", "call_runner", "put_scalp", "put_target", "put_midline", "put_runner"]
-ENTRY_ACTIONS = list(range(8))                    # TO BE SETTLED BEFORE THE AUDIT CLOSES (see the header)
+ENTRY_ACTIONS = [1, 5]                            # call target, put target: fixed by the audit of 3 Dec (section F), the pair step 1 validated; no search
 D = np.load(os.path.join(HERE, "ag_n1_dataset.npz")); Zf = np.load(os.path.join(HERE, "ag_n6_inputs.npz"))
 dt = D["dec_dt"].astype(np.int64); tm = D["dec_tm"].astype(np.int64); sym = D["dec_sym"].astype(int); vol = D["dec_vol"].astype(np.float64)
 H.refuse(dt, "N6 gate"); assert H.keep(dt).all() and (Zf["dec_dt"] == dt).all() and (Zf["dec_tm"] == tm).all() and (Zf["dec_sym"] == sym).all()
@@ -72,9 +73,9 @@ def bagged_trees(Xall, target, weight, m_fit, prm, mcs0, tag, n_bags=10, row_ok=
         models = {}; its = np.zeros((n_bags, 8), int); min_days = 10 ** 9; skipped = set()
         for b in range(n_bags):
             days_b = np.random.default_rng(1000 + b).choice(tr_s, int(0.7 * len(tr_s)), replace=False); m_b = m_fit & np.isin(dt, days_b)
-            for a in range(8):
+            for a in ENTRY_ACTIONS:
                 mt = m_b if row_ok is None else (m_b & row_ok[:, a]); ms = m_stop if row_ok is None else (m_stop & row_ok[:, a])
-                if mt.sum() < 4 * mcs or ms.sum() < mcs or len(np.unique(dt[mt])) < 120: skipped.add(a); continue
+                if mt.sum() < 4 * mcs or ms.sum() < 200 or len(np.unique(dt[ms])) < 20 or len(np.unique(dt[mt])) < 120: skipped.add(a); continue
                 mdl = lgb.LGBMRegressor(random_state=1000 + b, min_child_samples=mcs, **prm)
                 mdl.fit(Xall[mt], target[mt, a], sample_weight=None if weight is None else weight[mt, a], eval_set=[(Xall[ms], target[ms, a])],
                         eval_sample_weight=None if weight is None else [weight[ms, a]], eval_metric="l2", callbacks=[lgb.early_stopping(50, verbose=False)])
@@ -97,6 +98,7 @@ def stage1_fit(m_fit, Zc, tag):
     """Returns predict(rows) -> (n, 8) volatility units, with every statistic taken from the rows of m_fit only."""
     q6 = np.quantile(X1[m_fit, 19], [1 / 3, 2 / 3]); s6 = np.searchsorted(q6, X1[:, 19]).astype(np.float64) - 1.0
     if ARM == "B":
+        assert SMOKE, "step 1 chose the surfaces arm; the tree arm would first need the shared early stopping of audit section F"
         XB = X1.copy(); XB[:, 19] = s6
         prm = dict(objective="regression", learning_rate=0.03, num_leaves=15, max_depth=4, extra_trees=True, colsample_bytree=0.8, reg_lambda=10.0, n_estimators=2000, n_jobs=6, verbose=-1)
         return bagged_trees(XB, Zc, None, m_fit, prm, 2000, tag + " stage 1")
@@ -120,14 +122,14 @@ def stage1_fit(m_fit, Zc, tag):
         return np.column_stack(blocks)
 
     PF = design(fr, fit=True); YF = Zc[fr]; dF = dt[fr]; is_main = np.arange(898) < 58; assert PF.shape[1] == 898
-    grid = [np.where(is_main, lm, li) for lm in (1e2, 1e3, 1e4, 1e5) for li in (1e2, 1e3, 1e4, 1e5)]; err = np.zeros(16)
+    grid = [np.where(is_main, len(PF) * cm, len(PF) * ci) for cm in (0.1, 1.0, 10.0, 100.0) for ci in (0.1, 1.0, 10.0, 100.0)]; err = np.zeros(16)
     for held, purge in day_blocks(np.unique(dF)):
         tr = ~np.isin(dF, purge); va = np.isin(dF, held); Pt = PF[tr]; Yt = YF[tr]; mu = Pt.mean(axis=0); yb = Yt.mean(axis=0)
         G = Pt.T @ Pt - len(Pt) * np.outer(mu, mu); R = Pt.T @ Yt - len(Pt) * np.outer(mu, yb); Pv = PF[va] - mu
-        for gi, lam in enumerate(grid): err[gi] += float(((Pv @ np.linalg.solve(G + np.diag(lam), R) + yb - YF[va]) ** 2).sum())
+        for gi, lam in enumerate(grid): err[gi] += float(((Pv @ np.linalg.solve(G + np.diag(lam), R)[:, ENTRY_ACTIONS] + yb[ENTRY_ACTIONS] - YF[va][:, ENTRY_ACTIONS]) ** 2).sum())
     lam = grid[int(np.argmin(err))]; mu = PF.mean(axis=0); yb = YF.mean(axis=0)
     beta = np.linalg.solve(PF.T @ PF - len(PF) * np.outer(mu, mu) + np.diag(lam), PF.T @ YF - len(PF) * np.outer(mu, yb)); icpt = yb - mu @ beta
-    P("  [%s stage 1] ridge penalties main %g, interaction %g [%.0fs]" % (tag, lam[0], lam[-1], time.time() - T0))
+    P("  [%s stage 1] ridge penalties main %gxN, interaction %gxN [%.0fs]" % (tag, lam[0] / len(PF), lam[-1] / len(PF), time.time() - T0))
 
     def predict(rows):
         out = np.zeros((len(rows), 8))
@@ -173,12 +175,12 @@ def fit_fold(f, Yuse, tag):
 
 def simulate(rows, cents, uu, Yres, EXres, use_bar=True):
     o = np.lexsort((tm[rows], dt[rows])); rows = rows[o]; cents = cents[o][:, ENTRY_ACTIONS]; uu = uu[o]
-    score = cents.max(axis=1); act = np.array(ENTRY_ACTIONS)[cents.argmax(axis=1)]; d = dt[rows]; days = np.unique(d); byday = {x: np.where(d == x)[0] for x in days}; tr = []
+    score = cents.max(axis=1); act = np.array(ENTRY_ACTIONS)[cents.argmax(axis=1)]; su = score / uu; d = dt[rows]; days = np.unique(d); byday = {x: np.where(d == x)[0] for x in days}; tr = []
     for i, x in enumerate(days):
         if i < 20: continue
-        thr = float(np.quantile(np.concatenate([score[byday[y]] for y in days[max(0, i - 60):i]]), 0.98)); busy = -1
+        thr = float(np.quantile(np.concatenate([su[byday[y]] for y in days[max(0, i - 60):i]]), 0.98)); busy = -1        # the rank bar in volatility units
         for j in byday[x]:
-            if score[j] >= thr and (not use_bar or score[j] > max(6.0, COST * uu[j])) and tm[rows[j]] >= busy:
+            if su[j] >= thr and (not use_bar or score[j] > max(6.0, COST * uu[j])) and tm[rows[j]] >= busy:
                 r = rows[j]; a = int(act[j]); busy = int(EXres[r, a]); tr.append((int(x), int(tm[r]), a, float(score[j]), float(Yres[r, a]), float(uu[j])))
     return pd.DataFrame(tr, columns=["date", "tm", "action", "score_c", "result_c", "u"]), int(len(days)) - 20
 

@@ -28,6 +28,7 @@ import n6_inputs_lib as L
 STAGE = sys.argv[1]; T0 = time.time(); P = lambda *a: print(*a, flush=True)  # noqa: E731
 OUT = os.path.join(HERE, "n6_out"); COST = 9.0
 ACT = ["call_scalp", "call_target", "call_midline", "call_runner", "put_scalp", "put_target", "put_midline", "put_runner"]
+CENTS_HURDLE = False                              # False = rank-only entry (the damped model predicts about 1 unit; a 6-to-9-cent hurdle would block every trade). TO BE CONFIRMED BY THE OWNER before a real run
 ENTRY_ACTIONS = [1, 5]                            # call target, put target: fixed by the audit of 3 Dec (section F), the pair step 1 validated; no search
 D = np.load(os.path.join(HERE, "ag_n1_dataset.npz")); Zf = np.load(os.path.join(HERE, "ag_n6_inputs.npz"))
 dt = D["dec_dt"].astype(np.int64); tm = D["dec_tm"].astype(np.int64); sym = D["dec_sym"].astype(int); vol = D["dec_vol"].astype(np.float64)
@@ -66,32 +67,39 @@ def leaf_days(bst, Xm, codes, nd, it):
     return m
 
 
-def bagged_trees(Xall, target, weight, m_fit, prm, mcs0, tag, n_bags=10, row_ok=None):
-    """Day-bagged trees with four held-out stop blocks and a 60-day leaf floor. target: (n, 8); row_ok: (n, 8) rows a model may use."""
-    sess = np.unique(dt[m_fit]); st, tr_s = stop_blocks(sess); m_stop = m_fit & np.isin(dt, st); mcs = mcs0
-    for attempt in range(4):
-        models = {}; its = np.zeros((n_bags, 8), int); min_days = 10 ** 9; skipped = set()
-        for b in range(n_bags):
-            days_b = np.random.default_rng(1000 + b).choice(tr_s, int(0.7 * len(tr_s)), replace=False); m_b = m_fit & np.isin(dt, days_b)
-            for a in ENTRY_ACTIONS:
-                mt = m_b if row_ok is None else (m_b & row_ok[:, a]); ms = m_stop if row_ok is None else (m_stop & row_ok[:, a])
-                if mt.sum() < 4 * mcs or ms.sum() < 200 or len(np.unique(dt[ms])) < 20 or len(np.unique(dt[mt])) < 120: skipped.add(a); continue
+def bagged_trees(Xall, target, weight, m_fit, prm, mcs0, tag, n_bags=10, row_ok=None, allow_drop=False):
+    """Day-bagged trees with four held-out stop blocks and a 60-day leaf floor, fitted action by action. target: (n, 8); row_ok: (n, 8)
+    rows a model may use. allow_drop (stage 2 only): an action that cannot meet the row minimums or the leaf floor after three raises
+    gets no model (its multiplier stays 1) instead of stopping the run."""
+    sess = np.unique(dt[m_fit]); st, tr_s = stop_blocks(sess); m_stop = m_fit & np.isin(dt, st)
+    bags = [m_fit & np.isin(dt, np.random.default_rng(1000 + b).choice(tr_s, int(0.7 * len(tr_s)), replace=False)) for b in range(n_bags)]
+    models = {}; its = np.zeros((n_bags, 8), int); facts = {}
+    for a in ENTRY_ACTIONS:
+        ms = m_stop if row_ok is None else (m_stop & row_ok[:, a]); mts = [m_b if row_ok is None else (m_b & row_ok[:, a]) for m_b in bags]
+        mcs = mcs0; done = False; why = None; min_days = None; cand = {}
+        for attempt in range(4):
+            if ms.sum() < 200 or len(np.unique(dt[ms])) < 20 or any(mt.sum() < 4 * mcs or len(np.unique(dt[mt])) < 120 for mt in mts):
+                why = "too few rows or days (stop rows %d on %d days; smallest bag %d rows)" % (int(ms.sum()), len(np.unique(dt[ms])), min(int(mt.sum()) for mt in mts)); break
+            cand = {}; min_days = 10 ** 9
+            for b, mt in enumerate(mts):
                 mdl = lgb.LGBMRegressor(random_state=1000 + b, min_child_samples=mcs, **prm)
                 mdl.fit(Xall[mt], target[mt, a], sample_weight=None if weight is None else weight[mt, a], eval_set=[(Xall[ms], target[ms, a])],
                         eval_sample_weight=None if weight is None else [weight[ms, a]], eval_metric="l2", callbacks=[lgb.early_stopping(50, verbose=False)])
-                it = int(mdl.best_iteration_ or mdl.n_estimators); models[(b, a)] = (mdl.booster_, it); its[b, a] = it
+                it = int(mdl.best_iteration_ or mdl.n_estimators); cand[b] = (mdl.booster_, it)
                 codes = pd.factorize(dt[mt])[0].astype(np.int64); min_days = min(min_days, leaf_days(mdl.booster_, Xall[mt], codes, int(codes.max()) + 1, it))
-        P("  [%s] attempt %d: rows a leaf %d, trees (median by action) %s, fewest days in any leaf %s, actions without a model %s [%.0fs]" % (tag, attempt + 1, mcs, np.median(its, axis=0).astype(int).tolist(), min_days if models else None, sorted(skipped), time.time() - T0))
-        if not models or min_days >= 60: break
-        mcs = int(mcs * 1.5)
-    else:
-        raise SystemExit("STOP: a leaf still covers fewer than 60 days after three raises (%s)" % tag)
+            if min_days >= 60: done = True; break
+            why = "a leaf covers %d days after %d raises" % (min_days, attempt); mcs = int(mcs * 1.5)
+        if done:
+            for b, (bst, it) in cand.items(): models[(b, a)] = (bst, it); its[b, a] = it
+        facts[ACT[a]] = {"model": bool(done), "rows_a_leaf": int(mcs) if done else None, "fewest_days_in_a_leaf": int(min_days) if done else None, "trees_median": int(np.median(its[:, a])) if done else None, "reason_if_none": None if done else why}
+        P("  [%s] %s: %s [%.0fs]" % (tag, ACT[a], facts[ACT[a]], time.time() - T0))
+        if not done and not allow_drop: raise SystemExit("STOP: %s, %s: %s" % (tag, ACT[a], why))
 
     def predict(rows):
         out = np.zeros((len(rows), 8)); cnt = np.zeros(8)
         for (b, a), (bst, it) in models.items(): out[:, a] += bst.predict(Xall[rows], num_iteration=it); cnt[a] += 1
         return out / np.maximum(cnt, 1.0)
-    return predict, {"rows_a_leaf": mcs, "trees_median_by_action": dict(zip(ACT, np.median(its, axis=0).astype(int).tolist())), "fewest_days_in_a_leaf": (min_days if models else None), "actions_without_a_model": sorted(skipped)}
+    return predict, {"by_action": facts}
 
 
 def stage1_fit(m_fit, Zc, tag):
@@ -165,7 +173,7 @@ def fit_fold(f, Yuse, tag):
     pos = np.nan_to_num(p1, nan=0.0) > 0.5; den = np.where(pos, p1, 1.0)
     y2 = np.clip((Zc - np.where(pos, p1, 0.0)) / den, -2.0, 2.0); w2 = np.where(pos, p1 ** 2, 0.0); X2 = stage2_inputs(m_tr)
     prm2 = dict(objective="regression", learning_rate=0.03, num_leaves=7, max_depth=3, extra_trees=True, colsample_bytree=0.8, reg_lambda=10.0, n_estimators=2000, n_jobs=6, verbose=-1)
-    pred2, info2 = bagged_trees(X2, y2, w2, m_tr, prm2, 4000, tag + " stage 2", row_ok=pos & m_tr[:, None])
+    pred2, info2 = bagged_trees(X2, y2, w2, m_tr, prm2, 4000, tag + " stage 2", row_ok=pos & m_tr[:, None], allow_drop=True)
 
     def final(rows):
         a1 = pred1(rows); g = pred2(rows); return np.where(a1 > 0, a1 * np.clip(1.0 + g, 0.0, 2.0), a1), a1
@@ -180,7 +188,7 @@ def simulate(rows, cents, uu, Yres, EXres, use_bar=True):
         if i < 20: continue
         thr = float(np.quantile(np.concatenate([su[byday[y]] for y in days[max(0, i - 60):i]]), 0.98)); busy = -1        # the rank bar in volatility units
         for j in byday[x]:
-            if su[j] >= thr and (not use_bar or score[j] > max(6.0, COST * uu[j])) and tm[rows[j]] >= busy:
+            if su[j] >= thr and (not use_bar or not CENTS_HURDLE or score[j] > max(6.0, COST * uu[j])) and tm[rows[j]] >= busy:
                 r = rows[j]; a = int(act[j]); busy = int(EXres[r, a]); tr.append((int(x), int(tm[r]), a, float(score[j]), float(Yres[r, a]), float(uu[j])))
     return pd.DataFrame(tr, columns=["date", "tm", "action", "score_c", "result_c", "u"]), int(len(days)) - 20
 
@@ -227,14 +235,14 @@ if STAGE == "null":
     ok_b = all(n >= 30 for n in nb) and all(t is not None for t in tb) and abs(float(np.mean(tb))) <= 1.0 and sum(abs(t) > 2.5 for t in tb) <= 1 and sum(abs(t) > 3.5 for t in tb) == 0
     wa = [r["with_bar"]["t_before_cost"] for r in res if r["with_bar"]["trades"] >= 30 and r["with_bar"].get("t_before_cost") is not None]
     ok_a = not (len(wa) >= 2 and float(np.mean(wa)) > 2.0)
-    out = {"stage": "null", "arm": ARM, "entry_actions": [ACT[a] for a in ENTRY_ACTIONS], "shuffles": res, "without_bar_ok": bool(ok_b), "with_bar_ok": bool(ok_a), "pass": bool(ok_a and ok_b)}
+    out = {"stage": "null", "arm": ARM, "cents_hurdle": CENTS_HURDLE, "entry_actions": [ACT[a] for a in ENTRY_ACTIONS], "shuffles": res, "without_bar_ok": bool(ok_b), "with_bar_ok": bool(ok_a), "pass": bool(ok_a and ok_b)}
     P("[N6 null] without the bar: trades %s, t %s -> %s; with the bar (shuffles of 30+ trades: t %s) -> %s" % (nb, tb, "PASS" if ok_b else "FAIL", wa, "PASS" if ok_a else "FAIL"))
     P("[N6 null] STAGE 0 %s [%.0fs]" % ("PASS" if out["pass"] else "FAIL: everything stops", time.time() - T0))
     json.dump(out, open(os.path.join(OUT, "n6_null_results_v1.json"), "w"), indent=1)
 
 elif STAGE == "gate":
     assert json.load(open(os.path.join(OUT, "n6_null_results_v1.json")))["pass"], "the null runs have not passed"
-    out = {"stage": "gate", "arm": ARM, "entry_actions": [ACT[a] for a in ENTRY_ACTIONS], "folds": {}}; allT = []; rk = []
+    out = {"stage": "gate", "arm": ARM, "cents_hurdle": CENTS_HURDLE, "entry_actions": [ACT[a] for a in ENTRY_ACTIONS], "folds": {}}; allT = []; rk = []
     for f in FOLDS:
         final, u, info = fit_fold(f, Y, "fold " + f["name"]); rows = np.where((dt >= f["te"][0]) & (dt <= f["te"][1]) & (sym == SPY))[0]
         fin, a1 = final(rows); cents = fin * u[rows][:, None]; T, counted = simulate(rows, cents, u[rows], Y, EXM); T["fold"] = f["name"]; allT.append(T)

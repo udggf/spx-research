@@ -42,3 +42,11 @@ If it passes: it becomes a candidate veto for the N6 model, to be tested as a ne
 - Each vote alone (rate, push-direction result with and without it) and the correlation between votes.
 - **The veto on the N6 gate trades (seen data):** the 907 trades split by their score: result after cost for score 3+ against the rest.
 - The four ETFs pooled, beside SPY alone.
+
+## RESULT (18:00 AEST 3 Dec 2026): NO PASS on all four conditions
+- Push moments (SPY): look 424, check 698, 2025 178. Snap-back rate about 45-49% at every score.
+- Check 2022-2024, push-direction trade: score 0-1 +16.6 +- 9.6 cents (495); score 2 +20.0 +- 16.5 (143); score 3+ +24.1 +- 21.9 (60). D = +7.5 (p 0.62): high scores continued slightly MORE, not less. Look block D +47.5; 2025 D +64.7: the same wrong way.
+- The fade (opposite trade) lost after cost at every score in the check block: -13.4, -17.3, -27.7 cents.
+- Votes alone: volume trap and stall fire on 0.3% and 1.9% of push moments (too rare to matter); rejection tail, deceleration and larger-frame-against go with BETTER continuation; reversal candle with slightly worse (+8.1 against +20.3).
+- Veto on the 907 N6 gate trades (seen): score 3+ 53 trades at -37.5 cents after cost; score 2 129 at +52.5; score 0-1 725 at +4.7. Not monotone; deciding nothing.
+- Reading: the owner's reversal signs, as coded from bars, do not tell a snap-back from a continuation at a push extreme. Next: votes from the Gemini research (order flow, volume against progress, VWAP, options, news timing) in a new, short plan.

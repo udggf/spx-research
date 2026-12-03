@@ -3197,3 +3197,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - A depth-3 description tree of the frozen model's own entries on SPY 2022 - Nov 2025 reduces mostly to "5-minute RSI above about its 91st percentile -> call, below about its 8th -> put", but it is a sketch only (call precision 25%; one put branch is an artefact of class weighting).
 - The frozen model, fitted on all years to Nov 2025, picks calls far more often than puts on those years (1,229 against 185 bar-clearing moments); the gate's fold models were 61% puts. The long up-drift of the fit years shows in the frozen side choice: to be watched in the forward record.
 - The twelve chart moments are dominated by event days: the six best and three of the six worst are 4 - 9 Apr 2025 (tariffs); 4 May 2022, 15 Jun 2022 (Fed decision days) and 7 Feb 2023 are among the worst.
+
+### Reversal scorecard R1 (basis: the owner's signs), at push extremes only - NO PASS (18:00 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_reversal-scorecard-r1-basis_v1.md` (commit `bd27934` before the run). Six votes (volume trap, rejection tail, stall, deceleration, larger frame against, reversal candle), score 3+ against 0-1.
+- Check 2022-2024: high-score pushes continued slightly more (+24.1 against +16.6 cents, p 0.62); same wrong way in 2019-2020 and 2025. Fading lost after cost at every score. Snap-back rate about 45-49% regardless of score.
+- Owner afterwards: "keep what we have and build a new scorecard just for reversal" and the plan "was way too long". Next: R2 with the Gemini features, plan kept short.

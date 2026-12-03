@@ -1,0 +1,69 @@
+# DRAFT PLAN N6: a chart-led tree that learns candle and momentum together, other markets confirm only
+
+Written 3 Dec 2026 (Claude, A-line) from Antigravity's audit and design (`AG_REPLY_2026-12-03_n5-design-ideas-and-audit_v1.md`, `SPEC_2026-12-03_non-hardcoded-interaction-map_v1.md`) and the owner's decisions of the same day. **Draft for the owner and Antigravity to read. Nothing is fitted, no code is written, no reserved period is read.** It replaces the quick N5 plan, which was stopped before any result.
+
+## 1. Corrections to what the owner was told (Antigravity's audit; I accept all five)
+1. **The "first tree as rules" numbers were wrong.** My script divided each leaf by the learning rate without taking out the starting value the library folds into the first tree. Every leaf I quoted was about 25 to 30 cents too low. Correct reading: the big leaf (143,977 rows) is about zero, not -25.7; the two "sell-off day" leaves are about +50 to +55, not +26 and +27. The sentence "nearly every moment is scored as a loser" was wrong. The description of which branches are positive (broad sell-off days) stands.
+2. **"72% from other markets" is 66.8% when weighted by the actions that actually traded.** The list I gave (MSFT, HYG, XLE, TLT, IWM, GLD, VXX) was each market's total over three time windows, not the since-open columns alone.
+3. **I gave the 2025 strength table without its errors.** Strongest 0.5%: -74.5 cents plus or minus 75.2 (16 days). 98th to 99.5th: -35.3 plus or minus 24.0. None of the 2025 rows is clearly different from zero. "The top is upside down" was stated more firmly than the numbers allow.
+4. **"Negative without its two best days" for the one-minute tree is after cost** (-1,458 cents). Before cost it stays slightly positive (+215).
+5. **"It memorised days" is one of three explanations the evidence cannot yet separate:** memorising clusters of days; 2025 simply being a different kind of year in the far tail (the single-input relations held, with the same sign and larger); or the row-by-row choice of the best of eight unequally grown actions. A contributing cause I had not seen: the other-market columns are identical across the four ETFs trained together, which gives them a built-in advantage when the tree chooses where to split.
+
+Also accepted: my overnight repeat-shuffle rule (amendment 2 of N3) was badly built (shuffles that did not trade were averaged in as zero, so almost any first result would have read "chance"); the gate result is kept and flagged, the rule is never to be reused. The "times 1.4" correction is not adequate and is replaced (section 7). The stopped N5 code had two real faults (the second stage was fitted on leftovers the first stage had already seen, and the cap mishandled negative signals): it was right to stop it.
+
+## 2. The question
+Do the owner's reads, taken together and learnt as smooth combinations of candle shape, momentum and stretch (not as fixed yes / no rules and not one at a time), rank moments on years the model has not seen; and does that survive the cost when other markets may only confirm or cancel?
+
+## 3. The data and how often each part has been looked at
+| Block | Use in this plan | Honest status |
+|---|---|---|
+| Dec 2018 to Dec 2020 | Fit block of step 1 | Used as training by every tree; a test once (N4, backwards) |
+| 2022 to 2024 | Check block of step 1; three of the four folds of the gate | **Not untouched:** scored by the N1, N2, N3 gates (trade results by year are known); never opened row by row |
+| 2025 to 19 Nov | Fourth fold of the gate, always reported separately | Opened row by row for N2 |
+| 2 Dec 2025 to 25 Nov 2026 | The single confirmation (owner's decision) | Read once for the S3 votes; May to Oct was the sealed read of the old trees; never scored by this family |
+| Calendar 2021 | Not used | Untouched |
+
+## 4. Inputs (Antigravity's map of all 112 columns; SPEC section 2)
+- **Stage 1, 20 inputs, all changing inside the day:** eight continuous candle and sequence summaries over 3 to 20 bars (body of the 5-minute bar, body persistence, tail asymmetry, range expansion, progress of highs, progress of lows, lowest and highest distance from the middle line over 4 bars); six momentum and stretch inputs (position in the 1-minute, 5-minute and 15-minute bands, 5-minute slope, acceleration, 5-minute RSI, all restarted each day); six context inputs (volume against the same minute of the last 20 days, band width, distance to support and to resistance, time of day, and one three-state "larger frame" side from the daily and 4-hour bands).
+- **Stage 2, 14 inputs, confirm or cancel only:** the five day-level inputs in three bands each, and nine compressed other-market factors (equity breadth, leadership of QQQ / SMH / IWM over SPY, credit against bonds and volatility; the since-open versions in three bands).
+- **Dropped:** every hour-constant, half-day-constant and multi-day input found in the audit (the hourly and 4-hour stochastics, hourly RSI and MACD, daily and 4-hour tails, rolling windows that cross the overnight gap), the fixed yes / no candle flags, and near-copies.
+- **No fixed yes / no rules.** The six joint reads of the owner are not coded as conditions; they are regions of the smooth surfaces the model is allowed to learn (SPEC section 3: stretch with candle rejection; velocity with candle persistence; break or stall with trend; each modulated by volume, band width, room to the wall, time and the larger frame).
+
+## 5. The steps, in order. Each one can stop the plan
+**Step 0 (optional, the owner decides): which fault was it?** The check Antigravity describes in A1: inside the training years only, score the N2 tree on days held out of each fit, for the put-target action alone and for the best-of-eight choice. If the top collapses there, it was day-memorising; if only the best-of-eight version degrades, it was the action choice; if both hold, 2025 was a different year. Reads no test-year outcome. About 20 minutes.
+
+**Step 1: is there an interaction at all?** Three models on the same 20 inputs, fitted on Dec 2018 to Dec 2020 and scored on SPY 2022 to 2024:
+- Arm 0: additive only (each input alone, no combinations).
+- Arm A: smooth surfaces for the 30 mapped candle-with-momentum pairs and their modulators (ridge regression, 898 columns, penalties chosen inside the fit block).
+- Arm B: a randomised-split tree of depth 4, bagged by day (10 bags of 70% of days), at least 60 distinct days a leaf.
+- Verdict fixed in advance: an arm confirms the interaction if its strongest 5% of moments beat the additive arm's strongest 5% (weekly bootstrap, one-sided p at most 0.025 for each of the two arms) AND its own ranking holds (strongest 5% above the weakest half at p at most 0.05 and above zero in cents; strongest 2% above zero).
+- **If neither arm beats the additive one, the plan stops here:** no stage 2, no gate, no confirmation read. I report it with the numbers and the next concrete test (section 9); whether the chart-tree line is then closed is the owner's decision, not Antigravity's or mine.
+
+**Step 2: other markets as confirm or cancel.** Only where stage 1 is positive; stage 2 learns a multiplier between 0 and 2 from predictions stage 1 made on days it had not seen. A non-positive chart signal is never touched. One fixed number (the upper limit 2), no search.
+
+**Step 3: null runs, then the gate.** Five full-pipeline shuffles (seeds 1001 to 1005), judged on the runs without the entry bar, each with at least 30 trades: average t within 1.0, at most one beyond 2.5, none beyond 3.5. Then the walk-forward gate on 2022, 2023, 2024 and 2025 to 19 Nov, with 2022 to 2024 and 2025 reported apart. All of: at least 120 trades and at least 15 in every year; mean above 9 cents; at least 3 of 4 years positive; after-cost total positive without the two best days; weekly bootstrap p at most 0.025 and day-permutation p at most 0.025; and the ranking checks.
+
+**Step 4: the single confirmation.** Only if the gate passes, after Antigravity has audited the frozen models, the code and the dataset checks, and the owner says go. Dataset as in `SPEC_2026-12-03_confirmation-dataset-dec2025-nov2026_DRAFT_v1.md` with Antigravity's three additions (the 2026 daily files for VIX9D, VIX3M and the FOMC dates; no back-filling in the other-market builder; the no-hindsight test on every one of the 34 inputs).
+
+## 6. Entry
+One SPY position at a time, the first 20 sessions of a stretch scored but not traded. Enter when the score is in the top 2% of the previous 60 scored sessions AND above the larger of 6 cents and 9 cents times the day's volatility against normal (the real spread widens with volatility; a flat 9 cents starved calm years and under-charged panic days). Cost charged in the results: 9 cents; real option bid and ask at the confirmation.
+
+## 7. Statistics (replacing "times 1.4")
+Standard errors clustered by day with the small-sample correction; the decisions rest on a weekly bootstrap (10,000 sign flips of weekly sums) and on a permutation of day outcomes with the entry schedule held fixed (1,000 draws). No t value is multiplied by anything.
+
+## 8. My reservations, to be settled before any code is written
+1. **The fixed numbers have moved, not gone.** There are no yes / no cutoffs, but the summaries carry chosen constants (window lengths of 3, 4, 5 and 20 bars, clip ranges, the weights in the larger-frame side and in the credit-bond-volatility factor, spline knots at the 20th, 50th and 80th percentiles). None is searched, which is what matters, but the plan must list every one and freeze it.
+2. **Step 1 fits on two years, one of them 2020.** If it fails, that can mean "no interaction" or "what 2019-2020 teaches does not carry to 2022-2024". The stop rule accepts that ambiguity; the owner should know it before agreeing to it.
+3. **2022 to 2024 is the check block and is not untouched** (section 3). A pass there is weaker evidence than it sounds; the confirmation period is what counts.
+4. **Arm A chooses two penalties from a grid of sixteen** inside the fit block. That is a search, though one that never sees the check block.
+5. **Who codes and who audits.** Antigravity designed it. I propose that I write the code and Antigravity audits it line by line before the first run, as on N1; or the reverse. Not one agent for both.
+6. **The honest odds, said before anything runs** (the owner's rule): Antigravity puts the chance of passing the gate at 10 to 15%, and of passing gate and confirmation at under 10%. I agree with the order of magnitude: every single check of these reads and the points score were at chance, and the chart-only tree found almost nothing above the cost. A pass would probably mean 30 to 60 trades a year at 10 to 20 cents, which by itself does not reach the goal. **Why run it anyway:** it is the first fair test of the owner's actual claim (the reads work together, not alone), it costs no reserved data unless it passes, and steps 0 and 1 are cheap and each ends in a clear answer.
+
+## 9. The next concrete test if step 1 stops the plan (named now, not started)
+A day-level model for the next-day option, built around the one lead that has survived every check (the dip-signal next-day call): a handful of inputs known at the close (the dip signal, breadth across the other markets, volatility level and change, position in the daily band), judged on next-day calls and puts at real quotes. Antigravity's two alternatives are on file beside it: one-second order flow at the intraday horizon, and 1 to 2 day swing setups.
+
+## 10. What I need from the owner
+1. Is this the design to code (yes / changes)?
+2. Step 0, the 20-minute "which fault was it" check: run it first, or skip it?
+3. Who codes and who audits?
+4. Do you accept the stop rule of step 1 as written, knowing reservation 2?

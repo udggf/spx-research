@@ -62,7 +62,7 @@ new = not os.path.exists(lp)
 with open(lp, "a", newline="") as fh:
     w = csv.writer(fh)
     if new: w.writerow(["utc", "thread", "model", "effort", "input", "cache_write", "cache_read", "output", "stop", "usd"])
-    w.writerow([datetime.datetime.utcnow().isoformat(timespec="seconds"), a.thread, msg.model, a.effort, u.input_tokens, cw, cr, u.output_tokens, msg.stop_reason, "%.4f" % usd])
+    w.writerow([datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"), a.thread, msg.model, a.effort, u.input_tokens, cw, cr, u.output_tokens, msg.stop_reason, "%.4f" % usd])
 
 text = "\n".join(b.text for b in msg.content if b.type == "text")
 if msg.stop_reason == "refusal":

@@ -70,3 +70,19 @@ Most likely all nine fail, or only 1m effects too small to trade survive; the ea
 - Truncation test (200 random SPY 5m moments, everything recomputed with all later bars deleted): first 10 / 200 mismatches, all in I15 / I60: with data cut at the decision minute, the forming 15m / 1h bar ends at that minute and was taken as closed. Definition fixed (`9ede5a6`): a 15m / 1h bar counts as closed only after its scheduled end (e.g. 10:45 for 10:31-10:45). Re-run: **0 / 200 mismatches** (`wm_out/wm_trunc_v1.json`).
 - Noise rehearsal (outcomes replaced by seeded noise, same pipeline): completed end to end and wrote its file.
 - Pre-outcome counts after the fixes (`wm_out/wm_counts_v2.json`; the real run asserts it reproduces them exactly): group-1 counts unchanged for H1 3,058, H2 603, S5 3,870, I15 1,703, I60 3,470, ID 2,129, T15 6,924; changed by the 3-cent floor and the zero-ATR rule: **I1 3,149 -> 3,060**, **T1 18,914 -> 18,260**. 5m SPY moments 27,070; 1m SPY 164,859; 15m pooled 46,873. Cut points unchanged (as written above).
+
+## RESULT (step 3, the one real run, 4 Dec 2026 early AEST; `wm_out/wm_results_v1.json`, `wm_out/log_real.txt`; pre-outcome counts reproduced the dry run exactly): ALL NINE NO PASS. The wick line as preregistered closes.
+Stratified gap D in units of u (the typical 15-minute move at that time of day), one-sided p (20,000 block resamples):
+- **H1** 5m absorption wicks (class C) lower the next 15 minutes: D -0.006u, p 0.42 (E1 -0.060, E2 +0.021); in cents +1.3. No.
+- **H2** 5m single exhaustion wick (class B) stalls more: D +0.003 (0.3 points of stall rate), p 0.44. No. Stalls are common for every class (47% of all 5m push moments neither reach +1u nor -1u within 15 minutes).
+- **S5** with-push wick lifts the move: D -0.013u, p 0.74 (wrong way). No.
+- **I1** 1m absorption at the 5m signal: D -0.003u, p 0.45. **I15** 15m absorption: D +0.027u, p 0.74 (wrong way). **I60** inside a 1h wick zone: D +0.012u, p 0.68 (wrong way). **ID** inside a daily wick zone: D -0.029u, p 0.25 (E1 +0.036, E2 -0.060). No.
+- **T1** 1m class C over 10 minutes: D +0.005u, p 0.65. No.
+- **T15** 15m class C over 90 minutes: D **+0.078u, the opposite of the prediction** (p 0.998 for the predicted direction); the same sign in both eras (+0.077, +0.078), in SPY alone (+0.150) and closes-only (+0.065), but not on the 5-minute-shifted grid (-0.065). Seen after the run: an observation, not a result.
+- H3 not tested (gated on H1).
+Shown only:
+- Outcome by number of big against-wicks (K = 0..4): +0.018, +0.001, +0.011, -0.036, +0.143 u; no dose-response.
+- 1h map, mean move by class over 2 hours: A +0.043 (447), B -0.056 (33), C **-0.146 +- 0.155** (219), D +0.017 (1,646): C leans negative, inside its 95% interval.
+- Daily map (1-minute-built, next session): A -0.085 (143), B -0.43 (10), C -0.025 (49), D +0.047 (439); too few.
+- N6 diagnostic (classes along the trade direction at the 907 gate entries; seen data): class C entries -24.8 cents after cost (40) vs +10.6 for the rest; without the 52 reviewed entries -6.6 (36) vs +11.8; daily-zone (ID) entries +23.4 (63) vs +7.9. Small groups, seen data.
+**Reading.** Wick size and wick sequences, measured this way on SPY and seven large stocks at 1m / 5m / 15m and as 1h / daily zones, do not change what happens next once distance from the push extreme and the volatility regime are held fixed. This matches the research reports (wicks carry volatility information, not direction). The only hint is inside N6's own entries (class C entries lost), on 40 seen trades.

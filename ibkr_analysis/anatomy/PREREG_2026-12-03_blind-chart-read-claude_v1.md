@@ -13,3 +13,8 @@ Owner: "yeah you do it" / "with the knowledge you learnt from me all those days"
 - Secondary: path accuracy. Unit u = median |15-minute SPY return| at that slot over the previous 20 sessions; continue if the 15-minute return in N6's direction >= +0.5u, reverse if <= -0.5u, else stall. Compared with the majority class and with N6's implied call ("continue" always).
 
 **Expectation, written first.** 40 moments give little power: only a large difference (tens of cents a trade) could pass. This tells us whether chart reading in the owner's way adds anything to N6's entries, as a first look, not a rule. A pass would justify a larger blind read (owner's OK on usage) and using the reads as labels or inputs for the wick-context design.
+
+## RESULT (3 Dec 2026 night AEST; calls committed `5c0bd38`, sha256 3aa5b0a6...86b9, before the key was read; `blind_v1/score.json`, `scored.csv`): NO PASS, the wrong way
+- TAKE 24 moments: -50.3 cents a trade after cost (median -77). SKIP 16: +44.0 (median +46). Difference -94 cents, p 0.95. The whole 40: -12.6.
+- Path over 15 minutes: Claude right on 30%; "always continue" (N6) 35%; majority class (reverse) 40%. Worse than both baselines.
+- The SKIPs were mostly the owner's rules as Claude applied them (no entry into a stretch on every frame, hold after a big gap, no trade against the higher frames); on these 40 those trades made money. 40 moments are few, so this does not show the rules are wrong, only that this chart reading did not improve on N6's entries.

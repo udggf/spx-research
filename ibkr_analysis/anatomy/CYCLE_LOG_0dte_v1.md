@@ -3259,3 +3259,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Forward-only reads set up: N6 slices S1 (volatile) / S2 (11:00-13:00) and 15-minute jump continuation JC (3 Dec 2026 evening AEST; Claude, A-line)
 - `PREREG_2026-12-03_forward-slices-and-jump-continuation_v1.md`. Owner "go". Read rules written before any forward day: slices at 20 trades (mean > 0, day-clustered t >= 2); JC at 60 jumps (p <= 0.05). JC parity PASS (250 / 250). Runs in the existing N6 nightly job. N6 unchanged.
+
+### Blind chart read by Claude on 40 N6 entries (3 Dec 2026 night AEST; Claude, A-line): NO PASS, wrong way
+- `PREREG_2026-12-03_blind-chart-read-claude_v1.md` (commit `9447f10`, fix `f8f126a` before drawing; calls `5c0bd38` before the key). TAKE -50 cents a trade, SKIP +44 (p 0.95); path accuracy 30% vs 35% always-continue and 40% majority. Claude's reads in the owner's style did not separate N6's good entries from bad ones.

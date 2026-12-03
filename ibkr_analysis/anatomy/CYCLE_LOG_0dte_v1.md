@@ -3228,3 +3228,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 ### R5 quick exits on continuation trades at push extremes - NO PASS (19:55 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_r5-quick-exits-at-push-extremes_v1.md` (commit `4c1a26c` before the run). Middle-line exit -15 cents a trade against the baseline; VWAP +1.7 in 2022-2024 (p 0.18) but worse elsewhere; failed-breakout exit cuts mostly winners. Plain push-continuation without the model: +8.9 +- 8.3 cents after cost in 2022-2024, about zero elsewhere.
 - Day summary for the reversal line: R1-R5 (entry vetoes, confirmed-turn fades, option flow, quick exits) all NO PASS on data we hold.
+
+### Reversal or retrace, counting the owner's definition (20:20 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_reversal-vs-retrace-counting_v1.md` (commit `a62bd66` before the run). 15-minute chart stretched + 1-minute chart at its band; a fast break (strong opposite candle, close through the 1-minute middle line within 5 bars) reaches the 15-minute middle band before a new extreme 38-44% of the time against 15-19% without it (every period). If the 1-minute middle line then holds for 5 bars: 58-73% against 24-31% if reclaimed. Daily-position splits too small. Part of the difference is distance; next is the money test with target and stop from the definition.

@@ -15,3 +15,9 @@ Owner: define reversal per timeframe; 15 minutes stretched, then the 1-minute ch
 
 **Splits:** hold (the next 5 one-minute closes stay below the 1-minute middle line) against reclaim; daily chart at the previous close: lower third, middle, upper third of its 20-day band; periods Dec 2018-2020, 2022-2024, 2025.
 **What counts as a clear difference (fixed now):** the reversal share differs by at least 10 points between two groups, the same way in both 2018-2020 and 2022-2024, with at least 100 events in each group in 2022-2024.
+
+## RESULT (20:20 AEST 3 Dec 2026)
+- **Fast break against control:** reversal 37.6% / 41.5% / 44.4% (n 101 / 171 / 45) against 14.9% / 14.7% / 19.1% (n 632 / 982 / 277) in Dec 2018-2020 / 2022-2024 / 2025. About 25 points, the same way in every period: meets the fixed "clear difference" bar.
+- **Hold against reclaim (after a fast break):** reversal 59.0% / 58.2% / 73.3% (n 39 / 67 / 15) against 24.2% / 30.8% / 30.0% (n 62 / 104 / 30). 28 to 43 points, every period the same way; the hold group is under the 100-event floor in 2022-2024 (67), so it does not formally meet the bar.
+- **Daily position:** splits too small (3 to 50 events) and without a consistent pattern.
+- **Caution:** part of both differences is distance. A fast break or a hold has already moved price toward the 15-minute middle band, so it is closer to the "reversal" line and further from the old top. These are base rates of the owner's definition, not yet an edge. The money test must price that: entry after the hold, target the 15-minute middle band, stop above the top.

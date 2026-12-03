@@ -22,7 +22,7 @@ MODE = sys.argv[1]; P = lambda *a: print(*a, flush=True)  # noqa: E731
 FD = os.path.join(HERE, "n6_out", "frozen_v1"); FWD = os.path.join(HERE, "n6_fwd"); os.makedirs(os.path.join(FWD, "scores"), exist_ok=True)
 FREEZE = "357a0660ee412bc8ba96049295c71e1e7b894bbc2a1b0a32e30ef0e8d47bdac2"; COST = 9.0; ACT = {1: "call_target", 5: "put_target"}
 man = json.load(open(os.path.join(FD, "MANIFEST.json")))["files"]
-assert man["_all"] == FREEZE and hashlib.sha256(open(os.path.join(FD, "params.pkl"), "rb").read()).hexdigest() == man["params.pkl"], "the frozen model on disk is not the one that was frozen"
+assert hashlib.sha256(json.dumps({k: v for k, v in man.items() if k != "_all"}, sort_keys=True).encode()).hexdigest() == man["_all"] == FREEZE and hashlib.sha256(open(os.path.join(FD, "params.pkl"), "rb").read()).hexdigest() == man["params.pkl"], "the frozen model on disk is not the one that was frozen"
 PRM = pickle.load(open(os.path.join(FD, "params.pkl"), "rb")); S1 = PRM["stage1"]
 assert S1["arm"] == "A" and PRM["stage2_models"] == [] and PRM["entry_actions"] == [1, 5] and PRM["cents_hurdle"] is False and list(PRM["stage1_names"]) == L.STAGE1
 C_ = {"C1": 0, "C2": 1, "C3": 2, "C4": 3, "C5": 4, "C6": 5, "C7": 6, "C8": 7}; M_ = {"M1": 8, "M2": 9, "M3": 10, "M4": 11, "M5": 12, "M6": 13}
@@ -55,8 +55,10 @@ def spy_bars(forward):
     cols = ["time_key", "open", "high", "low", "close", "volume"]
     raw = pd.concat([pd.read_parquet(f, columns=cols).assign(_y=False) for f in fs] + [pd.read_parquet(os.path.join(HERE, "a17_fwd", "yahoo_SPY_1m.parquet"), columns=cols).assign(_y=True)], ignore_index=True)
     ts = pd.to_datetime(raw["time_key"]); raw["date"] = ts.dt.strftime("%Y-%m-%d"); raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)
-    raw = raw[raw["_y"] | (raw["date"] <= "2026-11-25")]
-    return raw[(raw["m"] >= 571) & (raw["m"] <= 960)].drop_duplicates(["date", "m"]).sort_values(["date", "m"]).reset_index(drop=True).drop(columns=["time_key", "_y"])
+    raw = raw[(~raw["_y"] & (raw["date"] <= "2026-11-25")) | (raw["_y"] & (raw["date"] > "2026-11-25"))]
+    raw = raw[~(raw["date"].isin({"2026-11-27", "2026-12-24", "2027-11-26"}) & (raw["m"] > 780))]                 # audit D-S1: no phantom bar after a 13:00 close
+    rth = raw[(raw["m"] >= 571) & (raw["m"] <= 960)].drop_duplicates(["date", "m"]).sort_values(["date", "m"]).reset_index(drop=True).drop(columns=["time_key", "_y"])
+    nb = rth.groupby("date")["m"].size(); return rth[rth["date"].isin(nb.index[nb >= 180])].reset_index(drop=True)      # audit D-S3
 
 
 def inputs_from(npz_path, forward):
@@ -109,7 +111,9 @@ elif MODE == "forward":
     done = {int(os.path.basename(f)[:8]) for f in glob.glob(os.path.join(FWD, "scores", "*.npz"))}; new = [int(x) for x in np.unique(dt) if int(x) not in done]
     for x in new:                                                            # a session is scored once, from the bars as they are tonight, and never again
         m = dt == x; o = np.argsort(tm[m]); pu = predict_units(X1[m][o]); u = vol[m][o].astype(np.float64) / MED
-        np.savez_compressed(os.path.join(FWD, "scores", "%d.npz" % x), tm=tm[m][o], units=pu[:, [1, 5]], u=u, result_c=Y[m][o][:, [1, 5]], exit_m=EX[m][o][:, [1, 5]], inputs_sha=hashlib.sha256(X1[m][o].tobytes()).hexdigest())
+        fin = os.path.join(FWD, "scores", "%d.npz" % x); tmp = os.path.join(FWD, "scores", ".%d.tmp" % x)          # audit D-S4: atomic write
+        with open(tmp, "wb") as fh: np.savez_compressed(fh, tm=tm[m][o], units=pu[:, [1, 5]], u=u, result_c=Y[m][o][:, [1, 5]], exit_m=EX[m][o][:, [1, 5]], inputs_sha=hashlib.sha256(X1[m][o].tobytes()).hexdigest())
+        os.replace(tmp, fin)
     days = sorted(int(os.path.basename(f)[:8]) for f in glob.glob(os.path.join(FWD, "scores", "*.npz"))); S = {x: np.load(os.path.join(FWD, "scores", "%d.npz" % x)) for x in days}
     rows = []; trades = []
     for i, x in enumerate(days):
@@ -122,8 +126,8 @@ elif MODE == "forward":
                     trades.append({"date": x, "tm": int(s["tm"][j]), "action": ACT[[1, 5][a]], "score_units": round(float(su[j]), 4), "u": round(float(s["u"][j]), 3), "result_c": round(r, 2), "after_cost_c": round(r - COST, 2)})
                     rec["traded"] += 1; rec["after_cost_c"] = round(rec["after_cost_c"] + r - COST, 2)
         rows.append(rec)
-    pd.DataFrame(rows).to_csv(os.path.join(FWD, "n6_forward_days.csv"), index=False)
-    pd.DataFrame(trades, columns=["date", "tm", "action", "score_units", "u", "result_c", "after_cost_c"]).to_csv(os.path.join(FWD, "n6_forward_trades.csv"), index=False)
+    for fn, df in (("n6_forward_days.csv", pd.DataFrame(rows)), ("n6_forward_trades.csv", pd.DataFrame(trades, columns=["date", "tm", "action", "score_units", "u", "result_c", "after_cost_c"]))):
+        df.to_csv(os.path.join(FWD, "." + fn + ".tmp"), index=False); os.replace(os.path.join(FWD, "." + fn + ".tmp"), os.path.join(FWD, fn))
     P("[N6 forward] sessions stored %d (new tonight: %s); counted %d; paper trades %d" % (len(days), new, sum(r["status"] == "counted" for r in rows), len(trades)))
 else:
     raise SystemExit("usage: n6_fwd_score_train2_v1.py reload | parity | forward")

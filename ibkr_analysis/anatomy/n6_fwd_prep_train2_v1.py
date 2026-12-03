@@ -35,7 +35,7 @@ if not parity:
     rep('raw = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "high", "low", "close", "volume"]) for f in mfiles], ignore_index=True)',
         'raw = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "high", "low", "close", "volume"]).assign(_y=("yahoo_" in os.path.basename(f))) for f in mfiles], ignore_index=True)')
     rep('    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n',
-        '    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n    raw = raw[raw["_y"] | (raw["date"] <= "2026-11-25")].copy()\n')
+        '    raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(np.int16)\n    raw = raw[(~raw[\"_y\"] & (raw[\"date\"] <= \"2026-11-25\")) | (raw[\"_y\"] & (raw[\"date\"] > \"2026-11-25\"))].copy()\n    raw = raw[~(raw[\"date\"].isin({\"2026-11-27\", \"2026-12-24\", \"2027-11-26\"}) & (raw[\"m\"] > 780))].copy()\n')
     rep('    assert len(rth) > 0 and rth["date"].max() <= "2025-11-19", f"Price bar past 2025-11-19: {rth[\'date\'].max()}"\n', '    assert len(rth) > 0\n')
 rep('        if "2018-12-03" <= d < CUTOFF_ALLOWED and H.keep(int(d.replace("-", "")))\n', '        if "%s" <= d < CUTOFF_ALLOWED\n' % start)
 lo = int(start.replace("-", ""))

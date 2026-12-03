@@ -181,6 +181,7 @@ def aux(sym, off15=0, off60=0, closes_only=False):
     B15 = W.features(W.bars(r, 15, off15, closes_only), True).reset_index(drop=True)
     B60 = W.bars(r, 60, off60, closes_only).reset_index(drop=True); BD = W.bars(r, None, 0, closes_only).reset_index(drop=True)
     for B in (B60, BD): B["atr"] = (B["h"] - B["l"]).groupby(B["era"]).transform(lambda x: x.rolling(20, min_periods=20).mean())
+    B15["mend"] = np.minimum(960, 570 + off15 + 15 * (B15["b"] + 1)); B60["mend"] = np.minimum(960, 570 + off60 + 60 * (B60["b"] + 1))   # scheduled end: a bar counts as closed only after it
     one = r.reset_index(drop=True); bucket = np.floor_divide(one["m"].to_numpy() - 571 - off60, 60)
     hcol, lcol = (one[["open", "close"]].max(axis=1), one[["open", "close"]].min(axis=1)) if closes_only else (one["high"], one["low"])
     g = pd.DataFrame({"di": one["di"], "b": bucket, "h": hcol, "l": lcol, "m": one["m"]})
@@ -191,7 +192,7 @@ def aux(sym, off15=0, off60=0, closes_only=False):
 def flags(m, A):
     one = A["one"]; key = pd.Series(np.arange(len(one)), index=pd.MultiIndex.from_arrays([one["di"], one["m"]]))
     H1, L1 = A["hcol"], A["lcol"]; B15, B60, BD = A["B15"], A["B60"], A["BD"]
-    k15 = (B15["di"] * 10000 + B15["m"]).to_numpy(); k60 = (B60["di"] * 10000 + B60["m"]).to_numpy(); kD = BD["di"].to_numpy()
+    k15 = (B15["di"] * 10000 + B15["mend"]).to_numpy(); k60 = (B60["di"] * 10000 + B60["mend"]).to_numpy(); kD = BD["di"].to_numpy()
     lastrow = one.reset_index().groupby("di")["index"].max(); out = {"I1": [], "I15": [], "I60": [], "ID": []}
     for _, q in m.iterrows():
         d, mm, sg, a5, era = int(q["di"]), int(q["m"]), q["s"], q["atr"], q["era"]; ix = key.get((d, mm))

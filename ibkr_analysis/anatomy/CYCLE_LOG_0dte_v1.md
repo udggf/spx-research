@@ -3262,3 +3262,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Blind chart read by Claude on 40 N6 entries (3 Dec 2026 night AEST; Claude, A-line): NO PASS, wrong way
 - `PREREG_2026-12-03_blind-chart-read-claude_v1.md` (commit `9447f10`, fix `f8f126a` before drawing; calls `5c0bd38` before the key). TAKE -50 cents a trade, SKIP +44 (p 0.95); path accuracy 30% vs 35% always-continue and 40% majority. Claude's reads in the owner's style did not separate N6's good entries from bad ones.
+
+### Antigravity audit of the 3 Dec evening work (recorded by Claude, 3 Dec night AEST): "A RESULT IS AFFECTED", every verdict stands
+- `AG_AUDIT_2026-12-03_evening-tests_v1.md`. Bug: SPX F1 rows (May 2022 on) were joined on the exit day, not the signal day, in the late-selloff filter and V step 2. Corrected: late selloff +2.1% vs +57.1% a trade (p 0.93), V step 2 +25.8% vs +24.8% (p 0.47); both NO PASS. Forward code sound; two hardening fixes applied before any forward day (JC parity PASS again). Paper checks: all six sources real; B (needs sub-second data), J (grouping) and C2 (single 60-day t instead of multi-scale) did not match the papers' definitions, so those three are weaker tests than their names suggest.

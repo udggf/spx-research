@@ -17,3 +17,6 @@ Owner: "go approved" (3 Dec 2026, evening). Claude (A-line). One test, no fittin
 ## RESULT (run once on train2, 3 Dec 2026 evening AEST; `n6_out/late_selloff_f1_v1.json`, trades csv beside it): NO PASS, the wrong way
 - 70 F1 signal trades (Dec 2019 - Aug 2025, allowed days). 20 had a strong 15:30-15:55 selloff: mean +0.4% a trade (median -28%) against +53.4% on the other 50 (D -52.9 points, p 0.92). Underlying: +0.38% vs +0.54%.
 - A late selloff on a dip day does not help the next-day call; if anything the call pays on the other days. Strong late rallies (12): +32% vs +40%, information only.
+
+## CORRECTION after Antigravity's audit (`AG_AUDIT_2026-12-03_evening-tests_v1.md`; recheck `n6_out/f1_signal_day_fix_v1.json`): verdict unchanged, NO PASS
+- Bug: in `cycle29_sessions_v1.csv` (May 2022 on) `date` is the EXIT session, not the signal day; the script read the filter on the exit day for 50 of 70 trades. Corrected: 24 strong-selloff trades +2.1% a trade (median -80%) vs +57.1% on the other 46 (D -55 points, p 0.93); underlying +0.45% vs +0.84%. Late rallies (11, information): +64.4% vs +33.4%.

@@ -13,3 +13,8 @@ Both slices are subsets of the forward book, after the same 9-cent cost. Read wh
 ## Set up (3 Dec 2026 evening AEST, before the 3 Dec US session)
 - JC parity PASS: the recorder reproduces the 250 stored 2022-2024 J rows exactly. Dry forward run: no forward day yet, nothing stored.
 - Nightly: `n6_fwd_daily_train2_v1.sh` (already in cron, 22:40 / 23:40 UTC Mon-Fri) now also runs `n6_fwd_slices_train2_v1.py` after the N6 score and `jump_fwd_train2_v1.py forward`. Outputs: `n6_fwd/slices_summary.json`, `jump_fwd/jumps.csv`, `jump_fwd/days.csv`, `jump_fwd/summary.json`. The N6 model, inputs, entry rule and ledger are unchanged.
+
+## Audit fixes (3 Dec 2026 night, before any forward day; `AG_AUDIT_2026-12-03_evening-tests_v1.md` priority 1)
+- JC scale: `min_periods` 20 -> 15, so one missing Yahoo bar does not blank a slot for 20 sessions. Parity re-run: PASS 250 / 250.
+- Nightly script: a slice-reader failure now logs "SLICES FAILED (ledger fine)" instead of "SCORE FAILED". N6 scoring path unchanged.
+- Noted by the audit: parity covers the moomoo path only; the Yahoo branch shares the end-minute convention (`ag_a17_fetch_bars_train2_v1.py` adds one minute). JC's group mixes unscheduled news in (see the V / B / J correction), so JC measures "jumps outside scheduled windows", as defined.

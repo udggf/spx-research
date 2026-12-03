@@ -26,7 +26,7 @@ def jumps(r, first, last):
     piv = r.pivot_table(index="date", columns="m", values="close").sort_index(); op = r[r["m"] == 571].set_index("date")["open"].reindex(piv.index)
     M = piv.columns.to_numpy(); ends = [m for m in M if (m - 570) % 15 == 0]; ci = [int(np.where(M == m)[0][0]) for m in ends]
     C15 = np.c_[op.to_numpy(float), piv.to_numpy(float)[:, ci]]; r15 = np.diff(np.log(C15), axis=1)
-    Z = r15 / (pd.DataFrame(np.abs(r15)).rolling(20, min_periods=20).median().shift(1).to_numpy() / 0.6745)
+    Z = r15 / (pd.DataFrame(np.abs(r15)).rolling(20, min_periods=15).median().shift(1).to_numpy() / 0.6745)   # audit: 15 so one missing Yahoo bar does not blank a slot for 20 sessions
     rows = []
     for i, d in enumerate(piv.index):
         if not (first <= d <= last): continue

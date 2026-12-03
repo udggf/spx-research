@@ -9,11 +9,12 @@ each of four contiguous day blocks held out (5 sessions purged), which gives eve
 that did not see its day. Stage 2 is fitted only where that held-out prediction is above 0.5 units, on the relative remainder
 clip((outcome - p1) / p1, -2, 2) with weight p1 squared, from 14 inputs (five day-level inputs in three bands, nine other-market
 factors). Final prediction: stage 1 untouched when it is zero or negative; otherwise stage 1 x clip(1 + stage 2, 0, 2).
-Entry: one SPY position at a time; score in the top 2% of the previous 60 scored sessions AND above max(6, 9 x volatility against
-normal) cents; first 20 sessions of a test stretch scored but not traded.
+Entry (rank only; owner 3 Dec 2026, plan section 15): one SPY position at a time; score above zero and at or above the 98th percentile
+of the previous 60 scored sessions (volatility units); first 20 sessions of a test stretch scored but not traded. No predicted-cents
+hurdle: the 9-cent cost is charged in the result and in every money condition of the gate.
 ENTRY_ACTIONS = call target and put target only (Antigravity, audit of 3 Dec, section F): the pair that step 1 validated; step 0 found
 that the best-of-eight choice is where the old ranking broke. Tree models are fitted for these two actions only. The 60-day top-2%
-bar is taken on the score in volatility units; the cost hurdle max(6, 9 x volatility) stays in cents.
+bar is taken on the score in volatility units. Stage 2 is used for both entry actions in a fold or for neither (independent audit, S2).
 Choices made where the SPEC left room, flagged for the audit: the weekly bootstrap and the day permutation test the AFTER-COST mean
 (result minus 9 cents) against zero; the training rows of a fold are all allowed rows before the test year less the last 5 sessions."""
 import json, os, sys, time
@@ -28,7 +29,7 @@ import n6_inputs_lib as L
 STAGE = sys.argv[1]; T0 = time.time(); P = lambda *a: print(*a, flush=True)  # noqa: E731
 OUT = os.path.join(HERE, "n6_out"); COST = 9.0
 ACT = ["call_scalp", "call_target", "call_midline", "call_runner", "put_scalp", "put_target", "put_midline", "put_runner"]
-CENTS_HURDLE = False                              # False = rank-only entry (the damped model predicts about 1 unit; a 6-to-9-cent hurdle would block every trade). TO BE CONFIRMED BY THE OWNER before a real run
+CENTS_HURDLE = False                              # False = rank-only entry (the damped model predicts about 1 unit; a 6-to-9-cent hurdle would block every trade). confirmed by the owner on 3 Dec 2026 (plan section 15)
 ENTRY_ACTIONS = [1, 5]                            # call target, put target: fixed by the audit of 3 Dec (section F), the pair step 1 validated; no search
 D = np.load(os.path.join(HERE, "ag_n1_dataset.npz")); Zf = np.load(os.path.join(HERE, "ag_n6_inputs.npz"))
 dt = D["dec_dt"].astype(np.int64); tm = D["dec_tm"].astype(np.int64); sym = D["dec_sym"].astype(int); vol = D["dec_vol"].astype(np.float64)
@@ -79,7 +80,7 @@ def bagged_trees(Xall, target, weight, m_fit, prm, mcs0, tag, n_bags=10, row_ok=
         mcs = mcs0; done = False; why = None; min_days = None; cand = {}
         for attempt in range(4):
             if ms.sum() < 200 or len(np.unique(dt[ms])) < 20 or any(mt.sum() < 4 * mcs or len(np.unique(dt[mt])) < 120 for mt in mts):
-                why = "too few rows or days (stop rows %d on %d days; smallest bag %d rows)" % (int(ms.sum()), len(np.unique(dt[ms])), min(int(mt.sum()) for mt in mts)); break
+                why = ((why + "; then ") if why else "") + "too few rows or days (stop rows %d on %d days; smallest bag %d rows)" % (int(ms.sum()), len(np.unique(dt[ms])), min(int(mt.sum()) for mt in mts)); break
             cand = {}; min_days = 10 ** 9
             for b, mt in enumerate(mts):
                 mdl = lgb.LGBMRegressor(random_state=1000 + b, min_child_samples=mcs, **prm)
@@ -94,6 +95,11 @@ def bagged_trees(Xall, target, weight, m_fit, prm, mcs0, tag, n_bags=10, row_ok=
         facts[ACT[a]] = {"model": bool(done), "rows_a_leaf": int(mcs) if done else None, "fewest_days_in_a_leaf": int(min_days) if done else None, "trees_median": int(np.median(its[:, a])) if done else None, "reason_if_none": None if done else why}
         P("  [%s] %s: %s [%.0fs]" % (tag, ACT[a], facts[ACT[a]], time.time() - T0))
         if not done and not allow_drop: raise SystemExit("STOP: %s, %s: %s" % (tag, ACT[a], why))
+
+    if allow_drop and 0 < len({a for (_, a) in models}) < len(ENTRY_ACTIONS):          # stage 2 for both entry actions or for neither
+        for a in ENTRY_ACTIONS:
+            if facts[ACT[a]]["model"]: facts[ACT[a]].update(model=False, reason_if_none="dropped: the other entry action has no stage 2 in this fold")
+        models.clear(); P("  [%s] stage 2 dropped for both entry actions in this fold" % tag)
 
     def predict(rows):
         out = np.zeros((len(rows), 8)); cnt = np.zeros(8)
@@ -188,9 +194,9 @@ def simulate(rows, cents, uu, Yres, EXres, use_bar=True):
         if i < 20: continue
         thr = float(np.quantile(np.concatenate([su[byday[y]] for y in days[max(0, i - 60):i]]), 0.98)); busy = -1        # the rank bar in volatility units
         for j in byday[x]:
-            if su[j] >= thr and (not use_bar or not CENTS_HURDLE or score[j] > max(6.0, COST * uu[j])) and tm[rows[j]] >= busy:
+            if su[j] >= thr and su[j] > 0.0 and (not use_bar or not CENTS_HURDLE or score[j] > max(6.0, COST * uu[j])) and tm[rows[j]] >= busy:
                 r = rows[j]; a = int(act[j]); busy = int(EXres[r, a]); tr.append((int(x), int(tm[r]), a, float(score[j]), float(Yres[r, a]), float(uu[j])))
-    return pd.DataFrame(tr, columns=["date", "tm", "action", "score_c", "result_c", "u"]), int(len(days)) - 20
+    return pd.DataFrame(tr, columns=["date", "tm", "action", "score_c", "result_c", "u"]).astype({"date": "int64", "tm": "int64", "action": "int64", "score_c": "float64", "result_c": "float64", "u": "float64"}), int(len(days)) - 20
 
 
 def cr1_t(v, g):
@@ -253,9 +259,11 @@ elif STAGE == "gate":
             if i < 20: continue
             q = np.quantile(np.concatenate([sc[byday[y]] for y in days[max(0, i - 60):i]]), [0.5, 0.8, 0.95, 0.98]); j = byday[x]; band[j] = np.searchsorted(q[:3], sc[j], side="right"); top2[j] = sc[j] >= q[3]
         rk.append(pd.DataFrame({"date": dd, "band": band, "top2": top2, "yv": Y[rr, ac] / u[rr], "yc": Y[rr, ac]}))
-        changed = float((np.abs(fin - a1) > 1e-12).mean()) * 100
-        out["folds"][f["name"]] = {"info": info, "with_bar": stats(T), "stage1_alone": stats(T1), "counted_sessions": counted, "rows_changed_by_stage2_pct": round(changed, 1)}
-        P("[N6 gate] test %s: %s" % (f["name"], out["folds"][f["name"]]["with_bar"])); P("     stage 1 alone: %s | stage 2 changed %.1f%% of predictions" % ({k: out["folds"][f["name"]]["stage1_alone"].get(k) for k in ("trades", "mean_c", "t_before_cost")}, changed))
+        changed = float((np.abs(fin - a1)[:, ENTRY_ACTIONS] > 1e-12).mean()) * 100
+        mult = {ACT[a]: (round(float((fin[:, a][a1[:, a] > 0] / a1[:, a][a1[:, a] > 0]).mean()), 3) if (a1[:, a] > 0).any() else None) for a in ENTRY_ACTIONS}
+        out["folds"][f["name"]] = {"info": info, "with_bar": stats(T), "stage1_alone": stats(T1), "counted_sessions": counted, "entry_predictions_changed_by_stage2_pct": round(changed, 1), "mean_stage2_multiplier_on_positive_signals": mult}
+        P("[N6 gate] test %s: %s" % (f["name"], out["folds"][f["name"]]["with_bar"])); P("     stage 1 alone: %s | stage 2 changed %.1f%% of the entry-action predictions" % ({k: out["folds"][f["name"]]["stage1_alone"].get(k) for k in ("trades", "mean_c", "t_before_cost")}, changed))
+    json.dump(out, open(os.path.join(OUT, "n6_gate_folds_v1.json"), "w"), indent=1, default=str)
     TT = pd.concat(allT, ignore_index=True); TT.to_csv(os.path.join(OUT, "n6_gate_trades_v1.csv"), index=False); pooled = stats(TT); out["pooled"] = pooled
     out["pooled_2022_2024"] = stats(TT[TT["fold"] != "2025"].reset_index(drop=True)); yr = [out["folds"][f["name"]]["with_bar"] for f in FOLDS]
     # statistics on the after-cost result
@@ -281,9 +289,9 @@ elif STAGE == "gate":
     b4 = (RK["band"] == 3).to_numpy(); b1 = (RK["band"] == 0).to_numpy(); b3 = (RK["band"] == 2).to_numpy(); t2 = RK["top2"].to_numpy()
     if b4.any() and b1.any() and b3.any() and t2.any():
         a4, m4 = wt(b4); a1_, m1 = wt(b1); p_r1 = float(((rng.choice([-1.0, 1.0], size=(10000, len(weeks))) @ (a4 - a1_)) >= (m4 - m1)).mean())
-        m2 = float(RK["yv"][t2].mean()); m3 = float(RK["yv"][b3].mean()); c4 = float(RK["yc"][b4].mean())
-        R1 = bool(m4 - m1 > 0 and p_r1 <= 0.05 and c4 > 0); R2 = bool(m2 > 0 and m2 >= m3 - 10.0)
-        out["ranking"] = {"strongest5_units": round(m4, 2), "weakest_half_units": round(m1, 2), "p_R1": p_r1, "strongest5_cents": round(c4, 2), "strongest2_units": round(m2, 2), "band_80_95_units": round(m3, 2), "R1": R1, "R2": R2}
+        m2 = float(RK["yv"][t2].mean()); m3 = float(RK["yv"][b3].mean()); c4 = float(RK["yc"][b4].mean()); c2 = float(RK["yc"][t2].mean())
+        R1 = bool(m4 - m1 > 0 and p_r1 <= 0.05 and c4 > 0); R2 = bool(m2 > 0 and c2 > 0 and m2 >= m3 - 10.0)
+        out["ranking"] = {"strongest5_units": round(m4, 2), "weakest_half_units": round(m1, 2), "p_R1": p_r1, "strongest5_cents": round(c4, 2), "strongest2_units": round(m2, 2), "strongest2_cents": round(c2, 2), "band_80_95_units": round(m3, 2), "R1": R1, "R2": R2}
     else:
         R1 = R2 = False; out["ranking"] = {"R1": False, "R2": False, "reason": "a band is empty"}
     g_a = pooled["trades"] >= 120 and all(y["trades"] >= 15 for y in yr); g_b = pooled["trades"] > 0 and pooled["mean_c"] > COST and sum(1 for y in yr if y["trades"] > 0 and y["mean_c"] > 0) >= 3

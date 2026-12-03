@@ -97,3 +97,11 @@ Held-out days inside the training years (Dec 2018 to Jun 2024), real outcome in 
 - **Day concentration is not the story:** the strongest 2% spreads over 216 to 246 days, the largest single day 3% of rows.
 - **Consequence for this plan:** step 1 already scores a fixed pair of actions (the two target actions), not the best of eight. The gate, as designed, enters on the best of eight. That choice now needs a decision before part 2 of the code is frozen (question put to Antigravity in the audit prompt).
 - The no-hindsight test of the new inputs: PASS, 0 of 200 rows and 0 of 40 other-market moments differ (largest difference 0). Other-market columns rebuilt without back-fill equal the A15 file on all 425,088 rows.
+
+## 13. Antigravity's audit of the inputs and the step 1 code (3 Dec 2026): clear after three changes, all applied before the run
+`AG_AUDIT_2026-12-03_n6-step1-code_v1.md`. Inputs, the build, the no-hindsight test and step 0: clean. Step 1: "NOT CLEAR" as sent, clear without a second round once these are applied:
+1. **Blocker:** the ridge penalties were too weak. With every column standardised, a penalty of 100,000 still left the surfaces arm about 181 free parameters on 506 days (on scrambled outcomes it predicted four times the noise of the additive arm). The same 5-point and 16-point grids are now multiples of the number of fit rows (0.01 to 100 for the additive arm; 0.1 to 100 squared for the surfaces arm).
+2. The penalties are chosen on the two target actions that step 1 scores, not on all eight (the runner's larger swings were choosing the target's penalty).
+3. The strongest 2% must be above zero in cents as well as in volatility units.
+Applied exactly as written in the audit (no other line changed), then the scrambled-outcome run is repeated, then step 1 is run once on real outcomes.
+For part 2 the audit fixes the entry to the two target actions (call target, put target) and lists three corrections to the gate script; they are applied before part 2 goes back for its own audit.

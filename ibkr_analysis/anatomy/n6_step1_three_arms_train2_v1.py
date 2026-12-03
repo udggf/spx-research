@@ -5,10 +5,10 @@ SPEC_2026-12-03_non-hardcoded-interaction-map_v1.md, sections 3 and 4. NOT TO BE
 Three models on the same 20 stage-1 inputs, fitted on Dec 2018 - Dec 2020 (four symbols), scored once on SPY 2022 - 2024.
 No row of 2025 is scored. Target: the eight action outcomes in volatility units, capped at the 99.8th percentile of the fit rows.
   Arm 0  additive only: hinge splines (knots at the 20th / 50th / 80th percentile of the fit rows) of the 14 candle and momentum
-         inputs plus the two larger-frame indicators = 58 columns, ridge, one penalty from {1e1..1e5} by 4-block purged day CV.
+         inputs plus the two larger-frame indicators = 58 columns, ridge, one penalty from {0.01..100} x the number of fit rows by 4-block purged day CV (audit S1-B1).
   Arm A  Arm 0's 58 columns + 480 tensor columns (the 30 mapped candle x momentum pairs, 4 x 4 each) + 360 modulator columns
          (each pair's two bilinear summaries x the six context inputs) = 898 columns, ridge with two penalties (main, interaction)
-         from {1e2..1e5}^2 by the same CV. The unsigned context inputs never enter alone.
+         from {0.1..100}^2 x the number of fit rows by the same CV, scored on the two target actions (audit S1-S1). The unsigned context inputs never enter alone.
   Arm B  randomised-split trees (extra_trees), depth 4, 10 bags of 70% of the training days, early stopping on four held-out
          30-session blocks (5 sessions purged each side), at least 60 distinct days in every leaf.
 Primary measure (fixed): for each SPY row the better of the predicted call-target and put-target; rows are banded causally (previous
@@ -92,16 +92,16 @@ def cv_choose(cols, grid):
         Pt = PF[tr][:, cols]; Yt = YF[tr]; mu = Pt.mean(axis=0); yb = Yt.mean(axis=0); G = Pt.T @ Pt - len(Pt) * np.outer(mu, mu); R = Pt.T @ Yt - len(Pt) * np.outer(mu, yb)
         Pv = PF[va][:, cols] - mu; Yv = YF[va]
         for gi, lam in enumerate(grid):
-            beta = np.linalg.solve(G + np.diag(lam), R); err[gi] += float(((Pv @ beta + yb - Yv) ** 2).sum())
+            beta = np.linalg.solve(G + np.diag(lam), R); err[gi] += float(((Pv @ beta[:, (CT, PT)] + yb[[CT, PT]] - Yv[:, (CT, PT)]) ** 2).sum())
     return int(np.argmin(err)), err
 
 
-cols0 = np.where(is_main)[0]; g0 = [np.full(58, v) for v in (1e1, 1e2, 1e3, 1e4, 1e5)]; i0, e0 = cv_choose(cols0, g0)
+cols0 = np.where(is_main)[0]; g0 = [np.full(58, nf * c) for c in (0.01, 0.1, 1.0, 10.0, 100.0)]; i0, e0 = cv_choose(cols0, g0)
 b0, a0 = ridge(PF[:, cols0], YF, g0[i0]); pred0 = PC[:, cols0] @ b0 + a0
-P("[step1] Arm 0: penalty %g (CV error by penalty %s) [%.0fs]" % (g0[i0][0], np.round(e0 / e0.min(), 5).tolist(), time.time() - T0))
+P("[step1] Arm 0: penalty %.0f (%.2gxN; CV error %s) [%.0fs]" % (g0[i0][0], g0[i0][0] / nf, np.round(e0 / e0.min(), 5).tolist(), time.time() - T0))
 gA = []; labA = []
-for lm in (1e2, 1e3, 1e4, 1e5):
-    for li in (1e2, 1e3, 1e4, 1e5): gA.append(np.where(is_main, lm, li)); labA.append((lm, li))
+for cm in (0.1, 1.0, 10.0, 100.0):
+    for ci in (0.1, 1.0, 10.0, 100.0): lm, li = nf * cm, nf * ci; gA.append(np.where(is_main, lm, li)); labA.append((lm, li))
 iA, eA = cv_choose(np.arange(898), gA); bA, aA = ridge(PF, YF, gA[iA]); predA = PC @ bA + aA
 var_tot = float(np.var(PC @ bA, axis=0).sum()); share = {c: round(100 * float(np.var(PC[:, chan == c] @ bA[chan == c], axis=0).sum()) / max(var_tot, 1e-12), 1) for c in ("main", "I1", "I2", "I3", "I4", "I5")}
 P("[step1] Arm A: penalties main %g, interaction %g; spread of its check-block prediction by channel (%% of total, overlapping): %s [%.0fs]" % (labA[iA][0], labA[iA][1], share, time.time() - T0))
@@ -196,7 +196,7 @@ for nm in ("Arm A surfaces", "Arm B random trees"):
     a4, m4 = week_terms(b4, r["yv"]); a1, m1 = week_terms(b1, r["yv"]); a0, m0 = week_terms(b0, base["yv"])
     p_vs0 = boot_p(a4 - a0, m4 - m0); p_r1 = boot_p(a4 - a1, m4 - m1)
     c1 = bool(m4 - m0 > 0 and p_vs0 <= 0.025); r1 = bool(m4 - m1 > 0 and p_r1 <= 0.05 and t["B4 strongest 5%"]["real_c"] > 0)
-    r2 = bool(t["strongest 2%"]["real_units"] > 0 and t["strongest 2%"]["real_units"] >= t["B3 80-95"]["real_units"] - 10.0)
+    r2 = bool(t["strongest 2%"]["real_units"] > 0 and t["strongest 2%"]["real_c"] > 0 and t["strongest 2%"]["real_units"] >= t["B3 80-95"]["real_units"] - 10.0)
     verdict[nm] = {"strongest5_minus_arm0_units": round(m4 - m0, 2), "p_vs_arm0": p_vs0, "beats_arm0": c1, "strongest5_minus_weakest_half_units": round(m4 - m1, 2), "p_R1": p_r1, "R1": r1, "R2": r2,
                    "strongest2_cents": t["strongest 2%"]["real_c"], "confirmed": bool(c1 and r1 and r2)}
     P("\n[step1] %s: %s" % (nm, verdict[nm]))

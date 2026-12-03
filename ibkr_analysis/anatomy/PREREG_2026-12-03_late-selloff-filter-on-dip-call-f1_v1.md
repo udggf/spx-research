@@ -13,3 +13,7 @@ Owner: "go approved" (3 Dec 2026, evening). Claude (A-line). One test, no fittin
 **Pass:** option difference > 0 with p <= 0.05 AND the underlying difference > 0. Otherwise NO PASS. Strong late rallies on signal days are reported for information only.
 
 **Expectation, written first.** Likely NO PASS: about 60-80 signal days, perhaps 10-20 with a strong selloff, so power is low. Even a pass only filters F1 (fewer, better trades); it does not by itself reach the $5k -> $50k goal and would go to forward paper beside F1.
+
+## RESULT (run once on train2, 3 Dec 2026 evening AEST; `n6_out/late_selloff_f1_v1.json`, trades csv beside it): NO PASS, the wrong way
+- 70 F1 signal trades (Dec 2019 - Aug 2025, allowed days). 20 had a strong 15:30-15:55 selloff: mean +0.4% a trade (median -28%) against +53.4% on the other 50 (D -52.9 points, p 0.92). Underlying: +0.38% vs +0.54%.
+- A late selloff on a dip day does not help the next-day call; if anything the call pays on the other days. Strong late rallies (12): +32% vs +40%, information only.

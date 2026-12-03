@@ -3250,3 +3250,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Daily turn signs C1 / C2 / C7 from the Gemini divergence report (3 Dec 2026, about 20:30 AEST; Claude, A-line): all NO PASS
 - `PREREG_2026-12-03_daily-turn-signs-c1-c2-c7_v1.md` (commit `90872a6` before the run). C1 hidden counter-selling: right direction 2022-2025 (-0.24% next day, p 0.10) but only 31 signal days in the check block. C2 overstretched trend: wrong way everywhere (stretched SPY trends continue). C7 late-day run reverses: +0.27% over 2 days in 2022-2024, p 0.051, but reversed in 2025.
+
+### Late-day selloff (C7) as a filter on the dip-call F1 (3 Dec 2026 evening AEST; Claude, A-line): NO PASS, wrong way
+- `PREREG_2026-12-03_late-selloff-filter-on-dip-call-f1_v1.md` (commit `f80655e` before the run). 70 F1 trades on allowed days; the 20 with a strong late selloff earned +0.4% a trade against +53.4% on the rest (p 0.92). Not a filter for F1.

@@ -3224,3 +3224,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 ### R4 option flow at push extremes - NO PASS (19:40 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_r4-option-flow-at-push-extremes_v1.md` (commit `1f20501` before the run). Signed same-day option volume over the 15 minutes before a push extreme. 2022-2023: confirmed +26.3 against +23.1 cents (p 0.45); Dec 2018-2020 the wrong way (-6.2 against +29.3).
 - Four reversal tests today (R1 owner's signs, R2 confirmed turn, R3 Gemini's bar and cross-asset vetoes, R4 option flow) all fail to tell a snap-back from a continuation at SPY push extremes with data we hold. Remaining, not testable without the reserved year or paid data: quote-level order flow and true dealer gamma.
+
+### R5 quick exits on continuation trades at push extremes - NO PASS (19:55 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_r5-quick-exits-at-push-extremes_v1.md` (commit `4c1a26c` before the run). Middle-line exit -15 cents a trade against the baseline; VWAP +1.7 in 2022-2024 (p 0.18) but worse elsewhere; failed-breakout exit cuts mostly winners. Plain push-continuation without the model: +8.9 +- 8.3 cents after cost in 2022-2024, about zero elsewhere.
+- Day summary for the reversal line: R1-R5 (entry vetoes, confirmed-turn fades, option flow, quick exits) all NO PASS on data we hold.

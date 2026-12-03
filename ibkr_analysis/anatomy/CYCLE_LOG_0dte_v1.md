@@ -3240,3 +3240,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### R6 reversal entered on the break, reclaim stop - NO PASS (21:40 AEST 3 Dec 2026, Claude, A-line)
 - Gemini's entry / stop / target report filed (`research/GEMINI_2026-12-03_reversal-entry-stop-target_SUMMARY.md`; its credit-spread suggestion not pursued: owner's no-option-selling rule). R6 (`PREREG_2026-12-03_r6-reversal-break-entry-reclaim-stop_v1.md`, commit `240b92f` before the run): -7.7 +- 5.8 cents after cost on 2022-2024 (171), -5.5 on 2018-2020, -1.5 on 2025. The reclaim stop fires on three trades in four.
+
+### R7 reversal with the stop and time limit from the 2018-2020 winners - NO PASS, about zero (21:55 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_r7-reversal-stop-from-winners_v1.md` (commit `1b0e2ba` before the run). k = 2.26 one-minute ranges, T = 131 minutes from 37 winners. 2022-2024: +0.2 +- 11.8 cents after cost (171). Entry on the break (R6), after the hold (money test) and with a wide stop (R7) all come out at or below zero: the owner's reversal definition separates outcomes but its payoff, after cost, is about nil on SPY.

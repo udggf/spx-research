@@ -15,3 +15,8 @@ Owner: "You test that one, with independent agent research maybe". Claude (A-lin
 1. Trend strength is higher in trend regimes (1, 3) than in chop regimes (2, 4); weekly bootstrap one-sided p at most 0.05.
 2. Continuation in regime 3 is above zero after 9 cents of cost, p at most 0.05.
 3. Continuation in regime 4 is below continuation in regime 3.
+
+## RESULT (18:50 AEST 3 Dec 2026): NO PASS on all three
+- Trend strength after 10:30 is NOT higher in the "trend" regimes: trend minus chop -0.028 (2019-2020), -0.013 (2022-2024), -0.026 (2025). The ADX label at 10:30 does not predict a trending afternoon.
+- Regime 3 (high-vol trend) continuation after cost: +11.2 (p 0.35), +12.3 (p 0.30), -2.9 in 2025. Regime 4 (high-vol chop) beat regime 3 in 2022-2024 and 2025.
+- Most days fall in regimes 3 and 4 (the 9 / 50 ATR ratio is above 1 on most mornings, since the opening hour is always the most volatile part of the day): a known weakness of an intraday ATR ratio that the post does not address.

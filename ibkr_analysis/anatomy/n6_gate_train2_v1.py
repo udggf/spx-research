@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Plan N6, part 2 (`n6_gate_train2_v1.py`): stage 2 (confirm or cancel), the null runs and the walk-forward gate.
 SPEC_2026-12-03_non-hardcoded-interaction-map_v1.md section 4B steps 2 and 3; plan N6 sections 5 to 7.
-NOT TO BE RUN before (a) step 1 has confirmed an arm and (b) Antigravity has audited this file.   usage: n6_gate_train2_v1.py null | gate
+NOT TO BE RUN before (a) step 1 has confirmed an arm and (b) this file has been audited.   usage: n6_gate_train2_v1.py null | gate | final
+  final : the freeze (plan section 18). Fits the same pipeline on all allowed rows to 19 Nov 2025 less the last five sessions, saves
+          every fitted number and model under n6_out/frozen_v1/ with sha256 hashes, and scores nothing.
 
 Stage 1 is the arm that step 1 chose (read from n6_out/n6_step1_results_v1.json): "A" = the 898-column ridge, "B" = the bagged
 randomised trees. Inside each fold it is fitted five times: once on all training rows (the predictions used to trade) and once with
@@ -17,7 +19,7 @@ that the best-of-eight choice is where the old ranking broke. Tree models are fi
 bar is taken on the score in volatility units. Stage 2 is used for both entry actions in a fold or for neither (independent audit, S2).
 Choices made where the SPEC left room, flagged for the audit: the weekly bootstrap and the day permutation test the AFTER-COST mean
 (result minus 9 cents) against zero; the training rows of a fold are all allowed rows before the test year less the last 5 sessions."""
-import json, os, sys, time
+import hashlib, json, os, pickle, sys, time
 import numpy as np
 import pandas as pd
 import lightgbm as lgb
@@ -105,6 +107,7 @@ def bagged_trees(Xall, target, weight, m_fit, prm, mcs0, tag, n_bags=10, row_ok=
         out = np.zeros((len(rows), 8)); cnt = np.zeros(8)
         for (b, a), (bst, it) in models.items(): out[:, a] += bst.predict(Xall[rows], num_iteration=it); cnt[a] += 1
         return out / np.maximum(cnt, 1.0)
+    predict.models = models
     return predict, {"by_action": facts}
 
 
@@ -149,23 +152,24 @@ def stage1_fit(m_fit, Zc, tag):
         out = np.zeros((len(rows), 8))
         for i in range(0, len(rows), 50000): out[i:i + 50000] = design(rows[i:i + 50000]) @ beta + icpt
         return out
+    predict.params = {"arm": "A", "q6": q6, "knots": kn, "standardise": st, "beta": beta, "intercept": icpt, "penalties": [float(lam[0]), float(lam[-1])]}
     return predict, {"ridge_penalties": [float(lam[0]), float(lam[-1])]}
 
 
 def stage2_inputs(m_fit):
     """The 14 confirm-or-cancel inputs; bands and scales from the rows of m_fit only."""
-    cols = []
+    cols = []; prm = {"d5_cuts": [], "sd": {}, "open_cuts": []}
     for j in range(5):
-        q = np.quantile(D5[m_fit, j], [1 / 3, 2 / 3]); cols.append(np.searchsorted(q, D5[:, j]).astype(np.float64) - 1.0)
+        q = np.quantile(D5[m_fit, j], [1 / 3, 2 / 3]); prm["d5_cuts"].append(q.tolist()); cols.append(np.searchsorted(q, D5[:, j]).astype(np.float64) - 1.0)
     def col(s, h): return XM[:, 3 * XI[s] + h]
-    def sdz(s, h): return col(s, h) / max(float(col(s, h)[m_fit].std()), 1e-9)
+    def sdz(s, h): prm["sd"][(s, h)] = max(float(col(s, h)[m_fit].std()), 1e-9); return col(s, h) / prm["sd"][(s, h)]
     for h in (0, 1):
         f = [np.median(np.column_stack([col(s, h) for s in EQ10]), axis=1), np.median(np.column_stack([col(s, h) for s in LEAD3]), axis=1) - col("SPY", h),
              (sdz("HYG", h) - sdz("TLT", h)) - 0.5 * sdz("VXX", h)]
         cols += [np.where(tm >= 600, x, 0.0) for x in f] if h == 1 else f
     for x in (np.median(np.column_stack([col(s, 2) for s in EQ10]), axis=1), sdz("HYG", 2) - sdz("TLT", 2), col("VXX", 2)):
-        q = np.quantile(x[m_fit], [1 / 3, 2 / 3]); cols.append(np.searchsorted(q, x).astype(np.float64) - 1.0)
-    X2 = np.column_stack(cols); assert X2.shape[1] == 14 and np.isfinite(X2).all(); return X2
+        q = np.quantile(x[m_fit], [1 / 3, 2 / 3]); prm["open_cuts"].append(q.tolist()); cols.append(np.searchsorted(q, x).astype(np.float64) - 1.0)
+    X2 = np.column_stack(cols); assert X2.shape[1] == 14 and np.isfinite(X2).all(); stage2_inputs.params = prm; return X2
 
 
 def fit_fold(f, Yuse, tag):
@@ -183,6 +187,7 @@ def fit_fold(f, Yuse, tag):
 
     def final(rows):
         a1 = pred1(rows); g = pred2(rows); return np.where(a1 > 0, a1 * np.clip(1.0 + g, 0.0, 2.0), a1), a1
+    final.pred1 = pred1; final.pred2 = pred2; final.s2params = stage2_inputs.params; final.med = med; final.cap = cap; final.m_tr = m_tr
     return final, u, {"train_rows": int(m_tr.sum()), "median_dec_vol_train": med, "cap_units": cap, "stage1": info1, "stage2": info2,
                       "stage2_rows_by_action": dict(zip(ACT, (pos & m_tr[:, None]).sum(axis=0).astype(int).tolist()))}
 
@@ -301,5 +306,21 @@ elif STAGE == "gate":
     P("[N6 gate] pooled: %s" % pooled); P("[N6 gate] 2022-2024 alone: %s" % out["pooled_2022_2024"]); P("[N6 gate] tests: %s | ranking: %s" % (out["tests"], out["ranking"]))
     P("[N6 gate] GATE: %s -> %s [%.0fs]" % (out["gate"], "PASS: freeze, audit, then the single confirmation on the owner's word" if out["gate"]["pass"] else "NO PASS: the confirmation period is not read", time.time() - T0))
     json.dump(out, open(os.path.join(OUT, "n6_gate_results_v1.json"), "w"), indent=1)
+elif STAGE == "final":
+    assert not SMOKE and ARM == "A"
+    FD = os.path.join(OUT, "frozen_v1"); os.makedirs(FD)                    # fails if a freeze already exists: a freeze is made once
+    final, u, info = fit_fold(dict(name="final", tr_end=20251119, te=(0, 0)), Y, "final")
+    assert int(dt[final.m_tr].max()) <= 20251119 and H.keep(dt[final.m_tr]).all()
+    prm = {"stage1": final.pred1.params, "median_dec_vol_train": final.med, "cap_units": final.cap, "stage2_inputs": final.s2params, "entry_actions": ENTRY_ACTIONS, "cents_hurdle": CENTS_HURDLE,
+           "pairs": PAIRS, "stage1_names": L.STAGE1, "xs": L.XS, "stage2_models": sorted([b, a, it] for (b, a), (bst, it) in final.pred2.models.items()), "train_last_date": int(dt[final.m_tr].max()), "train_rows": int(final.m_tr.sum())}
+    pickle.dump(prm, open(os.path.join(FD, "params.pkl"), "wb"), protocol=4)
+    for (b, a), (bst, it) in final.pred2.models.items(): bst.save_model(os.path.join(FD, "s2_b%d_a%d.txt" % (b, a)), num_iteration=it)
+    left = SESS[SESS <= 20251119][-5:]; rr = np.where(np.isin(dt, left) & (sym == SPY))[0]; fin, a1 = final(rr)         # the five sessions left out of the fit: predictions only, for the reload test
+    np.savez_compressed(os.path.join(FD, "reference_predictions.npz"), rows=rr, dec_dt=dt[rr], dec_tm=tm[rr], final_units=fin, stage1_units=a1, u=u[rr])
+    man = {fn: hashlib.sha256(open(os.path.join(FD, fn), "rb").read()).hexdigest() for fn in sorted(os.listdir(FD))}
+    man["_script"] = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest(); man["_all"] = hashlib.sha256(json.dumps(man, sort_keys=True).encode()).hexdigest()
+    json.dump({"files": man, "info": info}, open(os.path.join(FD, "MANIFEST.json"), "w"), indent=1, default=str)
+    P("[N6 final] frozen: %d files, stage-2 models %d, train rows %d to %d; stage 2 by action %s" % (len(man) - 2, len(final.pred2.models), prm["train_rows"], prm["train_last_date"], info["stage2"]["by_action"]))
+    P("[N6 final] FREEZE sha256 %s [%.0fs]" % (man["_all"], time.time() - T0))
 else:
-    raise SystemExit("usage: n6_gate_train2_v1.py null | gate")
+    raise SystemExit("usage: n6_gate_train2_v1.py null | gate | final")

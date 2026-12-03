@@ -173,3 +173,22 @@ What the result is, plainly:
 4. Only 2025 is new for this model (2022-2024 was step 1's check block): +19.2 +- 15.6 after cost on 182 trades, 1.2 standard errors.
 5. Stage 2 was fitted in two folds only and its effect is mixed (2024: 16.8 down to 11.6 before cost; 2025: 17.5 up to 28.2). The result is essentially the chart model.
 6. The null runs average +0.77 standard errors above zero: part of every before-cost figure is drift in the target actions, as the independent audit warned. The permutation test allows for that; the bootstrap does not need to.
+
+## 18. After the gate: owner "Go 3" (3 Dec 2026). Freeze today, forward paper from the 3 Dec session, reserved year decided after Antigravity's re-audit
+**What the owner chose:** option 3 of three put to him: start forward paper now, and decide on a read of the reserved year (2 Dec 2025 - 25 Nov 2026) only after Antigravity has re-audited. The gate result stands as NO PASS; nothing here changes that or its rule.
+
+**Said before any forward record, as the owner's rule requires:**
+- *Do I expect it to hold?* About even, a little under: the gate showed +9.0 cents after cost with an error of 6.0, carried by ten days and by the two volatile years. On calm months I expect about break-even after cost.
+- *Could a pass reach the goal?* Only partly. +9 cents after cost on about one SPY trade a day is a real edge if true, but small against the swings of a single trade (about 180 cents). It would have to be re-priced on real option quotes and sized carefully; by itself it is not the 5,000-to-50,000 strategy. It is worth recording because it is the first design to be positive after cost on unseen years, and recording costs nothing.
+
+**The freeze (today, before the 3 Dec US session):**
+- `n6_gate_train2_v1.py final`: the same pipeline fitted once on all allowed rows to 19 Nov 2025 less the last five sessions; every fitted number and model saved under `n6_out/frozen_v1/` with sha256 hashes; nothing is scored. A freeze can be made only once (the folder must not exist).
+- From that hash on, nothing in the model, the inputs or the entry rule may change for the forward record or for any read of the reserved year.
+
+**The forward record:**
+- Counted from the US session of 3 Dec 2026. The first 20 forward sessions are scored and not traded (the 2% bar needs the frozen model's own scores on unseen sessions), so the first paper trade can fall in early January 2027.
+- One SPY position at a time, call target or put target, rank-only entry, 9 cents a trade charged; ledger `n6_fwd/` on train2, one row a session, judged with no cap and no gap. It is a record beside the existing books; it changes none of them.
+- The forward code (the input builder for days after the data file ends, a nightly fetch of the 13 other markets, the scorer) does not exist yet. It is written next and audited before its ledger is read. Bars for SPY are already stored nightly; the free feed keeps about seven sessions of one-minute bars, so the other markets must be stored within a week or stage 2 cannot be scored for the first days.
+- First reading: after 60 traded sessions, descriptive only. No decision is taken on forward paper alone before 250 trades; at one trade a day the error on 250 trades is about 11 cents, so forward paper by itself cannot settle +9 cents within a year. That is why the reserved year matters.
+
+**The reserved year:** not read. Before the owner decides, Antigravity (when its quota returns) re-audits part 2, the freeze and the forward code, and the rule for a read is written down first (my draft: one read with the frozen model; called a confirmation only if the reserved year is itself positive after cost and the pooled after-cost bootstrap over all unseen trades, 2022 to Nov 2026, is at most 0.025).

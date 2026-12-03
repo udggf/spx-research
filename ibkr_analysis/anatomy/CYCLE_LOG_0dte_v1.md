@@ -3161,3 +3161,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - Conditions: trades yes; mean above cost and 4 of 4 years positive before cost yes; total positive without the two best days yes (+5,197 of +8,160); permutation p below 0.001 yes; R1 yes (p 0.0037); R2 yes; **weekly bootstrap p 0.084: NO**. By the rule: NO PASS. Nothing frozen; 2 Dec 2025 - 25 Nov 2026 not read; 2021 untouched.
 - Concentration: the ten best days carry 102% of the after-cost total; 2022 and 2025 carry the result. Stage 2 fitted in 2024 and 2025 only, mixed effect: the result is essentially the chart model with candle and momentum learnt together.
 - First design in this line that is positive after cost as trades on unseen years; not distinguishable from zero at the bar set in advance. The bar is not changed.
+
+### Owner: "Go 3" (14:05 AEST 3 Dec 2026): forward paper now; the reserved year decided after Antigravity re-audits
+- Plan section 18, written before the freeze: expectation (about even, a little under) and goal case (partly: a real but small edge if true) stated as the owner's forward-booking rule requires; the freeze made today; the forward record counted from the 3 Dec session with the first 20 sessions untraded; the reserved year not read.

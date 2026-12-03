@@ -3164,3 +3164,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Owner: "Go 3" (14:05 AEST 3 Dec 2026): forward paper now; the reserved year decided after Antigravity re-audits
 - Plan section 18, written before the freeze: expectation (about even, a little under) and goal case (partly: a real but small edge if true) stated as the owner's forward-booking rule requires; the freeze made today; the forward record counted from the 3 Dec session with the first 20 sessions untraded; the reserved year not read.
+
+### N6 FROZEN (14:09 AEST 3 Dec 2026 by the server clock, Claude, A-line): sha256 357a0660ee412bc8ba96049295c71e1e7b894bbc2a1b0a32e30ef0e8d47bdac2
+- `n6_gate_train2_v1.py final` run once (script `0b0f61daba2af2de`, commit `e3c6f68`); 423,648 training rows to 12 Nov 2025; folder `n6_out/frozen_v1/` read-only on train2, copy in `n6_frozen_v1/`. Plan section 19.
+- The frozen model is the chart model alone: stage 2 could not meet the 60-day leaf floor for the put target and was dropped for both entry actions by the both-or-neither rule. No other-market input is used. Penalties: main 1 x N, interaction 100 x N.
+- Forward record counted from the 3 Dec 2026 US session (first 20 sessions untraded). The forward code is not written yet; it needs SPY bars only, which the existing nightly job already stores. Prompt for Antigravity's re-audit and its ruling on the reserved year: `PROMPT_2026-12-03_antigravity_n6-reaudit-before-reserved-year_v1.md`.

@@ -192,3 +192,10 @@ What the result is, plainly:
 - First reading: after 60 traded sessions, descriptive only. No decision is taken on forward paper alone before 250 trades; at one trade a day the error on 250 trades is about 11 cents, so forward paper by itself cannot settle +9 cents within a year. That is why the reserved year matters.
 
 **The reserved year:** not read. Before the owner decides, Antigravity (when its quota returns) re-audits part 2, the freeze and the forward code, and the rule for a read is written down first (my draft: one read with the frozen model; called a confirmation only if the reserved year is itself positive after cost and the pooled after-cost bootstrap over all unseen trades, 2022 to Nov 2026, is at most 0.025).
+
+## 19. THE FREEZE (14:09 AEST 3 Dec 2026 by the server clock): sha256 `357a0660ee412bc8ba96049295c71e1e7b894bbc2a1b0a32e30ef0e8d47bdac2`
+- `n6_gate_train2_v1.py final` (script sha256 `0b0f61daba2af2de`, commit `e3c6f68`), run once. Training rows 423,648, all allowed rows to 12 Nov 2025 (19 Nov less five sessions). Folder `n6_out/frozen_v1/` on train2, made read-only; copy in `n6_frozen_v1/` here. Files: `params.pkl`, `reference_predictions.npz` (predictions for the five sessions left out of the fit, for the reload test), `MANIFEST.json`.
+- **The frozen model is the chart model alone.** Stage 2 could be fitted for the call target (69 days in its thinnest leaf) but not for the put target (49 days after two raises, then too few rows), and by the both-or-neither rule it is dropped for both. So the frozen design has no other-market inputs at all: 20 chart inputs, the ridge with candle and momentum surfaces, entries on call target or put target by rank.
+- Ridge penalties of the frozen fit: main 1 x N, interaction 100 x N (with seven years of rows the additive part is no longer at the ceiling; the interaction part is).
+- Consequence for the forward record: only SPY one-minute bars are needed, and those are already stored every night. No store of the other 13 markets is required.
+- From this hash on nothing in the model, the inputs or the entry rule changes, for the forward record or for any read of the reserved year.

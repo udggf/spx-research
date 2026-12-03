@@ -51,20 +51,26 @@ print("[fable] thread %s | input %d tokens | this call up to about $%.2f | spent
 if a.estimate: sys.exit(0)
 if spent + worst > cap: sys.exit("[fable] REFUSED: this call could pass the cap. Raise cap_usd in ~/fable/budget.json only on the owner's word.")
 
-with client.beta.messages.stream(model="claude-fable-5-2", max_tokens=a.max_tokens, system=SYSTEM, messages=msgs,
-                                 cache_control={"type": "ephemeral"}, output_config={"effort": a.effort},
-                                 betas=["server-side-fallback-2026-07-01"], fallbacks="default") as st:
-    msg = st.get_final_message()
-
-u = msg.usage; cw = u.cache_creation_input_tokens or 0; cr = u.cache_read_input_tokens or 0
-usd = (u.input_tokens * RATE["in"] + u.output_tokens * RATE["out"] + cr * RATE["cache_read"] + cw * RATE["cache_write"]) / 1e6
-new = not os.path.exists(lp)
-with open(lp, "a", newline="") as fh:
-    w = csv.writer(fh)
-    if new: w.writerow(["utc", "thread", "model", "effort", "input", "cache_write", "cache_read", "output", "stop", "usd"])
-    w.writerow([datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"), a.thread, msg.model, a.effort, u.input_tokens, cw, cr, u.output_tokens, msg.stop_reason, "%.4f" % usd])
-
-text = "\n".join(b.text for b in msg.content if b.type == "text")
+texts, parts = [], 0
+while True:                                                                     # auto-continue when a reply hits the output limit (owner: no limit)
+    with client.beta.messages.stream(model="claude-fable-5-2", max_tokens=a.max_tokens, system=SYSTEM, messages=msgs,
+                                     cache_control={"type": "ephemeral"}, output_config={"effort": a.effort},
+                                     betas=["server-side-fallback-2026-07-01"], fallbacks="default") as st:
+        msg = st.get_final_message()
+    parts += 1
+    u = msg.usage; cw = u.cache_creation_input_tokens or 0; cr = u.cache_read_input_tokens or 0
+    usd = (u.input_tokens * RATE["in"] + u.output_tokens * RATE["out"] + cr * RATE["cache_read"] + cw * RATE["cache_write"]) / 1e6
+    new = not os.path.exists(lp)
+    with open(lp, "a", newline="") as fh:
+        w = csv.writer(fh)
+        if new: w.writerow(["utc", "thread", "model", "effort", "input", "cache_write", "cache_read", "output", "stop", "usd"])
+        w.writerow([datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"), a.thread, msg.model, a.effort, u.input_tokens, cw, cr, u.output_tokens, msg.stop_reason, "%.4f" % usd])
+    spent += usd; texts.append("\n".join(b.text for b in msg.content if b.type == "text"))
+    if msg.stop_reason != "max_tokens" or parts >= 3: break
+    if spent + worst > cap: texts.append("[fable] stopped: continuing could pass the cap"); break
+    msgs = msgs + [{"role": "assistant", "content": msg.to_dict()["content"]}, {"role": "user", "content": [{"type": "text", "text": "Continue exactly where you stopped."}]}]
+    print("[fable] reply hit the output limit; continuing (part %d)" % (parts + 1), flush=True)
+text = "\n".join(texts)
 if msg.stop_reason == "refusal":
     text = "[refused: %s]\n%s" % (getattr(msg.stop_details, "category", None), text)
 else:                                                                           # keep the conversation only when it completed
@@ -73,4 +79,4 @@ else:                                                                           
 k = sum(1 for m in th["messages"] if m["role"] == "assistant")
 op = os.path.join(F, "out", "%s_%02d.md" % (a.thread, k)); open(op, "w").write(text)
 print(text); print("\n[fable] %s | stop %s | in %d (+%d cache write, %d cache read) out %d | $%.4f | total $%.2f of $%.2f | saved %s"
-      % (msg.model, msg.stop_reason, u.input_tokens, cw, cr, u.output_tokens, usd, spent + usd, cap, op))
+      % (msg.model, msg.stop_reason, u.input_tokens, cw, cr, u.output_tokens, usd, spent, cap, op))

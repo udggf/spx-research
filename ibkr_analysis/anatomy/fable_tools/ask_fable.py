@@ -15,14 +15,14 @@ import anthropic
 H = os.path.expanduser("~"); F = os.path.join(H, "fable")
 ALLOWED = [os.path.join(H, "mm", "ag_work", "n6_docs"), os.path.join(F, "attach")]
 RATE = {"in": 8.0, "out": 40.0, "cache_read": 0.20, "cache_write": 10.0}       # $ per million tokens, Fable 5.2
-OUT_GUESS = 25000                                                                # output tokens assumed when checking the cap
+OUT_GUESS = 60000                                                                # output tokens assumed when checking the cap
 SYSTEM = ("You are an independent senior quantitative researcher and machine-learning engineer reviewing research designs for "
           "short-horizon trading on liquid US index products. Be concrete and critical. Say plainly when something will not work "
           "or cannot be tested honestly. Prefer specific definitions, numbers and failure modes over general advice. "
           "Write in plain words; keep answers as short as the question allows.")
 
 ap = argparse.ArgumentParser(); ap.add_argument("thread"); ap.add_argument("--file", action="append", default=[])
-ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"]); ap.add_argument("--estimate", action="store_true")
+ap.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"]); ap.add_argument("--estimate", action="store_true"); ap.add_argument("--max-tokens", type=int, default=128000)
 a = ap.parse_args()
 assert a.thread.replace("_", "").replace("-", "").isalnum(), "thread name: letters, digits, - and _ only"
 prompt = sys.stdin.read().strip(); assert prompt, "empty prompt on stdin"
@@ -51,7 +51,7 @@ print("[fable] thread %s | input %d tokens | this call up to about $%.2f | spent
 if a.estimate: sys.exit(0)
 if spent + worst > cap: sys.exit("[fable] REFUSED: this call could pass the cap. Raise cap_usd in ~/fable/budget.json only on the owner's word.")
 
-with client.beta.messages.stream(model="claude-fable-5-2", max_tokens=64000, system=SYSTEM, messages=msgs,
+with client.beta.messages.stream(model="claude-fable-5-2", max_tokens=a.max_tokens, system=SYSTEM, messages=msgs,
                                  cache_control={"type": "ephemeral"}, output_config={"effort": a.effort},
                                  betas=["server-side-fallback-2026-07-01"], fallbacks="default") as st:
     msg = st.get_final_message()

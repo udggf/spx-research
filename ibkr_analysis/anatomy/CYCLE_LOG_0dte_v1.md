@@ -3237,3 +3237,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Timeframe momentum divergence (1m vs hour, 15m vs day) - NO PASS (21:00 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_timeframe-momentum-divergence_v1.md` (commit `2635afd` before the run). Lower timeframe against the higher one did not precede higher-timeframe reversals: pair A the opposite way in every period, pair B mixed with very wide errors. With the 27 Nov candle lead-lag test (0 of 12), both candle and momentum versions of cross-timeframe divergence fail.
+
+### R6 reversal entered on the break, reclaim stop - NO PASS (21:40 AEST 3 Dec 2026, Claude, A-line)
+- Gemini's entry / stop / target report filed (`research/GEMINI_2026-12-03_reversal-entry-stop-target_SUMMARY.md`; its credit-spread suggestion not pursued: owner's no-option-selling rule). R6 (`PREREG_2026-12-03_r6-reversal-break-entry-reclaim-stop_v1.md`, commit `240b92f` before the run): -7.7 +- 5.8 cents after cost on 2022-2024 (171), -5.5 on 2018-2020, -1.5 on 2025. The reclaim stop fires on three trades in four.

@@ -3189,3 +3189,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - Spread: median one cent a share, 1.4% of the premium; with fees about 5 cents of SPY at those years' prices (about 8 at $680): the gate's 9 cents was fair.
 - Volatile days +6.2% +- 3.2 at trade prices (169 trades); calm days -2.0% +- 2.3 (493). Post-hoc split.
 - Reading: the direction is real, the size is about the cost of trading it as a same-day at-the-money option. Not tradable by itself at this size. Frozen model and forward record unchanged.
+
+### N6: the frozen model's strategy in plain words, and chart moments (17:22 AEST 3 Dec 2026, Claude, A-line): descriptive, seen years only
+- `n6_moments_train2_v1.py`, page `n6_moments_v1.html`, numbers `n6_moments_v1.json`. Owner: "pull some moments and I want to know the main strategy it used to trade".
+- **Strategy:** ride a short, strong push at the edge of the bands (candle bodies, band positions on 1, 5 and 15 minutes and the 5-minute RSI all extreme the same way, volume above normal), entry at the next minute's close, exit by the target style (about one 15-minute range of profit, stop on two closes beyond the 15-bar extreme, a 20-minute time stop if it has gone nowhere and is back through the 100-minute middle line, flat by 15:54).
+- Of the 907 gate trades, 78.1% were a push WITH the move on candle, band and RSI together (after cost +13.8 cents a trade); 40.9% a strong push (+28.9); the other 21.9% made -7.9. Post-hoc split, seen data.
+- A depth-3 description tree of the frozen model's own entries on SPY 2022 - Nov 2025 reduces mostly to "5-minute RSI above about its 91st percentile -> call, below about its 8th -> put", but it is a sketch only (call precision 25%; one put branch is an artefact of class weighting).
+- The frozen model, fitted on all years to Nov 2025, picks calls far more often than puts on those years (1,229 against 185 bar-clearing moments); the gate's fold models were 61% puts. The long up-drift of the fit years shows in the frozen side choice: to be watched in the forward record.
+- The twelve chart moments are dominated by event days: the six best and three of the six worst are 4 - 9 Apr 2025 (tariffs); 4 May 2022, 15 Jun 2022 (Fed decision days) and 7 Feb 2023 are among the worst.

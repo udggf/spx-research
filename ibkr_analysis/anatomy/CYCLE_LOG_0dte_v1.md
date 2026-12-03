@@ -3207,3 +3207,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - Owner "Yep" to adding Bulkowski's best-ranked reversals as votes. `r2_bulkowski_patterns_lib.py`: three-line strike, three crows, evening / morning star, abandoned baby, on complete 1-, 5- and 15-minute bars, in the form that opposes the push. Counts only, no outcome read.
 - At the 1,300 SPY push extremes of R1: one pattern in total (an evening / morning star on 1-minute bars). Over all SPY decisions they occur 0.0% to 0.22% of the time.
 - Reason: at the push extreme the last bar is still pushing, so a finished reversal pattern cannot be there yet. These patterns can only be read AFTER the extreme, as confirmation that a turn has started. R2 therefore needs moments shortly after a push extreme (a confirmed-turn design), not the veto-at-entry design of R1. Put to the owner.
+
+### Reversal scorecard R2 (confirmed turn after a push extreme) - NO PASS (18:35 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_reversal-scorecard-r2-confirmed-turn_v1.md` (commit `8c0c2b4` before the run). Fade at the first minute with 3+ of 6 votes within 15 minutes of a push extreme, 30-minute hold.
+- Check 2022-2024: -38.8 +- 14.2 cents after cost (199 trades), worse than a plain fade 6 minutes after the push (-14.8 +- 9.5). 2019-2020 +4.3 +- 22.0; 2025 +12.4 +- 27.9.
+- Two reversal scorecards from bar-based signs (R1 at the extreme, R2 after a confirmed turn) both fail; on SPY 2022-2024 strong pushes tend to resume after the first counter-move. Next reversal votes must come from outside bar shape (Gemini report).
+- Owner also shared a Reddit post (r/options, "0-1 DTE traders: identifying trend days"): four regimes from volatility (low / high or expanding) x trend versus mean-reverting, with ATR(9)/ATR(50) for volatility expansion and a rolling Hurst exponent or ADX for persistence. Practitioner material, unverified.

@@ -16,3 +16,9 @@ Owner: "Yep" to reading the reversal AFTER the push extreme. Claude (A-line). No
 **Control.** The same fade entered 6 minutes after every event, whatever the votes.
 
 **Pass (all):** on 2022-2024 the confirmed fade is above zero after cost with weekly bootstrap one-sided p at most 0.05, beats the control, and has at least 150 trades; and it is above zero after cost on 2019-2020. 2025 reported apart.
+
+## RESULT (18:35 AEST 3 Dec 2026): NO PASS
+- Check 2022-2024: 389 events, 199 confirmed. Confirmed fade, 30 min: -38.8 +- 14.2 cents after cost (price went the fade's way 43%); 15 min -37.4 +- 9.3. Control fade at +6 min: -14.8 +- 9.5. The confirmed fade did WORSE than the plain fade.
+- Look 2019-2020: confirmed +4.3 +- 22.0 (145); 2025: +12.4 +- 27.9 (65). Neither near significance.
+- At the confirming minute: volume 86%, follow-through 83%, engulfing 47%, middle-line break 41%, extreme held 38%, Bulkowski pattern 12%.
+- Reading: in 2022-2024 a push that showed a turn within 15 minutes more often resumed the push than kept turning; after a strong push, the first counter-move was a pause, not a reversal.

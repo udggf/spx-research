@@ -1,0 +1,169 @@
+{
+ "stage": "null",
+ "arm": "A",
+ "cents_hurdle": false,
+ "entry_actions": [
+  "call_target",
+  "put_target"
+ ],
+ "shuffles": [
+  {
+   "seed": 1001,
+   "with_bar": {
+    "trades": 242,
+    "days_with_a_trade": 128,
+    "mean_c": 7.08,
+    "after_cost_c": -1.92,
+    "se_c": 6.08,
+    "t_before_cost": 1.16,
+    "winners_pct": 40.1,
+    "action_share_pct": {
+     "call_target": 90.9,
+     "put_target": 9.1
+    },
+    "median_u_traded": 0.54
+   },
+   "without_bar": {
+    "trades": 242,
+    "days_with_a_trade": 128,
+    "mean_c": 7.08,
+    "after_cost_c": -1.92,
+    "se_c": 6.08,
+    "t_before_cost": 1.16,
+    "winners_pct": 40.1,
+    "action_share_pct": {
+     "call_target": 90.9,
+     "put_target": 9.1
+    },
+    "median_u_traded": 0.54
+   }
+  },
+  {
+   "seed": 1002,
+   "with_bar": {
+    "trades": 284,
+    "days_with_a_trade": 169,
+    "mean_c": -0.92,
+    "after_cost_c": -9.92,
+    "se_c": 5.71,
+    "t_before_cost": -0.16,
+    "winners_pct": 41.2,
+    "action_share_pct": {
+     "call_target": 1.1,
+     "put_target": 98.9
+    },
+    "median_u_traded": 0.55
+   },
+   "without_bar": {
+    "trades": 284,
+    "days_with_a_trade": 169,
+    "mean_c": -0.92,
+    "after_cost_c": -9.92,
+    "se_c": 5.71,
+    "t_before_cost": -0.16,
+    "winners_pct": 41.2,
+    "action_share_pct": {
+     "call_target": 1.1,
+     "put_target": 98.9
+    },
+    "median_u_traded": 0.55
+   }
+  },
+  {
+   "seed": 1003,
+   "with_bar": {
+    "trades": 261,
+    "days_with_a_trade": 132,
+    "mean_c": 0.62,
+    "after_cost_c": -8.38,
+    "se_c": 5.38,
+    "t_before_cost": 0.12,
+    "winners_pct": 40.6,
+    "action_share_pct": {
+     "call_target": 81.2,
+     "put_target": 18.8
+    },
+    "median_u_traded": 0.55
+   },
+   "without_bar": {
+    "trades": 261,
+    "days_with_a_trade": 132,
+    "mean_c": 0.62,
+    "after_cost_c": -8.38,
+    "se_c": 5.38,
+    "t_before_cost": 0.12,
+    "winners_pct": 40.6,
+    "action_share_pct": {
+     "call_target": 81.2,
+     "put_target": 18.8
+    },
+    "median_u_traded": 0.55
+   }
+  },
+  {
+   "seed": 1004,
+   "with_bar": {
+    "trades": 270,
+    "days_with_a_trade": 141,
+    "mean_c": 1.14,
+    "after_cost_c": -7.86,
+    "se_c": 6.59,
+    "t_before_cost": 0.17,
+    "winners_pct": 44.8,
+    "action_share_pct": {
+     "call_target": 98.5,
+     "put_target": 1.5
+    },
+    "median_u_traded": 0.56
+   },
+   "without_bar": {
+    "trades": 270,
+    "days_with_a_trade": 141,
+    "mean_c": 1.14,
+    "after_cost_c": -7.86,
+    "se_c": 6.59,
+    "t_before_cost": 0.17,
+    "winners_pct": 44.8,
+    "action_share_pct": {
+     "call_target": 98.5,
+     "put_target": 1.5
+    },
+    "median_u_traded": 0.56
+   }
+  },
+  {
+   "seed": 1005,
+   "with_bar": {
+    "trades": 253,
+    "days_with_a_trade": 141,
+    "mean_c": 13.31,
+    "after_cost_c": 4.31,
+    "se_c": 5.18,
+    "t_before_cost": 2.57,
+    "winners_pct": 45.1,
+    "action_share_pct": {
+     "call_target": 53.4,
+     "put_target": 46.6
+    },
+    "median_u_traded": 0.56
+   },
+   "without_bar": {
+    "trades": 253,
+    "days_with_a_trade": 141,
+    "mean_c": 13.31,
+    "after_cost_c": 4.31,
+    "se_c": 5.18,
+    "t_before_cost": 2.57,
+    "winners_pct": 45.1,
+    "action_share_pct": {
+     "call_target": 53.4,
+     "put_target": 46.6
+    },
+    "median_u_traded": 0.56
+   }
+  }
+ ],
+ "without_bar_ok": true,
+ "with_bar_ok": true,
+ "pass": true
+}

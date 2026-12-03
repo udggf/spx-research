@@ -137,3 +137,39 @@ Section 6 is amended. The surfaces arm is so heavily shrunk that it predicts abo
 - **Entry actions:** call target and put target only (Antigravity's audit of part 1, section F).
 - **Said before the run:** stage 2 will probably not be fitted at all on real outcomes (too few rows with a held-out chart signal above 0.5), in which case the gate tests the chart model alone. The likely way to fail is that the ranking holds and the money does not: nine cents is 14 to 16 volatility units in 2023-2024, about what step 1's strongest 2% made. 2022-2024 was step 1's check block; only 2025 is new for this model. My estimate of a pass: 10 to 15%.
 - **Order:** the scrambled-outcome run must end cleanly; then the five null shuffles (seeds 1001-1005, fold 2024); if they pass, the gate once. "At least 3 of 4 years positive" is before cost; the two p-values are on the after-cost result.
+
+## 17. PART 2 RESULT (13:57 AEST 3 Dec 2026 by the server clock): null runs PASS; gate NO PASS on one condition of six. The confirmation period is not read
+Script sha256 `07226ea92d0a9478` (commit `8045889`), run once after a clean scrambled-outcome run.
+
+**Null runs** (five shuffles, fold 2024): trades 242, 284, 261, 270, 253; t +1.16, -0.16, +0.12, +0.17, +2.57. Average +0.77 (limit 1.0), one beyond 2.5 (one allowed), none beyond 3.5: PASS, not by much.
+
+**Gate** (real outcomes, cents a trade, one SPY position at a time, call target or put target, rank-only entry):
+
+| test year | trades | before cost | after the 9-cent cost | stage 2 |
+|---|---|---|---|---|
+| 2022 | 242 | +29.5 | +20.5 +- 15.1 | not fitted |
+| 2023 | 270 | +5.9 | -3.1 +- 7.9 | not fitted |
+| 2024 | 213 | +11.6 | +2.6 +- 8.8 | fitted (chart model alone: +16.8 before cost on 205 trades) |
+| 2025 to 19 Nov | 182 | +28.2 | +19.2 +- 15.6 | fitted (chart model alone: +17.5 on 170 trades) |
+| **pooled** | **907** on 527 days | **+18.0** | **+9.0 +- 6.0** (t 1.50 by day, 1.38 by week) | |
+| 2022-2024 alone | 725 | +15.4 | +6.4 +- 6.4 | |
+
+| condition | result |
+|---|---|
+| at least 120 trades, at least 15 a year | yes (907; 182 to 270) |
+| mean above 9 cents before cost; at least 3 of 4 years positive before cost | yes (+18.0; 4 of 4) |
+| after-cost total positive without the two best days | yes (+5,197 cents of +8,160) |
+| weekly bootstrap p at most 0.025 on the after-cost result | **NO: p 0.084** |
+| day-permutation p at most 0.025 on the after-cost result | yes (p below 0.001) |
+| ranking R1 (strongest 5% above weakest half, p at most 0.05, above zero in cents) | yes (+14.7 against +1.7 units, p 0.0037) |
+| ranking R2 (strongest 2% above zero in units and cents, not below the 80-95 band) | yes (+22.0 units, +22.2 cents) |
+
+**By the rule written before the run: NO PASS.** Nothing is frozen, the confirmation period 2 Dec 2025 - 25 Nov 2026 is not read, calendar 2021 is untouched.
+
+What the result is, plainly:
+1. It is the first design of this whole line that is positive after cost on unseen years as trades: +9.0 cents a trade after cost on 907 trades, positive after cost in three of four years, with the ranking holding strongly (p 0.0037) and the entries beating the same minutes on random other days (permutation p below 0.001).
+2. It fails on whether +9.0 after cost is distinguishable from zero: the error is 6.0 to 6.5 cents, so it is 1.4 to 1.5 standard errors (bootstrap p 0.084 against the required 0.025). The rule was set before the run and is not changed after it.
+3. It is concentrated: the ten best days carry 102% of the after-cost total (5 May 2022, 9 and 8 Apr 2025, 20 May 2022, 13 Dec 2022 lead); without them the total is about zero. Two years carry it (2022 and 2025, the volatile ones); 2023 and 2024 are -3.1 and +2.6 after cost.
+4. Only 2025 is new for this model (2022-2024 was step 1's check block): +19.2 +- 15.6 after cost on 182 trades, 1.2 standard errors.
+5. Stage 2 was fitted in two folds only and its effect is mixed (2024: 16.8 down to 11.6 before cost; 2025: 17.5 up to 28.2). The result is essentially the chart model.
+6. The null runs average +0.77 standard errors above zero: part of every before-cost figure is drift in the target actions, as the independent audit warned. The permutation test allows for that; the bootstrap does not need to.

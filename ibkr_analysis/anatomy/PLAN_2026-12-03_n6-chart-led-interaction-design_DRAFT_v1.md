@@ -199,3 +199,10 @@ What the result is, plainly:
 - Ridge penalties of the frozen fit: main 1 x N, interaction 100 x N (with seven years of rows the additive part is no longer at the ceiling; the interaction part is).
 - Consequence for the forward record: only SPY one-minute bars are needed, and those are already stored every night. No store of the other 13 markets is required.
 - From this hash on nothing in the model, the inputs or the entry rule changes, for the forward record or for any read of the reserved year.
+
+## 20. Antigravity's re-audit (3 Dec 2026, evening): one gate number corrected; freeze clean; forward code fixed
+`AG_REAUDIT_2026-12-03_n6-part2-freeze_v1.md`, first line "A RESULT IS AFFECTED".
+- **Correction (A-B1):** the day-permutation test subtracted the 9-cent cost on both sides, so it tested the BEFORE-cost result. Recomputed by Antigravity with 10,000 draws: after-cost permutation p = **0.0203** (all test days) / **0.0257** (counted days only), not "below 0.001". Before cost, the entries do beat random days (p below 0.001). The gate verdict is unchanged: NO PASS (the weekly bootstrap, p 0.084, already failed). Section 17's "day permutation p below 0.001 on the after-cost result" is withdrawn.
+- Everything else in the gate script verified clean; the freeze (sha256 `357a0660...bdac2`) verified clean; the null runs' +0.77 average t is ordinary noise (simulator bias +0.006 over 200 Monte-Carlo runs).
+- **Forward code:** reserved-period guards verified. Four fixes applied before forward mode (D-S1 no phantom bar after a 13:00 close; D-S2 clean vendor boundary at 25 Nov 2026; D-S3 only days of 180+ bars; D-S4 full manifest check and atomic writes). Reload and parity tests repeated after the fixes: both PASS, exact.
+- **Reserved year:** Antigravity recommends NOT reading it now (option 1): pooling the gate years with it double-counts selection and mixes models, and the year is the only recent confirmation data left for stronger candidates. Forward paper from 3 Dec instead. The owner decides.

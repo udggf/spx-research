@@ -3243,3 +3243,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### R7 reversal with the stop and time limit from the 2018-2020 winners - NO PASS, about zero (21:55 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_r7-reversal-stop-from-winners_v1.md` (commit `1b0e2ba` before the run). k = 2.26 one-minute ranges, T = 131 minutes from 37 winners. 2022-2024: +0.2 +- 11.8 cents after cost (171). Entry on the break (R6), after the hold (money test) and with a wide stop (R7) all come out at or below zero: the owner's reversal definition separates outcomes but its payoff, after cost, is about nil on SPY.
+
+### Antigravity re-audit of N6 part 2, the freeze and the forward code (evening 3 Dec 2026; recorded by Claude, A-line)
+- `AG_REAUDIT_2026-12-03_n6-part2-freeze_v1.md`: "A RESULT IS AFFECTED". The gate's day permutation tested the before-cost mean (cost subtracted on both sides): after-cost p is 0.020-0.026, not below 0.001. Gate verdict unchanged (NO PASS). Freeze clean; null drift is noise; forward guards safe; four forward fixes (D-S1 to D-S4) applied, reload and parity tests PASS again. Recommendation: do not read the reserved year now; forward paper. Plan section 20.

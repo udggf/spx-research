@@ -8,3 +8,9 @@ Owner: "go". Claude (A-line). Same events and outcome as R1 (SPY push extremes; 
 3. **Failed breakout:** on the last 1-minute bar (against the 15 before) or the last 5-minute bar (against the 3 before): new high beyond the prior bars, close back at or inside the prior high, wick in the push direction at least half the range, body at most 0.3 of the range (mirror for a down push).
 
 **Pass, for each veto separately:** on 2022-2024 the push-direction trade is worse when the veto fires than when it does not, weekly bootstrap one-sided p at most 0.017 (0.05 / 3), with the same sign in 2019-2020. 2025 reported apart.
+
+## RESULT (19:20 AEST 3 Dec 2026): NO PASS for all three
+- Fed window: pushes there CONTINUED more in 2019-2020 (+150.5, n 5) and 2022-2024 (+67.1 +- 32.5, n 21); only 2025 reversed (-231.2, n 7). Too few moments, signs flip.
+- Isolated push: no difference (2022-2024 +19.1 vs +17.4; 2019-2020 -1.8 vs +10.2, p 0.30).
+- Failed breakout: the opposite of the claim in every period (2022-2024 +53.6 vs +15.7; 2025 +64.9 vs -5.9): pushes after a swept high with a rejection wick kept going.
+- With three bar-based reversal tests failed (R1, R2, R3), the bar-only route to spotting snap-backs on SPY is exhausted; remaining untested lines need option flow or quotes.

@@ -3216,3 +3216,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Reddit four-regime labels at 10:30 - NO PASS (18:50 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_regime-trend-day-test_v1.md` (commit `85e3cd1` before the run): ATR(9)/ATR(50) and ADX(14) on SPY 5-minute bars at 10:30. Trend regimes did not trend more after 10:30 in any period (differences -0.01 to -0.03 in trend strength); regime 3 continuation not significant (+12.3 cents after cost, p 0.30 in 2022-2024) and below regime 4 in 2022-2024 and 2025. The ATR ratio is above 1 on most mornings (the open is always the most volatile hour). A web-research agent is reviewing the evidence on these metrics separately.
+
+### R3 vetoes at push extremes (Gemini top picks) - NO PASS (19:20 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_r3-vetoes-at-push-extremes_v1.md` (commit `6535e4b` before the run). Fed window: continuation, not reversal, in 2019-2020 and 2022-2024 (n 5 and 21), reversal only in 2025 (n 7). Isolated push (SPY moving without its peers): no difference. Failed breakout with rejection wick: pushes continued MORE in every period (2022-2024 +53.6 against +15.7).
+- Three bar-and-cross-asset reversal tests (R1, R2, R3) fail on SPY push extremes. Left untested: option order flow (data owned to 2023), quotes (2026 only, reserved).

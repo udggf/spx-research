@@ -19,6 +19,8 @@ def load(sym):
     ts = pd.to_datetime(r["time_key"]); r["di"] = (ts.dt.year * 10000 + ts.dt.month * 100 + ts.dt.day).astype(np.int64); r["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(int)
     r = r[(r["m"] >= 571) & (r["m"] <= 960)].drop_duplicates(["di", "m"]).sort_values(["di", "m"])
     r = r[H.keep(r["di"].to_numpy())]
+    assert 20181101 <= r["di"].min() and r["di"].max() <= 20251119, sym
+    assert not ((r["di"] > 20201222) & (r["di"] < 20220110)).any(), sym
     nb = r.groupby("di")["m"].size(); short = sorted(int(d) for d in nb.index[nb < 380]); r = r[r["di"].isin(nb.index[nb >= 380])].reset_index(drop=True)
     r["era"] = np.where(r["di"] <= 20201222, 1, 2)
     d = r.groupby("di").agg(o=("open", "first"), c=("close", "last")); ratio = (d["o"].shift(-1) / d["c"]).dropna()
@@ -41,12 +43,12 @@ def bars(r, k, off=0, closes_only=False):
     return a
 
 
-def features(a, same_session):
+def features(a, same_session, floor=0.0, s_force=None):
     """per bar: ATR, z, push sign, run, wicks for both signs, class pieces (sizes vs the signal bar's ATR)."""
     gE = a.groupby("era", sort=False); rng = (a["h"] - a["l"]).to_numpy()
     a["atr"] = pd.Series(rng, index=a.index).groupby(a["era"]).transform(lambda x: x.rolling(20, min_periods=20).mean())
     mu = gE["c"].transform(lambda x: x.rolling(20, min_periods=20).mean()); sd = gE["c"].transform(lambda x: x.rolling(20, min_periods=20).std(ddof=0))
-    a["z"] = np.where(sd > 0, (a["c"] - mu) / sd.replace(0, np.nan), np.nan); a["s"] = np.sign(a["z"])
+    a["z"] = np.where(sd > 0, (a["c"] - mu) / sd.replace(0, np.nan), np.nan); a["s"] = np.sign(a["z"]) if s_force is None else float(s_force)
     G = a.groupby(["era", "di"], sort=False) if same_session else gE
     sh = lambda col, k: G[col].shift(k).to_numpy()  # noqa: E731
     lowmin = np.nanmin(np.column_stack([sh("l", k) for k in range(1, 7)]), axis=1); highmax = np.nanmax(np.column_stack([sh("h", k) for k in range(1, 7)]), axis=1)
@@ -59,7 +61,7 @@ def features(a, same_session):
     for k in range(4):                                                                   # bars t-k, sized against the signal bar's ATR
         o, h, l, c = (sh(x, k) if k else a[x].to_numpy() for x in ("o", "h", "l", "c"))
         rg = h - l; aw = np.where(s > 0, h - np.maximum(o, c), np.minimum(o, c) - l)
-        big = (rg > 0) & (aw >= WK * atr) & (aw >= WSH * rg); K += np.nan_to_num(big.astype(float)); bodies.append(s * (c - o))
+        big = (rg > 0) & (aw >= WK * atr) & (aw >= WSH * rg) & (aw >= floor - 1e-9); K += np.nan_to_num(big.astype(float)); bodies.append(s * (c - o))
         if k == 0: big0, rg0 = big, rg; ww = np.where(s > 0, np.minimum(o, c) - l, h - np.maximum(o, c)); a["S5"] = (rg > 0) & (ww >= WK * atr) & (ww >= WSH * rg)
     a["K"] = K; b0 = bodies[0]; prior = np.column_stack(bodies[1:])
     shrink = np.abs(b0) < 0.5 * np.nanmean(np.abs(prior), axis=1)

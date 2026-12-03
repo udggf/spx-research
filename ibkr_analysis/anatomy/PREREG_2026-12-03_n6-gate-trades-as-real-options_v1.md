@@ -24,3 +24,21 @@ The gate counted results as cents of SPY move with a flat 9-cent cost. The owner
 
 ## 4. What it can and cannot say
 It can say whether the 9-cent cost assumption was fair and whether the trades made money as options at realistic prices in 2022-2025. It cannot make the gate a pass: the gate's rule and verdict stand. It uses seen years, and trade-price bars for most of the period; only 2022-2023 has quotes.
+
+## RESULT (17:12 AEST 3 Dec 2026 by the server clock)
+Script `n6_option_reprice_train2_v1.py` (commit `6bdcbb7`), run once. Timing check: the option and SPY minute changes line up at a shift of one minute (correlation 0.84, against 0.08 and 0.06 at the neighbouring shifts), as assumed.
+- **Priced:** 896 of 907 trades. The 11 not priced made +9.7 cents of SPY before cost (all trades +18.0), so nothing was hidden by the gaps. Same-day expiry for 815 trades, next-day for 92. Median premium $1.15 a share (0.24% of SPY), median hold 23 minutes. One cent of SPY in the trade's favour was worth 0.47 option cents.
+
+| | trades | return on the premium, a trade | dollars a contract |
+|---|---|---|---|
+| **A. at trade prices, fees charged** | 896 | **+0.70% +- 1.62** (t 0.43) | +3.14 +- 2.14 |
+| A, 2022 / 2023 / 2024 / 2025 | 240 / 264 / 210 / 182 | +1.9% / -1.9% / +1.7% / +1.8% | +7.5 / -0.9 / +0.7 / +6.1 |
+| A, calm / normal / volatile days | 493 / 234 / 169 | -2.0% +- 2.3 / +2.4% +- 3.1 / +6.2% +- 3.2 | -0.5 / +2.6 / +14.5 |
+| **B. at bid and ask, quoted trades (2022-2023)** | 405 | **-2.87% +- 2.45** (t -1.17) | -1.34 +- 2.68 |
+| the same 405 trades at trade prices | 405 | -1.23% +- 2.48 | +0.28 +- 2.68 |
+| **C. estimate at bid and ask, all priced trades** | 896 | **-0.33% +- 1.63** (t -0.2) | +2.14 +- 2.14 |
+
+- **The spread:** median one cent a share, mean 1.5 cents (1.4% of the premium); the round trip costs about one cent against trade prices. With fees that equals about 5 cents of SPY move at the prices of those years (about 8 at a $680 SPY). **The gate's 9-cent cost was fair, slightly on the careful side.**
+- **As options the trades are about break-even:** between -0.3% and +0.7% of the premium a trade, with an error of 1.6. In dollars a contract the figure is positive (+2 to +3 on a premium of about 115) because the larger premiums of volatile days did better; it is one to one and a half standard errors from zero.
+- **Where it is positive:** volatile days, +6.2% +- 3.2 at trade prices (169 trades), before the spread. Calm days lose. This split was looked at after the fact.
+- **Reading:** the option prices confirm the gate rather than change it. The design finds real direction (the SPY result, the ranking and the permutation test say so), but the size of the edge is close to the cost of trading it as a same-day at-the-money option. It is not a tradable edge by itself at this size. Nothing is changed in the frozen model or the forward record.

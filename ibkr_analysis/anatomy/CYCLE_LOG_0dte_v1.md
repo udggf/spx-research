@@ -3127,3 +3127,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Inputs** (`n6_inputs_lib.py`, `n6_prep_inputs_train2_v1.py`; no outcome read): 425,088 rows, 20 stage-1 inputs, 5 day-level, 42 other-market columns rebuilt with forward fill only and identical to the A15 file on every row. **No-hindsight test PASS** (0 of 200 rows, 0 of 40 other-market moments).
 - **Step 1 script** `n6_step1_three_arms_train2_v1.py` written (commit `360487c`); run only in smoke mode with scrambled outcomes (mechanics fine). Real run waits for Antigravity's audit: `PROMPT_2026-12-03_antigravity_n6-step1-code-audit_v1.md`.
 - Open design point raised by step 0 for part 2 (the gate): whether entries may still use the best of eight actions.
+
+### N6 part 2 written (11:17 AEST 3 Dec 2026 by the server clock, Claude, A-line)
+- Owner: "Sure whatever is quickest without compromise": all code in one go, audits kept. `n6_gate_train2_v1.py` (commit `be6c036`): stage 2 as a multiplier between 0 and 2 learnt only where the held-out stage-1 prediction is positive; five null shuffles (seeds 1001-1005) read on the runs without the entry bar; the walk-forward gate with the weekly bootstrap, the fixed-schedule day permutation and the ranking checks. Not run on real outcomes: it needs step 1 to confirm an arm and Antigravity's audit. A mechanics test on scrambled outcomes is running (`n6_smoke_out/`).
+- One constant is deliberately left open in it: `ENTRY_ACTIONS` (which actions may be entered), after step 0 pointed at the best-of-eight choice. To be settled by the owner and Antigravity before the audit of part 2 closes.
+- Waiting on: Antigravity's audit of part 1 (`PROMPT_2026-12-03_antigravity_n6-step1-code-audit_v1.md`), then step 1 runs once.

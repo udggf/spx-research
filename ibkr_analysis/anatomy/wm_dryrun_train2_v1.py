@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as H
 MM = os.path.expanduser("~/mm"); P = lambda *a: print(*a, flush=True)  # noqa: E731
 SPY = "SPY"; R = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA"]; SHOWN = ["GLD", "TLT", "QQQ", "IWM", "DIA", "SMH", "XLF", "XLE", "XLK"]
-Z, RUN, WK, WSH, BODYA = 1.5, 2.0, 0.4, 0.4, 0.6
+Z = float(os.environ.get("WM_Z", "1.5")); RUN, WK, WSH, BODYA = 2.0, 0.4, 0.4, 0.6
 WIN = {"1m": (590, 945), "5m": (590, 925), "15m": (630, 855), "1h": (630, 810)}     # signal-bar close windows (end minute)
 OUT = {}
 
@@ -22,7 +22,14 @@ def load(sym):
     nb = r.groupby("di")["m"].size(); short = sorted(int(d) for d in nb.index[nb < 380]); r = r[r["di"].isin(nb.index[nb >= 380])].reset_index(drop=True)
     r["era"] = np.where(r["di"] <= 20201222, 1, 2)
     d = r.groupby("di").agg(o=("open", "first"), c=("close", "last")); ratio = (d["o"].shift(-1) / d["c"]).dropna()
-    return r, short, int(((ratio < 0.65) | (ratio > 1.5)).sum())
+    jumps = ratio[(ratio < 0.65) | (ratio > 1.5)]; fixed = []
+    for day, q in jumps.items():                                        # unadjusted split: back-adjust every bar before the split session
+        f = (1.0 / round(1.0 / q)) if q < 1 else float(round(q)); pre = r["di"] <= day
+        r.loc[pre, ["open", "high", "low", "close"]] *= f; r.loc[pre, "volume"] /= f; fixed.append([int(day), round(float(q), 4), f])
+    d = r.groupby("di").agg(o=("open", "first"), c=("close", "last")); ratio = (d["o"].shift(-1) / d["c"]).dropna()
+    assert not ((ratio < 0.65) | (ratio > 1.5)).any(), sym + ": a split jump is left after adjustment"
+    OUT.setdefault("split_fixes", {})[sym] = fixed
+    return r, short, len(fixed)
 
 
 def bars(r, k, off=0):
@@ -202,7 +209,7 @@ for nm, g1 in (("H1", Rr["cls"] == "C"), ("H2", Rr["cls"] == "B"), ("S5", Rr["S5
 T["H3_against"] = strata_report(spy[spy["against"] & spy["htf"].notna()], "H1", ["hiv", "dterc"]); T["H3_with"] = strata_report(spy[~spy["against"] & spy["htf"].notna() & (spy["htf"] != 0)], "H1", ["hiv", "dterc"])
 # T1 (1m SPY) and T15 (15m pooled SPY + R)
 m1 = regime_at(MOM[("1m", SPY)], v_by[SPY]); m1 = m1[m1["v"].notna()].copy(); m1["hiv"] = m1["v"] >= 1.0
-c1 = [float(x) for x in np.quantile(m1["dist"], [1 / 3, 2 / 3])]; m1["dterc"] = np.digitize(m1["dist"], c1); m1["T1"] = m1["cls"] == "C"; T["T1"] = strata_report(m1, "T1", ["hiv", "dterc"])
+m1 = m1[np.isfinite(m1["dist"])].copy(); c1 = [float(x) for x in np.quantile(m1["dist"], [1 / 3, 2 / 3])]; m1["dterc"] = np.digitize(m1["dist"], c1); m1["T1"] = m1["cls"] == "C"; T["T1"] = strata_report(m1, "T1", ["hiv", "dterc"])
 m15 = pd.concat([regime_at(MOM[("15m", s)], v_by[s]) for s in [SPY] + R], ignore_index=True); m15 = m15[m15["v"].notna()].copy(); m15["hiv"] = m15["v"] >= 1.0
 c15 = [float(x) for x in np.quantile(m15["dist"], [1 / 3, 2 / 3])]; m15["dterc"] = np.digitize(m15["dist"], c15); m15["T15"] = m15["cls"] == "C"; T["T15"] = strata_report(m15, "T15", ["hiv", "dterc"])
 cuts.update({"1m_terciles": c1, "15m_terciles_pooled": c15}); OUT["cut_points"] = cuts; OUT["tests"] = T
@@ -214,5 +221,5 @@ G6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); a5 = fe
 hit = [bool(a5["push"].get((int(d), int(t)), False) and a5["s"].get((int(d), int(t)), 0) == (1 if ac == 1 else -1)) for d, t, ac in zip(G6["date"], G6["tm"], G6["action"])]
 OUT["n6_entries_push_share"] = round(float(np.mean(hit)), 3)
 OUT["min_count_rule"] = "SPY: >= 300 moments from >= 150 days; pooled: >= 1,500 from >= 300 days; used strata >= 80% of group 1"
-json.dump(OUT, open(os.path.join(HERE, "n6_out", "wm_dryrun_v1.json"), "w"), indent=1, default=str)
+OUT["z_used"] = Z; json.dump(OUT, open(os.path.join(HERE, "n6_out", "wm_dryrun_v1_z%s.json" % Z), "w"), indent=1, default=str)
 P(json.dumps({k: OUT[k] for k in ("tests", "cut_points", "vol_regime_share_high", "n6_entries_push_share")}, indent=1, default=str)); P("WM_DRYRUN_END")

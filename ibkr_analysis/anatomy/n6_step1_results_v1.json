@@ -1,0 +1,412 @@
+{
+ "fit": {
+  "rows": 145728,
+  "sessions": 506,
+  "cap_units": 707.0785671372465,
+  "arm0_penalty": 14572800.0,
+  "armA_penalties": [
+   14572800.0,
+   14572800.0
+  ],
+  "armA_channel_share_pct": {
+   "main": 3.6,
+   "I1": 4.4,
+   "I2": 1.6,
+   "I3": 37.8,
+   "I4": 6.1,
+   "I5": 36.7
+  },
+  "armB_rows_a_leaf": 3000,
+  "armB_trees_median_by_action": {
+   "call_scalp": 2,
+   "call_target": 1,
+   "call_midline": 1,
+   "call_runner": 1,
+   "put_scalp": 10,
+   "put_target": 1,
+   "put_midline": 19,
+   "put_runner": 1
+  },
+  "armB_gain_share_pct": {
+   "candle (C1-C8)": 16.6,
+   "momentum (M1-M6)": 23.5,
+   "context (S1-S6)": 60.0
+  }
+ },
+ "arms": {
+  "Arm 0 additive": {
+   "primary": {
+    "B1 weakest half": {
+     "rows": 26565,
+     "days": 728,
+     "predicted_units": -0.61,
+     "real_units": 3.52,
+     "se_units": 1.79,
+     "se_units_by_week": 1.65,
+     "real_c": 3.48,
+     "se_c": 1.78,
+     "puts_pct": 2
+    },
+    "B2 50-80": {
+     "rows": 15430,
+     "days": 728,
+     "predicted_units": -0.49,
+     "real_units": 1.63,
+     "se_units": 1.47,
+     "se_units_by_week": 1.37,
+     "real_c": 2.37,
+     "se_c": 1.53,
+     "puts_pct": 0
+    },
+    "B3 80-95": {
+     "rows": 7709,
+     "days": 712,
+     "predicted_units": -0.44,
+     "real_units": -3.13,
+     "se_units": 1.79,
+     "se_units_by_week": 1.78,
+     "real_c": -2.86,
+     "se_c": 1.72,
+     "puts_pct": 0
+    },
+    "B4 strongest 5%": {
+     "rows": 2712,
+     "days": 610,
+     "predicted_units": -0.39,
+     "real_units": -2.84,
+     "se_units": 2.71,
+     "se_units_by_week": 2.66,
+     "real_c": -2.47,
+     "se_c": 2.47,
+     "puts_pct": 0
+    },
+    "strongest 2%": {
+     "rows": 1086,
+     "days": 488,
+     "predicted_units": -0.36,
+     "real_units": 0.32,
+     "se_units": 3.74,
+     "se_units_by_week": 4.01,
+     "real_c": 0.32,
+     "se_c": 3.68,
+     "puts_pct": 0
+    }
+   },
+   "best_of_eight": {
+    "B1 weakest half": {
+     "rows": 26280,
+     "days": 728,
+     "predicted_units": 0.31,
+     "real_units": 0.22,
+     "se_units": 0.43,
+     "se_units_by_week": 0.43,
+     "real_c": 0.54,
+     "se_c": 0.46,
+     "puts_pct": 38
+    },
+    "B2 50-80": {
+     "rows": 15661,
+     "days": 728,
+     "predicted_units": 0.39,
+     "real_units": 1.06,
+     "se_units": 0.63,
+     "se_units_by_week": 0.6,
+     "real_c": 1.15,
+     "se_c": 0.64,
+     "puts_pct": 20
+    },
+    "B3 80-95": {
+     "rows": 7829,
+     "days": 728,
+     "predicted_units": 0.44,
+     "real_units": -0.3,
+     "se_units": 0.87,
+     "se_units_by_week": 0.87,
+     "real_c": -0.4,
+     "se_c": 0.85,
+     "puts_pct": 15
+    },
+    "B4 strongest 5%": {
+     "rows": 2646,
+     "days": 708,
+     "predicted_units": 0.51,
+     "real_units": -3.48,
+     "se_units": 1.39,
+     "se_units_by_week": 1.27,
+     "real_c": -2.86,
+     "se_c": 1.33,
+     "puts_pct": 47
+    },
+    "strongest 2%": {
+     "rows": 1080,
+     "days": 536,
+     "predicted_units": 0.54,
+     "real_units": -2.42,
+     "se_units": 2.13,
+     "se_units_by_week": 1.86,
+     "real_c": -2.56,
+     "se_c": 2.09,
+     "puts_pct": 76
+    }
+   }
+  },
+  "Arm A surfaces": {
+   "primary": {
+    "B1 weakest half": {
+     "rows": 26614,
+     "days": 728,
+     "predicted_units": -0.53,
+     "real_units": 2.95,
+     "se_units": 1.01,
+     "se_units_by_week": 1.05,
+     "real_c": 2.79,
+     "se_c": 1.07,
+     "puts_pct": 33
+    },
+    "B2 50-80": {
+     "rows": 15438,
+     "days": 728,
+     "predicted_units": -0.23,
+     "real_units": 0.79,
+     "se_units": 1.52,
+     "se_units_by_week": 1.43,
+     "real_c": 1.53,
+     "se_c": 1.6,
+     "puts_pct": 17
+    },
+    "B3 80-95": {
+     "rows": 7765,
+     "days": 728,
+     "predicted_units": 0.04,
+     "real_units": 0.97,
+     "se_units": 2.01,
+     "se_units_by_week": 1.97,
+     "real_c": 2.47,
+     "se_c": 1.98,
+     "puts_pct": 24
+    },
+    "B4 strongest 5%": {
+     "rows": 2599,
+     "days": 660,
+     "predicted_units": 0.7,
+     "real_units": 8.65,
+     "se_units": 3.59,
+     "se_units_by_week": 3.12,
+     "real_c": 10.09,
+     "se_c": 3.59,
+     "puts_pct": 59
+    },
+    "strongest 2%": {
+     "rows": 1055,
+     "days": 482,
+     "predicted_units": 1.14,
+     "real_units": 13.63,
+     "se_units": 6.23,
+     "se_units_by_week": 5.2,
+     "real_c": 13.68,
+     "se_c": 5.87,
+     "puts_pct": 79
+    }
+   },
+   "best_of_eight": {
+    "B1 weakest half": {
+     "rows": 26365,
+     "days": 728,
+     "predicted_units": 0.35,
+     "real_units": 0.42,
+     "se_units": 0.49,
+     "se_units_by_week": 0.45,
+     "real_c": 0.46,
+     "se_c": 0.52,
+     "puts_pct": 29
+    },
+    "B2 50-80": {
+     "rows": 15611,
+     "days": 728,
+     "predicted_units": 0.49,
+     "real_units": 1.55,
+     "se_units": 0.86,
+     "se_units_by_week": 0.79,
+     "real_c": 2.12,
+     "se_c": 0.89,
+     "puts_pct": 24
+    },
+    "B3 80-95": {
+     "rows": 7826,
+     "days": 728,
+     "predicted_units": 0.77,
+     "real_units": 0.18,
+     "se_units": 1.79,
+     "se_units_by_week": 1.7,
+     "real_c": 1.57,
+     "se_c": 1.87,
+     "puts_pct": 45
+    },
+    "B4 strongest 5%": {
+     "rows": 2614,
+     "days": 671,
+     "predicted_units": 1.55,
+     "real_units": 6.9,
+     "se_units": 3.57,
+     "se_units_by_week": 3.71,
+     "real_c": 7.33,
+     "se_c": 3.5,
+     "puts_pct": 41
+    },
+    "strongest 2%": {
+     "rows": 1045,
+     "days": 457,
+     "predicted_units": 2.01,
+     "real_units": 11.37,
+     "se_units": 5.41,
+     "se_units_by_week": 5.63,
+     "real_c": 12.54,
+     "se_c": 5.59,
+     "puts_pct": 41
+    }
+   }
+  },
+  "Arm B random trees": {
+   "primary": {
+    "B1 weakest half": {
+     "rows": 26820,
+     "days": 727,
+     "predicted_units": -0.05,
+     "real_units": -0.77,
+     "se_units": 1.33,
+     "se_units_by_week": 1.3,
+     "real_c": -1.71,
+     "se_c": 1.36,
+     "puts_pct": 100
+    },
+    "B2 50-80": {
+     "rows": 15248,
+     "days": 728,
+     "predicted_units": 0.37,
+     "real_units": 0.81,
+     "se_units": 1.82,
+     "se_units_by_week": 1.65,
+     "real_c": -0.32,
+     "se_c": 1.94,
+     "puts_pct": 100
+    },
+    "B3 80-95": {
+     "rows": 7490,
+     "days": 650,
+     "predicted_units": 0.79,
+     "real_units": 3.12,
+     "se_units": 3.12,
+     "se_units_by_week": 3.13,
+     "real_c": 3.43,
+     "se_c": 3.34,
+     "puts_pct": 100
+    },
+    "B4 strongest 5%": {
+     "rows": 2858,
+     "days": 352,
+     "predicted_units": 1.42,
+     "real_units": 3.3,
+     "se_units": 7.15,
+     "se_units_by_week": 7.18,
+     "real_c": 3.32,
+     "se_c": 6.61,
+     "puts_pct": 100
+    },
+    "strongest 2%": {
+     "rows": 1249,
+     "days": 220,
+     "predicted_units": 1.64,
+     "real_units": 5.58,
+     "se_units": 10.74,
+     "se_units_by_week": 10.42,
+     "real_c": 7.14,
+     "se_c": 9.53,
+     "puts_pct": 100
+    }
+   },
+   "best_of_eight": {
+    "B1 weakest half": {
+     "rows": 26690,
+     "days": 728,
+     "predicted_units": 0.3,
+     "real_units": -0.2,
+     "se_units": 0.58,
+     "se_units_by_week": 0.53,
+     "real_c": -0.25,
+     "se_c": 0.68,
+     "puts_pct": 73
+    },
+    "B2 50-80": {
+     "rows": 15458,
+     "days": 728,
+     "predicted_units": 0.66,
+     "real_units": -0.11,
+     "se_units": 1.08,
+     "se_units_by_week": 1.04,
+     "real_c": 0.15,
+     "se_c": 1.25,
+     "puts_pct": 98
+    },
+    "B3 80-95": {
+     "rows": 7340,
+     "days": 665,
+     "predicted_units": 1.02,
+     "real_units": 3.55,
+     "se_units": 2.1,
+     "se_units_by_week": 2.08,
+     "real_c": 3.67,
+     "se_c": 2.26,
+     "puts_pct": 100
+    },
+    "B4 strongest 5%": {
+     "rows": 2928,
+     "days": 346,
+     "predicted_units": 1.53,
+     "real_units": 1.68,
+     "se_units": 5.36,
+     "se_units_by_week": 5.43,
+     "real_c": 1.73,
+     "se_c": 4.9,
+     "puts_pct": 100
+    },
+    "strongest 2%": {
+     "rows": 1332,
+     "days": 215,
+     "predicted_units": 1.71,
+     "real_units": 2.35,
+     "se_units": 7.99,
+     "se_units_by_week": 7.74,
+     "real_c": 3.47,
+     "se_c": 7.3,
+     "puts_pct": 100
+    }
+   }
+  }
+ },
+ "verdict": {
+  "Arm A surfaces": {
+   "strongest5_minus_arm0_units": 11.48,
+   "p_vs_arm0": 0.0032,
+   "beats_arm0": true,
+   "strongest5_minus_weakest_half_units": 5.69,
+   "p_R1": 0.0291,
+   "R1": true,
+   "R2": true,
+   "strongest2_cents": 13.68,
+   "confirmed": true
+  },
+  "Arm B random trees": {
+   "strongest5_minus_arm0_units": 6.14,
+   "p_vs_arm0": 0.2195,
+   "beats_arm0": false,
+   "strongest5_minus_weakest_half_units": 4.07,
+   "p_R1": 0.2941,
+   "R1": false,
+   "R2": true,
+   "strongest2_cents": 7.14,
+   "confirmed": false
+  }
+ },
+ "chosen_arm": "Arm A surfaces",
+ "decision": "INTERACTION CONFIRMED: continue to stage 2 with Arm A surfaces"
+}

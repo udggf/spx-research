@@ -105,3 +105,25 @@ Held-out days inside the training years (Dec 2018 to Jun 2024), real outcome in 
 3. The strongest 2% must be above zero in cents as well as in volatility units.
 Applied exactly as written in the audit (no other line changed), then the scrambled-outcome run is repeated, then step 1 is run once on real outcomes.
 For part 2 the audit fixes the entry to the two target actions (call target, put target) and lists three corrections to the gate script; they are applied before part 2 goes back for its own audit.
+
+## 14. STEP 1 RESULT (11:36 AEST 3 Dec 2026 by the server clock): the interaction is CONFIRMED on the surfaces arm; the plan continues
+Script sha256 `a0b7a8d2bf83e7a1` (commit `cf346f0`, after the audit changes), run once. Fitted on Dec 2018 - Dec 2020 (145,728 rows, 506 sessions), scored on SPY 10 Jan 2022 - 31 Dec 2024 (53,856 rows). Better of the two target actions; real outcome in volatility units, plus or minus one day-clustered error (cents in brackets):
+
+| band | Arm 0, additive | Arm A, surfaces | Arm B, random trees |
+|---|---|---|---|
+| weakest half | +3.5 +- 1.8 | +3.0 +- 1.0 | -0.8 +- 1.3 |
+| 50-80 | +1.6 +- 1.5 | +0.8 +- 1.5 | +0.8 +- 1.8 |
+| 80-95 | -3.1 +- 1.8 | +1.0 +- 2.0 | +3.1 +- 3.1 |
+| strongest 5% | -2.8 +- 2.7 (-2.5 c) | **+8.7 +- 3.6 (+10.1 c +- 3.6)** | +3.3 +- 7.2 (+3.3 c) |
+| strongest 2% | +0.3 +- 3.7 (+0.3 c) | **+13.6 +- 6.2 (+13.7 c +- 5.9)** | +5.6 +- 10.7 (+7.1 c) |
+
+- **Arm A:** strongest 5% minus Arm 0's strongest 5% = +11.5 units, weekly bootstrap p 0.0032 (needs 0.025). R1: strongest 5% minus weakest half +5.7, p 0.029 (needs 0.05), and above zero in cents. R2: strongest 2% above zero in units and cents and above the 80-95 band. **CONFIRMED.**
+- **Arm B:** +6.1 over Arm 0, p 0.22; R1 p 0.29. Not confirmed. All its picks are puts.
+- **Decision by the rule: continue to stage 2 with Arm A.**
+
+What this does and does not show:
+1. Learnt on 2019-2020 only, the model that may combine candle and momentum ranks the moments of 2022-2024 better than the model that may only add them up, and the additive model's top is flat to negative. That is the owner's claim (the reads work together, not alone) passing its first fair test.
+2. **It is a ranking result, not yet a money result.** The strongest 2% makes +13.7 cents +- 5.9 a moment before the 9-cent cost: +4.7 after cost, less than one standard error from zero. The strongest 5% is +10.1 +- 3.6, about +1 after cost. These are overlapping moments, not one-position trades. The gate decides the money question.
+3. **The penalties sit at the top of their grids** (100 times the number of fit rows, for both the main part and the interactions; the held-out error inside 2019-2020 was still falling at the ceiling). The surfaces are therefore very heavily shrunk: predicted sizes are about 1 unit where the real outcome is 9 to 14. The ranking carries; the predicted size does not, which matters for an entry bar set in cents. Put to Antigravity for part 2.
+4. Where Arm A's prediction comes from (share of its spread, overlapping): break-or-stall with trend (I3) 38%, the larger-frame / wall / time modulation (I5) 37%, volume and band-width modulation (I4) 6%, stretch with candle rejection (I1) 4%, velocity with persistence (I2) 2%, the additive part 4%.
+5. 2022-2024 is not an untouched block (section 3), two arms were tried (allowed for in the p of 0.025), and the weakest half is positive in both linear arms, so part of every figure is the period's drift in the target actions.

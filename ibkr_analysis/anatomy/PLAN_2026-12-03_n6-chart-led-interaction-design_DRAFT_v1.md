@@ -206,3 +206,7 @@ What the result is, plainly:
 - Everything else in the gate script verified clean; the freeze (sha256 `357a0660...bdac2`) verified clean; the null runs' +0.77 average t is ordinary noise (simulator bias +0.006 over 200 Monte-Carlo runs).
 - **Forward code:** reserved-period guards verified. Four fixes applied before forward mode (D-S1 no phantom bar after a 13:00 close; D-S2 clean vendor boundary at 25 Nov 2026; D-S3 only days of 180+ bars; D-S4 full manifest check and atomic writes). Reload and parity tests repeated after the fixes: both PASS, exact.
 - **Reserved year:** Antigravity recommends NOT reading it now (option 1): pooling the gate years with it double-counts selection and mixes models, and the year is the only recent confirmation data left for stronger candidates. Forward paper from 3 Dec instead. The owner decides.
+
+## 21. Forward record switched on; reserved year stays closed (owner, 3 Dec 2026: "1. sure. dont read 2 yet")
+- Cron on train2 from 3 Dec 2026: `40 22,23 * * 1-5 $HOME/mm/ag_work/n6_fwd_daily_train2_v1.sh` (after the A17 bar fetch at 12 past). Schedule backed up first (`~/crontab_backup_20261203.txt`). First scored session: 3 Dec 2026 (New York). First 20 sessions untraded; first possible paper trade early January 2027. Ledger `~/mm/ag_work/n6_fwd/` (`n6_forward_days.csv`, `n6_forward_trades.csv`, `scores/`).
+- The reserved year 2 Dec 2025 - 25 Nov 2026 is not read.

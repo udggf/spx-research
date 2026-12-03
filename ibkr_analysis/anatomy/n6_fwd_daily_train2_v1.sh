@@ -1,5 +1,5 @@
 #!/bin/bash
-# Plan N6 forward record, nightly run on train2 (NOT in cron until the forward code has been audited).
+# Plan N6 forward record, nightly run on train2. In cron since 3 Dec 2026 (owner "sure"): 40 22,23 * * 1-5 UTC, after the A17 bar fetch (12 22,23).
 # Runs after the A17 job has stored the day's SPY bars (that job is unchanged). A second run on the same day changes nothing:
 # a stored session is never rescored. Free data only, about a minute at low priority.
 cd "$HOME/mm/ag_work" || exit 1

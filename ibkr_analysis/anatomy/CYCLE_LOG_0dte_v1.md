@@ -3231,3 +3231,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Reversal or retrace, counting the owner's definition (20:20 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_reversal-vs-retrace-counting_v1.md` (commit `a62bd66` before the run). 15-minute chart stretched + 1-minute chart at its band; a fast break (strong opposite candle, close through the 1-minute middle line within 5 bars) reaches the 15-minute middle band before a new extreme 38-44% of the time against 15-19% without it (every period). If the 1-minute middle line then holds for 5 bars: 58-73% against 24-31% if reclaimed. Daily-position splits too small. Part of the difference is distance; next is the money test with target and stop from the definition.
+
+### The owner's reversal as a trade (fast break + middle-band hold) - NO PASS (20:45 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_reversal-hold-money-test_v1.md` (commit `2f936e0` before the run). Hold trades -14.3 +- 25.6 cents after cost on 2022-2024 (67), +26.1 on 2018-2020 (39), +92.0 on 2025 (15). Higher odds, but a near target against a far stop after waiting for the hold.

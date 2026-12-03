@@ -78,3 +78,22 @@ A day-level model for the next-day option, built around the one lead that has su
 - **Reading rule:** the top "holds" if the strongest 2% is above zero in volatility units and not more than 10 units below the 80th-95th band. Put target alone fails to hold: day-cluster memorising. Put target holds but best-of-eight fails: the action choice. Both hold: 2025 was a different year in its far tail.
 - What it costs: the held-out tables include 2022, 2023 and the first half of 2024, pooled with 2019-2020, so this is one more aggregated look at the N2 design on years that step 1 uses as its check block. It is a look at N2, not at the new design.
 - Antigravity has not audited this script before the run (it described the check; the audit rule the owner approved is for step 1 onward). It is asked to check it with the step-1 code.
+
+## 12. Step 0 result (11:12 AEST 3 Dec 2026 by the server clock): by the rule, the fault was the choice among actions
+Held-out days inside the training years (Dec 2018 to Jun 2024), real outcome in volatility units, plus or minus one day-clustered standard error:
+
+| band | put target alone, held out | best of eight, held out | put target alone, seen | best of eight, seen |
+|---|---|---|---|---|
+| weakest half | -1.1 +- 1.5 | +3.7 +- 2.7 | -18.9 | +6.1 |
+| 50-80 | -2.1 +- 1.5 | +3.6 +- 3.4 | +1.4 | +24.2 |
+| 80-95 | +0.5 +- 2.6 | +7.3 +- 4.2 | +23.5 | +52.8 |
+| strongest 5% | +6.7 +- 6.4 | -2.5 +- 6.0 | +80.3 | +94.6 |
+| strongest 2% | +7.5 +- 7.9 | -7.3 +- 8.5 | +106.6 | +119.2 |
+| strongest 0.5% | +22.7 +- 11.8 | -2.6 +- 15.4 | +144.0 | +157.0 |
+
+- **Reading by the rule fixed before the run:** the put-target action alone holds on held-out days (strongest 2% above zero and not below the 80-95 band); the best-of-eight choice does not (strongest 2% below zero). So: ACTION CHOICE. Picking the highest of eight separately grown models favours whichever model over-reached, and the top of the ranking turns negative already inside the training years, without any 2025 row.
+- **How firm:** not very. The two strongest-2% figures differ by about 15 units with an error of about 12 (1.3 standard errors). The rule gives a reading; it is not proof.
+- **What is firm:** the gap between seen and held-out days is very large (strongest 2% of the put target: +107 seen, +7.5 held out). Almost everything the tree shows on the days it was fitted on does not carry to days it did not see, even inside the same years. And on held-out days nothing clears the 9-cent cost: the strongest 2% of the put target is +7.9 cents +- 10.1.
+- **Day concentration is not the story:** the strongest 2% spreads over 216 to 246 days, the largest single day 3% of rows.
+- **Consequence for this plan:** step 1 already scores a fixed pair of actions (the two target actions), not the best of eight. The gate, as designed, enters on the best of eight. That choice now needs a decision before part 2 of the code is frozen (question put to Antigravity in the audit prompt).
+- The no-hindsight test of the new inputs: PASS, 0 of 200 rows and 0 of 40 other-market moments differ (largest difference 0). Other-market columns rebuilt without back-fill equal the A15 file on all 425,088 rows.

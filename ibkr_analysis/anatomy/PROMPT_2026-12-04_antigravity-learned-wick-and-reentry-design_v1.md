@@ -1,0 +1,19 @@
+# Antigravity: design the learned candle-wick check and the re-entry breakout test (4 Dec 2026)
+
+Owner: progress on candle wick x momentum interaction, then N6, then (only if both work) train v3. He objects to hardcoded rules: the model should LEARN what wick shapes mean in context. Design only: do not fit or run anything; read-only on train2. Reserved: 2021 and 20 Nov 2025 - 2 Dec 2026 are not to be read; `~/mm/in/spy_bbo1s/` stays closed; leave `~/mm/gex/` alone. Claude Fable 5.2 will review the same question separately; give your own independent view.
+
+## Read first (copies in `~/mm/ag_work/n6_docs/`)
+- `PREREG_2026-12-03_wick-map-multitimeframe_v1.md`: the hardcoded wick map and its RESULT (4 Dec): all nine tests NO PASS. With distance from the push extreme and the volatility regime held fixed, wick classes on 1m / 5m / 15m and 1h / daily wick zones did not change the next move (every D within +-0.08 of the typical move). 15m absorption wicks went the OPPOSITE way (+0.078, observation). Shown only: 1h absorption candles -0.15 +- 0.16 over 2 hours; N6 gate entries that were absorption candles -24.8 cents after cost (40 seen trades).
+- `wm_lib.py`, `wm_run_train2_v1.py`: the code (audited, truncation-tested); reuse what you can.
+- `AG_DESIGN_2026-12-03_wick-map-and-learning_v2.md`: your earlier design.
+- `FABLE_2026-12-03_wick-design_01.md`, `_02_multitimeframe.md`, `_wick-weigh-antigravity_04.md`: Fable's designs and its weighing of yours.
+- `GEMINI_2026-12-03_candle-wick-context_SUMMARY.md` and `_RUN2_SUMMARY.md` (+ the FULL report): the research. Key points: wicks predict volatility, not direction; one 2026 paper (Perdomo, 1-minute NASDAQ-100 futures) finds a 20-bar breakout that closes back inside the prior range with a dominant wick and small body cuts 5-minute continuation by 16 - 24 points (into reversals, not stalls; no costs; 3 months); an ablation ladder M0 - M5 (momentum only; + candles; interaction-constrained trees; two-stage meta-label; FiLM-modulated candle CNN; unconstrained CNN); two binary models instead of a 3-class target with constraints; CPCV, PBO, deflated Sharpe; coverage-adjusted reporting for filters.
+
+## What we want
+1. **The learned wick check (step-1 style).** Raw per-candle measurements over the last few candles on 1m / 5m / 15m (and 1h / daily context), momentum and context as inputs; learn on Nov 2018 - 2020 (pretraining across the 20 symbols on `~/mm/in/moomoo/1m/`); test ranking on SPY 2022 - 19 Nov 2025 against momentum alone. Specify: exact inputs (look-ahead free, ATR- and range-scaled), labels (continue / stall / reverse or two binary heads; barriers; horizon), which rungs of the ablation ladder to run and in what order, model sizes for about 6 years of 1-minute data, compute (train2 CPU; Modal GPU only if needed, with a cost estimate), the pass rule written in advance, and how to judge honestly given that every allowed past year has been used (cross-symbol holdouts, GLD / TLT as unseen markets, forward days).
+2. **The re-entry breakout test** on SPY (and the seven stocks as replication), 1m and 5m: Perdomo's definition adapted, framed as reversal risk / continuation veto; outcome and pass rule; and how it would be used on N6 entries (skip filter, coverage-adjusted).
+3. **Your read of the wick-map results:** what they rule out, what they leave open (the 15m opposite sign, the 1h and N6 hints), and whether the learned check is still worth the cost. Say plainly if you think it is not.
+4. Keep the owner's constraints: options only, no option selling, small account, fast trades.
+
+## Output
+Write `AG_DESIGN_2026-12-04_learned-wick-and-reentry_v1.md` in `~/mm/ag_work/n6_docs/`: plain words, no tables, under four pages. Sections: 1 learned wick check (ready to preregister), 2 re-entry test (ready to preregister), 3 your read of the results, 4 traps.

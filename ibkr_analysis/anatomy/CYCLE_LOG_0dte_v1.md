@@ -3234,3 +3234,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### The owner's reversal as a trade (fast break + middle-band hold) - NO PASS (20:45 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_reversal-hold-money-test_v1.md` (commit `2f936e0` before the run). Hold trades -14.3 +- 25.6 cents after cost on 2022-2024 (67), +26.1 on 2018-2020 (39), +92.0 on 2025 (15). Higher odds, but a near target against a far stop after waiting for the hold.
+
+### Timeframe momentum divergence (1m vs hour, 15m vs day) - NO PASS (21:00 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_timeframe-momentum-divergence_v1.md` (commit `2635afd` before the run). Lower timeframe against the higher one did not precede higher-timeframe reversals: pair A the opposite way in every period, pair B mixed with very wide errors. With the 27 Nov candle lead-lag test (0 of 12), both candle and momentum versions of cross-timeframe divergence fail.

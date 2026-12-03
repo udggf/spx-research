@@ -8,3 +8,8 @@ Owner: momentum on the lower timeframe running opposite to the higher timeframe 
 
 **Groups**, among moments where the higher timeframe has momentum (|z| at least 1): **against** = the lower timeframe opposite with |z| at least 1.5; **with or quiet** = the rest. Outcome signed by the higher timeframe's direction (positive = its trend continued), cents of SPY scaled to $680.
 **Pass, each pair:** on 2022-2024 the "against" group continues less than the rest (D below zero), weekly bootstrap one-sided p at most 0.025 (0.05 / 2), the same sign on 2019-2020. 2025 reported apart. A pass is a reversal SIGN, not yet a trade.
+
+## RESULT (21:00 AEST 3 Dec 2026): NO PASS for both pairs
+- Pair A (1 minute against the hour, next 60 minutes): "against" continued MORE than the rest in every period (2022-2024 +15.4 against +5.6; 2019-2020 -10.6 against -26.1; 2025 +139.8 against +27.0). Only 45 moments on 32 days in 2022-2024.
+- Pair B (15 minutes against the day, to the close): 2022-2024 -66.5 +- 110.5 against -13.3 (p 0.30); 2019-2020 the other way (+15.3 against -71.1). Errors far larger than the differences.
+- Momentum divergence between timeframes, as defined, is no reversal sign on SPY.

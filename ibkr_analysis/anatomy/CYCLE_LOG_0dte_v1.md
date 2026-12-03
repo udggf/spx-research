@@ -3256,3 +3256,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 
 ### Volume x down day (V), drift burst (B), 15-minute jumps (J) from the Gemini cross-market report (3 Dec 2026 evening AEST; Claude, A-line): all NO PASS
 - `PREREG_2026-12-03_volume-burst-jump-reversals_v1.md` (commit `98949e3` before the run). V: high-volume down days bounce more in 1993-2020 and 2025 but less in 2022-2024; no lift for the dip-call F1 (+10.6% vs +30.2% a trade). B: no reversal after SPY minute drift bursts (5 and 15 minutes about zero). J: 15-minute jumps without a scheduled event did not fade; in 2022-2024 they ran on over the hour (observation only; the look block disagrees).
+
+### Forward-only reads set up: N6 slices S1 (volatile) / S2 (11:00-13:00) and 15-minute jump continuation JC (3 Dec 2026 evening AEST; Claude, A-line)
+- `PREREG_2026-12-03_forward-slices-and-jump-continuation_v1.md`. Owner "go". Read rules written before any forward day: slices at 20 trades (mean > 0, day-clustered t >= 2); JC at 60 jumps (p <= 0.05). JC parity PASS (250 / 250). Runs in the existing N6 nightly job. N6 unchanged.

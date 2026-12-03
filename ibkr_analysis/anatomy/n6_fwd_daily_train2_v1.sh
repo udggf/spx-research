@@ -7,8 +7,9 @@ PY="$HOME/mm/venv/bin/python"
 {
   echo "== $(date -u '+%F %T') UTC"
   if nice -n 10 "$PY" n6_fwd_prep_train2_v1.py SPY > n6_fwd/prep.log 2>&1; then
-    nice -n 10 "$PY" -W ignore n6_fwd_score_train2_v1.py forward || echo "SCORE FAILED"
+    nice -n 10 "$PY" -W ignore n6_fwd_score_train2_v1.py forward && nice -n 10 "$PY" n6_fwd_slices_train2_v1.py || echo "SCORE FAILED"
   else
     echo "PREP FAILED or no forward day yet (see n6_fwd/prep.log): no ledger written on this run"
   fi
+  nice -n 10 "$PY" -W ignore jump_fwd_train2_v1.py forward || echo "JC FAILED"   # 15-minute jump continuation (prereg 3 Dec 2026, forward only)
 } >> n6_fwd/daily.log 2>&1

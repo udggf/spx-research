@@ -67,3 +67,14 @@ A day-level model for the next-day option, built around the one lead that has su
 2. Step 0, the 20-minute "which fault was it" check: run it first, or skip it?
 3. Who codes and who audits?
 4. Do you accept the stop rule of step 1 as written, knowing reservation 2?
+
+## 11. Owner decisions (3 Dec 2026, "All accept approved") and step 0 as it will be run
+1. This is the design to code. 2. Step 0 is run first. 3. Claude writes the code; Antigravity audits it line by line before the first run of step 1. 4. The stop rule of step 1 is accepted as written, with the ambiguity of reservation 2 known.
+
+**Step 0, fixed before it runs** (`n6_step0_oof_strength_train2_v1.py`; descriptive; the N2 design, nothing new):
+- Rows: the training rows of the N2 fold with test year 2025 (Dec 2018 to Jun 2024) and its stop block (Jul to Dec 2024). No row of 2025 enters any table.
+- Five fits, each with one contiguous fifth of the training sessions held out and five sessions purged each side; every SPY row is then predicted by a model that did not see its day. One more fit on all training rows gives the "seen" tables beside them.
+- Tables for the put-target action alone and for the best-of-eight choice: bands set causally (previous 60 scored sessions, first 20 unscored), real outcome in cents and in volatility units, errors clustered by day with the small-sample correction (and by week), the concentration by day of the strongest 2%.
+- **Reading rule:** the top "holds" if the strongest 2% is above zero in volatility units and not more than 10 units below the 80th-95th band. Put target alone fails to hold: day-cluster memorising. Put target holds but best-of-eight fails: the action choice. Both hold: 2025 was a different year in its far tail.
+- What it costs: the held-out tables include 2022, 2023 and the first half of 2024, pooled with 2019-2020, so this is one more aggregated look at the N2 design on years that step 1 uses as its check block. It is a look at N2, not at the new design.
+- Antigravity has not audited this script before the run (it described the check; the audit rule the owner approved is for step 1 onward). It is asked to check it with the step-1 code.

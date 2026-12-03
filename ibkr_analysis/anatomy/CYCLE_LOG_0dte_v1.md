@@ -3117,3 +3117,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Unbanded slow inputs found by the audit:** the 14 since-open columns, the 4-hour stochastic (constant for half a day), the daily and 4-hour band positions, the hourly inputs, the day and 4-hour pushes and tails, rolling windows that cross the overnight gap.
 - `PLAN_2026-12-03_n6-chart-led-interaction-design_DRAFT_v1.md`: the draft plan from all of this (20 chart inputs learnt as smooth combinations, 14 confirm-only inputs, a three-arm interaction test on Dec 2018-Dec 2020 checked on 2022-2024, then the gate, then one confirmation on 2 Dec 2025-25 Nov 2026), with my six reservations and four questions for the owner. Nothing coded, nothing fitted.
 - Not yet done: the one-line fix of `n2_open_tree_train2_v1.py` line 74.
+
+### PLAN N6 APPROVED; STEP 0 STARTED (10:55 AEST 3 Dec 2026, Claude, A-line)
+- Owner, to the four questions of the draft plan: "All accept approved". So: the N6 design is the one to code; step 0 runs first; Claude codes and Antigravity audits before the first run of step 1; the stop rule of step 1 stands.
+- Step 0 (`n6_step0_oof_strength_train2_v1.py`, rule written in section 11 of the plan before the run): held-out strength tables of the N2 tree inside its training years, put target alone and best of eight, to separate day-cluster memorising from the action choice from "2025 was different". Running on train2.

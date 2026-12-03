@@ -6,8 +6,8 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import n6_inputs_lib as L
 B = os.path.join(HERE, "blind_v1"); os.makedirs(os.path.join(B, "charts"), exist_ok=True); os.makedirs(os.path.join(B, "sealed"), exist_ok=True)
-SHOWN = {(20250407, 621), (20250404, 651), (20220615, 876), (20220504, 876), (20230207, 816), (20250409, 816),
-         (20250407, 601), (20250409, 801), (20250407, 616), (20250408, 761), (20250408, 916), (20250409, 921)}   # the 12 on n6_moments_v1.html
+SHOWN = {(20250407, 620), (20250404, 650), (20220615, 875), (20220504, 875), (20230207, 815), (20250409, 815),
+         (20250407, 600), (20250409, 800), (20250407, 615), (20250408, 760), (20250408, 915), (20250409, 920)}   # the 12 on n6_moments_v1.html (decision minute = entry - 1)
 T = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv"))
 T = T[[(int(d), int(t)) not in SHOWN for d, t in zip(T.date, T.tm)]].reset_index(drop=True)
 assert len(T) == 907 - 12, len(T)

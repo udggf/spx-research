@@ -3220,3 +3220,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 ### R3 vetoes at push extremes (Gemini top picks) - NO PASS (19:20 AEST 3 Dec 2026, Claude, A-line)
 - `PREREG_2026-12-03_r3-vetoes-at-push-extremes_v1.md` (commit `6535e4b` before the run). Fed window: continuation, not reversal, in 2019-2020 and 2022-2024 (n 5 and 21), reversal only in 2025 (n 7). Isolated push (SPY moving without its peers): no difference. Failed breakout with rejection wick: pushes continued MORE in every period (2022-2024 +53.6 against +15.7).
 - Three bar-and-cross-asset reversal tests (R1, R2, R3) fail on SPY push extremes. Left untested: option order flow (data owned to 2023), quotes (2026 only, reserved).
+
+### R4 option flow at push extremes - NO PASS (19:40 AEST 3 Dec 2026, Claude, A-line)
+- `PREREG_2026-12-03_r4-option-flow-at-push-extremes_v1.md` (commit `1f20501` before the run). Signed same-day option volume over the 15 minutes before a push extreme. 2022-2023: confirmed +26.3 against +23.1 cents (p 0.45); Dec 2018-2020 the wrong way (-6.2 against +29.3).
+- Four reversal tests today (R1 owner's signs, R2 confirmed turn, R3 Gemini's bar and cross-asset vetoes, R4 option flow) all fail to tell a snap-back from a continuation at SPY push extremes with data we hold. Remaining, not testable without the reserved year or paid data: quote-level order flow and true dealer gamma.

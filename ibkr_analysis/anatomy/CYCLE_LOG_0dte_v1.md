@@ -3202,3 +3202,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - `PREREG_2026-12-03_reversal-scorecard-r1-basis_v1.md` (commit `bd27934` before the run). Six votes (volume trap, rejection tail, stall, deceleration, larger frame against, reversal candle), score 3+ against 0-1.
 - Check 2022-2024: high-score pushes continued slightly more (+24.1 against +16.6 cents, p 0.62); same wrong way in 2019-2020 and 2025. Fading lost after cost at every score. Snap-back rate about 45-49% regardless of score.
 - Owner afterwards: "keep what we have and build a new scorecard just for reversal" and the plan "was way too long". Next: R2 with the Gemini features, plan kept short.
+
+### Reversal scorecard R2, part 1: Bulkowski's top reversal candles coded; they almost never exist AT a push extreme (18:20 AEST 3 Dec 2026, Claude, A-line)
+- Owner "Yep" to adding Bulkowski's best-ranked reversals as votes. `r2_bulkowski_patterns_lib.py`: three-line strike, three crows, evening / morning star, abandoned baby, on complete 1-, 5- and 15-minute bars, in the form that opposes the push. Counts only, no outcome read.
+- At the 1,300 SPY push extremes of R1: one pattern in total (an evening / morning star on 1-minute bars). Over all SPY decisions they occur 0.0% to 0.22% of the time.
+- Reason: at the push extreme the last bar is still pushing, so a finished reversal pattern cannot be there yet. These patterns can only be read AFTER the extreme, as confirmation that a turn has started. R2 therefore needs moments shortly after a push extreme (a confirmed-turn design), not the veto-at-entry design of R1. Put to the owner.

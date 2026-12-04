@@ -1,0 +1,35 @@
+{
+ "label": "noise",
+ "sha": {
+  "lw_train_train2_v1.py": "7ab905857e5edf0c622f2c32853779906da91dd54ce23f8eef46bb6e5e87eb1a",
+  "lw_common.py": "e0edbb0689ad38d9d016728618009bb972ae19e537455525ed781d4fa214f099",
+  "wx_pack_train2_v1.py": "df877f25e499d6e13676bc5900f1eec7a062e16204e6c844fe43ab119e19cfcf",
+  "wx_modal_train2_v1.py": "74073d3962e9943e24772f4e9851d9f49052b1917ef48c0cd0d1129193609ff4",
+  "data": {
+   "X.npy": "a58c2cf73e2c0f190dc87deb8a3e1689d39f7b53ff75cc835a1d984c61ef19a0",
+   "XPL.npy": "62a9c4c2a71960890291e6f132b195ea9c96733b6e88550745687b98e9864d58",
+   "meta.json": "6d0776efa33c1cc5cae28eb3e3f017ace5c0d0f2c9200e956160112e8e30a1b0",
+   "meta.npz": "96732e4b8097bdd5ee2a78b022dea78ced7635d9c753fdf5455b3d07efd12424"
+  }
+ },
+ "J_vs_M": {
+  "C": -2.192985179840318e-05,
+  "p": 0.9855507224638768,
+  "p_low": 0.01444927753612324,
+  "sd": 1.0139709158207667e-05,
+  "E1": -4.0823109041994e-06,
+  "E2": -3.060039268728828e-05,
+  "R7": -5.292750119478771e-06,
+  "n": 27070,
+  "n7": 186396
+ },
+ "J_vs_R": null,
+ "M_vs_R": null,
+ "JP_vs_MP": null,
+ "r2_J": -3.421306610107422e-05,
+ "r2_M": -3.3020973205566406e-05,
+ "core": false,
+ "power_ok": false,
+ "silent_ok": true,
+ "noise_sd_ok": true
+}

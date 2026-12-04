@@ -50,3 +50,11 @@ Given the same inputs, does a model that may combine wicks with momentum predict
 - **What it shows:** when a strong wick effect exists that does not involve momentum, the free model J still beats M slightly, by about 7% of that effect. J is helped by having fewer restrictions. The bias points one way only: it can make J look better, never worse.
 - **So a fail is still informative** (a true zero or a too-small gain cannot be created by this bias), while a pass could not be taken at face value and would be reported as "held for a new test", not as a pass. Nothing else changes: the bars stay at C >= 0.0009 and p < 0.005.
 - No further changes to the design after this point.
+
+## RESULT (5 Dec 2026, one real run, about 01:25 AEST): FAIL
+- **X1, average move:** C(J, M) +0.00009 (needed +0.0009), p 0.039 (needed < 0.005). E1 +0.00001, E2 +0.00013, seven stocks +0.00002. Against the version with no wicks: C(J, R) +0.00002 (p 0.42).
+- Wicks from other days give +0.00001; the gain above that placebo is +0.00008 (p 0.07). Out-of-fold R^2 of both models is about zero.
+- **X2, which side is reached first (report-only):** C(J, M) -0.000004. Nothing.
+- **Controls:** the registered "unusable" flag stands, because the wick x volatility control was not silent (amendment 3). That error can only favour the joint model, so the fail is not affected; a pass would have been.
+- **Power:** the planted wick x RSI effect (0.15u) was found with C +0.0010 and p 0.00005, so a common combined effect of that size is not in these data. Smaller, rarer or differently shaped combinations are not excluded.
+- R reproduced the first test's B1 run exactly, so data, labels and fits line up end to end. Modal cost of the whole test: about $4.05 of the $22 allowed.

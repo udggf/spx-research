@@ -7,7 +7,7 @@ rm -f lw_out/oof_* lw_out/gates_* lw_out/lw_trunc_v1.json lw_out/net_epoch_time_
 $PY lw_daily_closes_train2_v1.py >> $L 2>&1; echo "== daily done $(date -u)" >> $L
 $PY lw_features_train2_v1.py > lw_out/feat.log 2>&1 & p1=$!
 $PY lw_features_train2_v1.py --co > lw_out/feat_co.log 2>&1 & p2=$!
-wait $p1; wait $p2; tail -2 lw_out/feat.log lw_out/feat_co.log >> $L; echo "== features done $(date -u)" >> $L
+wait $p1; wait $p2; tail -n 2 lw_out/feat.log lw_out/feat_co.log >> $L; echo "== features done $(date -u)" >> $L
 $PY lw_features_train2_v1.py --seq > lw_out/seq.log 2>&1 & p1=$!
 $PY lw_features_train2_v1.py --seq --co > lw_out/seq_co.log 2>&1 & p2=$!
 wait $p1; wait $p2; echo "== sequences done $(date -u)" >> $L

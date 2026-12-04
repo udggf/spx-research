@@ -1,11 +1,11 @@
-# Antigravity: wait for tonight's wick result, then review it if it failed
+# Antigravity: at 1:30am AEST, read tonight's wick result and review it if it failed
 
 The owner is asleep. Do not ask questions; do the steps.
 
-**Step 1, wait.** The real run is on train2 and should finish between 00:45 and 07:00 AEST. Run this in a terminal and leave it running. It checks every 10 minutes and ends by itself:
+**Step 1, wait until 1:30am AEST (15:30 UTC), then until the run has finished.** Run this in a terminal and leave it running; it ends by itself:
 
 ```powershell
-while ($true) { $s = ssh -o ConnectTimeout=20 train2 "grep -c -E 'CHAIN6_END|STOPPED' ~/mm/ag_work/lw_out/chain6.log"; if ("$s" -match '^[1-9]') { 'DONE'; break }; Start-Sleep -Seconds 600 }
+$t = ([datetime]'2026-12-04T15:30:00Z').ToUniversalTime(); while ([datetime]::UtcNow -lt $t) { Start-Sleep -Seconds 60 }; while ($true) { $s = ssh -o ConnectTimeout=20 train2 "grep -c -E 'CHAIN6_END|STOPPED' ~/mm/ag_work/lw_out/chain6.log"; if ("$s" -match '^[1-9]') { 'DONE'; break }; Start-Sleep -Seconds 600 }
 ```
 
 If your terminal limits how long a command may run, run it again each time it stops until it prints DONE. Do not start, stop or change any job on train2 while you wait.

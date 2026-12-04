@@ -157,3 +157,12 @@ Sources: Antigravity (`AG_DESIGN_2026-12-04_wick-test-redesign_v1.md`) and Fable
   - A W-tree fail means the B2-only columns add nothing detectable to B1 there. The baseline already holds most of the last bar's wick (distance from the high; range minus body), so a fail does not close "wicks in OHLC bars". The report names the condition that failed.
   - The 0.075u and 0.09u detectable sizes in section 15 were estimates; only 0.15u was rehearsed.
 - Re-check of these fixes (Fable, 4 Dec, `fable_out/FABLE_2026-12-04_lw-amendment-recheck.md`): statistics and pass logic confirmed. One blocking item, a preflight that could accept rehearsals from older code, fixed the same day. The -2.8 SD noise figure for B2 vs B1 is a 1-in-400 draw on the safe side: the day reshuffle is the exact null and is centred on zero. The combined rehearsal (section 16) uses the RSI stored as distance from 50, so it is mirror-consistent.
+
+## 18. Rehearsal results, recorded while the real run trains and before any real result was read (4 Dec 2026, about 13:00 UTC)
+All required rehearsals passed; the preflight reported OK and the one real run started at about 12:44 UTC. C and p of condition (2):
+- Noise: C-tree -0.00002 (p 0.73), W-tree -0.00005 (p 1.00): silent.
+- Planted 0.15u wick: C-tree 0.00350, W-tree 0.00203, both p 0.00005 and both above the placebo (p 0.00005): found.
+- B2 columns shuffled: W-tree 0.00002 (p 0.27): silent. B1 and B2 columns shuffled: C-tree 0.00001 (p 0.44): silent.
+- Weak effect on B0 inputs only: C-tree 0.00007 (p 0.23), W-tree 0.00000 (p 0.51): silent.
+- Truncation test with later FOMC dates cut: 0 of 500 rows mismatched, sequences included.
+- The run script was rehearsed on noise, and the real-only branches on planted files (pass, fail, S-tree and Gate 2 paths behaved as registered).

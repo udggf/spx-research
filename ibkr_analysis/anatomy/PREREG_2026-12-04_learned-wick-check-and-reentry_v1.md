@@ -144,3 +144,4 @@ Sources: Antigravity (`AG_DESIGN_2026-12-04_wick-test-redesign_v1.md`) and Fable
 - W-tree (B2 vs B1), section 15 conditions (1) and (2) reported.
 - **Report-only.** It does not decide whether the real run starts. It fixes how a W-tree fail is read: if this combination is detected, a fail also speaks against combined effects of this size; if it is missed, a fail does not exclude combined effects, and the result says so.
 - Code: mode `planted_x` in `lw_train_train2_v1.py`, `lw_chain5.sh`.
+- Timing (4 Dec, owner: "speed up where possible"): this combined rehearsal runs after the real run instead of before it. Its code and its reading are fixed above and cannot depend on the real result.

@@ -16,6 +16,7 @@ if CO: sys.argv.remove("--co")
 OUT = os.path.join(HERE, "lw_out"); FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = "_co" if CO else ""; SEED = 20261204
 MODE, SCHEME = sys.argv[1], sys.argv[2]; RUNGS = sys.argv[3:] or ["B0", "B1", "B2"]
 assert MODE in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "planted_x", "real") and SCHEME in ("folds", "wf")
+SMOKE = os.environ.get("LW_SMOKE") == "1"; assert not (SMOKE and MODE == "real")                # one fold, one seed: only to rehearse the run script
 if MODE == "real": assert os.path.exists(os.path.join(OUT, "REAL_RUN_ALLOWED")), "real run needs the audit + rehearsals + prereg update first"
 TRAIN = ["SPY", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "QQQ", "IWM", "DIA", "SMH", "XLF", "XLE", "XLK"]; SCORE_ONLY = ["GLD", "TLT"]
 COLS = json.load(open(os.path.join(OUT, "lw_columns.json"))); MIR = json.load(open(os.path.join(OUT, "lw_mirror_map.json")))
@@ -90,7 +91,7 @@ def fit_predict(tr, te, cols):
     Xt, yt = mat(inner_tr); Xv, yv = mat(inner_va)
     dt = lgb.Dataset(Xt, yt, free_raw_data=False); dv = lgb.Dataset(Xv, yv, reference=dt, free_raw_data=False)
     Xe = D[cols].to_numpy(np.float32)[te]; Xem = mirror(Xe, cols); pe = np.zeros(len(te)); nt = []
-    for k in range(5):
+    for k in range(1 if SMOKE else 5):
         p = dict(P, seed=SEED + k, bagging_seed=SEED + k, feature_fraction_seed=SEED + k)
         bst = lgb.train(p, dt, num_boost_round=1500, valid_sets=[dv], callbacks=[lgb.early_stopping(100, verbose=False)])
         n = max(bst.best_iteration or 1500, 100); nt.append(n)
@@ -101,7 +102,7 @@ def fit_predict(tr, te, cols):
 for rung in RUNGS:
     cols = FEATS[rung]; scores = np.full(len(D), np.nan); fold_col = np.zeros(len(D), int); info = []
     if SCHEME == "folds":
-        for k, a, b in FOLDS:
+        for k, a, b in (FOLDS[:1] if SMOKE else FOLDS):
             te = np.where(D["fold"].to_numpy() == k)[0]; lo, hi = D["dpos"].to_numpy()[te].min(), D["dpos"].to_numpy()[te].max()
             dp = D["dpos"].to_numpy(); tr = np.where((D["fold"].to_numpy() != k) & ((dp < lo - 20) | (dp > hi + 20)))[0]
             pe, nt = fit_predict(tr, te, cols); scores[te] = pe; fold_col[te] = k; info.append({"fold": k, "trees": nt}); log(rung, "fold", k, "trees", nt)

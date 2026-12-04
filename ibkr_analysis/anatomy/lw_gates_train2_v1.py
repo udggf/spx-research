@@ -9,7 +9,9 @@ import lw_common as LC
 OUT = os.path.join(HERE, "lw_out"); MODE = sys.argv[1]; SEED, NB = 20261204, 20000
 R7 = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA"]
 FOLDS = [(1, 20181101, 20191231), (2, 20200101, 20201231), (3, 20220101, 20221231), (4, 20230101, 20231231), (5, 20240101, 20241231), (6, 20250101, 20251119)]
-RES = {"mode": MODE}
+import hashlib
+RES = {"mode": MODE, "code_sha": hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()}
+REALLIKE = MODE in ("real", "dress")                                                     # dress = planted files run through the real branches
 
 
 TRAIN = ["SPY", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "QQQ", "IWM", "DIA", "SMH", "XLF", "XLE", "XLK"]
@@ -21,6 +23,8 @@ def load(scheme, rung, tag=""):
 
 
 O = {(sch, r): load(sch, r) for sch in ("folds", "wf") for r in ("B0", "B1", "B2", "N0", "N2")}
+PL = {"W-tree": "oof_planted_shuf_folds_B2" if MODE == "planted" else f"oof_{MODE}_plb2_folds_B2", "C-tree": "oof_planted_shuf_b12_folds_B2" if MODE == "planted" else f"oof_{MODE}_plb12_folds_B2"}
+PL = {n: (pd.read_parquet(os.path.join(OUT, f + ".parquet")).set_index(["sym", "di", "m"]) if os.path.exists(os.path.join(OUT, f + ".parquet")) else None) for n, f in PL.items()}   # placebo arm: the same columns from other days
 OCO = {r: load("folds", r, "_co") for r in ("B0", "B1", "B2", "N0", "N2")}                  # rebuilt-highs-and-lows retrain (audit F3)
 PM = pd.concat([LC.push_moments(s).assign(sym=s) for s in ["SPY"] + R7], ignore_index=True)
 assert (PM["sym"] == "SPY").sum() == 27070
@@ -63,12 +67,12 @@ def boot_diff(xa, xb):
 
 
 def cvals(pm, ob, os_):
-    """v2 (prereg section 15): c_i = (y - s_small)(s_big - gamma_-k s_small); gamma from the other folds' scores only, never from y"""
+    """v2 (prereg section 15): c_i = (y - s_small)(s_big - gamma_-k s_small); gamma from the same fold's scores, never from y (audit B2)"""
     x = pm.join(ob[["fold", "score", "y"]], on=["sym", "di", "m"]).join(os_[["score"]].rename(columns={"score": "sm"}), on=["sym", "di", "m"])
     x = x[np.isfinite(x["y"]) & np.isfinite(x["score"]) & np.isfinite(x["sm"]) & (x["fold"] > 0)].copy(); x["c"] = np.nan
     for k in x["fold"].unique():
-        o, i = x["fold"] != k, x["fold"] == k
-        gam = max(0.0, float((x.loc[o, "score"] * x.loc[o, "sm"]).sum() / max(float((x.loc[o, "sm"] ** 2).sum()), 1e-12)))
+        i = x["fold"] == k
+        gam = max(0.0, float((x.loc[i, "score"] * x.loc[i, "sm"]).sum() / max(float((x.loc[i, "sm"] ** 2).sum()), 1e-12)))
         x.loc[i, "c"] = (x.loc[i, "y"] - x.loc[i, "sm"]) * (x.loc[i, "score"] - gam * x.loc[i, "sm"])
     return x
 
@@ -97,25 +101,33 @@ def test(name, big, small):
     wb, ws = O[("wf", big)], O[("wf", small)]
     if wb is not None and ws is not None: o["C_wf"] = float(cvals(spy, wb, ws)["c"].mean())
     if OCO[big] is not None and OCO[small] is not None: o["C_co"] = float(cvals(spy, OCO[big], OCO[small])["c"].mean())
+    if PL.get(name) is not None:                                                           # audit B1: the larger model must beat the same model with its extra columns taken from other days
+        xd = xc.copy(); xd["c"] = xc["c"] - cvals(spy, PL[name], os_)["c"].reindex(xc.index); xd = xd[np.isfinite(xd["c"])]; o["C_minus_placebo"] = float(xd["c"].mean()); o["p_placebo"] = boot_c(xd)[0]
     o["cond1"] = o["G_big"] <= -0.10; o["cond2"] = (C >= 0.0009) and (p < 0.01)
     part = all(o.get(k, -1) > 0 for k in ("C_E1", "C_E2", "C_R7", "C_wf")) and "C_wf" in o
-    o["cond3_partial"] = bool(part); o["cond3"] = bool(part and o.get("C_co", -1) > 0)
-    o["pass"] = (bool(o["cond1"] and o["cond2"] and o["cond3"]) if "C_co" in o else (None if (o["cond1"] and o["cond2"] and part) else False))
-    o["information_only"] = bool(o["cond2"] and part and not o["cond1"])                    # wick / candle information present but the whole model is too weak to matter
+    o["cond3_partial"] = bool(part); o["open"] = bool(o["cond2"] and part)                  # worth the closes-only and placebo runs
+    need_pl = name in ("W-tree", "C-tree"); ready = "C_co" in o and (not need_pl or "p_placebo" in o)
+    ok23 = bool(o["open"] and ready and o["C_co"] > 0 and (not need_pl or (o["p_placebo"] < 0.05 and o["C_minus_placebo"] > 0)))
+    o["pass"] = (None if not ready else bool(ok23 and o["cond1"])) if o["open"] else False
+    o["information_only"] = (None if not ready else bool(ok23 and not o["cond1"])) if o["open"] else False   # wicks / candles add to the score, the model as a whole is too weak to matter
+    o["failed_on"] = [k for k, v in (("1 G", o["cond1"]), ("2 C or p", o["cond2"]), ("3 subsets", part), ("3 rebuilt highs / lows", o.get("C_co", 1) > 0), ("2 placebo", o.get("p_placebo", 0) < 0.05)) if not v]
+    if name.startswith("S-tree") and o["pass"] is True: o["pass"] = "REPORT_ONLY"
     # shown only: the v1 statistic and thresholds (section 5 as first registered)
     d = G(xb) - G(xs); pv, _ = boot_diff(xb, xs); o["v1_diff"] = d; o["v1_p"] = pv; o["v1_would_meet_cond2"] = bool(d <= -0.05 and pv < 0.01)
     hi = xb.sort_values(["ps", "key"]).groupby("fold", group_keys=False).apply(lambda g: g.tail(int(round(0.15 * len(g)))))["py"].mean()
     o["tail15_shown"] = float(xb.loc[xb["bucket"], "py"].mean() - hi)
     def r2(oo):                                                                              # trip-wires: look-ahead until an audit clears it
         z = oo[np.isfinite(oo["y"]) & np.isfinite(oo["score"]) & oo.index.get_level_values("sym").isin(TRAIN)]; return 1 - float(((z["y"] - z["score"]) ** 2).sum() / ((z["y"] - z["y"].mean()) ** 2).sum())
-    o["r2_big"], o["r2_small"] = r2(ob), r2(os_); o["trip_r2"] = (o["r2_big"] - o["r2_small"]) > 0.005
+    o["r2_big"], o["r2_small"] = r2(ob), r2(os_); o["trip_r2"] = (o["r2_big"] - o["r2_small"]) > 0.005 or (MODE == "real" and o["r2_big"] > 0.005)
     o["bucket_mean"] = float(xb.loc[xb["bucket"], "py"].mean()); o["trip_bucket"] = o["bucket_mean"] < -0.3
-    if o["pass"] is True and (o["trip_r2"] or o["trip_bucket"]): o["pass"] = "HELD"
+    if (o["trip_r2"] or o["trip_bucket"]) and MODE != "planted":
+        if o["pass"] is True: o["pass"] = "HELD"
+        if o["information_only"] is True: o["information_only"] = "HELD"
     RES.setdefault("tests", {})[name] = o; print(name, {k: (round(v, 5) if isinstance(v, float) else v) for k, v in o.items()}, flush=True); return o
 
 
 ct = test("C-tree", "B2", "B0"); wt = test("W-tree", "B2", "B1")
-if MODE != "real" or (ct and wt and ct["pass"] is True and wt["pass"] is False): test("S-tree (gated)", "B1", "B0")   # prereg section 5: gated
+if not REALLIKE or (ct and wt and ct["pass"] is True and wt["pass"] is False): test("S-tree (gated)", "B1", "B0")   # prereg section 5: gated
 if MODE == "noise": RES["null_sd_C"] = {n: t["null_sd_C"] for n, t in RES["tests"].items() if "null_sd_C" in t}; RES["underpowered"] = any(0.0009 < 2.5 * v for v in RES["null_sd_C"].values())
 
 # ---------------- Gate 2 (real mode: only for a pair that passed Gate 1; rehearsals: shuffled N6 results) ----------------
@@ -165,14 +177,14 @@ def gate2(o, frac):
 
 
 PAIRS = {"C-tree": ("B2", "B0"), "W-tree": ("B2", "B1"), "S-tree (gated)": ("B1", "B0")}
-G2R = {r for n_, pr in PAIRS.items() if RES.get("tests", {}).get(n_, {}).get("pass") is True for r in pr} if MODE == "real" else {"B0", "B1", "B2"}   # section 6: only after a Gate 1 pass
+G2R = {r for n_, pr in PAIRS.items() if RES.get("tests", {}).get(n_, {}).get("pass") is True for r in pr} if REALLIKE else {"B0", "B1", "B2"}   # section 6: only after a Gate 1 pass
 for rung in ("B0", "B1", "B2", "N0", "N2"):
     o = O[("folds", rung)]
     if o is None or rung not in G2R: continue
     RES.setdefault("gate2", {})[rung] = {str(f): gate2(o, f) for f in (0.10, 0.15, 0.25)}
 for name, (big, small) in PAIRS.items():
     t = RES.get("tests", {}).get(name)
-    if not t or "missing" in t or big not in RES.get("gate2", {}) or small not in RES["gate2"] or (MODE == "real" and t.get("pass") is not True): continue   # recheck N1
+    if not t or "missing" in t or big not in RES.get("gate2", {}) or small not in RES["gate2"] or (REALLIKE and t.get("pass") is not True): continue   # recheck N1
     r, rs = RES["gate2"][big]["0.15"], RES["gate2"][small]["0.15"]
     c = [r["skipped_mean"] < 0, r["p_skip_lt_keep"] < 0.05, r["value_per_opportunity"] > r["unfiltered_vpo"], r["value_per_opportunity"] > r["own_threshold_vpo"],
          r["value_per_opportunity"] > rs["value_per_opportunity"]] + [v is not False for v in (r["skip_lt_keep_E1"], r["skip_lt_keep_E2"], r["skip_lt_keep_unreviewed"])]   # empty E1 is vacuous

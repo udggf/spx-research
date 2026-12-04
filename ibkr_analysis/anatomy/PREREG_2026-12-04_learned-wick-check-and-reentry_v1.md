@@ -145,3 +145,14 @@ Sources: Antigravity (`AG_DESIGN_2026-12-04_wick-test-redesign_v1.md`) and Fable
 - **Report-only.** It does not decide whether the real run starts. It fixes how a W-tree fail is read: if this combination is detected, a fail also speaks against combined effects of this size; if it is missed, a fail does not exclude combined effects, and the result says so.
 - Code: mode `planted_x` in `lw_train_train2_v1.py`, `lw_chain5.sh`.
 - Timing (4 Dec, owner: "speed up where possible"): this combined rehearsal runs after the real run instead of before it. Its code and its reading are fixed above and cannot depend on the real result.
+
+## 17. Audit corrections to section 15 (Fable 5.2, 4 Dec 2026, `fable_out/FABLE_2026-12-04_lw-amendment-audit.md`), before any real LW outcome
+- **Placebo arm (added to condition 2; it can only remove passes):** the larger model is also trained with its extra columns taken from other days (W-tree: the B2-only columns; C-tree: B1 and B2). The mean of c minus the placebo's c must be above zero, one-sided p < 0.05, on the same blocks. Reason: a noisy baseline lets a second model look better without new information.
+- **g is computed on the same test fold's scores** (never from y), so no outcome-free term enters C.
+- **Calibration on scrambled outcomes** (`lw_diag_calib_train2_v1.py`, 2,000 day reshuffles, scores fixed): the reshuffled statistic averages 0.000000; its SD matches the bootstrap SD (B2 vs B0 0.000032 / 0.000031; B2 vs B1 0.000018 / 0.000019; B1 vs B0 0.000028 / 0.000027); 1.0 to 1.2% of draws exceed the 2.33 SD line.
+- **The B0-only control is replaced** by a weak graded effect (0.03u x clipped difference of the distances from the 6-bar low and high), the regime where a baseline is fitted imperfectly. Silent controls must show p > 0.05.
+- **`information only`** now also needs the rebuilt-highs-and-lows run and the placebo arm. S-tree is report-only. The trip-wires also act on an absolute R^2 above 0.5% and on `information only`.
+- **Narrower readings:**
+  - A W-tree pass means the B2-only columns add to B1's score on SPY push moments at 15 minutes, more than the same columns from other days. Those columns also hold highs and lows against EMAs and levels, 1-minute timing and volume shares; it is not proof of wick information alone.
+  - A W-tree fail means the B2-only columns add nothing detectable to B1 there. The baseline already holds most of the last bar's wick (distance from the high; range minus body), so a fail does not close "wicks in OHLC bars". The report names the condition that failed.
+  - The 0.075u and 0.09u detectable sizes in section 15 were estimates; only 0.15u was rehearsed.

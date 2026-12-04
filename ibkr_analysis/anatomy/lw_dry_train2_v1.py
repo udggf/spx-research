@@ -77,5 +77,5 @@ if MODE == "trunc":
     for i in rng.choice(len(pool_t), min(200, len(pool_t)), replace=False): q = pool_t.iloc[i]; picks.append((q["sym"], int(q["di"]), int(q["m"])))
     with Pool(3) as p: res = p.map(one, picks)
     mism = [x for x in res if x[4] > 0]
-    out = {"checked": len(res), "mismatched_rows": len(mism), "first": mism[:20]}
+    out = {"fomc_cut": True, "checked": len(res), "mismatched_rows": len(mism), "first": mism[:20]}
     json.dump(out, open(os.path.join(OUT, "lw_trunc_v1.json"), "w"), indent=1); print(json.dumps(out)[:2000]); print("LW_TRUNC_END")

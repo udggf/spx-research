@@ -11,9 +11,11 @@ import numpy as np, pandas as pd
 import lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
+PLB = sys.argv[sys.argv.index("--placebo") + 1] if "--placebo" in sys.argv else ""          # b2 / b12: the extra columns come from other days (audit B1)
+if PLB: assert PLB in ("b2", "b12"); i_ = sys.argv.index("--placebo"); del sys.argv[i_:i_ + 2]
 CO = "--co" in sys.argv
 if CO: sys.argv.remove("--co")
-OUT = os.path.join(HERE, "lw_out"); FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = "_co" if CO else ""; SEED = 20261204
+OUT = os.path.join(HERE, "lw_out"); FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = ("_co" if CO else "") + (f"_pl{PLB}" if PLB else ""); SEED = 20261204
 MODE, SCHEME = sys.argv[1], sys.argv[2]; RUNGS = sys.argv[3:] or ["B0", "B1", "B2"]
 assert MODE in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "planted_x", "real") and SCHEME in ("folds", "wf")
 SMOKE = os.environ.get("LW_SMOKE") == "1"; assert not (SMOKE and MODE == "real")                # one fold, one seed: only to rehearse the run script
@@ -50,9 +52,7 @@ if MODE != "real":                                              # one seeded per
     key = pd.Series(Y, index=pd.MultiIndex.from_arrays([D["sym"], D["di"], D["m"]]))
     Y = key.reindex(pd.MultiIndex.from_arrays([D["sym"], D["di"].map(perm), D["m"]])).to_numpy()
 if MODE == "planted_b0":                                                                      # effect placed on B0 inputs only (distance from the 6-bar high / low)
-    hi, lo = D["b0_dist_hi"], D["b0_dist_lo"]; sh = lambda c2: float((((hi >= c2) & (hi > lo)).mean() + ((lo >= c2) & (lo > hi)).mean()) / 2)  # noqa: E731
-    c2 = min((round(x, 2) for x in np.arange(0.5, 8.01, 0.1)), key=lambda c_: abs(sh(c_) - 0.126)); u_, d_ = (hi >= c2) & (hi > lo), (lo >= c2) & (lo > hi)
-    Y = Y - 0.075 * u_.to_numpy() + 0.075 * d_.to_numpy(); log("planted_b0 c2", c2, "up share", float(u_.mean()), "dn share", float(d_.mean()))
+    Y = Y - 0.03 * np.clip((D["b0_dist_lo"] - D["b0_dist_hi"]).to_numpy(), -3, 3); log("planted_b0: graded effect on B0 inputs only")   # weak and graded, so the baseline is fitted imperfectly
 if MODE == "planted_x":                                                                       # wick x momentum only: big wick = reversal when the 15m RSI is stretched towards it, continuation otherwise
     c = json.load(open(os.path.join(OUT, "lw_dry_v1.json")))["planted_c"]; uw, lw = D["b2_m5_0_uw"], D["b2_m5_0_lw"]
     up, dn = (uw >= c) & (uw > lw), (lw >= c) & (lw > uw); dr_ = np.where(up, 1, np.where(dn, -1, 0)); st = dr_ * D["b0_rsi15"].to_numpy()
@@ -63,8 +63,8 @@ if MODE in ("planted", "planted_shuf", "planted_shuf_b12"):
     c = json.load(open(os.path.join(OUT, "lw_dry_v1.json")))["planted_c"]
     up = (D["b2_m5_0_uw"] >= c) & (D["b2_m5_0_uw"] > D["b2_m5_0_lw"]); dn = (D["b2_m5_0_lw"] >= c) & (D["b2_m5_0_lw"] > D["b2_m5_0_uw"])
     Y = Y - 0.15 * up.to_numpy() + 0.15 * dn.to_numpy(); log("planted c", c, "up share", float(up.mean()), "dn share", float(dn.mean()))
-if MODE in ("planted_shuf", "planted_shuf_b12"):                                                                    # B2-only columns from another day, same symbol / era / clock
-    rng2 = np.random.default_rng(SEED + 1); b2 = COLS["B2"] if MODE == "planted_shuf" else COLS["B1"] + COLS["B2"]
+if MODE in ("planted_shuf", "planted_shuf_b12") or PLB:                                                                    # B2-only columns from another day, same symbol / era / clock
+    rng2 = np.random.default_rng(SEED + 1); b2 = COLS["B2"] if MODE == "planted_shuf" or PLB == "b2" else COLS["B1"] + COLS["B2"]
     for s in TRAIN + SCORE_ONLY:
         for e in (1, 2):
             ix = np.where((D["sym"].to_numpy() == s) & (D["era"].to_numpy() == e))[0]

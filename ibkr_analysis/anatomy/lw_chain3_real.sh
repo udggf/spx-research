@@ -19,7 +19,10 @@ for i in 1 2 3 4; do
   $PY lw_need_train2_v1.py $MODE > lw_out/need_$MODE.txt; need=$(cat lw_out/need_$MODE.txt)
   echo "== gates pass $i, still to train: [$need] $(date -u)" >> $L
   [ -n "$need" ] || break
-  for job in $need; do $PY lw_train_train2_v1.py $MODE folds ${job##*:} --co >> $L 2>&1; echo "== $job done $(date -u)" >> $L; done
+  for job in $need; do
+    case $job in co:*) $PY lw_train_train2_v1.py $MODE folds ${job##*:} --co >> $L 2>&1;; pl:*) $PY lw_train_train2_v1.py $MODE folds B2 --placebo ${job##*:} >> $L 2>&1;; esac
+    echo "== $job done $(date -u)" >> $L
+  done
 done
 $PY lw_gates_train2_v1.py $MODE > lw_out/gates_${MODE}_final.log 2>&1
 echo "CHAIN3_END $MODE $(date -u)" >> $L

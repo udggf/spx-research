@@ -12,20 +12,24 @@ for s in SYMS:
     for d in (O, C): assert np.load(os.path.join(d, f"seq_{s}.npy"), mmap_mode="r").shape == (len(a), 97, 7), (s, d)
 for f in ("lw_columns.json", "lw_mirror_map.json"): assert json.load(open(os.path.join(O, f))) == json.load(open(os.path.join(C, f))), f
 srcs = [os.path.join(HERE, f) for f in ("lw_features_train2_v1.py", "lw_daily_closes_train2_v1.py", "lw_common.py", "wm_lib.py")]
-built = min(os.path.getmtime(os.path.join(d, f"{k}_{s}.{e}")) for d in (O, C) for s in SYMS for k, e in (("feat", "parquet"), ("seq", "npy")))
+allb = [os.path.getmtime(os.path.join(d, f"{k}_{s}.{e}")) for d in (O, C) for s in SYMS for k, e in (("feat", "parquet"), ("seq", "npy"))]; built, newest = min(allb), max(allb)
 assert max(map(os.path.getmtime, srcs)) < built, "features older than the code that builds them"
 assert "terciles" in J("px_dry_v1.json")["PX1"] and "used_strata" in J("px_dry_v1.json")["PX5"]
 for f in ("n6_out/n6_gate_trades_v1.csv", "blind_v1/sealed/key.csv"): assert os.path.exists(os.path.join(HERE, f)), f
 if MODE == "real":
-    t = J("lw_trunc_v1.json"); assert t["checked"] == 500 and t["mismatched_rows"] == 0, t
-    assert os.path.getmtime(os.path.join(O, "lw_trunc_v1.json")) > built, "truncation test older than the features"
-    T = {k: J(f"gates_{k}.json")["tests"] for k in ("planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "noise")}
+    t = J("lw_trunc_v1.json"); assert t["checked"] == 500 and t["mismatched_rows"] == 0 and t.get("fomc_cut") is True, t
+    assert os.path.getmtime(os.path.join(O, "lw_trunc_v1.json")) > newest, "truncation test older than the newest feature file"
+    for f, w in (("chain4.log", "CHAIN4_END"), ("chain3_noise.log", "CHAIN3_END noise")): assert w in open(os.path.join(O, f)).read(), f + " did not finish"
+    import hashlib; sha = hashlib.sha256(open(os.path.join(HERE, "lw_gates_train2_v1.py"), "rb").read()).hexdigest(); T = {}
+    for k in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0"):
+        g = J(f"gates_{k}.json"); assert g["code_sha"] == sha, f"gates_{k}.json was made by other code: rerun the gates"; T[k] = g["tests"]
     for n in ("C-tree", "W-tree"):
-        t = T["planted"][n]; assert t["cond1"] and t["cond2"] and min(t["C_E1"], t["C_E2"], t["C_R7"]) > 0, "planted effect missed: " + n
-        assert not T["noise"][n]["cond2"] and not T["planted_b0"][n]["cond2"], "silent controls fired: " + n
-    assert not T["planted_shuf"]["W-tree"]["cond2"] and not T["planted_shuf_b12"]["C-tree"]["cond2"], "shuffled wicks still pass"
+        t = T["planted"][n]; assert t["cond1"] and t["cond2"] and min(t["C_E1"], t["C_E2"], t["C_R7"]) > 0 and t["p_placebo"] < 0.05, "planted effect missed: " + n
+        for k in ("noise", "planted_b0"): assert T[k][n]["p"] > 0.05, f"silent control {k} {n}: p {T[k][n]['p']}"
+    assert T["planted_shuf"]["W-tree"]["p"] > 0.05 and T["planted_shuf_b12"]["C-tree"]["p"] > 0.05, "shuffled wicks still show"
+    assert "C_co" in T["noise"]["S-tree (gated)"], "closes-only branch not rehearsed"
     assert not [f for k in ("oof_real*", "gates_real*") for f in glob.glob(os.path.join(O, k))], "real outputs already exist"
     ok = os.path.getmtime(os.path.join(O, "REAL_RUN_ALLOWED"))
     code = [f for k in ("lw_*.py", "px_*.py", "wm_lib.py", "holdout_2021.py", "lw_chain3_real.sh") for f in glob.glob(os.path.join(HERE, k))]
-    assert not [f for f in code if os.path.getmtime(f) > ok] and built < ok, "code or inputs changed after REAL_RUN_ALLOWED"
+    assert not [f for f in code if os.path.getmtime(f) > ok] and newest < ok, "code or inputs changed after REAL_RUN_ALLOWED"
 print("PREFLIGHT_OK", MODE)

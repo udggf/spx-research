@@ -1,0 +1,7 @@
+The planted-effect rehearsal has run, and it failed as registered. Nothing has been run on real outcomes. Section 12 at the end of the pre-registration below gives the result and two diagnostics; both used scrambled outcomes only.
+
+Section 8.4 says "fix or do not run". Please decide independently what should happen. Any answer is acceptable, including "do not run this test" or "run it unchanged".
+
+If you recommend changing the test, give the exact replacement text for the pre-registration: the statistic, population, thresholds, p-value method, calibration, replication conditions, what each outcome means, and the rehearsals (noise, planted effect sizes, shuffled controls) the new version must pass before the real run. State the smallest true effect it could reliably detect, and whether that size would matter for trading SPY options that cost about 9 cents per trade per share on top of the move. Say how you guard against the appearance of moving the goalposts after a failed rehearsal.
+
+One constraint: the question is whether candle wicks (length, body, position, across 1m / 5m / 15m / 1h / daily) carry information about the next 15 minutes beyond momentum, volatility, price structure and candle bodies; and, if so, whether that helps an existing frozen entry model (907 historical entries, all in E2). Keep the models, features and folds as they are unless a change is essential, because each full training round takes 1.5 to 2 hours.

@@ -86,6 +86,7 @@ def test(name, big, small):
         z = oo[np.isfinite(oo["y"]) & np.isfinite(oo["score"]) & oo.index.get_level_values("sym").isin(TRAIN)]; return 1 - float(((z["y"] - z["score"]) ** 2).sum() / ((z["y"] - z["y"].mean()) ** 2).sum())
     o["r2_big"], o["r2_small"] = r2(ob), r2(os_); o["trip_r2"] = (o["r2_big"] - o["r2_small"]) > 0.005
     o["bucket_mean"] = float(xb.loc[xb["bucket"], "py"].mean()); o["trip_bucket"] = o["bucket_mean"] < -0.3
+    if o["pass"] is True and (o["trip_r2"] or o["trip_bucket"]): o["pass"] = "HELD"               # recheck N2: look-ahead until an audit clears it
     RES.setdefault("tests", {})[name] = o; print(name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in o.items()}, flush=True); return o
 
 
@@ -108,6 +109,7 @@ kb = pd.read_csv(os.path.join(HERE, "blind_v1", "sealed", "key.csv"))
 rev = {(20250407, 620), (20250404, 650), (20220615, 875), (20220504, 875), (20230207, 815), (20250409, 815), (20250407, 600), (20250409, 800),
        (20250407, 615), (20250408, 760), (20250408, 915), (20250409, 920)} | {(int(a), int(b)) for a, b in kb[["date", "tm"]].values}
 g6["rev"] = [(int(a), int(b)) in rev for a, b in g6[["date", "tm"]].values]
+assert len(g6) == 907 and int(g6["rev"].sum()) == 52 and set(g6["action"].unique()) == {1, 5}   # recheck N4; 1 = call, 5 = put
 SD = np.sort(LC.data("SPY")["di"].unique()); BLK2 = {}                                        # Gate 2 blocks from all SPY data days (audit F4)
 for e, (a, b) in ((1, (0, 20201222)), (2, (20220110, 99999999))):
     for i, d in enumerate(SD[(SD >= a) & (SD <= b)]): BLK2[int(d)] = (e, i // 5)
@@ -150,7 +152,7 @@ for rung in ("B0", "B1", "B2", "N0", "N2"):
     RES.setdefault("gate2", {})[rung] = {str(f): gate2(o, f) for f in (0.10, 0.15, 0.25)}
 for name, (big, small) in PAIRS.items():
     t = RES.get("tests", {}).get(name)
-    if not t or "missing" in t or big not in RES.get("gate2", {}) or small not in RES["gate2"]: continue
+    if not t or "missing" in t or big not in RES.get("gate2", {}) or small not in RES["gate2"] or (MODE == "real" and t.get("pass") is not True): continue   # recheck N1
     r, rs = RES["gate2"][big]["0.15"], RES["gate2"][small]["0.15"]
     c = [r["skipped_mean"] < 0, r["p_skip_lt_keep"] < 0.05, r["value_per_opportunity"] > r["unfiltered_vpo"], r["value_per_opportunity"] > r["own_threshold_vpo"],
          r["value_per_opportunity"] > rs["value_per_opportunity"]] + [v is not False for v in (r["skip_lt_keep_E1"], r["skip_lt_keep_E2"], r["skip_lt_keep_unreviewed"])]   # empty E1 is vacuous

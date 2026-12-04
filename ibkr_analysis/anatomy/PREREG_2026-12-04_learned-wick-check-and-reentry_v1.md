@@ -75,3 +75,24 @@ Owner, 4 Dec 2026: the model "dont have to learn me i get things wrong but it ne
 
 ## 10. If something passes
 The model, mirror map and cut are frozen. The forward verdict is Gate 1's G on SPY and the seven stocks' push moments in reserved data, one look, length fixed before any forward outcome is read. N6 makes about 150 entries a year (about 23 skips a year at 15%), so N6 alone cannot confirm the filter for years. Skip flags are logged in shadow; after 30 forward skips, if skipped trades out-earned kept ones, the filter is dropped. Scores from Yahoo and moomoo bars must rank-correlate at least 0.9 on shared days; otherwise the rebuilt-highs-and-lows model is used.
+
+## 11. Values and deviations written before any real outcome (4 Dec 2026)
+**Values (count-only or scrambled outcomes):**
+- Truncation test, 500 rows including the network sequences: 0 mismatched (repeated with FOMC dates after the decision day removed; result below).
+- SPY push moments 27,070, all with a feature row. N6 entries with a scored row 90.3% (819 of 907), exactly on the grid 86.8%: Gate 2 stays binding.
+- Gate 2 power: SD of an N6 result 201.84 cents, detectable gap 46.9 cents. This is above 20 cents, so **Gate 2 can only catch a large effect**.
+- Planted-effect c = 0.45 (against-push share 16.0%).
+- Noise rehearsal: null SD of G(B2) - G(B0) = 0.0307u (W-tree pair 0.0208u). 2.5 null SDs = 0.077u, above 0.05u: **C-tree is under-powered**; a true difference near 0.05u will usually be missed. All tree tests fail on scrambled outcomes, as they should.
+- One N2 epoch 31.4 s on 498,644 training rows: at most about 1.9 hours for the main C-net run (6 folds x 3 seeds x 12 epochs), under the 24-hour limit.
+- PX1: 23,086 events in 120,295 breakout bars, distance terciles 0.2057 / 0.5041. PX5: 3,189 events in 17,317, terciles 0.2005 / 0.4884. Events fall only in the two farther terciles (a re-entry wick of 0.4 ATR cannot sit closer), so four strata are used; they hold 100% of events. Strata are fixed from the dry run.
+
+**Deviations and readings, fixed here:**
+- All 907 N6 entries are in E2 (first one 8 Feb 2022), so the E1 part of Gate 2's "same sign" condition has no data and is treated as met.
+- The "better of B0 and N0" and all Gate 1 blocks use the feature days of SPY and the seven stocks; Gate 2 and PX blocks use SPY's data days.
+- Network context is z-scored on the training rows together with their mirror images; the network head has Dropout 0.1.
+- `b0_vix` is missing for dates after 31 Oct 2025 (file end).
+- Not produced (shown-only items in the text, no verdict depends on them): FiLM, binary heads, horizons 30 / 60, and G for GLD / TLT.
+- Gate 2 is computed only for a pair that passed Gate 1. A result that trips a trip-wire is recorded as HELD, not as a pass, until an independent audit clears it.
+- A bug found on 4 Dec before any reading: the noise rehearsal's first Gate 2 block used the real N6 results with scores trained on scrambled outcomes. Its file was deleted unread and rehearsals now use shuffled N6 results.
+
+**Audits:** Antigravity 4 Dec (`AG_AUDIT_2026-12-04_lw-px-code_v1.md`, F1-F8, all fixed); Fable 5.2 re-check 4 Dec (`fable_out/FABLE_2026-12-04_lw-px-recheck.md`: no look-ahead, sign, pairing or bootstrap error; N1-N5 and minor items, fixed).

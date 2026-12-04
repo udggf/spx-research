@@ -41,11 +41,14 @@ if MODE == "dry":
     json.dump(rep, open(os.path.join(OUT, "lw_dry_v1.json"), "w"), indent=1, default=str); print(json.dumps({k: rep[k] for k in ("spy_push_moments", "push_with_feature_row", "n6", "planted_c", "planted_c_shares", "mirror_check")}, indent=1)); print("LW_DRY_END")
 
 
+FOMC_ALL = set(LF.FOMC)
+
+
 def one(args):
-    sym, d, mm = args
+    sym, d, mm = args; LF.FOMC = {x for x in FOMC_ALL if x <= d}                                   # decision day itself is published in advance; later dates cut (recheck m3)
     r = LC.data(sym); cut = r[(r["di"] < d) | ((r["di"] == d) & (r["m"] <= mm))].copy()
     dly = pd.read_parquet(os.path.join(OUT, f"daily_{sym}.parquet")); dly = dly[dly["di"] < d]
-    vix = LF.VIX[LF.VIX["di"] < d]                                                               # FOMC: a calendar published in advance, not cut
+    vix = LF.VIX[LF.VIX["di"] < d]                                                               # FOMC dates after d are cut above
     G, SQ = LF.build(sym, r=cut, daily=dly, vix=vix, with_seq=True); gi = np.where((G["di"].to_numpy() == d) & (G["m"].to_numpy() == mm))[0][0]; g = G.iloc[[gi]]
     F = pd.read_parquet(os.path.join(OUT, f"feat_{sym}.parquet"), filters=[("di", "==", d), ("m", "==", mm)])
     cols = COLS["B0"] + COLS["B1"] + COLS["B2"]; a = g[cols].to_numpy(float)[0]; b = F[cols].to_numpy(float)[0]

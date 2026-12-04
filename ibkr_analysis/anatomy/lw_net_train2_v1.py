@@ -12,6 +12,7 @@ MODE, SCHEME, NET = sys.argv[1], sys.argv[2], sys.argv[3]; NSEED = int(sys.argv[
 TIME_ONLY = "--time-epoch" in sys.argv
 CO = "--co" in sys.argv
 FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = "_co" if CO else ""
+MAXEP = int(os.environ.get("LW_MAXEP", "12")); assert MODE != "real" or MAXEP == 12         # shorter only to rehearse the plumbing
 if MODE == "real": assert os.path.exists(os.path.join(OUT, "REAL_RUN_ALLOWED"))
 sys.argv = [sys.argv[0], MODE, SCHEME, "B0"] + (["--co"] if CO else [])                                                  # reuse the tree script's data / label / mode code without training
 import importlib.util
@@ -78,7 +79,7 @@ def fit_predict(tr, te):
         torch.manual_seed(SEED + k); rng = np.random.default_rng(SEED + k)
         net = (N2 if NET == "N2" else N0)(2 * len(B0)); opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-4)
         best, bad, best_state = np.inf, 0, None
-        for ep in range(12):
+        for ep in range(MAXEP):
             t0 = time.time(); net.train(); order = rng.permutation(itr)
             for i in range(0, len(order), 2048):
                 ix = np.sort(order[i:i + 2048]); s, c = batch(ix); yy = torch.from_numpy(y[ix])

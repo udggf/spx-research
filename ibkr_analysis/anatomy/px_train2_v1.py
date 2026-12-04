@@ -87,7 +87,7 @@ if MODE == "dry":
 
 dry = json.load(open(os.path.join(OUT, "px_dry_v1.json")))
 for name, (k, H, win) in TF.items():
-    cut = dry[name]["terciles"]; mraw = events("SPY", k, win)[0]; spy = outcome(mraw, "SPY", H); used = used_strata(spy, cut)
+    cut = dry[name]["terciles"]; mraw = events("SPY", k, win)[0]; spy = outcome(mraw, "SPY", H); used = dry[name]["used_strata"]   # fixed in the dry run (recheck m1)
     r7 = pd.concat([outcome(events(s, k, win)[0], s, H) for s in R7], ignore_index=True)
     D, used_share = D_of(spy, "mv", cut, used); Dc, _ = D_of(spy, "cents", cut, used); Drev, _ = D_of(spy, "rev_first", cut, used)
     # block bootstrap of D (5-session blocks within era; strata set fixed from the full sample)

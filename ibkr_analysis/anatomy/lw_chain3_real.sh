@@ -1,27 +1,30 @@
 #!/bin/bash
 set -euo pipefail
-# LW + PX: THE ONE REAL RUN. Needs lw_out/REAL_RUN_ALLOWED (clean audit, passed rehearsals, prereg updated). Refuses to start twice.
-cd ~/mm/ag_work; PY="nice -n 10 $HOME/mm/venv/bin/python -W ignore"; L=lw_out/chain3.log
-[ -f lw_out/REAL_RUN_ALLOWED ] || { echo "not allowed"; exit 1; }
-[ ! -f lw_out/REAL_RUN_STARTED ] || { echo "already started once"; exit 1; }
-date -u > lw_out/REAL_RUN_STARTED; echo "== start $(date -u)" > $L
-for s in folds wf; do $PY lw_train_train2_v1.py real $s B0 B1 B2 >> $L 2>&1; echo "== trees $s done $(date -u)" >> $L; done
-for s in folds wf; do for n in N0 N2; do $PY lw_net_train2_v1.py real $s $n >> $L 2>&1; echo "== $n $s done $(date -u)" >> $L; done; done
-# closes-only retrain, only for pairs that meet conditions 1, 2 and the rest of 3 (pass = null); repeated because S-tree opens only after C-tree / W-tree are decided
-for i in 1 2 3; do
-  $PY lw_gates_train2_v1.py real > lw_out/gates_real_$i.log 2>&1
-  need=$($PY - <<'PY'
-import json, os
-g = json.load(open("lw_out/gates_real.json")); P = {"C-tree": ("B2", "B0"), "W-tree": ("B2", "B1"), "S-tree (gated)": ("B1", "B0"), "C-net": ("N2", g.get("c_net_small", "B0"))}
-print(" ".join(sorted({r for n, t in g["tests"].items() if "pass" in t and t["pass"] is None for r in P[n] if not os.path.exists(f"lw_out/oof_real_co_folds_{r}.parquet")})))
-PY
-)
-  echo "== gates pass $i, closes-only retrain needed: [$need] $(date -u)" >> $L
+# LW + PX. MODE=real: THE ONE REAL RUN (needs lw_out/REAL_RUN_ALLOWED; refuses to start twice). MODE=noise: rehearses this same script on scrambled
+# outcomes (tree OOFs come from chain 1; nets 1 seed, 1 epoch; the closes-only and network walk-forward branches are forced so they have run before).
+MODE=${1:?real or noise}; case $MODE in real|noise) ;; *) exit 1;; esac
+cd ~/mm/ag_work; export MODE; PY="nice -n 10 $HOME/mm/venv/bin/python -W ignore"; L=lw_out/chain3_$MODE.log; NS=""
+$PY lw_preflight_train2_v1.py $MODE
+if [ $MODE = real ]; then
+  [ -f lw_out/REAL_RUN_ALLOWED ]
+  ( set -o noclobber; date -u > lw_out/REAL_RUN_STARTED )
+  trap 'mv -f lw_out/REAL_RUN_ALLOWED lw_out/REAL_RUN_USED' EXIT
+else export LW_MAXEP=1; NS="--seeds 1"; fi
+echo "== start $MODE $(date -u)" > $L; sha256sum lw_*.py px_*.py wm_lib.py lw_chain3_real.sh >> $L
+$PY px_train2_v1.py $MODE > lw_out/px_$MODE.log 2>&1; echo "== px done $(date -u)" >> $L
+if [ $MODE = real ]; then for s in folds wf; do $PY lw_train_train2_v1.py real $s B0 B1 B2 >> $L 2>&1; echo "== trees $s done $(date -u)" >> $L; done; fi
+for n in N0 N2; do $PY lw_net_train2_v1.py $MODE folds $n $NS >> $L 2>&1; echo "== $n folds done $(date -u)" >> $L; done
+# closes-only retrain (trees, nets) and network walk-forward, only for pairs the registered conditions leave open; S-tree can open in a later pass
+for i in 1 2 3 4; do
+  $PY lw_gates_train2_v1.py $MODE > lw_out/gates_${MODE}_$i.log 2>&1
+  $PY lw_need_train2_v1.py $MODE > lw_out/need_$MODE.txt; need=$(cat lw_out/need_$MODE.txt)
+  echo "== gates pass $i, still to train: [$need] $(date -u)" >> $L
   [ -n "$need" ] || break
-  for r in $need; do
-    case $r in B*) $PY lw_train_train2_v1.py real folds $r --co >> $L 2>&1;; N*) $PY lw_net_train2_v1.py real folds $r --co >> $L 2>&1;; esac
+  for job in $need; do                                                                      # job = wf:N2 or co:B2
+    k=${job%%:*}; r=${job##*:}; s=folds; x=""; if [ $k = wf ]; then s=wf; else x="--co"; fi
+    case $r in B*) $PY lw_train_train2_v1.py $MODE $s $r $x >> $L 2>&1;; N*) $PY lw_net_train2_v1.py $MODE $s $r $NS $x >> $L 2>&1;; esac
+    echo "== $job done $(date -u)" >> $L
   done
 done
-$PY lw_gates_train2_v1.py real > lw_out/gates_real_final.log 2>&1
-$PY px_train2_v1.py real > lw_out/px_real.log 2>&1
-echo "CHAIN3_END $(date -u)" >> $L
+$PY lw_gates_train2_v1.py $MODE > lw_out/gates_${MODE}_final.log 2>&1
+echo "CHAIN3_END $MODE $(date -u)" >> $L

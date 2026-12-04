@@ -96,3 +96,15 @@ The model, mirror map and cut are frozen. The forward verdict is Gate 1's G on S
 - A bug found on 4 Dec before any reading: the noise rehearsal's first Gate 2 block used the real N6 results with scores trained on scrambled outcomes. Its file was deleted unread and rehearsals now use shuffled N6 results.
 
 **Audits:** Antigravity 4 Dec (`AG_AUDIT_2026-12-04_lw-px-code_v1.md`, F1-F8, all fixed); Fable 5.2 re-check 4 Dec (`fable_out/FABLE_2026-12-04_lw-px-recheck.md`: no look-ahead, sign, pairing or bootstrap error; N1-N5 and minor items, fixed).
+
+## 12. Planted-effect rehearsal: FAILED as registered (4 Dec 2026, 07:20 UTC). The real run is not started.
+Scrambled outcomes only; no real outcome has been read.
+- **C-tree:** G(B2) -0.1533, G(B0) -0.1227, difference -0.0307 (p 0.043). **W-tree:** difference -0.0260 (p 0.025). Both meet condition (1) and fail condition (2) (needs <= -0.05 and p < 0.01).
+- **C-net** (1 seed): difference +0.0072: fails.
+- **With B2-only columns shuffled:** all fail condition (2), as required.
+- **Diagnosis** (`lw_diag_oracle_train2_v1.py`): on the planted part alone, a perfect wick reader scores -0.1691, the trees with wicks -0.1672, the trees without wicks -0.1178 (momentum and structure inputs already reveal most of a large wick). The largest difference condition (2) could see is about -0.055u, so the registered bar is close to unreachable for an effect of 0.15u.
+- **All-rows statistic, for reference** (`lw_diag_power_train2_v1.py`): out-of-fold squared-error gain over all 15 training symbols, 5-session day blocks, one z each.
+  - B2 vs B1: planted 18.9, wick columns shuffled -0.9, noise -1.1.
+  - B2 vs B0: planted 18.8, shuffled 8.7 (B1 columns are not shuffled), noise 1.0.
+  - B1 vs B0: noise 1.5 on all symbols, but 3.0 on SPY rows alone, so a single noise draw is not a full calibration.
+- Section 8.4 says "fix or do not run". The fix is being designed and reviewed before any real outcome is read.

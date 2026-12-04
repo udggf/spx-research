@@ -138,3 +138,9 @@ Sources: Antigravity (`AG_DESIGN_2026-12-04_wick-test-redesign_v1.md`) and Fable
 - Still running (`lw_chain4.sh`): B1 and B2 columns shuffled together (C-tree must fail (2)); an effect of 0.075u planted on B0 inputs only (both tests must fail (2)); truncation test with later FOMC dates cut (0 mismatches); the real-run script rehearsed on noise.
 - If any of these fails, LW is not run.
 **Smallest detectable effect (Antigravity's estimate, 80% power):** 0.075u for C-tree and 0.09u for W-tree on moments with an active wick, about 4.5 to 5.4 SPY cents since 2022.
+
+## 16. Combined-effect rehearsal (owner, 4 Dec 2026: "Need combined one"), written before it runs and before any real LW outcome
+- Scrambled outcomes only. Planted on the 5m wick condition (c = 0.45): reversal of 0.15u when the 15m RSI is stretched towards the wick, continuation of 0.15u otherwise. The RSI threshold is count-only: half the wicks at SPY's push moments lie on each side, so there the wick alone carries no information; only the wick and momentum together do.
+- W-tree (B2 vs B1), section 15 conditions (1) and (2) reported.
+- **Report-only.** It does not decide whether the real run starts. It fixes how a W-tree fail is read: if this combination is detected, a fail also speaks against combined effects of this size; if it is missed, a fail does not exclude combined effects, and the result says so.
+- Code: mode `planted_x` in `lw_train_train2_v1.py`, `lw_chain5.sh`.

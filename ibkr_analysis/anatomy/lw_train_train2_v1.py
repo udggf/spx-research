@@ -15,7 +15,7 @@ CO = "--co" in sys.argv
 if CO: sys.argv.remove("--co")
 OUT = os.path.join(HERE, "lw_out"); FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = "_co" if CO else ""; SEED = 20261204
 MODE, SCHEME = sys.argv[1], sys.argv[2]; RUNGS = sys.argv[3:] or ["B0", "B1", "B2"]
-assert MODE in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "real") and SCHEME in ("folds", "wf")
+assert MODE in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "planted_x", "real") and SCHEME in ("folds", "wf")
 if MODE == "real": assert os.path.exists(os.path.join(OUT, "REAL_RUN_ALLOWED")), "real run needs the audit + rehearsals + prereg update first"
 TRAIN = ["SPY", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "QQQ", "IWM", "DIA", "SMH", "XLF", "XLE", "XLK"]; SCORE_ONLY = ["GLD", "TLT"]
 COLS = json.load(open(os.path.join(OUT, "lw_columns.json"))); MIR = json.load(open(os.path.join(OUT, "lw_mirror_map.json")))
@@ -52,6 +52,12 @@ if MODE == "planted_b0":                                                        
     hi, lo = D["b0_dist_hi"], D["b0_dist_lo"]; sh = lambda c2: float((((hi >= c2) & (hi > lo)).mean() + ((lo >= c2) & (lo > hi)).mean()) / 2)  # noqa: E731
     c2 = min((round(x, 2) for x in np.arange(0.5, 8.01, 0.1)), key=lambda c_: abs(sh(c_) - 0.126)); u_, d_ = (hi >= c2) & (hi > lo), (lo >= c2) & (lo > hi)
     Y = Y - 0.075 * u_.to_numpy() + 0.075 * d_.to_numpy(); log("planted_b0 c2", c2, "up share", float(u_.mean()), "dn share", float(d_.mean()))
+if MODE == "planted_x":                                                                       # wick x momentum only: big wick = reversal when the 15m RSI is stretched towards it, continuation otherwise
+    c = json.load(open(os.path.join(OUT, "lw_dry_v1.json")))["planted_c"]; uw, lw = D["b2_m5_0_uw"], D["b2_m5_0_lw"]
+    up, dn = (uw >= c) & (uw > lw), (lw >= c) & (lw > uw); dr_ = np.where(up, 1, np.where(dn, -1, 0)); st = dr_ * D["b0_rsi15"].to_numpy()
+    k_ = pd.MultiIndex.from_frame(D[["sym", "di", "m"]]).isin(pd.MultiIndex.from_frame(LC.push_moments("SPY").assign(sym="SPY")[["sym", "di", "m"]]))
+    t_ = float(np.nanmedian(st[k_ & (dr_ != 0)])); Y = Y + np.where(dr_ != 0, np.where(st >= t_, -0.15, 0.15) * dr_, 0.0)   # count-only threshold: half the wicks at SPY push moments
+    log("planted_x c", c, "rsi15 threshold", round(t_, 2), "stretched share of wicks, all rows", round(float(np.nanmean(st[dr_ != 0] >= t_)), 3), "push wicks", int((k_ & (dr_ != 0)).sum()))
 if MODE in ("planted", "planted_shuf", "planted_shuf_b12"):
     c = json.load(open(os.path.join(OUT, "lw_dry_v1.json")))["planted_c"]
     up = (D["b2_m5_0_uw"] >= c) & (D["b2_m5_0_uw"] > D["b2_m5_0_lw"]); dn = (D["b2_m5_0_lw"] >= c) & (D["b2_m5_0_lw"] > D["b2_m5_0_uw"])

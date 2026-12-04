@@ -108,3 +108,8 @@ Scrambled outcomes only; no real outcome has been read.
   - B2 vs B0: planted 18.8, shuffled 8.7 (B1 columns are not shuffled), noise 1.0.
   - B1 vs B0: noise 1.5 on all symbols, but 3.0 on SPY rows alone, so a single noise draw is not a full calibration.
 - Section 8.4 says "fix or do not run". The fix is being designed and reviewed before any real outcome is read.
+
+## 13. PX runs alone (4 Dec 2026, owner: "Do breakout"), written before any real outcome
+- The owner chose to run the re-entry breakout test (section 7) now, separately from the learned-wick test. PX's rules, strata, terciles, thresholds and bootstrap are unchanged from sections 7 and 11. This is PX's one real run.
+- The learned-wick test stays not run (section 12). Its redesign may not use the PX result: Fable's proposal was committed first (149f6ed), and any other designer is told not to open the PX outputs.
+- The section 9 line "all named tests fail (LW and PX): candle shape is closed" is not triggered by a PX fail alone.

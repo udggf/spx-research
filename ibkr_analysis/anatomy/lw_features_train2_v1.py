@@ -47,7 +47,7 @@ def add(F, name, val, partner=None, sign=1):
     F[name] = v.astype(np.float32); MIR[name] = (partner or name, sign)
 
 
-def build(sym, r=None, daily=None, vix=None):
+def build(sym, r=None, daily=None, vix=None, with_seq=False):
     """features for one symbol; r / daily / vix may be passed already cut (truncation test)"""
     if r is None: r = W.load(sym)[0]
     if daily is None: daily = pd.read_parquet(os.path.join(OUT, f"daily_{sym}.parquet"))
@@ -231,7 +231,39 @@ def build(sym, r=None, daily=None, vix=None):
         vwtp = np.nansum(((Hs + Ls + Cs) / 3) * Vs, 1) / np.where(vt > 0, vt, np.nan)
         add(F, f"b2_in{q}_cvw", np.where(ok, (c5 - vwtp) / (h5 - l5), np.nan), sign=-1)
     assert not ((F["di"] >= 20201223) & (F["di"] <= 20220107)).any() and F["di"].max() <= 20251119
-    return F
+    if not with_seq: return F
+    # ---------- sequences for the networks: channels gap, body, upper wick, lower wick, close location - 0.5, log relative volume, session start ----------
+    n = len(m); row_era = F["era"].to_numpy()
+    def chans(o, h, l, c, cp, v, vm, first, atr, valid):
+        a = atr[:, None]; rg = h - l
+        X = np.stack([(o - cp) / a, (c - o) / a, (h - np.maximum(o, c)) / a, (np.minimum(o, c) - l) / a,
+                      np.where(rg > 0, (c - l) / np.where(rg > 0, rg, 1) - 0.5, 0.0), np.log1p(np.clip(v / vm, 0, 50)), first.astype(float)], -1)
+        X = np.where(np.isfinite(X), X, 0.0); X[~valid] = 0.0; return X
+    def gather(flat_o, flat_h, flat_l, flat_c, flat_v, flat_vm, flat_first, flat_era, idx, atr):
+        ok = (idx >= 0) & (idx < len(flat_c)); i0 = np.where(ok, idx, 0); ok &= flat_era[i0] == row_era[:, None]; ok &= np.isfinite(flat_c[i0])
+        ip = np.maximum(i0 - 1, 0); cp = np.where(flat_first[i0] | (idx <= 0), flat_o[i0], flat_c[ip])
+        return chans(flat_o[i0], flat_h[i0], flat_l[i0], flat_c[i0], cp, flat_v[i0], flat_vm[i0], flat_first[i0], atr, ok)
+    eflat = np.repeat(era_d, NM); f1 = np.tile(np.arange(NM) == 0, nd)
+    idx1 = (di_i * NM + j)[:, None] - np.arange(29, -1, -1)[None, :]
+    S1 = gather(O1.reshape(-1), H1.reshape(-1), L1.reshape(-1), C1.reshape(-1), V1.reshape(-1), vmed1.reshape(-1), f1, eflat, idx1, A1)
+    seqs = [S1]
+    for (b, ns, k), L_, A_ in ((TF["5"], 24, A5), (TF["15"], 16, A15), (TF["60"], 14, A60)):
+        last = (m - 570) // k - 1; idx = (di_i * ns + last)[:, None] - np.arange(L_ - 1, -1, -1)[None, :]
+        first = (b["slot"].to_numpy() == 0)
+        seqs.append(gather(b["o"].to_numpy(), b["h"].to_numpy(), b["l"].to_numpy(), b["c"].to_numpy(), b["v"].to_numpy(), b["vmed"].to_numpy(), first, b["era"].to_numpy(), idx, A_))
+        if k > 5:                                                                                   # forming bar appended as the last step
+            tag = "15" if k == 15 else "60"; mv = F[f"b1_f{tag}_move"].to_numpy(); rg = F[f"b1_f{tag}_rng"].to_numpy(); uw_ = F[f"b2_f{tag}_uw"].to_numpy(); lw_ = F[f"b2_f{tag}_lw"].to_numpy()
+            clv = np.where(rg > 0, (np.maximum(mv, 0) + lw_) / np.where(rg > 0, rg, 1) - 0.5, 0.0)
+            fb = np.stack([np.zeros(n), mv, uw_, lw_, clv, np.zeros(n), np.zeros(n)], -1)[:, None, :]; seqs.append(np.where(np.isfinite(fb), fb, 0.0))
+    ix = nrb[:, None] - np.arange(9, -1, -1)[None, :]; okd = ix >= 0; i0 = np.maximum(ix, 0)
+    dg = lambda col: nr[col].to_numpy()[i0] / (dk[:, None] if col in ("o", "h", "l", "c") else 1)  # noqa: E731
+    cpd = np.where(ix >= 1, nr["c"].to_numpy()[np.maximum(i0 - 1, 0)] / dk[:, None], np.nan)
+    SD = chans(dg("o"), dg("h"), dg("l"), dg("c"), cpd, dg("v"), dg("vm20"), np.zeros_like(ix, bool), datr, okd & np.isfinite(dg("c")))
+    mv = F["b1_fd_move"].to_numpy(); rg = F["b1_fd_rng"].to_numpy(); uw_ = F["b2_fd_uw"].to_numpy(); lw_ = F["b2_fd_lw"].to_numpy()
+    clv = np.where(rg > 0, (np.maximum(mv, 0) + lw_) / np.where(rg > 0, rg, 1) - 0.5, 0.0)
+    fb = np.stack([F["b0_gap"].to_numpy() * 0, mv, uw_, lw_, clv, np.zeros(n), np.zeros(n)], -1)[:, None, :]
+    seqs += [SD, np.where(np.isfinite(fb), fb, 0.0)]
+    return F, np.clip(np.concatenate(seqs, 1), -6, 6).astype(np.float16)                       # steps: 30 + 24 + 17 + 15 + 11 = 97
 
 
 def mirror_check(F, cols):
@@ -241,6 +273,12 @@ def mirror_check(F, cols):
     sym_ok = all(MIR[MIR[c][0]][0] == c and MIR[MIR[c][0]][1] == MIR[c][1] for c in cols); return bool(ok and sym_ok)
 
 
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--seq":
+    for sym in (sys.argv[2:] or SYMS):
+        F, S = build(sym, with_seq=True); G = pd.read_parquet(os.path.join(OUT, f"feat_{sym}.parquet"), columns=["di", "m"])
+        assert (G["di"].to_numpy() == F["di"].to_numpy()).all() and (G["m"].to_numpy() == F["m"].to_numpy()).all()
+        np.save(os.path.join(OUT, f"seq_{sym}.npy"), S); print(sym, S.shape, flush=True)
+    print("LW_SEQ_END"); sys.exit(0)
 if __name__ == "__main__":
     syms = sys.argv[1:] or SYMS; rep = {}
     for sym in syms:

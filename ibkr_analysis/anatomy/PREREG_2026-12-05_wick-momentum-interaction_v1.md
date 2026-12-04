@@ -25,3 +25,15 @@ Given the same inputs, does a model that may combine wicks with momentum predict
 - Pass: wicks carry information in combination with momentum. A lead only: new days must confirm it before any v3 filter.
 - Fail with the power control passed: no combined effect of the planted kind and size (0.15u, common) on SPY push moments. Rarer or smaller ones are not excluded.
 - Code: `wx_train_train2_v1.py`, `wx_gates_train2_v1.py`; independent audit by Fable before X1 is read.
+
+## Amendment 1 (5 Dec 2026, about 00:30 AEST; after Fable's audit `fable_out/FABLE_2026-12-05_wick-momentum-audit.md`; no real learned-wick or interaction result exists yet)
+**The audit's main point:** J against A measures wicks combined with ANY other column (volatility, range, time of day), not with momentum. Changes:
+- **Momentum columns (MOM):** every B0 or B1 column that changes when the chart is turned upside down (direction, stretch, trend, bodies, levels), taken from the audited mirror map. Columns that do not change (volatility, ranges, volume, clock, calendar) are not momentum. The list is saved with the run.
+- **Three arms, same settings:** J (free); **M** (wicks may combine with the non-momentum columns, never with MOM; groups `REST` and `wicks + non-MOM`); R (no wick columns).
+- **X1 is C(J, M):** what is gained when wicks may combine with momentum.
+- **Pass, all of:** C(J, M) >= 0.0009 and p < 0.005; C(J, M) > 0 in E1, in E2 and on the seven stocks; C(J, R) > 0 with p < 0.05; the same on real outcomes with the wick columns taken from other days gives p > 0.05 for C(J, M); trip-wires (absolute R^2 of J or M above 0.5%) hold a pass. If C(M, R) is below zero with p < 0.05 the result is unusable.
+- **Controls, scrambled outcomes:** planted_x (wick x RSI): C(J, M) must meet the full pass rule on C, p and signs, else a fail says nothing. Must stay silent (p > 0.05): `noise`; `planted` (a plain additive wick effect of 0.15u); `planted_v` (the same combined plant keyed on volatility instead of RSI); `planted_b0`, also C <= 0.00045. Bootstrap SD of C on noise at most 0.00036.
+- **X2 (which side first) is report-only:** it cannot pass or fail.
+- **What a fail covers:** only what the 66 wick columns add beyond the other inputs, which already show much of a large wick.
+- **Code checks:** the momentum list and both constraint groups are checked against the fitted trees; NaN never passes; both arms must come from the same code and data (hashes stored).
+- **Where it runs:** Modal machines, same data, parameters and seeds (owner's approval of 4 Dec, at most $22 in total). The first check is that a run on Modal reproduces an arm already trained on train2.

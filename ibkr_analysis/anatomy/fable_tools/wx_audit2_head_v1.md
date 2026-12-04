@@ -1,0 +1,5 @@
+You audited a test of wick x momentum earlier today (`FIX BEFORE RUN`, B1-B4). The design was amended before any real learned-wick or interaction result existed (Amendment 1 below), and the code is new: a packing script, a training script for Modal, a collector and a scoring script. The first learned-wick test has since FAILED on real data (no effect beyond a baseline that itself predicts about zero). The interaction test has not run on real outcomes.
+
+Please check whether the amended design answers your findings, and whether the new code does what it says. Pay attention to: constraint groups and which features each arm gets; the placebo arm; the plants and their reading; the scoring script's pass, control and "unusable" rules; and anything that could change a verdict or crash after real outcomes are read. A run on Modal reproduced an existing server run exactly (identical scores, 256,632 rows).
+
+Begin with one line: `CLEAN` or `FIX BEFORE RUN: <list>`. Then findings with exact fixes, blocking first.

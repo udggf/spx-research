@@ -118,7 +118,7 @@ def test(name, big, small):
     o["tail15_shown"] = float(xb.loc[xb["bucket"], "py"].mean() - hi)
     def r2(oo):                                                                              # trip-wires: look-ahead until an audit clears it
         z = oo[np.isfinite(oo["y"]) & np.isfinite(oo["score"]) & oo.index.get_level_values("sym").isin(TRAIN)]; return 1 - float(((z["y"] - z["score"]) ** 2).sum() / ((z["y"] - z["y"].mean()) ** 2).sum())
-    o["r2_big"], o["r2_small"] = r2(ob), r2(os_); o["trip_r2"] = (o["r2_big"] - o["r2_small"]) > 0.005 or (MODE == "real" and o["r2_big"] > 0.005)
+    o["r2_big"], o["r2_small"] = r2(ob), r2(os_); o["trip_r2"] = (o["r2_big"] - o["r2_small"]) > 0.005 or (MODE == "real" and max(o["r2_big"], o["r2_small"]) > 0.005)
     o["bucket_mean"] = float(xb.loc[xb["bucket"], "py"].mean()); o["trip_bucket"] = o["bucket_mean"] < -0.3
     if (o["trip_r2"] or o["trip_bucket"]) and MODE != "planted":
         if o["pass"] is True: o["pass"] = "HELD"

@@ -52,7 +52,7 @@ if MODE != "real":                                              # one seeded per
     key = pd.Series(Y, index=pd.MultiIndex.from_arrays([D["sym"], D["di"], D["m"]]))
     Y = key.reindex(pd.MultiIndex.from_arrays([D["sym"], D["di"].map(perm), D["m"]])).to_numpy()
 if MODE == "planted_b0":                                                                      # effect placed on B0 inputs only (distance from the 6-bar high / low)
-    Y = Y - 0.03 * np.clip((D["b0_dist_lo"] - D["b0_dist_hi"]).to_numpy(), -3, 3); log("planted_b0: graded effect on B0 inputs only")   # weak and graded, so the baseline is fitted imperfectly
+    Y = Y - 0.03 * np.nan_to_num(np.clip((D["b0_dist_lo"] - D["b0_dist_hi"]).to_numpy(), -3, 3)); log("planted_b0: graded effect on B0 inputs only")   # weak and graded, so the baseline is fitted imperfectly
 if MODE == "planted_x":                                                                       # wick x momentum only: big wick = reversal when the 15m RSI is stretched towards it, continuation otherwise
     c = json.load(open(os.path.join(OUT, "lw_dry_v1.json")))["planted_c"]; uw, lw = D["b2_m5_0_uw"], D["b2_m5_0_lw"]
     up, dn = (uw >= c) & (uw > lw), (lw >= c) & (lw > uw); dr_ = np.where(up, 1, np.where(dn, -1, 0)); st = dr_ * D["b0_rsi15"].to_numpy()

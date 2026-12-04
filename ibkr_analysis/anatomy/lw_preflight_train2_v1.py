@@ -20,6 +20,9 @@ if MODE == "real":
     t = J("lw_trunc_v1.json"); assert t["checked"] == 500 and t["mismatched_rows"] == 0 and t.get("fomc_cut") is True, t
     assert os.path.getmtime(os.path.join(O, "lw_trunc_v1.json")) > newest, "truncation test older than the newest feature file"
     for f, w in (("chain4.log", "CHAIN4_END"), ("chain3_noise.log", "CHAIN3_END noise")): assert w in open(os.path.join(O, f)).read(), f + " did not finish"
+    code = [f for k in ("lw_*.py", "px_*.py", "wm_lib.py", "holdout_2021.py", "lw_chain3_real.sh") for f in glob.glob(os.path.join(HERE, k))]
+    assert "planted_b0: graded effect on B0 inputs only" in open(os.path.join(O, "chain4.log")).read(), "weak B0 control not trained with the current recipe"
+    assert os.path.getmtime(os.path.join(O, "chain3_noise.log")) > max(map(os.path.getmtime, code)), "run script rehearsed before the last code change"
     import hashlib; sha = hashlib.sha256(open(os.path.join(HERE, "lw_gates_train2_v1.py"), "rb").read()).hexdigest(); T = {}
     for k in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0"):
         g = J(f"gates_{k}.json"); assert g["code_sha"] == sha, f"gates_{k}.json was made by other code: rerun the gates"; T[k] = g["tests"]
@@ -27,9 +30,9 @@ if MODE == "real":
         t = T["planted"][n]; assert t["cond1"] and t["cond2"] and min(t["C_E1"], t["C_E2"], t["C_R7"]) > 0 and t["p_placebo"] < 0.05, "planted effect missed: " + n
         for k in ("noise", "planted_b0"): assert T[k][n]["p"] > 0.05, f"silent control {k} {n}: p {T[k][n]['p']}"
     assert T["planted_shuf"]["W-tree"]["p"] > 0.05 and T["planted_shuf_b12"]["C-tree"]["p"] > 0.05, "shuffled wicks still show"
-    assert "C_co" in T["noise"]["S-tree (gated)"], "closes-only branch not rehearsed"
+    assert "C_co" in T["noise"]["S-tree (gated)"] and "C_co" in T["noise"]["C-tree"], "closes-only branch not rehearsed"
+    for n in ("C-tree", "W-tree"): assert "p_placebo" in T["noise"][n], "placebo branch not rehearsed"
     assert not [f for k in ("oof_real*", "gates_real*") for f in glob.glob(os.path.join(O, k))], "real outputs already exist"
     ok = os.path.getmtime(os.path.join(O, "REAL_RUN_ALLOWED"))
-    code = [f for k in ("lw_*.py", "px_*.py", "wm_lib.py", "holdout_2021.py", "lw_chain3_real.sh") for f in glob.glob(os.path.join(HERE, k))]
     assert not [f for f in code if os.path.getmtime(f) > ok] and newest < ok, "code or inputs changed after REAL_RUN_ALLOWED"
 print("PREFLIGHT_OK", MODE)

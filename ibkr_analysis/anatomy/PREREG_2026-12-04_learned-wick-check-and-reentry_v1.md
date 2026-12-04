@@ -166,3 +166,11 @@ All required rehearsals passed; the preflight reported OK and the one real run s
 - Weak effect on B0 inputs only: C-tree 0.00007 (p 0.23), W-tree 0.00000 (p 0.51): silent.
 - Truncation test with later FOMC dates cut: 0 of 500 rows mismatched, sequences included.
 - The run script was rehearsed on noise, and the real-only branches on planted files (pass, fail, S-tree and Gate 2 paths behaved as registered).
+
+## 19. LW RESULT (one real run, finished 5 Dec 2026 00:37 AEST): FAIL, both tests
+- **W-tree (wicks beyond bodies):** C +0.000019, about 0.004u (needed +0.0009, 0.03u); p 0.39; E1 +0.000026, E2 +0.000016, seven stocks 0.000, walk-forward +0.000142. Fails (1), (2) and (3).
+- **C-tree (full candles beyond momentum and structure):** C +0.000029; p 0.36. Fails (1) and (2).
+- G(B2) -0.012u (needed -0.10u). Out-of-fold R^2 is about zero for every model, including the one without candles: on SPY's next 15 minutes, nothing in these inputs predicts direction. The wicks do not change that.
+- S-tree was not opened and Gate 2 was not run (no pass). The closes-only and placebo runs were not needed. Trip-wires clear.
+- **Reading (section 17):** the wick columns add nothing detectable to a model that already holds bodies, ranges, highs and lows, momentum and levels. In the rehearsals the same test found a planted 0.15u wick effect easily, so an effect of that size and kind is not there. Smaller, rarer or combination-only effects are not excluded by this test; the combination has its own test (`PREREG_2026-12-05_wick-momentum-interaction_v1.md`, committed before this result).
+- Files: `wm_out/lw_gates_real.json`; on train2 `lw_out/gates_real_final.log`.

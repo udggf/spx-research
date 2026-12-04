@@ -45,14 +45,9 @@ def fit(lab: str, arm: str, fold: int):
 
 @app.local_entrypoint()
 def main(jobs: str, folds: str = "1 2 3 4 5 6"):
-    import numpy as np, pandas as pd
-    H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "lw_out"); z = np.load(os.path.join(H, "wxpack", "meta.npz")); n = len(z["di"]); J = [tuple(j.split(":")) for j in jobs.split()]; F = [int(f) for f in folds.split()]; T0 = time.time()
-    if any(l.startswith("real") for l, _ in J): assert os.path.exists(os.path.join(O, "WX_RUN_ALLOWED"))
-    S = {j: np.full(n, np.nan, np.float32) for j in J}; info = {j: [] for j in J}; sec = 0
+    H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "wxres"); os.makedirs(R, exist_ok=True); J = [tuple(j.split(":")) for j in jobs.split()]; F = [int(f) for f in folds.split()]; T0 = time.time(); sec = 0
+    if any(l.startswith("real") for l, _ in J): assert os.path.exists(os.path.join(H, "lw_out", "WX_RUN_ALLOWED"))
     for r in fit.starmap([(l, a, f) for l, a in J for f in F], order_outputs=False):
-        j = (r["lab"], r["arm"]); S[j][np.frombuffer(r["te"], np.int32)] = np.frombuffer(r["score"], np.float32); sec += r["secs"]; info[j].append({k: r[k] for k in ("fold", "trees", "mixed_branches", "secs")}); print(r["lab"], r["arm"], "fold", r["fold"], r["trees"], "mixed", r["mixed_branches"], r["secs"], "s", flush=True)
-    sha = json.load(open(os.path.join(H, "wxpack", "meta.json")))["sha"]
-    for j in J:
-        y = np.load(os.path.join(H, "wxpack", f"y_{j[0]}.npy")); o = pd.DataFrame(dict(sym=z["names"][z["sym"]], di=z["di"], m=z["m"], era=z["era"], fold=z["fold"], score=S[j], y=y)); o.to_parquet(os.path.join(O, f"oof_wx_{j[0]}_{j[1]}.parquet"), index=False)
-        json.dump(dict(info=info[j], sha=sha), open(os.path.join(O, f"oof_wx_{j[0]}_{j[1]}.json"), "w"))
+        b = os.path.join(R, f"{r['lab']}__{r['arm']}__{r['fold']}"); open(b + ".te", "wb").write(r["te"]); open(b + ".sc", "wb").write(r["score"]); sec += r["secs"]
+        json.dump({k: r[k] for k in ("fold", "trees", "mixed_branches", "secs")}, open(b + ".json", "w")); print(r["lab"], r["arm"], "fold", r["fold"], r["trees"], "mixed", r["mixed_branches"], r["secs"], "s", flush=True)
     print("WX_MODAL_END", "container seconds", sec, "approx cost $%.2f" % (sec * (8 * 0.0000131 + 20 * 0.00000222)), "wall", round(time.time() - T0))

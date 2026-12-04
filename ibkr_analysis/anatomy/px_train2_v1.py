@@ -7,6 +7,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
 W = LC.W; OUT = os.path.join(HERE, "lw_out"); MODE = sys.argv[1]; SEED, NB = 20261204, 20000
+assert MODE in ("dry", "noise", "real")
 if MODE == "real": assert os.path.exists(os.path.join(OUT, "REAL_RUN_ALLOWED"))
 R7 = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA"]; RES = {"mode": MODE}
 TF = {"PX1": (1, 10, (590, 945)), "PX5": (5, 15, (590, 925))}; DROPS = {}
@@ -34,10 +35,19 @@ def events(sym, k, win, closes_only=False):
     return m, int(both.sum())
 
 
+PERM = {}
+if MODE == "noise":                                                                            # rehearsal: another kept day's outcomes, same era and minute
+    sd_ = np.sort(LC.data("SPY")["di"].unique()); rng_ = np.random.default_rng(SEED + 5)
+    for lo_e, hi_e in ((0, 20201222), (20220110, 99999999)):
+        ds_ = sd_[(sd_ >= lo_e) & (sd_ <= hi_e)]; sh_ = ds_.copy(); rng_.shuffle(sh_)
+        while np.any(sh_ == ds_): rng_.shuffle(sh_)
+        PERM.update(dict(zip(ds_, sh_)))
+
+
 def outcome(m, sym, H):
     px = LC.Px(LC.data(sym)); U = px.U(H); rows = []
     for d, mm, s, o_, P_ in zip(m["di"], m["m"], m["s"], m["o"], m["P"]):
-        dr = px.row.get(d); j1 = mm + 1 - 571; jE = j1 + H
+        dr = px.row.get(PERM.get(d, d)); j1 = mm + 1 - 571; jE = j1 + H
         if dr is None or jE > 389 or not (np.isfinite(px.CM[dr, j1]) and np.isfinite(px.CM[dr, jE])): rows.append((np.nan,) * 6); continue
         u = U[dr, mm - 571]
         if not (np.isfinite(u) and u > 0): rows.append((np.nan,) * 6); continue
@@ -112,11 +122,13 @@ for name, (k, H, win) in TF.items():
                   "D_small_body_events": D_of(spy[~spy["event"] | spy["small_body"]], "mv", cut, used)[0],
                   "by_pierce": spy[spy["event"]].groupby(pd.cut(spy.loc[spy["event"], "pierce"], [0, 0.25, 0.5, 1, 99]))["mv"].agg(["size", "mean"]).reset_index().astype(str).values.tolist()}
     if name == "PX5":                                                                         # shown: N6 entries with an event in the last 3 closed 5m bars
-        g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); g6["net"] = g6["result_c"] - 9.0; g6["d"] = np.where(g6["action"] == 1, 1, -1)
+        g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); g6["net"] = g6["result_c"] - 9.0
+        if MODE != "real": g6["net"] = np.random.default_rng(SEED + 9).permutation(g6["net"].to_numpy())
+        g6["d"] = np.where(g6["action"] == 1, 1, -1)
         ev = mraw[mraw["event"]]; sup, agn = [], []
         for d, tm, dd in zip(g6["date"], g6["tm"], g6["d"]):
             e = ev[(ev["di"] == d) & (ev["E"] <= tm) & (ev["E"] > tm - 15)]; sup.append(bool((-e["s"] == dd).any())); agn.append(bool((e["s"] == dd).any()))
         sup, agn = np.array(sup), np.array(agn); f = lambda k: {"n": int(k.sum()), "mean_net_c": float(g6.loc[k, "net"].mean()) if k.any() else None}  # noqa: E731
         o["shown"]["n6_last3_event_for_trade"] = f(sup); o["shown"]["n6_last3_event_against_trade"] = f(agn); o["shown"]["n6_no_event"] = f(~sup & ~agn)
     RES[name] = o; print(name, {kk: v for kk, v in o.items() if kk != "shown"}, flush=True)
-RES["missing_minute_drops"] = DROPS; json.dump(RES, open(os.path.join(OUT, "px_results_v1.json"), "w"), indent=1, default=str); print("PX_END")
+RES["missing_minute_drops"] = DROPS; json.dump(RES, open(os.path.join(OUT, "px_results_v1.json" if MODE == "real" else "px_noise_v1.json"), "w"), indent=1, default=str); print("PX_END")

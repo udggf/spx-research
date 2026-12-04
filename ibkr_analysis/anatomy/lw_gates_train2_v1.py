@@ -89,15 +89,18 @@ def test(name, big, small):
     RES.setdefault("tests", {})[name] = o; print(name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in o.items()}, flush=True); return o
 
 
-test("C-tree", "B2", "B0"); test("W-tree", "B2", "B1"); test("S-tree (gated)", "B1", "B0")
+ct = test("C-tree", "B2", "B0"); wt = test("W-tree", "B2", "B1")
+if MODE != "real" or (ct and wt and ct["pass"] is True and wt["pass"] is False): test("S-tree (gated)", "B1", "B0")   # prereg section 5: gated
 if O[("folds", "N2")] is not None:
     gb0 = G(scored(PM[PM["sym"] == "SPY"], O[("folds", "B0")])); gn0 = G(scored(PM[PM["sym"] == "SPY"], O[("folds", "N0")])) if O[("folds", "N0")] is not None else 9
     test("C-net", "N2", "B0" if gb0 <= gn0 else "N0"); RES["c_net_small"] = "B0" if gb0 <= gn0 else "N0"
 if MODE == "noise":
     RES["null_sd_C_tree"] = RES["tests"]["C-tree"]["boot_sd"]; RES["underpowered"] = 0.05 < 2.5 * RES["null_sd_C_tree"]
 
-# ---------------- Gate 2 (reported for every model; binding only for a Gate-1 pass) ----------------
-g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); g6["net"] = g6["result_c"] - 9.0; g6["d"] = np.where(g6["action"] == 1, 1, -1)
+# ---------------- Gate 2 (real mode: only for a pair that passed Gate 1; rehearsals: shuffled N6 results) ----------------
+g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); g6["net"] = g6["result_c"] - 9.0
+if MODE != "real": g6["net"] = np.random.default_rng(SEED + 9).permutation(g6["net"].to_numpy())   # rehearsals never touch real N6 results
+g6["d"] = np.where(g6["action"] == 1, 1, -1)
 g6["m5"] = (np.minimum(g6["tm"], 925) // 5) * 5; g6["ok"] = g6["tm"] >= 590
 g6["fold"] = 0
 for k, a, b in FOLDS: g6.loc[(g6["date"] >= a) & (g6["date"] <= b), "fold"] = k
@@ -139,11 +142,13 @@ def gate2(o, frac):
     r["p_skip_lt_keep"] = (1 + ge) / (NB + 1); return r
 
 
+PAIRS = {"C-tree": ("B2", "B0"), "W-tree": ("B2", "B1"), "S-tree (gated)": ("B1", "B0"), "C-net": ("N2", RES.get("c_net_small", "B0"))}
+G2R = {r for n_, pr in PAIRS.items() if RES.get("tests", {}).get(n_, {}).get("pass") is True for r in pr} if MODE == "real" else {"B0", "B1", "B2", "N0", "N2"}   # section 6: only after a Gate 1 pass
 for rung in ("B0", "B1", "B2", "N0", "N2"):
     o = O[("folds", rung)]
-    if o is None: continue
+    if o is None or rung not in G2R: continue
     RES.setdefault("gate2", {})[rung] = {str(f): gate2(o, f) for f in (0.10, 0.15, 0.25)}
-for name, (big, small) in {"C-tree": ("B2", "B0"), "W-tree": ("B2", "B1"), "S-tree (gated)": ("B1", "B0"), "C-net": ("N2", RES.get("c_net_small", "B0"))}.items():
+for name, (big, small) in PAIRS.items():
     t = RES.get("tests", {}).get(name)
     if not t or "missing" in t or big not in RES.get("gate2", {}) or small not in RES["gate2"]: continue
     r, rs = RES["gate2"][big]["0.15"], RES["gate2"][small]["0.15"]

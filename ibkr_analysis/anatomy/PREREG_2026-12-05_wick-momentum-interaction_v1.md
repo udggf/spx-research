@@ -44,3 +44,9 @@ Given the same inputs, does a model that may combine wicks with momentum predict
 - **Controls, first results (scrambled outcomes):** noise C(J, M) -0.000022 (p 0.99, bootstrap SD 0.00001), `planted` -0.00008 (p 0.83) while the models had learned it (C(M, R) 0.0022), `planted_b0` -0.00004 (p 0.80): silent. **planted_x (wick with RSI): +0.0010, p 0.00005, positive in both eras and on the stocks: found, so power is there.**
 - **`planted_v` (wick with volatility) was uninformative:** silent (p 0.39), but the models had learned that plant only weakly (C(M, R) 0.00037, below the registered 0.0009). Its planted size is doubled to 0.30u (`planted_v3`), same pass rule. This makes the control harder, not easier.
 - **What "momentum" means here:** the 198 other inputs split into 118 directional ones (the momentum list: trend, stretch, bodies, levels) and 80 that do not change when the chart is turned upside down (volatility, ranges, volume, time, calendar).
+
+## Amendment 3 (5 Dec 2026, about 01:20 AEST; written before the real interaction result was trained or read)
+- **`planted_v3` (wick with volatility, 0.30u) is NOT silent:** the models learned it well (C(M, R) 0.0063), and C(J, M) came out at +0.00042 with p 0.0007. The rule said silent controls need p > 0.05. Under the registered rule this makes the real result **unusable**, and that flag stands.
+- **What it shows:** when a strong wick effect exists that does not involve momentum, the free model J still beats M slightly, by about 7% of that effect. J is helped by having fewer restrictions. The bias points one way only: it can make J look better, never worse.
+- **So a fail is still informative** (a true zero or a too-small gain cannot be created by this bias), while a pass could not be taken at face value and would be reported as "held for a new test", not as a pass. Nothing else changes: the bars stay at C >= 0.0009 and p < 0.005.
+- No further changes to the design after this point.

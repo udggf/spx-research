@@ -6,7 +6,7 @@
 Given the same inputs, does a model that may combine wicks with momentum predict better than one that must treat them separately?
 
 ## Models (LightGBM, all LW settings, six calendar folds, 15 training symbols, mirroring)
-- Inputs, identical for both: LW's B0 and B1 columns (momentum, volatility, structure, EMAs, levels, candle bodies and ranges) plus the 62 plain upper / lower wick columns (1m, 5m, 15m, 1h, daily, and the forming bars). Columns that already mix a wick with momentum or a level (`b2_cp_*`, `b2_5_*`, `b2_15_*`, `b2_in*`) are left out of both.
+- Inputs, identical for both: LW's B0 and B1 columns (momentum, volatility, structure, EMAs, levels, candle bodies and ranges) plus the 66 plain upper / lower wick columns (1m, 5m, 15m, 1h, daily, and the forming bars). Columns that already mix a wick with momentum or a level (`b2_cp_*`, `b2_5_*`, `b2_15_*`, `b2_in*`) are left out of both.
 - **A (separate):** no branch of any tree may use a wick column together with any other column (LightGBM `interaction_constraints`).
 - **J (joint):** no restriction.
 

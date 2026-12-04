@@ -10,3 +10,9 @@
 - **Pass, all of:** the mean is at least +0.15u; at most 1% of the shifted grids have a mean as high; the mean is positive in both eras; at least 200 events.
 - Expected: fail. The report takes the effect from currency order books, not from SPY. A pass only starts an option-cost test; it is not a trade.
 - One run. Code: `rn_run_train2_v1.py`.
+
+## RESULT (5 Dec 2026, one run): FAIL (near miss)
+- 283 events. Mean move away from the level +0.170u (bar +0.15u); E1 +0.231, E2 +0.140; so far the size, both eras and the event count pass.
+- **The control fails it:** 4.4% of 2,000 shifted level grids did as well or better (bar 1%). The shifted grids average +0.008u with SD 0.088u.
+- Size: 0.17u is about 10 SPY cents since 2022, about 5 cents of an at-the-money option, less than the 9-cent round trip. Even if real it would not pay by itself.
+- One run; not repeated with other levels or windows.

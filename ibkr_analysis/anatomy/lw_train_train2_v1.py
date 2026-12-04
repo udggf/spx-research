@@ -15,7 +15,7 @@ CO = "--co" in sys.argv
 if CO: sys.argv.remove("--co")
 OUT = os.path.join(HERE, "lw_out"); FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = "_co" if CO else ""; SEED = 20261204
 MODE, SCHEME = sys.argv[1], sys.argv[2]; RUNGS = sys.argv[3:] or ["B0", "B1", "B2"]
-assert MODE in ("noise", "planted", "planted_shuf", "real") and SCHEME in ("folds", "wf")
+assert MODE in ("noise", "planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "real") and SCHEME in ("folds", "wf")
 if MODE == "real": assert os.path.exists(os.path.join(OUT, "REAL_RUN_ALLOWED")), "real run needs the audit + rehearsals + prereg update first"
 TRAIN = ["SPY", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "QQQ", "IWM", "DIA", "SMH", "XLF", "XLE", "XLK"]; SCORE_ONLY = ["GLD", "TLT"]
 COLS = json.load(open(os.path.join(OUT, "lw_columns.json"))); MIR = json.load(open(os.path.join(OUT, "lw_mirror_map.json")))
@@ -38,7 +38,7 @@ log("rows", len(D))
 Y = np.full(len(D), np.nan)
 for s in TRAIN + SCORE_ONLY:
     ix = np.where(D["sym"].to_numpy() == s)[0]; y, _ = LC.outcome_y(D.iloc[ix][["di", "m"]], s, 15); Y[ix] = y
-if MODE in ("noise", "planted", "planted_shuf"):                                              # one seeded permutation of days within era
+if MODE != "real":                                              # one seeded permutation of days within era
     rng = np.random.default_rng(SEED); perm = {}
     for e in (1, 2):
         ds = np.array(sorted(D.loc[D["era"] == e, "di"].unique())); sh = ds.copy()
@@ -48,12 +48,16 @@ if MODE in ("noise", "planted", "planted_shuf"):                                
         perm.update(dict(zip(ds, sh)))
     key = pd.Series(Y, index=pd.MultiIndex.from_arrays([D["sym"], D["di"], D["m"]]))
     Y = key.reindex(pd.MultiIndex.from_arrays([D["sym"], D["di"].map(perm), D["m"]])).to_numpy()
-if MODE in ("planted", "planted_shuf"):
+if MODE == "planted_b0":                                                                      # effect placed on B0 inputs only (distance from the 6-bar high / low)
+    hi, lo = D["b0_dist_hi"], D["b0_dist_lo"]; sh = lambda c2: float((((hi >= c2) & (hi > lo)).mean() + ((lo >= c2) & (lo > hi)).mean()) / 2)  # noqa: E731
+    c2 = min((round(x, 2) for x in np.arange(0.5, 8.01, 0.1)), key=lambda c_: abs(sh(c_) - 0.126)); u_, d_ = (hi >= c2) & (hi > lo), (lo >= c2) & (lo > hi)
+    Y = Y - 0.075 * u_.to_numpy() + 0.075 * d_.to_numpy(); log("planted_b0 c2", c2, "up share", float(u_.mean()), "dn share", float(d_.mean()))
+if MODE in ("planted", "planted_shuf", "planted_shuf_b12"):
     c = json.load(open(os.path.join(OUT, "lw_dry_v1.json")))["planted_c"]
     up = (D["b2_m5_0_uw"] >= c) & (D["b2_m5_0_uw"] > D["b2_m5_0_lw"]); dn = (D["b2_m5_0_lw"] >= c) & (D["b2_m5_0_lw"] > D["b2_m5_0_uw"])
     Y = Y - 0.15 * up.to_numpy() + 0.15 * dn.to_numpy(); log("planted c", c, "up share", float(up.mean()), "dn share", float(dn.mean()))
-if MODE == "planted_shuf":                                                                    # B2-only columns from another day, same symbol / era / clock
-    rng2 = np.random.default_rng(SEED + 1); b2 = COLS["B2"]
+if MODE in ("planted_shuf", "planted_shuf_b12"):                                                                    # B2-only columns from another day, same symbol / era / clock
+    rng2 = np.random.default_rng(SEED + 1); b2 = COLS["B2"] if MODE == "planted_shuf" else COLS["B1"] + COLS["B2"]
     for s in TRAIN + SCORE_ONLY:
         for e in (1, 2):
             ix = np.where((D["sym"].to_numpy() == s) & (D["era"].to_numpy() == e))[0]

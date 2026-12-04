@@ -19,11 +19,12 @@ for f in ("n6_out/n6_gate_trades_v1.csv", "blind_v1/sealed/key.csv"): assert os.
 if MODE == "real":
     t = J("lw_trunc_v1.json"); assert t["checked"] == 500 and t["mismatched_rows"] == 0, t
     assert os.path.getmtime(os.path.join(O, "lw_trunc_v1.json")) > built, "truncation test older than the features"
-    p, q = J("gates_planted.json")["tests"], J("gates_planted_shuf.json")["tests"]
-    for n in ("C-tree", "W-tree", "C-net"):
-        assert p[n]["cond1"] and p[n]["cond2"], "planted effect missed: " + n
-        assert not q[n]["cond2"], "shuffled wicks still pass: " + n
-    assert not [f for k in ("oof_real*", "gates_real*", "px_results_v1.json") for f in glob.glob(os.path.join(O, k))], "real outputs already exist"
+    T = {k: J(f"gates_{k}.json")["tests"] for k in ("planted", "planted_shuf", "planted_shuf_b12", "planted_b0", "noise")}
+    for n in ("C-tree", "W-tree"):
+        t = T["planted"][n]; assert t["cond1"] and t["cond2"] and min(t["C_E1"], t["C_E2"], t["C_R7"]) > 0, "planted effect missed: " + n
+        assert not T["noise"][n]["cond2"] and not T["planted_b0"][n]["cond2"], "silent controls fired: " + n
+    assert not T["planted_shuf"]["W-tree"]["cond2"] and not T["planted_shuf_b12"]["C-tree"]["cond2"], "shuffled wicks still pass"
+    assert not [f for k in ("oof_real*", "gates_real*") for f in glob.glob(os.path.join(O, k))], "real outputs already exist"
     ok = os.path.getmtime(os.path.join(O, "REAL_RUN_ALLOWED"))
     code = [f for k in ("lw_*.py", "px_*.py", "wm_lib.py", "holdout_2021.py", "lw_chain3_real.sh") for f in glob.glob(os.path.join(HERE, k))]
     assert not [f for f in code if os.path.getmtime(f) > ok] and built < ok, "code or inputs changed after REAL_RUN_ALLOWED"

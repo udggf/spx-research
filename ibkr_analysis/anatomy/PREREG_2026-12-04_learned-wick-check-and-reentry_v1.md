@@ -119,3 +119,22 @@ Scrambled outcomes only; no real outcome has been read.
 - **PX5 (5m, 15 minutes):** 3,189 events on 1,295 days. D +0.020u and +0.5 cents (needed <= -0.10u and <= -12 cents), p 0.79; reverse-first difference -0.022; E1 +0.066, E2 -0.001, seven stocks +0.004, closes-only +0.005.
 - **Why (shown item):** measured from the breakout bar's OPEN, the re-entry bars look strongly reversed (-0.26u on 1m, -0.48u on 5m). Measured from the first price you could trade after the bar closes, the difference is zero. The reversal has already happened inside the bar that shows it.
 - Files: `wm_out/px_results_v1.json`, `wm_out/px_real.log`. Earlier rehearsals on scrambled outcomes were silent.
+
+## 15. AMENDMENT (4 Dec 2026, before any real LW outcome): Gate 1 statistic replaced, trees only. One amendment only; no third version.
+Sources: Antigravity (`AG_DESIGN_2026-12-04_wick-test-redesign_v1.md`) and Fable 5.2 (`fable_out/FABLE_2026-12-04_lw-test-fix.md`), written independently of each other; both say fix and run once. Sections 5 and 12 stay on file, and v1's statistic is printed beside this one without a say in the verdict.
+**Independence note:** the copy of this file that Antigravity read held section 14 (the PX result), which the prompt had asked it not to open; that was an error in the prompt. Its statistic was developed on the rehearsal files, and it cites PX only in its remarks on trading value.
+**Models:** LightGBM rungs B0, B1, B2 as registered. N0, N2, C-net and FiLM are withdrawn: N2 did not read the planted wick that the trees read almost completely.
+**Rows:** SPY's 27,070 registered push moments, out of fold, all scored.
+**Statistic C (larger, smaller):** per moment c = (y - s_small)(s_big - g s_small), where s is the out-of-fold raw score and g = max(0, sum s_big s_small / sum s_small^2) from the OTHER test folds' scores only, never from y. C = mean of c; size = sign(C) x sqrt(|C|) in u.
+**Named tests:** W-tree (B2 vs B1) is the wick verdict; C-tree (B2 vs B0); S-tree (B1 vs B0) only if C-tree passes and W-tree fails.
+**Pass, all of:** (1) G(larger) <= -0.10u, as first registered. (2) C >= 0.0009 and one-sided p < 0.01 (5-session blocks within era, 20,000 resamples, seed 20261204, p = (1 + resamples with C <= 0) / 20,001). (3) C > 0 in E1, in E2, on the seven stocks' push moments pooled, in the walk-forward, and in the rebuilt-highs-and-lows run. Trip-wires (section 8) hold a pass until audited.
+**Reading the outcome:**
+- W-tree passes: wick columns add information beyond momentum, structure and candle bodies; section 10 applies (forward check, shadow flags). It is not evidence of a tradable edge.
+- (2) and (3) met but (1) not ("information only"): wicks carry information, but the model as a whole is too weak to matter. Reported as that, not as a pass.
+- W-tree fails: no wick effect of the detectable size exists on these bars beyond the baseline; section 9's closure applies to wicks in OHLC bars, in those words. Rare or interaction-only effects are not excluded.
+**Gate 2:** computed only for a pair that passes Gate 1, with the conditions first registered. The detectable gap is about 47 to 49 cents, so a fail there says little about small effects.
+**Rehearsals required before the real run (scrambled outcomes; code in `lw_gates_train2_v1.py`, reproduced independently from Antigravity's definition and matching its figures):**
+- Already run and passing: noise (C p 0.77 and 1.00), planted 0.15u wick (C 0.00356 and 0.00205, both p 0.00005, all subsets positive), B2 columns shuffled (W-tree p 0.34).
+- Still running (`lw_chain4.sh`): B1 and B2 columns shuffled together (C-tree must fail (2)); an effect of 0.075u planted on B0 inputs only (both tests must fail (2)); truncation test with later FOMC dates cut (0 mismatches); the real-run script rehearsed on noise.
+- If any of these fails, LW is not run.
+**Smallest detectable effect (Antigravity's estimate, 80% power):** 0.075u for C-tree and 0.09u for W-tree on moments with an active wick, about 4.5 to 5.4 SPY cents since 2022.

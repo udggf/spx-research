@@ -62,41 +62,61 @@ def boot_diff(xa, xb):
     ds = np.concatenate(ds); return float((1 + (ds >= 0).sum()) / (NB + 1)), float(ds.std())
 
 
+def cvals(pm, ob, os_):
+    """v2 (prereg section 15): c_i = (y - s_small)(s_big - gamma_-k s_small); gamma from the other folds' scores only, never from y"""
+    x = pm.join(ob[["fold", "score", "y"]], on=["sym", "di", "m"]).join(os_[["score"]].rename(columns={"score": "sm"}), on=["sym", "di", "m"])
+    x = x[np.isfinite(x["y"]) & np.isfinite(x["score"]) & np.isfinite(x["sm"]) & (x["fold"] > 0)].copy(); x["c"] = np.nan
+    for k in x["fold"].unique():
+        o, i = x["fold"] != k, x["fold"] == k
+        gam = max(0.0, float((x.loc[o, "score"] * x.loc[o, "sm"]).sum() / max(float((x.loc[o, "sm"] ** 2).sum()), 1e-12)))
+        x.loc[i, "c"] = (x.loc[i, "y"] - x.loc[i, "sm"]) * (x.loc[i, "score"] - gam * x.loc[i, "sm"])
+    return x
+
+
+def boot_c(x):
+    """one-sided p (C <= 0) and SD of the mean of c_i, 5-session blocks within era"""
+    bk = np.array([BIX[BLK[int(d)]] for d in x["di"]]); S = np.bincount(bk, x["c"], NBLK); N = np.bincount(bk, minlength=NBLK).astype(float); rng = np.random.default_rng(SEED); cs = []
+    for _ in range(NB // 2000):
+        C = np.zeros((2000, NBLK))
+        for e in (1, 2):
+            ix = np.where(BERA == e)[0]; C[:, ix] = rng.multinomial(len(ix), np.full(len(ix), 1.0 / len(ix)), size=2000)
+        cs.append((C @ S) / (C @ N))
+    cs = np.concatenate(cs); return float((1 + (cs <= 0).sum()) / (NB + 1)), float(cs.std())
+
+
 def test(name, big, small):
     ob, os_ = O[("folds", big)], O[("folds", small)]
     if ob is None or os_ is None: RES.setdefault("tests", {})[name] = {"missing": [big, small]}; return None
-    spy = PM[PM["sym"] == "SPY"]; kspy = pd.MultiIndex.from_frame(spy[["sym", "di", "m"]])
+    spy, r7 = PM[PM["sym"] == "SPY"], PM[PM["sym"] != "SPY"]; kspy = pd.MultiIndex.from_frame(spy[["sym", "di", "m"]])
     for oo in (ob, os_): assert oo["score"].reindex(kspy).notna().all(), "not all 27,070 push moments scored"   # audit F8
     xb, xs = scored(spy, ob), scored(spy, os_); assert len(xb) == len(xs)
-    gb, gs = G(xb), G(xs); p, sd = boot_diff(xb, xs); d = gb - gs
-    o = {"G_big": gb, "G_small": gs, "diff": d, "p": p, "boot_sd": sd, "n": int(len(xb)), "bucket_n": int(xb["bucket"].sum())}
-    for e in (1, 2): o[f"diff_E{e}"] = G(xb[xb["era"] == e]) - G(xs[xs["era"] == e])
-    r7 = PM[PM["sym"] != "SPY"]; o["diff_R7"] = G(scored(r7, ob)) - G(scored(r7, os_))
+    xc = cvals(spy, ob, os_); C = float(xc["c"].mean()); p, sd = boot_c(xc)
+    o = {"G_big": G(xb), "C": C, "delta_rms": float(np.sign(C) * np.sqrt(abs(C))), "p": p, "null_sd_C": sd, "n": int(len(xc)), "bucket_n": int(xb["bucket"].sum())}
+    for e in (1, 2): o[f"C_E{e}"] = float(xc.loc[xc["era"] == e, "c"].mean())
+    o["C_R7"] = float(cvals(r7, ob, os_)["c"].mean())
     wb, ws = O[("wf", big)], O[("wf", small)]
-    if wb is not None and ws is not None:
-        a_, b_ = scored(spy, wb[wb["fold"] > 0]), scored(spy, ws[ws["fold"] > 0]); o["diff_wf"] = G(a_) - G(b_)
-    if OCO[big] is not None and OCO[small] is not None: o["diff_co"] = G(scored(spy, OCO[big])) - G(scored(spy, OCO[small]))
-    o["cond1"] = gb <= -0.10; o["cond2"] = (d <= -0.05) and (p < 0.01)
-    o["cond3_partial"] = all(o.get(k, 1) < 0 for k in ("diff_E1", "diff_E2", "diff_R7", "diff_wf"))
-    o["cond3"] = o["cond3_partial"] and o.get("diff_co", 1) < 0
-    o["pass"] = bool(o["cond1"] and o["cond2"] and o["cond3"]) if "diff_co" in o else (False if not (o["cond1"] and o["cond2"] and o["cond3_partial"]) else None)
-    o["note"] = "pass None = conditions 1, 2 and partial 3 met; the rebuilt-highs-and-lows retrain decides"
-    # trip-wires: OOF R^2 gain on all training-symbol rows, skip bucket mean
-    def r2(oo):
+    if wb is not None and ws is not None: o["C_wf"] = float(cvals(spy, wb, ws)["c"].mean())
+    if OCO[big] is not None and OCO[small] is not None: o["C_co"] = float(cvals(spy, OCO[big], OCO[small])["c"].mean())
+    o["cond1"] = o["G_big"] <= -0.10; o["cond2"] = (C >= 0.0009) and (p < 0.01)
+    part = all(o.get(k, -1) > 0 for k in ("C_E1", "C_E2", "C_R7", "C_wf")) and "C_wf" in o
+    o["cond3_partial"] = bool(part); o["cond3"] = bool(part and o.get("C_co", -1) > 0)
+    o["pass"] = (bool(o["cond1"] and o["cond2"] and o["cond3"]) if "C_co" in o else (None if (o["cond1"] and o["cond2"] and part) else False))
+    o["information_only"] = bool(o["cond2"] and part and not o["cond1"])                    # wick / candle information present but the whole model is too weak to matter
+    # shown only: the v1 statistic and thresholds (section 5 as first registered)
+    d = G(xb) - G(xs); pv, _ = boot_diff(xb, xs); o["v1_diff"] = d; o["v1_p"] = pv; o["v1_would_meet_cond2"] = bool(d <= -0.05 and pv < 0.01)
+    hi = xb.sort_values(["ps", "key"]).groupby("fold", group_keys=False).apply(lambda g: g.tail(int(round(0.15 * len(g)))))["py"].mean()
+    o["tail15_shown"] = float(xb.loc[xb["bucket"], "py"].mean() - hi)
+    def r2(oo):                                                                              # trip-wires: look-ahead until an audit clears it
         z = oo[np.isfinite(oo["y"]) & np.isfinite(oo["score"]) & oo.index.get_level_values("sym").isin(TRAIN)]; return 1 - float(((z["y"] - z["score"]) ** 2).sum() / ((z["y"] - z["y"].mean()) ** 2).sum())
     o["r2_big"], o["r2_small"] = r2(ob), r2(os_); o["trip_r2"] = (o["r2_big"] - o["r2_small"]) > 0.005
     o["bucket_mean"] = float(xb.loc[xb["bucket"], "py"].mean()); o["trip_bucket"] = o["bucket_mean"] < -0.3
-    if o["pass"] is True and (o["trip_r2"] or o["trip_bucket"]): o["pass"] = "HELD"               # recheck N2: look-ahead until an audit clears it
-    RES.setdefault("tests", {})[name] = o; print(name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in o.items()}, flush=True); return o
+    if o["pass"] is True and (o["trip_r2"] or o["trip_bucket"]): o["pass"] = "HELD"
+    RES.setdefault("tests", {})[name] = o; print(name, {k: (round(v, 5) if isinstance(v, float) else v) for k, v in o.items()}, flush=True); return o
 
 
 ct = test("C-tree", "B2", "B0"); wt = test("W-tree", "B2", "B1")
 if MODE != "real" or (ct and wt and ct["pass"] is True and wt["pass"] is False): test("S-tree (gated)", "B1", "B0")   # prereg section 5: gated
-if O[("folds", "N2")] is not None:
-    gb0 = G(scored(PM[PM["sym"] == "SPY"], O[("folds", "B0")])); gn0 = G(scored(PM[PM["sym"] == "SPY"], O[("folds", "N0")])) if O[("folds", "N0")] is not None else 9
-    test("C-net", "N2", "B0" if gb0 <= gn0 else "N0"); RES["c_net_small"] = "B0" if gb0 <= gn0 else "N0"
-if MODE == "noise":
-    RES["null_sd_C_tree"] = RES["tests"]["C-tree"]["boot_sd"]; RES["underpowered"] = 0.05 < 2.5 * RES["null_sd_C_tree"]
+if MODE == "noise": RES["null_sd_C"] = {n: t["null_sd_C"] for n, t in RES["tests"].items() if "null_sd_C" in t}; RES["underpowered"] = any(0.0009 < 2.5 * v for v in RES["null_sd_C"].values())
 
 # ---------------- Gate 2 (real mode: only for a pair that passed Gate 1; rehearsals: shuffled N6 results) ----------------
 g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); g6["net"] = g6["result_c"] - 9.0
@@ -144,8 +164,8 @@ def gate2(o, frac):
     r["p_skip_lt_keep"] = (1 + ge) / (NB + 1); return r
 
 
-PAIRS = {"C-tree": ("B2", "B0"), "W-tree": ("B2", "B1"), "S-tree (gated)": ("B1", "B0"), "C-net": ("N2", RES.get("c_net_small", "B0"))}
-G2R = {r for n_, pr in PAIRS.items() if RES.get("tests", {}).get(n_, {}).get("pass") is True for r in pr} if MODE == "real" else {"B0", "B1", "B2", "N0", "N2"}   # section 6: only after a Gate 1 pass
+PAIRS = {"C-tree": ("B2", "B0"), "W-tree": ("B2", "B1"), "S-tree (gated)": ("B1", "B0")}
+G2R = {r for n_, pr in PAIRS.items() if RES.get("tests", {}).get(n_, {}).get("pass") is True for r in pr} if MODE == "real" else {"B0", "B1", "B2"}   # section 6: only after a Gate 1 pass
 for rung in ("B0", "B1", "B2", "N0", "N2"):
     o = O[("folds", rung)]
     if o is None or rung not in G2R: continue

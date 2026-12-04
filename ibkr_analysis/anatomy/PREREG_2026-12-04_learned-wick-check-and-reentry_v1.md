@@ -113,3 +113,9 @@ Scrambled outcomes only; no real outcome has been read.
 - The owner chose to run the re-entry breakout test (section 7) now, separately from the learned-wick test. PX's rules, strata, terciles, thresholds and bootstrap are unchanged from sections 7 and 11. This is PX's one real run.
 - The learned-wick test stays not run (section 12). Its redesign may not use the PX result: Fable's proposal was committed first (149f6ed), and any other designer is told not to open the PX outputs.
 - The section 9 line "all named tests fail (LW and PX): candle shape is closed" is not triggered by a PX fail alone.
+
+## 14. PX RESULT (4 Dec 2026, one real run): both FAIL
+- **PX1 (1m, 10 minutes):** 23,086 events on 1,452 days. D +0.018u (needed <= -0.15u), p 0.97; reverse-first difference -0.012 (needed > 0); E1 +0.050, E2 +0.002, seven stocks +0.005.
+- **PX5 (5m, 15 minutes):** 3,189 events on 1,295 days. D +0.020u and +0.5 cents (needed <= -0.10u and <= -12 cents), p 0.79; reverse-first difference -0.022; E1 +0.066, E2 -0.001, seven stocks +0.004, closes-only +0.005.
+- **Why (shown item):** measured from the breakout bar's OPEN, the re-entry bars look strongly reversed (-0.26u on 1m, -0.48u on 5m). Measured from the first price you could trade after the bar closes, the difference is zero. The reversal has already happened inside the bar that shows it.
+- Files: `wm_out/px_results_v1.json`, `wm_out/px_real.log`. Earlier rehearsals on scrambled outcomes were silent.

@@ -68,7 +68,7 @@ if MODE == "trunc":
     g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); n6 = g6[g6["tm"].isin(LF.DEC)][["date", "tm"]].rename(columns={"date": "di", "tm": "m"}).assign(sym="SPY")
     pool_t = pd.concat([t[["sym", "di", "m"]] for t in targ] + [n6], ignore_index=True).drop_duplicates()
     for i in rng.choice(len(pool_t), min(200, len(pool_t)), replace=False): q = pool_t.iloc[i]; picks.append((q["sym"], int(q["di"]), int(q["m"])))
-    with Pool(6) as p: res = p.map(one, picks)
+    with Pool(3) as p: res = p.map(one, picks)
     mism = [x for x in res if x[4] > 0]
     out = {"checked": len(res), "mismatched_rows": len(mism), "first": mism[:20]}
     json.dump(out, open(os.path.join(OUT, "lw_trunc_v1.json"), "w"), indent=1); print(json.dumps(out)[:2000]); print("LW_TRUNC_END")

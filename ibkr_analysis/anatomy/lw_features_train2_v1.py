@@ -103,7 +103,7 @@ def build(sym, r=None, daily=None, vix=None, with_seq=False):
     nr = dly[np.isfinite(dly["drng"])].copy(); nr["datr"] = nr["drng"].rolling(20, min_periods=20).mean(); nr["vm20"] = nr["v"].rolling(20, min_periods=20).mean()
     for kk in (8, 20, 60, 120, 250): dly[f"dema{kk}"] = ema_seeded(dly["c"].to_numpy(float), kk)
     dpos = {d: i for i, d in enumerate(dly["di"].to_numpy())}
-    prev_i = np.array([dpos[d] - 1 for d in R["di"]])                                     # previous trading day in the daily table (kept or not)
+    prev_i = np.searchsorted(dly["di"].to_numpy(), R["di"].to_numpy()) - 1        # previous trading day in the daily table (kept or not; works on a cut table)
     last1m = {d: C1[i][np.isfinite(C1[i])][-1] for i, d in enumerate(days)}
     pk = np.full(len(R), np.nan)
     for idx, d in enumerate(R["di"].to_numpy()):

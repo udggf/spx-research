@@ -9,3 +9,8 @@
 - **Pass, all of:** skipped trades average below zero; skipped below kept, one-sided p < 0.05 (5-session blocks within year, 20,000 draws, seed 20261205); value per opportunity (kept dollars / all trades) above unfiltered and above skipping the 20% with the lowest volatility ratio `u`.
 - Shown: the same on the 405 trades with real bid and ask.
 - One run. Code: `ce_run_train2_v1.py`.
+
+## RESULT (5 Dec 2026, one run): FAIL, near miss
+- 896 priced trades. The 20% with the dearest options averaged -$2.89 a contract, the rest +$4.65. One-sided p 0.088 (needed 0.05). Value per opportunity +$3.72 against +$3.14 unfiltered and +$2.96 when skipping calm days instead.
+- On the 405 trades with real bid and ask: skipped -$9.07, kept +$0.59 (p 0.06), so even the kept trades barely break even.
+- Seen data, so at most a lead: about 60 cents more a trade. Not pursued further on its own.

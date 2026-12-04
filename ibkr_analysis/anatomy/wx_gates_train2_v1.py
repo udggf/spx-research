@@ -17,7 +17,7 @@ def arm(a):
 
 
 A = {a: arm(a) for a in ("J", "M", "R", "JP", "MP")}; sha = {a: json.load(open(os.path.join(OUT, f"oof_wx_{LAB}_{a}.json")))["sha"] for a, d in A.items() if d is not None}
-assert len({json.dumps(s, sort_keys=True) for s in sha.values()}) == 1, "arms from different code"
+assert len({json.dumps(s, sort_keys=True) for s in sha.values()}) == 1, "arms from different code or data"
 for a, d in A.items():
     if d is not None: assert d["y"].equals(A["J"]["y"]), "labels differ"
 
@@ -32,11 +32,18 @@ def r2(d):
     z = d[np.isfinite(d["y"]) & np.isfinite(d["score"]) & d.index.get_level_values("sym").isin(TRAIN)]; return 1 - float(((z["y"] - z["score"]) ** 2).sum() / ((z["y"] - z["y"].mean()) ** 2).sum())
 
 
-o = {"label": LAB, "J_vs_M": C("J", "M"), "J_vs_R": C("J", "R"), "M_vs_R": C("M", "R"), "JP_vs_MP": C("JP", "MP"), "r2_J": r2(A["J"]), "r2_M": r2(A["M"])}; q = o["J_vs_M"]; num = lambda v: v is not None and np.isfinite(v)  # noqa: E731
+o = {"label": LAB, "sha": sha["J"], "J_vs_M": C("J", "M"), "J_vs_R": C("J", "R"), "M_vs_R": C("M", "R"), "JP_vs_MP": C("JP", "MP"), "r2_J": r2(A["J"]), "r2_M": r2(A["M"])}; q = o["J_vs_M"]; num = lambda v: v is not None and np.isfinite(v)  # noqa: E731
 core = q["C"] >= 0.0009 and q["p"] < 0.005 and all(num(q[k]) and q[k] > 0 for k in ("E1", "E2", "R7")) and q["n7"] > 0; o["core"] = bool(core)
-o["power_ok"] = bool(core); o["silent_ok"] = bool(q["p"] > 0.05 and (LAB != "planted_b0" or q["C"] <= 0.00045)); o["noise_sd_ok"] = bool(q["sd"] <= 0.00036)
+o["power_ok"] = bool(core); learned = LAB not in ("planted", "planted_v", "planted_v3") or (o["M_vs_R"] is not None and o["M_vs_R"]["C"] >= 0.0009 and o["M_vs_R"]["p"] < 0.005)   # a silent control counts only if the models learned its plant
+o["silent_ok"] = bool(q["p"] > 0.05 and (LAB != "planted_b0" or q["C"] <= 0.00045) and learned); o["noise_sd_ok"] = bool(q["sd"] <= 0.00036)
 if LAB == "real_avg":
     jr, mr, pl = o["J_vs_R"], o["M_vs_R"], o["JP_vs_MP"]; assert jr and mr and pl
-    o["unusable"] = bool(mr["C"] < 0 and mr["p_low"] < 0.05); held = max(o["r2_J"], o["r2_M"]) > 0.005
+    need = {"noise": ("silent_ok", "noise_sd_ok"), "planted": ("silent_ok",), "planted_v3": ("silent_ok",), "planted_b0": ("silent_ok",), "planted_x": ("power_ok",)}
+    ctl = {l: json.load(open(os.path.join(OUT, f"wxgates_{l}.json"))) for l in need}; assert all(c["sha"] == o["sha"] for c in ctl.values()), "controls and real from different code or data"
+    o["controls_ok"] = all(ctl[l][k] for l in need for k in need[l])
+    lw = pd.read_parquet(os.path.join(OUT, "oof_real_folds_B1.parquet")).set_index(["sym", "di", "m"])["score"]; assert float((A["R"]["score"] - lw).abs().max()) < 1e-6, "R does not reproduce LW's B1 run"   # end-to-end check
+    xd = cv(spy, A["J"], A["M"]); xd["c"] = xd["c"] - cv(spy, A["JP"], A["MP"])["c"].reindex(xd.index); xd = xd[np.isfinite(xd["c"])]; o["J_vs_M_minus_placebo"] = {"C": float(xd["c"].mean()), "p": boot(xd)[0]}
+    o["lw_real_C_B2_vs_B1"] = json.load(open(os.path.join(OUT, "gates_real.json")))["tests"]["W-tree"]["C"]
+    o["unusable"] = bool(not o["controls_ok"] or (mr["C"] < 0 and mr["p_low"] < 0.05)); held = max(o["r2_J"], o["r2_M"]) > 0.005
     ok = core and jr["C"] > 0 and jr["p"] < 0.05 and pl["p"] > 0.05 and not o["unusable"]; o["pass"] = "HELD" if ok and held else bool(ok)
 json.dump(o, open(os.path.join(OUT, f"wxgates_{LAB}.json"), "w"), indent=1); print(json.dumps(o)); print("WX_GATES_END")

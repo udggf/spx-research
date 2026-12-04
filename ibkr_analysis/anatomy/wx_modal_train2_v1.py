@@ -43,10 +43,21 @@ def fit(lab: str, arm: str, fold: int):
     return dict(lab=lab, arm=arm, fold=fold, trees=nt, mixed_branches=int(mixed), secs=round(time.time() - t0), te=te.astype(np.int32).tobytes(), score=pe.astype(np.float32).tobytes())
 
 
+@app.function(image=img, volumes={"/pk": vol}, cpu=2.0, timeout=900)
+def hashes():
+    import hashlib
+    vol.reload(); return {f: hashlib.sha256(open(os.path.join("/pk", f), "rb").read()).hexdigest() for f in sorted(os.listdir("/pk")) if f != "manifest.json"}
+
+
 @app.local_entrypoint()
 def main(jobs: str, folds: str = "1 2 3 4 5 6"):
     H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "wxres"); os.makedirs(R, exist_ok=True); J = [tuple(j.split(":")) for j in jobs.split()]; F = [int(f) for f in folds.split()]; T0 = time.time(); sec = 0
     if any(l.startswith("real") for l, _ in J): assert os.path.exists(os.path.join(H, "lw_out", "WX_RUN_ALLOWED"))
+    man = json.load(open(os.path.join(H, "wxpack", "manifest.json")))["files"]; vh = hashes.remote(); bad = [f for f, h in man.items() if vh.get(f) != h]; assert not bad, ("files on Modal differ from the local pack", bad)
+    for l, a in J:
+        for f in F:
+            for e in (".te", ".sc", ".json"):
+                q = os.path.join(R, f"{l}__{a}__{f}{e}"); os.path.exists(q) and os.remove(q)   # never reuse an older result
     for r in fit.starmap([(l, a, f) for l, a in J for f in F], order_outputs=False):
         b = os.path.join(R, f"{r['lab']}__{r['arm']}__{r['fold']}"); open(b + ".te", "wb").write(r["te"]); open(b + ".sc", "wb").write(r["score"]); sec += r["secs"]
         json.dump({k: r[k] for k in ("fold", "trees", "mixed_branches", "secs")}, open(b + ".json", "w")); print(r["lab"], r["arm"], "fold", r["fold"], r["trees"], "mixed", r["mixed_branches"], r["secs"], "s", flush=True)

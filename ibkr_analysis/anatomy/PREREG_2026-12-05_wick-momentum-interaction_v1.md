@@ -37,3 +37,10 @@ Given the same inputs, does a model that may combine wicks with momentum predict
 - **What a fail covers:** only what the 66 wick columns add beyond the other inputs, which already show much of a large wick.
 - **Code checks:** the momentum list and both constraint groups are checked against the fitted trees; NaN never passes; both arms must come from the same code and data (hashes stored).
 - **Where it runs:** Modal machines, same data, parameters and seeds (owner's approval of 4 Dec, at most $22 in total). The first check is that a run on Modal reproduces an arm already trained on train2.
+
+## Amendment 2 (5 Dec 2026, about 01:15 AEST; after Fable's re-audit `fable_out/FABLE_2026-12-05_wick-momentum-reaudit.md`). The real interaction result has not been read
+- **Known at this time:** the first learned-wick test failed on real outcomes (about zero for every model, with or without candles). No bar changed because of it.
+- **Wiring:** the real verdict now requires every control to be good, checks fingerprints of the data and code behind each arm, requires the R arm to reproduce the first test's B1 run exactly, and reports C(J, M) minus the same from day-shuffled wicks. A control that misbehaves makes the result unusable.
+- **Controls, first results (scrambled outcomes):** noise C(J, M) -0.000022 (p 0.99, bootstrap SD 0.00001), `planted` -0.00008 (p 0.83) while the models had learned it (C(M, R) 0.0022), `planted_b0` -0.00004 (p 0.80): silent. **planted_x (wick with RSI): +0.0010, p 0.00005, positive in both eras and on the stocks: found, so power is there.**
+- **`planted_v` (wick with volatility) was uninformative:** silent (p 0.39), but the models had learned that plant only weakly (C(M, R) 0.00037, below the registered 0.0009). Its planted size is doubled to 0.30u (`planted_v3`), same pass rule. This makes the control harder, not easier.
+- **What "momentum" means here:** the 198 other inputs split into 118 directional ones (the momentum list: trend, stretch, bodies, levels) and 80 that do not change when the chart is turned upside down (volatility, ranges, volume, time, calendar).

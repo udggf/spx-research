@@ -29,7 +29,8 @@ if MODE == "dry":
     pm = LC.push_moments("SPY"); rep["spy_push_moments"] = int(len(pm)); assert len(pm) == 27070, len(pm)
     j = pm.merge(FS[["di", "m"]].assign(has=1), on=["di", "m"], how="left"); rep["push_with_feature_row"] = int(j["has"].fillna(0).sum())
     g6 = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); net = g6["result_c"] - 9.0
-    on_grid = g6["tm"].isin(LF.DEC); scored = (g6["tm"] >= 590)
+    key6 = pd.MultiIndex.from_arrays([g6["date"], (np.minimum(g6["tm"], 925) // 5) * 5]); have = key6.isin(pd.MultiIndex.from_arrays([FS["di"], FS["m"]]))
+    on_grid = g6["tm"].isin(LF.DEC).to_numpy() & have; scored = (g6["tm"] >= 590).to_numpy() & have
     rep["n6"] = {"n": int(len(g6)), "share_scored": round(float(scored.mean()), 4), "share_on_grid": round(float(on_grid.mean()), 4),
                  "sd_result_c": round(float(net.std()), 2), "detectable_gap_c": round(float(2.5 * net.std() * np.sqrt(1 / 136 + 1 / 771)), 2)}
     x = pm.merge(FS[["di", "m", "b2_m5_0_uw", "b2_m5_0_lw"]], on=["di", "m"]); ag = np.where(x["s"] > 0, x["b2_m5_0_uw"], x["b2_m5_0_lw"]); ot = np.where(x["s"] > 0, x["b2_m5_0_lw"], x["b2_m5_0_uw"])
@@ -45,10 +46,13 @@ def one(args):
     r = LC.data(sym); cut = r[(r["di"] < d) | ((r["di"] == d) & (r["m"] <= mm))].copy()
     dly = pd.read_parquet(os.path.join(OUT, f"daily_{sym}.parquet")); dly = dly[dly["di"] < d]
     vix = LF.VIX[LF.VIX["di"] < d]                                                               # FOMC: a calendar published in advance, not cut
-    G = LF.build(sym, r=cut, daily=dly, vix=vix); g = G[(G["di"] == d) & (G["m"] == mm)]
+    G, SQ = LF.build(sym, r=cut, daily=dly, vix=vix, with_seq=True); gi = np.where((G["di"].to_numpy() == d) & (G["m"].to_numpy() == mm))[0][0]; g = G.iloc[[gi]]
     F = pd.read_parquet(os.path.join(OUT, f"feat_{sym}.parquet"), filters=[("di", "==", d), ("m", "==", mm)])
     cols = COLS["B0"] + COLS["B1"] + COLS["B2"]; a = g[cols].to_numpy(float)[0]; b = F[cols].to_numpy(float)[0]
     bad = [c for c, x, y in zip(cols, a, b) if not ((np.isnan(x) and np.isnan(y)) or (abs(x - y) <= 1e-5 * max(1.0, abs(y))))]
+    FI = pd.read_parquet(os.path.join(OUT, f"feat_{sym}.parquet"), columns=["di", "m"]); fi = np.where((FI["di"].to_numpy() == d) & (FI["m"].to_numpy() == mm))[0][0]
+    s_full = np.load(os.path.join(OUT, f"seq_{sym}.npy"), mmap_mode="r")[fi].astype(np.float32); s_cut = SQ[gi].astype(np.float32)
+    if not np.allclose(s_full, s_cut, atol=1e-3): bad.append("SEQUENCE")
     return [sym, int(d), int(mm), bad[:10], len(bad)]
 
 

@@ -11,7 +11,9 @@ import numpy as np, pandas as pd
 import lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
-OUT = os.path.join(HERE, "lw_out"); SEED = 20261204
+CO = "--co" in sys.argv
+if CO: sys.argv.remove("--co")
+OUT = os.path.join(HERE, "lw_out"); FD = os.path.join(HERE, "lw_out_co") if CO else OUT; TAG = "_co" if CO else ""; SEED = 20261204
 MODE, SCHEME = sys.argv[1], sys.argv[2]; RUNGS = sys.argv[3:] or ["B0", "B1", "B2"]
 assert MODE in ("noise", "planted", "planted_shuf", "real") and SCHEME in ("folds", "wf")
 if MODE == "real": assert os.path.exists(os.path.join(OUT, "REAL_RUN_ALLOWED")), "real run needs the audit + rehearsals + prereg update first"
@@ -26,7 +28,7 @@ T0 = time.time(); log = lambda *a: print("[%6.0fs]" % (time.time() - T0), *a, fl
 # ---------------- data ----------------
 D = []
 for s in TRAIN + SCORE_ONLY:
-    F = pd.read_parquet(os.path.join(OUT, f"feat_{s}.parquet")); D.append(F)
+    F = pd.read_parquet(os.path.join(FD, f"feat_{s}.parquet")); D.append(F)
 D = pd.concat(D, ignore_index=True); D["fold"] = 0
 for k, a, b in FOLDS: D.loc[(D["di"] >= a) & (D["di"] <= b), "fold"] = k
 DAYS = np.sort(D["di"].unique()); DPOS = {d: i for i, d in enumerate(DAYS)}; D["dpos"] = D["di"].map(DPOS)
@@ -56,7 +58,9 @@ if MODE == "planted_shuf":                                                      
         for e in (1, 2):
             ix = np.where((D["sym"].to_numpy() == s) & (D["era"].to_numpy() == e))[0]
             if not len(ix): continue
-            ds = np.array(sorted(D["di"].iloc[ix].unique())); sh = ds.copy(); rng2.shuffle(sh); mp = dict(zip(ds, sh))
+            ds = np.array(sorted(D["di"].iloc[ix].unique())); sh = ds.copy(); rng2.shuffle(sh)
+            while np.any(sh == ds): rng2.shuffle(sh)
+            mp = dict(zip(ds, sh))
             sub = D.iloc[ix][["di", "m"] + b2].set_index(["di", "m"])
             D.loc[D.index[ix], b2] = sub.reindex(pd.MultiIndex.from_arrays([D["di"].iloc[ix].map(mp), D["m"].iloc[ix]])).to_numpy()
 D["y"] = Y.astype(np.float32); log("labels", int(np.isfinite(Y).sum()))
@@ -97,6 +101,6 @@ for rung in RUNGS:
             tr = np.where((D["fold"].to_numpy() < k) & (D["fold"].to_numpy() > 0) & (D["dpos"].to_numpy() < lo - 20))[0]
             pe, nt = fit_predict(tr, te, cols); scores[te] = pe; fold_col[te] = k; info.append({"fold": k, "trees": nt}); log(rung, "wf", k, "trees", nt)
     o = D[["sym", "di", "m", "era"]].copy(); o["fold"] = fold_col; o["score"] = scores.astype(np.float32); o["y"] = D["y"]
-    o.to_parquet(os.path.join(OUT, f"oof_{MODE}_{SCHEME}_{rung}.parquet"), index=False)
-    json.dump(info, open(os.path.join(OUT, f"oof_{MODE}_{SCHEME}_{rung}.json"), "w")); log("saved", rung)
+    o.to_parquet(os.path.join(OUT, f"oof_{MODE}{TAG}_{SCHEME}_{rung}.parquet"), index=False)
+    json.dump(info, open(os.path.join(OUT, f"oof_{MODE}{TAG}_{SCHEME}_{rung}.json"), "w")); log("saved", rung)
 log("LW_TRAIN_END")

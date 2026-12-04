@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 # LW rehearsal chain 1 (no real outcome is read): sequences, truncation test, N2 epoch timing, noise rehearsal (trees, folds + walk-forward), noise gates
 cd ~/mm/ag_work || exit 1; PY="nice -n 10 $HOME/mm/venv/bin/python -W ignore"; L=lw_out/chain1.log
 echo "== start $(date -u)" > $L

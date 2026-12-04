@@ -19,13 +19,14 @@ for sym in SYMS:
     r = pd.concat([pd.read_parquet(f, columns=["time_key", "open", "high", "low", "close", "volume"]) for f in fs], ignore_index=True)
     ts = pd.to_datetime(r["time_key"]); r["di"] = (ts.dt.year * 10000 + ts.dt.month * 100 + ts.dt.day).astype(np.int64); r["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(int)
     r = r[(r["m"] >= 571) & (r["m"] <= 960) & (r["di"] <= 20251119)].drop_duplicates(["di", "m"]).sort_values(["di", "m"])
-    d = r.groupby("di").agg(o=("open", "first"), h=("high", "max"), l=("low", "min"), c=("close", "last"), v=("volume", "sum"), n=("m", "size")).reset_index()
+    r["oc_hi"] = r[["open", "close"]].max(axis=1); r["oc_lo"] = r[["open", "close"]].min(axis=1)
+    d = r.groupby("di").agg(o=("open", "first"), h=("high", "max"), l=("low", "min"), c=("close", "last"), v=("volume", "sum"), n=("m", "size"), h_co=("oc_hi", "max"), l_co=("oc_lo", "min")).reset_index()
     res = ~H.keep(d["di"].to_numpy()) & (d["di"] <= 20251119); d["reserved"] = res
-    d.loc[res, ["o", "h", "l", "v"]] = np.nan; del r                                       # reserved days: close only, from here on
+    d.loc[res, ["o", "h", "l", "v", "h_co", "l_co"]] = np.nan; del r                                       # reserved days: close only, from here on
     nxt = np.where(d["reserved"].shift(-1).fillna(False), d["c"].shift(-1), d["o"].shift(-1)); ratio = pd.Series(nxt / d["c"].to_numpy(), index=d.index)
     fixes = []
     for i in d.index[((ratio < 0.65) | (ratio > 1.5)).fillna(False)]:
-        q = float(ratio[i]); f = (1.0 / round(1.0 / q)) if q < 1 else float(round(q)); cols = ["o", "h", "l", "c"]
+        q = float(ratio[i]); f = (1.0 / round(1.0 / q)) if q < 1 else float(round(q)); cols = ["o", "h", "l", "c", "h_co", "l_co"]
         d.loc[:i, cols] *= f; d.loc[:i, "v"] /= f; fixes.append([int(d.loc[i, "di"]), round(q, 4), f])
     nxt = np.where(d["reserved"].shift(-1).fillna(False), d["c"].shift(-1), d["o"].shift(-1)); ratio = pd.Series(nxt / d["c"].to_numpy())
     assert not ((ratio < 0.65) | (ratio > 1.5)).fillna(False).any(), sym + ": split jump left in the daily series"

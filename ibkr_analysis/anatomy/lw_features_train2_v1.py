@@ -47,10 +47,13 @@ def add(F, name, val, partner=None, sign=1):
     F[name] = v.astype(np.float32); MIR[name] = (partner or name, sign)
 
 
-def build(sym, r=None, daily=None, vix=None, with_seq=False):
+def build(sym, r=None, daily=None, vix=None, with_seq=False, closes_only=False):
     """features for one symbol; r / daily / vix may be passed already cut (truncation test)"""
     if r is None: r = W.load(sym)[0]
     if daily is None: daily = pd.read_parquet(os.path.join(OUT, f"daily_{sym}.parquet"))
+    if closes_only:                                                                    # audit F3: rebuilt highs and lows
+        r = r.copy(); r["high"] = r[["open", "close"]].max(axis=1); r["low"] = r[["open", "close"]].min(axis=1)
+        daily = daily.copy(); daily["h"] = daily["h_co"]; daily["l"] = daily["l_co"]
     if vix is None: vix = VIX
     days = np.sort(r["di"].unique()); nd = len(days); drow = {d: i for i, d in enumerate(days)}
     era_d = np.where(days <= 20201222, 1, 2)
@@ -99,11 +102,11 @@ def build(sym, r=None, daily=None, vix=None, with_seq=False):
     A5 = g5("atr"); A15 = gtf(b15, ns15, 15, "atr"); A60 = gtf(b60, ns60, 60, "atr"); A1 = atr1[di_i, j]
     # daily table (continuous adjusted); k = daily close / 1m close on the previous kept day (constant within era)
     dly = daily.sort_values("di").reset_index(drop=True); dly["drng"] = dly["h"] - dly["l"]
-    dly["datr"] = dly["drng"].rolling(20, min_periods=20).mean()                         # NaN for reserved rows skipped by min_periods? -> computed below on non-reserved
-    nr = dly[np.isfinite(dly["drng"])].copy(); nr["datr"] = nr["drng"].rolling(20, min_periods=20).mean(); nr["vm20"] = nr["v"].rolling(20, min_periods=20).mean()
+    nr = dly[np.isfinite(dly["drng"])].copy(); assert not nr["reserved"].fillna(False).astype(bool).any(); nr["datr"] = nr["drng"].rolling(20, min_periods=20).mean(); nr["vm20"] = nr["v"].rolling(20, min_periods=20).mean()
     for kk in (8, 20, 60, 120, 250): dly[f"dema{kk}"] = ema_seeded(dly["c"].to_numpy(float), kk)
     dpos = {d: i for i, d in enumerate(dly["di"].to_numpy())}
     prev_i = np.searchsorted(dly["di"].to_numpy(), R["di"].to_numpy()) - 1        # previous trading day in the daily table (kept or not; works on a cut table)
+    assert not dly["reserved"].fillna(False).astype(bool).to_numpy()[np.maximum(prev_i, 0)].any()
     last1m = {d: C1[i][np.isfinite(C1[i])][-1] for i, d in enumerate(days)}
     pk = np.full(len(R), np.nan)
     for idx, d in enumerate(R["di"].to_numpy()):
@@ -140,8 +143,8 @@ def build(sym, r=None, daily=None, vix=None, with_seq=False):
     bw = (b5["sd"] / b5["c"]).to_numpy(); bwm = pd.Series(bw).groupby(b5["era"].to_numpy()).transform(lambda x: x.rolling(100, min_periods=100).median()).to_numpy()
     b5["bwr"] = bw / bwm; add(F, "b0_bwr", g5("bwr"))
     add(F, "b0_vol5", g5("v") / g5("vmed")); add(F, "b0_volday", cumv[di_i, j] / cumv_med[di_i, j])
-    v60 = np.full(len(m), np.nan); cvv = np.nancumsum(np.nan_to_num(V1), axis=1); jb = j - 60; v60 = np.where(jb >= 0, cvv[di_i, j] - cvv[di_i, np.maximum(jb, 0)], np.nan)
-    cmed = clock_med(cvv); v60m = np.where(jb >= 0, cmed[di_i, j] - cmed[di_i, np.maximum(jb, 0)], np.nan); add(F, "b0_vol60", v60 / v60m)
+    cvv = np.nancumsum(np.nan_to_num(V1), axis=1); V60 = np.full_like(V1, np.nan); V60[:, 59] = cvv[:, 59]; V60[:, 60:] = cvv[:, 60:] - cvv[:, :-60]   # audit F5
+    add(F, "b0_vol60", V60[di_i, j] / clock_med(V60)[di_i, j])
     add(F, "b0_clock", (m - 570) / 390.0); add(F, "b0_fomc", np.isin(R["di"], list(FOMC)) & (m >= 835) & (m <= 930)); add(F, "b0_slot10", (m >= 600) & (m <= 630))
     vx = vix[vix["di"] <= 20251031].reset_index(drop=True); vpos = np.searchsorted(vx["di"].to_numpy(), R["di"].to_numpy()) - 1
     vc = np.where(vpos >= 0, vx["close"].to_numpy()[np.maximum(vpos, 0)], np.nan); vc5 = np.where(vpos >= 5, vx["close"].to_numpy()[np.maximum(vpos - 5, 0)], np.nan)
@@ -184,7 +187,7 @@ def build(sym, r=None, daily=None, vix=None, with_seq=False):
         A_ = A15 if nm == "m15" else A60
         for q in range(nlag):
             bar_feats(f"{nm}_{q}", gtf(b, ns, k, "o", q), gtf(b, ns, k, "h", q), gtf(b, ns, k, "l", q), gtf(b, ns, k, "c", q), gtf(b, ns, k, "c", q + 1),
-                      gtf(b, ns, k, "v", q), gtf(b, ns, k, "vmed", q), A_, np.zeros(len(m), bool))
+                      gtf(b, ns, k, "v", q), gtf(b, ns, k, "vmed", q), A_, gtf(b, ns, k, "slot", q) == 0)
     for q in range(3):                                                                       # daily, previous non-reserved days
         ix = nrb - q; ok = ix >= 0; ix0 = np.maximum(ix, 0); ixp = np.maximum(ix - 1, 0)
         gn = lambda col, I=ix0: np.where(ok, nr[col].to_numpy()[I] / (dk if col in ("o", "h", "l", "c") else 1), np.nan)  # noqa: E731
@@ -273,21 +276,24 @@ def mirror_check(F, cols):
     sym_ok = all(MIR[MIR[c][0]][0] == c and MIR[MIR[c][0]][1] == MIR[c][1] for c in cols); return bool(ok and sym_ok)
 
 
+CO = "--co" in sys.argv
+if CO: sys.argv.remove("--co")
+OUTW = os.path.join(HERE, "lw_out_co") if CO else OUT; os.makedirs(OUTW, exist_ok=True)
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--seq":
     for sym in (sys.argv[2:] or SYMS):
-        F, S = build(sym, with_seq=True); G = pd.read_parquet(os.path.join(OUT, f"feat_{sym}.parquet"), columns=["di", "m"])
+        F, S = build(sym, with_seq=True, closes_only=CO); G = pd.read_parquet(os.path.join(OUTW, f"feat_{sym}.parquet"), columns=["di", "m"])
         assert (G["di"].to_numpy() == F["di"].to_numpy()).all() and (G["m"].to_numpy() == F["m"].to_numpy()).all()
-        np.save(os.path.join(OUT, f"seq_{sym}.npy"), S); print(sym, S.shape, flush=True)
+        np.save(os.path.join(OUTW, f"seq_{sym}.npy"), S); print(sym, S.shape, flush=True)
     print("LW_SEQ_END"); sys.exit(0)
 if __name__ == "__main__":
     syms = sys.argv[1:] or SYMS; rep = {}
     for sym in syms:
-        F = build(sym); F.to_parquet(os.path.join(OUT, f"feat_{sym}.parquet"), index=False)
+        F = build(sym, closes_only=CO); F.to_parquet(os.path.join(OUTW, f"feat_{sym}.parquet"), index=False)
         cols = [c for c in F.columns if c[:3] in ("b0_", "b1_", "b2_")]
         rep[sym] = {"rows": int(len(F)), "cols": len(cols), "nan_share_top": F[cols].isna().mean().sort_values(ascending=False).head(8).round(3).to_dict()}
         print(sym, rep[sym]["rows"], rep[sym]["cols"], flush=True)
     cols = [c for c in F.columns if c[:3] in ("b0_", "b1_", "b2_")]
-    json.dump({c: list(MIR[c]) for c in cols}, open(os.path.join(OUT, "lw_mirror_map.json"), "w"), indent=0)
-    json.dump({"B0": [c for c in cols if c.startswith("b0_")], "B1": [c for c in cols if c.startswith("b1_")], "B2": [c for c in cols if c.startswith("b2_")]}, open(os.path.join(OUT, "lw_columns.json"), "w"), indent=0)
-    rep["mirror_check"] = mirror_check(F, cols); json.dump(rep, open(os.path.join(OUT, "feat_report.json"), "w"), indent=1, default=str)
+    json.dump({c: list(MIR[c]) for c in cols}, open(os.path.join(OUTW, "lw_mirror_map.json"), "w"), indent=0)
+    json.dump({"B0": [c for c in cols if c.startswith("b0_")], "B1": [c for c in cols if c.startswith("b1_")], "B2": [c for c in cols if c.startswith("b2_")]}, open(os.path.join(OUTW, "lw_columns.json"), "w"), indent=0)
+    rep["mirror_check"] = mirror_check(F, cols); json.dump(rep, open(os.path.join(OUTW, "feat_report.json"), "w"), indent=1, default=str)
     print("MIRROR_CHECK", rep["mirror_check"]); print("LW_FEAT_END")

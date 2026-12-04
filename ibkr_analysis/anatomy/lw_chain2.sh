@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 # LW rehearsal chain 2 (no real outcome is read): planted-effect rehearsal (trees B0 / B1 / B2, shuffled B2; nets 1 seed), gates
 cd ~/mm/ag_work || exit 1; PY="nice -n 10 $HOME/mm/venv/bin/python -W ignore"; L=lw_out/chain2.log
 while pgrep -f lw_chain1.sh > /dev/null; do sleep 60; done

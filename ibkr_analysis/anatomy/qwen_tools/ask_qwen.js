@@ -18,7 +18,7 @@ const out = path.join(__dirname, '..', 'qwen_out'); fs.mkdirSync(out, { recursiv
       const c = j.choices && j.choices[0]; if (c) { if (c.delta && c.delta.content) txt += c.delta.content; if (c.delta && c.delta.reasoning_content) rsn += c.delta.reasoning_content; if (c.finish_reason) fin = c.finish_reason; }
     }
   }
-  fs.writeFileSync(path.join(out, name + '.md'), txt); if (!txt && rsn) fs.writeFileSync(path.join(out, name + '.reasoning.md'), rsn);   // no answer: keep the thinking for diagnosis const lf = path.join(out, 'ledger.csv'); if (!fs.existsSync(lf)) fs.writeFileSync(lf, 'utc,name,model,input,output,seconds\n');
+  fs.writeFileSync(path.join(out, name + '.md'), txt); if (!txt && rsn) fs.writeFileSync(path.join(out, name + '.reasoning.md'), rsn); /* no answer: keep the thinking */ const lf = path.join(out, 'ledger.csv'); if (!fs.existsSync(lf)) fs.writeFileSync(lf, 'utc,name,model,input,output,seconds\n');
   fs.appendFileSync(lf, [new Date().toISOString(), name, mdl, u.prompt_tokens, u.completion_tokens, Math.round((Date.now() - t0) / 1000)].join(',') + '\n');
   console.log('QWEN_END', mdl, fin, 'tokens in', u.prompt_tokens, 'out', u.completion_tokens, '|', txt.length, 'characters ->', path.join('qwen_out', name + '.md'));
 })().catch(e => { console.log('error', e.message, e.cause && e.cause.code); process.exit(1); });

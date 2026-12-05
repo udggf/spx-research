@@ -37,3 +37,9 @@ Random entry at the same minutes; one fixed exit against the chosen plan; random
   - Short leg alone at 250 trades a year needs q about 0.12: about **+8% a trade on 60-minute holds** (spread of one trade 0.67) or **+15% held to the close** (spread 1.29). At 500 trades, +6% and +11%. Today's tree reached +1.2% before costs.
   - Daily leg at 40 trades a year needs q about 0.3 to carry 3.6 alone; realistic share 0.5 to 1.
 - **Judged together on the reserved year:** each leg frozen on its own, then one combined $5,000 run with the sizes fixed beforehand (at most half the account in one trade). Before counting dip-buy v2.0 there, check whether it was already read on that year in earlier replays; if so, the clean read is of the new legs, and the combined figure is shown with that note.
+
+## Step C first version (from the two step C research answers, 5 Dec 2026; before any step C code)
+- **Combining:** equal-weight percentile ranks of step A's and step B's answers plus higher-timeframe trend and rejection wicks (no fitted weights); hard gates: trend agrees with the trade, step B says the move is cheap. A 3-input regularised stacker is a registered comparison only.
+- **Trading rule:** 10:00-14:00 New York, at most 2 trades a day and one open position, score above its trailing 60-session 90th percentile, flat by 15:15. Same-day options, 0.70-delta in-the-money as the default.
+- **Paired comparisons on the same entries:** at-the-money vs in-the-money; single option vs debit spread; with vs without rejection wicks; delta-equivalent SPY shares.
+- **Required diagnostics:** top tenth of scores beats deciles 5-8 by at least +3% gross; a planted rehearsal and a shuffled one; trade-count power from our measured trade spreads.

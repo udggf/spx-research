@@ -75,3 +75,11 @@ As in the draft: fidelity to his seven cases; agreement with his real entries (r
 3. Entry at the next minute's open instead of the signal close.
 4. The "no third call after two losers" rule is logged, not enforced.
 5. Prior knowledge declared (R): the 3 Dec middle-band statistic (58-73% vs 24-31%), his record's "under 15 minutes made money", and the third-test hint (its real mean likely under 4 bp) were seen before this plan; they are owner priors, not untouched hypotheses.
+
+## Amendment 1 (6 Dec 2026 ~00:30 AEST; from the fidelity print of check 4, before any outcome was computed)
+The first fidelity print showed the code missed two stories that are written in his read, and that zones could creep. Fixed to match the written read (not to any result):
+1. "A test holds and rebounds on the next candle": a recovery (rejection) also exists when the pattern candle's low (high) sits on a supporting zone (level score >= 0.5) or is the lowest (highest) of the last 3 candles, and the next completed candle closes beyond its close; the close-in-upper-half condition applies only to the single-candle path (wick >= body or engulfing).
+2. "Pullback in an uptrend that holds above the previous low" (case 5): with the 5m trend up, a pullback (a red candle among the last 3), the last candle's low at or above the previous candle's low, and all of the last 3 lows above the last confirmed 5m swing low: a call candidate ("pullback-hold"); mirror for puts.
+3. A test joins an existing floor only within tol of the floor's anchor (its lowest low at formation), so zones cannot creep (width at most 2 x tol).
+4. The level score is measured at the pattern candle's low for a call (high for a put), where the story happened, not at the last close; the stop is then that zone's edge minus tol.
+Fidelity after the fixes (at each case's decision minute, the code's highest-scoring candidate): cases 1, 2, 3, 5, 6, 7 agree with his pick (6 of 7); case 4 differs (code: put 0.47 on 5m; his call). No further change is made to fit his cases.

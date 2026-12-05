@@ -25,7 +25,7 @@ def one(e):
 
 
 ev = list(zip(E["di"], E["m"], E["side"], E["price"])); ev = ev[: int(sys.argv[2])] if len(sys.argv) > 2 else ev; t0 = time.time(); n = err = 0
-with ThreadPoolExecutor(5) as ex:
+with ThreadPoolExecutor(14) as ex:
     for k, fu in enumerate([ex.submit(one, e) for e in ev]):
         try: n += fu.result()
         except Exception as x:  # noqa: BLE001

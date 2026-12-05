@@ -97,14 +97,12 @@ def mirror(o, h, l, c, side): return (o, h, l, c) if side > 0 else (-o, -l, -h, 
 rng = np.random.default_rng(20261205)
 if PLANT:                                                                         # Amendment 2: plant a smooth path on o, h, l, c (+0.3 sd = 7 bp over 30 minutes after each real third-visit A entry, carried on), then rerun the whole chain
     O2, H2, L2, C2 = O.copy(), H.copy(), L.copy(), C.copy(); PLANTED = set()
-    for d in px.days:
+    for d in px.days:                                                             # Amendment 4: one planted trade a day (the first third-visit A), so plants never overlap
         k = px.row[d]
-        if True:
         cand = [(e["A"], side) for side in (1, -1) for e in detect(*mirror(O[k], H[k], L[k], C[k], side))[0] if e["kind"] == "third" and e["A"] is not None]
-        for side in ([min(cand)[1]] if cand else []):                                 # Amendment 4: one planted trade a day (the first third-visit A), so plants never overlap
-            for e in [(min(cand)[0], side)]:
-                if True:
-                    j = e[0] - 571; PLANTED.add((int(d), side, int(e[0]))); ramp = np.ones(390); ramp[j + 1:j + 31] = 1 + side * 7e-4 * np.arange(1, 31)[: len(ramp[j + 1:j + 31])] / 30; ramp[j + 31:] = 1 + side * 7e-4
+        if cand:
+            a0, side = min(cand)
+            j = a0 - 571; PLANTED.add((int(d), side, int(a0))); ramp = np.ones(390); ramp[j + 1:j + 31] = 1 + side * 7e-4 * np.arange(1, 31)[: len(ramp[j + 1:j + 31])] / 30; ramp[j + 31:] = 1 + side * 7e-4
                     for Z in (O2, H2, L2, C2): Z[k] = Z[k] * ramp
     O, H, L, C = O2, H2, L2, C2
 events = {}

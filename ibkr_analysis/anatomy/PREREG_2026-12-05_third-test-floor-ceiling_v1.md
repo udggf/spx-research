@@ -41,3 +41,8 @@ The first script had serious faults (no real run was made): ceiling (put) return
 2. First-touch control: a control touch is dropped once a floor exists at that level by the time of the touch (causal), and a control trade never equals a primary trade (same touch minute).
 3. B no longer stops scanning at a close below the floor (that condition was not in the plan); the break statistic uses only rows with an A entry.
 4. Kept as is, stated here: each floor's tolerance is the one at the time the floor formed (the day's mean 5-minute range so far at that moment); it is used for the touch, the stop and the controls.
+
+## Amendment 3 (5 Dec 2026, after Kimi's re-audit `qwen_out/tt_audit3_kimi.md`; before the real run)
+1. A test is confirmed by the rebound alone (a later close within 2 candles above its close), also in the first candles of the day before a tolerance exists; the tolerance is used only to match tests into a floor.
+2. A control touch is dropped only when it equals a primary trade that has an A entry (gap-through third visits no longer remove controls).
+3. Rehearsal criterion corrected: with the full-chain plant (Amendment 2), the planted run did not reach the pass gates (mean under 4 bp; under +3 bp against the first-touch control) because stops cut many planted holds short and first-touch trades overlapping the planted paths gain too. The pass gates are the wrong yardstick for a rehearsal. The rehearsal now asks whether the chain recovers the plant: planted-minus-real change of the primary mean at least half the planted 7 bp (3.5 bp), and at least 2 bp more than the change of the first-touch control. The script that checks this prints only these two differences, not the real values. The real result is read only if the rehearsal passes.

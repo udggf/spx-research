@@ -48,8 +48,9 @@ def detect(o, h, l, c):
         for cd in list(cands):
             cq, clow, cclose = cd
             if q - cq > 2: cands.remove(cd); continue
-            if tol is None or kc <= cclose: continue
+            if kc <= cclose: continue
             cands.remove(cd)
+            if tol is None: tests.append((clow, cq, e, cclose)); continue                 # Amendment 3: a test is confirmed by the rebound alone; tol only for matching
             mates = [u for u in tests if abs(u[0] - clow) <= tol and cq - u[1] >= 3]
             if mates:
                 prior = min(u[0] for u in mates); F = min(prior, clow)
@@ -73,7 +74,7 @@ def detect(o, h, l, c):
                 if k is None or k[0] < touch or k[0] > min(touch + 30, LAST_ENTRY): continue
                 if k[4] < F - tol: brk = k[0]; break
             out.append(dict(kind=kind, level=F, tol=tol, est_at=est, touch=touch, A=None if gap else touch, B=B, B15=B15, B20=B20, brk=brk, gap=gap))
-    thirds = {e["touch"] for e in out if e["kind"] == "third"}
+    thirds = {e["touch"] for e in out if e["kind"] == "third" and e["A"] is not None}
     out = [e for e in out if e["kind"] == "third" or (e["touch"] not in thirds and not any(abs(F - e["level"]) <= max(tf, e["tol"]) and est <= e["touch"] for F, est, tf in floors))]   # Amendment 2: a control touch is dropped once a floor exists at that level by then (causal), and never equals a primary trade
     return out, K
 

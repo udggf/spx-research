@@ -122,7 +122,7 @@ A run of the Amendment 3 engine finished before these fixes; its training and ch
 12. Reported beside the primary: the result without the seven case days; background 4h split.
 Not adopted, with reasons: Qwen B1 (each cut's own book IS the judged rule at that cut); Qwen B2 (the plan's wait rule is for different timeframes); Qwen B4 (no cross back across the band today = 0 by the plan's wording); Qwen B6 (2021 is not in the data loader; the first sessions of each era start without a seed, stated here).
 
-## Amendment 5 (6 Dec 2026 ~03:15 AEST; after the third audit round: Kimi "RUN"; Fable "RUN if the mirror shows 0 mismatches, else fix ties"; Qwen one blocking claim; before any 2022-2025 result)
+## Amendment 5 (6 Dec 2026 ~00:45 AEST; after the third audit round: Kimi "RUN"; Fable "RUN if the mirror shows 0 mismatches, else fix ties"; Qwen one blocking claim; before any 2022-2025 result)
 Round-3 chain (superseded): look-ahead 0 of 300; mirror 29 of 1,325 (fails the gate); plants pass (found 100%, 3.5 / -3.7 of 4.2 bp); c_A 0.67 at 2.41 a session; cut_B within 6% of the rate.
 1. Prices are converted to integer ticks (1/10,000 $) at load, so equal wick and body, mid-range closes and band touches are exact ties in both the real and the mirrored day (Fable: the 2-3% mirror mismatches are float ties); every threshold is relative, so nothing else changes. Reflection uses P0 = 10,000,000 ticks.
 2. Qwen's blocking claim (arm B predictions built without `u_rel` in the book path) was checked and is not the case: every book, calibration and judged path takes its rows from `load_cands()`, which adds `u_rel`; a defensive `add_urel` is added in `book_job` anyway.
@@ -130,7 +130,7 @@ Round-3 chain (superseded): look-ahead 0 of 300; mirror 29 of 1,325 (fails the g
 4. The whole chain is rerun in order from an empty `fr_out/` after this edit (Fable: stale-file risk); if the mirror still shows mismatches, the run stops and they are reported.
 Amendment 5 result of the gates (before the judged run): engine 059c7ca342e2c470; look-ahead 0 of 300; mirror 0 of 1,325; plants +3.54 / -3.73 of 4.23 bp, found 100% (379 sessions each); c_A 0.67 at 2.4 a session; cut_B 0.089 at 2.57 (target 2.40). Round-4 audits: Qwen RUN (withdrew its round-3 claim), Kimi RUN, Fable's round-3 condition (mirror 0) met. AUDIT_OK written with that hash; one judged run, hold 15.
 
-## Result of the one judged run (6 Dec 2026 ~04:40 AEST; engine 059c7ca342e2c470, hold 15, 2022-01-10 to 2025-11-19, 970 sessions): FAIL, both arms
+## Result of the one judged run (6 Dec 2026 ~01:15 AEST; engine 059c7ca342e2c470, hold 15, 2022-01-10 to 2025-11-19, 970 sessions): FAIL, both arms
 - Arm A (his weights, clarity >= 0.67): 1,722 trades on 773 days (1.8 a session); mean SPY move -0.05 bp a trade, day-clustered 2.5% bound -0.78; win 42%; by year 2022 -0.93, 2023 -0.35, 2024 -0.43, 2025 +1.66 (1 of 4 positive). Random minutes on the same days and sides: +0.69 bp; paired bound vs random -1.30. Fails mean, bound, years and random control.
 - Arm B (learned weights, cut set by rate): 1,501 trades on only 223 days (clusters of up to 27 a day); mean +0.11 bp, bound -0.18; 3 of 4 years positive; vs random paired bound -0.32. Fails the bound and the random control.
 - Arm A cut-off grid (shown only): 0.3 -0.02 bp (96k trades), 0.4 -0.04, 0.5 -0.10, 0.6 -0.16, 0.7 -0.63: the clearer the read, the worse the move.

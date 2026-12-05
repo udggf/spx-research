@@ -14,3 +14,11 @@ Kept = trades not vetoed. **The veto helps if** kept trades beat all trades (kep
 
 ## Checks
 Look-ahead: veto recomputed with every SPY price after `ent_m` spoiled, all trades, must match. Qwen and Kimi read the code before the result is opened.
+
+## Amendment 1 (5 Dec 2026, after the Qwen and Kimi audits `qwen_out/wv_audit_qwen.md`, `qwen_out/wv_audit_kimi.md`; before any result was read)
+A first run of the unaudited script wrote counts only (V1 347 vetoed, V2 35); its result file was not opened and is overwritten. Changes:
+1. The 5% bound is a day-clustered bootstrap of (kept mean - all-trade mean): days are resampled once and both means recomputed (the first code froze the all-trade mean).
+2. The year rule counts the years that have vetoed trades: vetoed below kept in at least 3 (no extra "all four years" condition).
+3. Every window must be complete (15 one-minute bars for V1; four full 5-minute candles for V2), else no veto from it.
+4. 985 trades and 852 priced trades are asserted; a missing SPY day stops the script; V1 and V2 must both merge.
+5. A positive control beside the look-ahead test: moving the entry one bar later must change some V1 vetoes.

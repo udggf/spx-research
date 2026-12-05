@@ -1,0 +1,100 @@
+Audit this research code before its result is read. Report BLOCKING bugs (wrong result, look-ahead, mismatch with the written plan) and MINOR issues, each with the line, a concrete example and a fix. Be concise.
+
+=== PLAN ===
+# PREREG: the owner's wick veto on T's past trades (5 Dec 2026, written before any run)
+
+Owner, 5 Dec 2026, on T's 4 Dec put entered on a failed new low: "yeah you see why i wanted to put wick in"; to "run the wick veto check next?": "right sure". Claude. A check of an entry filter on trades that already exist: nothing fitted or tuned.
+
+## Trades and money
+The same 852 priced trades of book T as `PREREG_2026-12-05_t-trades-reversal-exit_v1.md` (Jan 2022 - Oct 2025, same-day ATM option, T's own exit A, fair and pessimistic fills, `rx_out/rx_trades.parquet`), plus the SPY move of all 985 trades.
+
+## Veto (bars known at the option fill: SPY 1-minute bars up to and including the entry bar `ent_m`, END-labelled)
+- **V1 (primary), 1-minute failed extreme against the trade:** for a put, one of the last 3 bars (ent_m - 2 .. ent_m) made a low below the lowest low of the 15 bars before it AND closed back above that old low (a new 15-minute low that did not hold). For a call, the mirror (a new 15-minute high that closed back below the old high).
+- **V2 (shown), 5-minute:** the last complete 5-minute candle (minutes ending at a multiple of 5, at or before ent_m) made a low below the lowest low of the 3 five-minute candles before it and closed back above it (mirror for calls).
+
+## Judged (V1)
+Kept = trades not vetoed. **The veto helps if** kept trades beat all trades (kept mean minus all-trade mean above 0, day-clustered bootstrap 5% bound above 0) at BOTH fills, vetoed trades are below kept trades in at least 3 of 2022-2025 at fair fills, and at least 40 trades are vetoed. Otherwise "not shown". Also reported: veto counts by side, SPY bp of vetoed vs kept (all 985), V2 alike.
+
+## Checks
+Look-ahead: veto recomputed with every SPY price after `ent_m` spoiled, all trades, must match. Qwen and Kimi read the code before the result is opened.
+
+=== CONVENTIONS ===
+SPY 1-minute bars END-labelled: bar m covers clock m-1..m; column j = m - 571; px.HM/LM/CM are [day, j] high/low/close. T's option is bought after the close of SPY bar ent_m, so bars <= ent_m are known. rx_trades.parquet has one row per priced trade with date_int, ent_m, side, A_p, A_f (option result of T's own exit, pessimistic / fair). t_trades.parquet has all 985 trades with mv_c (SPY move, cents scaled to a 680 SPY).
+
+=== wv_veto_train2_v1.py ===
+#!/usr/bin/env python3
+"""PREREG_2026-12-05_t-trades-wick-veto_v1.md: the owner's wick veto on book T's trades. V1 = 1-minute failed new 15-minute extreme against the trade in
+the last 3 bars up to the entry bar; V2 = the same on the last complete 5-minute candle against the 3 before. SPY bars END-labelled (j = m - 571).
+Reads rx_out/t_trades.parquet (all 985) and rx_out/rx_trades.parquet (852 priced, T's own exit). Writes wv_out/wv_result.json."""
+import os, sys, json
+import numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import holdout_2021 as HO
+import lw_common as LC
+OUT = os.path.join(HERE, "wv_out"); os.makedirs(OUT, exist_ok=True)
+r = LC.data("SPY").sort_values(["di", "m"]).reset_index(drop=True); r = r[r["di"] >= 20220101]
+assert not r.duplicated(["di", "m"]).any()
+px = LC.Px(r); C, H, L = px.CM, px.HM, px.LM
+
+
+def v1(h, l, c, ej, side):
+    for b in range(max(15, ej - 2), ej + 1):
+        if side < 0:
+            old = np.nanmin(l[b - 15:b])
+            if l[b] < old and c[b] > old: return True
+        else:
+            old = np.nanmax(h[b - 15:b])
+            if h[b] > old and c[b] < old: return True
+    return False
+
+
+def v2(h, l, c, em, side):
+    e = em - (em % 5)                                                            # last 5-minute candle ends at minute e <= em (END-labelled)
+    def cnd(end):                                                                # candle = bars end-4 .. end
+        j1 = end - 571; j0 = j1 - 4
+        if j0 < 0: return None
+        return np.nanmax(h[j0:j1 + 1]), np.nanmin(l[j0:j1 + 1]), c[j1]
+    cur = cnd(e); prev = [cnd(e - 5 * q) for q in (1, 2, 3)]
+    if cur is None or any(p is None for p in prev): return False
+    if side < 0:
+        old = min(p[1] for p in prev); return bool(cur[1] < old and cur[2] > old)
+    old = max(p[0] for p in prev); return bool(cur[0] > old and cur[2] < old)
+
+
+T = pd.read_parquet(os.path.join(HERE, "rx_out", "t_trades.parquet")); T = T[HO.keep(T["date_int"].to_numpy()) & (T["date_int"] >= 20220101) & (T["date_int"] <= 20251031)].reset_index(drop=True)
+P = pd.read_parquet(os.path.join(HERE, "rx_out", "rx_trades.parquet"))
+rows, la_bad = [], 0
+for t in T.itertuples():
+    d, side, em = int(t.date_int), int(t.side), int(t.ent_m)
+    if d not in px.row: continue
+    k = px.row[d]; h, l, c = H[k], L[k], C[k]; ej = em - 571
+    a1, a2 = v1(h, l, c, ej, side), v2(h, l, c, em, side)
+    h2, l2, c2 = h.copy(), l.copy(), c.copy(); h2[ej + 1:] = np.nan; l2[ej + 1:] = np.nan; c2[ej + 1:] = np.nan
+    la_bad += int((a1, a2) != (v1(h2, l2, c2, ej, side), v2(h2, l2, c2, em, side)))
+    rows.append(dict(date_int=d, ent_m=em, side=side, V1=a1, V2=a2, spy_bp=float(t.mv_c) / 6.8))
+assert la_bad == 0, f"look-ahead failed on {la_bad}"
+A = pd.DataFrame(rows); M = P.merge(A[["date_int", "ent_m", "side", "V1", "V2"]], on=["date_int", "ent_m", "side"], how="left", validate="one_to_one")
+assert M["V1"].notna().all() and len(M) == len(P)
+
+
+def boot_lb(x, days, n=5000, q=5.0):
+    s0 = pd.DataFrame(dict(x=x, d=days)).dropna(); g = s0.groupby("d")["x"]; s, cnt = g.sum().to_numpy(), g.count().to_numpy(); b = np.random.default_rng(7)
+    idx = b.integers(0, len(s), size=(n, len(s))); return float(np.percentile(s[idx].sum(1) / cnt[idx].sum(1), q))
+
+
+res = {"trades_all": int(len(A)), "priced": int(len(M)), "lookahead_bad": la_bad}
+for v in ("V1", "V2"):
+    vt = M[v].astype(bool).to_numpy(); R = {"vetoed": int(vt.sum()), "vetoed_puts": int((vt & (M["side"] < 0)).sum()), "vetoed_calls": int((vt & (M["side"] > 0)).sum())}
+    for f in ("p", "f"):
+        x = M[f"A_{f}"].to_numpy(); allm = float(x.mean())
+        dif = np.where(vt, np.nan, x) - allm                                     # kept trade's result minus the all-trade mean (paired on the kept rows)
+        R[f"fill_{f}"] = {"all": allm, "kept": float(x[~vt].mean()), "vetoed": float(x[vt].mean()) if vt.any() else None,
+                          "kept_minus_all_lb5": boot_lb(np.where(vt, np.nan, x), M["date_int"].to_numpy()) - allm,
+                          "by_year": {int(y): {"kept": float(g.loc[~g[v].astype(bool), f"A_{f}"].mean()), "vetoed": float(g.loc[g[v].astype(bool), f"A_{f}"].mean()) if g[v].any() else None, "n_vetoed": int(g[v].sum())} for y, g in M.assign(year=M["date_int"] // 10000).groupby("year")}}
+    va = A[v].astype(bool).to_numpy(); R["spy_bp_all985"] = {"kept": float(A.loc[~va, "spy_bp"].mean()), "vetoed": float(A.loc[va, "spy_bp"].mean()) if va.any() else None, "n_vetoed": int(va.sum())}
+    res[v] = R
+f = res["V1"]["fill_f"]["by_year"]; yrs = [y for y in (2022, 2023, 2024, 2025) if y in f and f[y]["vetoed"] is not None]
+res["V1_helps"] = bool(res["V1"]["vetoed"] >= 40 and all(res["V1"][f"fill_{q}"]["kept"] > res["V1"][f"fill_{q}"]["all"] and res["V1"][f"fill_{q}"]["kept_minus_all_lb5"] > 0 for q in ("p", "f"))
+                       and len(yrs) == 4 and sum(f[y]["vetoed"] < f[y]["kept"] for y in yrs) >= 3)
+json.dump(res, open(os.path.join(OUT, "wv_result.json"), "w"), indent=1)
+print("written wv_out/wv_result.json | trades", len(A), "priced", len(M), "| look-ahead bad", la_bad, "| vetoed V1", res["V1"]["vetoed"], "V2", res["V2"]["vetoed"], flush=True)

@@ -18,3 +18,6 @@ Files: `om_ap_train2_v1.py`, `om_test_train2_v1.py` (`OM_AP=1`).
 
 ## Amendment 1 (5 Dec 2026, about 15:00 AEST; before any option result is read)
 - Outside audit found that the 5-cent price bins were anchored on the whole day's low, so a later low could shift the morning's bins. Bins now sit on a fixed 5-cent grid. The tree it is added to has the 32 inputs of the option-money plan's Amendment 6.
+
+## RESULT (5 Dec 2026, one real run): FAIL
+- 1,096 trades: -1.4% of the premium a trade (2024 -1.4%, 2025 -1.3%), lower bound (1%) -3.2%, at 5 cents -3.2%. Marginally above the tree without thin zones (-1.5%), which is noise. Thin price zones add nothing the tree can use. The idea closes in this form.

@@ -21,3 +21,11 @@ Look-ahead test (Brent and SPY spoiled after the decision minute for 300 random 
 
 ## Note (5 Dec 2026, before the real run): what the rehearsal already showed
 The planted rehearsal (`BR_PLANT=1`, plant in the H = 15 cells only) printed every cell's t. The H = 5 and H = 30 cells there are the real, unplanted data: |t| 0.02-0.68 (null 99th percentiles 2.2-2.6). So those six cells were seen before the audit; the three H = 15 cells were not. The plant was found in all three H = 15 cells (t 27-51; the 5- and 30-minute Brent moves overlap the 15-minute one), none elsewhere.
+
+## Amendment 1 (5 Dec 2026, after the Qwen and Kimi audits `qwen_out/br_audit_qwen.md`, `qwen_out/br_audit_kimi.md`; before the real run)
+1. No staleness cut: the Brent move uses the last close known at m and the last close known at m - k, and is left out when both are the same bar or the contract changes anywhere in between.
+2. Sessions: 2 Jan 2019 - 31 Dec 2020 and 10 Jan 2022 - 19 Nov 2025 exactly (the four Dec 2018 days and 3-7 Jan 2022 dropped); the five periods are 2019-2020, 2022, 2023, 2024, 2025.
+3. The look-ahead test spoils Brent after the decision minute too (prices x 1.37), on 300 distinct decisions.
+4. Big moves = Brent's past move at or below its 5th or at or above its 95th percentile within each year, on rows the regression uses; direction from the tail times the regression sign; the 4 bp test on the unrounded mean.
+5. Day-shift null: no day keeps its own Brent (self-matches redrawn).
+Planted rehearsal rerun after the fixes: the plant is found in the three H = 15 cells (t 27-51); look-ahead 0 of 300.

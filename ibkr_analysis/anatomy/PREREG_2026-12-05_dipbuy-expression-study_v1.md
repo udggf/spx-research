@@ -21,3 +21,10 @@ Fixed 10 days; fixed 20 days; +100% target (else 20 days); give back 40% from th
 
 ## Amendment 1 (5 Dec 2026; after a first run showed counting errors, before reading its results as findings)
 - A 21-day call expires after about 15 trading days, so "20 days" and "else 20 days" rules fell after expiry and those trades were silently dropped (the +100% target then counted only its winners). Now every hold is capped at the option's expiry, and on or after expiry the option is valued at what it is worth exercised at that day's SPY close. The 7-day call's "10-day hold" is therefore held to expiry.
+
+## RESULT (5 Dec 2026): 33 v2.0 entries 2022-Aug 2025 (A 10, B 4, C 19); 23% of prices are the day's last trade before 15:45
+- **Reference (v2.0's own contract and exit): +35% of premium a trade** (median +45%).
+- Design 1 (10-day hold, capped at expiry): ATM 21-day +24%; in the money +12%; out of the money +46% (median +1%: a few big winners); **ATM 7-day held to expiry +57%** (beats the reference by +11 to +25 points in all 5 leave-one-out samples); ATM 35-day +22%.
+- Design 3 (ATM 21-day call): 10 days +24%; **held to expiry (about 15 days) +62%** (beats the reference by +13 to +35 points, 5 of 5); +100% target +45%; 40% give-back +21%; **implied vol up 5 points +51%** (5 of 5); VIX < 20 / RSI > 70 +17%.
+- Design 2 (halves, ATM 21-day, 10 days): call priced BELOW the volatility forecast +53% vs above -11% (15 / 14 trades); skew below median +41% vs above +6%.
+- **Reading:** holding longer won, but 2023-2025 was a strong rising market, so "hold longer" may simply be the market's drift; 33 trades, in-sample for v2.0's design years. Candidates for the reserved-year toolkit test, not changes: hold the call to expiry; buy only when the call is priced below the volatility forecast. Neither is adopted without the owner's go.

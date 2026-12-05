@@ -23,3 +23,5 @@ Stop: a 5-minute close beyond entry minus R (calls) / plus R (puts). Otherwise o
 - **Pass, all of:** day-bootstrap 95% lower bound of the mean net return above 0 at base fills; mean above 0 at stress fills; at least 3 points better than random direction; positive in 3 of 4 years with no year above 60% of the profit.
 - **Regimes reported (no gates):** year; VIX < 15 / 15-22 / > 22; overnight gap tercile; CPI / payrolls / Fed days; expiry weekday.
 - On failure: no rescue variants; B is closed as a mechanical rule and Carbon is asked for the next design (owner's rule).
+
+## Owner, 5 Dec 2026: "Sure" to the one-shot 2021 SPY veto in stage 1 (SPY prices only, no options, read once after the 2018-2020 gate passes).

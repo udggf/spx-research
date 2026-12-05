@@ -7,7 +7,7 @@ import hashlib, json, os, sys
 import numpy as np, pandas as pd, lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); OUT = os.path.join(HERE, "su_out"); OD = os.path.join(OUT, "opt")
 MODE = sys.argv[1] if len(sys.argv) > 1 else ""; assert MODE in ("noise", "planted", "real"); SEED = 20261210; FEE = 0.015
-SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("v3_test_train2_v1.py", "v3_data_train2_v1.py", "v3_opt.py", "su_build_train2_v1.py", os.path.join("su_out", "su_events.parquet"), os.path.join("su_out", "v3_fills.parquet"))}
+SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("v3_test_train2_v1.py", "v3_data_train2_v1.py", "v3_opt.py", "su_build_train2_v1.py", os.path.join("su_out", "su_events.parquet"), os.path.join("su_out", "v3_fills.parquet"), os.path.join("vixd_out", "vixd_scores.parquet"))}
 if MODE == "real":
     assert os.path.exists(os.path.join(OUT, "V3_RUN_ALLOWED")) and not os.path.exists(os.path.join(OUT, "v3_real.json")), "one real run only"
     jn, jp = (json.load(open(os.path.join(OUT, f"v3_{k}.json"))) for k in ("noise", "planted")); assert jn["sha"] == SHA and jp["sha"] == SHA and not jn["pass"] and jp["pass"], "rehearsals"
@@ -35,6 +35,8 @@ VB = pd.read_parquet(os.path.join(HERE, "vb_out", "vb_scores.parquet")); VB = VB
 X["b_move"] = [VB.get((int(d), int(m) - int(m) % 5), VB.get((int(d), int(m) - int(m) % 5 - 5), np.nan)) for d, m in zip(E["di"], E["m"])]
 N6 = pd.read_parquet(os.path.join(HERE, "n6_out", "n6_wf_scores_v1.parquet")).set_index(["di", "m"])
 X["n6_own"] = [(N6["n6_call"] if sd > 0 else N6["n6_put"]).get((int(d), int(m) - int(m) % 5), np.nan) for d, m, sd in zip(E["di"], E["m"], E["side"])]
+VD = pd.read_parquet(os.path.join(HERE, "vixd_out", "vixd_scores.parquet")).set_index("di")                 # step V (Amendment 1), made at the previous close
+X["vix_up"] = (E["di"].map(VD["p_up5"]) - 0.5) * s; X["vix_dv"] = -E["di"].map(VD["d_vix5"]) * s
 y = E["atm_ret_p_20"].to_numpy(float).copy(); rng = np.random.default_rng(SEED); E["yr"] = E["di"] // 10000
 if MODE != "real":
     for _, ix in E.groupby("yr").groups.items():

@@ -9,18 +9,18 @@ import numpy as np, pandas as pd, lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
 OUT = os.path.join(HERE, "om_out"); MODE = sys.argv[1]; assert MODE in ("noise", "planted", "real"); SEED = 20261207; AP = os.environ.get("OM_AP") == "1"; DF, TAG, LOW = ("om_v3.parquet", "omap", 1) if AP else ("om_v2.parquet", "om", 5)                # OM_AP=1: the air-pocket version
-SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("om_test_train2_v1.py", "om_build_train2_v1.py", "om_add_train2_v1.py", os.path.join("om_out", DF))}
+SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("om_test_train2_v1.py", "om_build_train2_v1.py", "om_add_train2_v1.py", os.path.join("om_out", DF)) + (("om_ap_train2_v1.py",) if AP else ())}
 if MODE == "real":
     assert os.path.exists(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED")) and not os.path.exists(os.path.join(OUT, f"{TAG}_real.json")), "one real run only"
     for k in ("noise", "planted"): assert json.load(open(os.path.join(OUT, f"{TAG}_{k}.json")))["sha"] == SHA, f"rehearsal {k} is from other code or data"
     assert not json.load(open(os.path.join(OUT, f"{TAG}_noise.json")))["pass"] and json.load(open(os.path.join(OUT, f"{TAG}_planted.json")))["pass"], "a rehearsal misbehaved"
-R = pd.read_parquet(os.path.join(OUT, DF)); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119
-if MODE == "real": os.remove(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED"))
+BASE = json.load(open(os.path.join(OUT, "om_real.json")))["mean"] if AP and MODE == "real" else None
+R = pd.read_parquet(os.path.join(OUT, DF)); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119; HALF = R["di"].nunique(); R = R[R.groupby("di")["m"].transform("max") >= 890]; HALF -= R["di"].nunique()        # half-days (known from the calendar) are not traded
 PLANS = [(s, h) for s in "CP" for h in (5, 15, 60, 240, "eod")]; DAYS = np.sort(R["di"].unique()); D, M = len(DAYS), 311; YR = DAYS // 10000
 di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN = np.arange(590, 901)
 
 
-SG = ("mom5", "rsi6", "new0", "wick", "wick1", "body", "body0", "pl_d", "tr_d", "rj_1", "rj_5", "pl_h1", "tr_h1", "rj_h1", "pl_h4", "tr_h4", "rj_h4", "pl_w", "tr_w", "rj_w")                # signed inputs: they flip for a put
+SG = ("mom5", "rsi6", "new0", "wick", "wick1", "body", "body0", "pl_d", "tr_d", "rj_1", "rj_5", "pl_h1", "tr_h1", "rj_h1", "pl_h4", "tr_h4", "rj_h4", "pl_w", "tr_w", "rj_w", "ema20", "ema_run", "ema_rib", "ema_rej", "ema_h1", "vwap")                # signed inputs: they flip for a put
 
 
 def grid(v): a = np.full((D, M), np.nan, np.float32); a[di, mi] = v; return a
@@ -95,9 +95,10 @@ rng = np.random.default_rng(SEED); Yr = Y
 if MODE != "real": Yr = shuffled(Y, rng)
 if MODE == "planted":
     for k in range(10): f = G["rsi6"] * (1 if PLANS[k][0] == "C" else -1); Yr[:, :, k] = Yr[:, :, k] + 0.25 * (f > np.nanquantile(f, 0.8))
-res = scores(Yr, (2024, 2025), range(5)); t, miss = trade(res, Yr, lambda P: P.mean(0)); o = {"mode": MODE, "sha": SHA, "filled_exits": filled, "no_fill": miss, **summary(t)}
+res = scores(Yr, (2024, 2025), range(5)); t, miss = trade(res, Yr, lambda P: P.mean(0)); o = {"mode": MODE, "sha": SHA, "filled_exits": filled, "half_days_dropped": HALF, "no_fill": miss, **summary(t)}
 o["low5"] = low5(t) if len(t) else None; o["seed_means"] = [float(trade(res, Yr, lambda P, j=j: P[j])[0]["y"].mean()) for j in range(5)]; o["seed_median"] = float(np.median(o["seed_means"]))
-yrs = o["by_year"]; o["checks"] = {**({"better than without": o["mean"] > json.load(open(os.path.join(OUT, "om_real.json")))["mean"]} if AP and MODE == "real" else {}), "mean>=3%": o["mean"] >= 0.03, "low5>0": bool(o["low5"] is not None and o["low5"] > 0), "both_years>0": len(yrs) == 2 and all(v[1] > 0 for v in yrs.values()), "n>=200": o["n"] >= 200, "5c>0": o["at_5c"] > 0, "seed_median>=3%": o["seed_median"] >= 0.03}
+yrs = o["by_year"]; o["checks"] = {**({"better than without": o["mean"] > BASE} if AP and MODE == "real" else {}), "mean>=3%": o["mean"] >= 0.03, "low5>0": bool(o["low5"] is not None and o["low5"] > 0), "both_years>0": len(yrs) == 2 and all(v[1] > 0 for v in yrs.values()), "n>=200": o["n"] >= 200, "5c>0": o["at_5c"] > 0, "seed_median>=3%": o["seed_median"] >= 0.03}
+if MODE == "real": os.remove(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED"))
 print(json.dumps(o, indent=1), flush=True)
 if MODE == "real":
     nc = [i for i, n in enumerate(NAMES) if not n.startswith("n6")]; o["without_n6"] = summary(trade(scores(Yr, (2024, 2025), range(5), nc), Yr, lambda P: P.mean(0))[0])

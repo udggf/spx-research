@@ -30,3 +30,8 @@ LightGBM regression on y, depth 3, at least 2% of rows in a leaf, 400 trees, lea
 
 ## Amendment 2 (5 Dec 2026, before any result; outside audit by Qwen 4 Max, `fable_out/QWEN_2026-12-05_v3-stepB-audit.md`)
 - VIX file sorted by date before lookup (it was read by position). Half-days dropped by the calendar list, not by "has a 15:50 price". Downside semivariance compared with the implied variance of the same number of minutes. The to-close hold is skipped when it equals a fixed hold (no duplicate rows); holds carry a kind label. Rehearsal shuffle never leaves a day with its own outcomes and prints rows lost. The FOMC side check is produced by a separate script after the real run (it needs 13:50 option prices).
+
+## Amendment 3 (5 Dec 2026, after the rehearsals, before any real result)
+- Look-ahead test: 4 clean spoiled days (no other spoiled day within 70 sessions, since the clock reaches back 63), 418 rows: every input identical.
+- Noise rehearsal: AUC 0.49 / 0.50 / 0.50, top tenth no better than all, no pass: right. (It shows the shuffled outcomes' average, so the real base rate is now known: realised move averaged about 0.89 of the implied move, beaten 35% of the time.)
+- Planted rehearsal (+0.4 to y on the top 30% of input 1): found (top tenth 1.33-1.39 of implied against about 1.0), but AUC only 0.55-0.57: **the plant was too small to reach the 0.60 line by arithmetic** (y's spread is about 1). Plant raised to +1.0 (AUC about 0.66 by arithmetic); both rehearsals rerun.

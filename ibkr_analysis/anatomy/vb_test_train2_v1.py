@@ -19,7 +19,7 @@ if MODE != "real":
         mp = dict(zip(dd, dd[pm])); key = dict(zip(zip(sub["di"], sub["m"], sub["hold_kind"]), y0[ix]))
         F.loc[ix, "y"] = [key.get((mp[d], m, h), np.nan) for d, m, h in zip(sub["di"], sub["m"], sub["hold_kind"])]
     print("rehearsal rows dropped (donor day lacks that minute):", int(F["y"].isna().sum())); F = F[F["y"].notna()].reset_index(drop=True)
-    if MODE == "planted": F.loc[F["rv_sofar"] >= F["rv_sofar"].quantile(0.7), "y"] += 0.4
+    if MODE == "planted": F.loc[F["rv_sofar"] >= F["rv_sofar"].quantile(0.7), "y"] += 1.0          # Amendment 3: +0.4 cannot reach AUC 0.60 by arithmetic
 FOLDS = [((0, 20230101), (20230101, 20240101)), ((0, 20240101), (20240101, 20250101)), ((0, 20250101), (20250101, 20251120))]
 P = dict(objective="regression", max_depth=3, num_leaves=8, learning_rate=0.03, feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1, deterministic=True, force_row_wise=True, num_threads=6, verbose=-1)
 s = np.full(len(F), np.nan); di = F["di"].to_numpy()

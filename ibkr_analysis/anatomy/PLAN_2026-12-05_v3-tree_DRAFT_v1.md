@@ -27,3 +27,13 @@
 
 ## Controls in every run
 Random entry at the same minutes; one fixed exit against the chosen plan; randomised levels; costs at 5 cents; shuffled days.
+
+## The aim: one toolkit of three legs (owner, 5 Dec 2026: "combine this with dip buy v2 ... deep dip, fear dip etc combined strategy to make as high as possible to 10x in a year"; "a short 0dte 1dte strategy + daily level strategy")
+1. **Dip-buy calls v2.0** (fear, deep, ordinary): exists, frozen, on paper. Scoreboard 1 Dec: N x q^2 about 0.6 to 1.0 a year (best case).
+2. **Short leg, v3:** same-day / next-day options, held 60 minutes to the next day, at most two trades a day.
+3. **Daily level leg (new):** trades at daily-chart levels (the owner's week window: prior days' and week's highs, lows, wick clusters, breaks), options about 1 to 2 weeks out, held 1 to 5 days, a few trades a month.
+- **Shared step A:** the "does this level hold / does this break hold" models are fitted on both 5-minute and daily candles, so the short leg and the daily leg use the same pretrain.
+- **What 10x needs:** N x q^2 about 4.6 a year in total (N trades, q = mean / spread of one trade). Dip-buy gives about 0.6 to 1.0, so the two new legs need about 3.6 between them.
+  - Short leg alone at 250 trades a year needs q about 0.12: about **+8% a trade on 60-minute holds** (spread of one trade 0.67) or **+15% held to the close** (spread 1.29). At 500 trades, +6% and +11%. Today's tree reached +1.2% before costs.
+  - Daily leg at 40 trades a year needs q about 0.3 to carry 3.6 alone; realistic share 0.5 to 1.
+- **Judged together on the reserved year:** each leg frozen on its own, then one combined $5,000 run with the sizes fixed beforehand (at most half the account in one trade). Before counting dip-buy v2.0 there, check whether it was already read on that year in earlier replays; if so, the clean read is of the new legs, and the combined figure is shown with that note.

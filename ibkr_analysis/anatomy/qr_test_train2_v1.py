@@ -8,7 +8,8 @@ import json, os, sys
 import numpy as np, pandas as pd, lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
-OUT = os.path.join(HERE, "qr_out"); MODE = sys.argv[1]; SEED, NB = 20261206, 20000; assert MODE in ("noise", "planted", "dayflip", "real")
+OUT = os.path.join(HERE, "qr_out"); MODE = sys.argv[1]; SEED, NB = 20261206, 20000; assert MODE in ("noise", "planted", "dayflip", "real", "shown3"); HZ = 180 if MODE == "shown3" else 600              # shown3: the 3-minute version, shown only, after the real run
+if MODE == "shown3": assert os.path.exists(os.path.join(OUT, "qr_real.json"))
 import hashlib
 SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("qr_test_train2_v1.py", "qr_features_train2_v1.py", "qr_events_train2_v1.py")}
 if MODE == "real":
@@ -24,16 +25,16 @@ def outcome():
     for r, (i, di, m, s, td, u) in enumerate(zip(F["i"], F["di"], F["m"], F["side"], F["td"], F["u10"])):
         z = np.load(os.path.join(OUT, "sec", f"{di}_{m:03d}_{'u' if s > 0 else 'd'}.npz")); t = z["t"].astype(float); k = int(np.searchsorted(t, td + 1, side="right")) - 1
         if k < 0 or t[k] < td - 1: continue
-        e = float((z["bp"][k] + z["ap"][k]) / 2); lab = int(np.ceil((m * 60 - 80 + td + 1 + 600) / 60)); j = lab - 571
+        e = float((z["bp"][k] + z["ap"][k]) / 2); lab = int(np.ceil((m * 60 - 80 + td + 1 + HZ) / 60)); j = lab - 571
         if not (z["bp"][k] > 0 and z["ap"][k] >= z["bp"][k] and z["ap"][k] - z["bp"][k] < 0.5): continue                      # first minute close at least 10 minutes after entry
         c = px.CM[px.row[di], j] if j < px.CM.shape[1] else np.nan
-        if np.isfinite(c): y[r] = np.clip(-s * (c - e) / u, -4, 4)                              # positive = moved away from the level
+        if np.isfinite(c): y[r] = np.clip(-s * (c - e) / (u * np.sqrt(HZ / 600)), -4, 4)                              # positive = moved away from the level
     return y
 
 
 y = outcome(); F["y"] = y; F = F[F["y"].notna()].reset_index(drop=True)
 y_real = F["y"].to_numpy().copy()
-if MODE != "real":
+if MODE not in ("real", "shown3"):
     g = F.groupby(["era", "side", (F["m"] // 30)]).cumcount(); pool = {k: v.index.to_numpy() for k, v in F.groupby(["era", "side", (F["m"] // 30)])}; perm = np.empty(len(F), int)
     for k, ix in pool.items(): perm[ix] = ix[rng.permutation(len(ix))]
     F["y"] = F["y"].to_numpy()[perm]

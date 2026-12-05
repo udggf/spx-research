@@ -26,3 +26,9 @@ SPY move from the close of the decision bar m to the close of bar m + H, H = 15,
 - **Calls vs puts:** call leans are right 52-54%; put leans are right only 48.4-49.3%, yet earn slightly more bp than calls with the drift removed (fewer, larger right calls).
 - Years: N6 above 0 in every year at every horizon (small); T negative in 2022 at 60 min (-0.63). Time of day: N6 strongest before 11:00 (60 min +0.86); T strongest 11:00-14:00.
 - **Reading:** both trees have a real but tiny direction skill, 1-2 points of hit rate above a coin and about the same as "SPY drifts up" plus 15-minute momentum. Only the most confident tenth moves enough to be visible (about 2 bp in 60 minutes), which is about the cost of a next-day option (1.3 bp) and under a same-day option (about 4 bp).
+
+## Addendum (owner, after the result: "1m 5m 15m"): the same measures at 1, 5 and 15 minutes (`TD_HS=1,5,15`, `td_result_short_v1.json`)
+- 1 minute: N6 hit 49.9%, -0.02 bp; T 49.8%, +0.02 bp; AUC 0.505 / 0.502: a coin. No tenth differs.
+- 5 minutes: N6 50.8%, +0.05 bp (top tenth 51.9%, +0.22); T 50.0%, -0.01 bp (top tenth +0.28); always up 51.0%.
+- 15 minutes: as in the main result (N6 51.5%, +0.18 bp; T 51.0%, +0.07; top tenth N6 +0.42, T +1.00).
+- Reading: neither tree reads the next 1-5 minutes at all; what little skill exists appears only from about 15 minutes and grows to 60.

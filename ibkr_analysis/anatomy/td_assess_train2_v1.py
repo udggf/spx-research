@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as HO
 import lw_common as LC
 import ag_a16_score_train2_v1 as S
-OUT = os.path.join(HERE, "td_out"); os.makedirs(OUT, exist_ok=True); HS = (15, 30, 60)
+OUT = os.path.join(HERE, "td_out"); os.makedirs(OUT, exist_ok=True); HS = tuple(int(x) for x in os.environ.get("TD_HS", "15,30,60").split(",")); TAG = os.environ.get("TD_TAG", "")
 r = LC.data("SPY").sort_values(["di", "m"]).reset_index(drop=True); r = r[r["di"] >= 20220101]; px = LC.Px(r); C = px.CM
 
 
@@ -72,5 +72,5 @@ for name, df in (("v2_N6", W), ("T", TT)):
         R["by_time"] = {t: block(df[tod == t], df["lean"].to_numpy(float)[tod == t], None, H, y[tod == t], ma) for t in ("to_11", "11_14", "after_14")}
         sd = df["lean"].to_numpy(float) > 0; R["by_side"] = {"call": block(df[sd], df["lean"].to_numpy(float)[sd], None, H, y[sd], ma), "put": block(df[~sd], df["lean"].to_numpy(float)[~sd], None, H, y[~sd], ma)}
         out[name][f"H{H}"] = R
-json.dump(out, open(os.path.join(OUT, "td_result.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(OUT, f"td_result{TAG}.json"), "w"), indent=1)
 print("written td_out/td_result.json", {k: (v["rows"], v["days"]) for k, v in out.items()}, flush=True)

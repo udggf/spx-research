@@ -19,3 +19,14 @@ Paired difference B - A per trade (percentage points of premium). **B is better 
 
 ## Checks before the result is read
 A look-ahead test inside the script (signs recomputed with all prices after the decision minute spoiled, 300 random cases, must match 300 of 300); the SPY move of exit A recomputed from bars must match T's own `mv_c`; Qwen and Kimi read the code before the result is opened.
+
+## Amendment 1 (5 Dec 2026, after the Qwen and Kimi code audits `qwen_out/rx_audit_qwen.md`, `qwen_out/rx_audit_kimi.md`; before any result was read)
+A first run of the unaudited script wrote `rx_out/rx_result.json`; it was not opened and is overwritten. Changes:
+1. The 50% loss cap is computed separately for each fill: against the high paid (pessimistic leg) and against the open (fair leg); B's exit minute can therefore differ between the legs.
+2. "Last print" = the last option bar's (high + low) / 2 known at the decision (a proxy: bars carry no close), searched back to the entry bar, not only 15 minutes.
+3. The 20-bar body baseline needs all 20 bars before the candle (no signs from candles before 09:50); the middle line keeps "at least 10 of 20".
+4. Trades are restricted to 1 Jan 2022 - 31 Oct 2025 explicitly; trades entered at or after 15:55, or with T's exit not after its entry, are dropped from all legs and counted.
+5. The `mv_c` check must match on every trade (assert), else no result is written.
+6. The look-ahead test is 300 random (trade, decision minute) pairs: every SPY price after the decision bar and every option bar from the decision's fill bar on is spoiled, and the whole decision (cap price and sign) must be identical: 300 of 300.
+7. C scans for a sign up to T's own exit (no 15:55 limit). Reported also: the share of trades with a sign before T's exit, fill lags, and expiry-value fills.
+8. The year rule needs all four years present, under each fill.

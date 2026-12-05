@@ -3,9 +3,9 @@
 <style>
 /* layout: one decision at a time; chart to the decision minute with 1m / 5m / 15m / 1h views (15m and 1h carry two prior days), reasons, three answers, reveal below */
 :root{--bg:#f6f7f9;--panel:#ffffff;--fg:#14171c;--muted:#5d6572;--line:#dfe3e9;--accent:#2a5bd7;--up:#1a9e6f;--down:#d9473f;--reveal:rgba(42,91,215,.08);--chip:#eef2fb;--sep:rgba(93,101,114,.35);
---sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--panel:#171b21;--fg:#e8ebef;--muted:#9aa3b0;--line:#2a3039;--accent:#7aa2ff;--up:#2fc28c;--down:#f06a62;--reveal:rgba(122,162,255,.10);--chip:#1f2633;--sep:rgba(154,163,176,.35);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1216;--panel:#171b21;--fg:#e8ebef;--muted:#9aa3b0;--line:#2a3039;--accent:#7aa2ff;--up:#2fc28c;--down:#f06a62;--reveal:rgba(122,162,255,.10);--chip:#1f2633;--sep:rgba(154,163,176,.35);color-scheme:dark}
+--bb:#2a5bd7;--sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--panel:#171b21;--fg:#e8ebef;--muted:#9aa3b0;--line:#2a3039;--accent:#7aa2ff;--up:#2fc28c;--down:#f06a62;--reveal:rgba(122,162,255,.10);--chip:#1f2633;--sep:rgba(154,163,176,.35);--bb:#7aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1216;--panel:#171b21;--fg:#e8ebef;--muted:#9aa3b0;--line:#2a3039;--accent:#7aa2ff;--up:#2fc28c;--down:#f06a62;--reveal:rgba(122,162,255,.10);--chip:#1f2633;--sep:rgba(154,163,176,.35);--bb:#7aa2ff;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
 .wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 h1{font-size:20px;font-weight:600;margin:0;text-wrap:balance}
@@ -38,9 +38,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <h1>Replay Fifteen: moments the bot got wrong</h1>
   <p class="sub">Twenty moments where the coded read traded and lost, drawn at random in 2022–2025, none you have seen before: cases 1–15 on ordinary days, cases 16–20 on FOMC or April 2025 tariff days (marked "news day"). The chart stops at the bot's decision minute (New York time). The bot's side and the date stay hidden until you answer. Call, put or skip; your answers save automatically. Scored on the SPY move after the decision.</p>
   <div class="bar"><span class="case" id="caseLbl">Loading…</span>
-    <div class="seg" role="group" aria-label="Candle size"><button id="tf1" aria-pressed="true">1m</button><button id="tf5" aria-pressed="false">5m</button><button id="tf15" aria-pressed="false">15m</button><button id="tf60" aria-pressed="false">1h</button></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="seg" role="group" aria-label="Lines"><button id="oBB" aria-pressed="true">Bollinger</button><button id="oEMA" aria-pressed="false">EMA</button></div>
+    <div class="seg" role="group" aria-label="Candle size"><button id="tf1" aria-pressed="true">1m</button><button id="tf5" aria-pressed="false">5m</button><button id="tf15" aria-pressed="false">15m</button><button id="tf60" aria-pressed="false">1h</button></div></div></div>
   <div class="panel"><canvas id="cv" aria-label="SPY candles up to the decision minute"></canvas>
-    <div class="legend"><span>dashed: prior day high / low / close</span><span>15m and 1h show two prior days (thin lines between days)</span><span>shaded: after the decision</span></div></div>
+    <div class="legend"><span>Bollinger 20, 2 (dashed = mid band); EMA 8 / 20 / 60 / 120 / 250 = gold / pink / teal / violet / grey</span><span>dashed: prior day high / low / close</span><span>15m and 1h show two prior days (thin lines between days)</span><span>shaded: after the decision</span></div></div>
   <div class="chips" id="chips"><span>Why (optional):</span></div>
   <div class="ans"><button class="c" id="aC">Call</button><button class="p" id="aP">Put</button><button id="aS">Skip</button></div>
   <div class="panel out" id="out" hidden></div>
@@ -51,7 +53,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 const WHY = ["wick","level","engulfing","momentum","stretched","trend","EMA / VWAP","volume","gut"];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const hm = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-let CASES = [], i = 0, tf = 1, ans = {}, sel = new Set(), db = null;
+let CASES = [], i = 0, tf = 1, ans = {}, sel = new Set(), db = null, showBB = true, showEMA = false;
+const EMAS = [[8, "#e0a020"], [20, "#d0508a"], [60, "#3b9fb8"], [120, "#8a6cd0"], [250, "#7a8a99"]];
 try { ans = JSON.parse(localStorage.getItem("replay15") || "{}"); } catch(e) {}
 const chipsEl = document.getElementById("chips");
 for (const w of WHY) { const b = document.createElement("button"); b.textContent = w; b.setAttribute("aria-pressed","false");
@@ -66,11 +69,16 @@ function move(c, mins){ const e = closeAt(c, c.em), x = closeAt(c, c.em + mins);
 function draw(){
   if (!CASES.length) return; const c = CASES[i], done = !!ans[c.id], cv = document.getElementById("cv"), r = cv.getBoundingClientRect(), dp = devicePixelRatio || 1;
   cv.width = r.width * dp; cv.height = r.height * dp; const g = cv.getContext("2d"); g.setTransform(dp,0,0,dp,0,0); g.clearRect(0,0,r.width,r.height);
-  const today = c.bars.filter(b => done || b[0] <= c.em), days = (tf >= 15 ? c.prev : []).map(d => agg(d, tf)).concat([agg(today, tf)]);
-  const seq = []; days.forEach((d, k) => d.forEach(b => seq.push({b, day: k, last: k === days.length - 1})));
+  const today = c.bars.filter(b => done || b[0] <= c.em), days = c.prev.map(d => agg(d, tf)).concat([agg(today, tf)]);
+  const all = []; days.forEach((d, k) => d.forEach(b => all.push({b, day: k, last: k === days.length - 1})));
+  // indicators over every candle shown so far (prior days warm them up); nothing after the decision unless revealed
+  const cl = all.map(s => s.b[4]);
+  all.forEach((s, k) => { if (k >= 19){ const w = cl.slice(k - 19, k + 1), mu = w.reduce((a, v) => a + v, 0) / 20, sd = Math.sqrt(w.reduce((a, v) => a + (v - mu) ** 2, 0) / 20); s.mid = mu; s.up = mu + 2 * sd; s.dn = mu - 2 * sd; } });
+  for (const [n] of EMAS){ const a = 2 / (n + 1); let e = null; all.forEach(s => { e = e === null ? s.b[4] : a * s.b[4] + (1 - a) * e; s["e" + n] = e; }); }
+  const seq = tf >= 15 ? all : all.filter(s => s.last);
   const decIdx = seq.findIndex(s => s.last && s.b[0] >= c.em) >= 0 ? seq.findIndex(s => s.last && s.b[0] >= c.em) : seq.length - 1;
   const extra = done ? 0 : (tf === 1 ? 3 : 1), n = seq.length + extra, W = r.width, H = r.height, L = 8, R = 52, T = 10, B = 22;
-  const vis = seq.flatMap(s => [s.b[2], s.b[3]]); let lo = Math.min(...vis), hi = Math.max(...vis);
+  const vis = seq.flatMap(s => [s.b[2], s.b[3]].concat(showBB && s.up ? [s.up, s.dn] : [])); let lo = Math.min(...vis), hi = Math.max(...vis);
   for (const p of [c.pdh, c.pdl, c.pdc]) if (p && p > lo - (hi - lo) * .6 && p < hi + (hi - lo) * .6){ lo = Math.min(lo, p); hi = Math.max(hi, p); }
   const pad = (hi - lo) * .06 || 0.1; lo -= pad; hi += pad;
   const X = k => L + (k + .5) / n * (W - L - R), Y = p => T + (hi - p) / (hi - lo) * (H - T - B), bw = Math.max(1.5, (W - L - R) / n * .62);
@@ -84,6 +92,10 @@ function draw(){
   g.strokeStyle = css("--sep"); seq.forEach((s, k) => { if (k && s.day !== seq[k - 1].day){ g.beginPath(); g.moveTo(X(k) - (W - L - R) / n / 2, T); g.lineTo(X(k) - (W - L - R) / n / 2, H - B); g.stroke(); } });
   g.setLineDash([5,4]); for (const [p, nm] of [[c.pdh,"PDH"],[c.pdl,"PDL"],[c.pdc,"PDC"]]) if (p && p > lo && p < hi){ g.strokeStyle = css("--muted"); g.beginPath(); g.moveTo(L, Y(p)); g.lineTo(W - R, Y(p)); g.stroke(); g.textAlign = "left"; g.textBaseline = "bottom"; g.fillText(nm, L + 2, Y(p) - 1); }
   g.setLineDash([]);
+  const line = (key, col, dash, wdt) => { g.strokeStyle = col; g.lineWidth = wdt; g.setLineDash(dash); g.beginPath(); let on = false;
+    seq.forEach((s, k) => { const v = s[key]; if (v === undefined || v === null){ on = false; return; } const y = Math.min(H - B, Math.max(T, Y(v))); on ? g.lineTo(X(k), y) : g.moveTo(X(k), y); on = true; }); g.stroke(); g.setLineDash([]); g.lineWidth = 1; };
+  if (showBB){ line("up", css("--bb"), [], 1.2); line("dn", css("--bb"), [], 1.2); line("mid", css("--bb"), [4, 3], 1); }
+  if (showEMA) for (const [n, col] of EMAS) line("e" + n, col, [], 1.2);
   seq.forEach((s, k) => { const b = s.b, col = b[4] >= b[1] ? css("--up") : css("--down"), x = X(k); g.strokeStyle = col; g.beginPath(); g.moveTo(x, Y(b[2])); g.lineTo(x, Y(b[3])); g.stroke(); g.fillStyle = col; const y0 = Y(Math.max(b[1], b[4])), y1 = Y(Math.min(b[1], b[4])); g.fillRect(x - bw / 2, y0, bw, Math.max(1, y1 - y0)); });
   g.strokeStyle = css("--accent"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(decIdx) + bw / 2 + 1, T); g.lineTo(X(decIdx) + bw / 2 + 1, H - B); g.stroke();
 }
@@ -123,6 +135,8 @@ document.getElementById("prev").onclick = () => { if (i > 0){ i--; show(); } };
 document.getElementById("next").onclick = () => { if (i < CASES.length - 1){ i++; show(); } else finish(); };
 const setTf = v => { tf = v; for (const t of [1,5,15,60]) document.getElementById("tf" + t).setAttribute("aria-pressed", String(t === v)); draw(); };
 for (const t of [1,5,15,60]) document.getElementById("tf" + t).onclick = () => setTf(t);
+document.getElementById("oBB").onclick = () => { showBB = !showBB; document.getElementById("oBB").setAttribute("aria-pressed", String(showBB)); draw(); };
+document.getElementById("oEMA").onclick = () => { showEMA = !showEMA; document.getElementById("oEMA").setAttribute("aria-pressed", String(showEMA)); draw(); };
 addEventListener("resize", draw);
 fetch("replay15.json").then(r => r.json()).then(j => { CASES = j; const first = CASES.findIndex(c => !ans[c.id]); i = first < 0 ? 0 : first; show(); })
   .catch(() => { document.getElementById("caseLbl").textContent = "Could not load the charts. Reload the page."; });

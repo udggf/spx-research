@@ -143,3 +143,6 @@ His words: "consecutive candles, 2 or more, that attempt reversal by claiming th
 3. Confirmation of a floor or ceiling usually needs 2 tests.
 4. Key lines: 8 or 9 EMA, 20 EMA and VWAP.
 5. At a ceiling on a call: one 5-minute candle; out if it closes back below.
+
+## Added 6 Dec 2026 (owner, after seeing the bot's lines on his seven cases: 17-32 zones each)
+"Yes a lot of zones; I would keep the relevant ones only, but you may find use of it." So the read itself uses only the relevant zones: in practice the nearest tested floor below and ceiling above on 5m (and on 1m for the last hour), the strongest by test count, and the day's high / low. The other zones are kept as extra model inputs, not as part of his read. For the next version: rank zones by relevance (distance in tolerance units, test count, recency) and give the read only the top ones; let a learner decide whether the rest add anything.

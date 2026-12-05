@@ -10,6 +10,10 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
 O = os.path.join(HERE, "om_out"); R = pd.read_parquet(os.path.join(O, "om_v1.parquet")); n0 = len(R); R = R.sort_values(["di", "m"]).reset_index(drop=True); r = LC.data("SPY").sort_values(["di", "m"])
+TR = os.environ.get("OM_TRUNC") == "1"                                                          # look-ahead test: every 7th day has its prices after a random minute spoiled; rows up to that minute must not change
+if TR:
+    dd = np.sort(R["di"].unique()); g_ = np.random.default_rng(3); cut = {int(d): int(g_.integers(600, 900)) for d in dd[3::7]}; bad = r["m"].to_numpy() > r["di"].map(cut).to_numpy(float); r.loc[bad, ["open", "high", "low", "close"]] *= 1.37
+    R = R[R["m"] <= R["di"].map(cut)].reset_index(drop=True); n0 = len(R)
 D = {d: g[["m", "open", "high", "low", "close", "era"]].to_numpy(float) for d, g in r.groupby("di")}; days = np.array(sorted(D)); ix = {d: i for i, d in enumerate(days)}
 
 
@@ -53,4 +57,8 @@ for d, g in R.groupby("di"):
         if len(q5): x["body"] = (q5[-1, 4] - q5[-1, 1]) / u
         if len(q5) > 1: x["body0"] = (q5[-2, 4] - q5[-2, 1]) / u
         V[i] = [x.get(c, np.nan) for c in NEW]
-R[NEW] = V; assert len(R) == n0; R.to_parquet(os.path.join(O, "om_v2.parquet"), index=False); print("rows", n0); print(R[NEW].describe().T[["mean", "std", "min", "max"]].round(3).to_string()); print("missing", R[NEW].isna().mean().round(3).to_dict()); print("OM_ADD_END")
+R[NEW] = V; assert len(R) == n0
+if TR:
+    B = pd.read_parquet(os.path.join(O, "om_v2.parquet")).merge(R[["di", "m"]], on=["di", "m"]).sort_values(["di", "m"]).reset_index(drop=True); a_, b_ = B[NEW].to_numpy(float), R[NEW].to_numpy(float); assert len(B) == len(R)
+    print("look-ahead test: rows", len(R), "days", R["di"].nunique(), "| largest difference %.2e" % np.nanmax(np.abs(a_ - b_)), "| missing-value mismatches", int((np.isnan(a_) != np.isnan(b_)).sum())); sys.exit()
+R.to_parquet(os.path.join(O, "om_v2.parquet"), index=False); print("rows", n0); print(R[NEW].describe().T[["mean", "std", "min", "max"]].round(3).to_string()); print("missing", R[NEW].isna().mean().round(3).to_dict()); print("OM_ADD_END")

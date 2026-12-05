@@ -24,3 +24,14 @@ Primary = Entry A, floors and ceilings pooled, 30-minute exit with the stop: mea
 
 ## Checks
 Look-ahead: every trade's entry recomputed with all prices after the entry minute spoiled must match; a planted effect (SPY + 0.3 sd after real third visits, in a copy) must be found; Qwen and Kimi read the code before the result is opened.
+
+## Amendment 1 (5 Dec 2026, after the Qwen and Kimi audits `qwen_out/tt_audit_qwen.md`, `qwen_out/tt_audit_kimi.md`; before the real run)
+The first script had serious faults (no real run was made): ceiling (put) returns had the wrong sign; a test needed an unplanned "lowest of the last two candles" condition; "it holds" was never checked; the third visit did not need price to leave the level; the first-touch control had a 15-minute wait not in the plan; the plant was added to the result column. Rewritten:
+1. Every complete 5-minute candle is a candidate test of its own low; it is a test once a close within the next 2 candles is above its close. A floor = two tests at least 3 candles apart, lows within tol, the later one holding (its close above the earlier level - tol).
+2. Third visit and first touch both need a departure (a 5-minute close above F + tol after the level exists), then the first 1-minute bar whose low comes within the band; a bar that gaps wholly through the band is not a touch (counted, no trade).
+3. All returns on raw closes with the trade's side; the stop is a 5-minute close beyond the level, the candle ending at the entry included (an immediate stop = 0); holds capped at 16:00.
+4. B and the break are scanned separately; entries by 15:00; the break is looked for within 30 minutes of the touch.
+5. Random control: the same stop and exit as the trade, using that event's level (a no-stop version shown).
+6. Look-ahead: every entry (A, B, B15, B20, break, first-touch A) recomputed with all prices after it spoiled; the same event must give the same entry.
+7. Plant: real third-visit A entries get +0.3 sd of the 30-minute result (7 bp) in the trade's direction over the next 30 minutes, on a copy of the closes; the whole chain is rerun. It passes.
+**Note:** a first plant run at 4 bp (too small for the registered 0.3 sd) printed the planted primary's 5% bound (+3.6 bp) and which gates failed (only "mean at least 4 bp"); with 4 bp planted, this hints that the real primary mean is under about 4 bp. Recorded here before the real run.

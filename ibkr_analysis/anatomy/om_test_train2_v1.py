@@ -8,14 +8,14 @@ import hashlib, json, os, sys
 import numpy as np, pandas as pd, lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
-OUT = os.path.join(HERE, "om_out"); MODE = sys.argv[1]; assert MODE in ("noise", "planted", "real"); SEED = 20261207
-SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("om_test_train2_v1.py", "om_build_train2_v1.py", "om_add_train2_v1.py", os.path.join("om_out", "om_v2.parquet"))}
+OUT = os.path.join(HERE, "om_out"); MODE = sys.argv[1]; assert MODE in ("noise", "planted", "real"); SEED = 20261207; AP = os.environ.get("OM_AP") == "1"; DF, TAG, LOW = ("om_v3.parquet", "omap", 1) if AP else ("om_v2.parquet", "om", 5)                # OM_AP=1: the air-pocket version
+SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("om_test_train2_v1.py", "om_build_train2_v1.py", "om_add_train2_v1.py", os.path.join("om_out", DF))}
 if MODE == "real":
-    assert os.path.exists(os.path.join(OUT, "OM_RUN_ALLOWED")) and not os.path.exists(os.path.join(OUT, "om_real.json")), "one real run only"
-    for k in ("noise", "planted"): assert json.load(open(os.path.join(OUT, f"om_{k}.json")))["sha"] == SHA, f"rehearsal {k} is from other code or data"
-    assert not json.load(open(os.path.join(OUT, "om_noise.json")))["pass"] and json.load(open(os.path.join(OUT, "om_planted.json")))["pass"], "a rehearsal misbehaved"
-R = pd.read_parquet(os.path.join(OUT, "om_v2.parquet")); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119
-if MODE == "real": os.remove(os.path.join(OUT, "OM_RUN_ALLOWED"))
+    assert os.path.exists(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED")) and not os.path.exists(os.path.join(OUT, f"{TAG}_real.json")), "one real run only"
+    for k in ("noise", "planted"): assert json.load(open(os.path.join(OUT, f"{TAG}_{k}.json")))["sha"] == SHA, f"rehearsal {k} is from other code or data"
+    assert not json.load(open(os.path.join(OUT, f"{TAG}_noise.json")))["pass"] and json.load(open(os.path.join(OUT, f"{TAG}_planted.json")))["pass"], "a rehearsal misbehaved"
+R = pd.read_parquet(os.path.join(OUT, DF)); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119
+if MODE == "real": os.remove(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED"))
 PLANS = [(s, h) for s in "CP" for h in (5, 15, 60, 240, "eod")]; DAYS = np.sort(R["di"].unique()); D, M = len(DAYS), 311; YR = DAYS // 10000
 di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN = np.arange(590, 901)
 
@@ -23,7 +23,7 @@ di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN
 def grid(v): a = np.full((D, M), np.nan, np.float32); a[di, mi] = v; return a
 
 
-G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "day", "mom5", "up_room", "dn_room", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "rng", "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike")}
+G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "day", "mom5", "up_room", "dn_room", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "rng", "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike") + (("thin_up", "thin_dn") if AP else ())}
 Y = np.stack([grid(R[f"r_{s}{h}"].to_numpy(float)) for s, h in PLANS], 2)                           # net result at 3 cents
 EXIT = np.stack([np.where(MIN <= 925, 955, 9999) if h == "eod" else np.where(MIN + h <= 954, MIN + h + 1, 9999) for s, h in PLANS], 1)      # end of the exit minute (the entry is made in the minute after the decision); 9999 = plan not offered
 PR = np.stack([G["prem_c"] if s == "C" else G["prem_p"] for s, h in PLANS], 2); PIN = np.stack([G["pin_c"] if s == "C" else G["pin_p"] for s, h in PLANS], 2)
@@ -32,13 +32,13 @@ for k, (s, h) in enumerate(PLANS):
     ep = PIN[:, :, k]; ex = EXIT[:, k]; off = ex < 9999; S = np.full((D, M), np.nan); S[:, off] = CM[:, ex[off] - 571]
     iv = np.maximum((S - G["strike"]) if s == "C" else (G["strike"] - S), 0); w = off[None, :] & (ep > 0) & ~np.isfinite(Y[:, :, k]) & np.isfinite(iv); Y[:, :, k] = np.where(w, (iv - ep - 0.03) / np.where(ep > 0, ep, 1), Y[:, :, k]); filled += int(w.sum())
     Y[:, ~off, k] = np.nan
-NAMES = ["ivp", "cheap", "tleft", "rng", "day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "ahead", "behind", "n6_own", "hold"]
+NAMES = ["ivp", "cheap", "tleft", "rng", "day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "ahead", "behind", "n6_own", "hold"] + (["thin_ahead", "thin_behind"] if AP else [])
 
 
 def feats(k, d=slice(None)):                                                                      # (days, minutes, inputs) for plan k; signed inputs flip for a put
     s, h = PLANS[k]; z = 1 if s == "C" else -1; hold = np.broadcast_to(np.where(EXIT[:, k] < 9999, EXIT[:, k] - MIN - 1, np.nan).astype(np.float32), G["ivp"][d].shape)
     a, b_ = ("up_room", "dn_room") if s == "C" else ("dn_room", "up_room"); n = "n6_call" if s == "C" else "n6_put"
-    return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng")] + [z * G[c][d] for c in ("day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0")] + [G[a][d], G[b_][d], G[n][d], hold], 2)
+    return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng")] + [z * G[c][d] for c in ("day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0")] + [G[a][d], G[b_][d], G[n][d], hold] + (([G["thin_up"][d], G["thin_dn"][d]] if s == "C" else [G["thin_dn"][d], G["thin_up"][d]]) if AP else []), 2)
 
 
 def shuffled(Y, rng):                                                                             # whole days' results exchanged inside each year
@@ -82,7 +82,7 @@ def trade(res, Y, pick, how="top"):                                             
 
 def low5(t, NB=20000):
     g = t.groupby("di")["y"].agg(["sum", "count"]); r = np.random.default_rng(SEED); s, n = g["sum"].to_numpy(), g["count"].to_numpy(); o = [(s[i].sum(1) / n[i].sum(1)) for i in (r.integers(0, len(g), (2000, len(g))) for _ in range(NB // 2000))]
-    return float(np.percentile(np.concatenate(o), 5))
+    return float(np.percentile(np.concatenate(o), LOW))
 
 
 def summary(t): return dict(n=int(len(t)), mean=float(t["y"].mean()) if len(t) else float("nan"), median=float(t["y"].median()) if len(t) else float("nan"), by_year={int(k): (int(len(g)), float(g["y"].mean())) for k, g in t.groupby("yr")}, plans={f"{PLANS[k][0]}{PLANS[k][1]}": int(v) for k, v in t["k"].value_counts().items()}, any_plan=float(t["any_plan"].mean()) if len(t) else float("nan"), at_5c=float((t["y"] - 0.02 / t["prem"]).mean()) if len(t) else float("nan"))
@@ -94,7 +94,7 @@ if MODE == "planted":
     for k in range(10): f = G["rsi6"] * (1 if PLANS[k][0] == "C" else -1); Yr[:, :, k] = Yr[:, :, k] + 0.25 * (f > np.nanquantile(f, 0.8))
 res = scores(Yr, (2024, 2025), range(5)); t, miss = trade(res, Yr, lambda P: P.mean(0)); o = {"mode": MODE, "sha": SHA, "filled_exits": filled, "no_fill": miss, **summary(t)}
 o["low5"] = low5(t) if len(t) else None; o["seed_means"] = [float(trade(res, Yr, lambda P, j=j: P[j])[0]["y"].mean()) for j in range(5)]; o["seed_median"] = float(np.median(o["seed_means"]))
-yrs = o["by_year"]; o["checks"] = {"mean>=3%": o["mean"] >= 0.03, "low5>0": bool(o["low5"] is not None and o["low5"] > 0), "both_years>0": len(yrs) == 2 and all(v[1] > 0 for v in yrs.values()), "n>=200": o["n"] >= 200, "5c>0": o["at_5c"] > 0, "seed_median>=3%": o["seed_median"] >= 0.03}
+yrs = o["by_year"]; o["checks"] = {**({"better than without": o["mean"] > json.load(open(os.path.join(OUT, "om_real.json")))["mean"]} if AP and MODE == "real" else {}), "mean>=3%": o["mean"] >= 0.03, "low5>0": bool(o["low5"] is not None and o["low5"] > 0), "both_years>0": len(yrs) == 2 and all(v[1] > 0 for v in yrs.values()), "n>=200": o["n"] >= 200, "5c>0": o["at_5c"] > 0, "seed_median>=3%": o["seed_median"] >= 0.03}
 print(json.dumps(o, indent=1), flush=True)
 if MODE == "real":
     nc = [i for i, n in enumerate(NAMES) if not n.startswith("n6")]; o["without_n6"] = summary(trade(scores(Yr, (2024, 2025), range(5), nc), Yr, lambda P: P.mean(0))[0])
@@ -102,4 +102,4 @@ if all(o["checks"].values()):                                                   
     pm = []
     for i in range(200 if MODE == "real" else 10): ys = shuffled(Yr, rng); pm.append(float(trade(scores(ys, (2024, 2025), [0]), ys, lambda P: P[0])[0]["y"].mean()))
     o["perm"] = {"n": len(pm), "p": float((1 + sum(x >= min(o["mean"], o["seed_median"]) for x in pm)) / (len(pm) + 1)), "top": float(max(pm))}; o["checks"]["perm<=5%"] = bool(o["perm"]["p"] <= 0.05 or MODE != "real")
-o["pass"] = bool(all(o["checks"].values()) and "perm" in o); json.dump(o, open(os.path.join(OUT, f"om_{MODE}.json"), "w"), indent=1); print(json.dumps({k: o[k] for k in o if k != "sha"}, indent=1)); print("OM_TEST_END")
+o["pass"] = bool(all(o["checks"].values()) and "perm" in o); json.dump(o, open(os.path.join(OUT, f"{TAG}_{MODE}.json"), "w"), indent=1); print(json.dumps({k: o[k] for k in o if k != "sha"}, indent=1)); print("OM_TEST_END")

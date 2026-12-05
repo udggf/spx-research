@@ -47,3 +47,9 @@ Look-ahead test of all inputs; outcomes shuffled between days (no pass); planted
 - **Months:** the first setup with a full history is in February 2022, so the first scored month is February 2023 (34 months, not 35).
 - **VIX after 2 Nov 2025:** the VIX file ends 3 Nov 2025; regime VIX inputs for 3-19 Nov 2025 carry the last value (stale, not future); step V is empty for those days.
 - **A crash:** if the real run dies before `v3_real.json` exists and nothing was printed, `v3_real.started` is deleted and the identical fingerprint is run once more; logged. Output goes to `su_out/v3_log_real.txt`.
+
+## RESULT (5 Dec 2026, the one real run): FAIL
+- **v3 traded only 14 setups** (all in early 2023), -23% of premium a trade at pessimistic fills (optimistic -10%). From the second half of 2023 on, the monthly tree predicted no setup above 0, so it stood aside.
+- **Every eligible setup** (1,408 scored, Feb 2023 - Nov 2025): -14.6% of premium a trade at pessimistic fills; random entries with the same plan -12.7% (95th percentile -2.6%).
+- Shown after the run (not tests): over all 1,764 real setups 2022-2025, **SPY result 0.00 R** (2022 +0.07, 2023 +0.04, 2024 -0.04, 2025 -0.04); option result -14.0% pessimistic, **-1.6% optimistic** (45% winners). The same trigger at FAKE levels: +0.08 R, option +0.6% optimistic. Open module -0.24 R (worse than the day module +0.02 R). Week and 2-day levels positive (+0.22 to +0.36 R) but only 13-35 setups each. Median gap between pessimistic and optimistic fills: 10.6% of premium; median entry premium $1.45.
+- **Reading:** the setups themselves earn nothing on SPY in 2022-2025 (as on 2018-2020), and real levels do no better than fake ones. Whatever the fill assumption, there was nothing for the learner to select: it correctly stood aside. The pass would have needed the setups to carry a direction edge; they do not, in this form.

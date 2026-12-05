@@ -24,6 +24,7 @@ if r.duplicated(["di", "m"]).any(): raise RuntimeError("duplicate bars")
 DAYS_ALL = np.array(sorted(r["di"].unique()))
 def mat(col): return r.pivot(index="di", columns="m", values=col).reindex(index=DAYS_ALL, columns=range(571, 961)).to_numpy(float)
 O0, H0, L0, C0, V0 = mat("open"), mat("high"), mat("low"), mat("close"), mat("volume")
+O0, H0, L0, C0 = [np.round(Z * 1e4) for Z in (O0, H0, L0, C0)]                              # audit 3 (Fable): integer price ticks (1/10,000 $), so ties are exact and reflection is exact; all thresholds are relative
 ROW = {int(d): i for i, d in enumerate(DAYS_ALL)}
 ALLD = [int(d) for d in DAYS_ALL if TRAIN(int(d)) or JUDGE(int(d))]
 
@@ -436,7 +437,9 @@ def book_job(args):
     day = Day(WORLD, d); cs = from_rows(rows) if rows else []
     if kind == "A": fn = clarity
     else:
-        pr = feats(pd.DataFrame(rows)) @ np.asarray(beta) if rows else []
+        df_ = pd.DataFrame(rows) if rows else None
+        if df_ is not None and "u_rel" not in df_.columns: df_ = add_urel(df_)                 # audit 3 (Qwen): same feature contract as the fit, defensively
+        pr = feats(df_) @ np.asarray(beta) if rows else []
         for cd, p_ in zip(cs, pr): cd["pred"] = float(p_)
         fn = lambda cd: cd["pred"]
     return [dict(cut=c_, **x) for c_ in (cuts if isinstance(cuts, list) else [cuts]) for x in run_book(day, cs, fn, c_, tie)]
@@ -572,7 +575,7 @@ def m_checks():
         n += 1
         if a != b: bad += 1; where.append([d, m, [k for k, (x, y) in enumerate(zip(a, b)) if x != y]])
     res["lookahead"] = [bad, n, where[:10]]
-    P0 = 1000.0; Wm = World(2 * P0 - O0, 2 * P0 - L0, 2 * P0 - H0, 2 * P0 - C0, V0); flip = {"recovery": "rejection", "rejection": "recovery"}
+    P0 = 1e7; Wm = World(2 * P0 - O0, 2 * P0 - L0, 2 * P0 - H0, 2 * P0 - C0, V0); flip = {"recovery": "rejection", "rejection": "recovery"}
     mb, mn, mwhere = 0, 0, []
     for d in rng.choice(ALLD, 25, replace=False):
         d = int(d); a, b = Day(WORLD, d), Day(Wm, d)
@@ -588,7 +591,7 @@ def m_checks():
 def m_plant(sign):
     """Alternate judged sessions: arm A's first trade of the day gets +/-0.3 sd in its direction, ramped over 3 minutes after entry and carried on
     (o, h, l, c of that day only). The next session is never planted, so no planted day seeds another planted day. The whole chain is rerun; on
-    planted sessions the planted trade must be found again (same minute and side) on >= 80% of sessions and its result must move by >= half the plant."""
+    planted sessions the planted trade must be found again (same minute and side) on >= 98% of sessions and its result must move by >= half the plant."""
     global WORLD
     cal = json.load(open(os.path.join(OUT, "calib.json"))); cA, sd = cal["c_A"], cal["train_sd_bp_at_cA"]
     Cd = load_cands(); jdays = [d for d in ALLD if JUDGE(d)]; Jd = Cd[Cd["di"].map(JUDGE)]
@@ -611,7 +614,7 @@ def m_plant(sign):
     json.dump(out, open(os.path.join(OUT, f"plant_{'pos' if sign > 0 else 'neg'}.json"), "w"), indent=1); print("plant", out, flush=True)
 
 
-def m_real():
+def _m_real_superseded():                                                                      # replaced by m_real below (audit 3: dead code renamed)
     ck = json.load(open(os.path.join(OUT, "checks.json"))); pp = json.load(open(os.path.join(OUT, "plant_pos.json"))); pn = json.load(open(os.path.join(OUT, "plant_neg.json")))
     if ck["lookahead"][0] or ck["mirror"][0] or not pp["pass"] or not pn["pass"] or not os.path.exists(os.path.join(OUT, "AUDIT_OK")):   # audit B6: refuse unless every check passed
         raise SystemExit(f"refused: checks {ck['lookahead'][:2]} {ck['mirror'][:2]}, plants {pp['pass']} {pn['pass']}, audit flag {os.path.exists(os.path.join(OUT, 'AUDIT_OK'))}")

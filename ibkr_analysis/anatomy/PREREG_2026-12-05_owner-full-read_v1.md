@@ -121,3 +121,10 @@ A run of the Amendment 3 engine finished before these fixes; its training and ch
 11. The engine's hash is stored in the check and plant files and in the final-audit flag; the real run refuses on any mismatch.
 12. Reported beside the primary: the result without the seven case days; background 4h split.
 Not adopted, with reasons: Qwen B1 (each cut's own book IS the judged rule at that cut); Qwen B2 (the plan's wait rule is for different timeframes); Qwen B4 (no cross back across the band today = 0 by the plan's wording); Qwen B6 (2021 is not in the data loader; the first sessions of each era start without a seed, stated here).
+
+## Amendment 5 (6 Dec 2026 ~03:15 AEST; after the third audit round: Kimi "RUN"; Fable "RUN if the mirror shows 0 mismatches, else fix ties"; Qwen one blocking claim; before any 2022-2025 result)
+Round-3 chain (superseded): look-ahead 0 of 300; mirror 29 of 1,325 (fails the gate); plants pass (found 100%, 3.5 / -3.7 of 4.2 bp); c_A 0.67 at 2.41 a session; cut_B within 6% of the rate.
+1. Prices are converted to integer ticks (1/10,000 $) at load, so equal wick and body, mid-range closes and band touches are exact ties in both the real and the mirrored day (Fable: the 2-3% mirror mismatches are float ties); every threshold is relative, so nothing else changes. Reflection uses P0 = 10,000,000 ticks.
+2. Qwen's blocking claim (arm B predictions built without `u_rel` in the book path) was checked and is not the case: every book, calibration and judged path takes its rows from `load_cands()`, which adds `u_rel`; a defensive `add_urel` is added in `book_job` anyway.
+3. The superseded first `m_real` is renamed; the plant docstring now says 98%.
+4. The whole chain is rerun in order from an empty `fr_out/` after this edit (Fable: stale-file risk); if the mirror still shows mismatches, the run stops and they are reported.

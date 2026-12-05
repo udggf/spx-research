@@ -7,11 +7,10 @@ import os, sys
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
-OUT = os.path.join(HERE, "su_out"); os.makedirs(OUT, exist_ok=True); np.seterr(all="ignore"); TR = os.environ.get("SU_TRUNC") == "1"
+OUT = os.path.join(HERE, "su_out"); os.makedirs(OUT, exist_ok=True); np.seterr(all="ignore"); TR = os.environ.get("SU_TRUNC", "")                                            # "YYYYMMDD:m": every price after that minute is spoiled
 r = LC.data("SPY").sort_values(["di", "m"]).reset_index(drop=True); CUT = {}
 if TR:
-    dd = np.sort(r["di"].unique()); g_ = np.random.default_rng(8); pick = g_.choice(dd[300:], 25, replace=False); CUT = {int(d): int(g_.integers(600, 880)) for d in pick}
-    bad = r["m"].to_numpy() > r["di"].map(CUT).to_numpy(float)
+    TD, TM = (int(x) for x in TR.split(":")); bad = (r["di"].to_numpy() > TD) | ((r["di"].to_numpy() == TD) & (r["m"].to_numpy() > TM))
     for c in ("open", "high", "low", "close", "volume"): r[c] = np.where(bad, r[c].to_numpy(float) * 1.37, r[c].to_numpy(float))
 px = LC.Px(r); days = px.days; nd = len(days); ERA = px.era; U15 = px.U(15)
 
@@ -167,12 +166,11 @@ if len(E):
     E["k"] = E["di"].map(kpos); E["above200"] = [float(DC[prev(k, 1)[0]] > sma200[k]) if prev(k, 1) and np.isfinite(sma200[k]) else np.nan for k in E["k"]]
     E["rv_terc"] = terc[E["k"].to_numpy()]; E["vix"] = [lastbefore(vd, vv, d) for d in E["di"]]; E["vix_vix3m"] = [lastbefore(vd, vv, d) / lastbefore(v3d, v3v, d) for d in E["di"]]
 if TR:
-    A = pd.read_parquet(os.path.join(OUT, "su_events.parquet")); ks = np.sort(list(CUT)); kp = {q: kpos[q] for q in ks}
-    clean = [q for q in ks if not any(0 < kp[q] - kp[e] <= 260 for e in ks if e != q)]
-    a = E[E["di"].isin(clean) & (E["m"] <= E["di"].map(CUT))]; b = A[A["di"].isin(clean) & (A["m"] <= A["di"].map(CUT))]
+    A = pd.read_parquet(os.path.join(OUT, "su_events.parquet")); before = lambda X: X[(X["di"] < TD) | ((X["di"] == TD) & (X["m"] <= TM))]
+    a, b = before(E), before(A); clean = [TD]
     J = a.merge(b, on=["di", "m", "fake", "module"], suffixes=("", "_a"), how="outer", indicator=True)
     cols = ["side", "lv", "S", "risk", "tr_h1", "tr_w", "rj_w", "rj_h4", "ema_side", "ema_rej", "above200", "rv_terc", "vix"]
-    print("clean spoiled days", len(clean), "| events before the cut: spoiled run", len(a), "saved", len(b), "| unmatched", int((J["_merge"] != "both").sum()))
+    print("cut", TR, "| events before the cut: spoiled run", len(a), "saved", len(b), "| unmatched", int((J["_merge"] != "both").sum()))
     JJ = J[J["_merge"] == "both"]
     for c in cols: print("  ", c, "%.2e" % float(np.nanmax(np.abs(JJ[c].to_numpy(float) - JJ[c + "_a"].to_numpy(float)))) if len(JJ) else "-")
     print("SU_TRUNC_END"); sys.exit()

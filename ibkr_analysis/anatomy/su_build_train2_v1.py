@@ -99,7 +99,7 @@ def find(k, fake):
     ev = []; shift = 0.4 * AR20[k] if fake else 0.0
     if not np.isfinite(AR20[k]): return ev
     sgn = 1 if (k % 2 == 0) else -1                                                              # fake levels: shifted up on even days, down on odd days (fixed now)
-    mods = [("open", [(j, j) for j in range(1, 9)])] + [("day", [(j - 4, j) for j in range(9 + 5, 300, 5)])]   # open: candles ending 09:32..09:39 as t; day: 5-minute candles ending 09:45..14:30
+    mods = [("open", [(j, j) for j in range(1, 10)])] + [("day", [(j - 4, j) for j in range(9 + 5, 300, 5)])]   # open: candles ending 09:32..09:40 as t (v3 Amendment 3); day: 5-minute candles ending 09:45..14:30
     taken = 0
     for mod, cands in mods:
         prev_c = None

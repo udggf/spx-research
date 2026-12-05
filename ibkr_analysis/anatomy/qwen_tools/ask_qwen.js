@@ -7,7 +7,7 @@ if (!k || !name || !pf) { console.log('usage: node ask_qwen.js NAME PROMPT_FILE 
 const out = path.join(__dirname, '..', 'qwen_out'); fs.mkdirSync(out, { recursive: true }); const prompt = fs.readFileSync(pf, 'utf8'); const t0 = Date.now();
 (async () => {
   const r = await fetch('https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], max_tokens: 32000, enable_thinking: true, thinking_budget: Number(process.env.QWEN_THINK || 12000), stream: true, stream_options: { include_usage: true } }) });   // cap thinking so the answer fits (a full 32k of thinking left no answer)
+    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], max_tokens: 32000, ...(/^qwen/.test(model) ? { enable_thinking: true, thinking_budget: Number(process.env.QWEN_THINK || 12000) } : {}), stream: true, stream_options: { include_usage: true } }) });   // cap thinking so the answer fits (a full 32k of thinking left no answer)
   if (!r.ok) { console.log('HTTP', r.status, (await r.text()).slice(0, 300)); process.exit(1); }
   let txt = '', buf = '', u = {}, fin = '', mdl = model; const dec = new TextDecoder();
   for await (const chunk of r.body) {

@@ -67,13 +67,14 @@ def detect(o, h, l, c):
             B = B15 = B20 = brk = None
             for k in K:                                                                 # B: first candle ending at/after the touch closing up above F
                 if k is None or k[0] < touch or k[0] > LAST_ENTRY: continue
-                if k[4] < F - tol: break
                 if k[4] > F and k[4] > k[1]:
                     body, wick = k[4] - k[1], min(k[1], k[4]) - k[3]; B = k[0]; B15 = B if wick >= 1.5 * body else None; B20 = B if wick >= 2.0 * body else None; break
             for k in K:                                                                 # break: independent scan, within 30 minutes of the touch
                 if k is None or k[0] < touch or k[0] > min(touch + 30, LAST_ENTRY): continue
                 if k[4] < F - tol: brk = k[0]; break
             out.append(dict(kind=kind, level=F, tol=tol, est_at=est, touch=touch, A=None if gap else touch, B=B, B15=B15, B20=B20, brk=brk, gap=gap))
+    thirds = {e["touch"] for e in out if e["kind"] == "third"}
+    out = [e for e in out if e["kind"] == "third" or (e["touch"] not in thirds and not any(abs(F - e["level"]) <= max(tf, e["tol"]) and est <= e["touch"] for F, est, tf in floors))]   # Amendment 2: a control touch is dropped once a floor exists at that level by then (causal), and never equals a primary trade
     return out, K
 
 
@@ -92,18 +93,25 @@ def outcome(craw, Km, entry, side, F, tol, hold, stop=True):
 def mirror(o, h, l, c, side): return (o, h, l, c) if side > 0 else (-o, -l, -h, -c)
 
 
-rows, rng, cplant = [], np.random.default_rng(20261205), C.copy()
+rng = np.random.default_rng(20261205)
+if PLANT:                                                                         # Amendment 2: plant a smooth path on o, h, l, c (+0.3 sd = 7 bp over 30 minutes after each real third-visit A entry, carried on), then rerun the whole chain
+    O2, H2, L2, C2 = O.copy(), H.copy(), L.copy(), C.copy()
+    for d in px.days:
+        k = px.row[d]
+        for side in (1, -1):
+            for e in detect(*mirror(O[k], H[k], L[k], C[k], side))[0]:
+                if e["kind"] == "third" and e["A"] is not None:
+                    j = e["A"] - 571; ramp = np.ones(390); ramp[j + 1:j + 31] = 1 + side * 7e-4 * np.arange(1, 31)[: len(ramp[j + 1:j + 31])] / 30; ramp[j + 31:] = 1 + side * 7e-4
+                    for Z in (O2, H2, L2, C2): Z[k] = Z[k] * ramp
+    O, H, L, C = O2, H2, L2, C2
 events = {}
 for d in px.days:
     k = px.row[d]; o, h, l, c = O[k], H[k], L[k], C[k]
     for side in (1, -1):
         ev, Km = detect(*mirror(o, h, l, c, side)); events[(d, side)] = (ev, Km)
-        for e in ev:
-            if PLANT and e["kind"] == "third" and e["A"] is not None:                  # plant on a copy of the closes: +0.3 sd of A_30 (23.6 bp -> 7 bp) over the next 30 minutes
-                j = e["A"] - 571; cplant[k, j + 1:j + 31] = cplant[k, j + 1:j + 31] * (1 + side * 7e-4)
 rows = []
 for d in px.days:
-    k = px.row[d]; craw = (cplant if PLANT else C)[k]
+    k = px.row[d]; craw = C[k]
     for side in (1, -1):
         ev, Km = events[(d, side)]
         for e in ev:
@@ -151,7 +159,7 @@ res = {"mode": "plant" if PLANT else "real", "days": int(T["di"].nunique()), "lo
        "control_random_30": st(P["rand_30"], P["di"].to_numpy()), "control_random_30_nostop": st(P["rand_30_nostop"], P["di"].to_numpy()),
        "A30_no_stop": st(P["A_30_nostop"], P["di"].to_numpy()),
        "shown": {f"{nm}_{hd}": st(P[f"{nm}_{hd}"], P["di"].to_numpy()) for nm in ("A", "B", "B15", "B20") for hd in HOLDS},
-       "break_trade_30": st(T.loc[T["kind"] == "third", "brk_30"], T.loc[T["kind"] == "third", "di"].to_numpy())}
+       "break_trade_30": st(P["brk_30"], P["di"].to_numpy())}
 a = res["primary_A30"]; pp = res["by_period"]
 res["pass"] = bool(a.get("n", 0) >= 100 and a["mean_bp"] >= 4 and a["lb5"] > 0 and a["mean_bp"] - res["control_first_touch_A30"].get("mean_bp", 99) >= 3
                    and a["mean_bp"] - res["control_random_30"].get("mean_bp", 99) >= 3 and all(pp.get(p, {}).get("mean_bp", -1) > 0 for p in ("2019_2020", "2022_2025")))

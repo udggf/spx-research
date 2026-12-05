@@ -35,3 +35,9 @@ The first script had serious faults (no real run was made): ceiling (put) return
 6. Look-ahead: every entry (A, B, B15, B20, break, first-touch A) recomputed with all prices after it spoiled; the same event must give the same entry.
 7. Plant: real third-visit A entries get +0.3 sd of the 30-minute result (7 bp) in the trade's direction over the next 30 minutes, on a copy of the closes; the whole chain is rerun. It passes.
 **Note:** a first plant run at 4 bp (too small for the registered 0.3 sd) printed the planted primary's 5% bound (+3.6 bp) and which gates failed (only "mean at least 4 bp"); with 4 bp planted, this hints that the real primary mean is under about 4 bp. Recorded here before the real run.
+
+## Amendment 2 (5 Dec 2026, after Qwen's re-audit `qwen_out/tt_audit2_qwen.md`; Kimi's re-audit failed on a dropped connection and is retried on this version; before the real run)
+1. The plant is a smooth path on open, high, low and close together (+7 bp ramped over the 30 minutes after each real third-visit A entry, carried on after), and the whole chain (detection, entries, stops, controls, statistics) is rerun on the planted prices.
+2. First-touch control: a control touch is dropped once a floor exists at that level by the time of the touch (causal), and a control trade never equals a primary trade (same touch minute).
+3. B no longer stops scanning at a close below the floor (that condition was not in the plan); the break statistic uses only rows with an A entry.
+4. Kept as is, stated here: each floor's tolerance is the one at the time the floor formed (the day's mean 5-minute range so far at that moment); it is used for the touch, the stop and the controls.

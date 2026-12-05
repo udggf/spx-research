@@ -30,3 +30,11 @@ A first run of the unaudited script wrote `rx_out/rx_result.json`; it was not op
 6. The look-ahead test is 300 random (trade, decision minute) pairs: every SPY price after the decision bar and every option bar from the decision's fill bar on is spoiled, and the whole decision (cap price and sign) must be identical: 300 of 300.
 7. C scans for a sign up to T's own exit (no 15:55 limit). Reported also: the share of trades with a sign before T's exit, fill lags, and expiry-value fills.
 8. The year rule needs all four years present, under each fill.
+
+## RESULT (5 Dec 2026, after Amendment 1; `rx_result_v1.json`): B (owner's reversal exit) NOT SHOWN better than T's own exit
+- 852 of T's 985 trades priced (130 on days with no same-day option file, 3 with no entry print); look-ahead 0 of 300; `mv_c` check 0 mismatches. Median premium $1.48.
+- **Fair fills (opens):** A +0.18% of premium a trade, B +0.29%, C -0.29%. B - A +0.11 points, day-clustered 5% bound -2.86. By year B - A: 2022 -3.3, 2023 +4.9, 2024 +0.5, 2025 -0.7.
+- **Pessimistic fills:** A -12.2%, B -11.2%, C -12.5%. B - A +0.98 points, bound -1.68. By year: 2022 -3.4, 2023 +4.9, 2024 +1.2, 2025 +1.1.
+- B exits: 95% on the reversal sign, 3-5% on the 50% cap, 1.5% at 15:55; median hold 19 minutes for both A and B. A sign appeared before T's own exit in 48% of trades; exiting on it (C) was slightly worse than T's exit (-0.3 to -0.5 points).
+- SPY move to the exit: A +1.39 bp a trade, B +0.42 bp.
+- **Reading:** on T's entries, the owner's reversal exit and T's exit are worth about the same; neither turns the trades positive. The exit is not where T's money is lost: the entries carry no direction edge in the first minutes (see the direction assessment), so no exit rule can rescue them.

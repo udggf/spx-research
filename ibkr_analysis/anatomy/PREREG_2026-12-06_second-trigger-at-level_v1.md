@@ -44,3 +44,17 @@ only). An event is "stretched" when the trade's side times z is >= 1 on any of t
 and not-stretched events. The definition of "overstretched" is Claude's reading and still to be confirmed by the owner.
 Audit fixes before the run (Qwen): 10-minute gap counted from the trigger second; MINUTE kept on setups without a SECOND fill; prices at a
 horizon at most 30 s old and after the entry; years asserted 2019-2020; time zone asserted; short-sample guards; share of days above 4 bp added.
+
+## Result (6 Dec 2026 ~10:30 AEST; `fr_sec_v1.py`, output `fr_out/sec_trigger_2019_2020.json`): FAIL, not taken further
+499 days; 21,135 armed setups that triggered inside the minute (20,991 SECOND fills, mean lag 1.3 s). The "stray" count (1.16 M) is almost
+all seconds with volume but no price (NaN close); alignment checked: second-to-minute shift 0 fits, the last second's close matches the 1m close.
+- SECOND (enter at the trigger second): + 60 s -0.03 bp (bound -0.10), + 120 s -0.08, + 300 s -0.06 (bound -0.22; 2019 +0.01, 2020 -0.14).
+  Random seconds: -0.01 / -0.02 / -0.04. Paired SECOND minus random at + 300 s: -0.03 (bound -0.18). Fails mean, bound and control.
+- MINUTE (wait for the 1m close beyond the line, 55% of triggers): + 60 s +0.13 (bound +0.04), + 300 s +0.11 (bound -0.07). Small.
+- Split by whether the minute then confirmed (uses the minute's close, so NOT tradable at the trigger second; shown only): confirmed +1.99 bp
+  at + 300 s from the trigger second, failed -2.58. The move after a trigger is real in size, but half the triggers reverse inside the
+  minute and cancel it.
+- Stretch split (amendment 1, shown only; 9.5% of events stretched): stretched -0.31 bp at + 300 s (bound -0.80), not stretched -0.04.
+  Same direction as the owner's rule, not significant.
+- Calls +0.02, puts -0.15 at + 300 s. The 5 minutes before the trigger: -0.17 bp (no chase here, unlike the full read).
+Reading: catching the trigger at the second does not help; waiting for the minute close keeps about +0.1 bp. Nothing near what an option needs.

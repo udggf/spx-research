@@ -9,13 +9,13 @@ import numpy as np, pandas as pd, lightgbm as lgb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lw_common as LC
 OUT = os.path.join(HERE, "om_out"); MODE = sys.argv[1]; assert MODE in ("noise", "planted", "real"); SEED = 20261207; AP = os.environ.get("OM_AP") == "1"; DF, TAG, LOW = ("om_v3.parquet", "omap", 1) if AP else ("om_v2.parquet", "om", 5)                # OM_AP=1: the air-pocket version
-SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("om_test_train2_v1.py", "om_build_train2_v1.py", "om_add_train2_v1.py", os.path.join("om_out", DF)) + (("om_ap_train2_v1.py",) if AP else ())}
+SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:16] for f in ("om_test_train2_v1.py", "om_build_train2_v1.py", "om_add_train2_v1.py", os.path.join("om_out", DF), "lw_common.py", "holdout_2021.py", "om_ap_train2_v1.py")}
 if MODE == "real":
     assert os.path.exists(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED")) and not os.path.exists(os.path.join(OUT, f"{TAG}_real.json")), "one real run only"
     for k in ("noise", "planted"): assert json.load(open(os.path.join(OUT, f"{TAG}_{k}.json")))["sha"] == SHA, f"rehearsal {k} is from other code or data"
     assert not json.load(open(os.path.join(OUT, f"{TAG}_noise.json")))["pass"] and json.load(open(os.path.join(OUT, f"{TAG}_planted.json")))["pass"], "a rehearsal misbehaved"
 BASE = json.load(open(os.path.join(OUT, "om_real.json")))["mean"] if AP and MODE == "real" else None
-R = pd.read_parquet(os.path.join(OUT, DF)); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119; HALF = R["di"].nunique(); R = R[R.groupby("di")["m"].transform("max") >= 890]; HALF -= R["di"].nunique()        # half-days (known from the calendar) are not traded
+R = pd.read_parquet(os.path.join(OUT, DF)); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119; HD = (20221125, 20230703, 20231124, 20240703, 20241129, 20241224, 20250703); print("days ending before 14:50 that are not calendar half-days:", sorted(set(R.loc[R.groupby("di")["m"].transform("max") < 890, "di"]) - set(HD))); HALF = int(R["di"].isin(HD).groupby(R["di"]).first().sum()); R = R[~R["di"].isin(HD)]        # half-days (known from the calendar) are not traded
 PLANS = [(s, h) for s in "CP" for h in (5, 15, 60, 240, "eod")]; DAYS = np.sort(R["di"].unique()); D, M = len(DAYS), 311; YR = DAYS // 10000
 di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN = np.arange(590, 901)
 
@@ -26,7 +26,7 @@ SG = ("mom5", "rsi6", "new0", "wick", "wick1", "body", "body0", "pl_d", "tr_d", 
 def grid(v): a = np.full((D, M), np.nan, np.float32); a[di, mi] = v; return a
 
 
-G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "rng", *SG, "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike") + (("thin_up", "thin_dn") if AP else ())}
+G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "rng", "vol5", "vol_day", *SG, "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike") + (("thin_up", "thin_dn") if AP else ())}
 Y = np.stack([grid(R[f"r_{s}{h}"].to_numpy(float)) for s, h in PLANS], 2)                           # net result at 3 cents
 EXIT = np.stack([np.where(MIN <= 925, 955, 9999) if h == "eod" else np.where(MIN + h <= 954, MIN + h + 1, 9999) for s, h in PLANS], 1)      # end of the exit minute (the entry is made in the minute after the decision); 9999 = plan not offered
 PR = np.stack([G["prem_c"] if s == "C" else G["prem_p"] for s, h in PLANS], 2); PIN = np.stack([G["pin_c"] if s == "C" else G["pin_p"] for s, h in PLANS], 2)
@@ -35,13 +35,13 @@ for k, (s, h) in enumerate(PLANS):
     ep = PIN[:, :, k]; ex = EXIT[:, k]; off = ex < 9999; S = np.full((D, M), np.nan); S[:, off] = CM[:, ex[off] - 571]
     iv = np.maximum((S - G["strike"]) if s == "C" else (G["strike"] - S), 0); w = off[None, :] & (ep > 0) & ~np.isfinite(Y[:, :, k]) & np.isfinite(iv); Y[:, :, k] = np.where(w, (iv - ep - 0.03) / np.where(ep > 0, ep, 1), Y[:, :, k]); filled += int(w.sum())
     Y[:, ~off, k] = np.nan
-NAMES = ["ivp", "cheap", "tleft", "rng", *SG, "n6_own", "hold"] + (["thin_ahead", "thin_behind"] if AP else [])
+NAMES = ["ivp", "cheap", "tleft", "rng", "vol5", "vol_day", *SG, "n6_own", "hold"] + (["thin_ahead", "thin_behind"] if AP else [])
 
 
 def feats(k, d=slice(None)):                                                                      # (days, minutes, inputs) for plan k; signed inputs flip for a put
     s, h = PLANS[k]; z = 1 if s == "C" else -1; hold = np.broadcast_to(np.where(EXIT[:, k] < 9999, EXIT[:, k] - MIN - 1, np.nan).astype(np.float32), G["ivp"][d].shape)
     n = "n6_call" if s == "C" else "n6_put"
-    return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng")] + [z * G[c][d] for c in SG] + [G[n][d], hold] + (([G["thin_up"][d], G["thin_dn"][d]] if s == "C" else [G["thin_dn"][d], G["thin_up"][d]]) if AP else []), 2)
+    return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng", "vol5", "vol_day")] + [z * G[c][d] for c in SG] + [G[n][d], hold] + (([G["thin_up"][d], G["thin_dn"][d]] if s == "C" else [G["thin_dn"][d], G["thin_up"][d]]) if AP else []), 2)
 
 
 def shuffled(Y, rng):                                                                             # whole days' results exchanged inside each year
@@ -99,8 +99,8 @@ res = scores(Yr, (2024, 2025), range(5)); t, miss = trade(res, Yr, lambda P: P.m
 o["low5"] = low5(t) if len(t) else None; o["seed_means"] = [float(trade(res, Yr, lambda P, j=j: P[j])[0]["y"].mean()) for j in range(5)]; o["seed_median"] = float(np.median(o["seed_means"]))
 yrs = o["by_year"]; o["checks"] = {**({"better than without": o["mean"] > BASE} if AP and MODE == "real" else {}), "mean>=3%": o["mean"] >= 0.03, "low5>0": bool(o["low5"] is not None and o["low5"] > 0), "both_years>0": len(yrs) == 2 and all(v[1] > 0 for v in yrs.values()), "n>=200": o["n"] >= 200, "5c>0": o["at_5c"] > 0, "seed_median>=3%": o["seed_median"] >= 0.03}
 if MODE == "real": os.remove(os.path.join(OUT, TAG.upper() + "_RUN_ALLOWED"))
-print(json.dumps(o, indent=1), flush=True)
-if MODE == "real":
+print(json.dumps(o, indent=1), flush=True); json.dump(o, open(os.path.join(OUT, f"{TAG}_{MODE}.json"), "w"), indent=1)                # saved at once
+if True:
     nc = [i for i, n in enumerate(NAMES) if not n.startswith("n6")]; o["without_n6"] = summary(trade(scores(Yr, (2024, 2025), range(5), nc), Yr, lambda P: P.mean(0))[0])
 if all(o["checks"].values()):                                                                     # the 200 shuffled refits: only needed when everything else passed; single-seed, compared with the median single seed
     pm = []

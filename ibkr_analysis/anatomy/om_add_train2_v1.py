@@ -26,6 +26,8 @@ def candles(a, k):                                                              
     return np.column_stack([np.minimum(570 + (u + 1) * k, 960), a[f, 1], np.maximum.reduceat(a[:, 2], f), np.minimum.reduceat(a[:, 3], f), a[l, 4]]) if len(a) else np.zeros((0, 5))
 
 
+VC = {}                                                                                          # volume: cumulative by minute (index m - 571) and of the 5 minutes ending at each minute
+for d, a in D.items(): v = np.zeros(390); jj = (a[:, 0] - 571).astype(int); ok = (jj >= 0) & (jj < 390); v[jj[ok]] = np.nan_to_num(a[ok, 6]); c = np.cumsum(v); VC[d] = (c, c - np.concatenate([np.zeros(5), c])[:390])
 C = {k: {d: candles(a, k) for d, a in D.items()} for k in (1, 5, 60, 240, 390)}
 EM, H1 = {}, {}                                                                                  # EMAs on the continuous 5-minute and 1-hour series of each era
 for e in sorted({a[0, 5] for a in D.values()}):
@@ -48,7 +50,7 @@ def rej(q, hi, lo):                                                             
 def place(s0, hi, lo): return float(np.clip((s0 - (hi + lo) / 2) / ((hi - lo) / 2), -4, 4)) if hi > lo else np.nan
 
 
-NEW = ["pl_d", "tr_d", "rj_1", "rj_5", "pl_h1", "tr_h1", "rj_h1", "pl_h4", "tr_h4", "rj_h4", "pl_w", "tr_w", "rj_w", "wick1", "body", "body0", "ema20", "ema_run", "ema_rib", "ema_rej", "ema_h1", "vwap"]; V = np.full((n0, len(NEW)), np.nan)
+NEW = ["pl_d", "tr_d", "rj_1", "rj_5", "pl_h1", "tr_h1", "rj_h1", "pl_h4", "tr_h4", "rj_h4", "pl_w", "tr_w", "rj_w", "wick1", "body", "body0", "ema20", "ema_run", "ema_rib", "ema_rej", "ema_h1", "vwap", "vol5", "vol_day"]; V = np.full((n0, len(NEW)), np.nan)
 for d, g in R.groupby("di"):
     k = ix[d]; e = D[d][0, 5]; pv = []
     for q in range(k - 1, k - 6, -1):
@@ -56,6 +58,7 @@ for d, g in R.groupby("di"):
         pv.append(days[q])
     a = D[d]; m1, m5, mh, m4 = (C[x][d] for x in (1, 5, 60, 240)); vv = np.nan_to_num(a[:, 6]); cv, cpv = np.cumsum(vv), np.cumsum(np.nan_to_num(a[:, 2:5].mean(1)) * vv); E_, rn, p5 = EM[d]; eh, q6 = H1[d]
     P1, P4 = ([np.concatenate([C[x][p] for p in pv[:n][::-1]]) if len(pv) >= n else None for x, n in ((60, 2), (240, 3))]); PW = np.concatenate([C[390][p] for p in pv[::-1]]) if len(pv) >= 5 else None
+    p20 = days[k - 20:k] if k >= 20 and D[days[k - 20]][0, 5] == e else None; MD, M5 = (np.median([VC[p][0] for p in p20], 0), np.median([VC[p][1] for p in p20], 0)) if p20 is not None else (None, None)
     for i, m, u in zip(g.index, g["m"], g["u"]):
         j = int((a[:, 0] <= m).sum()) - 1; b = a[a[:, 0] <= m - 5]
         if j < 1 or a[j, 0] != m or not np.isfinite(a[j, 4]) or not len(b): continue
@@ -74,6 +77,8 @@ for d, g in R.groupby("di"):
         gh = q6 + int((mh[:, 0] <= m).sum()) - 1
         if gh >= 0: x["ema_h1"] = (s0 - eh[gh]) / u
         if cv[j] > 0: x["vwap"] = (s0 - cpv[j] / cv[j]) / u
+        jm = int(m) - 571; j5 = 570 + ((int(m) - 570) // 5) * 5 - 571                               # volume against the same clock time of the last 20 sessions (log)
+        if MD is not None and MD[jm] > 0 and M5[j5] > 0: x["vol_day"], x["vol5"] = float(np.log(max(VC[d][0][jm] / MD[jm], 0.05))), float(np.log(max(VC[d][1][j5] / M5[j5], 0.05)))
         V[i] = [x.get(c, np.nan) for c in NEW]
 R[NEW] = V; assert len(R) == n0
 if TR:

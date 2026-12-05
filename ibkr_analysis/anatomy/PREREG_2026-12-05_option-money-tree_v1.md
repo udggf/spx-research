@@ -58,3 +58,10 @@
 - **Half-days** (early close, known from the calendar) are not traded or trained on.
 - **Second outside audit** (`fable_out/GEMINI_2026-12-05_option-money-audit2.md`) applied: the permission file is removed only when the result is about to be printed; the air-pocket script is part of the code check; guards for empty windows.
 - **Look-ahead test of the look-back and EMA inputs:** every 40th day has all prices after a random minute spoiled; rows up to that minute must come out the same. Result below.
+
+## Amendment 7 (5 Dec 2026, about 16:10 AEST; before any option result is read; after Fable's final review, `fable_out/FABLE_2026-12-05_option-money-final-review.md`: no proven leak, three things to fix first)
+- **Owner: volume is a key input.** Two added, not flipped for a put: the last finished 5 minutes' volume and the day's volume so far, each against the median of the same clock time on the previous 20 sessions (log). 34 inputs. Closed.
+- **Older inputs checked for look-ahead (review B1):** 5-minute candles carry the END minute (first label 575, close equal to the 1-minute close at 575); the typical-move unit uses the same minute of the previous 20 sessions only; the minute file holds no reserved date (0 rows of 2021, 0 after 19 Nov 2025); the frozen tree's read uses candles closed at its decision minute (its own no-hindsight test: 0 of 200 rows differ).
+- **Half-days by the calendar:** 25 Nov 2022, 3 Jul and 24 Nov 2023, 3 Jul, 29 Nov and 24 Dec 2024, 3 Jul 2025.
+- **The result is saved the moment it is computed;** the "without the frozen tree's read" line is also run in rehearsals; the code check covers the shared library files.
+- **Written down, already in the code:** plans under 5 cents of premium at the decision are not offered; each tree uses 70% of rows and of inputs; the shuffled-refit rule is (1 + count) / 201 <= 5%, the code governs. Air pockets: "better than without" counts only together with its 1% bound.

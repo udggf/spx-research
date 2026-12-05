@@ -88,3 +88,20 @@ Fidelity after the fixes (at each case's decision minute, the code's highest-sco
 Training-period facts seen before this amendment (2019-2020 only): c_A = 0.67 gives 2.62 trades a day; arm B's ridge gave all seven sign weights about 0 (largest 0.01 bp per unit), cross-validated error flat across penalties, and no training prediction reached 4 bp.
 1. **This test judges the SPY move only (direction skill), not option money.** Pass, for each arm: mean SPY move per trade > 0 with a day-clustered 2.5% bound > 0; at least 100 trading days with trades; positive in at least 3 of 2022, 2023, 2024, 2025; and better than each control with the day-clustered 2.5% bound of the paired per-day difference above 0 (side-shuffled control: its per-trade expectation is computed exactly as the mean over 200 random side draws; random-minute control: per-day means). No fixed bp level. The 4 bp line (what a same-day ATM option roughly needs) is reported for information only.
 2. **Arm B's trade rule:** no 4 bp cut-off. Its cut-off is set on 2019-2020 like arm A's: the prediction level at which arm B averages the same number of trades a day as arm A on the training years (2.62), so the two arms trade equally often and differ only in how candidates are ranked.
+
+## Amendment 3 (6 Dec 2026 ~01:30 AEST; after the Qwen and Kimi code audits `qwen_out/fr_audit_qwen.md`, `qwen_out/fr_audit_kimi.md`; before any 2022-2025 result)
+The engine was rewritten; every result file of the first version (calibration, arm B fit, checks, plants) was moved to `fr_out/old/` and is regenerated. First-version facts seen (training years and checks only): c_A 0.67 at 2.62 trades a day; arm B weights about 0; look-ahead 0 of 300 (on the narrower comparison); mirror 30 of 1,060 mismatches; positive plant recovered 1.6 of 4.1 bp (fail). Fixes:
+1. U before the third complete 5m candle = the previous session's U (same era), never a later candle of the day.
+2. Arm B's volatility input: the candidate's own U divided by the mean full-day U of the previous 20 sessions (same era); no same-day average.
+3. Level score and stop are both taken at the pattern candle's end (where the story happened), with the zones known then.
+4. Bollinger sign = consecutive closes back across the middle band after the last close on the other side.
+5. Arm B gets the zone test count as an input; its validation folds skip the first trading day after training (one-day embargo).
+6. Trade rate per session uses every eligible session in the denominator.
+7. The wait rule ("opposite side on a different timeframe within 0.05 of the best") is applied to the candidate stream before the entry cut-off; for arm B the window is 0.05 x the training prediction sd.
+8. Exits on a ceiling (floor) use only real opposing zones, recomputed as they form; continuation references use each zone's own frozen tolerance and no "first close beyond" condition.
+9. Random-minute control: same management as the trades (opposite-candidate exits included), invalid minutes redrawn.
+10. Look-ahead check: swings, zones, trend types, candidates (all fields) and completed trades up to the minute, on a truncated panel, volume medians not restored. Mirror: symmetric zigzag tie-break.
+11. Plant: alternate judged sessions (no planted day seeds another), ramp over 3 minutes then carried, planted trade must be found on >= 80% of sessions and move by >= half the plant (both signs).
+12. The real run refuses to start unless the look-ahead and mirror checks show 0 mismatches, both plants pass, and the final audit flag file exists.
+13. Background (daily, 4h, 1h) trend per session computed for the splits; 10 / 20-minute holds via FR_HOLD; per-session rates over all judged sessions; per-day demeaned result; arm A vs B paired by day.
+Fidelity after the rewrite: 6 of 7 (unchanged; case 4 differs).

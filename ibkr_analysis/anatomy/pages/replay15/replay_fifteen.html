@@ -36,7 +36,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <div class="wrap">
   <h1>Replay Fifteen: moments the bot got wrong</h1>
-  <p class="sub">Fifteen moments where the coded read traded and lost, drawn at random from ordinary days in 2022–2025 (no FOMC or tariff days, none you have seen before). The chart stops at the bot's decision minute (New York time). The bot's side and the date stay hidden until you answer. Call, put or skip; your answers save automatically. Scored on the SPY move after the decision.</p>
+  <p class="sub">Twenty moments where the coded read traded and lost, drawn at random in 2022–2025, none you have seen before: cases 1–15 on ordinary days, cases 16–20 on FOMC or April 2025 tariff days (marked "news day"). The chart stops at the bot's decision minute (New York time). The bot's side and the date stay hidden until you answer. Call, put or skip; your answers save automatically. Scored on the SPY move after the decision.</p>
   <div class="bar"><span class="case" id="caseLbl">Loading…</span>
     <div class="seg" role="group" aria-label="Candle size"><button id="tf1" aria-pressed="true">1m</button><button id="tf5" aria-pressed="false">5m</button><button id="tf15" aria-pressed="false">15m</button><button id="tf60" aria-pressed="false">1h</button></div></div>
   <div class="panel"><canvas id="cv" aria-label="SPY candles up to the decision minute"></canvas>
@@ -89,7 +89,7 @@ function draw(){
 }
 function show(){
   const c = CASES[i], a = ans[c.id], out = document.getElementById("out");
-  document.getElementById("caseLbl").textContent = `Case ${i + 1} of ${CASES.length} · decision at ${hm(c.em)} New York · answered ${Object.keys(ans).length}`;
+  document.getElementById("caseLbl").textContent = `Case ${i + 1} of ${CASES.length} · decision at ${hm(c.em)} New York${c.news ? " · news day" : ""} · answered ${Object.keys(ans).length}`;
   for (const id of ["aC","aP","aS"]) document.getElementById(id).disabled = !!a;
   sel = new Set(a ? (a.why || []) : []); for (const b of chipsEl.querySelectorAll("button")) b.setAttribute("aria-pressed", sel.has(b.textContent));
   document.getElementById("prev").disabled = i === 0; document.getElementById("next").textContent = i === CASES.length - 1 ? "Finish" : "Next";

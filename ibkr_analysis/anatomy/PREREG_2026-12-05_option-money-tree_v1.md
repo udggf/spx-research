@@ -22,3 +22,6 @@
 
 ## Files
 `om_build_train2_v1.py`, `om_test_train2_v1.py`, `n6_wf_score_train2_v1.py`. Independent audit before any result is read.
+
+## Amendment 1 (5 Dec 2026, before any option result is computed; owner: "held doesnt have to be 15 or 45m can be shorter")
+- **Plans:** call or put, held 5, 15 or 45 minutes (six plans instead of four). Nothing else changes. The same costs apply to the 5-minute plan, and the permutation check covers the larger choice.

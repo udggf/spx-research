@@ -67,8 +67,14 @@ for e in ent:
     arms = {"ATM21": (pick_exp(21), 1.00), "ITM21": (pick_exp(21), 0.97), "OTM21": (pick_exp(21), 1.03), "ATM7": (pick_exp(7), 1.00), "ATM35": (pick_exp(35), 1.00)}
     ref_exp = e["exp"].strftime("%Y-%m-%d"); ref_exp = ref_exp if ref_exp in exps else pick_exp((e["exp"] - pd.Timestamp(d0)).days)
     path_days = [d[k] for k in range(i, min(i + 21, n))]
-    def series(ex, K, right="C"):
-        return [cl.get((ex, right, K, dd), np.nan) for dd in path_days]
+    def series(ex, K, right="C"):                                                              # option close each day; on and after expiry: what it is worth exercised at that day's SPY close (Amendment 1)
+        out = []
+        for k, dd in enumerate(path_days):
+            v = cl.get((ex, right, K, dd), np.nan)
+            if dd >= ex: v = max(c[i + k] - K, 0.0) if right == "C" else max(K - c[i + k], 0.0)
+            out.append(v)
+        return out
+    def last_i(ex): return max(k for k, dd in enumerate(path_days) if dd <= ex)
     rec = dict(entry=d0, tg=e["tg"], spy=S0, vix=float(vix[i]))
     for nm, (ex, mult) in list(arms.items()) + [("REF", (ref_exp, e["K"] / S0))]:
         if ex is None: continue
@@ -76,8 +82,9 @@ for e in ent:
         if K is None: continue
         p = series(ex, K); rec[nm + "_p"] = p
         tot_n += 1; late_n += int((ex, "C", K, d0) in late)
-        if nm == "REF": hold = e["exit_i"] - i; rec["REF_ret"] = (p[hold] - p[0] - COST) / p[0] if hold < len(p) and np.isfinite(p[hold]) and p[0] > 0 else np.nan
-        else: rec[nm + "_ret10"] = (p[10] - p[0] - COST) / p[0] if len(p) > 10 and np.isfinite(p[10]) and p[0] > 0 else np.nan
+        Lx = last_i(ex)
+        if nm == "REF": hold = min(e["exit_i"] - i, Lx); rec["REF_ret"] = (p[hold] - p[0] - COST) / p[0] if hold < len(p) and np.isfinite(p[hold]) and p[0] > 0 else np.nan
+        else: k10 = min(10, Lx); rec[nm + "_ret10"] = (p[k10] - p[0] - COST) / p[0] if np.isfinite(p[k10]) and p[0] > 0 else np.nan
         if nm == "ATM21": rec.update(atm_exp=ex, atm_K=K)
     # design 2 inputs
     if "atm_exp" in rec:
@@ -86,7 +93,7 @@ for e in ent:
         kp, kc = pick_k(rec["atm_exp"], "P", 0.97 * S0), pick_k(rec["atm_exp"], "C", 1.03 * S0)
         if kp and kc: rec["skew"] = iv(cl.get((rec["atm_exp"], "P", kp, d0), np.nan), S0, kp, Tt, call=False) - iv(cl.get((rec["atm_exp"], "C", kc, d0), np.nan), S0, kc, Tt)
         # design 3 exits on ATM21
-        p = np.array(rec["ATM21_p"], float); p0 = p[0]; L = min(len(p) - 1, 20)
+        p = np.array(rec["ATM21_p"], float); p0 = p[0]; L = min(len(p) - 1, 20, last_i(rec["atm_exp"]))          # rules capped at expiry
         def ret(k): k = min(k, L); return (p[k] - p0 - COST) / p0 if np.isfinite(p[k]) and p0 > 0 else np.nan
         ex_rules = {"d10": 10, "d20": 20}; pk = p0; tr = None; tg_ = None; ivr = None; dec = None
         for k in range(1, L + 1):
@@ -110,5 +117,5 @@ out["design1_by_trigger"] = {tg: {c_: round(float(R.loc[R["tg"] == tg, c_].mean(
 out["design3"] = {c_: summ(c_) for c_ in [x for x in R if x.startswith("x_")]}
 for v in ("A_cheap", "skew"):
     if v in R:
-        m = R[v].median(); out["design2_" + v] = {"split": round(float(m), 4), "low": summ_ := {"n": int((R[v] <= m).sum()), "mean": round(float(R.loc[R[v] <= m, "ATM21_ret10"].mean()), 4)}, "high": {"n": int((R[v] > m).sum()), "mean": round(float(R.loc[R[v] > m, "ATM21_ret10"].mean()), 4)}}
+        m = R[v].median(); out["design2_" + v] = {"split": round(float(m), 4), "low": {"n": int((R[v] <= m).sum()), "mean": round(float(R.loc[R[v] <= m, "ATM21_ret10"].mean()), 4)}, "high": {"n": int((R[v] > m).sum()), "mean": round(float(R.loc[R[v] > m, "ATM21_ret10"].mean()), 4)}}
 json.dump(out, open(os.path.join(OUT, "dx_result_v1.json"), "w"), indent=1); print(json.dumps(out, indent=1)); print("DX_END")

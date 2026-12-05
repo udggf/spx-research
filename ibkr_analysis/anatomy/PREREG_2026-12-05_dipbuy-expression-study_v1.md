@@ -18,3 +18,6 @@ Fixed 10 days; fixed 20 days; +100% target (else 20 days); give back 40% from th
 - A choice is a candidate only if it beats the reference by at least 3% of premium per trade AND wins in at least 4 of the 5 clusters left out one at a time.
 - The sample is small (expected 30-60 trades) and in-sample for v2.0's design years: nothing here is a pass; the reserved-year toolkit test decides.
 - Expected: higher-delta and longer options steadier; exits mostly noise.
+
+## Amendment 1 (5 Dec 2026; after a first run showed counting errors, before reading its results as findings)
+- A 21-day call expires after about 15 trading days, so "20 days" and "else 20 days" rules fell after expiry and those trades were silently dropped (the +100% target then counted only its winners). Now every hold is capped at the option's expiry, and on or after expiry the option is valued at what it is worth exercised at that day's SPY close. The 7-day call's "10-day hold" is therefore held to expiry.

@@ -23,8 +23,8 @@ def mat(c): return r.pivot_table(index="di", columns="m", values=c).reindex(inde
 
 
 O, H, L, C, V = (mat(c) for c in ("open", "high", "low", "close", "volume")); LR = np.diff(np.log(C), axis=1); LR = np.c_[np.full(nd, np.nan), LR]   # LR[:, j] = return of minute j (j >= 1)
-R2 = LR ** 2; FULL = np.isfinite(C[:, 389 - 10])
-VIX = pd.read_csv(os.path.expanduser("~/mm/in/cboe_vix_daily_pre20251103.csv")); VIX["di"] = pd.to_datetime(VIX["DATE"]).dt.strftime("%Y%m%d").astype(np.int64); vmap = dict(zip(VIX["di"], VIX["CLOSE"]))
+R2 = LR ** 2; HD = {20221125, 20230703, 20231124, 20240703, 20241129, 20241224, 20250703}         # half-days by the calendar
+VIX = pd.read_csv(os.path.expanduser("~/mm/in/cboe_vix_daily_pre20251103.csv")); VIX["di"] = pd.to_datetime(VIX["DATE"]).dt.strftime("%Y%m%d").astype(np.int64); VIX = VIX.sort_values("di").reset_index(drop=True); vmap = dict(zip(VIX["di"], VIX["CLOSE"]))
 vd = np.sort(VIX["di"].to_numpy()); vc = VIX.set_index("di")["CLOSE"]
 P = pd.read_parquet(os.path.join(HERE, "om_out", "om_v1.parquet"), columns=["di", "m", "strike", "prem_c", "prem_p"]); P = P[(P["m"] >= 600) & (P["m"] <= 840) & (P["m"] % 5 == 0)]
 
@@ -39,7 +39,7 @@ def sigma_from_straddle(st, d):                                                 
 rows = []
 for d, g in P.groupby("di"):
     k = kix.get(int(d))
-    if k is None or k < 25 or not FULL[k]: continue
+    if k is None or k < 25 or int(d) in HD: continue
     pv = list(range(max(0, k - 63), k)); w = np.nanmedian(R2[pv], axis=0); w = np.where(np.isfinite(w), w, 0.0)   # clock: previous sessions only
     p20 = list(range(k - 20, k)); p5 = list(range(k - 5, k))
     rv5 = np.nansum(R2[p5]) / max(np.nansum(np.tile(w, (5, 1))[np.isfinite(R2[p5])]), 1e-12)
@@ -57,7 +57,7 @@ for d, g in P.groupby("di"):
         if cv_rem <= 0: continue
         IMc = s * np.sqrt(2 / np.pi)                                                            # expected |move| to the close in dollars
         sofar = np.nansum(R2[k, 1:j + 1]) / max(w[1:j + 1].sum(), 1e-12)
-        a = slice(max(j - 59, 1), j + 1); rr = LR[k, a]; rr = rr[np.isfinite(rr)]; rv60 = (rr ** 2).sum(); ds = 2 * (rr[rr < 0] ** 2).sum(); iv60 = Vrem * w[j + 1:j + 61].sum() / cv_rem
+        a = slice(max(j - 59, 1), j + 1); rr = LR[k, a]; rr = rr[np.isfinite(rr)]; rv60 = (rr ** 2).sum(); ds = 2 * (rr[rr < 0] ** 2).sum(); iv60 = Vrem * w[j + 1:j + 1 + len(rr)].sum() / cv_rem                       # same number of minutes on both sides
         quart = len(rr) * (rr ** 4).sum() / (3 * rv60 ** 2) if rv60 > 0 else np.nan
         hi, lo = np.nanmax(H[k, :j + 1]), np.nanmin(L[k, :j + 1]); brk = abs(S - O[k, 0]) / IMc * (2 * abs(S - (hi + lo) / 2) / (hi - lo)) if hi > lo else np.nan
         v60 = np.nansum(V[k, max(j - 59, 0):j + 1]) / np.nanmedian(np.nansum(V[p20, max(j - 59, 0):j + 1], 1))                 # before 10:30: since the open
@@ -65,15 +65,15 @@ for d, g in P.groupby("di"):
                     gap=gap, fh_range=fh if m >= 630 else np.nan, yday_range=yday, vol60=v60, vix=vix, vix5=vix5, fomc=fomc, min_to_14=float(840 - m) if fomc else np.nan, nfp=nfp, friday=int(dt.weekday() == 4), tleft=float(960 - m))
         for h in HOLDS:
             e = 955 if h == 9999 else m + h
-            if e > 955: continue
+            if e > 955 or (h == 9999 and 955 - m in (60, 120, 240)): continue           # no duplicate of a fixed hold
             Se = C[k, e - 571]
             if not np.isfinite(Se): continue
             IM = IMc * np.sqrt(w[j + 1:e - 571 + 1].sum() / cv_rem); y = float(np.log(max(abs(Se - S), 0.01) / IM))
-            rows.append(dict(base, h=float(e - m), y=y, IM=float(IM)))
+            rows.append(dict(base, h=float(e - m), hold_kind="close" if h == 9999 else str(h), y=y, IM=float(IM)))
 F = pd.DataFrame(rows)
 if TR:
     A = pd.read_parquet(os.path.join(OUT, "vb_rows.parquet")); ks = np.sort(list(CUT)); kp = {q: int(np.searchsorted(days, q)) for q in ks}
-    clean = [q for q in ks if not any(0 < kp[q] - kp[e] <= 70 for e in ks if e != q)]; J = F[F["di"].isin(clean) & (F["m"] <= F["di"].map(CUT))].merge(A, on=["di", "m", "h"], suffixes=("", "_a"))
+    clean = [q for q in ks if not any(0 < kp[q] - kp[e] <= 70 for e in ks if e != q)]; J = F[F["di"].isin(clean) & (F["m"] <= F["di"].map(CUT))].merge(A, on=["di", "m", "hold_kind"], suffixes=("", "_a"))
     print("clean spoiled days", len(clean), "of", len(ks), "| rows compared", len(J))
     for c in X[:-1]: print("  ", c, "%.2e" % float(np.nanmax(np.abs(J[c].to_numpy(float) - J[c + "_a"].to_numpy(float)))) if len(J) else "-", "missing mismatch", int((np.isnan(J[c].to_numpy(float)) != np.isnan(J[c + "_a"].to_numpy(float))).sum()))
     print("VB_TRUNC_END"); sys.exit()

@@ -27,3 +27,6 @@ LightGBM regression on y, depth 3, at least 2% of rows in a leaf, 400 trees, lea
 - The clock uses the median squared 1-minute return (robust to single jumps); ratios to the clock (inputs 1 and 5) carry a constant scale, which a tree ignores; implied moves use only ratios of clock sums, where it cancels.
 - The implied move comes from the straddle price at the nearest traded strike through the normal model (straddle at strike K = s (2 phi(x) + x (2 Phi(x) - 1)), x = (S - K) / s), expected move to the close = s sqrt(2 / pi).
 - Before 10:30, the "last 60 minutes" inputs use the minutes since the open.
+
+## Amendment 2 (5 Dec 2026, before any result; outside audit by Qwen 4 Max, `fable_out/QWEN_2026-12-05_v3-stepB-audit.md`)
+- VIX file sorted by date before lookup (it was read by position). Half-days dropped by the calendar list, not by "has a 15:50 price". Downside semivariance compared with the implied variance of the same number of minutes. The to-close hold is skipped when it equals a fixed hold (no duplicate rows); holds carry a kind label. Rehearsal shuffle never leaves a day with its own outcomes and prints rows lost. The FOMC side check is produced by a separate script after the real run (it needs 13:50 option prices).

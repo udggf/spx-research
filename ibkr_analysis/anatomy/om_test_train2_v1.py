@@ -13,8 +13,9 @@ SHA = {f: hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest()[:
 if MODE == "real":
     assert os.path.exists(os.path.join(OUT, "OM_RUN_ALLOWED")) and not os.path.exists(os.path.join(OUT, "om_real.json")), "one real run only"
     for k in ("noise", "planted"): assert json.load(open(os.path.join(OUT, f"om_{k}.json")))["sha"] == SHA, f"rehearsal {k} is from other code or data"
-    os.remove(os.path.join(OUT, "OM_RUN_ALLOWED"))
+    assert not json.load(open(os.path.join(OUT, "om_noise.json")))["pass"] and json.load(open(os.path.join(OUT, "om_planted.json")))["pass"], "a rehearsal misbehaved"
 R = pd.read_parquet(os.path.join(OUT, "om_v2.parquet")); assert R["di"].min() >= 20220110 and R["di"].max() <= 20251119
+if MODE == "real": os.remove(os.path.join(OUT, "OM_RUN_ALLOWED"))
 PLANS = [(s, h) for s in "CP" for h in (5, 15, 60, 240, "eod")]; DAYS = np.sort(R["di"].unique()); D, M = len(DAYS), 311; YR = DAYS // 10000
 di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN = np.arange(590, 901)
 
@@ -22,20 +23,20 @@ di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN
 def grid(v): a = np.full((D, M), np.nan, np.float32); a[di, mi] = v; return a
 
 
-G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "day", "mom5", "up_room", "dn_room", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "rng", "n6_call", "n6_put", "prem_c", "prem_p", "strike")}
+G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "day", "mom5", "up_room", "dn_room", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "rng", "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike")}
 Y = np.stack([grid(R[f"r_{s}{h}"].to_numpy(float)) for s, h in PLANS], 2)                           # net result at 3 cents
-EXIT = np.stack([np.where(MIN <= 925, 955, 9999) if h == "eod" else np.where(MIN + h <= 954, MIN + h, 9999) for s, h in PLANS], 1)      # minute of the exit; 9999 = plan not offered
-PR = np.stack([G["prem_c"] if s == "C" else G["prem_p"] for s, h in PLANS], 2)
+EXIT = np.stack([np.where(MIN <= 925, 955, 9999) if h == "eod" else np.where(MIN + h <= 954, MIN + h + 1, 9999) for s, h in PLANS], 1)      # end of the exit minute (the entry is made in the minute after the decision); 9999 = plan not offered
+PR = np.stack([G["prem_c"] if s == "C" else G["prem_p"] for s, h in PLANS], 2); PIN = np.stack([G["pin_c"] if s == "C" else G["pin_p"] for s, h in PLANS], 2)
 px = LC.Px(LC.data("SPY")); CM = px.CM[[px.row[d] for d in DAYS]]; filled = 0                         # an exit without an option trade is booked at what the option is worth if exercised, never dropped
 for k, (s, h) in enumerate(PLANS):
-    k0 = k // 5 * 5; has_entry = np.isfinite(Y[:, :, k0:k0 + 5]).any(2); ex = EXIT[:, k]; off = ex < 9999; S = np.full((D, M), np.nan); S[:, off] = CM[:, ex[off] - 571]
-    iv = np.maximum((S - G["strike"]) if s == "C" else (G["strike"] - S), 0); w = off[None, :] & has_entry & ~np.isfinite(Y[:, :, k]) & np.isfinite(iv) & (PR[:, :, k] >= 0.05); Y[:, :, k] = np.where(w, (iv - PR[:, :, k] - 0.03) / PR[:, :, k], Y[:, :, k]); filled += int(w.sum())
+    ep = PIN[:, :, k]; ex = EXIT[:, k]; off = ex < 9999; S = np.full((D, M), np.nan); S[:, off] = CM[:, ex[off] - 571]
+    iv = np.maximum((S - G["strike"]) if s == "C" else (G["strike"] - S), 0); w = off[None, :] & (ep > 0) & ~np.isfinite(Y[:, :, k]) & np.isfinite(iv); Y[:, :, k] = np.where(w, (iv - ep - 0.03) / np.where(ep > 0, ep, 1), Y[:, :, k]); filled += int(w.sum())
     Y[:, ~off, k] = np.nan
 NAMES = ["ivp", "cheap", "tleft", "rng", "day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "ahead", "behind", "n6_own", "hold"]
 
 
 def feats(k, d=slice(None)):                                                                      # (days, minutes, inputs) for plan k; signed inputs flip for a put
-    s, h = PLANS[k]; z = 1 if s == "C" else -1; hold = np.broadcast_to(np.where(EXIT[:, k] < 9999, EXIT[:, k] - MIN, np.nan).astype(np.float32), G["ivp"][d].shape)
+    s, h = PLANS[k]; z = 1 if s == "C" else -1; hold = np.broadcast_to(np.where(EXIT[:, k] < 9999, EXIT[:, k] - MIN - 1, np.nan).astype(np.float32), G["ivp"][d].shape)
     a, b_ = ("up_room", "dn_room") if s == "C" else ("dn_room", "up_room"); n = "n6_call" if s == "C" else "n6_put"
     return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng")] + [z * G[c][d] for c in ("day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0")] + [G[a][d], G[b_][d], G[n][d], hold], 2)
 
@@ -55,7 +56,7 @@ def scores(Y, years, seeds, cols=None):                                         
     for ty in years:
         te = np.where(YR == ty)[0]; tr = np.where(YR < ty)[0][:-5]; X, T = [], []
         for k in range(10):
-            f = feats(k, tr)[:, TM][:, :, cols].reshape(-1, len(cols)); t = np.clip(Y[tr][:, TM, k].reshape(-1), -1, 1); ok = np.isfinite(t); X.append(f[ok]); T.append(t[ok])
+            f = feats(k, tr)[:, TM][:, :, cols].reshape(-1, len(cols)); t = np.clip(Y[tr][:, TM, k].reshape(-1), -1, 1); ok = np.isfinite(t) & np.isfinite(f[:, 0]); X.append(f[ok]); T.append(t[ok])
         X, T = np.concatenate(X), np.concatenate(T); ds = lgb.Dataset(X, T, free_raw_data=False); sd_ = np.arange(te[0] - 60, te[-1] + 1); P = np.zeros((len(seeds), len(sd_), M, 10), np.float32)
         for j, sd in enumerate(seeds):
             m = lgb.train(dict(PAR, seed=SEED + sd, bagging_seed=SEED + sd, feature_fraction_seed=SEED + sd), ds, num_boost_round=600)
@@ -75,7 +76,7 @@ def trade(res, Y, pick, how="top"):                                             
                 if MIN[j] < free: continue
                 k = int(A[r, j]); y = Y[d, j, k]
                 if not np.isfinite(y): miss += 1; continue                                       # no option trade in the entry minute: no fill
-                rows.append((DAYS[d], ty, y, PR[d, j, k], k, MIN[j], float(np.nanmean(Y[d, j])))); free = EXIT[j, k]
+                rows.append((DAYS[d], ty, y, PIN[d, j, k], k, MIN[j], float(np.nanmean(Y[d, j])))); free = EXIT[j, k]
     return pd.DataFrame(rows, columns=["di", "yr", "y", "prem", "k", "m", "any_plan"]), miss
 
 
@@ -100,5 +101,5 @@ if MODE == "real":
 if all(o["checks"].values()):                                                                     # the 200 shuffled refits: only needed when everything else passed; single-seed, compared with the median single seed
     pm = []
     for i in range(200 if MODE == "real" else 10): ys = shuffled(Yr, rng); pm.append(float(trade(scores(ys, (2024, 2025), [0]), ys, lambda P: P[0])[0]["y"].mean()))
-    o["perm"] = {"n": len(pm), "p": float((1 + sum(x >= o["seed_median"] for x in pm)) / (len(pm) + 1)), "top": float(max(pm))}; o["checks"]["perm<=5%"] = bool(o["perm"]["p"] <= 0.05 or MODE != "real")
+    o["perm"] = {"n": len(pm), "p": float((1 + sum(x >= min(o["mean"], o["seed_median"]) for x in pm)) / (len(pm) + 1)), "top": float(max(pm))}; o["checks"]["perm<=5%"] = bool(o["perm"]["p"] <= 0.05 or MODE != "real")
 o["pass"] = bool(all(o["checks"].values()) and "perm" in o); json.dump(o, open(os.path.join(OUT, f"om_{MODE}.json"), "w"), indent=1); print(json.dumps({k: o[k] for k in o if k != "sha"}, indent=1)); print("OM_TEST_END")

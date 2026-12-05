@@ -30,3 +30,11 @@
 - **Decisions every minute** from 09:50 to 15:00. The 5-minute inputs (RSI(6), NEW0, Bollinger, wick, range) come from the last finished 5-minute bar. Training uses every 5th minute, so near-identical moments do not count five times; scoring and trading use every minute.
 - **Plans:** call or put, held 5, 15, 60 or 240 minutes, or to 15:55 (ten plans). A plan whose exit falls after 15:55 is not offered at that minute.
 - The permutation check repeats the whole process, including the choice among ten plans. Because the menu is larger, a pass also needs the same result on the median of the five seeds.
+
+## Amendment 3 (5 Dec 2026, about 13:35 AEST; before any option result is read)
+- **Reserved-year slip, recorded:** while looking at the format of the 2022 option file, 5 rows of December 2021 option trades were displayed. Nothing was computed from them, and the builder drops reserved dates before anything else.
+- **Dataset:** `om_out/om_v1.parquet`, built 5 Dec; only counts and missing shares were printed.
+- **Rows for the tree:** one per (moment, plan). For a put every signed input is flipped (day, mom5, rsi6, new0, bb, wick) and the two level distances and the two N6 reads swap places. The hold length in minutes is an input (to-close = minutes to 15:55).
+- **Trading rule made exact:** each minute's score = the best predicted net result over the plans offered. Trade when no position is open and the score is above the 95th percentile of all minute scores of the previous 60 sessions **of the same test year's model** (for the first 60 sessions of a test year, the scores that model gives to the last 60 sessions of its training years, which it has seen; so those sessions are only used to set the cut, never as results). The position is closed at the plan's exit; the next trade can start the minute after.
+- **The 200 shuffled refits:** whole days' results are exchanged between days of the same year (all plans and minutes together), then the tree is trained, scored and traded again.
+- **Five seeds:** the trade list comes from the average of five seeds; the median of the five single-seed results must also be at least +3%.

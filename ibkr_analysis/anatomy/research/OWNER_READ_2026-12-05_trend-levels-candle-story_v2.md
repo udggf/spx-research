@@ -137,7 +137,7 @@ His words: "consecutive candles, 2 or more, that attempt reversal by claiming th
 - **Next:** the full read as one check (sections 1-7), written for him to check before code.
 
 ## 10. Settled on 5 Dec (his answers)
-1. Swing points: a 5m candle lower / higher than the 2 candles on each side; shown to him on case 4: "a bit too much but yes, a fair amount of swing points" (accepted; 3 each side is the fallback if it proves too busy).
+1. Swing points: NOT a fixed candle count. Owner (5 Dec), after seeing the 2-candles-each-side rule on case 4 ("a bit too much"): "not two candle, but if the shape stays within range, not need as much". So small wiggles inside a range are not swings. [proposed] A swing is confirmed only when price moves away from it by at least 1x the day's average 5m candle range (twice the floor tolerance); smaller turns are ignored (a zigzag with a minimum reversal size).
 2. A floor or ceiling is a zone, not an exact price.
 3. Confirmation of a floor or ceiling usually needs 2 tests.
 4. Key lines: 8 or 9 EMA, 20 EMA and VWAP.

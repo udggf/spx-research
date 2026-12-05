@@ -1,0 +1,20 @@
+# Dip-buy calls v2.0: which option, which exit, and does the option's price matter? (Qwen designs 1-3; owner "sure", 5 Dec 2026; written before any number is computed)
+
+Dip-buy v2.0 itself stays frozen and on paper; this is a study of how the SAME entries are best expressed. Results are candidates for the toolkit's final reserved-year test, not changes to v2.0.
+
+## Entries
+The v2.0 entries (triggers A fear / B deep / C ordinary, one position at a time, the tracker's own `signals()` and order of triggers) whose entry and every exit fall between 10 Jan 2022 and 19 Nov 2025 (the SPY option file `hf_spy_options` covers 2022-2025 with expiries up to about 44 days; 2021 and later dates stay closed). Prices: the last option trade between 15:45 and 16:00 of the day (else that day's last trade, counted); cost 3 cents a contract round trip, as in the option-money test. Entry at the signal day's close.
+
+## Design 1: the same entries, five options, each held 10 trading days
+ATM (strike nearest the close) 21+ days; in the money (0.97 x close) 21+ days; out of the money (1.03 x close) 21+ days; ATM 7+ days; ATM 35+ days. Plus v2.0's own contract and own exit as the reference. Reported: mean and median return as % of premium, by trigger, and leave-one-cluster-out (2022 H1, 2022 H2, 2023, 2024, 2025).
+
+## Design 2: does the call's price at entry sort good trades from bad?
+At entry: A = the ATM 21-day call's implied volatility minus a HAR forecast of SPY volatility (daily, weekly, monthly realised; fitted only on earlier days); B = skew = implied vol of the 0.97 x put minus that of the 1.03 x call. Entries split in halves (too few for thirds) on A and on B; ATM 21-day call, 10-day hold.
+
+## Design 3: exits on the ATM 21-day call
+Fixed 10 days; fixed 20 days; +100% target (else 20 days); give back 40% from the peak close (else 20 days); implied vol up 5 points from entry (else 20 days); VIX below 20 or 2-day RSI above 70 (else 20 days). Reported: mean return, median, log growth per trade at 15% of the account, worst trade.
+
+## Reading (fixed now)
+- A choice is a candidate only if it beats the reference by at least 3% of premium per trade AND wins in at least 4 of the 5 clusters left out one at a time.
+- The sample is small (expected 30-60 trades) and in-sample for v2.0's design years: nothing here is a pass; the reserved-year toolkit test decides.
+- Expected: higher-delta and longer options steadier; exits mostly noise.

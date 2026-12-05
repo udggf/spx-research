@@ -25,3 +25,8 @@
 
 ## Amendment 1 (5 Dec 2026, before any option result is computed; owner: "held doesnt have to be 15 or 45m can be shorter")
 - **Plans:** call or put, held 5, 15 or 45 minutes (six plans instead of four). Nothing else changes. The same costs apply to the 5-minute plan, and the permutation check covers the larger choice.
+
+## Amendment 2 (5 Dec 2026, before any option result is computed; owner: "ideally every minute", "and longer timeframe hourly, 4 hourly until day end")
+- **Decisions every minute** from 09:50 to 15:00. The 5-minute inputs (RSI(6), NEW0, Bollinger, wick, range) come from the last finished 5-minute bar. Training uses every 5th minute, so near-identical moments do not count five times; scoring and trading use every minute.
+- **Plans:** call or put, held 5, 15, 60 or 240 minutes, or to 15:55 (ten plans). A plan whose exit falls after 15:55 is not offered at that minute.
+- The permutation check repeats the whole process, including the choice among ten plans. Because the menu is larger, a pass also needs the same result on the median of the five seeds.

@@ -18,9 +18,9 @@ def one(e):
     iso = lambda t: t.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
     q, n1 = A.get("SPY", iso(a), iso(b)); tr, n2 = A.get("SPY", iso(a), iso(b), "trades")
     if not q: np.savez_compressed(f, empty=1); return 1
-    t = (pd.to_datetime([x["t"] for x in q], utc=True).tz_convert(NY) - a).total_seconds().to_numpy(); bp, ap, bs, as_ = [np.array([x[k] for x in q], float) for k in ("bp", "ap", "bs", "as")]
+    t = (pd.to_datetime([x["t"] for x in q], utc=True, format="ISO8601").tz_convert(NY) - a).total_seconds().to_numpy(); bp, ap, bs, as_ = [np.array([x[k] for x in q], float) for k in ("bp", "ap", "bs", "as")]
     ok = (bp > 0) & (ap > 0) & (ap >= bp) & (ap - bp < 0.5); t, bp, ap, bs, as_ = t[ok], bp[ok], ap[ok], bs[ok], as_[ok]
-    tt = (pd.to_datetime([x["t"] for x in tr], utc=True).tz_convert(NY) - a).total_seconds().to_numpy() if tr else np.zeros(0); tp = np.array([x["p"] for x in tr], float); tv = np.array([x["s"] for x in tr], float)
+    tt = (pd.to_datetime([x["t"] for x in tr], utc=True, format="ISO8601").tz_convert(NY) - a).total_seconds().to_numpy() if tr else np.zeros(0); tp = np.array([x["p"] for x in tr], float); tv = np.array([x["s"] for x in tr], float)
     np.savez_compressed(f, t=t.astype(np.float32), bp=bp.astype(np.float32), ap=ap.astype(np.float32), bs=bs.astype(np.float32), as_=as_.astype(np.float32), tt=tt.astype(np.float32), tp=tp.astype(np.float32), tv=tv.astype(np.float32), di=di, m=m, side=s, level=lv)
     return 1
 

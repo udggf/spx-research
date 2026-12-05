@@ -35,3 +35,12 @@ happens, rather than at the 1m close, leaves a move after entry. Source of the i
 - This is a screen on years already used to set the read's cut-offs: it can reject the idea, not confirm it. A pass leads to a written
   plan for a judged test on 2021 (owner's go) or forward days, never on 2022-2025.
 - Expected, written first: SECOND above MINUTE by a little, both near zero; fail about 4 in 5.
+
+## Amendment 1 (6 Dec 2026, before the run; owner's new rule this morning)
+Owner: no call when the 5m, 15m or hourly chart is overstretched, even if the 1m shows an uptrend; if entered, only for a short time.
+Added as a SHOWN split only (the pass rule above is unchanged): stretch z on 5m, 15m and 60m = (1m close of minute m-1 - that timeframe's
+Bollinger mid) / (2 x its standard deviation), both over the last 20 completed candles of that timeframe (crossing days, completed candles
+only). An event is "stretched" when the trade's side times z is >= 1 on any of the three. SECOND at + 60 s and + 300 s is shown for stretched
+and not-stretched events. The definition of "overstretched" is Claude's reading and still to be confirmed by the owner.
+Audit fixes before the run (Qwen): 10-minute gap counted from the trigger second; MINUTE kept on setups without a SECOND fill; prices at a
+horizon at most 30 s old and after the entry; years asserted 2019-2020; time zone asserted; short-sample guards; share of days above 4 bp added.

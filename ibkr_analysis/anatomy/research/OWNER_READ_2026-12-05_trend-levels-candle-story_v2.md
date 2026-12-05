@@ -147,3 +147,8 @@ His words: "consecutive candles, 2 or more, that attempt reversal by claiming th
 ## Added 6 Dec 2026 (owner, after seeing the bot's lines on his seven cases: 17-32 zones each)
 "Yes a lot of zones; I would keep the relevant ones only, but you may find use of it." So the read itself uses only the relevant zones: in practice the nearest tested floor below and ceiling above on 5m (and on 1m for the last hour), the strongest by test count, and the day's high / low. The other zones are kept as extra model inputs, not as part of his read. For the next version: rank zones by relevance (distance in tolerance units, test count, recency) and give the read only the top ones; let a learner decide whether the rest add anything.
 Refined the same night (owner): the extra zones are not wrong. "In a hypothetical reversal trend, once it breaks a high, there were lows it had when it dropped down", so older levels from the way down (or up) become relevant again. Balance: keep **up to 5** zones, the most relevant by distance, test count and recency, on each side of price combined.
+
+## Addendum 6 Dec 2026 (owner, morning): no calls into a stretch on the bigger charts
+Owner's words: "with entry right, i dont prefer to enter call when say overstretched on 5m or 15m or hourly even though one m might show up trend i will enter but for short time".
+- A call is not preferred when the 5m, 15m or hourly chart is overstretched upward, even if the 1m shows an uptrend; if he does enter, it is a short trade only. Puts mirror this (assumed, to confirm).
+- Working definition (Claude's, to confirm with him): overstretched = the last completed candle's close at or beyond the outer Bollinger band (20, 2) on that timeframe.

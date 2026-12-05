@@ -1,0 +1,222 @@
+Audit this screen script against its preregistration. Find look-ahead (anything used before it is known), off-by-one errors in the minute/second indexing (1-minute bar m is END-labelled and covers clock seconds [(m-1)*60, m*60); j = m - 571), mismatches with the prereg, and anything that would make the numbers wrong. Prices are integer ticks (dollars x 10,000) in the engine arrays O0/H0/L0/C0 and are converted the same way for the 1-second closes. Be brief: list only real problems, each with the line and a fix. End with one word on its own line: RUN or FIX FIRST.
+=== PREREG ===
+# PREREG 6 Dec 2026: does the read pay inside the minute? Second-level trigger at a level (screen, 2019-2020 only)
+
+Written before any number below is computed.
+Why: the coded full read failed on 2022-2025 because every entry came after the move (5-minute move before entry +10 bp, after 0); the layer
+funnel on 2019-2020 found every layer near zero. The owner's own entries (27 Nov study) show the same profile on completed minutes: the move
+happens inside the entry minute, before the fill, and is gone after a minute. This screen asks whether a trigger caught at the second it
+happens, rather than at the 1m close, leaves a move after entry. Source of the idea: Carbon `carbon_incorp2.md` C.3 and the 27 Nov finding.
+
+## Data
+- SPY 1-second bars (Alpaca SIP, `~/mm/spy1s/out`, checked 6 Dec) for 2019-01-01 to 2020-12-31 only. 2021 and 2022-2025 are not read.
+- 1-minute bars, zones, swings and indicators from the full-read engine (`fr_engine_train2_v1.py`, 059c7ca342e2c470), unchanged, causal.
+- Stray seconds: a 1-second close more than 2 cents outside its own 1-minute bar's low-high range is dropped.
+
+## Setup (all known at the close of minute m-1; side +1 = call, mirror for a put)
+- At a level: the lowest 1m low of minutes m-5..m-1 scores >= 0.5 on the engine's `level_score(m-1, side, low, ext_before=m-5)` (zones known
+  before the window; the day extreme comes from bars before the window).
+- A line is lost: the 1m close of m-1 is below at least one of the 1m Bollinger mid (20), EMA 9 and VWAP, each taken at m-1. Target = the
+  nearest lost line (the lowest one above the close for a call).
+- Decisions from 09:36 to 15:44 New York.
+
+## Entries compared on the same armed setups
+- SECOND: the first second in minute m whose close is beyond the target; entry at the close of the next priced second (within 5 s, else no
+  trade).
+- MINUTE: only if minute m closes beyond the target; entry at the open of minute m+1 (the engine's rule).
+- De-clustering: after a SECOND trigger, nothing on that day and side for 10 minutes.
+- Outcome: SPY move in the trade's direction from the entry price to the last 1-second close at or before entry + 60 s, + 120 s and + 300 s
+  (bp). No stop, no exit rule, no option pricing. Primary: + 300 s; secondary: + 60 s.
+- Control: 30 random seconds per event on the same day and side between 09:36 and 15:44, same horizons.
+
+## Reading (decided now)
+- Count first: fewer than 300 SECOND events means the screen cannot see 1-2 bp; say so and stop.
+- SECOND is worth taking further only if its + 300 s move is above 0 with a day-clustered 2.5% bound above 0, positive in 2019 and in
+  2020, and above the random-second control on the paired per-day difference (bound above 0). Shown, not judged: + 60 s, + 120 s, MINUTE,
+  SECOND split by whether the minute then confirmed, calls vs puts, the 5 minutes before the trigger, and the share of means above 4 bp.
+- This is a screen on years already used to set the read's cut-offs: it can reject the idea, not confirm it. A pass leads to a written
+  plan for a judged test on 2021 (owner's go) or forward days, never on 2022-2025.
+- Expected, written first: SECOND above MINUTE by a little, both near zero; fail about 4 in 5.
+=== SCRIPT ===
+"""Second-level trigger at a level, 2019-2020 screen (PREREG_2026-12-06_second-trigger-at-level_v1.md). Reads the full-read engine, unchanged."""
+import os, sys, json, hashlib
+sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+WORLD = World(O0, H0, L0, C0, V0)
+SEC = os.path.expanduser("~/mm/spy1s/out"); HS = (60, 120, 300); M_FIRST, M_LAST = 577, 945        # bar m covers clock seconds [(m-1)*60, m*60)
+DAYS = [d for d in ALLD if TRAIN(d) and os.path.exists(os.path.join(SEC, f"{d}.parquet"))]
+
+
+def load_sec(d, i):
+    x = pd.read_parquet(os.path.join(SEC, f"{d}.parquet"))
+    sod = (x["ts"].dt.hour * 3600 + x["ts"].dt.minute * 60 + x["ts"].dt.second).to_numpy(); c = np.round(x["c"].to_numpy(float) * 1e4)
+    m = sod // 60 + 1; j = m - 571; ok = (j >= 0) & (j < 390)
+    sod, c, j = sod[ok], c[ok], j[ok]
+    lo, hi = L0[i, j], H0[i, j]; keep = np.isfinite(lo) & (c >= lo - 200) & (c <= hi + 200)    # stray: > 2 cents outside its own minute's range
+    return sod[keep], c[keep], int((~keep).sum())
+
+
+def at(sod, c, t):
+    k = np.searchsorted(sod, t, side="right") - 1
+    return c[k] if k >= 0 else np.nan
+
+
+def outcome(sod, c, t0, p0, side):
+    return [side * (at(sod, c, t0 + h) / p0 - 1) * 1e4 for h in HS]
+
+
+def entry_after(sod, c, s):
+    k = np.searchsorted(sod, s, side="right")
+    return (int(sod[k]), c[k]) if k < len(sod) and sod[k] <= s + 5 else (None, None)
+
+
+def day_job(args):
+    d, = args; i = ROW[d]; day = Day(WORLD, d); sod, c, nstray = load_sec(d, i)
+    if len(sod) < 1000: return [], [], nstray
+    w = WORLD; ev, ctl = [], []; rng = np.random.default_rng(d)
+    pool = sod[(sod >= (M_FIRST - 1) * 60) & (sod < M_LAST * 60)]
+    for side in (1, -1):
+        free = -1
+        for m in range(M_FIRST, M_LAST + 1):
+            if (m - 1) * 60 < free: continue
+            j1 = m - 1 - 571; cl = C0[i, j1]
+            if not np.isfinite(cl): continue
+            lines = [x for x in (w.bb1[i, j1], w.e9[i, j1], w.vwap[i, j1]) if np.isfinite(x) and side * (cl - x) < 0]
+            if not lines: continue
+            seg = (L0 if side > 0 else H0)[i, m - 5 - 571:m - 571]
+            if not np.isfinite(seg).any(): continue
+            px = np.nanmin(seg) if side > 0 else np.nanmax(seg)
+            if day.level_score(m - 1, side, px, ext_before=m - 5)[0] < 0.5: continue
+            tgt = min(lines) if side > 0 else max(lines)
+            a, b = np.searchsorted(sod, (m - 1) * 60), np.searchsorted(sod, m * 60)
+            hit = np.flatnonzero(side * (c[a:b] - tgt) > 0)
+            if not len(hit): continue
+            s_tr = int(sod[a + hit[0]]); t0, p0 = entry_after(sod, c, s_tr)
+            if t0 is None: continue
+            free = s_tr + 600
+            pre = side * (c[a + hit[0]] / at(sod, c, s_tr - 300) - 1) * 1e4
+            cm = C0[i, m - 571]; conf = bool(np.isfinite(cm) and side * (cm - tgt) > 0)
+            mo = [np.nan] * 3
+            if conf and m - 571 + 1 < 390 and np.isfinite(O0[i, m - 571 + 1]): mo = outcome(sod, c, m * 60, O0[i, m - 571 + 1], side)
+            so = outcome(sod, c, t0, p0, side)
+            ev.append(dict(di=d, m=m, side=side, s=s_tr, lag=t0 - s_tr, conf=conf, pre5=pre, **{f"s{h}": v for h, v in zip(HS, so)}, **{f"m{h}": v for h, v in zip(HS, mo)}))
+            rs = rng.choice(pool, 30); rr = []
+            for s_ in rs:
+                t1, p1 = entry_after(sod, c, int(s_))
+                if t1 is not None: rr.append(outcome(sod, c, t1, p1, side))
+            if rr: ctl.append(dict(di=d, side=side, **{f"r{h}": v for h, v in zip(HS, np.nanmean(np.array(rr, float), 0))}))
+    return ev, ctl, nstray
+
+
+def st(x, col):
+    x = x.dropna(subset=[col])
+    if len(x) < 20: return {"n": int(len(x))}
+    g = x.groupby("di")[col]; sm, cn = g.sum().to_numpy(), g.count().to_numpy(); bi = np.random.default_rng(3).integers(0, len(sm), (4000, len(sm)))
+    bt = sm[bi].sum(1) / cn[bi].sum(1)
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "mean": round(float(x[col].mean()), 3), "lb": round(float(np.percentile(bt, 2.5)), 3),
+            "y2019": round(float(x[x.di < 20200101][col].mean()), 3), "y2020": round(float(x[x.di >= 20200101][col].mean()), 3)}
+
+
+if __name__ == "__main__":
+    res = run_pool(day_job, [(d,) for d in DAYS])
+    E = pd.DataFrame([e for r_ in res for e in r_[0]]); R = pd.DataFrame([e for r_ in res for e in r_[1]]); nstray = int(sum(r_[2] for r_ in res))
+    E.to_parquet(os.path.join(OUT, "sec_events_2019_2020.parquet"))
+    out = {"days": len(DAYS), "stray_seconds_dropped": nstray, "events": int(len(E)), "share_confirmed": round(float(E["conf"].mean()), 3) if len(E) else None}
+    if len(E) < 300: out["stop"] = "fewer than 300 events"
+    else:
+        for h in HS:
+            out[f"SECOND_{h}s"] = st(E, f"s{h}"); out[f"MINUTE_{h}s"] = st(E, f"m{h}"); out[f"RANDOM_{h}s"] = st(R, f"r{h}")
+        out["SECOND_300s_confirmed"] = st(E[E.conf], "s300"); out["SECOND_300s_failed"] = st(E[~E.conf], "s300")
+        out["SECOND_60s_confirmed"] = st(E[E.conf], "s60"); out["SECOND_60s_failed"] = st(E[~E.conf], "s60")
+        out["SECOND_300s_by_side"] = {str(k): st(g, "s300") for k, g in E.groupby("side")}
+        out["pre5_mean"] = round(float(E["pre5"].mean()), 2); out["lag_mean_s"] = round(float(E["lag"].mean()), 2)
+        pairs = {}
+        for h in HS:
+            a_ = E.groupby("di")[f"s{h}"].mean(); b_ = R.groupby("di")[f"r{h}"].mean(); jj = a_.index.intersection(b_.index); dd = (a_[jj] - b_[jj]).dropna().to_numpy()
+            bi = np.random.default_rng(4).integers(0, len(dd), (4000, len(dd))); pairs[f"{h}s"] = {"days": int(len(dd)), "mean": round(float(dd.mean()), 3), "lb": round(float(np.percentile(dd[bi].mean(1), 2.5)), 3)}
+        out["paired_SECOND_minus_RANDOM"] = pairs
+        s = out["SECOND_300s"]; p = pairs["300s"]
+        out["worth_taking_further"] = bool(s["mean"] > 0 and s["lb"] > 0 and s["y2019"] > 0 and s["y2020"] > 0 and p["lb"] > 0)
+    json.dump(out, open(os.path.join(OUT, "sec_trigger_2019_2020.json"), "w"), indent=1); print(json.dumps(out, indent=1))
+=== ENGINE PARTS USED ===
+class World:
+    """All causal arrays for one version of the prices (real, planted, mirrored or spoiled). Rows = DAYS_ALL[:nd]."""
+    def __init__(self, O, H, L, C, V):
+        self.O, self.H, self.L, self.C, self.V = O, H, L, C, V; nd = O.shape[0]
+        def obs_ind(X, fn):                                                             # audit 2 (Kimi): indicators over OBSERVED bars only, mapped back (no phantom bars after early closes)
+            flat = X.reshape(-1); ok = np.isfinite(flat); out = np.full(flat.shape, np.nan)
+            out[ok] = fn(flat[ok]); return out.reshape(X.shape)
+        self.e9, self.e20 = obs_ind(C, lambda s: ema(s, 9)), obs_ind(C, lambda s: ema(s, 20))
+        self.bb1 = obs_ind(C, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
+        tp = (H + L + C) / 3.0; vv = np.nan_to_num(V); self.vwap = np.cumsum(np.nan_to_num(tp) * vv, 1) / np.maximum(np.cumsum(vv, 1), 1)
+        comp = (np.isfinite(C) & np.isfinite(O) & np.isfinite(H) & np.isfinite(L)).reshape(nd, 78, 5).all(2)
+        o5 = O[:, 0::5].copy(); c5 = C[:, 4::5].copy()
+        with np.errstate(all="ignore"):
+    def __init__(self, Wd, d):
+        self.w, self.d, self.i = Wd, d, ROW[d]; i = self.i
+        self.o, self.h, self.l, self.c, self.v = Wd.O[i], Wd.H[i], Wd.L[i], Wd.C[i], Wd.V[i]
+        self.prev_u = float(Wd.du[i - 1]) if i > 0 and ERA(int(DAYS_ALL[i - 1])) == ERA(d) and np.isfinite(Wd.du[i - 1]) else np.nan
+        rng5 = Wd.h5[i] - Wd.l5[i]; self.U5 = np.full(78, np.nan); acc = []
+        for q in range(78):
+            if Wd.comp5[i, q]: acc.append(rng5[q])
+            self.U5[q] = float(np.mean(acc)) if len(acc) >= 3 else self.prev_u               # audit B1: never a future candle
+        self.K = {tf: self.candles(tf) for tf in (1, 5, 15)}; self.Kend = {tf: [k[0] for k in self.K[tf]] for tf in (1, 5, 15)}
+        self.swings = {tf: self.zigzag(tf) for tf in (1, 5, 15)}
+        self.lv = {5: self.levels(5), 1: self.levels(1)}
+
+    def U(self, m):
+        q = (m - 575) // 5
+        return float(self.U5[min(q, 77)]) if q >= 0 else self.prev_u
+
+    def candles(self, tf):
+        w, i, out = self.w, self.i, []
+    def zones_at(self, m, side, kinds=("zone5", "zone1", "swing", "dayext"), ext_before=None):
+        """Zones on `side`'s supporting side at clock m (floor-type for side +1): list of dict(kind, lo, hi, tol, fac, n).
+        ext_before: the day extreme uses only bars ending before this minute (audit 2, Fable 3: a candle cannot be its own level)."""
+        z = []; u = self.U(m)
+        for kind, tf in (("zone5", 5), ("zone1", 1)):
+            if kind not in kinds: continue
+            for f in self.lv[tf]:
+                if f["side"] != side: continue
+                st = [s for s in f["states"] if s[0] <= m]
+                if not st or (f["broken_at"] is not None and f["broken_at"] <= m): continue
+                if tf == 1 and m - st[-1][0] > 120: continue
+                t_, lo, hi, n = st[-1]; z.append(dict(kind=kind, lo=lo, hi=hi, tol=f["tol"], fac=min(1.0, 0.5 + 0.25 * (n - 1)), n=n))
+        if np.isfinite(u):
+            if "swing" in kinds:
+                s5 = [x for x in self.swings[5] if x[0] <= m and x[1] == ("L" if side > 0 else "H")]
+                if s5: z.append(dict(kind="swing", lo=s5[-1][2], hi=s5[-1][2], tol=0.5 * u, fac=1.0, n=0))
+            if "dayext" in kinds and m >= 571:
+                j = (m - 571) if ext_before is None else (ext_before - 571 - 1); seg = self.l[:j + 1] if side > 0 else self.h[:j + 1]
+                if np.isfinite(seg).any():
+                    ext = np.nanmin(seg) if side > 0 else np.nanmax(seg); z.append(dict(kind="dayext", lo=ext, hi=ext, tol=0.5 * u, fac=1.0, n=0))
+        return z
+
+    def level_score(self, t, side, price, ext_before=None):
+        """Best supporting-zone score at clock t for a story whose extreme is `price`; returns (score, stop, tests)."""
+        best, stop, nt = 0.0, None, 0
+        for zz in self.zones_at(t, side, ext_before=ext_before):
+            lo, hi, tol = zz["lo"], zz["hi"], zz["tol"]
+            dist = 0.0 if lo <= price <= hi else (lo - price if price < lo else price - hi)
+            sc = clip01(1 - dist / tol) * zz["fac"] if tol > 0 else 0.0
+            if sc > best: best, stop, nt = sc, ((lo - tol) if side > 0 else (hi + tol)), zz["n"]
+        return best, stop, nt
+
+    def day_drift(self):
+def cases():
+    return [(20250513, 885, "put", "wrong"), (20221025, 895, "call", "right"), (20220919, 680, "put", "right"), (20221216, 885, "call", "right"),
+            (20220201, 890, "call", "right"), (20240109, 855, "put", "right"), (20250114, 890, "put", "right")]
+
+
+def run_pool(fn, jobs):
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(NPROC) as P: return P.map(fn, jobs, chunksize=4)
+
+
+def engine_hash():
+471:def run_pool(fn, jobs):
+472-    import multiprocessing as mp
+473-    with mp.get_context("fork").Pool(NPROC) as P: return P.map(fn, jobs, chunksize=4)
+474-
+475-

@@ -45,3 +45,12 @@ Each real level gets one twin at the same price shifted by a random 1 to 3 u, ei
 - **Planted rehearsal made strong enough to be found:** +0.15 to the hold probability gives an AUC of about 0.54 by arithmetic, below the 0.60 line it is meant to clear. The plant is instead: label set to 1 with probability 0.6 when the touch count is at least 2 (AUC about 0.66 by arithmetic).
 - **Seeds:** each tree uses 80% of rows and of inputs (bagging), otherwise five seeds would be identical.
 - **Two inputs defined exactly:** "volatility" = the typical 15-minute move at that minute against its median over the previous 20 sessions (daily: VIX and its 5-day change); time since last near = minutes (daily: days) since price was last within 0.1 u of the level before the event candle, searched over the 2 previous sessions and today (daily: 60 days).
+
+## Amendment 2 (5 Dec 2026, before any real outcome is read; outside audit `fable_out/GEMINI_2026-12-05_v3-stepA-audit.md`, all items applied)
+- Bootstrap blocks are one shared date map for real and twin (they were built separately and drifted out of step); AUC gives ties one half.
+- Twins use a plain 6-candle (daily: 5-day) quiet window; the "after the setting candle" rule is for real levels only.
+- A level exactly at the previous close is skipped (its side is undefined).
+- **"Break holds" is measured 1 u further from the event candle's close**, not from the level, so a break candle that already closed 1 u beyond does not count as won before anything happens.
+- Twins are shifted by the day's median typical move (prior sessions only), not the 09:50 value.
+- The real run refuses unless the noise rehearsal passed nothing and the planted one passed A1 on both hold models. Shuffles keep touch and break apart and move whole days.
+- Rehearsals and the look-ahead test are rerun on this code.

@@ -75,7 +75,7 @@ def ev_intra(k, k5, s, lv, t, gset, age_parent, kind, u):
     # outcome: 1-minute path after the candle, 60 minutes
     sl = slice(j_end + 1, min(j_end + 61, 390)); hh, ll, cc = sp(s, k, sl, "h"), sp(s, k, sl, "l"), sp(s, k, sl, "c")
     if kind == "touch": a, b = first(ll <= c5 - 0.5 * u), first(hh >= LV + 0.5 * u); y = int(a < b)
-    else: a, b = first(hh >= LV + 1.0 * u), first(cc <= LV - 0.1 * u); y = int(a < b)
+    else: a, b = first(hh >= c5 + 1.0 * u), first(cc <= LV - 0.1 * u); y = int(a < b)                 # 1 u further from the close (Amendment 2)
     # window: 2 previous sessions (same era) + today before the event candle
     rows = [q for q in (k - 2, k - 1) if q >= 0 and ERA[q] == ERA[k]] + [k]
     W5 = []
@@ -83,7 +83,7 @@ def ev_intra(k, k5, s, lv, t, gset, age_parent, kind, u):
         n5 = 78 if q < k else k5
         hq, lq = (H5[q, :n5], L5[q, :n5]) if s > 0 else (-L5[q, :n5], -H5[q, :n5]); W5.append(np.column_stack([s * O5[q, :n5], hq, lq, s * C5[q, :n5]]))
     W5 = np.concatenate(W5); W5 = W5[np.isfinite(W5).all(1)]
-    tc = (W5[:, 1] >= LV - 0.1 * u) & (W5[:, 2] <= LV + 0.1 * u); touches = int((tc & ~np.r_[False, tc[:-1]]).sum())
+    tc = (W5[:, 1] >= LV - 0.1 * u) & (W5[:, 2] <= LV + 0.1 * u); touches = int((tc & ~np.r_[False, tc[:-1]]).sum()) if len(tc) else 0
     rg = (W5[:, 1] - W5[:, 2]); mr = np.nanmean(rg) if len(rg) else np.nan; nearside = W5[:, 3] < LV
     rej = float(((W5[:, 1] - np.maximum(W5[:, 0], W5[:, 3])) * (tc & nearside)).sum() / mr) if mr > 0 else np.nan
     z = W5[:, 3]; trend = float((z[-1] - z[0]) / np.abs(np.diff(z)).sum()) if len(z) > 2 and np.abs(np.diff(z)).sum() > 0 else np.nan
@@ -104,16 +104,17 @@ def day_intra(k):
     for k5 in range(3, 66):                                                                     # candles ending 09:50 .. 15:00
         j_end = 5 * k5 + 4; u = U15[k, j_end]
         if not (np.isfinite(u) and u > 0 and np.isfinite(C5[k, k5]) and np.isfinite(C5[k, k5 - 1])): continue
-        real = levels_intra(k, k5); vals = [v for _, v, _ in real]
+        real = levels_intra(k, k5); vals = [v for _, v, _ in real]; u_day = np.nanmedian(U15[k, 19:330])
         twins = []
         for t, v, gs in real:
-            tv = v + twin_shift(t, v) * U15[k, 19]
+            tv = v + twin_shift(t, v) * u_day
             if all(abs(tv - q) >= 0.5 * u for q in vals): twins.append((t, tv, gs))
         for setname, LVL in (("real", real), ("twin", twins)):
             best = {"touch": None, "break": None}
             for t, v, gs in LVL:
+                if C5[k, k5 - 1] == v: continue                                                    # prior close exactly on the level: side undefined
                 s = 1 if C5[k, k5 - 1] < v else -1; LV = s * v; c5 = s * C5[k, k5]; h5 = s * (H5[k, k5] if s > 0 else L5[k, k5])
-                sc = (gs % 390) // 5 if gs // 390 == k else -1; q0 = max(k5 - 6, sc + 1, 0)                           # candles after the one that set the level
+                sc = (gs % 390) // 5 if gs // 390 == k else -1; q0 = max(k5 - 6, sc + 1, 0) if setname == "real" else max(k5 - 6, 0)                           # candles after the one that set the level
                 hq = H5[k, q0:k5] if s > 0 else -L5[k, q0:k5]; cq = s * C5[k, q0:k5]
                 if h5 >= LV - 0.1 * u and c5 < LV and not (hq >= LV - 0.1 * u).any():
                     d = LV - c5
@@ -157,8 +158,9 @@ def day_daily(t_):
     for setname, LVL in (("real", real), ("twin", twins)):
         best = {"touch": None, "break": None}
         for t, v, i in LVL:
+            if Dc[t_ - 1] == v: continue
             s = 1 if Dc[t_ - 1] < v else -1; LV = s * v; hh = Dh if s > 0 else -Dl; cc = s * Dc
-            q0 = max(t_ - 5, i + 1); hq, cq = hh[q0:t_], cc[q0:t_]
+            q0 = max(t_ - 5, i + 1) if setname == "real" else t_ - 5; hq, cq = hh[q0:t_], cc[q0:t_]
             if hh[t_] >= LV - 0.1 * u and cc[t_] < LV and not (hq >= LV - 0.1 * u).any():
                 d = LV - cc[t_]
                 if best["touch"] is None or d < best["touch"][0]: best["touch"] = (d, t, v, i, s)
@@ -173,7 +175,7 @@ def day_daily(t_):
             if kind == "touch":
                 hit_a, hit_b = ll[fw] <= cc[t_] - 0.5 * u, hh[fw] >= LV + 0.5 * u; a, b_ = first(hit_a & ~hit_b), first(hit_b); y = int(a < b_)
             else:
-                hit_a, hit_b = hh[fw] >= LV + 1.0 * u, cc[fw] <= LV - 0.1 * u; a, b_ = first(hit_a & ~hit_b), first(hit_b); y = int(a < b_)
+                hit_a, hit_b = hh[fw] >= cc[t_] + 1.0 * u, cc[fw] <= LV - 0.1 * u; a, b_ = first(hit_a & ~hit_b), first(hit_b); y = int(a < b_)
             W = slice(t_ - 20, t_); tc = (hh[W] >= LV - 0.1 * u) & (ll[W] <= LV + 0.1 * u); mr = np.mean(Dh[W] - Dl[W])
             nb = np.flatnonzero((hh[t_ - 60:t_] >= LV - 0.1 * u) & (ll[t_ - 60:t_] <= LV + 0.1 * u)); z5, z20 = cc[t_ - 5:t_ + 1], cc[t_ - 20:t_ + 1]
             x = dict(ltype=TYPES_D.index(t), dist=float((LV - cc[t_]) / u if kind == "touch" else (cc[t_] - LV) / u), age=float(t_ - i), last_near=float(60 - nb[-1]) if len(nb) else 61.0,

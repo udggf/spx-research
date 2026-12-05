@@ -283,7 +283,7 @@ def candidates_at(day, m):
             if stop is None: stop = (l - 0.5 * u) if side > 0 else (h + 0.5 * u)
             s = (lvl,) + scores_for(day, tf, K, p_use, side, m)
             clar = float(np.dot(W, s) / sum(W))
-            out.append(dict(m=m, side=side, tf=tf, verdict=verdict, s=s, clarity=clar, stop=stop, t1=day.trend(1, m), t5=tr5, t15=day.trend(15, m)))
+            out.append(dict(m=m, side=side, tf=tf, verdict=verdict, s=s, clarity=clar, stop=stop, u=u, t1=day.trend(1, m), t5=tr5, t15=day.trend(15, m)))
     return out
 
 
@@ -377,3 +377,183 @@ if __name__ == "__main__":
             out.append(rec); print(json.dumps(rec)[:1500], flush=True)
         json.dump(out, open(os.path.join(OUT, "fidelity_cases.json"), "w"), indent=1)
         print(f"done {time.time() - t0:.0f}s")
+    from multiprocessing import Pool
+    ALLD = [int(d) for d in DAYS_ALL if TRAIN(int(d)) or JUDGE(int(d))]
+    NPROC = int(os.environ.get("FR_NPROC", "6"))
+
+    def to_rows(d, cs): return [dict(di=d, **{k: v for k, v in cd.items() if k != "s"}, **{f"s{k}": cd["s"][k] for k in range(7)}) for cd in cs]
+    def from_rows(df): return [dict(**{k: r[k] for k in ("m", "side", "tf", "verdict", "clarity", "stop", "u", "t1", "t5", "t15")}, s=tuple(r[f"s{k}"] for k in range(7))) for r in df.to_dict("records")]
+
+    if MODE == "cands":
+        with Pool(NPROC) as P: res = P.map(day_job, [(d,) for d in ALLD], chunksize=4)
+        rows = [x for d, cs in zip(ALLD, res) for x in to_rows(d, cs)]
+        pd.DataFrame(rows).to_parquet(os.path.join(OUT, "cands.parquet")); print("candidates", len(rows), "days", len(ALLD), f"{time.time() - t0:.0f}s", flush=True)
+
+    # ------------------------------------------------ shared helpers for the later modes
+    HB = lambda m: 0 if m <= 630 else (1 if m <= 690 else (2 if m <= 840 else 3))
+    def load_cands():
+        C_ = pd.read_parquet(os.path.join(OUT, "cands.parquet"))
+        du = C_.groupby("di")["u"].mean(); rel = du / du.rolling(20, min_periods=5).mean().shift(1)
+        C_["u_rel"] = C_["di"].map(rel).fillna(1.0); return C_
+
+    def feats(df):
+        X = [df[f"s{k}"].to_numpy(float) for k in range(7)]
+        for t in ("t1", "t5", "t15"): X += [(df[t] == df["side"]).astype(float).to_numpy(), (df[t] == -df["side"]).astype(float).to_numpy()]
+        X += [(df["tf"] == 5).astype(float).to_numpy()]
+        hb = df["m"].map(HB).to_numpy(); X += [(hb == k).astype(float) for k in (1, 2, 3)]
+        X += [df["u_rel"].to_numpy(float)]
+        return np.column_stack(X + [np.ones(len(df))])
+
+    def book_job(args):
+        d, rows, cut, kind, beta = args
+        day = Day(WORLD, d); cs = from_rows(pd.DataFrame(rows)) if rows else []
+        if kind == "A": fn = clarity
+        else:
+            pr = feats(pd.DataFrame(rows)) @ np.asarray(beta) if rows else []
+            for cd, p_ in zip(cs, pr): cd["pred"] = float(p_)
+            fn = lambda cd: cd["pred"]
+        return [t for c_ in ([cut] if not isinstance(cut, list) else cut) for t in [dict(cut=c_, **x) for x in run_book(day, cs, fn, c_)]]
+
+    def label_job(args):
+        d, rows = args; day = Day(WORLD, d); out = []
+        for r in rows:
+            xm, bp = manage(day, int(r["m"]), int(r["side"]), float(r["stop"]), np.inf)
+            out.append(bp)
+        return out
+
+    def by_day(df): return {int(d): g.to_dict("records") for d, g in df.groupby("di")}
+
+    def stats(tr):
+        if not len(tr): return {"n": 0}
+        g = tr.groupby("di")["bp"]; sm, cn = g.sum().to_numpy(), g.count().to_numpy(); i = np.random.default_rng(7).integers(0, len(sm), (5000, len(sm)))
+        bt = sm[i].sum(1) / cn[i].sum(1); yrs = tr.assign(y=tr["di"] // 10000).groupby("y")["bp"].mean()
+        return {"n": int(len(tr)), "days": int(tr["di"].nunique()), "mean_bp": float(tr["bp"].mean()), "lb2_5": float(np.percentile(bt, 2.5)), "lb5": float(np.percentile(bt, 5)),
+                "win": float((tr["bp"] > 0).mean()), "per_day": float(len(tr) / max(1, tr["di"].nunique())), "by_year": {int(k): float(v) for k, v in yrs.items()}}
+
+    def calib():
+        Cd = load_cands(); Tn = Cd[Cd["di"].map(lambda d: TRAIN(int(d)))]; grid = [round(x, 2) for x in np.arange(0.20, 0.81, 0.01)]
+        jobs = [(d, rows, grid, "A", None) for d, rows in by_day(Tn).items()]
+        with Pool(NPROC) as P: res = P.map(book_job, jobs, chunksize=4)
+        tr = pd.DataFrame([t for r_ in res for t in r_]); ndays = len(jobs)
+        rate = tr.groupby("cut").size() / ndays; cA = float(rate.index[np.argmin(np.abs(rate.to_numpy() - 3.0))])
+        sd = float(tr.loc[tr["cut"] == cA, "bp"].std())
+        json.dump({"c_A": cA, "trades_per_day_by_cut": {str(k): float(v) for k, v in rate.items()}, "train_sd_bp_at_cA": sd, "train_days": ndays}, open(os.path.join(OUT, "calib.json"), "w"), indent=1)
+        print("c_A", cA, "trades/day", round(float(rate[cA]), 2), "train sd", round(sd, 1), flush=True)
+
+    def fit_B():
+        from scipy.optimize import lsq_linear
+        Cd = load_cands(); Tn = Cd[Cd["di"].map(lambda d: TRAIN(int(d)))].reset_index(drop=True)
+        jobs = [(d, rows) for d, rows in by_day(Tn).items()]
+        with Pool(NPROC) as P: res = P.map(label_job, jobs, chunksize=4)
+        lab = {}
+        for (d, rows), ys in zip(jobs, res):
+            for r, y in zip(rows, ys): lab[(d, int(r["m"]), int(r["side"]), int(r["tf"]))] = y
+        Tn["y"] = [lab.get((int(a), int(b), int(c), int(e))) for a, b, c, e in zip(Tn["di"], Tn["m"], Tn["side"], Tn["tf"])]
+        Tn = Tn.dropna(subset=["y"]).reset_index(drop=True); X = feats(Tn); y = Tn["y"].to_numpy(float)
+        w = 1.0 / Tn.groupby("di")["di"].transform("size").to_numpy(float); k = X.shape[1]
+        lb = np.r_[np.zeros(7), np.full(k - 7, -np.inf)]; ub = np.full(k, np.inf)
+        def fit(ix, lam):
+            sw = np.sqrt(w[ix]); A = X[ix] * sw[:, None]; b = y[ix] * sw
+            R = np.sqrt(lam) * np.eye(k)[:-1]; A2 = np.vstack([A, R]); b2 = np.r_[b, np.zeros(k - 1)]
+            return lsq_linear(A2, b2, bounds=(lb, ub)).x
+        q = ((Tn["di"] // 10000 - 2019) * 4 + ((Tn["di"] // 100) % 100 - 1) // 3).to_numpy()
+        lams = [0.01, 0.1, 1.0, 10.0, 100.0]; err = {}
+        for lam in lams:
+            e_ = []
+            for kq in range(4, 8):
+                tr_, va = np.flatnonzero(q < kq), np.flatnonzero((q == kq) & (Tn["di"].to_numpy() > Tn["di"].to_numpy()[q < kq].max() + 0))
+                if not len(va): continue
+                b_ = fit(tr_, lam); e_.append(float(np.sum(w[va] * (X[va] @ b_ - y[va]) ** 2) / np.sum(w[va])))
+            err[lam] = float(np.mean(e_))
+        lam = min(err, key=err.get); beta = fit(np.arange(len(y)), lam)
+        names = [f"s{k}" for k in range(7)] + ["t1_al", "t1_op", "t5_al", "t5_op", "t15_al", "t15_op", "tf5", "h1", "h2", "h3", "u_rel", "intercept"]
+        json.dump({"lambda": lam, "cv_err": err, "beta": dict(zip(names, map(float, beta))), "train_rows": int(len(y)), "train_days": int(Tn["di"].nunique()),
+                   "train_pred_ge4_share": float(np.mean(X @ beta >= 4))}, open(os.path.join(OUT, "armB.json"), "w"), indent=1)
+        print("arm B lambda", lam, "rows", len(y), "share predicted >= 4 bp", round(float(np.mean(X @ beta >= 4)), 4), flush=True)
+
+    def checks():
+        rng = np.random.default_rng(20261206); res = {}
+        # 1. look-ahead: 300 random decision minutes; everything after the minute spoiled; candidates up to it must be identical
+        bad, n = 0, 0
+        for _ in range(300):
+            d = int(rng.choice(ALLD)); m = int(rng.integers(FIRST_DEC, LAST_DEC + 1)); i = ROW[d]
+            O2, H2, L2, C2, V2 = O0.copy(), H0.copy(), L0.copy(), C0.copy(), V0.copy()
+            for Z in (O2, H2, L2, C2, V2): Z[i, m - 571 + 1:] = np.nan
+            for Z in (O2, H2, L2, C2, V2): Z[i + 1:] = np.nan
+            W2 = World(O2, H2, L2, C2, V2); W2.vmed1, W2.vmed5 = WORLD.vmed1, WORLD.vmed5
+            a, b = Day(WORLD, d), Day(W2, d)
+            ca = [(c["m"], c["side"], c["tf"], c["verdict"], tuple(round(x, 9) for x in c["s"]), round(c["stop"], 9)) for mm in range(FIRST_DEC, m + 1) for c in candidates_at(a, mm)]
+            cb = [(c["m"], c["side"], c["tf"], c["verdict"], tuple(round(x, 9) for x in c["s"]), round(c["stop"], 9)) for mm in range(FIRST_DEC, m + 1) for c in candidates_at(b, mm)]
+            n += 1; bad += int(ca != cb)
+        res["lookahead"] = [bad, n]
+        # 2. mirror: prices reflected; every call becomes a put with the same scores
+        P0 = 1000.0; Wm = World(2 * P0 - O0, 2 * P0 - L0, 2 * P0 - H0, 2 * P0 - C0, V0); flip = {"recovery": "rejection", "rejection": "recovery"}
+        mb, mn = 0, 0
+        for d in rng.choice(ALLD, 20, replace=False):
+            d = int(d); a, b = Day(WORLD, d), Day(Wm, d)
+            for mm in range(FIRST_DEC, LAST_DEC + 1, 7):
+                ca = sorted((c["tf"], c["side"], flip.get(c["verdict"], c["verdict"]), tuple(round(x, 6) for x in c["s"])) for c in candidates_at(a, mm))
+                cb = sorted((c["tf"], -c["side"], c["verdict"], tuple(round(x, 6) for x in c["s"])) for c in candidates_at(b, mm))
+                mn += 1; mb += int(ca != cb)
+        res["mirror"] = [mb, mn]
+        json.dump(res, open(os.path.join(OUT, "checks.json"), "w"), indent=1); print("checks", res, flush=True)
+
+    def plant(sign):
+        cal = json.load(open(os.path.join(OUT, "calib.json"))); cA, sd = cal["c_A"], cal["train_sd_bp_at_cA"]
+        Cd = load_cands(); Jd = Cd[Cd["di"].map(lambda d: JUDGE(int(d)))]
+        jobs = [(d, rows, cA, "A", None) for d, rows in by_day(Jd).items()]
+        with Pool(NPROC) as P: base = pd.DataFrame([t for r_ in P.map(book_job, jobs, chunksize=4) for t in r_])
+        first = base.sort_values(["di", "m"]).groupby("di").head(1); amt = 0.3 * sd * 1e-4 * sign
+        O2, H2, L2, C2 = O0.copy(), H0.copy(), L0.copy(), C0.copy()
+        for t in first.itertuples():
+            i, j = ROW[int(t.di)], int(t.m) - 571; ramp = np.ones(390); seg = np.arange(1, 16)
+            ramp[j + 1:j + 16] = 1 + t.side * amt * seg[: len(ramp[j + 1:j + 16])] / 15; ramp[j + 16:] = 1 + t.side * amt
+            for Z in (O2, H2, L2, C2): Z[i] = Z[i] * ramp
+        global WORLD
+        WORLD = World(O2, H2, L2, C2, V0)
+        with Pool(NPROC) as P: res = P.map(day_job, [(d,) for d in sorted(first["di"].astype(int))], chunksize=4)
+        rows = [x for d, cs in zip(sorted(first["di"].astype(int)), res) for x in to_rows(d, cs)]
+        Cp = pd.DataFrame(rows); Cp["u_rel"] = 1.0
+        jobs = [(d, r_, cA, "A", None) for d, r_ in by_day(Cp).items()]
+        with Pool(NPROC) as P: pl = pd.DataFrame([t for r_ in P.map(book_job, jobs, chunksize=4) for t in r_])
+        M = first.merge(pl, on=["di", "m", "side"], suffixes=("_r", "_p"))
+        ch = float((M["bp_p"] - M["bp_r"]).mean()) if len(M) else float("nan")
+        out = {"sign": sign, "planted_bp": 0.3 * sd * sign, "matched": int(len(M)), "of": int(len(first)), "mean_change_bp": ch,
+               "pass": bool(len(M) >= 0.5 * len(first) and (ch >= 0.5 * 0.3 * sd if sign > 0 else ch <= -0.5 * 0.3 * sd))}
+        json.dump(out, open(os.path.join(OUT, f"plant_{'pos' if sign > 0 else 'neg'}.json"), "w"), indent=1); print("plant", out, flush=True)
+
+    def real():
+        cal = json.load(open(os.path.join(OUT, "calib.json"))); cA = cal["c_A"]; B = json.load(open(os.path.join(OUT, "armB.json"))); beta = list(B["beta"].values())
+        Cd = load_cands(); Jd = Cd[Cd["di"].map(lambda d: JUDGE(int(d)))]
+        out = {"c_A": cA, "armB_lambda": B["lambda"]}
+        for kind, cut, bt in (("A", cA, None), ("B", 4.0, beta)):
+            jobs = [(d, rows, cut, kind, bt) for d, rows in by_day(Jd).items()]
+            with Pool(NPROC) as P: tr = pd.DataFrame([t for r_ in P.map(book_job, jobs, chunksize=4) for t in r_])
+            tr.to_parquet(os.path.join(OUT, f"trades_{kind}.parquet"))
+            rng = np.random.default_rng(11); raw = tr["bp"] * tr["side"]
+            shuf = np.mean([np.mean(raw.to_numpy() * rng.choice([-1, 1], len(raw))) for _ in range(200)]) if len(tr) else float("nan")
+            rr = []                                                                       # random minutes, same hour bucket, same day, same count, same management with the fallback stop
+            for t in tr.itertuples():
+                day = Day(WORLD, int(t.di)); hb = HB(int(t.m)); lo_, hi_ = {0: (575, 630), 1: (631, 690), 2: (691, 840), 3: (841, LAST_DEC)}[hb]
+                mr = int(rng.integers(lo_, hi_ + 1)); jj = mr - 571; u = day.U(mr)
+                if not np.isfinite(day.c[jj]) or not np.isfinite(u): continue
+                stop = (day.l[jj] - 0.5 * u) if t.side > 0 else (day.h[jj] + 0.5 * u)
+                xm, bp = manage(day, mr, int(t.side), stop, np.inf)
+                if bp is not None: rr.append(dict(di=int(t.di), bp=bp))
+            S = stats(tr); R = stats(pd.DataFrame(rr)) if rr else {"n": 0}
+            yrs = S.get("by_year", {}); npos = sum(1 for y in (2022, 2023, 2024, 2025) if yrs.get(y, -1) > 0)
+            S["pass"] = bool(S.get("n", 0) and S["mean_bp"] >= 4 and S["lb2_5"] > 0 and S["days"] >= 100 and npos >= 3 and S["mean_bp"] - shuf >= 3 and S["mean_bp"] - R.get("mean_bp", 99) >= 3)
+            S["control_side_shuffled_bp"] = float(shuf); S["control_random_minute"] = R
+            S["calls"] = stats(tr[tr["side"] > 0]); S["puts"] = stats(tr[tr["side"] < 0])
+            S["by_hour"] = {k: stats(g) for k, g in tr.assign(h=tr["m"].map(HB)).groupby("h")} if len(tr) else {}
+            S["by_tf"] = {int(k): stats(g) for k, g in tr.groupby("tf")} if len(tr) else {}
+            S["by_verdict"] = {k: stats(g) for k, g in tr.groupby("verdict")} if len(tr) else {}
+            out[f"arm_{kind}"] = S; print(kind, {k: S.get(k) for k in ("n", "days", "mean_bp", "lb2_5", "per_day", "pass")}, flush=True)
+        json.dump(out, open(os.path.join(OUT, "result.json"), "w"), indent=1, default=str)
+
+    if MODE == "calib": calib()
+    if MODE == "fitB": fit_B()
+    if MODE == "checks": checks()
+    if MODE == "plant": plant(PSIGN)
+    if MODE == "real": real()
+    print(f"mode {MODE} done {time.time() - t0:.0f}s", flush=True)

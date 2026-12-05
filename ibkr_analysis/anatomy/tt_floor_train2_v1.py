@@ -103,7 +103,7 @@ if PLANT:                                                                       
         if cand:
             a0, side = min(cand)
             j = a0 - 571; PLANTED.add((int(d), side, int(a0))); ramp = np.ones(390); ramp[j + 1:j + 31] = 1 + side * 7e-4 * np.arange(1, 31)[: len(ramp[j + 1:j + 31])] / 30; ramp[j + 31:] = 1 + side * 7e-4
-                    for Z in (O2, H2, L2, C2): Z[k] = Z[k] * ramp
+            for Z in (O2, H2, L2, C2): Z[k] = Z[k] * ramp
     O, H, L, C = O2, H2, L2, C2
 events = {}
 for d in px.days:

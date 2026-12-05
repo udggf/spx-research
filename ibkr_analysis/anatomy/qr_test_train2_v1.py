@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""PREREG_2026-12-05_quote-rejection-at-levels_v1.md: does the quote model (Q) beat the price-only model (P) on the rejection of a level touch?
+Modes: noise  - outcomes swapped with another event of the same era, side and half-hour (seeded); must be silent
+       planted - noise outcomes plus 0.30 x sign(q_flow_post) (a quote-only effect): Q must beat P
+       real   - real outcomes, only with qr_out/QR_RUN_ALLOWED (after the audit and the two rehearsals)
+Development events only (sessions to 3 Jul 2023). Writes qr_out/qr_<mode>.json. The sealed 40% is never opened here."""
+import json, os, sys
+import numpy as np, pandas as pd, lightgbm as lgb
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import lw_common as LC
+OUT = os.path.join(HERE, "qr_out"); MODE = sys.argv[1]; SEED, NB = 20261206, 20000; assert MODE in ("noise", "planted", "real")
+if MODE == "real": assert os.path.exists(os.path.join(OUT, "QR_RUN_ALLOWED"))
+F = pd.read_parquet(os.path.join(OUT, "feat_dev_v1.parquet")); assert int(F["di"].max()) <= 20230703; px = LC.Px(LC.data("SPY")); rng = np.random.default_rng(SEED)
+Q = [c for c in F if c.startswith("q_")]; P = [c for c in F if c not in Q and c not in ("i", "di", "m", "era", "t0", "td", "u10", "side")]
+
+
+def outcome():
+    y = np.full(len(F), np.nan)
+    for r, (i, di, m, s, td, u) in enumerate(zip(F["i"], F["di"], F["m"], F["side"], F["td"], F["u10"])):
+        z = np.load(os.path.join(OUT, "sec", f"{i:05d}.npz")); t = z["t"].astype(float); k = int(np.searchsorted(t, td + 1, side="right")) - 1
+        if k < 0 or t[k] < td - 1: continue
+        e = float((z["bp"][k] + z["ap"][k]) / 2); lab = int(np.ceil((m * 60 - 80 + td + 1 + 600) / 60)); j = lab - 571                      # first minute close at least 10 minutes after entry
+        c = px.CM[px.row[di], j] if j < px.CM.shape[1] else np.nan
+        if np.isfinite(c): y[r] = np.clip(-s * (c - e) / u, -4, 4)                              # positive = moved away from the level
+    return y
+
+
+y = outcome(); F["y"] = y; F = F[F["y"].notna()].reset_index(drop=True)
+if MODE != "real":
+    g = F.groupby(["era", "side", (F["m"] // 30)]).cumcount(); pool = {k: v.index.to_numpy() for k, v in F.groupby(["era", "side", (F["m"] // 30)])}; perm = np.empty(len(F), int)
+    for k, ix in pool.items(): perm[ix] = ix[rng.permutation(len(ix))]
+    F["y"] = F["y"].to_numpy()[perm]
+    F["y"] = F["y"] - F["y"].mean()                                                             # rehearsals never show the real average outcome
+    if MODE == "planted": F["y"] = F["y"] + 0.30 * np.sign(F["q_flow_post"]).fillna(0)
+# folds: five runs of days, 5 sessions purged on each side
+days = np.sort(F["di"].unique()); dp = {d: i for i, d in enumerate(days)}; pos = F["di"].map(dp).to_numpy(); fold = pos * 5 // len(days)
+PAR = dict(objective="huber", alpha=2.0, num_leaves=15, min_data_in_leaf=150, learning_rate=0.03, feature_fraction=0.6, bagging_fraction=0.7, bagging_freq=1, deterministic=True, force_row_wise=True, num_threads=6, verbose=-1)
+PL = F[Q].copy(); grp = [F["lt"], F["era"], F["m"] // 30]; pp = np.arange(len(F))                # placebo: quote inputs of another event of the same level type, era and half-hour
+for k, ix in F.groupby(grp).groups.items(): ix = np.asarray(ix); pp[ix] = ix[rng.permutation(len(ix))]
+PL = F[Q].iloc[pp].reset_index(drop=True)
+
+
+def oof(cols, X):
+    out = np.full(len(F), np.nan); yv = F["y"].to_numpy()
+    for k in range(5):
+        te = np.where(fold == k)[0]; lo, hi = pos[te].min(), pos[te].max(); tr = np.where((pos < lo - 5) | (pos > hi + 5))[0]; ud = np.unique(pos[tr]); cut = ud[int(0.85 * len(ud))]
+        a, b = tr[pos[tr] < cut - 5], tr[pos[tr] >= cut]; s = np.zeros(len(te))
+        for sd in range(5):
+            m = lgb.train(dict(PAR, seed=SEED + sd, bagging_seed=SEED + sd, feature_fraction_seed=SEED + sd), lgb.Dataset(X[a], yv[a]), num_boost_round=800, valid_sets=[lgb.Dataset(X[b], yv[b])], callbacks=[lgb.early_stopping(50, verbose=False)]); s += m.predict(X[te], num_iteration=max(m.best_iteration or 800, 30)) / 5
+        out[te] = s
+    return out
+
+
+XP = F[P].to_numpy(float); XQ = np.column_stack([XP, F[Q].to_numpy(float)]); XL = np.column_stack([XP, PL.to_numpy(float)])
+sP, sQ, sL = oof(P, XP), oof(P + Q, XQ), oof(P + Q, XL); yv = F["y"].to_numpy(); era = F["era"].to_numpy()
+blk = {d: (e, i // 5) for e in (1, 2) for i, d in enumerate(np.sort(F.loc[F["era"] == e, "di"].unique()))}; ids = sorted(set(blk.values())); bix = {b: i for i, b in enumerate(ids)}; be = np.array([b[0] for b in ids]); bk = np.array([bix[blk[d]] for d in F["di"]])
+
+
+def C_of(sb, ss):
+    c = np.full(len(F), np.nan)
+    for k in range(5): i = fold == k; gm = max(0.0, float((sb[i] * ss[i]).sum() / max(float((ss[i] ** 2).sum()), 1e-12))); c[i] = (yv[i] - ss[i]) * (sb[i] - gm * ss[i])
+    return c
+
+
+def boot(v):
+    S = np.bincount(bk, v, len(ids)); N = np.bincount(bk, minlength=len(ids)).astype(float); r = np.random.default_rng(SEED); o = []
+    for _ in range(NB // 2000):
+        W = np.zeros((2000, len(ids)))
+        for e in (1, 2): ix = np.where(be == e)[0]; W[:, ix] = r.multinomial(len(ix), np.full(len(ix), 1 / len(ix)), size=2000) if len(ix) else 0
+        o.append((W @ S) / (W @ N))
+    o = np.concatenate(o); return float((1 + (o <= 0).sum()) / (NB + 1)), float(o.std())
+
+
+o = {"mode": MODE, "n": int(len(F)), "days": int(len(days)), "y_mean": float(yv.mean()), "y_sd": float(yv.std())}
+for nm, a, b in (("Q_vs_P", sQ, sP), ("placebo_vs_P", sL, sP), ("Q_vs_placebo", sQ, sL)):
+    c = C_of(a, b); p, sd = boot(c); o[nm] = {"C": float(c.mean()), "p": p, "sd": sd, "E1": float(c[era == 1].mean()), "E2": float(c[era == 2].mean())}
+top = np.zeros(len(F), bool)
+for k in range(5): ix = np.where(fold == k)[0]; top[ix[np.argsort(-sQ[ix], kind="stable")[: int(round(0.15 * len(ix)))]]] = True
+v = np.where(top, yv, 0.0); o["top15_mean_y"] = float(yv[top].mean()); o["all_mean_y"] = float(yv.mean()); o["r2_Q"], o["r2_P"] = [1 - float(((yv - s) ** 2).sum() / ((yv - yv.mean()) ** 2).sum()) for s in (sQ, sP)]
+a, pl = o["Q_vs_P"], o["placebo_vs_P"]
+o["info_ok"] = bool(a["C"] > 0 and a["p"] < 0.01 and a["E1"] > 0 and a["E2"] > 0 and pl["p"] > 0.05); o["size_ok"] = bool(o["top15_mean_y"] >= 0.25); o["pass"] = bool(o["info_ok"] and o["size_ok"])
+json.dump(o, open(os.path.join(OUT, f"qr_{MODE}.json"), "w"), indent=1); print(json.dumps(o, indent=1)); print("QR_TEST_END")

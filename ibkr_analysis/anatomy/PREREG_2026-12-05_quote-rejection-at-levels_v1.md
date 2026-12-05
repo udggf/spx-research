@@ -7,7 +7,7 @@
 - **Development = first 60% of kept sessions** (1 Nov 2018 - 3 Jul 2023, 897 sessions). **The last 40% (5 Jul 2023 - 19 Nov 2025) is sealed:** its quotes are not downloaded until the model and its threshold are frozen, then read once.
 - SPY prices of these years were seen in earlier tests; the quote inputs were not.
 
-## Events (counted: 15,990 in development)
+## Events (counted: 15,948 in development, half-day afternoons removed)
 - From 09:47 to 15:31, the first minute whose high (low) reaches the nearest not-yet-passed level above (below) the prior close: prior-day high / low, first-15-minute high / low, or the day's high / low at least 15 minutes old. At least 5 minutes between events on the same side.
 - **Touch time t0:** first second in that minute when the bid-ask midpoint reaches the level. No such second: dropped and counted.
 - **Decision time:** t0 + 5 seconds. Only quotes, trades and finished 1-minute bars up to then are used. Entry: the midpoint 1 second later.

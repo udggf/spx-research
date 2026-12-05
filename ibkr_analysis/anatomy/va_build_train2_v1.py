@@ -130,7 +130,13 @@ def day_intra(k):
 
 
 # ---------------- daily ----------------
-D = pd.read_parquet(os.path.join(HERE, "lw_out", "daily_SPY.parquet")).sort_values("di"); D = D[~D["reserved"].fillna(False).astype(bool) & ((D["di"] < 20210101) | (D["di"] >= 20220101)) & (D["di"] <= 20251119)].reset_index(drop=True)
+import holdout_2021 as HO                                                                         # daily: Yahoo 1993-2014 + Yahoo 2015-2023 + the minute-built file 2024 on (all unadjusted; the 2018-2023 overlap agrees, median ratio 1.00000)
+def _rd(p, a=None, b=None):
+    q = pd.read_csv(os.path.expanduser(p)); q["di"] = pd.to_datetime(q["date"]).dt.strftime("%Y%m%d").astype(np.int64); q = q[HO.keep(q["di"].to_numpy())]
+    return q.rename(columns={"open": "o", "high": "h", "low": "l", "close": "c", "volume": "v"})[["di", "o", "h", "l", "c", "v"]]
+_p = pd.read_parquet(os.path.join(HERE, "lw_out", "daily_SPY.parquet")); _p = _p[(_p["di"] >= 20240101) & _p["o"].notna() & ~_p["reserved"].fillna(False).astype(bool)][["di", "o", "h", "l", "c", "v"]]
+D = pd.concat([_rd("~/mm/in/long_hist/spy_daily_1993_2014_yahoo.csv"), _rd("~/mm/in/spy_daily_to2023.csv"), _p]).sort_values("di").drop_duplicates("di")
+D = D[HO.keep(D["di"].to_numpy()) & ((D["di"] < 20210101) | (D["di"] >= 20220101)) & (D["di"] <= 20251119)].reset_index(drop=True)
 VIX = pd.read_csv(os.path.expanduser("~/mm/in/cboe_vix_daily_pre20251103.csv")); VIX["di"] = pd.to_datetime(VIX["DATE"]).dt.strftime("%Y%m%d").astype(np.int64)
 DCUT = None
 if TR:
@@ -183,7 +189,10 @@ if __name__ == "__main__":
     with Pool(6) as p: I = pd.DataFrame([e for rows in p.map(day_intra, range(nd), chunksize=8) for e in rows])
     Dd = pd.DataFrame([e for t_ in range(len(Dc)) for e in day_daily(t_)])
     if TR:
-        A = pd.read_parquet(os.path.join(OUT, "va_intra.parquet")); key = ["di", "m", "set", "kind"]; Ic = I[I["di"].isin(CUT) & (I["m"] <= I["di"].map(CUT))]; Ic = Ic.merge(A, on=key, suffixes=("", "_a"))
+        A = pd.read_parquet(os.path.join(OUT, "va_intra.parquet")); key = ["di", "m", "set", "kind"]; ks = np.sort(list(CUT)); kpos = {d: int(np.searchsorted(days, d)) for d in ks}
+        clean = [d for d in ks if not any(0 < kpos[d] - kpos[e] <= 25 for e in ks if e != d)]                      # a spoiled day with another spoiled day in its previous 25 sessions is not a clean comparison
+        Ic = I[I["di"].isin(clean) & (I["m"] <= I["di"].map(CUT))]; Ic = Ic.merge(A, on=key, suffixes=("", "_a")); print("clean spoiled days", len(clean), "of", len(ks))
+        for c in X_INTRA: print("  ", c, "%.2e" % float(np.nanmax(np.abs(Ic[c].to_numpy(float) - Ic[c + "_a"].to_numpy(float)))) if len(Ic) else "-")
         diff = max(float(np.nanmax(np.abs(Ic[c].to_numpy(float) - Ic[c + "_a"].to_numpy(float)))) for c in X_INTRA); nm = sum(int((np.isnan(Ic[c].to_numpy(float)) != np.isnan(Ic[c + "_a"].to_numpy(float))).sum()) for c in X_INTRA)
         n_in = int((I["di"].isin(CUT) & (I["m"] <= I["di"].map(CUT))).sum()); print("intraday look-ahead: events on spoiled days before the cut", n_in, "matched", len(Ic), "| largest difference %.2e" % diff, "| missing mismatches", nm)
         B = pd.read_parquet(os.path.join(OUT, "va_daily.parquet")); key = ["di", "set", "kind"]; Dc_ = Dd[Dd["di"] <= DCUT].merge(B, on=key, suffixes=("", "_a"))

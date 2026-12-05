@@ -1,0 +1,23 @@
+# v3 full scope: the owner's way of trading as one system (5 Dec 2026; owner: "get v3 on speed with wick, trend, momentum and my ways of trading so it doesn't make the mistakes of v2 ... not interested whether those work by themselves, interested in overall v3 full scope"; written before any code or 2022-2025 result)
+
+## What v3 is
+One system, judged only as a whole:
+1. **Where it looks (his setups):** the setup-first triggers - a candle touches a level ($5 numbers, prior day / 2-day / week highs and lows, opening range) and closes back with a wick of at least 40% of its range, then the next candle pushes his way with a solid body. Open module on 1-minute candles 09:31-09:40, day module on 5-minute candles to 14:30 (`su_build_train2_v1.py`, look-ahead tested).
+2. **What it reads at that moment (his reading, all together):** higher-timeframe trends (1-hour, half-day, week), place in each window, higher-timeframe rejection wicks, 5-minute 20 EMA side and wick through it, the candle sizes, risk size, level type, time of day, volume against the clock, step A's break / level answers, step B's "move vs option price" answer, the option's own price, the frozen tree's read, and the regime (VIX, VIX / VIX3M, volatility tercile, price vs 200-session average).
+3. **What it does (his plan):** buy the same-day option at the money on the setup's side; stop when SPY trades past the wick tip, target 1.5 x the risk, time stop 20 minutes, one quick re-entry, at most 2 positions a day.
+4. **What it learns:** a small tree (depth 2, at least 5% of rows in a leaf, 200 trees, 5 seeds) learns, from setups only, the expected net option result of taking each setup. It never chooses direction (the setup does) and never changes the plan.
+5. **How it adapts (owner: "scale for each year, if not monthly refit"):** inputs in today's units; thresholds trailing; the tree refitted **every month** on all earlier setups (expanding window, at least 12 months), applied to the next month only.
+6. **What it trades:** setups whose predicted net result is above 0, best 2 a day, one at a time.
+
+## The mistakes of v2 (the frozen tree) it is built to avoid
+Every minute -> his setups only; fixed holds -> his plan; chasing stretched moves -> trigger is a touch-and-reject at a level; ignoring candles -> candles are the trigger; one model for all years -> monthly refit and regime inputs; break-even after costs -> it learns the NET option result and trades only above zero.
+
+## Data and prices
+Setups 2022 - 19 Nov 2025 with option trade bars (same-day expiry; sessions without one skipped). Fills: entry and exit in the minute after the SPY signal; **pessimistic** (buy at the minute's high, sell at its low) for the main result, plus 1.5 cents fees; optimistic shown. Missing prints logged. 2018-2020 SPY setups are used only for warm-up statistics, never for option results. 2021 closed.
+
+## The run (walk-forward months, Jan 2023 - Nov 2025 traded; 2022 is the first training year)
+**Pass, all of:** mean at least +3% of premium a trade (pessimistic); day-clustered 5% lower bound above 0; positive in 2023, 2024 and 2025 separately (or 2 of 3 with the third above -2%); at least 150 trades; at least 3 points better than taking every setup (no model) and than the 95th percentile of 1,000 random-entry placebos run through the same model and plan.
+**Reported, not gates:** calls vs puts; each regime; module (open vs day); optimistic fills; 60-minute time stop; 1% in the money; the share of the result from the best 5 trades.
+
+## Rehearsals and checks before the run
+Look-ahead test of all inputs; outcomes shuffled between days (no pass); planted +6% on one reading (found); Qwen and Kimi code audits; Fable final check; then one run. If it fails: Carbon is asked for the next design with the full numbers (owner's rule), and nothing is rerun on these months.

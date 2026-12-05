@@ -192,7 +192,7 @@ if __name__ == "__main__":
     Dd = pd.DataFrame([e for t_ in range(len(Dc)) for e in day_daily(t_)])
     if TR:
         A = pd.read_parquet(os.path.join(OUT, "va_intra.parquet")); key = ["di", "m", "set", "kind"]; ks = np.sort(list(CUT)); kpos = {d: int(np.searchsorted(days, d)) for d in ks}
-        clean = [d for d in ks if not any(0 < kpos[d] - kpos[e] <= 25 for e in ks if e != d)]                      # a spoiled day with another spoiled day in its previous 25 sessions is not a clean comparison
+        clean = [d for d in ks if not any(0 < kpos[d] - kpos[e] <= 45 for e in ks if e != d)]                      # a spoiled day with another spoiled day in its previous 45 sessions (volatility ratio reaches back 40) is not a clean comparison
         Ic = I[I["di"].isin(clean) & (I["m"] <= I["di"].map(CUT))]; Ic = Ic.merge(A, on=key, suffixes=("", "_a")); print("clean spoiled days", len(clean), "of", len(ks))
         for c in X_INTRA: print("  ", c, "%.2e" % float(np.nanmax(np.abs(Ic[c].to_numpy(float) - Ic[c + "_a"].to_numpy(float)))) if len(Ic) else "-")
         diff = max(float(np.nanmax(np.abs(Ic[c].to_numpy(float) - Ic[c + "_a"].to_numpy(float)))) for c in X_INTRA); nm = sum(int((np.isnan(Ic[c].to_numpy(float)) != np.isnan(Ic[c + "_a"].to_numpy(float))).sum()) for c in X_INTRA)

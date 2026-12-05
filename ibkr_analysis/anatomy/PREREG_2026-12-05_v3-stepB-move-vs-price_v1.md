@@ -35,3 +35,4 @@ LightGBM regression on y, depth 3, at least 2% of rows in a leaf, 400 trees, lea
 - Look-ahead test: 4 clean spoiled days (no other spoiled day within 70 sessions, since the clock reaches back 63), 418 rows: every input identical.
 - Noise rehearsal: AUC 0.49 / 0.50 / 0.50, top tenth no better than all, no pass: right. (It shows the shuffled outcomes' average, so the real base rate is now known: realised move averaged about 0.89 of the implied move, beaten 35% of the time.)
 - Planted rehearsal (+0.4 to y on the top 30% of input 1): found (top tenth 1.33-1.39 of implied against about 1.0), but AUC only 0.55-0.57: **the plant was too small to reach the 0.60 line by arithmetic** (y's spread is about 1). Plant raised to +1.0 (AUC about 0.66 by arithmetic); both rehearsals rerun.
+- Rerun rehearsals: noise unchanged (no pass); planted +1.0: AUC 0.61 / 0.66 / 0.67, top tenth 2.4-2.5 of implied, passes. Cleared for the one real run.

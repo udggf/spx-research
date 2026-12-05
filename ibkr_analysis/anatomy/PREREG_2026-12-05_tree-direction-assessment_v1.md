@@ -17,3 +17,12 @@ SPY move from the close of the decision bar m to the close of bar m + H, H = 15,
 4. The same split by year, by time of day (to 11:00 / 11:00-14:00 / after 14:00), and by lean side (call vs put).
 5. Baselines on the same rows: always "up"; the last 15-minute move (momentum); its opposite (reversal).
 6. Cost lines for reading the bp: about 1.3 bp (measured round-trip cost of a next-day ATM option in SPY terms) and about 4 bp (break-even of a same-day ATM option).
+
+## RESULT (5 Dec 2026; `td_assess_train2_v1.py`, `td_result_v1.json`; descriptive)
+- Rows: v2 (N6) 69,840 decisions on 970 days; T 68,904 on 957 days. N6 leans call 72% of the time, T 60%.
+- **Hit rate** (sign right), 15 / 30 / 60 min: N6 51.5 / 51.8 / 52.2%; T 51.0 / 51.7 / 51.8%. **"Always up" on the same rows: 51.8 / 52.3 / 52.9%.** AUC 0.510-0.517 (0.50 = coin).
+- **bp per decision following the lean**, 15 / 30 / 60: N6 +0.18 / +0.30 / +0.67 (drift removed +0.15 / +0.23 / +0.52; 60-min interval +0.12 to +1.26); T +0.07 / +0.19 / +0.39 (intervals include 0). Always up +0.07 / +0.15 / +0.35; 15-min momentum +0.11 / +0.27 / +0.59.
+- **Most confident tenth**, 60 min: N6 +1.96 bp (interval -0.27 to +4.79), T +1.92 bp (+0.04 to +3.90). **Top 1%**, 60 min: N6 +2.35 bp (-1.5 to +6.0), T +5.24 bp (-1.2 to +11.6). Tenths 1-8 are flat and jumpy (no smooth ranking).
+- **Calls vs puts:** call leans are right 52-54%; put leans are right only 48.4-49.3%, yet earn slightly more bp than calls with the drift removed (fewer, larger right calls).
+- Years: N6 above 0 in every year at every horizon (small); T negative in 2022 at 60 min (-0.63). Time of day: N6 strongest before 11:00 (60 min +0.86); T strongest 11:00-14:00.
+- **Reading:** both trees have a real but tiny direction skill, 1-2 points of hit rate above a coin and about the same as "SPY drifts up" plus 15-minute momentum. Only the most confident tenth moves enough to be visible (about 2 bp in 60 minutes), which is about the cost of a next-day option (1.3 bp) and under a same-day option (about 4 bp).

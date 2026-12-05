@@ -96,13 +96,15 @@ def mirror(o, h, l, c, side): return (o, h, l, c) if side > 0 else (-o, -l, -h, 
 
 rng = np.random.default_rng(20261205)
 if PLANT:                                                                         # Amendment 2: plant a smooth path on o, h, l, c (+0.3 sd = 7 bp over 30 minutes after each real third-visit A entry, carried on), then rerun the whole chain
-    O2, H2, L2, C2 = O.copy(), H.copy(), L.copy(), C.copy()
+    O2, H2, L2, C2 = O.copy(), H.copy(), L.copy(), C.copy(); PLANTED = set()
     for d in px.days:
         k = px.row[d]
-        for side in (1, -1):
-            for e in detect(*mirror(O[k], H[k], L[k], C[k], side))[0]:
-                if e["kind"] == "third" and e["A"] is not None:
-                    j = e["A"] - 571; ramp = np.ones(390); ramp[j + 1:j + 31] = 1 + side * 7e-4 * np.arange(1, 31)[: len(ramp[j + 1:j + 31])] / 30; ramp[j + 31:] = 1 + side * 7e-4
+        if True:
+        cand = [(e["A"], side) for side in (1, -1) for e in detect(*mirror(O[k], H[k], L[k], C[k], side))[0] if e["kind"] == "third" and e["A"] is not None]
+        for side in ([min(cand)[1]] if cand else []):                                 # Amendment 4: one planted trade a day (the first third-visit A), so plants never overlap
+            for e in [(min(cand)[0], side)]:
+                if True:
+                    j = e[0] - 571; PLANTED.add((int(d), side, int(e[0]))); ramp = np.ones(390); ramp[j + 1:j + 31] = 1 + side * 7e-4 * np.arange(1, 31)[: len(ramp[j + 1:j + 31])] / 30; ramp[j + 31:] = 1 + side * 7e-4
                     for Z in (O2, H2, L2, C2): Z[k] = Z[k] * ramp
     O, H, L, C = O2, H2, L2, C2
 events = {}
@@ -140,6 +142,7 @@ if not PLANT:
             hit = [e for e in ev2 if e["kind"] == t.kind and e["est_at"] == t.est_at and abs(t.side * e["level"] - t.level) < 1e-9 and e[nm] == ent]
             la_n += 1; la_bad += int(not hit)
     if la_bad: raise RuntimeError(f"look-ahead failed on {la_bad} of {la_n}")
+if PLANT: T["planted"] = [(int(a), int(b), int(c)) in PLANTED if c == c else False for a, b, c in zip(T["di"], T["side"], T["A"].astype(float).fillna(-1))]
 T.to_parquet(os.path.join(OUT, "tt_trades_plant.parquet" if PLANT else "tt_trades.parquet"))
 
 

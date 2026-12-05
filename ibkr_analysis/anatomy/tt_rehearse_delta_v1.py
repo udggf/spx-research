@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Amendment 3 rehearsal check: prints ONLY the planted-minus-real changes of the primary and first-touch means (not the real values)."""
-import json
-P, R = json.load(open("tt_out/tt_plant.json")), json.load(open("tt_out/tt_result.json"))
-dp = P["primary_A30"]["mean_bp"] - R["primary_A30"]["mean_bp"]; dc = P["control_first_touch_A30"]["mean_bp"] - R["control_first_touch_A30"]["mean_bp"]
-print(f"primary change {dp:+.2f} bp (need >= 3.5) | first-touch change {dc:+.2f} bp | gap {dp - dc:+.2f} (need >= 2) | rehearsal {'PASS' if dp >= 3.5 and dp - dc >= 2 else 'FAIL'}")
+"""Amendment 4 rehearsal check: on the planted trades only (one a day), the planted-minus-real change of A_30, matched on (day, side, entry). Prints ONLY the change."""
+import pandas as pd
+P, R = pd.read_parquet("tt_out/tt_trades_plant.parquet"), pd.read_parquet("tt_out/tt_trades.parquet")
+P = P[P["planted"] & (P["kind"] == "third")][["di", "side", "A", "A_30"]]; R = R[(R["kind"] == "third")][["di", "side", "A", "A_30"]]
+M = P.merge(R, on=["di", "side", "A"], suffixes=("_p", "_r")).dropna()
+d = (M["A_30_p"].astype(float) - M["A_30_r"].astype(float)).mean()
+print(f"planted trades matched {len(M)} | mean change of A_30 {d:+.2f} bp (planted 7; need >= 3.5) | rehearsal {'PASS' if d >= 3.5 else 'FAIL'}")

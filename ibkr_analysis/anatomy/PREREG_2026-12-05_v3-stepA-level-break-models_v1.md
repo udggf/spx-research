@@ -38,3 +38,10 @@ Each real level gets one twin at the same price shifted by a random 1 to 3 u, ei
 - Audit: an outside reviewer reads the code before the real run. One real run; results written here and in the cycle log.
 
 **Expected:** an AUC around 0.55 to 0.58 for the intraday models (SPY's next hour is close to a coin flip) and somewhat higher for daily; the 0.60 bar may well fail, in which case v3 goes on without step A, as the plan says.
+
+## Amendment 1 (5 Dec 2026, before any code has run)
+- **Owner: "even if failed ... we pretrain those because we believe tree will find interaction of those with what we have."** The four models' answers go into step C **whatever A1 and A2 show**. A1 and A2 are still computed and reported, as a reading of what the answers carry on their own, but they no longer decide inclusion. The money test in step C decides.
+- **Quiet window:** "not within 0.1 u in the previous 6 candles (daily: 5 days)" counts only candles / days **after the one that set the level** (otherwise the prior day's high could never be touched on the daily scale).
+- **Planted rehearsal made strong enough to be found:** +0.15 to the hold probability gives an AUC of about 0.54 by arithmetic, below the 0.60 line it is meant to clear. The plant is instead: label set to 1 with probability 0.6 when the touch count is at least 2 (AUC about 0.66 by arithmetic).
+- **Seeds:** each tree uses 80% of rows and of inputs (bagging), otherwise five seeds would be identical.
+- **Two inputs defined exactly:** "volatility" = the typical 15-minute move at that minute against its median over the previous 20 sessions (daily: VIX and its 5-day change); time since last near = minutes (daily: days) since price was last within 0.1 u of the level before the event candle, searched over the 2 previous sessions and today (daily: 60 days).

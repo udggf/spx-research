@@ -66,3 +66,15 @@ For each timeframe, at each decision minute, a verdict and a clarity score:
 3. **Hard-coded numbers (shown only, never used to pick a winner):** the same run with each proposed number moved across a range, one at a time: clarity 0.4 / 0.5 / 0.6 / 0.7 / 0.8; wick 1.5x / 2x; level tolerance 0.3 / 0.5 / 0.7 of the mean range; swing threshold 0.5 / 1 / 1.5 of the mean range; exit 10 / 15 / 20 minutes. If the result swings from clearly positive to clearly negative across these, the fixed numbers are the problem; if it stays near zero everywhere, the read in this form does not carry a SPY edge.
 4. **Which step loses:** entries compared with random entries at the same levels and minutes (does the read pick the right moments?); the same entries with the ideal exit inside the hold, with his exit rules, and with a fixed 15 minutes (is the money lost in the exit?); by verdict type, timeframe that decided, hour (his best period was 09:30-11:30), calm vs volatile days.
 5. **Next step if the numbers are the problem:** replace the fixed cut-offs with a scorer that learns them from the same inputs, as a new numbered test, only with the owner's go (no model is fitted without it).
+
+## Owner's changes (5 Dec, after "what is clarity 0.6", "is clarity maybe too high", "if you are doing it as an AND gate", "sounds good, don't hard code where possible")
+1. **No AND gate.** The level is not required: "at a level" (tested floor / ceiling zone, or the previous swing low / high) counts as one sign like the others. Each sign is a score from 0 to 1, not on / off:
+   - level: 1 inside the zone, falling to 0 at one tolerance away;
+   - wick: 0 at a wick equal to the body, 1 at twice the body;
+   - follow-through: the next candle's move in the new direction, 0 at none, 1 at one average candle range;
+   - engulfing: 0 if the body covers less than the previous body, 1 if it covers two or more previous bodies;
+   - Bollinger: 0 / 0.5 / 1 for 0 / 1 / 2+ consecutive closes back across the middle band;
+   - key line (9 EMA, 20 EMA, VWAP): 1 for a close back across one that was lost, else 0;
+   - big candle / volume: body vs the 20-candle average body (0 at 1x, 1 at 2x) times volume vs the 20-candle average (0 at 1.5x, 1 at 2x).
+   Clarity = the average of the seven. The cut-off is not fixed in advance as one number: results are reported at 0.3, 0.4, 0.5, 0.6 and 0.7, and the judged run uses the cut-off at which the code best matches his own calls on his seven drawn cases (his reads, not market results), fixed before the run.
+2. **Arm B (needs the owner's explicit go: it fits a model):** the same seven sign scores, plus trend type per timeframe and hour, given to a small model that learns how to weigh them (instead of equal weights and a cut-off), trained on 2019-2020 only and judged once on 2022 - Nov 2025 with the same measures. Arm A (the rule with soft scores) runs either way.

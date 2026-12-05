@@ -87,6 +87,7 @@ Score each verdict by how many cues line up and how strongly: a level that was t
 - Use them side by side: "5m should be used adjacent to 1m".
 - **1m usually shows first:** "1m usually shows quicker than 5m"; the first sign is often a large 1m candle completing a dark-cloud-type rejection, or "a candle with different wick look".
 - **A 1m sign against the 5m story is not noise:** "1m reversal happens before appearing as 1 green bar on 5m charts". A clear 1m reversal can be the turn itself.
+- **Order of checking candle patterns: shortest timeframe first, then the longer ones** (owner, 5 Dec: "always check short one first and then higher timeframe, cause longer timeframes take time to show effect"): 1m, then 5m, then 15m. A pattern that has appeared on 1m may not show on 5m or 15m until those candles finish. (Trend type, section 2, is still read on every timeframe; this order is for the candle story.)
 - **Go with the clearer one:** "look which one is clearer". If they contradict in a sideways market, "maybe have to wait".
 
 ### 5.1 What makes a 1m sign clear

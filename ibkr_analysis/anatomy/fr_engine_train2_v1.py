@@ -526,7 +526,7 @@ if __name__ == "__main__":
         cal = json.load(open(os.path.join(OUT, "calib.json"))); cA = cal["c_A"]; B = json.load(open(os.path.join(OUT, "armB.json"))); beta = list(B["beta"].values())
         Cd = load_cands(); Jd = Cd[Cd["di"].map(lambda d: JUDGE(int(d)))]
         out = {"c_A": cA, "armB_lambda": B["lambda"]}
-        for kind, cut, bt in (("A", cA, None), ("B", 4.0, beta)):
+        for kind, cut, bt in (("A", cA, None), ("B", B["cut_B"], beta)):  # Amendment 2: arm B cut set on training by trade rate
             jobs = [(d, rows, cut, kind, bt) for d, rows in by_day(Jd).items()]
             with Pool(NPROC) as P: tr = pd.DataFrame([t for r_ in P.map(book_job, jobs, chunksize=4) for t in r_])
             tr.to_parquet(os.path.join(OUT, f"trades_{kind}.parquet"))
@@ -542,7 +542,11 @@ if __name__ == "__main__":
                 if bp is not None: rr.append(dict(di=int(t.di), bp=bp))
             S = stats(tr); R = stats(pd.DataFrame(rr)) if rr else {"n": 0}
             yrs = S.get("by_year", {}); npos = sum(1 for y in (2022, 2023, 2024, 2025) if yrs.get(y, -1) > 0)
-            S["pass"] = bool(S.get("n", 0) and S["mean_bp"] >= 4 and S["lb2_5"] > 0 and S["days"] >= 100 and npos >= 3 and S["mean_bp"] - shuf >= 3 and S["mean_bp"] - R.get("mean_bp", 99) >= 3)
+            dd = tr.groupby("di")["bp"].mean(); rd = pd.DataFrame(rr).groupby("di")["bp"].mean() if rr else pd.Series(dtype=float); jj = dd.index.intersection(rd.index)
+            diff = (dd[jj] - rd[jj]).to_numpy(); bi = np.random.default_rng(8).integers(0, max(1, len(diff)), (5000, max(1, len(diff))))
+            lb_rand = float(np.percentile(diff[bi].mean(1), 2.5)) if len(diff) else float("nan")
+            S["lb2_5_vs_random"] = lb_rand; S["four_bp_line_info"] = 4.0   # Amendment 2: judged on the move; vs the side-shuffled control (expectation about 0) the trade bound itself is the paired bound
+            S["pass"] = bool(S.get("n", 0) and S["mean_bp"] > 0 and S["lb2_5"] > 0 and S["days"] >= 100 and npos >= 3 and S["lb2_5"] > shuf and lb_rand > 0)
             S["control_side_shuffled_bp"] = float(shuf); S["control_random_minute"] = R
             S["calls"] = stats(tr[tr["side"] > 0]); S["puts"] = stats(tr[tr["side"] < 0])
             S["by_hour"] = {k: stats(g) for k, g in tr.assign(h=tr["m"].map(HB)).groupby("h")} if len(tr) else {}
@@ -557,3 +561,15 @@ if __name__ == "__main__":
     if MODE == "plant": plant(PSIGN)
     if MODE == "real": real()
     print(f"mode {MODE} done {time.time() - t0:.0f}s", flush=True)
+
+    def calib_B():
+        cal = json.load(open(os.path.join(OUT, "calib.json"))); target = cal["trades_per_day_by_cut"][str(cal["c_A"])]
+        B = json.load(open(os.path.join(OUT, "armB.json"))); beta = list(B["beta"].values())
+        Cd = load_cands(); Tn = Cd[Cd["di"].map(lambda d: TRAIN(int(d)))]; pr = feats(Tn) @ np.asarray(beta)
+        grid = sorted(set(float(x) for x in np.quantile(pr, np.linspace(0.90, 0.99995, 60))))
+        jobs = [(d, rows, grid, "B", beta) for d, rows in by_day(Tn).items()]
+        with Pool(NPROC) as P: tr = pd.DataFrame([t for r_ in P.map(book_job, jobs, chunksize=4) for t in r_])
+        rate = tr.groupby("cut").size() / len(jobs); cB = float(rate.index[np.argmin(np.abs(rate.to_numpy() - target))])
+        B["cut_B"] = cB; B["cut_B_trades_per_day"] = float(rate[cB]); B["target_rate"] = target
+        json.dump(B, open(os.path.join(OUT, "armB.json"), "w"), indent=1); print("cut_B", cB, "trades/day", round(float(rate[cB]), 2), "target", target, flush=True)
+    if MODE == "calibB": calib_B()

@@ -21,3 +21,9 @@ Setups 2022 - 19 Nov 2025 with option trade bars (same-day expiry; sessions with
 
 ## Rehearsals and checks before the run
 Look-ahead test of all inputs; outcomes shuffled between days (no pass); planted +6% on one reading (found); Qwen and Kimi code audits; Fable final check; then one run. If it fails: Carbon is asked for the next design with the full numbers (owner's rule), and nothing is rerun on these months.
+
+## Amendment 1 (5 Dec 2026, owner: "and the supporting VIX model in predicting SPY prices on daily"; before any v3 result)
+- **Step V (pretrained support, daily):** a model fitted on daily data 1993-2020 (2021 closed), refitted each January with all earlier usable years, gives for each session, from the previous close only: (1) the chance SPY's close 5 sessions later is above today's open-equivalent (previous close), (2) the expected change of log VIX over 5 sessions. Inputs: VIX level, VIX against its 63-session median, VIX 1 / 5 / 10-session changes, VIX / VIX3M (empty before Sep 2009), SPY 5- and 20-session returns, SPY against its 200-session average, 20-session realised volatility, 2-day RSI sum, days since VIX's 10-session high. Model: LightGBM depth 3, 300 trees, 5 seeds (classification for (1), regression for (2)).
+- **Reported (reading, not a gate):** out-of-sample AUC of (1) and correlation of (2) for 2022-2025, by year and regime; script `vixd_train2_v1.py`, output `vixd_out/vixd_scores.parquet`.
+- **Into v3:** both numbers join v3's inputs, signed toward the setup's side (chance up minus one half, times the side; expected VIX change times minus the side). Nothing else in v3 changes.
+- The separate post-peak call test (`PREREG_2026-12-05_vix-post-peak-calls_v1.md`) stays as written and runs after v3.

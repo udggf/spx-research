@@ -1,0 +1,9 @@
+**1. Blocking item closed — yes.** Your reasoning is right, and my round‑3 claim was wrong on the facts: every `book_job` B caller feeds rows that already carry `u_rel`.
+Proof line: `def load_cands(): return add_urel(pd.read_parquet(os.path.join(OUT, "cands.parquet")))` — and in `m_real`, `Cd = load_cands(); … Jd = Cd[Cd["di"].map(JUDGE)]` (same for `Tn` in `m_calibB`; `m_plant` uses `Cp = add_urel(...)`). The defensive `if df_ is not None and "u_rel" not in df_.columns: df_ = add_urel(df_)` makes it unconditional. Closed.
+
+**2. Absolute price constants: none.**
+All remaining literals are relative (`0.1*u`, `0.5*u`, `2*tol`, `0.5*thr`), counts/minutes (3, 5, 20, 60, 120, 390), score/volume units (tie 0.05, `v/vm-1.5`), or bp conversions (`*1e4`, `amt*1e-4`). `P0 = 1e7` is now in ticks and sits above the max SPY tick (~6.9e6), so mirrored prices stay positive. `round(edge, 6)` in `manage` and `round(..., 9)` in `m_checks` are absolute *precision* constants, but on integer ticks they are exact no‑ops — harmless, not factor‑10,000 errors. (Plant prices are non‑integer after the ramp multiply; that's fine, plant is not the judged run.)
+
+**3. Anything else for FR_MODE=real:** no code defect found. One operational gate: `m_real` refuses unless `fr_out/AUDIT_OK` contains the current hash — after an empty‑folder rerun that file does not exist, so write `059c7ca342e2c470` into it before the judged run (checks/plant hashes already match by construction). Minor, non‑blocking notes: `background()` and `day_drift()` read module‑level `C0/H0/L0/O0` rather than `WORLD` (identical in real mode; drift is a reported diagnostic only, not a gate), and the random‑minute control uses the fallback `0.5*U` stop by design, not the arm's level stop. Arm B rate 2.57 vs 2.40 is +7.1%, inside the ±10% guard.
+
+RUN

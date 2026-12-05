@@ -22,3 +22,9 @@ Matched non-signal days (VIX within 2 points, same year); circularly shifted sig
 
 ## Rules
 2021 never read; 2022 features start 18 Jan 2022 (10-day look-backs only). Look-ahead test (signal recomputed on data cut at each day), count-only dry run (stop if fewer than 25 daily or 12 option-era triggers), rehearsals, code audit (Qwen / Kimi), one run of both legs. If both pass: paper beside v2.0, one contract, until the final reserved-year test. If either fails: stop; any change is a new plan.
+
+## RESULT daily leg (5 Dec 2026): FAIL - option leg not run
+- Main sample Sep 2009 - 2020: 96 signals; SPY next open to 5 sessions later **+0.28%** (57% up) against **+0.82% on matched days with the same VIX level**: -0.52 points (p of no advantage 0.89).
+- Replication 1993 - Aug 2009 (VIX >= 1.2 x its 63-day median): 207 signals, -0.20% against +0.26% matched: -0.46 points.
+- Option-era triggers 2022-2025: 23 (enough to have run, had the daily leg passed).
+- **Reading:** after a fear spike turns, SPY does drift up a little, but no more than on any other day with the same VIX level; the high VIX level carries the drift, not the turn. This is consistent with dip-buy's fear trigger working (it buys the high-VIX state itself).

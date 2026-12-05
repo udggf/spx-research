@@ -56,6 +56,13 @@ For each timeframe, at each decision minute, a verdict and a clarity score:
 - His seven drawn cases: the code's trend type, levels and verdict at each case's decision minute are printed beside his drawing for him to compare before the run (a description, not a test).
 - Qwen and Kimi read the code before the result is opened.
 
-## Open for the owner
-1. Clarity threshold 0.6 and equal weights: fine as a start?
-2. Background trend (1h / 4h / daily): context only, or should a call against a clearly down daily trend be skipped?
+## Settled with the owner (5 Dec): "sounds good"
+1. Clarity threshold 0.6 with equal weights, as a start.
+2. Background trend (1h / 4h / daily): context and splits only, not a gate.
+
+## If it fails: what will be analysed (owner: "if it does fail, analyse what failed, whether it is because hard coded"; written before any result)
+1. **Fidelity to his read:** at each of his seven drawn cases, does the code give the same trend type, the same levels (zones) and the same verdict he gave? Every mismatch is listed with the rule that caused it. If the code reads his own cases differently, the failure is the coding, not the read.
+2. **Agreement with his real entries (23 Jun - 12 Oct 2025):** the share of his moomoo SPX / SPY entries that have a coded signal within 5 minutes on the same side, against random minutes. Low agreement = the code is not what he does.
+3. **Hard-coded numbers (shown only, never used to pick a winner):** the same run with each proposed number moved across a range, one at a time: clarity 0.4 / 0.5 / 0.6 / 0.7 / 0.8; wick 1.5x / 2x; level tolerance 0.3 / 0.5 / 0.7 of the mean range; swing threshold 0.5 / 1 / 1.5 of the mean range; exit 10 / 15 / 20 minutes. If the result swings from clearly positive to clearly negative across these, the fixed numbers are the problem; if it stays near zero everywhere, the read in this form does not carry a SPY edge.
+4. **Which step loses:** entries compared with random entries at the same levels and minutes (does the read pick the right moments?); the same entries with the ideal exit inside the hold, with his exit rules, and with a fixed 15 minutes (is the money lost in the exit?); by verdict type, timeframe that decided, hour (his best period was 09:30-11:30), calm vs volatile days.
+5. **Next step if the numbers are the problem:** replace the fixed cut-offs with a scorer that learns them from the same inputs, as a new numbered test, only with the owner's go (no model is fitted without it).

@@ -22,3 +22,8 @@ A first run of the unaudited script wrote counts only (V1 347 vetoed, V2 35); it
 3. Every window must be complete (15 one-minute bars for V1; four full 5-minute candles for V2), else no veto from it.
 4. 985 trades and 852 priced trades are asserted; a missing SPY day stops the script; V1 and V2 must both merge.
 5. A positive control beside the look-ahead test: moving the entry one bar later must change some V1 vetoes.
+
+## RESULT (5 Dec 2026, after Amendment 1; `wv_result_v1.json`): V1 NOT SHOWN; V2 points the owner's way but is too rare to judge
+- Checks: 985 trades / 852 priced; look-ahead 0 bad; positive control changed 155 vetoes.
+- **V1 (1-minute failed new 15-minute extreme in the last 3 bars):** vetoes 347 of 852 priced trades (41%; 230 puts, 117 calls). Fair fills: kept +0.46%, vetoed -0.22%, all +0.18%; kept - all bound -1.5 points. Pessimistic: kept -12.2%, vetoed -12.2%. By year (fair) the vetoed trades did better in 2022 and 2023, worse in 2024 and 2025. SPY move of all 985: vetoed +2.7 bp, kept +1.3 bp. A failed 1-minute extreme is too common to mean anything on its own.
+- **V2 (shown; last complete 5-minute candle made a new low / high against the trade and closed back):** vetoes only 35 trades (4%). Vetoed -6.0% fair / -17.5% pessimistic against kept +0.45% / -12.0%; SPY -1.05 bp vetoed against +2.0 bp kept; vetoed worse in 3 of 4 years at both fills. The kept - all bound is -0.2 points: the right direction and the largest gap of any filter tried on T, but 35 trades are under the 40-trade floor written for the judged veto, so it is a lead only.

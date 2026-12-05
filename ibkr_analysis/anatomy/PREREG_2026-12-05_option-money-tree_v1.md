@@ -45,3 +45,8 @@
 - **Leaf size:** at least 3,000 training rows in a leaf (LightGBM cannot require a number of days; 300 rows could be a single day). Depth 3 as before.
 - **An exit without an option trade near the time** is booked at what the option is worth if exercised, so a worthless option is never dropped from the results. A plan whose entry minute had no trade is no fill.
 - **Order of work:** the 200 shuffled refits run only when every other condition has passed.
+
+## Amendment 5 (5 Dec 2026, about 14:25 AEST; before any option result is read; owner: look back "whole day" on 1m and 5m, "at least 2 days" on 1h and 4h, "a week" on daily, because "looking back means you can find break support resistance")
+- Amendment 4 had cut the look-back; that was a misreading. **Each timeframe now has its own window:** 1m and 5m = today so far; 1h = two sessions before plus today; 4h = three sessions before plus today; daily = five sessions before.
+- **In each window the tree gets three numbers:** `place` (price against the window's earlier high and low: -1 at support, +1 at resistance, beyond = a break), `trend` (net move over the sum of candle moves) and `rej` (lower wicks at the bottom of the range minus upper wicks at the top). 1m and 5m share one window, so place and trend appear once for the day and `rej` once for each candle size.
+- They replace the day's move, the two level distances, the 1-hour EMA distance and the 15-minute RSI of Amendment 4. Kept: the last 5 minutes' move, RSI(6), NEW0, the last 1m and 5m wicks, the last two 5m bodies, N6's read, and the option-price inputs. 26 inputs. The list is closed: nothing is added or removed after the first result.

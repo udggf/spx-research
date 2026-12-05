@@ -20,10 +20,13 @@ PLANS = [(s, h) for s in "CP" for h in (5, 15, 60, 240, "eod")]; DAYS = np.sort(
 di, mi = np.searchsorted(DAYS, R["di"].to_numpy()), R["m"].to_numpy() - 590; MIN = np.arange(590, 901)
 
 
+SG = ("mom5", "rsi6", "new0", "wick", "wick1", "body", "body0", "pl_d", "tr_d", "rj_1", "rj_5", "pl_h1", "tr_h1", "rj_h1", "pl_h4", "tr_h4", "rj_h4", "pl_w", "tr_w", "rj_w")                # signed inputs: they flip for a put
+
+
 def grid(v): a = np.full((D, M), np.nan, np.float32); a[di, mi] = v; return a
 
 
-G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "day", "mom5", "up_room", "dn_room", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "rng", "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike") + (("thin_up", "thin_dn") if AP else ())}
+G = {c: grid(R[c].to_numpy(float)) for c in ("ivp", "cheap", "tleft", "rng", *SG, "n6_call", "n6_put", "prem_c", "prem_p", "pin_c", "pin_p", "strike") + (("thin_up", "thin_dn") if AP else ())}
 Y = np.stack([grid(R[f"r_{s}{h}"].to_numpy(float)) for s, h in PLANS], 2)                           # net result at 3 cents
 EXIT = np.stack([np.where(MIN <= 925, 955, 9999) if h == "eod" else np.where(MIN + h <= 954, MIN + h + 1, 9999) for s, h in PLANS], 1)      # end of the exit minute (the entry is made in the minute after the decision); 9999 = plan not offered
 PR = np.stack([G["prem_c"] if s == "C" else G["prem_p"] for s, h in PLANS], 2); PIN = np.stack([G["pin_c"] if s == "C" else G["pin_p"] for s, h in PLANS], 2)
@@ -32,13 +35,13 @@ for k, (s, h) in enumerate(PLANS):
     ep = PIN[:, :, k]; ex = EXIT[:, k]; off = ex < 9999; S = np.full((D, M), np.nan); S[:, off] = CM[:, ex[off] - 571]
     iv = np.maximum((S - G["strike"]) if s == "C" else (G["strike"] - S), 0); w = off[None, :] & (ep > 0) & ~np.isfinite(Y[:, :, k]) & np.isfinite(iv); Y[:, :, k] = np.where(w, (iv - ep - 0.03) / np.where(ep > 0, ep, 1), Y[:, :, k]); filled += int(w.sum())
     Y[:, ~off, k] = np.nan
-NAMES = ["ivp", "cheap", "tleft", "rng", "day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0", "ahead", "behind", "n6_own", "hold"] + (["thin_ahead", "thin_behind"] if AP else [])
+NAMES = ["ivp", "cheap", "tleft", "rng", *SG, "n6_own", "hold"] + (["thin_ahead", "thin_behind"] if AP else [])
 
 
 def feats(k, d=slice(None)):                                                                      # (days, minutes, inputs) for plan k; signed inputs flip for a put
     s, h = PLANS[k]; z = 1 if s == "C" else -1; hold = np.broadcast_to(np.where(EXIT[:, k] < 9999, EXIT[:, k] - MIN - 1, np.nan).astype(np.float32), G["ivp"][d].shape)
-    a, b_ = ("up_room", "dn_room") if s == "C" else ("dn_room", "up_room"); n = "n6_call" if s == "C" else "n6_put"
-    return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng")] + [z * G[c][d] for c in ("day", "mom5", "h1", "m15", "rsi6", "new0", "wick", "wick1", "body", "body0")] + [G[a][d], G[b_][d], G[n][d], hold] + (([G["thin_up"][d], G["thin_dn"][d]] if s == "C" else [G["thin_dn"][d], G["thin_up"][d]]) if AP else []), 2)
+    n = "n6_call" if s == "C" else "n6_put"
+    return np.stack([G[c][d] for c in ("ivp", "cheap", "tleft", "rng")] + [z * G[c][d] for c in SG] + [G[n][d], hold] + (([G["thin_up"][d], G["thin_dn"][d]] if s == "C" else [G["thin_dn"][d], G["thin_up"][d]]) if AP else []), 2)
 
 
 def shuffled(Y, rng):                                                                             # whole days' results exchanged inside each year

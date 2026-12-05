@@ -25,3 +25,11 @@ Stop: a 5-minute close beyond entry minus R (calls) / plus R (puts). Otherwise o
 - On failure: no rescue variants; B is closed as a mechanical rule and Carbon is asked for the next design (owner's rule).
 
 ## Owner, 5 Dec 2026: "Sure" to the one-shot 2021 SPY veto in stage 1 (SPY prices only, no options, read once after the 2018-2020 gate passes).
+
+## RESULT stage 1 (5 Dec 2026, SPY 2018-2020): FAIL - no option work, 2021 not opened
+- Counts: about 225-248 drive days a year (gate met); re-entries only 0-10 a year (below 50: reported only).
+- Drive (D), exit 11:30 (chosen, higher mean): **+0.05 R a day, t 0.6** (2019 +0.16, 2020 -0.03; 2018 only 6 days); exit 15:55: +0.00 R. Stopped out 52% of days.
+- Placebo clock (the same rule on the 12:00 bar): -0.17 R (t -1.9): the opening bar does better than midday, but not well enough.
+- Random direction: mean 0.00 R, 95th percentile +0.15 R; the drive's +0.05 is at p 0.24.
+- Re-entry (T, shown): 13 cases, +0.80 R on average (2018-2020) - large but far too rare to count.
+- Gate (+0.10 R, t >= 2, beats random direction, 2 of 3 years positive): failed on four of five. By the written rule B is closed as a mechanical rule; Carbon is asked for the next design (owner's rule).

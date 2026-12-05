@@ -30,5 +30,19 @@
 ## Files
 `qr_events_train2_v1.py`, `qr_download_train2_v1.py`, `qr_features_train2_v1.py`, `qr_test_train2_v1.py`, `alp_lib.py`. The data key is never printed or stored in the repository.
 
+## Amendment 1 (WRITTEN DOWN 5 Dec 2026, about 13:15 AEST; the changes were made in the code at about 10:45 after Fable's first audit, but a failed copy command kept this text out of the file until now. No real outcome has been read, except that the first smoke run printed the average outcome of 904 early events, +0.06)
+- **Events (4,953 in development; the 15,948 above counted re-touches and levels already passed):** the first minute in which SPY trades at a level it had not reached in the previous 15 finished minutes. Levels: prior-day high / low, first-15-minute high / low, the day's high / low so far; nearest one, ties in that order. Half-days and the day after a half-day are dropped.
+- **Touch time t0:** the first regular trade at or beyond the level inside the touch minute (late, average-price and extended-hours prints ignored). Decision t0 + 5 s; entry midpoint: last quote at or before t0 + 6 s.
+- **Typical move u10:** 20 sessions at the same clock minute, at least 15 of them available.
+- **Inputs:** `side` joins the price inputs. The bar inputs merged from the 5-minute feature file use only closes up to 6 minutes before the touch minute's end.
+- **Placebo:** the quote inputs of another touch on the same day. The quote model must beat it (C > 0, p < 0.01).
+- **Bars:** "information" = C(Q, P) > 0, p < 0.01, positive in both eras, and the placebo condition. **"Tradable" = the 15% of touches with the highest predicted rejection average at least +0.50 u10, and the 5% lower bound of that average (5-session blocks) is at least +0.40 u10.** The earlier +0.25 u10 would lose money after an option's 9-cent round trip. A pass needs both; information alone is a lead.
+- **Extra rehearsal `dayflip`:** each day's outcomes get one random sign, to test the bootstrap. The real run needs a permission file, refuses to run twice, and needs rehearsals made with the same code and data.
+
 ## Amendment 2 (5 Dec 2026, about 11:45 AEST; from Gemini's answer to the owner's brief; no real outcome read)
 - **Shown only:** the same test with a 3-minute move instead of 10 minutes (the quickest rejections). It cannot pass or fail the test.
+
+
+## Amendment 3 (5 Dec 2026, about 13:15 AEST; after Fable's second review; before any real outcome)
+- **Freeze, written in advance:** after a development PASS the same run fits final P, Q and placebo models on the sessions before the last 15% (stopped on that 15%), sets the trading cut at the 85th percentile of the Q predictions on those days, and writes `FROZEN.json`. A sealed test (`sealed` mode of `qr_test_train2_v1.py`) then scores the last 40% once: C(Q, P) > 0 at p < 0.05, positive in both halves, the same against the placebo, and touches above the frozen cut averaging at least +0.50 u10 with a lower bound of at least +0.40.
+- **Look-ahead check of the merged bar inputs:** 150 random touches, the 11 columns rebuilt from bars cut at the touch's last finished 5-minute close; result below.

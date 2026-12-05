@@ -18,3 +18,6 @@ A **lead** in a cell needs: |t| >= 3, beyond the shift-null 99th percentile, and
 
 ## Checks
 Look-ahead test (Brent and SPY spoiled after the decision minute for 300 random decisions: inputs unchanged); a planted lead (SPY future move + 0.3 x Brent past z for one cell, in a copy) must be found and the others not; Qwen and Kimi read the code before the result is opened.
+
+## Note (5 Dec 2026, before the real run): what the rehearsal already showed
+The planted rehearsal (`BR_PLANT=1`, plant in the H = 15 cells only) printed every cell's t. The H = 5 and H = 30 cells there are the real, unplanted data: |t| 0.02-0.68 (null 99th percentiles 2.2-2.6). So those six cells were seen before the audit; the three H = 15 cells were not. The plant was found in all three H = 15 cells (t 27-51; the 5- and 30-minute Brent moves overlap the 15-minute one), none elsewhere.

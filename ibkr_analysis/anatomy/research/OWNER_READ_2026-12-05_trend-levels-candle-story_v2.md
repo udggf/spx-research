@@ -152,3 +152,9 @@ Refined the same night (owner): the extra zones are not wrong. "In a hypothetica
 Owner's words: "with entry right, i dont prefer to enter call when say overstretched on 5m or 15m or hourly even though one m might show up trend i will enter but for short time".
 - A call is not preferred when the 5m, 15m or hourly chart is overstretched upward, even if the 1m shows an uptrend; if he does enter, it is a short trade only. Puts mirror this (assumed, to confirm).
 - Working definition (Claude's, to confirm with him): overstretched = the last completed candle's close at or beyond the outer Bollinger band (20, 2) on that timeframe.
+
+## Addendum 6 Dec 2026 (owner, Replay Fifteen case r01, before seeing the outcome): the 1m mid band slope and an unbroken low
+Owner's words (with his drawings on the 1m and 5m charts, decision 15:33): "to be honest with you, i may even call here as the 1m bollinger mid band is actually going up slowly and it hasnt broken the previous low".
+- His drawing: 5m swings high 591.3 -> low 588.1 -> lower high 589.5 -> pullback; 1m: the last swing low (~587.4) marked as not broken.
+- Read: a rising 1m Bollinger mid band plus a higher low (the previous swing low not broken) favours a call even while the 5m shows lower highs and a red pullback. The code took a put (rejection) here and did not use the slope of the mid band.
+- Candidate input for the next version: slope of the 1m (and 5m) Bollinger mid band over the last few candles, and "previous swing low intact" for calls (mirror for puts).

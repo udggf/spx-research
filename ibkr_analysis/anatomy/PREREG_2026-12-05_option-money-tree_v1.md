@@ -38,3 +38,10 @@
 - **Trading rule made exact:** each minute's score = the best predicted net result over the plans offered. Trade when no position is open and the score is above the 95th percentile of all minute scores of the previous 60 sessions **of the same test year's model** (for the first 60 sessions of a test year, the scores that model gives to the last 60 sessions of its training years, which it has seen; so those sessions are only used to set the cut, never as results). The position is closed at the plan's exit; the next trade can start the minute after.
 - **The 200 shuffled refits:** whole days' results are exchanged between days of the same year (all plans and minutes together), then the tree is trained, scored and traded again.
 - **Five seeds:** the trade list comes from the average of five seeds; the median of the five single-seed results must also be at least +3%.
+
+## Amendment 4 (5 Dec 2026, about 13:50 AEST; before any option result is read; owner: wick, momentum, pattern and indicators "are treated in the same timeframe, and often look back as well")
+- **The inputs now sit on their own timeframes.** Bigger picture: price against the 1-hour 20-EMA; the 15-minute RSI(14), centred. Right now: the wick of the last finished 1-minute candle and of the last finished 5-minute candle; the bodies of the last two 5-minute candles (the pattern); the last 5 minutes' move; RSI(6) and NEW0 on 5 minutes as before.
+- **Removed:** Bollinger position (20 candles of history) and N6's read of the other side. 18 inputs with the hold length (premium, movement against premium, time left, candle range, the day's move, room to the next level ahead and behind, N6's own-side read, and the above).
+- **Leaf size:** at least 3,000 training rows in a leaf (LightGBM cannot require a number of days; 300 rows could be a single day). Depth 3 as before.
+- **An exit without an option trade near the time** is booked at what the option is worth if exercised, so a worthless option is never dropped from the results. A plan whose entry minute had no trade is no fill.
+- **Order of work:** the 200 shuffled refits run only when every other condition has passed.

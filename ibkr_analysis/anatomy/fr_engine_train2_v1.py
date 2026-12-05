@@ -36,9 +36,11 @@ class World:
     """All causal arrays for one version of the prices (real, planted, mirrored or spoiled). Rows = DAYS_ALL[:nd]."""
     def __init__(self, O, H, L, C, V):
         self.O, self.H, self.L, self.C, self.V = O, H, L, C, V; nd = O.shape[0]
-        fc = pd.Series(C.reshape(-1)).ffill().to_numpy()                              # indicators over the continuous series; prior sessions seed the open
-        self.e9, self.e20 = ema(fc, 9).reshape(nd, 390), ema(fc, 20).reshape(nd, 390)
-        self.bb1 = pd.Series(fc).rolling(20, min_periods=20).mean().to_numpy().reshape(nd, 390)
+        def obs_ind(X, fn):                                                             # audit 2 (Kimi): indicators over OBSERVED bars only, mapped back (no phantom bars after early closes)
+            flat = X.reshape(-1); ok = np.isfinite(flat); out = np.full(flat.shape, np.nan)
+            out[ok] = fn(flat[ok]); return out.reshape(X.shape)
+        self.e9, self.e20 = obs_ind(C, lambda s: ema(s, 9)), obs_ind(C, lambda s: ema(s, 20))
+        self.bb1 = obs_ind(C, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
         tp = (H + L + C) / 3.0; vv = np.nan_to_num(V); self.vwap = np.cumsum(np.nan_to_num(tp) * vv, 1) / np.maximum(np.cumsum(vv, 1), 1)
         comp = (np.isfinite(C) & np.isfinite(O) & np.isfinite(H) & np.isfinite(L)).reshape(nd, 78, 5).all(2)
         o5 = O[:, 0::5].copy(); c5 = C[:, 4::5].copy()
@@ -49,9 +51,8 @@ class World:
             self.h15 = np.nanmax(H.reshape(nd, 26, 15), 2); self.l15 = np.nanmin(L.reshape(nd, 26, 15), 2)
         for z in (o5, h5, l5, c5, v5): z[~comp] = np.nan
         self.o5, self.h5, self.l5, self.c5, self.v5, self.comp5 = o5, h5, l5, c5, v5, comp
-        f5 = pd.Series(c5.reshape(-1)).ffill().to_numpy()
-        self.e9_5, self.e20_5, self.e50_5 = ema(f5, 9).reshape(nd, 78), ema(f5, 20).reshape(nd, 78), ema(f5, 50).reshape(nd, 78)
-        self.bb5 = pd.Series(f5).rolling(20, min_periods=20).mean().to_numpy().reshape(nd, 78)
+        self.e9_5, self.e20_5, self.e50_5 = obs_ind(c5, lambda s: ema(s, 9)), obs_ind(c5, lambda s: ema(s, 20)), obs_ind(c5, lambda s: ema(s, 50))
+        self.bb5 = obs_ind(c5, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
         self.o15 = O[:, 0::15].copy(); self.c15 = C[:, 14::15].copy()
         for z in (self.o15, self.c15, self.h15, self.l15): z[~comp15] = np.nan
         eras = np.array([ERA(int(d)) for d in DAYS_ALL[:nd]])
@@ -106,7 +107,7 @@ class Day:
             if dirn == 0:
                 eh = h if eh is None else max(eh, h); el = l if el is None else min(el, l)
                 dn, up = eh - l >= u, h - el >= u
-                if dn and up: dn, up = (c < o), (c >= o)                                      # symmetric tie-break on the bar's own direction
+                if dn and up: dn, up = (c < o), (c > o)                                       # audit 2: symmetric tie-break; a doji books no swing
                 if dn: sw.append((e, "H", eh)); dirn, el = -1, l
                 elif up: sw.append((e, "L", el)); dirn, eh = 1, h
             elif dirn == 1:
@@ -146,14 +147,18 @@ class Day:
                     hit = [f for f in floors if f["broken_at"] is None and abs(clow - f["anchor"]) <= f["tol"]]
                     if hit:
                         f = hit[0]; t0, lo0, hi0, n0 = f["states"][-1]
-                        if cq - f["last_q"] >= 3 and cclose > lo0 - f["tol"]: f["states"].append((e, min(lo0, clow), max(hi0, clow), n0 + 1)); f["last_q"] = cq
+                        nlo, nhi = min(lo0, clow), max(hi0, clow)
+                        if cq - f["last_q"] >= 3 and cclose > lo0 - f["tol"] and nhi - nlo <= 2 * f["tol"]:   # audit 2 (Kimi): width cap 2 x tol on every join
+                            f["states"].append((e, nlo, nhi, n0 + 1)); f["last_q"] = cq
                     else:
-                        mates = [u_ for u_ in tests if abs(u_[0] - clow) <= tol and cq - u_[1] >= 3]
-                        if mates:
-                            prior = min(u_[0] for u_ in mates)
-                            if cclose > prior - tol:
-                                lows = [clow] + [u_[0] for u_ in mates]
-                                floors.append(dict(side=side, tol=tol, anchor=min(lows), states=[(e, min(lows), max(lows), 1 + len(mates))], broken_at=None, last_q=cq))
+                        mates = sorted([u_ for u_ in tests if abs(u_[0] - clow) <= tol and cq - u_[1] >= 3], key=lambda u_: u_[1])
+                        spaced = []                                                            # audit 2 (Kimi): count only tests spaced >= 3 candles from each other
+                        for u_ in mates:
+                            if not spaced or u_[1] - spaced[-1][1] >= 3: spaced.append(u_)
+                        if spaced:
+                            prior = min(u_[0] for u_ in spaced); lows = [clow] + [u_[0] for u_ in spaced]
+                            if cclose > prior - tol and max(lows) - min(lows) <= 2 * tol:
+                                floors.append(dict(side=side, tol=tol, anchor=min(lows), states=[(e, min(lows), max(lows), 1 + len(spaced))], broken_at=None, last_q=cq))
                     tests.append((clow, cq, cclose, e))
                 for f in floors:
                     if f["broken_at"] is None and f["states"][0][0] < e and cl_ < f["states"][-1][1] - f["tol"]: f["broken_at"] = e
@@ -164,8 +169,9 @@ class Day:
                 out.append(f)
         return out
 
-    def zones_at(self, m, side, kinds=("zone5", "zone1", "swing", "dayext")):
-        """Zones on `side`'s supporting side at clock m (floor-type for side +1): list of dict(kind, lo, hi, tol, fac, n)."""
+    def zones_at(self, m, side, kinds=("zone5", "zone1", "swing", "dayext"), ext_before=None):
+        """Zones on `side`'s supporting side at clock m (floor-type for side +1): list of dict(kind, lo, hi, tol, fac, n).
+        ext_before: the day extreme uses only bars ending before this minute (audit 2, Fable 3: a candle cannot be its own level)."""
         z = []; u = self.U(m)
         for kind, tf in (("zone5", 5), ("zone1", 1)):
             if kind not in kinds: continue
@@ -180,15 +186,15 @@ class Day:
                 s5 = [x for x in self.swings[5] if x[0] <= m and x[1] == ("L" if side > 0 else "H")]
                 if s5: z.append(dict(kind="swing", lo=s5[-1][2], hi=s5[-1][2], tol=0.5 * u, fac=1.0, n=0))
             if "dayext" in kinds and m >= 571:
-                j = m - 571; seg = self.l[:j + 1] if side > 0 else self.h[:j + 1]
+                j = (m - 571) if ext_before is None else (ext_before - 571 - 1); seg = self.l[:j + 1] if side > 0 else self.h[:j + 1]
                 if np.isfinite(seg).any():
                     ext = np.nanmin(seg) if side > 0 else np.nanmax(seg); z.append(dict(kind="dayext", lo=ext, hi=ext, tol=0.5 * u, fac=1.0, n=0))
         return z
 
-    def level_score(self, t, side, price):
+    def level_score(self, t, side, price, ext_before=None):
         """Best supporting-zone score at clock t for a story whose extreme is `price`; returns (score, stop, tests)."""
         best, stop, nt = 0.0, None, 0
-        for zz in self.zones_at(t, side):
+        for zz in self.zones_at(t, side, ext_before=ext_before):
             lo, hi, tol = zz["lo"], zz["hi"], zz["tol"]
             dist = 0.0 if lo <= price <= hi else (lo - price if price < lo else price - hi)
             sc = clip01(1 - dist / tol) * zz["fac"] if tol > 0 else 0.0
@@ -267,7 +273,7 @@ def candidates_at(day, m):
                 e, o, h, l, c, v = K[p]
                 ext = l if side > 0 else h
                 lows3 = [x[3] for x in K[p - 2:p + 1]] if side > 0 else [-x[2] for x in K[p - 2:p + 1]]
-                at_lvl = day.level_score(e, side, ext)[0] >= 0.5
+                at_lvl = day.level_score(e, side, ext, ext_before=e - (tf - 1))[0] >= 0.5   # day extreme from bars before this candle's first bar
                 ext_ok = (l if side > 0 else -h) <= min(lows3) or at_lvl
                 half = ((c - l) / (h - l) >= 0.5) if (side > 0 and h > l) else (((h - c) / (h - l) >= 0.5) if h > l else False)
                 body = abs(c - o); wick = (min(o, c) - l) if side > 0 else (h - max(o, c))
@@ -284,13 +290,14 @@ def candidates_at(day, m):
                 c = K[-1][4]; refs = []
                 sx = [x[2] for x in sw if x[1] == ("H" if side > 0 else "L")]
                 if sx: refs.append((sx[-1], 0.5 * u))
-                for zz in day.zones_at(m, -side, kinds=("zone5", "zone1")): refs.append(((zz["hi"] if side > 0 else zz["lo"]), zz["tol"]))
+                for zz in day.zones_at(K[-1][0] - 1, -side, kinds=("zone5", "zone1")): refs.append(((zz["hi"] if side > 0 else zz["lo"]), zz["tol"]))   # audit 2 (Fable 2): zones known before the breaking candle closed
                 for ref, tol_ in refs:
                     if side * (c - ref) > tol_: verdict, p_use = "continuation", len(K) - 1; break
             if verdict is None: continue
             e, o, h, l, c, v = K[p_use]
-            lvl, stop, ntest = day.level_score(e, side, l if side > 0 else h)                 # audit B3: level and stop both at the pattern candle's end
-            if stop is None: stop = (l - 0.5 * u) if side > 0 else (h + 0.5 * u)
+            lvl, stop, ntest = day.level_score(e, side, l if side > 0 else h, ext_before=e - (tf - 1))   # audit B3: level and stop both at the pattern candle's end
+            ue = day.U(e)
+            if stop is None: stop = (l - 0.5 * ue) if side > 0 else (h + 0.5 * ue)            # audit 2 (Kimi): fallback stop with U known at the pattern end
             s = (lvl,) + scores_for(day, tf, K, p_use, side, m)
             out.append(dict(m=m, side=side, tf=tf, verdict=verdict, s=s, clarity=float(np.dot(W, s) / sum(W)), stop=float(stop), tests=int(ntest), u=float(u),
                             t1=day.trend(1, m), t5=tr5, t15=day.trend(15, m)))
@@ -459,8 +466,13 @@ def cases():
 
 
 def run_pool(fn, jobs):
-    from multiprocessing import Pool
-    with Pool(NPROC) as P: return P.map(fn, jobs, chunksize=4)
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(NPROC) as P: return P.map(fn, jobs, chunksize=4)
+
+
+def engine_hash():
+    import hashlib
+    return hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16]
 
 
 # ---------------------------------------------------------------- modes
@@ -533,7 +545,8 @@ def m_calibB():
     grid = sorted(set(float(x) for x in np.quantile(pr, np.linspace(0.90, 0.99995, 60))))
     tr = pd.DataFrame([t for r_ in run_pool(book_job, all_day_jobs(Tn, tdays, grid, "B", beta, tieB)) for t in r_])
     rate = tr.groupby("cut").size().reindex(grid, fill_value=0) / len(tdays); cB = float(rate.index[np.argmin(np.abs(rate.to_numpy() - target))])
-    B.update(cut_B=cB, rate_at_cB=float(rate[cB]), target_rate=target, tie_B=tieB)
+    if abs(rate[cB] / target - 1) > 0.10: raise SystemExit(f"arm B cannot match the trade rate: {rate[cB]:.2f} vs {target:.2f}")   # audit 2 (Fable): rate guard
+    B.update(cut_B=cB, rate_at_cB=float(rate[cB]), target_rate=target, tie_B=tieB, note="with sign weights near 0 this arm is mainly an hour / trend context model")
     json.dump(B, open(os.path.join(OUT, "armB.json"), "w"), indent=1); print("cut_B", cB, "trades/session", round(float(rate[cB]), 2), "target", target, flush=True)
 
 
@@ -545,8 +558,9 @@ def m_checks():
         zs = sorted((s_, tuple(round(v, 9) for v in (zz["lo"], zz["hi"], zz["tol"])), zz["n"]) for s_ in (1, -1) for zz in day.zones_at(m, s_))
         tr = tuple(day.trend(tf, m) for tf in (1, 5, 15))
         cl = [c for mm in range(FIRST_DEC, m + 1) for c in candidates_at(day, mm)]
-        cs = [(c["m"], c["side"], c["tf"], c["verdict"], tuple(round(x, 9) for x in c["s"]), round(c["stop"], 9), c["tests"], round(c["u"], 9)) for c in cl]
-        bk = [(t["m"], t["side"]) for t in run_book(day, cl, clarity, cA, 0.05) if t["exit_m"] <= m]
+        cs = [(c["m"], c["side"], c["tf"], c["verdict"], tuple(round(x, 9) for x in c["s"]), round(c["stop"], 9), c["tests"], round(c["u"], 9), c["t1"], c["t5"], c["t15"]) for c in cl]
+        bt = run_book(day, cl, clarity, cA, 0.05)                                           # audit 2 (Fable 1 / Kimi): entries before m; exits only when they happened before m
+        bk = [(t["m"], t["side"]) for t in bt if t["m"] < m] + [(t["exit_m"], round(t["bp"], 9)) for t in bt if t["exit_m"] < m]
         return sw, zs, tr, cs, bk
     bad, n, where = 0, 0, []
     for _ in range(300):
@@ -567,7 +581,7 @@ def m_checks():
             cb = sorted((c["tf"], -c["side"], c["verdict"], tuple(round(x, 6) for x in c["s"])) for c in candidates_at(b, mm))
             mn += 1
             if ca != cb: mb += 1; mwhere.append([d, mm])
-    res["mirror"] = [mb, mn, mwhere[:10]]
+    res["mirror"] = [mb, mn, mwhere[:10]]; res["engine"] = engine_hash()
     json.dump(res, open(os.path.join(OUT, "checks.json"), "w"), indent=1); print("checks lookahead", res["lookahead"][:2], "mirror", res["mirror"][:2], flush=True)
 
 
@@ -583,8 +597,8 @@ def m_plant(sign):
     keep_days = set(jdays[0::2]); first = first[first["di"].isin(keep_days)]; amt = 0.3 * sd * 1e-4 * sign
     O2, H2, L2, C2 = O0.copy(), H0.copy(), L0.copy(), C0.copy()
     for t in first.itertuples():
-        i, j = ROW[int(t.di)], int(t.m) - 571; ramp = np.ones(390); seg = np.arange(1, 4)
-        ramp[j + 1:j + 4] = 1 + t.side * amt * seg[: len(ramp[j + 1:j + 4])] / 3; ramp[j + 4:] = 1 + t.side * amt
+        i, j = ROW[int(t.di)], int(t.m) - 571; ramp = np.ones(390); seg = np.arange(1, 4)   # audit 2 (Qwen B5): the entry bar j+1 is untouched; ramp on j+2..j+4
+        ramp[j + 2:j + 5] = 1 + t.side * amt * seg[: len(ramp[j + 2:j + 5])] / 3; ramp[j + 5:] = 1 + t.side * amt
         for Z in (O2, H2, L2, C2): Z[i] = Z[i] * ramp
     WORLD = World(O2, H2, L2, C2, V0)
     pdays = sorted(first["di"].astype(int)); res = run_pool(day_job, [(d,) for d in pdays])
@@ -592,8 +606,8 @@ def m_plant(sign):
     pl = pd.DataFrame([t for r_ in run_pool(book_job, all_day_jobs(Cp, pdays, cA, "A", None, 0.05)) for t in r_])
     M = first.merge(pl, on=["di", "m", "side"], suffixes=("_r", "_p"))
     ch = float((M["bp_p"] - M["bp_r"]).mean()) if len(M) else float("nan"); found = len(M) / max(1, len(first)); need = 0.5 * 0.3 * sd
-    out = {"sign": sign, "planted_bp": 0.3 * sd * sign, "planted_sessions": int(len(first)), "found_share": found, "mean_change_bp": ch,
-           "pass": bool(found >= 0.8 and (ch >= need if sign > 0 else ch <= -need))}
+    out = {"sign": sign, "planted_bp": 0.3 * sd * sign, "planted_sessions": int(len(first)), "found_share": found, "mean_change_bp": ch, "engine": engine_hash(),
+           "pass": bool(found >= 0.98 and (ch >= need if sign > 0 else ch <= -need))}                  # audit 2 (Fable): the first trade must be found ~always
     json.dump(out, open(os.path.join(OUT, f"plant_{'pos' if sign > 0 else 'neg'}.json"), "w"), indent=1); print("plant", out, flush=True)
 
 
@@ -648,6 +662,78 @@ def m_real():
         out["paired_A_minus_B_bp"] = float((a_[jj] - b_[jj]).mean()) if len(jj) else None
     grid = {}
     for c_ in (0.3, 0.4, 0.5, 0.6, 0.7):                                                       # shown only
+        tg = pd.DataFrame([t for r_ in run_pool(book_job, all_day_jobs(Jd, jdays, c_, "A", None, 0.05)) for t in r_]); grid[str(c_)] = stats(tg, nS)
+    out["armA_cut_grid_shown"] = grid; out["just_the_level_baseline_bp"] = 0.05
+    json.dump(out, open(os.path.join(OUT, f"result_hold{HOLD}.json"), "w"), indent=1, default=str)
+
+
+def rand_job(args):
+    """Random-minute control for one session (audit 2): for each trade, up to 50 valid random minutes in the same hour bucket, inside the session's
+    decision window, same side and the same management as the arm (opposite exits included); returns the mean result per trade."""
+    d, trs, rows, kind, beta, cut = args
+    day = Day(WORLD, d); cs = from_rows(rows) if rows else []
+    if kind == "B" and cs:
+        pr = feats(pd.DataFrame(rows)) @ np.asarray(beta)
+        for cd, p_ in zip(cs, pr): cd["pred"] = float(p_)
+    bym = {}
+    for cd in cs: bym.setdefault(cd["m"], []).append(cd)
+    fn = clarity if kind == "A" else (lambda cd: cd["pred"])
+    rng = np.random.default_rng(d); ld = last_dec(day); out = []
+    for t in trs:
+        lo_, hi_ = {0: (575, 630), 1: (631, 690), 2: (691, 840), 3: (841, LAST_DEC)}[HB(int(t["m"]))]
+        valid = [mm for mm in range(lo_, min(hi_, ld) + 1) if np.isfinite(day.c[mm - 571]) and np.isfinite(day.U(mm))]
+        if not valid: continue
+        vals = []
+        for mr in rng.choice(valid, size=min(50, len(valid)), replace=False):
+            jj = int(mr) - 571; u = day.U(int(mr)); side = int(t["side"])
+            stop = (day.l[jj] - 0.5 * u) if side > 0 else (day.h[jj] + 0.5 * u)
+            xm, bp = manage(day, int(mr), side, stop, cut, fn, bym)
+            if bp is not None: vals.append(bp)
+        if vals: out.append(dict(di=d, bp=float(np.mean(vals))))
+    return out
+
+
+def m_real():
+    h = engine_hash(); ck = json.load(open(os.path.join(OUT, "checks.json"))); pp = json.load(open(os.path.join(OUT, "plant_pos.json"))); pn = json.load(open(os.path.join(OUT, "plant_neg.json")))
+    audit_ok = open(os.path.join(OUT, "AUDIT_OK")).read().strip() if os.path.exists(os.path.join(OUT, "AUDIT_OK")) else ""
+    ok = (ck["lookahead"][0] == 0 and ck["mirror"][0] == 0 and pp["pass"] and pn["pass"] and ck.get("engine") == h and pp.get("engine") == h and pn.get("engine") == h and audit_ok == h)
+    if not ok: raise SystemExit(f"refused: checks {ck['lookahead'][:2]} {ck['mirror'][:2]} plants {pp['pass']} {pn['pass']} hashes {ck.get('engine')} {pp.get('engine')} {pn.get('engine')} audit {audit_ok} engine {h}")
+    cal = json.load(open(os.path.join(OUT, "calib.json"))); cA = cal["c_A"]; B = json.load(open(os.path.join(OUT, "armB.json"))); beta = list(B["beta"].values())
+    Cd = load_cands(); jdays = [d for d in ALLD if JUDGE(d)]; Jd = Cd[Cd["di"].map(JUDGE)]; nS = len(jdays)
+    case_days = {c[0] for c in cases()}
+    bg = {d: background(d) for d in jdays}; drift = {}
+    out = {"engine": h, "c_A": cA, "cut_B": B["cut_B"], "judged_sessions": nS, "armB_note": B.get("note")}
+    trades = {}; cands_by = by_day(Jd)
+    for kind, cut, bt, tie in (("A", cA, None, 0.05), ("B", B["cut_B"], beta, B["tie_B"])):
+        tr = pd.DataFrame([t for r_ in run_pool(book_job, all_day_jobs(Jd, jdays, cut, kind, bt, tie)) for t in r_]); trades[kind] = tr
+        tr.to_parquet(os.path.join(OUT, f"trades_{kind}_hold{HOLD}.parquet"))
+        if not len(tr): out[f"arm_{kind}"] = {"n": 0, "pass": False}; continue
+        rng = np.random.default_rng(11); raw = (tr["bp"] * tr["side"]).to_numpy()
+        shuf = float(np.mean([np.mean(raw * rng.choice([-1, 1], len(raw))) for _ in range(200)]))
+        tby = {int(d): g.to_dict("records") for d, g in tr.groupby("di")}
+        R = pd.DataFrame([x for r_ in run_pool(rand_job, [(d, tby[d], cands_by.get(d, []), kind, bt, cut) for d in sorted(tby)]) for x in r_])
+        S = stats(tr, nS); Rs = stats(R, nS)
+        dd = tr.groupby("di")["bp"].mean(); rd = R.groupby("di")["bp"].mean() if len(R) else pd.Series(dtype=float); jj = dd.index.intersection(rd.index)
+        diff = (dd[jj] - rd[jj]).to_numpy(); bi = np.random.default_rng(8).integers(0, max(1, len(diff)), (5000, max(1, len(diff))))
+        lb_rand = float(np.percentile(diff[bi].mean(1), 2.5)) if len(diff) else float("nan")
+        yrs = S["by_year"]; npos = sum(1 for y in (2022, 2023, 2024, 2025) if yrs.get(y, -1) > 0)
+        S.update(control_side_shuffled_bp_shown=shuf, control_random_minute=Rs, lb2_5_vs_random=lb_rand, four_bp_line_info=4.0,
+                 passes={"mean_gt0": S["mean_bp"] > 0, "lb_gt0": S["lb2_5"] > 0, "days_ge100": S["days"] >= 100, "years_ge3": npos >= 3, "vs_random": lb_rand > 0})
+        S["pass"] = bool(all(S["passes"].values()))                                          # audit 2 (Fable): a 50/50 side shuffle has expectation 0, so the bound above 0 is that test
+        S["without_case_days"] = stats(tr[~tr["di"].isin(case_days)], nS - len(case_days & set(jdays)))
+        tr = tr.assign(h=tr["m"].map(HB), bg_daily=tr["di"].map(lambda d: bg[int(d)]["daily"]), bg_h4=tr["di"].map(lambda d: bg[int(d)]["h4"]), bg_h1=tr["di"].map(lambda d: bg[int(d)]["h1"]))
+        for dct, col in (("calls_puts", "side"), ("by_hour", "h"), ("by_tf", "tf"), ("by_verdict", "verdict"), ("by_attempt", "attempt"), ("by_t5", "t5"),
+                         ("by_bg_daily", "bg_daily"), ("by_bg_h4", "bg_h4"), ("by_bg_h1", "bg_h1")):
+            S[dct] = {str(k): stats(g, nS) for k, g in tr.groupby(col)}
+        for d in tr["di"].unique():
+            if int(d) not in drift: drift[int(d)] = Day(WORLD, int(d)).day_drift()
+        S["demeaned_mean_bp"] = float((tr["bp"] - tr["side"] * tr["di"].map(drift) * (tr["exit_m"] - tr["m"]) / 15.0).mean())
+        out[f"arm_{kind}"] = S; print(kind, {k: S.get(k) for k in ("n", "days", "mean_bp", "lb2_5", "per_session", "pass")}, S["passes"], flush=True)
+    if len(trades.get("A", [])) and len(trades.get("B", [])):
+        a_ = trades["A"].groupby("di")["bp"].mean(); b_ = trades["B"].groupby("di")["bp"].mean(); jj = a_.index.intersection(b_.index)
+        out["paired_A_minus_B_bp"] = float((a_[jj] - b_[jj]).mean()) if len(jj) else None
+    grid = {}
+    for c_ in (0.3, 0.4, 0.5, 0.6, 0.7):
         tg = pd.DataFrame([t for r_ in run_pool(book_job, all_day_jobs(Jd, jdays, c_, "A", None, 0.05)) for t in r_]); grid[str(c_)] = stats(tg, nS)
     out["armA_cut_grid_shown"] = grid; out["just_the_level_baseline_bp"] = 0.05
     json.dump(out, open(os.path.join(OUT, f"result_hold{HOLD}.json"), "w"), indent=1, default=str)

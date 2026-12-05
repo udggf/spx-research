@@ -105,3 +105,19 @@ The engine was rewritten; every result file of the first version (calibration, a
 12. The real run refuses to start unless the look-ahead and mirror checks show 0 mismatches, both plants pass, and the final audit flag file exists.
 13. Background (daily, 4h, 1h) trend per session computed for the splits; 10 / 20-minute holds via FR_HOLD; per-session rates over all judged sessions; per-day demeaned result; arm A vs B paired by day.
 Fidelity after the rewrite: 6 of 7 (unchanged; case 4 differs).
+
+## Amendment 4 (6 Dec 2026 ~02:30 AEST; after the second audit round: Fable `fable_out/FABLE_2026-12-06_fr-final-audit.md` "FIX FIRST", Qwen `qwen_out/fr_audit2_qwen.md`, Kimi `qwen_out/fr_audit2_kimi.md`; before any 2022-2025 result)
+A run of the Amendment 3 engine finished before these fixes; its training and check outputs (seen: c_A 0.67 at 2.51 a session; arm B sign weights 0-0.06; look-ahead 4 of 300 (false alarms predicted by Fable: trades closed at the truncation minute); mirror 31 of 1,325; plants passed, found 100%, recovered 62-66%) are superseded and regenerated. Fixes:
+1. Look-ahead check compares entries before the minute and exits only when they happened before the minute (no false alarms from trades cut at the truncation).
+2. Floor / ceiling breaks as continuation use the zones known just before the breaking candle closed (the break used to remove its own zone).
+3. The day's high / low as a level excludes the pattern candle itself (bars before its first bar).
+4. Zigzag: a doji with both reversals books no swing (exactly mirror-symmetric).
+5. Zones: tests counted only when spaced at least 3 candles from each other; every formation and join keeps the zone at most 2 x tol wide.
+6. Indicators (EMA, Bollinger) computed over observed bars only (no flat phantom bars after early closes).
+7. Fallback stop uses U known at the pattern candle's end.
+8. Plant: the entry bar is untouched (ramp on the next 3 bars); the planted first trade must be found on at least 98% of planted sessions.
+9. Random-minute control: up to 50 valid minutes per trade (inside the session's decision window), same side and management, averaged per trade; the side-shuffled control is shown only (its expectation is exactly 0, so "bound above 0" already is that test).
+10. Arm B's trade-rate cut must land within 10% of arm A's rate or the run stops; arm B is labelled an hour / trend context model if its sign weights stay near 0.
+11. The engine's hash is stored in the check and plant files and in the final-audit flag; the real run refuses on any mismatch.
+12. Reported beside the primary: the result without the seven case days; background 4h split.
+Not adopted, with reasons: Qwen B1 (each cut's own book IS the judged rule at that cut); Qwen B2 (the plan's wait rule is for different timeframes); Qwen B4 (no cross back across the band today = 0 by the plan's wording); Qwen B6 (2021 is not in the data loader; the first sessions of each era start without a seed, stated here).

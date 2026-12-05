@@ -51,12 +51,12 @@ The flat lines he draws are different from the trend lines: they "show you if it
 2. **Same price** means within a tolerance that grows with how fast the market is moving **[proposed]: half the day's average 5m candle range so far**. Examples: case 4 average range $0.65, tolerance about ±$0.32; case 6 $0.37, about ±$0.18; case 7 $0.80, about ±$0.40.
 3. **A test** of that price: price comes down to it, does not close clearly below it (a 5m close no lower than the level minus the tolerance), and "rebounds up the next candle usually or 2". No wick rule for a test.
 4. **Two tests make a floor**, with some time between them **[proposed]: at least 3 five-minute candles, so the two touches are separate visits, not one stay**. "The more the test, the better."
-5. **The floor** is the zone from the lowest test low to the tolerance above it. Draw the line at the lowest test low.
+5. **The floor is a zone, not one exact price** (owner: "could be a zone, dont have to be exact price"): from the lowest test low up to the highest test low (case 4: 381.04-381.20).
 6. **The third visit:** "usually the third bounces". This is the trade (section 6).
 7. **If the third visit does not hold** (a 5m close below the floor minus the tolerance): "it will be downtrend". The floor is broken: no call; the trend trade is a put.
 
 ### 3.2 Drawing a ceiling
-The same, upside down: highs at about the same price, price comes up to it, does not close clearly above, and drops back within 1 or 2 candles. Two tests make a ceiling; the third visit usually rejects; a 5m close above it means the ceiling is broken (uptrend). The day's high is a natural ceiling: one clear retest of the day's high that fails counts (case 3).
+The same, upside down: highs at about the same price, price comes up to it, does not close clearly above, and drops back within 1 or 2 candles. Two tests make a ceiling; the third visit usually rejects; a 5m close above it means the ceiling is broken (uptrend). Confirmation of a ceiling or a floor usually needs 2 tests (owner, 5 Dec). In case 3 the high zone 386.98-387.16 was tested several times between 10:42 and 10:47 before the failed retest at 11:19.
 
 ### 3.3 Worked examples
 - **Case 4 (16 Dec 2022, floor that held, call at 14:45):** 5m lows 381.04 (12:55-13:00), 381.07 / 381.08 (13:00-13:10, then up to 381.41), 381.16 / 381.08 (13:25-13:35, then up to 381.69). Floor about **381.04-381.20**, tested twice with rebounds. Third visit 14:30-14:35, low 381.20 (inside the zone), next candle green to 381.55. Call. Result +35 bp in 15 minutes.
@@ -92,7 +92,7 @@ Score each verdict by how many cues line up and how strongly: a level that was t
 ### 5.1 What makes a 1m sign clear
 His words: "consecutive candles, 2 or more, that attempt reversal by claiming the mid band (Bollinger); reaching a key EMA that was lost; or significant candle size compared to surrounding candles with big volumes".
 - **Bollinger:** 20 periods, 2 standard deviations (his chart). Two or more consecutive candles closing back across the middle band in the new direction.
-- **Key EMA / VWAP [proposed, he asked what others use]:** the 9 (his 8) and 20 EMA, and VWAP; on 5m also the 50. "Reclaimed" = closes back above (for a turn up) a line price had fallen below. His notes list an EMA stack 8/20/60/120/250.
+- **Key EMA / VWAP (agreed 5 Dec):** the 9 (his 8) and 20 EMA, and VWAP; on 5m also the 50. "Reclaimed" = closes back above (for a turn up) a line price had fallen below. His notes list an EMA stack 8/20/60/120/250.
 - **Big candle, big volume [proposed]:** body at least about twice the average body of the last 20 candles; volume scored from 1.5 times (counts a little) to 2 times or more (counts fully) the average of the last 20 candles.
 - The more of these together, the clearer the sign. (Measured on 3 Dec: his "fast break of the 1m middle band, then it holds" was followed by a real reversal 58-73% of the time against 24-31% without it.)
 
@@ -112,7 +112,7 @@ His words: "consecutive candles, 2 or more, that attempt reversal by claiming th
 ## 7. Managing the trade
 
 - **Stop:** a 5-minute close beyond the level (below the floor for a call, above the ceiling for a put).
-- **Exit:** after about 15 minutes; earlier when a reversal shows, read the same way as an entry; or "I am going bullish but I hit a roof rather than floor, or I think there will be one, I may exit if it fails to break". (His own record: trades held under 15 minutes made +$34.6k, longer holds lost $22.7k.)
+- **Exit:** after about 15 minutes; earlier when a reversal shows, read the same way as an entry; or "I am going bullish but I hit a roof rather than floor, or I think there will be one, I may exit if it fails to break": at a ceiling, give it one 5-minute candle and get out if it closes back below (agreed 5 Dec). (His own record: trades held under 15 minutes made +$34.6k, longer holds lost $22.7k.)
 - **Re-entry:** allowed. "Sometimes I sold emotionally because of risk aversion, but after the trend became apparent, or held, or broke, I went back in." His record: quick re-entries after a failed call were his best money (+$12.2k); a third call after two failed calls on the same day lost.
 - **Time of day:** no exclusions.
 
@@ -136,9 +136,9 @@ His words: "consecutive candles, 2 or more, that attempt reversal by claiming th
 - **Coded and in audit:** the floor / ceiling third-test check (`PREREG_2026-12-05_third-test-floor-ceiling_v1.md`): sections 3.1-3.2, entry at the touch or after the first up-candle, the 5m-close stop, the break trade. Not yet: trend type, candle verdict scoring, the 1m clarity markers, the exits of section 7.
 - **Next:** the full read as one check (sections 1-7), written for him to check before code.
 
-## 10. Open points for him
-1. Swing points and trend type: is "lower than the 2 candles each side" how he sees a swing?
-2. Floor as a zone (lowest test low to the tolerance above) or a single line?
-3. A ceiling at the day's high: is one failed retest enough (case 3), while a floor in the middle of the day needs two tests?
-4. Key EMA: 8/9 and 20 plus VWAP, or other periods on his chart?
-5. Exit "if it fails to break": how long does he give it at the ceiling before getting out?
+## 10. Settled on 5 Dec (his answers)
+1. Swing points: shown to him on case 4 (a 5m candle lower / higher than the 2 candles on each side); awaiting his yes.
+2. A floor or ceiling is a zone, not an exact price.
+3. Confirmation of a floor or ceiling usually needs 2 tests.
+4. Key lines: 8 or 9 EMA, 20 EMA and VWAP.
+5. At a ceiling on a call: one 5-minute candle; out if it closes back below.

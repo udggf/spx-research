@@ -58,11 +58,23 @@ svg text{fill:var(--muted);font-family:var(--mono);font-size:11px}
   </section>
 
   <section class="panel">
+    <h2>The fix I tried overnight: layer by layer, and entering earlier</h2>
+    <p class="muted" style="margin-bottom:8px">Run on 2019–2020 only, the years used to set the rules. 2022–2025 was not touched again. It is the step test Fable and Carbon suggested, with "early" (no confirming candle) split from "late". It shows the average 5-minute move after entry.</p>
+    <ul>
+      <li>Candle story away from any level: <span class="mono">+0.36 bp</span></li>
+      <li>Plus at a level: <span class="mono">+0.13 bp</span></li>
+      <li>Plus the 1m clarity signs: <span class="mono">+0.01 bp</span></li>
+      <li>Plus the trend not against: <span class="mono">+0.04 bp</span> (2019 negative)</li>
+      <li>Entering early instead of late changed it by <span class="mono">+0.07 bp</span>, not significant.</li>
+    </ul>
+    <p style="margin-top:10px">Each layer of the coded read makes it no better, and the clarity signs make it slightly worse: they fire after the price has already moved your way. Every number is under half a basis point, far below what an option needs. So I did not build a new version from it.</p>
+  </section>
+
+  <section class="panel">
     <h2>What comes next</h2>
     <ul>
-      <li><b>New version (early entry):</b> enter on the 5m turn at the level while the 1m is still dropping, without waiting for the confirming candle. Keep at most 5 relevant zones. Skip the FOMC and CPI windows.</li>
-      <li>Screen it on 2019–2020 only. Judge it on new days or on 2021, with your go. It is never re-judged on 2022–2025.</li>
-      <li>Fable and Carbon both suggested a step test: level only, then plus candle story, then plus 1m clarity, then plus trend. It shows which layer adds anything. Also on 2019–2020.</li>
+      <li><b>Your real entries.</b> The plan already lists this check. Run the code on your 450 moomoo/IBKR entries: does it see a story at those minutes, and does SPY move your way in the 5 minutes after? If SPY moves your way at your entries but not at the code's, your edge is in timing or judgement the rules miss. It needs your OK, because your records stay on the laptop.</li>
+      <li>Zones capped at 5 and a news filter (FOMC, CPI) are worth keeping in any next version, but they cannot rescue a read that shows no direction.</li>
     </ul>
   </section>
 

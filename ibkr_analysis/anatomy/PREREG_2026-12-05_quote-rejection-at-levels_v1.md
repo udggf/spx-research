@@ -29,3 +29,6 @@
 
 ## Files
 `qr_events_train2_v1.py`, `qr_download_train2_v1.py`, `qr_features_train2_v1.py`, `qr_test_train2_v1.py`, `alp_lib.py`. The data key is never printed or stored in the repository.
+
+## Amendment 2 (5 Dec 2026, about 11:45 AEST; from Gemini's answer to the owner's brief; no real outcome read)
+- **Shown only:** the same test with a 3-minute move instead of 10 minutes (the quickest rejections). It cannot pass or fail the test.

@@ -21,3 +21,9 @@ LightGBM regression on y, depth 3, at least 2% of rows in a leaf, 400 trees, lea
 - Rehearsals: outcomes shuffled between days of the same year (AUC about 0.5); planted (+0.4 to y when input 1 is in its top 30%): the bar must be reached. Look-ahead test: prices spoiled after a random minute on 20 days; inputs before the cut unchanged. Outside audit (Qwen) before the real run. One real run.
 
 **Expected:** some skill (volatility clusters), AUC perhaps 0.55-0.60; whether the top tenth beats the price by 15% is the real question.
+
+## Amendment 1 (5 Dec 2026, before any run)
+- An extra fold (fit 2022, score 2023) gives out-of-sample answers for 2023 too, so step C's 60-session rank window has earlier answers to start from. The bar is still read on 2024 and 2025 only.
+- The clock uses the median squared 1-minute return (robust to single jumps); ratios to the clock (inputs 1 and 5) carry a constant scale, which a tree ignores; implied moves use only ratios of clock sums, where it cancels.
+- The implied move comes from the straddle price at the nearest traded strike through the normal model (straddle at strike K = s (2 phi(x) + x (2 Phi(x) - 1)), x = (S - K) / s), expected move to the close = s sqrt(2 / pi).
+- Before 10:30, the "last 60 minutes" inputs use the minutes since the open.

@@ -36,3 +36,10 @@ LightGBM regression on y, depth 3, at least 2% of rows in a leaf, 400 trees, lea
 - Noise rehearsal: AUC 0.49 / 0.50 / 0.50, top tenth no better than all, no pass: right. (It shows the shuffled outcomes' average, so the real base rate is now known: realised move averaged about 0.89 of the implied move, beaten 35% of the time.)
 - Planted rehearsal (+0.4 to y on the top 30% of input 1): found (top tenth 1.33-1.39 of implied against about 1.0), but AUC only 0.55-0.57: **the plant was too small to reach the 0.60 line by arithmetic** (y's spread is about 1). Plant raised to +1.0 (AUC about 0.66 by arithmetic); both rehearsals rerun.
 - Rerun rehearsals: noise unchanged (no pass); planted +1.0: AUC 0.61 / 0.66 / 0.67, top tenth 2.4-2.5 of implied, passes. Cleared for the one real run.
+
+## RESULT (5 Dec 2026, the one real run): bar not reached
+- **2024:** AUC 0.547 for "the move beats the price"; the tenth with the highest prediction moved 0.98 of the implied move (all moments 0.89; needed 1.15); 42% of the top tenth beat the price against 34% of all.
+- **2025:** AUC 0.528; top tenth 0.97 of implied (all 0.91); 39% against 35%.
+- 2023 fold (fitted on 2022 alone, warm-up only): AUC 0.50, top tenth 0.74: a model fitted on 2022's wild year alone was worse than nothing.
+- By hold, the best was 4 hours: top tenth 1.03 (2024) and 1.03 (2025) of implied, still under 1.15.
+- **Reading:** the inputs move the odds a little (42% vs 34%), but even the most promising tenth of moments only gets back to about the price. Options are not cheap in any group these inputs can find. Step B's answers still go into step C (owner's rule); the owner's follow-up rule now applies: Qwen 4 Max is asked for follow-up research.

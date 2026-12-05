@@ -23,3 +23,12 @@ Design source: Fable `incorp_design_02.md` (groups G0-G3, 2019-2020 only, count 
 - A new early-entry version (v1.1) is worth building only if G4-EARLY's 5-minute move is above 0 with a day-clustered 2.5% bound above 0, positive in 2019 and in 2020, larger than G0-EARLY on the paired day difference (bound above 0), and larger than G4-LATE.
 - Otherwise: the coded read carries no 5-minute direction at any layer on these years; that is reported as it is, and the next angle is chosen with the owner.
 - This screen is not a judged result. Its numbers come from the years used to set the full read's cut-offs, so they can only reject an idea, never confirm one.
+
+## Result (6 Dec 2026 ~02:10 AEST; `fr_funnel_v1.py`, output `fr_out/funnel_2019_2020.json`): not worth building v1.1
+5-minute move from the next open, de-clustered rows, 499 days (bp; day-clustered 2.5% bound in brackets):
+- G0 story away from a level: EARLY +0.36 (+0.08), LATE +0.29 (-0.02); the 5 minutes before entry -1.5 (price had moved against the side).
+- G2 level + story, no clarity: EARLY +0.13 (+0.00), LATE +0.01; before entry -3.6 / -0.4.
+- G3 level + story + clarity: EARLY +0.01, LATE -0.07; before entry +2.3 / +3.9.
+- G4 = G3 with the trend not against: EARLY +0.04 (-0.16; 2019 -0.05, 2020 +0.12; 15,879 rows), LATE +0.00.
+- G4-EARLY minus G0-EARLY, paired by day: -0.15 (-0.54). G4-EARLY minus G4-LATE: +0.07 (-0.18).
+Reading: every layer of the coded read is within half a basis point of zero. Adding the level, the 1m clarity signs and the trend does not raise the move; the clarity signs fire after the price has already moved the trade's way, and the only (tiny) positive groups are the ones where price had moved against the side first. Entering earlier changes nothing material. Fails the rule in "Reading" (G4-EARLY bound below 0, below G0). No v1.1 is built from this.

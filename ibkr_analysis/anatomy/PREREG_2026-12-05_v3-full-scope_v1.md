@@ -27,3 +27,4 @@ Look-ahead test of all inputs; outcomes shuffled between days (no pass); planted
 - **Reported (reading, not a gate):** out-of-sample AUC of (1) and correlation of (2) for 2022-2025, by year and regime; script `vixd_train2_v1.py`, output `vixd_out/vixd_scores.parquet`.
 - **Into v3:** both numbers join v3's inputs, signed toward the setup's side (chance up minus one half, times the side; expected VIX change times minus the side). Nothing else in v3 changes.
 - The separate post-peak call test (`PREREG_2026-12-05_vix-post-peak-calls_v1.md`) stays as written and runs after v3.
+- **Step V reading (5 Dec 2026):** chance SPY is up in 5 sessions: AUC 0.56 / 0.53 / 0.64 / 0.56 in 2022 / 2023 / 2024 / 2025 (0.54 pooled, the years' base rates differ). Expected 5-session VIX change: correlation with the actual change 0.30 / 0.29 / 0.52 / 0.19 (0.31 pooled). VIX's own path is clearly predictable; SPY's direction only a little. Both feed v3 as written.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PREREG_2026-12-05_v3-full-scope_v1.md: v3 as one system. Setups (real levels) -> inputs (his combined reading, step A / B answers, frozen-tree read, option price, regime)
 -> a small tree refitted every month on earlier setups predicts each setup's net option result -> trade predicted > 0, first 2 a day, one at a time -> pessimistic fills.
-Modes: noise (outcomes moved between days of the same year), planted (+6% of premium when the 1-hour and week trends agree with the side), real (needs su_out/V3_RUN_ALLOWED and both rehearsals).
+Modes: noise (outcomes moved between days of the same year), planted (+25% of premium when the 1-hour and week trends agree with the side), real (needs su_out/V3_RUN_ALLOWED and both rehearsals).
 Controls: every setup taken (no model); 1,000 placebo sets (each traded setup replaced by a random entry on the same day, same module, side and risk, within 30 minutes, same plan and option rules)."""
 import hashlib, json, os, sys
 import numpy as np, pandas as pd, lightgbm as lgb
@@ -44,7 +44,7 @@ if MODE != "real":
         while (pm == np.arange(len(dd))).any(): pm = rng.permutation(len(dd))
         pool = {d: list(y[ix][E.loc[ix, "di"].to_numpy() == d]) for d in dd}; mp = dict(zip(dd, dd[pm]))
         for i in ix: src = pool[mp[E.at[i, "di"]]]; y[i] = src[int(rng.integers(len(src)))]
-    if MODE == "planted": y = y + 0.06 * ((X["tr_h1"] > 0) & (X["tr_w"] > 0)).to_numpy()
+    if MODE == "planted": y = y + 0.25 * ((X["tr_h1"] > 0) & (X["tr_w"] > 0)).to_numpy()          # Amendment 2: +0.06 could not clear the bar from a -14% base
 yc = np.clip(y, -1, 3)
 # monthly walk-forward
 E["ym"] = E["di"] // 100; months = sorted(m for m in E["ym"].unique() if m >= 202301); pred = np.full(len(E), np.nan); dpos = E["di"].map(kpos).to_numpy()

@@ -36,3 +36,13 @@ A sixth day type, FAST: today's realised movement (root of summed squared 1-minu
 over the previous 20 sessions; known at T. 24 cells (2 times x 2 targets x 6 day types); the choice and pass rules are unchanged. Context written now: move size is
 far more predictable than direction (our measures rank it at 0.62-0.72 against about 0.51), but option prices already include the expected move (cycle 4: straddles
 bought on big forecasts lost more; CS1: the fastest tenth still lost -1.8%), so FAST pays only if cheap tails stay underpriced on fast days.
+
+## Amendment 2 (6 Dec 2026, after the independent code review; before any result was read)
+A first run of the unreviewed script was started and stopped after the review arrived; its output was deleted unread. Script now `lotto_train2_v2.py`. Changes:
+1. 22 Aug 2025 (Jackson Hole speech, not a decision) removed from FOMC; the 2022-2025 decision days must number 32.
+2. A target counts only when a later bar of the same session TRADES THROUGH it (high at least the target + 1 cent, in whole cents); a bare touch is reported beside
+   it, not used. Every hit is listed (minute, high, close, volume, SPY then). Bars after the close never count.
+3. Half days (7 in range) close at 13:00: the late sale is in the session's last 10 minutes; no 13:00 ticket on them; no post-close bars used for the gap.
+4. The look-ahead test can fail now: on every ticket, prices of all bars from T on are randomised and fake strikes added at T; the strike pick must not change.
+5. Prices are compared in whole cents (1-5 cents; the 10x / 20x levels). Reported also: the best day's share of the total and the total without the best day;
+   picked strikes with no entry print, per cell.

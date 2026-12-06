@@ -67,9 +67,9 @@ def cellstats(x, n=4000, seed=83):
 
 DT = ("ALL", "FOMC", "VIX25", "GAP", "DIPNEXT", "FAST"); B = X[(X["date"] >= B0) & (X["date"] <= B1)]; C = X[(X["date"] >= C0) & (X["date"] <= C1)]
 out = {"entry_not_found": miss, "build": {}, "check": {}, "reference_fixed2x": {}}
-for A, g in RULES:
+for A, G in RULES:                                                                                             # G in whole percent (Amendment 1)
     for T in (600, 780):
-        for dt_ in DT: out["build"][f"A{A}_g{int(g * 100)}_T{T}_{dt_}"] = cellstats(B[(B["A"] == A) & (B["g"] == g) & (B["T"] == T) & B[dt_]])
+        for dt_ in DT: out["build"][f"A{A}_g{G}_T{T}_{dt_}"] = cellstats(B[(B["A"] == A) & np.isclose(B["g"], G / 100.0) & (B["T"] == T) & B[dt_]])
 out["reference_hindsight_best"] = {}
 for T in (600, 780):
     for dt_ in DT:

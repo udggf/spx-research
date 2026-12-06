@@ -3403,3 +3403,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **ML version 2, "which weak closes bounce" (owner: with minute inputs and v3.2-style floors / ceilings as raw inputs) RESULT: FAIL**
   (`PREREG_2026-12-07_ml-dip-day-v2_v1.md`): 3,159 events on 8 funds, out-of-sample AUC 0.520 (luck 0.48-0.53), 1 of 6 years >= 0.55, SPY alone 0.501; levels
   +0.008 (noise). Model V1's 86 days bounce 68.6% vs 54.6% for other SPY weak closes; the learner ranks them at the 45th percentile. Closed.
+- **Crypto in-window entry for the new 15-minute rule RESULT: FAIL** (`PREREG_2026-12-07_crypto-inwindow-newrule_v1.md`): buying the side ahead at minute 10
+  (lead >= 5 bp, BTC + ETH) won 79.7% of 232 at 0.852: -7.3% per $1 (t -2.2); all nine minute / lead cells negative, old rule too. Next (seen after the result):
+  the trailing side at minute 10, on fresh windows after 7 Dec only, paper.

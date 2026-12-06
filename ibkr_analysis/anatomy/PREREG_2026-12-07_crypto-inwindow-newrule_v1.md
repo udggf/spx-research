@@ -30,3 +30,18 @@ Written and committed before any new-rule outcome or price inside a window is re
 
 ## Expected, written first
 - The market prices most of it: a mean near zero after the fee, maybe slightly negative. UNCLEAR or FAIL more likely than PASS.
+
+## RESULT (7 Dec 2026): FAIL - the market prices the leader fully, and a little more
+Script `crypto_inwindow_newrule_v1.py` (VPS; outputs `~/inwindow_newrule_v1/`). The first run fetched no trade prints (the v2 trades API pages by cursor; every
+request was refused), so it made zero trades and no result was read; fixed, committed and rerun. All 2,284 windows found and settled; wording check: 864 of 864
+new-period markets carry the new text, 1,420 of 1,420 old-period markets the old text.
+- PRIMARY (new rule, minute 10, lead >= 5 bp, BTC + ETH): 232 trades, 79.7% won at an average price of 0.852: -7.3% per $1, t -2.22. FAIL.
+  BTC -8.3% (131), ETH -6.0% (101): both negative.
+- All nine cells (minute 5 / 10 / 13, lead 5 / 10 / 20 bp) are negative on BTC + ETH under the new rule (-2% to -11% per $1); the same holds under the old rule
+  (-1% to -18%). The bigger the lead, the higher the price and the smaller the loss, never a gain.
+- Price-proxy check (old period, minute 5, real recorded ask): the highest BUY print in the next 30 s was at or above the ask in 225 of 308 cases, median 1 cent
+  above. So this pricing is about 1 cent dear; at 1 cent cheaper the primary is still about -6.4% per $1.
+- Against what was written first ("near zero, maybe slightly negative; UNCLEAR or FAIL"): FAIL, more negative than expected.
+- Seen after the result, NOT tested: if the side that is ahead is priced above its win rate (about 85 cents for an 80% chance), the side that is behind may be
+  priced below its chance. Next test: buy the TRAILING side at minute 10, priced at its own BUY prints, written down first and scored only on windows after
+  7 Dec 2026 (fresh data), paper only.

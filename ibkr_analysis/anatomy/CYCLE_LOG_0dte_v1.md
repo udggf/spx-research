@@ -3301,3 +3301,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   - M2 a volatility switch known at the decision: on +22.2 +- 9.5 c (508), off +12.6 +- 6.4 (399); difference not shown. The 14-day calm / volatile split is not reproduced; reverse fold not run.
   - M3 plain baseline (5-minute push on above-normal volume, v2's selection and exits): +12.3 +- 6.5 c on 1,082 trades vs v2 +18.0 +- 6.0; v2 - baseline +5.7 (95% -9.8 to +21.0): v2's surfaces add nothing measurable.
 - Next: `PREREG_2026-12-06_v3.3-next-day-contract_v1.md` (same entries and exit minutes on the next-day contract vs same-day, paired, both trade sets).
+- **v3.3 step 1 RESULT (6 Dec 2026): next-day contract NOT better, NOT positive** (`PREREG_2026-12-06_v3.3-next-day-contract_v1.md`). Paired on v2's 804 trades: return on premium same-day +1.40%,
+  next-day +1.04% (N - S -0.36, 95% -2.1 to +1.4); baseline N - S -1.19. Next-day after a pessimistic spread +0.76% (bound -0.99). It cuts slow losers and fast winners alike.
+- Next (v3.3 step 2): the plain push (no fitting) on Dec 2018 - Dec 2020 at REAL same-day bid / ask (OPRA quotes), an independent check of whether continuation on volume pays as options.

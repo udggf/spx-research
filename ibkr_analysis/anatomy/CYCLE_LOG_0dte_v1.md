@@ -3400,3 +3400,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **CryptoPilot under Polymarket's new settlement rule RESULT: FAIL, stays refused** (`PREREG_2026-12-07_crypto-pilot-new-rule-check_v1.md`): from 5 Dec 02:45 AEST
   markets settle on the end-of-window 60 s TWAP (was the whole-window TWAP) and the pilot's rule check has refused every market since. Head-start signal
   (|H| >= 3 bp) on BTC + ETH new-rule windows: 53.1% of 228 against a 57.7% break-even at 0.56 (-8.1% per $1); old rule 57.3% of 588. Next: an in-window entry built for the new rule.
+- **ML version 2, "which weak closes bounce" (owner: with minute inputs and v3.2-style floors / ceilings as raw inputs) RESULT: FAIL**
+  (`PREREG_2026-12-07_ml-dip-day-v2_v1.md`): 3,159 events on 8 funds, out-of-sample AUC 0.520 (luck 0.48-0.53), 1 of 6 years >= 0.55, SPY alone 0.501; levels
+  +0.008 (noise). Model V1's 86 days bounce 68.6% vs 54.6% for other SPY weak closes; the learner ranks them at the 45th percentile. Closed.

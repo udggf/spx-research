@@ -72,3 +72,19 @@ Everything else in the rules is unchanged. The tolerances (0.25 and 0.10 ATR, 2 
 - Labels and day highs / lows use the real bars; only the event day's own inputs see the 15:56 bar by its body.
 - The SPY volume mask covers exactly the 20 sessions after the source switch. The three largest overnight moves of each fund are printed (split check).
 - Reading note: the with / without floor-ceiling AUC difference is one seed; gaps under about 0.005 are noise.
+
+## RESULT (7 Dec 2026, after Amendments 1-4; train2 `mld/mld_result_v1.json`): FAIL
+- 3,159 weak-close events on 945 dates (SPY 516, the other seven funds 348-425 each); base rate 55.4% bounce first; 134 not resolved within 2 sessions (sign of the
+  close), 2 dropped. Out-of-sample events 2,998.
+- Out-of-sample AUC pooled 0.520 (needs 0.60); date-bootstrap 5-95%: 0.491 - 0.548; shuffled labels 0.475 - 0.525 (mean 0.500): not separable from luck.
+  By year: 2019 0.506, 2020 0.507, 2022 0.579, 2023 0.546, 2024 0.481, 2025 0.501 (1 of 6 >= 0.55; needs 5). SPY alone 0.501 (needs 0.57).
+  By fund: SMH 0.567, XLK 0.545, IWM 0.542, QQQ 0.520, XLE 0.515, DIA 0.505, SPY 0.501, XLF 0.467. Next-close label: 0.496.
+- Floor / ceiling inputs (owner): pooled 0.520 with them, 0.512 without: +0.008, inside the noise of one seed. None of them is among the 15 most-used inputs
+  (those are SPY's own position in its range, VIX and its changes, SPY's day return, days to month end, distance from the 200-day average).
+- Regime: below the 200-day average 0.557, above it 0.491; VIX under 18 0.488, 18-25 0.548, over 25 0.547. Single inputs: RSI(2) 0.540, open-to-15:56 return 0.540.
+- Top tenth of scores bounced 65.0% (300), bottom tenth 57.5% (299); SPY top fifth 63.5% (74).
+- Model V1's days among the SPY events: 86 days, 68.6% bounce first, against 54.6% for the other 269 SPY weak closes; the model ranks them at the 45th percentile
+  on average: the hand-written rules find the good dips, the learner does not.
+- Data notes: SMH split 5 May 2023 caught by the guard; the 10 Jan 2022 entries are the 2021 hole. No other move of 25% or more.
+- Reading: a tree model on 64 daily + minute + level inputs cannot rank weak closes on unseen years; whatever edge exists is concentrated in the few rare
+  conditions Model V1 already names. Closed; no stage 2, no money test.

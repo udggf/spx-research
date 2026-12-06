@@ -25,3 +25,17 @@ if the free cost of a fund is above its cap.
 - No rescue variants; the 10:30 exit (cycle 38) is not used here, to keep the frozen rule.
 ## Checks
 An independent reviewer reads the script before the cost and pull steps; unrounded figures decide.
+
+## Amendment 1 (6 Dec 2026, after the independent code review; no quote requested, no cost step run)
+The free listing step had started for QQQ (601 sessions to Sep 2024, including 85 in calendar 2021: contract listings only, no prices) when the review arrived;
+it was stopped and those entries are dropped. Changes, all before any cost or quote:
+1. Reserved windows: calendar 2021 and 2 Dec 2025 - 2 Dec 2026 are excluded (a session is used only if neither it nor its next session is reserved), in the plan,
+   the score and the pooled lines.
+2. One value per night: the pooled reading averages the trades of each signal date (QQQ, DIA, and SPY in the pooled-with-SPY line) before any t or Welch t, and
+   control dates likewise; the number of distinct nights is reported. The reading rule is otherwise unchanged (pooled night mean > 0, night Welch t >= 1 vs control
+   nights, each fund's P2 mean > 0 = SUPPORTS; mean <= 0 or Welch t <= 0 = CONTRADICTS; else UNCLEAR).
+3. Pooled with SPY's F1: the F1 recheck's sources (cycle 47 r1601; cycle 30 r1601 all signal rows; cycle 33 grp == DIP column ATM, the 16:01 entry; the cycle 29 f1
+   column was a 15:55 entry and is not used), reported with and without the 2022-26 leg; the 2.5 bar is read on both and both are reported.
+4. The episode split counts sessions in the full calendar (the sampled plan had broken it). 5. The pull buys nothing unless the free cost covers every request and
+   the total is within the fund's cap. 6. No 13:00 window on a normal day (early closes only on the named days). 7. P2 labelled primary; the per-fund line reads P2.
+8. Free checks reported: strike at the edge of the requested range, forward more than $1 from the close (unadjusted closes), entry books not updated after the close.

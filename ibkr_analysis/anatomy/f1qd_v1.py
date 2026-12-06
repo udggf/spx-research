@@ -1,4 +1,5 @@
-"""F1 on QQQ / DIA (PREREG_2026-12-06_f1-qqq-dia-overnight-calls_v1.md): cycle 30's script with the fund, dates, early closes, a sampled control and file names changed.
+"""F1 on QQQ / DIA (PREREG_2026-12-06_f1-qqq-dia-overnight-calls_v1.md + Amendment 1): cycle 30's script with the fund, dates, early closes, a sampled control
+(a seeded quarter of the other sessions, not every session), file names f1qd_<FUND>_*, reserved windows excluded, and the review fixes of 6 Dec.
 Original header follows. Cycle 30 (design: CYCLE_LOG_0dte_v1.md, "Cycle 30 design"; committed to git BEFORE any quote is requested).
 The one out-of-period test of cycle 29's F1 (the overnight call after a dip-buy signal): SPY options, signal days 4 Jan 2016 - 28 Apr 2022
 (cycle 29 used SPX quotes from 2 May 2022; no session is shared).
@@ -24,14 +25,26 @@ T0, T1 = "2016-01-04", "2026-11-20"; MAX_USD = 0.25; COMM = 0.014; SEED = 202612
 # review fix 1 (before any result): 13:00 closes are named, because one-minute rows can be carried forward after the close
 EARLY = {"2016-11-25", "2017-07-03", "2017-11-24", "2018-07-03", "2018-11-23", "2018-12-24", "2019-07-03", "2019-11-29", "2019-12-24", "2020-11-27", "2020-12-24", "2021-11-26",
          "2022-11-25", "2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27"}
+
+
+def RESERVED(x):                                                                    # review 5: calendar 2021 and 2 Dec 2025 - 2 Dec 2026 stay untouched
+    return "2021-01-01" <= x <= "2021-12-31" or "2025-12-02" <= x <= "2026-12-02"
+
+
+def calendar():
+    S = pd.read_csv(f"{HOME}/fwdD/data/{ROOT}_daily_current.csv"); d = S.date.astype(str).str[:10].tolist()
+    assert len(d) == len(set(d)) and d == sorted(d), "daily dates not unique and in order"
+    s = pd.read_csv(f"{HOME}/fwdD/data/SPY_daily_current.csv").date.astype(str).str[:10]
+    assert [x for x in d if T0 <= x <= T1] == [x for x in s if T0 <= x <= T1], "fund calendar differs from SPY's"
+    return d, dict(zip(S.date.astype(str).str[:10], S.close))
 F2LEDGER = os.path.join(HOME, "mm", "gex", "friend2_spend.json")
 J = lambda n: os.path.join(HERE, n)                                             # noqa: E731
 
 
 def days():
-    S = pd.read_csv(f"{HOME}/fwdD/data/{ROOT}_daily_current.csv"); S["date"] = S.date.astype(str).str[:10]
-    d = S.date.tolist(); c = dict(zip(S.date, S.close)); D = [x for x in d if T0 <= x <= T1]
-    return D, {x: d[d.index(x) + 1] for x in D}, c
+    d, c = calendar(); nx = {x: d[d.index(x) + 1] for x in d[:-1]}
+    D = [x for x in d if T0 <= x <= T1 and x in nx and not RESERVED(x) and not RESERVED(nx[x])]          # neither the day nor its next session reserved
+    return D, {x: nx[x] for x in D}, c
 
 
 def signal_days():
@@ -46,7 +59,10 @@ def client():
 
 def plan():
     cl = client(); D, NX, C = days(); P = json.load(open(J("plan.json"))) if os.path.exists(J("plan.json")) else {}
-    SG = signal_days(); rng = np.random.default_rng(SEED); D = [d for d in D if d in SG or rng.random() < 0.25]   # control: a seeded quarter of other sessions
+    SG = signal_days(); assert SG, "no signal day found"; Dset = set(D)
+    print(f"signal days {len(SG)}, of which outside the reserved windows {sum(1 for x in SG if x in Dset)}", flush=True)
+    rng = np.random.default_rng(SEED); D = [d for d in D if d in SG or rng.random() < 0.25]   # control: a seeded quarter of other sessions
+    P = {k: v for k, v in P.items() if k in set(D)}                                 # review 5: drop any entry planned before the reserved windows were excluded
     for i, d in enumerate(D):
         if d in P: continue
         exps = [e.strftime("%y%m%d") for e in pd.date_range(pd.Timestamp(d) + pd.Timedelta(days=1), pd.Timestamp(d) + pd.Timedelta(days=7)) if e.weekday() < 5]
@@ -82,8 +98,7 @@ def cost():
         if dd in C: continue
         kw = dict(dataset=DATASET, symbols=syms, schema=SCHEMA, stype_in="raw_symbol")
         try:
-            s, e = window(dd, dd in EARLY); c = float(cl.metadata.get_cost(start=s, end=e, **kw))
-            if c == 0 and dd not in EARLY: s, e = window(dd, True); c = float(cl.metadata.get_cost(start=s, end=e, **kw))
+            s, e = window(dd, dd in EARLY); c = float(cl.metadata.get_cost(start=s, end=e, **kw))   # review 6: no 13:00 fallback on a normal day
             C[dd] = c
         except Exception as exc:
             miss[dd] = f"{type(exc).__name__}: {str(exc)[:160]}"; print("NOT PRICED", dd, miss[dd], flush=True)
@@ -102,7 +117,10 @@ def f2_add(entry):
 
 
 def pull(approved):
-    cap = min(MAX_USD, approved); cl = client(); R = requests(); os.makedirs(QD, exist_ok=True); failed = {}
+    cap = min(MAX_USD, approved); R = requests(); os.makedirs(QD, exist_ok=True); failed = {}
+    CC = json.load(open(J("cost.json"))); MS = json.load(open(J("cost_missing.json")))                     # review 4: nothing is bought unless the whole set fits
+    assert set(CC) == set(R) and not MS and sum(CC.values()) <= cap, f"cost step incomplete or over the cap (${sum(CC.values()):.6f} vs ${cap}): nothing bought"
+    cl = client()
     assert isinstance(json.load(open(F2LEDGER))["requests"], list)               # the shared ledger must be readable before anything is bought
     L = json.load(open(J("spend.json"))) if os.path.exists(J("spend.json")) else dict(total_usd=0.0, n=0)
     for dd, syms in R.items():
@@ -110,7 +128,7 @@ def pull(approved):
         if os.path.exists(fn): continue
         try:
             df = None
-            for early in ((True,) if dd in EARLY else (False, True)):
+            for early in ((True,) if dd in EARLY else (False,)):                       # review 6
                 s, e = window(dd, early); kw = dict(dataset=DATASET, symbols=syms, schema=SCHEMA, stype_in="raw_symbol", start=s, end=e)
                 c = float(cl.metadata.get_cost(**kw))
                 if c == 0 and not early: continue
@@ -136,9 +154,10 @@ def load(day):
     q = pd.read_parquet(fn)
     if not len(q): return pd.DataFrame(columns=["exp", "cp", "K", "qm", "bid", "ask"]), 0
     t = pd.to_datetime(q.ts_recv, utc=True).dt.tz_convert(NY); s = q.symbol.astype(str)
+    ev = pd.to_datetime(q.ts_event, utc=True).dt.tz_convert(NY) if "ts_event" in q else t
     q = pd.DataFrame(dict(exp=s.str[6:12], cp=s.str[12], K=s.str[13:21].astype(int) / 1000, qm=(t.dt.hour * 60 + t.dt.minute).astype(int),
-                          bid=q.bid_px_00.astype(float), ask=q.ask_px_00.astype(float))).drop_duplicates(["exp", "cp", "K", "qm"])
-    return q, (-180 if day in EARLY or q.qm.max() < 900 else 0)                                   # a 13:00 close: every stamp three hours earlier
+                          bid=q.bid_px_00.astype(float), ask=q.ask_px_00.astype(float), em=(ev.dt.hour * 60 + ev.dt.minute).astype(int))).drop_duplicates(["exp", "cp", "K", "qm"])
+    return q, (-180 if day in EARLY else 0)                                                       # review 6: a 13:00 close only on the named days
 
 
 def atm(q, exp, minute, off=0.0):
@@ -148,9 +167,10 @@ def atm(q, exp, minute, off=0.0):
         c = g[g.cp == "C"].set_index("K"); p = g[g.cp == "P"].set_index("K"); ks = c.index.intersection(p.index)
         if len(ks):
             cm, pm_ = (c.bid + c.ask).reindex(ks) / 2, (p.bid + p.ask).reindex(ks) / 2; K = (cm - pm_).abs().idxmin()
+            fwd = float(K + cm[K] - pm_[K])
             if off:                                                             # cycle 33 line: the listed call strike nearest to `off` below the forward (in the money)
-                K = c.index[np.argmin(np.abs(c.index.to_numpy() - (K + cm[K] - pm_[K]) * (1 - off)))]
-            return float(K), float(c.ask[K]), float(c.bid[K])
+                K = c.index[np.argmin(np.abs(c.index.to_numpy() - fwd * (1 - off)))]
+            return float(K), float(c.ask[K]), float(c.bid[K]), fwd, bool(K <= c.index.min() + 1e-9), int(c.em[K])   # forward, strike at the range edge, last update minute
     return None
 
 
@@ -165,8 +185,9 @@ def welch(a, b):
 
 def score():
     P = json.load(open(J("plan.json"))); SG = signal_days(); rows = []; drop = dict(no_expiry=0, expiry_before_next_session=0, no_file=0, no_entry=0, exit_day_has_no_quotes=0)
-    for i, (d, v) in enumerate(sorted(P.items())):
-        r = dict(date=d, x=v["x"], tg=SG.get(d), i=i)
+    CAL, CLOSE = calendar(); IX = {x: k for k, x in enumerate(CAL)}; assert not any(RESERVED(x) or RESERVED(v["x"]) for x, v in P.items())
+    for d, v in sorted(P.items()):
+        r = dict(date=d, x=v["x"], tg=SG.get(d), i=IX[d])                       # review 3: session number in the full calendar
         if not v["exp"]: drop["no_expiry"] += 1; rows.append(r); continue
         if "20" + v["exp"][:2] + "-" + v["exp"][2:4] + "-" + v["exp"][4:] < v["x"]:                # review fix 4: the expiry fell on a closed day
             drop["expiry_before_next_session"] += 1; rows.append(r); continue
@@ -184,10 +205,13 @@ def score():
             g = w[w.K == e[0]].sort_values("qm")                                  # other calls have rows but this one has none: $0 as designed, listed below
             bid = float(g.bid.iloc[0]) if len(g) else np.nan; bid = bid if np.isfinite(bid) and bid > 0 else 0.0
             r[nm] = (bid - e[1] - COMM) / e[1] * 100; r[nm + "_prem"] = e[1]; r[nm + "_exit_row"] = bool(len(g)); r[nm + "_K"] = e[0]; r[nm + "_entry_bid"] = e[2]; r[nm + "_exit_bid"] = bid
+            r[nm + "_fwd_gap"] = e[3] - float(CLOSE[d]); r[nm + "_edge"] = e[4]; r[nm + "_stale"] = e[5] < 960 + od  # free checks: forward vs close, range edge, book not updated after the close
         rows.append(r)
     R = pd.DataFrame(rows).set_index("date"); R.to_csv(J(f"f1qd_{ROOT}_sessions_v1.csv")); res = dict(drops=drop, sessions=int(len(R)), signal_days=int(R.tg.notna().sum()))
     sig = R[R.tg.notna()].copy(); sig["first"] = sig.i.diff().fillna(99) > 5      # a new episode: more than 5 sessions since the last signal (as cycle 29's addendum)
-    for lab, col, mask in (("P1 next-day expiry, 16:01 entry (PRIMARY)", "r1601", True), ("P2 all expiries, 16:01 entry", "r1601", False),
+    R0 = pd.DataFrame(rows); res["checks"] = {c: int(R0[c].fillna(False).astype(bool).sum()) for c in ("r1601_edge", "r1601_stale", "ritm_edge", "ritm_stale") if c in R0}
+    if "r1601_fwd_gap" in R0: res["checks"]["r1601_forward_more_than_1_from_close"] = int((R0["r1601_fwd_gap"].abs() > 1).sum())
+    for lab, col, mask in (("P1 next-day expiry, 16:01 entry", "r1601", True), ("P2 all expiries, 16:01 entry (PRIMARY here)", "r1601", False),
                            ("P1 next-day expiry, 15:55 entry (comparison only)", "r1555", True),
                            ("P1 next-day expiry, 16:01 entry, call about 1% in the money (cycle 33 line; the pulled strikes reach $4 below the close)", "ritm", True)):
         f = (lambda X: X[(X.next_day == True) if mask else X.next_day.notna()][col].dropna())   # noqa: E712
@@ -202,9 +226,8 @@ def score():
                         by_year={y: [int(len(g)), round(float(g.mean()), 1)] for y, g in a.groupby(a.index.str[:4])},
                         by_trigger={k: [int(len(g)), round(float(g.mean()), 1)] for k, g in a.groupby(sig.tg.reindex(a.index))})
         print(lab); [print("   ", k, x) for k, x in res[lab].items()]
-    p1 = res["P1 next-day expiry, 16:01 entry (PRIMARY)"]; p2 = res["P2 all expiries, 16:01 entry"]
-    res["verdict_H1"] = ("SUPPORTS" if p1["raw"][0] > 0 and p1["raw"][1] >= 1 and p2["raw"][0] > 0                 # review fix 5: unrounded figures decide
-                         else "CONTRADICTS" if p1["raw"][0] <= 0 or p1["raw"][1] <= 0 else "UNCLEAR")
+    p2 = res["P2 all expiries, 16:01 entry (PRIMARY here)"]                     # review 7: P2 decides here; the pooled step gives the verdict
+    res["fund_reading_P2"] = ("SUPPORTS" if p2["raw"][0] > 0 and p2["raw"][1] >= 1 else "CONTRADICTS" if p2["raw"][0] <= 0 or p2["raw"][1] <= 0 else "UNCLEAR")
     res["verdict_H2_split"] = "SUPPORTED" if p2["raw"][2] >= 1 else "NOT SUPPORTED"
     c29 = ""                                                                    # pooling with SPY is done in the pooled step
     if False:

@@ -20,3 +20,7 @@ Owner, 6 Dec 2026: "go" (price setup 1 as options after its 2021 pass). Written 
 
 ## Expected, written first
 - About +10% to +30% a trade with wide swings (F1's dip days made +43%); the control about -5%. PASS about 6 times in 10.
+
+## Amendment 1 (review, before any pricing)
+- Asserted that X is the next SPY session for every D (a missing SPX file would otherwise shift the expiry); signal days without an SPX file are listed; control
+  days must be eligible under the scoreboard's rule (same as signal days), ineligible days counted; worker start method fixed to fork. No rule changed.

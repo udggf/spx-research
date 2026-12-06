@@ -13,13 +13,17 @@ SIG = {"%d-%02d-%02d" % (d // 10000, d // 100 % 100, d % 100) for d, a in zip(dd
 first_elig = "%d-%02d-%02d" % (dd[dd >= 20220101].min() // 10000, dd[dd >= 20220101].min() // 100 % 100, dd[dd >= 20220101].min() % 100)
 DS = [d for d in c38.DAYS[:-1] if first_elig <= d <= "2025-11-18"]; XS = sorted({c38.NEXT[d] for d in DS})
 assert HO.keep(np.array([int(x.replace("-", "")) for x in DS + XS])).all() and max(XS) <= "2025-11-19"
+spy = [int(x) for x in data["SPY"]["d"]]; assert all(int(c38.NEXT[d].replace("-", "")) == spy[spy.index(int(d.replace("-", ""))) + 1] for d in DS), "an SPX file is missing: X would skip a session"   # review 1
+EL = {"%d-%02d-%02d" % (d // 10000, d // 100 % 100, d % 100) for d in dd}                                                                          # review 3: same eligibility for the control
 if __name__ == "__main__":
+    import multiprocessing as _mp; _mp.set_start_method("fork", force=True)                                                          # review 4
     need = sorted(set(DS) | set(XS))
     with Pool(4) as p: Rr = {r["date"]: r for r in p.map(c38.one, need, chunksize=8)}
     rows, drop = [], {}
     cnt = lambda k: drop.__setitem__(k, drop.get(k, 0) + 1)                          # noqa: E731
     for d in DS:
         x = c38.NEXT[d]; g = "SIG" if d in SIG else "CTL"
+        if d not in EL: cnt("inelig_" + g); continue
         if d in c38.HALF or x in c38.HALF: cnt("half_" + g); continue
         r = Rr[d]; row = dict(date=d, grp=g)
         for e in c38.EXP:
@@ -32,6 +36,7 @@ if __name__ == "__main__":
         rows.append(row)
     T = pd.DataFrame(rows).set_index("date"); S, C = T[T.grp == "SIG"], T[T.grp == "CTL"]
     res = dict(signal_days=sorted(SIG & set(DS)), first_eligible=first_elig, drops=drop, n=dict(SIG=int(len(S)), CTL=int(len(C))))
+    res["sig_no_spx_file"] = sorted(s for s in SIG if first_elig <= s <= "2025-11-18" and s not in c38.DAYS)                                # review 2
     for c in [f"{e}_{xn}" for e in c38.EXP for xn in c38.EXITS]:
         a = c38.st(S[c]); a["welch_vs_control"] = c38.welch(S[c], C[c]); a["control"] = c38.st(C[c]).get("mean")
         a["by_year"] = {y: [int(q.notna().sum()), round(float(q.mean()), 1)] for y, q in S[c].groupby(S.index.str[:4])}; a.pop("raw", None); res[c] = a

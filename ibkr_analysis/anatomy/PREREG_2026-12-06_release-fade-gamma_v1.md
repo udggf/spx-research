@@ -19,3 +19,9 @@ follow-option_v1.md`, -3.9% a trade), on the same quotes and code (`rdf_train2_v
 ## Amendment 1 (review, before any number)
 - GEX and VIX coverage of every previous session is asserted (a missing value would silently drop a row from the primary group). By-year counts exclude missing
   exits. Two extra information lines (down moves with GEX > 0 only; with VIX > 18 only). Planned possibility: fewer than 10 primary trades = FAIL by the rule (low power).
+
+## RESULT (6 Dec 2026, after Amendment 1; `rfg_result_v1.json` on train2): FAIL
+- 80 releases (2 half days out), GEX / VIX complete. PRIMARY (down move, GEX > 0, VIX > 18): 15 trades, -9.6% a trade at 10:06 (33% winners, without the best 3 -26%);
+  10:36 -2.3%. All fades +0.4% (80); down-move fades -0.8% (33); up-move fades +1.2% (47); GEX > 0 alone -4.3% (26); VIX > 18 alone -2.7% (22).
+- Reading: fading the release-day move is as flat as following it was negative: the morning option after a scheduled release has no edge either way at taker
+  prices; the gamma / VIX filter does not help. Closed.

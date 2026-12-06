@@ -3373,3 +3373,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Intraday capitulation scoreboard (5m / 15m) RESULT: NOT FOUND** (`PREREG_2026-12-06_capitulation-scoreboard-5m-15m_v1.md`): 0 of 23,461 combinations passed discovery.
 - **Research signal 1 (late selloff -> close to next open) RESULT: FAIL** (`PREREG_2026-12-06_late-selloff-overnight_v1.md`): SPY -13.2 bp overnight on 66 days (other days
   +3.9); QQQ / DIA worse; SPX next-day call -7.2% a trade (26). The selloff tends to continue overnight on 2016-2025.
+- **Research signal 2 (fade the CPI / jobs morning move, GEX > 0, VIX > 18) RESULT: FAIL** (`PREREG_2026-12-06_release-fade-gamma_v1.md`): primary -9.6% a trade (15); all
+  fades +0.4% (80). Release mornings carry no option edge either way.

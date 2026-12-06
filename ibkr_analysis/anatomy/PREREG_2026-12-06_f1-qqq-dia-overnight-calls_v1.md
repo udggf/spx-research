@@ -39,3 +39,5 @@ it was stopped and those entries are dropped. Changes, all before any cost or qu
 4. The episode split counts sessions in the full calendar (the sampled plan had broken it). 5. The pull buys nothing unless the free cost covers every request and
    the total is within the fund's cap. 6. No 13:00 window on a normal day (early closes only on the named days). 7. P2 labelled primary; the per-fund line reads P2.
 8. Free checks reported: strike at the edge of the requested range, forward more than $1 from the close (unadjusted closes), entry books not updated after the close.
+- Owner, 6 Dec 2026 (during the cost step): "i dont want to expand just yet, but sure". The test runs; a SUPPORTS verdict does NOT add QQQ / DIA to F1's forward
+  record or to any trading. It is reported, and adding them waits for the owner's word.

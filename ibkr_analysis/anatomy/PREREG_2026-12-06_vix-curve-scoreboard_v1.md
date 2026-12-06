@@ -28,3 +28,9 @@ Same machinery, bars, data and luck check as the daily scoreboard (`PREREG_2026-
 - Discovery keeps the 2010 warm-up so it starts in January 2011 (the override that started it in October 2011 is removed; the August 2011 backwardation is in);
   asserted. B4's "previous session" uses the VIX session calendar. The two confirmation segments are asserted aligned across funds.
 - The information lines (repeat check, overlap with Model V1) are computed after the result by a separate script, as for the daily scoreboard.
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `rss/rssb_result_v1.json`, `rss/rssb_detail_v1.csv`): NOT FOUND
+- 3,580 combinations. Discovery (SPY Jan 2011 - Dec 2017, 1,724 days; base UP 46.6%): 4 passes, all one shape: a front-end VIX spike (VIX9D / VIX >= 1.05) with
+  VVIX >= 110, for UP (70.8% on 65 days; the others add a 50-day downtrend, a VIX spike or backwardation). Shifted runs: 0 in 19 of 20, 1 in one.
+- Confirmation 2018-2025 FAILED: 52.6% against a base of 49.8% pooled by date (101 dates); SPY 52.5%; best QQQ 59%. Survivors 0 (shifted max 0).
+- Reading: the fear-curve shape beat luck in 2011-17 but held only weakly afterwards (+3 points). No new setup; nothing to freeze.

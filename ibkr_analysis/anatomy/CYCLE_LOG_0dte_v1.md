@@ -3366,3 +3366,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   09:30-11:00: correlation -0.16, same direction 46.9% (a mild early fade); against the whole session: +0.04, 50.1% (none); the 04:00-09:30 pre-market move the same.
   Gap ups over 0.5% went on to an up session 70% in 2019 and 2020 but 53-59% in 2022-2025 with about zero average move; gap downs over 0.5% bounced more often
   lately (55-64% up days 2023-2025). The link changes sign across years (gap vs day correlation +0.13 / +0.14 in 2019-20, -0.03 to -0.13 in 2023-25): no stable rule.
+- **VIX-curve daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_vix-curve-scoreboard_v1.md`): front-end VIX spike + VVIX >= 110 bounced 71% vs 47% on 65 SPY days
+  2011-17 (beat 20 shifted runs), then 52.6% vs 49.8% on eight funds 2018-25.

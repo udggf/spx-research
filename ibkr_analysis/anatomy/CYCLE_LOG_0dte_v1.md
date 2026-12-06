@@ -3318,3 +3318,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **v3.3 step 5 RESULT (6 Dec 2026): FAIL** (`PREREG_2026-12-06_v3.3-candidate-2016-2018_v1.md`; data parity via Amendment 1 PASS; audit OK). Candidate (push, volatile
   days, no 5-minute rejection wick) on 2016 - Nov 2018: -5.5% of premium at real bid / ask on 22 priced trades (14 days, all 2018); all push trades +6.0 c SPY, -2.4% as
   options. Continuation on volume closed as a same-day options book on all held data. v2 stays the benchmark; v3.3 adds nothing that pays.
+- **Owner 6 Dec: three modules (entry / hold / exit) on top of v2.** Shared quote-path table v2 (`DESIGN_2026-12-06_quote-path-table_v1.md`, 1.0 M minute rows, two reviews).
+  **Module test 1 (entry wait x hold) RESULT: FAIL by the rule** (`PREREG_2026-12-06_module-entry-wait-x-hold_v1.md`): every cell negative on 2016-2020 (short holds
+  -3 to -5.5%, later entry worse); chosen buy +2 min / hold 60 min: -0.80% build, +5.09% check 2022-2023 (95% -5.6 to +16.8). Next: exit module.

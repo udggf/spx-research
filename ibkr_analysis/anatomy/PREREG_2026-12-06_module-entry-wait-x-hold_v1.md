@@ -41,3 +41,12 @@ The table is v2 (`qpath_v2.parquet`: book age and quality flags, every minute to
 - Because a missing exit book is more likely on a losing option (a quote that stops changing), each cell also reports its return on premium with the dropped exits
   booked at $0, as a bound (not the decision figure); the result flags whether the choice changes under that bound and any cell whose exit-gap share is over 1%.
 - Asserts: one book per signal and minute; every session's last bar is 16:00 or 13:00.
+
+## RESULT (6 Dec 2026, after Amendment 3; train2 `qpath/mod1_result.json`): FAIL by the rule (chosen cell positive on the check years, bound below 0)
+- Build 2016-2020, 627 push signals with a quote file, no data gaps: every cell negative. w = 1: h5 -3.21%, h10 -4.03%, h15 -3.13%, h30 -3.59%, h60 -1.55%.
+  w = 2: -4.20 / -3.57 / -3.14 / -2.76 / -0.80%. w = 3: -4.42 / -3.42 / -2.91 / -3.32 / -1.56%. w = 5: -5.51 / -5.06 / -4.19 / -5.30 / -3.03%. v2's exit: -1.68%.
+- Chosen: w2_h60 (buy 2 minutes after the signal, sell 60 minutes later). Check 2022-2023 (read once): +5.09% of premium a trade (95% -5.6 to +16.8), 495 trades,
+  2022 +7.22%, 2023 +2.38%. v2's exit on the same signals +2.34% (-2.1 to +6.8). v2's own signals 2022-2023: chosen cell +0.59%, v2's exit -1.18%.
+- Gap flags: the choice is the same with dropped exits booked at $0; no cell has an exit-gap share over 1%.
+- Reading: short holds lose most; waiting to buy loses more (the move comes early); the longest hold loses least. One spread is paid whatever the hold, so the
+  move must have time to grow. Next: the exit module (let winners run past 60 minutes or to the close, cut clear losers), on the same table and periods.

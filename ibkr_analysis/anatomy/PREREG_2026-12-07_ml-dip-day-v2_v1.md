@@ -67,3 +67,8 @@ Everything else in the rules is unchanged. The tolerances (0.25 and 0.10 ATR, 2 
 - An event whose first next session does not resolve and whose second session is missing is dropped and counted (no one-session fallback label).
 - SPY volume inputs are blank for the 20 sessions after the 20 Nov 2018 source switch if the units changed. The 15-minute RSI uses bars to 15:45 (stated).
 - Missing 200-day averages (first 200 sessions of a segment, e.g. most of 2022) are reported by year; the model sees them as missing.
+
+## Amendment 4 (second reviewer, before any number)
+- Labels and day highs / lows use the real bars; only the event day's own inputs see the 15:56 bar by its body.
+- The SPY volume mask covers exactly the 20 sessions after the source switch. The three largest overnight moves of each fund are printed (split check).
+- Reading note: the with / without floor-ceiling AUC difference is one seed; gaps under about 0.005 are noise.

@@ -57,7 +57,9 @@ def build(f, spy_ctx):
     jump = np.abs(O[1:, 0] / C[:-1, -1] - 1) >= 0.25                                  # review 3: an unadjusted split starts a new segment (60-session warm-up again)
     LOG["split_like_gaps"][f] = [int(x) for x in days[1:][jump]]
     seg = np.r_[0, np.cumsum((np.diff(dt).astype("timedelta64[D]").astype(int) > 10) | jump)]
-    Hh, L = Hh.copy(), L.copy(); Hh[:, I56] = np.maximum(O[:, I56], C[:, I56]); L[:, I56] = np.minimum(O[:, I56], C[:, I56])   # review 2: the 15:56 bar by its body (its wick clamp looks at 15:57); labels start the next session
+    H0, L0 = Hh, L                                                                  # review: labels and day ranges keep the real bars
+    ov = np.abs(O[1:, 0] / C[:-1, -1] - 1); LOG.setdefault("largest_overnight_moves", {})[f] = [[int(days[1:][i]), round(float(ov[i]), 3)] for i in np.argsort(-ov)[:3]]
+    Hh, L = Hh.copy(), L.copy(); Hh[:, I56] = np.maximum(O[:, I56], C[:, I56]); L[:, I56] = np.minimum(O[:, I56], C[:, I56])   # review 2: same-day inputs see the 15:56 bar by its body (its wick clamp looks at 15:57)
     vbad = np.zeros(n, bool)
     if f == "SPY":                                                                  # review 7: volume units at the SPY source switch (as css)
         sw = int(np.searchsorted(days, 20181120))
@@ -65,7 +67,7 @@ def build(f, spy_ctx):
             dv = V.sum(1); r = float(np.median(dv[sw:sw + 20]) / max(np.median(dv[sw - 20:sw]), 1))
             if not 0.67 <= r <= 1.5: vbad[sw:sw + 20] = True; LOG["spy_volume_switch_masked"] = 20
     segpos = pd.Series(np.ones(n)).groupby(seg).cumsum().to_numpy() - 1               # sessions before this one in its segment
-    dc, dH, dL = C[:, -1], Hh.max(1), L.min(1); dcp = np.r_[np.nan, dc[:-1]]
+    dc, dH, dL = C[:, -1], H0.max(1), L0.min(1); dcp = np.r_[np.nan, dc[:-1]]
     tr = np.nanmax(np.c_[dH - dL, np.abs(dH - dcp), np.abs(dL - dcp)], 1)
     G = lambda a, fn: pd.Series(a).groupby(seg).transform(fn).to_numpy()            # noqa: E731
     atr = G(tr, lambda s: s.shift(1).rolling(20).mean()); ret = np.r_[np.nan, dc[1:] / dc[:-1] - 1]
@@ -88,9 +90,9 @@ def build(f, spy_ctx):
         ibs = (P[d] - lo56[d]) / (hi56[d] - lo56[d])
         if ibs > 0.30 or not np.isfinite(atr[d]) or atr[d] <= 0: continue
         P1 = C[d, I57]; a = atr[d]; up, dn = P1 + 0.5 * a, P1 - 0.5 * a
-        y = touch(O, Hh, L, C, d + 1, up, dn); last = d + 1
+        y = touch(O, H0, L0, C, d + 1, up, dn); last = d + 1
         if y is None and d + 2 < n and seg[d + 2] == seg[d] and S.NEXT_SES.get(int(days[d + 1])) == int(days[d + 2]):
-            y = touch(O, Hh, L, C, d + 2, up, dn); last = d + 2
+            y = touch(O, H0, L0, C, d + 2, up, dn); last = d + 2
         resolved = y is not None
         if y is None and last == d + 1: LOG["dropped_one_session_unresolved"] += 1; continue      # review 6: the second session is missing: no label
         if y is None: y = int(C[last, -1] > P1)
@@ -126,8 +128,8 @@ def build(f, spy_ctx):
                        fomc_next=int(int(days[d + 1]) in FOMC),
                        ibs=ibs, r_open=P[d] / O[d, 0] - 1, r30=P[d] / C[d, I56 - 30] - 1, r60=P[d] / C[d, I56 - 60] - 1, r120=P[d] / C[d, I56 - 120] - 1,
                        low_time=float(np.argmin(L[d, :I56 + 1])) / I56, rng_after_1500=(rng56 - rng15) / rng56, d_vwap=(P[d] - vwap[d, I56]) / a,
-                       vol30=v30[d] / mv30[d] if mv30[d] > 0 and not vbad[max(0, d - 20):d + 1].any() else np.nan,
-                       volday=vday[d] / mvday[d] if mvday[d] > 0 and not vbad[max(0, d - 20):d + 1].any() else np.nan, rv=rv[d] / mrv[d] if mrv[d] > 0 else np.nan,
+                       vol30=v30[d] / mv30[d] if mv30[d] > 0 and not vbad[d] else np.nan,
+                       volday=vday[d] / mvday[d] if mvday[d] > 0 and not vbad[d] else np.nan, rv=rv[d] / mrv[d] if mrv[d] > 0 else np.nan,
                        r_first_hour=C[d, I1030] / O[d, 0] - 1, drop_from_high=(hi56[d] - P[d]) / a, rsi5m=rsi_last(c5), rsi15m=rsi_last(c15), lower_5m_last_hour=int((np.diff(c5[-13:]) < 0).sum()),
                        spy_r_open=sc[0], spy_ibs=sc[1], **lv))
     return pd.DataFrame(ev)

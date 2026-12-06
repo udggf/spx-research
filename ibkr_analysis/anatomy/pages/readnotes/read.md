@@ -198,7 +198,7 @@ Owner's words: "in fact i was wrong after seeing it see how downtrend was still 
 
 ## 12. Answered by him (6 Dec evening) and still open
 1. **Overstretched (answered):** the close at or beyond the outer Bollinger band (20, 2) on that timeframe; puts mirror it ("thats correct, mirrors it").
-2. **Wick check on opposing candles (open):** he asked for a drawing ("dont get it, draw it"). Drawn in chat on 6 Dec; waiting for his answer.
+2. **Wick check on opposing candles (answered, after a drawing):** "yes, thats right, long upper wick means pushed down on three occasions". For a put held at a loss, a green candle counts toward cutting only when it is solid (upper wick smaller than its body); green candles with long upper wicks are buyers being pushed back down, so they do not count and the put is held while the direction is intact. Mirror for calls (red candles with long lower wicks do not count).
 3. **Zone exit (answered):** "zone acts as rejections; it is when multiple rejections happen you know its unlikely to go up or down; think of these as support and resistance". So the exit at an opposing zone is right when that zone has already rejected price several times (a proven support / resistance); a zone touched once is not a reason to leave.
 4. **What breaks the direction when holding a loss (answered):** "depends on the directionality assessment on timeframe during entry: did you enter because 1m looked reversed, or 5m, or 15m". So the hold condition is tied to the timeframe that drove the entry: an entry from a 1m reversal holds while the 1m direction holds; from 5m, the 5m; from 15m, the 15m. The trade is cut when the direction on that timeframe breaks.
 

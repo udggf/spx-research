@@ -1,0 +1,26 @@
+# PREREG 6 Dec 2026: module test 2, exits on the push signals, real same-day bid / ask (written before any result is computed)
+
+Owner, 6 Dec: three modules (entry / hold / exit), "all approved start it up". Module 1 (`PREREG_2026-12-06_module-entry-wait-x-hold_v1.md`) FAILED but showed
+the loss is smallest when the move has time to grow (60-minute hold) and largest on short holds. This test asks whether an exit that lets winners run and cuts
+clear losers does better. Same table (`qpath_v2.parquet`), same quote rules as module 1 Amendments 2-3, same signals and periods (build 2016-2020, check 2022-2023).
+
+## Fixed parts
+Entry at w = 1 (v2's own entry, not module 1's choice) at the fresh ask; exit at the bid of the decided minute (uncrossed book up to 15 minutes old; no bid = $0;
+no book = dropped and counted; $0 bound reported); fee $1.40 a contract. Every exit decision uses only data up to that minute; the sale is at the NEXT minute's bid
+(the decision is made at a minute's close, the order fills a minute later). Cap: the session's last book.
+## Exit rules (9 cells to choose from)
+- C: hold to the close (the session's last book).
+- S10-60, S10-C, S20-60, S20-C (stall): at minute N after entry (N = 10 or 20), sell if the option bid is below the entry ask; otherwise hold to 60 minutes after
+  entry or to the close.
+- T-60, T-C (trail): once the bid reaches 1.5 x the entry ask, sell when it falls below entry + half of (peak bid - entry); otherwise hold to 60 minutes or the close.
+- B-60, B-C (the owner's band take-profit): while the option is in profit (bid above the entry ask), sell when SPY's 1-minute close reaches its 1-minute Bollinger
+  band (20, 2) on the trade's side; otherwise hold to 60 minutes or the close. The band uses SPY closes up to that minute (from the day's bars).
+- References, not chosen: v2's own exit; a fixed 60-minute hold.
+## Choice and read (fixed now)
+- The cell with the highest return on premium on the BUILD period is chosen.
+- PASS: on the CHECK period (2022-2023, read once) the chosen cell's return on premium is above 0 with a 95% bound above 0, above 0 in 2022 and in 2023, and above
+  v2's own exit on the same signals. Then it is the exit module for the blend.
+- FAIL otherwise. Expectation written now: the hold-to-close and trailing cells should lose least on build (module 1's pattern); a pass on the check years is not
+  expected to be clear (module 1's chosen cell had a 95% range of -5.6% to +16.8% there).
+## Checks
+Independent code review before the run; unrounded figures decide.

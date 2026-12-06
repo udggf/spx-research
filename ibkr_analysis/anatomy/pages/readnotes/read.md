@@ -195,6 +195,7 @@ Owner's words: "in fact i was wrong after seeing it see how downtrend was still 
 - No new entries when overbought / oversold; no chasing; calls are his main side (a scorecard line).
 - Exits: nothing hard-coded; a scenario scorecard (situations fixed in advance; each exit must beat a random exit of the same speed; placebo exits on the card). Fable's review of Carbon's exit ideas and this plan: approved ("all approved").
 - Replay Fifteen (20 cases, 5 on news days) to see where he finds an edge the bot missed; the reveal shows the whole path, not a 15-minute verdict.
+- Declined (6 Dec evening): testing whether his signs predict the size of the move for a straddle (buying a call and a put together). Not pursued.
 
 ## 12. Answered by him (6 Dec evening) and still open
 1. **Overstretched (answered):** the close at or beyond the outer Bollinger band (20, 2) on that timeframe; puts mirror it ("thats correct, mirrors it").

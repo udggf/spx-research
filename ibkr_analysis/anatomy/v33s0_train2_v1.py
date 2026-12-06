@@ -149,9 +149,14 @@ for name, a0, a1 in FOLDS:
 PAR = pd.concat(par, ignore_index=True); B = pd.concat(base, ignore_index=True); assert (B["action"] != -1).all()
 dup = int(PAR.duplicated(["date", "tm"]).sum())                                                                                # audit (Kimi 3): one-to-one comparison
 k1 = set(zip(PAR["date"], PAR["tm"], PAR["action"])); k0 = set(zip(T["date"], T["tm"], T["action"])); match = len(k1 & k0) / len(k0); extra = len(k1 - k0) / len(k0)
-out["M3"] = {"parity": {"reproduced_pct": round(100 * match, 2), "extra_pct": round(100 * extra, 2), "duplicates": dup, "replica_trades": int(len(PAR)), "v2_trades": 907}}
-P("[M3] parity: %.2f%% of v2's 907 reproduced, %.2f%% extra, %d duplicates (replica %d trades)" % (100 * match, 100 * extra, dup, len(PAR)))
-if match >= 0.99 and extra <= 0.01 and dup == 0:
+# Amendment 2: the score file is stage 1 only, equal to v2 in 2022-2023 (stage 2 dropped there); parity = exact there + logged stage-1-alone counts in 2024-2025
+e = PAR["date"] <= 20231231; k1e = set(zip(PAR.loc[e, "date"], PAR.loc[e, "tm"], PAR.loc[e, "action"])); te = T["date"] <= 20231231; k0e = set(zip(T.loc[te, "date"], T.loc[te, "tm"], T.loc[te, "action"]))
+n24, n25 = int(((PAR["date"] >= 20240101) & (PAR["date"] <= 20241231)).sum()), int((PAR["date"] >= 20250101).sum())
+ok_par = (k1e == k0e) and dup == 0 and n24 == 205 and n25 == 170
+out["M3"] = {"parity": {"all_years_reproduced_pct": round(100 * match, 2), "all_years_extra_pct": round(100 * extra, 2), "duplicates": dup, "replica_trades": int(len(PAR)),
+                        "2022_2023_exact": bool(k1e == k0e), "2022_2023_trades": len(k0e), "replica_2024": n24, "replica_2025": n25, "logged_stage1_alone_2024_2025": [205, 170], "pass": bool(ok_par)}}
+P("[M3] parity (Amendment 2): 2022-2023 exact %s (%d trades), replica 2024 %d / 2025 %d vs logged 205 / 170, duplicates %d -> %s" % (k1e == k0e, len(k0e), n24, n25, dup, "PASS" if ok_par else "FAIL"))
+if ok_par:
     out["M3"]["baseline"] = {"spy_c": line(B, "result_c"), "by_year": {str(y): line(B[B["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)},
                              "calls_pct": round(100 * float((B["action"] == CALL).mean()), 1), "shared_trades_with_v2": int(len(set(zip(B["date"], B["tm"])) & set(zip(T["date"], T["tm"]))))}
     out["M3"]["v2"] = {"spy_c": line(T, "result_c")}; out["M3"]["v2_minus_baseline"] = boot_diff(T, B, "result_c")

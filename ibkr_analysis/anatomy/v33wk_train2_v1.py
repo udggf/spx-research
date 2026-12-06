@@ -22,6 +22,7 @@ C = with_entm(pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv"))
 if "entm" not in A: A = with_entm(A)
 T = pd.concat([A, B, C], ignore_index=True, sort=False); T["side"] = np.where(T["action"] == 1, 1, -1); assert T["action"].isin([1, 5]).all()
 HO.refuse(T["date"].to_numpy(), "v33wk trades"); assert (T["date"] >= 20181220).all() and (T["date"] <= 20251119).all()
+assert np.isfinite(T["result_c"].to_numpy(float)).all()                                                                   # audit 2
 
 spy = L.load_rth("SPY", cols=("high", "low", "close"), first="2018-11", last="2025-11"); spy["di"] = L.date_int(spy["date"])
 spy = spy[HO.keep(spy["di"].to_numpy()) & (spy["di"] <= 20251119)]; HO.refuse(spy["di"].to_numpy(), "v33wk bars")
@@ -65,7 +66,8 @@ for t in T.itertuples():
     k = ROW[int(t.date)]; h, l, c = H[k], Lo[k], Cl[k]; em = int(t.entm); ej = em - 571; side = int(t.side)
     a1, a2 = v1(h, l, c, ej, side), v2(h, l, c, em, side); va1.append(a1); va2.append(a2)
     h2, l2, c2 = h.copy(), l.copy(), c.copy(); h2[ej + 1:] = np.nan; l2[ej + 1:] = np.nan; c2[ej + 1:] = np.nan
-    la_bad += int((a1, a2) != (v1(h2, l2, c2, ej, side), v2(h2, l2, c2, em, side))); pc_changed += int(v1(h, l, c, ej + 1, side) != a1)
+    la_bad += int((a1, a2) != (v1(h2, l2, c2, ej, side), v2(h2, l2, c2, em, side)))
+    if ej + 1 <= 389: pc_changed += int(v1(h, l, c, ej + 1, side) != a1)                                                # audit 3
 T["V1"], T["V2"] = va1, va2; assert la_bad == 0 and pc_changed > 0; T["year"] = T["date"] // 10000
 P("[v33wk] trades %d; look-ahead 0 bad; positive control changed %d" % (len(T), pc_changed))
 
@@ -80,7 +82,8 @@ def kept_minus_all(x, vt, days, n=5000, seed=7):
     sa, na, sk, nk = g["x"].sum().to_numpy(), g["x"].count().to_numpy(), g["k"].sum().to_numpy(), g["k"].count().to_numpy()
     i = np.random.default_rng(seed).integers(0, len(sa), (n, len(sa))); nks = nk[i].sum(1); ok = nks > 0
     d = sk[i].sum(1)[ok] / nks[ok] - sa[i].sum(1)[ok] / na[i].sum(1)[ok]
-    return {"point": round(float(x[~vt].mean() - x.mean()), 2), "lb1_25": round(float(np.percentile(d, 1.25)), 2), "lb2_5": round(float(np.percentile(d, 2.5)), 2), "hi97_5": round(float(np.percentile(d, 97.5)), 2)}
+    return {"point": round(float(x[~vt].mean() - x.mean()), 2), "lb1_25": round(float(np.percentile(d, 1.25)), 2), "lb2_5": round(float(np.percentile(d, 2.5)), 2), "hi97_5": round(float(np.percentile(d, 97.5)), 2),
+            "lb1_25_raw": float(np.percentile(d, 1.25))}                                                                    # audit 1: the rule reads unrounded values
 
 
 def cents(x):
@@ -99,14 +102,16 @@ for sname, X in list(T.groupby("set")) + [("push_six_years", T[T["set"] != "v2_2
         vt = X[v].to_numpy(bool)
         o[v] = {"vetoed": int(vt.sum()), "vetoed_calls": int((vt & (X["side"] > 0)).sum()), "vetoed_puts": int((vt & (X["side"] < 0)).sum()),
                 "all": cents(X), "kept": cents(X[~vt]), "vetoed_c": cents(X[vt]), "kept_minus_all": kept_minus_all(X["result_c"].to_numpy(float), vt, X["date"].to_numpy()),
-                "by_year": {str(y): {"kept": cents(g[~g[v]])["mean"], "vetoed": cents(g[g[v]])["mean"], "n_vetoed": int(g[v].sum())} for y, g in X.groupby("year")}}
+                "by_year": {str(y): {"kept": cents(g[~g[v]])["mean"], "vetoed": cents(g[g[v]])["mean"], "n_vetoed": int(g[v].sum()),
+                                     "kept_raw": float(g.loc[~g[v], "result_c"].mean()) if (~g[v]).any() else None,
+                                     "vetoed_raw": float(g.loc[g[v], "result_c"].mean()) if g[v].any() else None} for y, g in X.groupby("year")}}
         if sname == "push_2019_2020": o[v]["options_real_bid_ask"] = {"all": rop(X), "kept": rop(X[~vt]), "vetoed": rop(X[vt])}
     out["sets"][sname] = o; P("[v33wk] %s: %s" % (sname, {v: (o[v]["vetoed"], o[v]["kept_minus_all"]) for v in ("V1", "V2")}))
 six = out["sets"]["push_six_years"]
 for v in ("V1", "V2"):
-    yrs = [y for y in six[v]["by_year"].values() if y["n_vetoed"] >= 5 and y["vetoed"] is not None and y["kept"] is not None]
-    worse = sum(y["vetoed"] < y["kept"] for y in yrs)
-    six[v]["HELPS"] = bool(six[v]["kept_minus_all"]["lb1_25"] > 0 and six[v]["vetoed"] >= 40 and worse >= 4); six[v]["years_vetoed_worse"] = f"{worse} of {len(yrs)}"
+    yrs = [y for y in six[v]["by_year"].values() if y["n_vetoed"] >= 5 and y["vetoed_raw"] is not None and y["kept_raw"] is not None]
+    worse = sum(y["vetoed_raw"] < y["kept_raw"] for y in yrs)
+    six[v]["HELPS"] = bool(six[v]["kept_minus_all"]["lb1_25_raw"] > 0 and six[v]["vetoed"] >= 40 and worse >= 4); six[v]["years_vetoed_worse"] = f"{worse} of {len(yrs)}"
 json.dump(out, open(os.path.join(OUT, "v33wk_result.json"), "w"), indent=1, default=str)
 P("[v33wk] READ: " + json.dumps({v: {"HELPS": six[v]["HELPS"], "vetoed": six[v]["vetoed"], "kept_minus_all": six[v]["kept_minus_all"], "years_worse": six[v]["years_vetoed_worse"]} for v in ("V1", "V2")}))
 P("V33WK_END")

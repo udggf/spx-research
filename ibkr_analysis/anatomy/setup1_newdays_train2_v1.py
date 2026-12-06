@@ -8,7 +8,8 @@ def days(f):
     parts = R.build(data[f][data[f]["d"] >= 20130701].reset_index(drop=True), VIX); dd, MM, uu, _, _ = (np.concatenate([p[i] for p in parts]) for i in range(5))
     w = (dd >= 20180101) & (dd <= R.C_HI); a = MM[w][:, ix["S5"]] & MM[w][:, ix["C7"]]; return dd[w], a, uu[w]
 sd, sa, _ = days("SPY"); V1 = {pd.Timestamp(str(d)) for d in sd[sa]} | F1
-near = lambda t: any(t + pd.Timedelta(days=k) in V1 for k in (-3, -2, -1, 0, 1, 2, 3)) and any(abs((t - v).days) <= 1 or (t - v).days in (-3, 3) and t.dayofweek in (0, 4) for v in V1 if abs((t - v).days) <= 3)
+SES = sorted({pd.Timestamp(str(d)) for d in data["SPY"]["d"]}); POS = {t: i for i, t in enumerate(SES)}; V1i = {POS[v] for v in V1 if v in POS}
+near = lambda t: t in POS and any(POS[t] + k in V1i for k in (-1, 0, 1))      # same session, or the session before / after (as the prereg)
 YEARS = 7.0; out = {}; U = {}
 for f in ("QQQ", "DIA", "IWM"):
     dd, a, uu = days(f); base = float(uu.mean()); sig = [(pd.Timestamp(str(d)), bool(y)) for d, y in zip(dd[a], uu[a])]

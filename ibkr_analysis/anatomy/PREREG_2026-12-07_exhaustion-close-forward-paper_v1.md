@@ -1,4 +1,4 @@
-# PREREG 7 Dec 2026: Exhaustion Close Reversal, forward paper record (frozen after a PASS). Candidate third part of Trading Model V1 (owner decides).
+# PREREG 7 Dec 2026: Exhaustion Close Reversal, forward paper record (frozen after a PASS). Part 3 of Trading Model V1 (owner, 7 Dec 2026: "Yes, add it to V1").
 
 ## Frozen rule (exactly `PREREG_2026-12-07_exhaustion-close-reversal_v1.md`)
 - At 15:56 ET: SPY above its 200-day average (or VIX previous close > 28); IBS (to 15:56) <= 0.15; and (below the previous low and <= -0.75% on the day) or the lowest

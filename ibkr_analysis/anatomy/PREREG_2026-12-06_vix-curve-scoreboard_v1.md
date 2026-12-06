@@ -23,3 +23,8 @@ Same machinery, bars, data and luck check as the daily scoreboard (`PREREG_2026-
 
 ## Review
 - In-session reviewer agent reads this file and `rssb_train2_v1.py` before the run.
+
+## Amendment 1 (in-session review, before any rate)
+- Discovery keeps the 2010 warm-up so it starts in January 2011 (the override that started it in October 2011 is removed; the August 2011 backwardation is in);
+  asserted. B4's "previous session" uses the VIX session calendar. The two confirmation segments are asserted aligned across funds.
+- The information lines (repeat check, overlap with Model V1) are computed after the result by a separate script, as for the daily scoreboard.

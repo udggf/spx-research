@@ -1,0 +1,51 @@
+# PREREG 6 Dec 2026: rare-setup scoreboard (combinations of daily conditions that strongly preceded a move, beyond luck)
+
+Owner, 6 Dec 2026: "if we don't want to predict fixed time frames and we're passively waiting 90% of the time for the chance, what is it that we can trust? Can we use a
+scoreboard that captures those specific combinations: 70% of the time it goes up. I'm sure it exists." Then: "Yes" (go for this fitted search, per the 2 Dec rule).
+Written and committed before any number of this search is computed.
+
+## Decision and outcome (no fixed clock)
+- One decision a day, at the close of day t (waiting is the default: most days no combination fires).
+- Outcome: X = 0.5 x ATR20 (20-day average true range, dividend-adjusted prices) from the close of t. UP hit = the price reaches close + X before close - X within the
+  next 2 sessions; DOWN hit = the mirror. Order inside a day: an open beyond a barrier decides it; a day whose high and low both cross with the open between them is
+  ambiguous and counts as a miss for both directions (conservative, counted). Not reached in 2 sessions = miss.
+- Hit rate = hits / cases. The base rate (all eligible days) is reported beside every rate.
+
+## Conditions (30, each true / false at the close of t, from data up to t only)
+- Trend: T1 close > SMA200; T2 close < SMA200; T3 close > SMA50; T4 close < SMA50; T5 SMA50 > SMA200.
+- Stretch: S1 RSI(2) < 10; S2 RSI(2) > 90; S3 lowest close of the last 5; S4 highest close of the last 5; S5 three lower closes in a row; S6 three higher closes in a
+  row; S7 close below the lower Bollinger band (20, 2); S8 close above the upper band.
+- Today's candle: C1 lower wick >= 2 x body and close in the upper half of the range; C2 the mirror (upper wick, lower half); C3 return <= -1.5 x the 20-day sd of
+  daily returns (sd from the 20 returns before t); C4 return >= +1.5 sd; C5 close in the bottom 20% of the range; C6 top 20%; C7 open <= previous close - 0.5 sd;
+  C8 open >= previous close + 0.5 sd; C9 inside day; C10 narrowest range of the last 7 days.
+- Fear: V1 VIX close >= 25; V2 VIX <= 13; V3 VIX up >= 15% on the day; V4 VIX down >= 10%; V5 VIX >= 1.1 x its 10-day mean. (VIX for every market.)
+- Calendar: D1 Friday; D2 last session of the month.
+- Combinations: every single condition, pair and triple, except those holding a contradictory pair (T1/T2, T3/T4, S1/S2, S3/S4, S5/S6, S7/S8, C3/C4, C5/C6, C7/C8,
+  V1/V2, V3/V4). Each is tested for UP and for DOWN.
+
+## Data
+- Discovery: SPY 29 Jan 1993 - 31 Dec 2015 only (train2 `~/mm/in/long_hist` 1993-2014 and `~/fwdD/data` 2015, dividend-adjusted with their dividend files).
+- Confirmation: 1 Jan 2016 - 19 Nov 2025 on SPY and seven other funds (QQQ, DIA, IWM, XLE, XLF, XLK, SMH; moomoo daily, forward-adjusted, 2010 on for the warm-up).
+- VIX: `~/mm/oos/VIX_History_ext.csv`. Reserved, never used: 23 Dec 2020 - 7 Jan 2022 and from 20 Nov 2025 (`holdout_2021.keep` on every row at load). Features are
+  computed inside contiguous segments, so nothing after the gap uses a 2021 bar; a day is eligible only when all 30 inputs and its outcome exist.
+- The condition menu was written by someone who knows the dip-buy results of 2016-2025 (dips in an uptrend with high fear). The search itself is mechanical.
+
+## Bars (fixed now)
+- Discovery (SPY 1993-2015): at least 40 cases, hit rate >= 70%, and >= 60% with at least 10 cases in each half (1993-2004, 2005-2015).
+- Confirmation (2016-2025, eight funds): pooled by date (each date's value = the mean hit over the funds where it fired that day), rate >= 60%, date-bootstrap 95%
+  lower bound (2,000 draws) >= the matching pooled base rate + 5 points; SPY alone at least 15 cases and >= 55%; at least 5 of the 8 funds with >= 5 cases each
+  above their own base rate.
+- Survivor = passes both. Luck check: the whole search (discovery and confirmation) is repeated 20 times with each fund's outcomes shifted in time inside each segment
+  by a random offset of at least 250 sessions (features untouched, base rates and clustering kept). FOUND only if the real number of survivors is above the largest
+  number in the 20 shifted runs.
+
+## Reading
+- FOUND: each survivor goes to its own prereg for pricing as 0DTE / 1DTE options on real quotes, then a forward paper record. Close relatives of F1 (dip days) are
+  passed to the F1 session.
+- NOT FOUND: no combination from this menu beats luck at the 70% level on the daily scale; that is reported plainly with the counts.
+
+## Expected, written first
+- Discovery: hundreds of 70% combinations on SPY (most luck). Survivors 0-6, mostly dip / fear forms for UP; shifted runs 0-3. FOUND about 4 times in 10.
+
+## Review
+- In-session reviewer agent reads this file and `rss_train2_v1.py` before the run; fixes go in as amendments before any number is read.

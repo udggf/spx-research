@@ -39,3 +39,12 @@ Owner, 6 Dec 2026: "forget directions, it's about planning volatility"; "no stra
 - Half days as D or X are left out (NFP 5 Jul 2024 had a 13:00 close on D). A pair with a missing session between D and X is left out and counted (NYSE closures
   listed in the script). Release dates without a file are counted. An index level needs at least 3 strikes, else "no level" (counted).
 - PASS also needs the mean without the 3 best release days above 0 (same-day option returns are skewed). This only makes a pass harder.
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `rdf/rdf_result_v1.json`): FAIL
+- 80 release days (42 CPI, 38 NFP), 796 control days; drops: 1 NFP date without a file, 2 NFP half days (D or X), 12 control half days, 2 control days with no level;
+  no exit row was missing (the $0 bound equals the result).
+- Release days, 10:06 exit: -3.9% of premium a trade (t -0.67), winners 41%, without the 3 best -8.5%; control -2.4% (Welch -0.24); by year 2022 -7%, 2023 -17%,
+  2024 +5%, 2025 +5% (2 of 4 positive). CPI -5.8%, NFP -1.8%. 10:36 -4.9%, 15:55 -6.4%.
+- Release mornings did move twice as much (median 0.61% from the prior close to 09:36 against 0.30% on other days), but the same-day option after the release cost
+  more ($1,525 against $1,310) and the move did not carry on enough to pay for it.
+- Reading: following the release's move with a same-day option is closed. The volatility of release days is real and already in the price.

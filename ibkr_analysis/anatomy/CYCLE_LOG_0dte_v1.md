@@ -3345,3 +3345,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Early morning, no confirmation (owner 6 Dec) RESULT: FAIL** (`PREREG_2026-12-06_early-morning-no-confirmation_v1.md`): same-day ATM option with the move since 09:31,
   bought 09:35-10:00, held 15-60 min, real bid / ask: every build cell -2.8% to -11.4%; chosen 09:35 / 30 min -6.4% on 2022-23 (95% -10.5 to -2.3), both years negative.
   Next: CPI / jobs-report eve straddle (1DTE, bought at the close, sold after the next open), data check first.
+- **Straddle across CPI / jobs eves: never run** (owner: "no straddle", "buy options"). **Release-day single option in the release's direction RESULT: FAIL**
+  (`PREREG_2026-12-06_release-day-follow-option_v1.md`, SPXW quotes May 2022 - Nov 2025): -3.9% a trade on 80 release days (t -0.67; control -2.4%); release mornings move
+  twice as much (0.61% vs 0.30%) but the option is dearer by the same measure. Owner 6 Dec: stop fixed-clock predictions; judge setups by reversal / continuation.

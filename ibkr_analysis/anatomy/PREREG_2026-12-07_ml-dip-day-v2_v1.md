@@ -58,3 +58,12 @@ Everything else in the rules is unchanged. The tolerances (0.25 and 0.10 ATR, 2 
   daily floor; today's low on a floor of the previous 5 sessions; spaced 5-minute tests of today's low at 0.05, 0.10 and 0.20 ATR).
 - The model's own settings stay fixed (stage 1's): they are not searched on these seen years. Information line added: the pooled AUC with and without the
   floor / ceiling inputs (same walk), to show what they add.
+
+## Amendment 3 (reviewer, before any number)
+- FOMC flag: scheduled decisions only (five unscheduled statement dates removed: not knowable the day before).
+- The 15:56 bar enters by its body (open / close), because the wick cleaner looks one minute ahead. A day's wick clamp uses that day's median 1-minute range (the
+  four bars after 15:56 enter that median: negligible, stated).
+- A within-fund overnight move of 25% or more is treated as an unadjusted split: a new data segment starts there (60-session warm-up again); listed in the result.
+- An event whose first next session does not resolve and whose second session is missing is dropped and counted (no one-session fallback label).
+- SPY volume inputs are blank for the 20 sessions after the 20 Nov 2018 source switch if the units changed. The 15-minute RSI uses bars to 15:45 (stated).
+- Missing 200-day averages (first 200 sessions of a segment, e.g. most of 2022) are reported by year; the model sees them as missing.

@@ -164,6 +164,7 @@ if __name__ == "__main__":
     for f, parts in conf.items():
         for p in parts: assert HO.keep(p[0]).all()
     print(f"[rss] combos {len(cs)}; discovery days {sum(len(p[0]) for p in disc)}; confirmation days " + str({f: int(sum(((p[0] >= C_LO) & (p[0] <= C_HI)).sum() for p in v)) for f, v in conf.items()}) + f" [{time.time() - T00:.0f}s]", flush=True)
+    if os.environ.get("RSS_DRY") == "1": raise SystemExit("dry run: data and features only, no rates computed")
     res, surv, detail, base_d = run(disc, conf, cs, keep_detail=True)
     print(f"[rss] real: discovery passes {len(res)}, survivors {len(surv)} [{time.time() - T00:.0f}s]", flush=True)
     rng = np.random.default_rng(2026); plac = []

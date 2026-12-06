@@ -70,3 +70,13 @@ Written and committed before any number of this search is computed.
 - Confirmation funds all start on 1 Jul 2013 (one common start, so the shared-offset luck check has the same date grid for every fund); first eligible day about
   15 Apr 2014; the 2018-2025 window (1,517 days per fund) is unchanged. Segment spans are printed and asserted equal across funds, and the luck-check code is run
   once on the data, before any rate is computed.
+
+## RESULT (6 Dec 2026, after Amendment 2; train2 `rss/rss_result_v1.json`, log `rss/rss_v1.log`): NOT FOUND
+- 5,116 combinations x up / down. Discovery (SPY 26 Oct 2010 - 27 Dec 2017, 1,769 days; base rates UP 46.6%, DOWN 42.4%; 63 ambiguous days): **0** combinations
+  passed (>= 40 cases, >= 70%, >= 60% in each half). Survivors 0. Shifted runs: discovery 0 in 18 of 20 and 1 in 2; survivors 0 in all 20. FOUND = no.
+- Information only, computed after the result (`rss_info_v1.py`): 725 combinations had >= 40 cases; 74 UP and 11 DOWN reached 60%, 6 UP and 1 DOWN reached 65%, none
+  70%. The six best UP combinations (65-67% on 2010-17) made 47-62% across the eight funds in 2018-2025 against a base of 50%; the best DOWN (67%) made 39% against 41%.
+  One of them held: S5 + C7 (three lower closes, then a gap-down open): 65% on 40 SPY cases 2010-17, 62% on 351 fund-days 2018-2025 (SPY 77% on 39). It was picked out
+  after the result from 12 printed lines, and 2018-2025 is the data that made it look good, so it is a lead for new days only, not a finding. It is a dip-buy relative
+  (F1 family) and is passed to the F1 session's notes.
+- Reading: with this menu, no combination of daily conditions called the next two days' 0.5-ATR move at 70%, and the ones near 65% mostly fell to a coin flip later.

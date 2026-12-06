@@ -3348,3 +3348,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Straddle across CPI / jobs eves: never run** (owner: "no straddle", "buy options"). **Release-day single option in the release's direction RESULT: FAIL**
   (`PREREG_2026-12-06_release-day-follow-option_v1.md`, SPXW quotes May 2022 - Nov 2025): -3.9% a trade on 80 release days (t -0.67; control -2.4%); release mornings move
   twice as much (0.61% vs 0.30%) but the option is dearer by the same measure. Owner 6 Dec: stop fixed-clock predictions; judge setups by reversal / continuation.
+- **Rare-setup scoreboard (owner 6 Dec: "70% combinations", go given) RESULT: NOT FOUND** (`PREREG_2026-12-06_rare-setup-scoreboard_v1.md`): 5,116 combinations of 32 daily
+  conditions (trend, stretch, candle, VIX, calendar, RSI14 30/70) on SPY 2010-2017, event outcome +-0.5 ATR within 2 sessions: none reached 70% (best 67%); luck runs
+  the same. Best 65%+ combos fell to 47-62% (base 50%) on eight funds 2018-2025. Lead seen after the result: three lower closes then a gap-down open (62% on 351 fund-days,
+  SPY 77% on 39), dip family, passed to the F1 notes, new days only.

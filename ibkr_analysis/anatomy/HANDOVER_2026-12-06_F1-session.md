@@ -25,3 +25,9 @@ No filter looks ahead by reading; choice, pass, build-only median and half-day l
 2. Guard the exit session X too: drop trades unless `HO.keep(X)` and X <= 20251119 (e.g. 19 Nov 2025 -> 20 Nov; 22 Dec 2020 -> 23 Dec), counted.
 3. Count signal days with no bars. 4. Remove half days from the reference windows (or set their LH / DL to NaN). 5. Cut the file seam explicitly (cycle 30 <= 20220428,
    cycle 33 >= 20220429). 6. Report trades with no filter value (LATESELL has none from 10 Jan to about late Oct 2022; FLOOR until about 8 Feb 2022).
+
+## Added 6 Dec 2026 (from the 0DTE session's rare-setup scoreboard, information only)
+- A dip-family lead seen AFTER a NOT FOUND result (`PREREG_2026-12-06_rare-setup-scoreboard_v1.md`, RESULT section): S5 + C7 = three lower daily closes in a row, then
+  a gap-down open (open <= previous close - 0.5 x the 20-day sd of daily returns), decided at that day's close. UP = +0.5 ATR20 before -0.5 ATR20 within 2 sessions:
+  65% on 40 SPY cases 2010-2017, 62% on 351 fund-days across SPY / QQQ / DIA / IWM / XLE / XLF / XLK / SMH 2018-2025 (base 50%), SPY 77% on 39. Picked from 12 printed
+  lines after the result, and 2018-2025 is the data that made it look good: only new days can test it. Possible extra F1 trigger days if the F1 session wants it.

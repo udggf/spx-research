@@ -9,16 +9,20 @@ import holdout_2021 as HO
 import n6_inputs_lib as L
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 OUT = os.path.join(HERE, "v33_out"); W = os.path.join(HERE, "v33_old"); P = lambda *a: print(*a, flush=True); T0 = time.time()  # noqa: E731
-FIRST, LAST, CALL, PUT, FEE_USD = 20160201, 20181119, 1, 5, 1.40
+MODE = os.environ.get("V33C5_MODE", "run"); assert MODE in ("run", "parity")
+SUB = "old" if MODE == "run" else "par"                                               # Amendment 1: parity mode rebuilds 2019-2020 from the panel bars
+FIRST, LAST = (20160201, 20181119) if MODE == "run" else (20181220, 20201222)
+CALL, PUT, FEE_USD = 1, 5, 1.40
 QDIR = os.path.join(L.MM, "in", "opra_0dte")
-assert json.load(open(os.path.join(W, "parity.json")))["PASS"], "parity has not passed"
+if MODE == "run": assert json.load(open(os.path.join(W, "parity2.json")))["PASS"], "parity (Amendment 1) has not passed"
 
-Z = np.load(os.path.join(W, "old_SPY.npz")); dt = Z["dec_dt"].astype(np.int64); tm = Z["dec_tm"].astype(np.int64); entm = Z["dec_entm"].astype(np.int64)
-Y = Z["Y_moves"].astype(np.float64); EXM = Z["Y_exm"].astype(np.int64); dvol = Z["dec_vol"].astype(np.float64)
+Z = np.load(os.path.join(W, SUB + "_SPY.npz")); dt = Z["dec_dt"].astype(np.int64); tm = Z["dec_tm"].astype(np.int64); entm = Z["dec_entm"].astype(np.int64)
+Y = Z["Y_moves"].astype(np.float64); EXM = Z["Y_exm"].astype(np.int64)
+ZV = np.load(os.path.join(W, SUB + "_SPY_vol.npz")); assert (ZV["dec_dt"] == dt).all() and (ZV["dec_tm"] == tm).all(); dvol = ZV["dec_vol"].astype(np.float64)   # v2 build-step code
 rows = np.where((dt >= FIRST) & (dt <= LAST))[0]; HO.refuse(dt[rows], "v33c5 rows"); assert np.isfinite(dvol[rows]).all() and (dvol[rows] > 0).all()
 P("[v33c5] decision rows %d (%d - %d)" % (len(rows), dt[rows].min(), dt[rows].max()))
 
-raw = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(os.path.join(W, "old", "SPY", "*.parquet")))], ignore_index=True)
+raw = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(os.path.join(W, SUB, "SPY", "*.parquet")))], ignore_index=True)
 ts = pd.to_datetime(raw["time_key"]); raw["di"] = (ts.dt.year * 10000 + ts.dt.month * 100 + ts.dt.day).astype(np.int64); raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(int)
 spy = raw[(raw["m"] >= 571) & (raw["m"] <= 960) & (raw["di"] <= LAST)].drop_duplicates(["di", "m"]); HO.refuse(spy["di"].to_numpy(), "v33c5 bars")
 DAYS = np.array(sorted(spy["di"].unique())); DI = {int(d): i for i, d in enumerate(DAYS)}
@@ -107,6 +111,27 @@ for t in T.itertuples():
     k = DI[int(t.date)]; a = v2wick(H[k], Lo[k], C0[k], int(t.entm), int(t.side)); wk.append(a); j = int(t.entm) - 571
     h2, l2, c2 = H[k].copy(), Lo[k].copy(), C0[k].copy(); h2[j + 1:] = np.nan; l2[j + 1:] = np.nan; c2[j + 1:] = np.nan; la += int(a != v2wick(h2, l2, c2, int(t.entm), int(t.side)))
 assert la == 0; T["wick"] = wk; T["cand"] = (T["band"] == "volatile") & ~T["wick"]
+
+if MODE == "parity":                                                                 # Amendment 1 checks against the moomoo-based steps 2-4, then stop
+    S2 = pd.read_csv(os.path.join(OUT, "v33p2_trades.csv")); assert len(S2) == 525
+    k0 = set(zip(S2["date"], S2["tm"], S2["action"])); k1 = set(zip(T["date"], T["tm"], T["action"])); rep = len(k0 & k1) / len(k0); extra = len(k1 - k0) / len(k0)
+    m = (ddt <= 20201222) & HO.keep(ddt); pdt, pvv = ddt[m], dvv[m]; o_ = np.argsort(pdt, kind="stable"); pdt, pvv = pdt[o_], pvv[o_]; sess = np.unique(pdt)   # step 3's pooled u
+    spy_day = pd.Series(dvv[m & (dsym == 0)]).groupby(ddt[m & (dsym == 0)]).first()
+    ref3 = pd.Series([np.median(pvv[:np.searchsorted(pdt, d)]) if int(np.searchsorted(sess, d)) >= 60 else np.nan for d in spy_day.index], index=spy_day.index)
+    u3 = (spy_day / ref3); M = T.merge(S2[["date", "tm", "action"]], on=["date", "tm", "action"])
+    M["u3"] = u3.reindex(M["date"]).to_numpy(); M["band3"] = np.where(~np.isfinite(M["u3"]), "none", np.where(M["u3"] >= 1.3, "volatile", np.where(M["u3"] < 0.8, "calm", "normal")))
+    mo = L.load_rth("SPY", cols=("high", "low", "close"), first="2018-11", last="2020-12"); mo["di"] = L.date_int(mo["date"]); mo = mo[(mo["di"] <= 20201222) & HO.keep(mo["di"].to_numpy())]
+    MD = np.array(sorted(mo["di"].unique())); MI = {int(d): i for i, d in enumerate(MD)}
+    mp_ = lambda c: mo.pivot(index="di", columns="m", values=c).reindex(index=MD, columns=range(571, 961)).to_numpy(float)  # noqa: E731
+    MH, ML, MC = mp_("high"), mp_("low"), mp_("close")
+    M["wick_mo"] = [v2wick(MH[MI[int(d)]], ML[MI[int(d)]], MC[MI[int(d)]], int(e), int(s)) for d, e, s in zip(M["date"], M["entm"], M["side"])]
+    both = M[(M["band"] != "none") & (M["band3"] != "none")]
+    out = {"trades_panel": int(len(T)), "step2_trades": 525, "reproduced_pct": round(100 * rep, 2), "extra_pct": round(100 * extra, 2), "matched": int(len(M)),
+           "band_compared": int(len(both)), "band_agree_pct": round(100 * float((both["band"] == both["band3"]).mean()), 2),
+           "band_crosstab": pd.crosstab(both["band"], both["band3"]).to_dict(), "wick_agree_pct": round(100 * float((M["wick"] == M["wick_mo"]).mean()), 2),
+           "wick_panel": int(M["wick"].sum()), "wick_moomoo": int(M["wick_mo"].sum()), "K": K}
+    out["PASS"] = bool(rep >= 0.90 and extra <= 0.10 and out["band_agree_pct"] >= 90 and out["wick_agree_pct"] >= 95)
+    json.dump(out, open(os.path.join(W, "parity2.json"), "w"), indent=1, default=str); P(json.dumps(out, indent=1, default=str)); sys.exit(0)
 
 
 def quotes(d):                                                                     # step 2's (ts_recv timing)

@@ -141,6 +141,11 @@ def spent_all():
 
 
 def pull(approved):
+    with open(os.path.join(BASE, "pull.lock"), "a") as lk:                     # review: one pull at a time over all three funds, so no cap is double-spent
+        fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB); _pull(approved)
+
+
+def _pull(approved):
     cap = min(MAX_USD, approved); R = requests(); os.makedirs(QD, exist_ok=True); failed = {}
     CC = json.load(open(J("cost.json"))); MS = json.load(open(J("cost_missing.json")))                     # nothing is bought unless the whole set fits
     assert set(CC) == set(R) and not MS and sum(CC.values()) <= cap, f"cost step incomplete or over the cap (${sum(CC.values()):.6f} vs ${cap}): nothing bought"
@@ -197,7 +202,8 @@ def stats(a):
     a = a.sort_values()
     return dict(n=int(len(a)), mean_pct=round(float(a.mean()), 1) if len(a) else None, win=round(float((a > 0).mean()), 2) if len(a) else None,
                 median_pct=round(float(a.median()), 1) if len(a) else None, t=round(tstat(a), 2) if len(a) > 2 else None,
-                without_best_3=round(float(a.iloc[:-3].mean()), 1) if len(a) > 3 else None, each={k: round(float(v), 1) for k, v in a.sort_index().items()})
+                without_best_3=round(float(a.iloc[:-3].mean()), 1) if len(a) > 3 else None,
+                raw_mean=float(a.mean()) if len(a) else None, raw_without_best_3=float(a.iloc[:-3].mean()) if len(a) > 3 else None, each={k: round(float(v), 1) for k, v in a.sort_index().items()})
 
 
 def score():
@@ -225,15 +231,15 @@ def score():
     res = dict(fund=ROOT, drops=drop, signal_days_listed=len(SG), signal_days_planned=int(R.signal.sum()), control_days=int((~R.signal).sum()),
                dropped_signal_days={k: R.loc[k, "drop"] for k in R.index if R.loc[k, "signal"] and isinstance(R.loc[k].get("drop"), str)},
                checks=dict(forward_more_than_1_from_close=int((R.get("fwd_gap", pd.Series(dtype=float)).abs() > 1).sum()), edge=int(R.get("edge", pd.Series(dtype=bool)).fillna(False).astype(bool).sum()), stale=int(R.get("stale", pd.Series(dtype=bool)).fillna(False).astype(bool).sum()),
-                           exits_with_no_row=[k for k in R.index if "exit_row" in R and R.loc[k, "exit_row"] is False]))
+                           exits_with_no_row=R.index[R["exit_row"].eq(False)].tolist() if "exit_row" in R else []))   # review: eq, not `is`
     ok = R[R.get("ret").notna()] if "ret" in R else R.iloc[:0]
     for lab, m in (("P1", ok.next_day == True), ("P2", ok.next_day.notna())):           # noqa: E712
         X = ok[m]; s, c, nw = X[X.signal == True].ret, X[X.signal == False].ret, X[(X.signal == True) & (X.new == True)].ret   # noqa: E712
         S, Cc, N = stats(s), stats(c), stats(nw)
-        passes = bool(S["n"] and S["mean_pct"] > 0 and Cc["n"] and S["mean_pct"] > Cc["mean_pct"] and (S["n"] < 8 or (S["without_best_3"] or 0) > 0))
+        passes = bool(S["n"] and S["raw_mean"] > 0 and Cc["n"] and S["raw_mean"] > Cc["raw_mean"] and (S["n"] < 8 or (S["raw_without_best_3"] or 0) > 0))   # review: unrounded
         res[lab] = dict(signal=S, control={k: v for k, v in Cc.items() if k != "each"}, new_days=N, passes=passes, median_premium=round(float(X[X.signal == True].prem.median()), 2) if S["n"] else None)   # noqa: E712
         print(lab, json.dumps({k: (v if k not in ("signal", "new_days") else {kk: vv for kk, vv in v.items() if kk != "each"}) for k, v in res[lab].items()}), flush=True)
-    res["reading_PRIMARY_P2"] = dict(passes=res["P2"]["passes"], new_days_positive=bool(res["P2"]["new_days"]["n"] and res["P2"]["new_days"]["mean_pct"] > 0))
+    res["reading_PRIMARY_P2"] = dict(passes=res["P2"]["passes"], new_days_positive=bool(res["P2"]["new_days"]["n"] and res["P2"]["new_days"]["raw_mean"] > 0))
     res["reading_PRIMARY_P2"]["joins_model_v1_if_owner_says"] = res["reading_PRIMARY_P2"]["passes"] and res["reading_PRIMARY_P2"]["new_days_positive"]
     print({k: v for k, v in res.items() if k not in ("P1", "P2")}, flush=True); json.dump(res, open(J(f"s1qdi_{ROOT}_results_v1.json"), "w"), indent=1)
 

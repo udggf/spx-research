@@ -3391,3 +3391,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (null 0.51), 3 of 7 years >= 0.55; base win 29%, +2.5 bp. No money test.
 - **10:30 outlier breakout (owner's playbook, setup 3) RESULT: FAIL** (`PREREG_2026-12-07_1030-outlier-breakout_v1.md`): 25 SPY trades in 10 years, +6.4 bp (t 0.88),
   44% winners; SPX same-day call median -33%, -29% without the best 3. Closed.
+- **Month-end rebalancing lead -> forward paper** (`PREREG_2026-12-07_month-end-forward-paper_v1.md`): SPY beat TLT by >= 3 points in the month -> record the next
+  day; recorder `fwd_me_recorder_v1.py` live (seen in-sample, so forward only).

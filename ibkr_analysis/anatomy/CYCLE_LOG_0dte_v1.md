@@ -3393,3 +3393,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   44% winners; SPX same-day call median -33%, -29% without the best 3. Closed.
 - **Month-end rebalancing lead -> forward paper** (`PREREG_2026-12-07_month-end-forward-paper_v1.md`): SPY beat TLT by >= 3 points in the month -> record the next
   day; recorder `fwd_me_recorder_v1.py` live (seen in-sample, so forward only).
+- **Goal case (information, seen days)** (`INFO_2026-12-07_goal-case-v1-plus-ecr_v1.md`): $5k at 10% a trade, May 2022 - Nov 2025: V1 alone $45k, V1 + ECR $107k
+  (worst drop -33%); x10 a year only in 2023 at 20%+ (drops ~60%). Forward records decide.

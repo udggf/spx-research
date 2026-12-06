@@ -1,4 +1,4 @@
-# Overnight summary, Sun 6 Dec 22:58 - Mon 7 Dec 2026 (AEST), updated 00:50
+# Overnight summary, Sun 6 Dec 22:58 - Mon 7 Dec 2026 (AEST), updated 01:10
 
 ## Trading Model V1 (unchanged, on forward paper)
 - F1 (dip-buy v2.0 day -> SPY call 16:01, sold 15:55 next day) + setup 1 (three lower closes, third day opens with a gap down -> call 16:01, sold 10:30 next morning).
@@ -11,6 +11,9 @@
 - SPX call expiring next day, bought 16:01: +23% a trade sold 09:36, +58% held to 15:55 (37 trades 2022-25).
 - 49 of the 79 fall on days Model V1 does not trade: about 5.5 extra days a year (V1 17 -> about 22).
 - Forward paper recorder `fwd_ecr_recorder_v1.py` runs on train2 from tonight.
+- Goal check (information, days already seen; fractional contracts): $5,000 at 10% a trade, May 2022 - Nov 2025: Model V1 alone -> about $45k;
+  V1 + exhaustion close -> about $107k, worst drop -33% both ways. Per year about x2 - x2.4 in 2024-25 (x4 in 2023). x10 a year showed only in 2023 at 20%+
+  a trade, with drops near 60%. File: `INFO_2026-12-07_goal-case-v1-plus-ecr_v1.md`.
 
 ## Leads recorded beside V1 (not in it)
 - 4-hour oversold (afternoon 4h bar below lower band with KDJ J < 0) -> `fwd_h4_recorder_v1.py`, from 8 Dec.
@@ -39,5 +42,4 @@
 ## Next (named, not started)
 - Your decision: add the exhaustion close to Model V1 (forward record runs either way).
 - QQQ / DIA / IWM setup-1 options (side session): all FAILED; nothing added.
-- Month-end rebalancing (SPY beat TLT by >= 3% in the month -> next day +26.5 bp, 59 cases, t 2.21) was an information line tonight: a forward record, not a new
-  backtest, is the honest next step (it was seen on these years).
+- Month-end rebalancing (SPY beat TLT by >= 3 points in the month -> next day +26.5 bp, 59 cases, t 2.21): forward paper recorder `fwd_me_recorder_v1.py` now live

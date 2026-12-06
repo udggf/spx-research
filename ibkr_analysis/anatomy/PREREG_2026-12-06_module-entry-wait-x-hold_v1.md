@@ -1,0 +1,22 @@
+# PREREG 6 Dec 2026: module test 1, entry wait x hold length on the push signals, real same-day bid / ask (written before any result is computed)
+
+Owner, 6 Dec: "break into three directions: entries / hold / sell ... blend what v2 already does" and "all approved start it up". First module test: WHEN to buy
+after a signal and HOW LONG to hold, judged in option money. Table: `DESIGN_2026-12-06_quote-path-table_v1.md` (train2 `qpath/qpath_v1.parquet`), after its review.
+
+## Trades
+- Signals: the plain push (no fitting; v2's selection). Build period 2016 - Nov 2018 and Dec 2018 - Dec 2020 (2021 not read); check period 2022-2023.
+  v2's own 2022-2023 signals reported beside (not used to choose).
+- Contract: the same-day call (up) / put (down) at the strike nearest SPY at the signal (offset 0 in the table).
+- Buy at the ask at minute w after the signal, w in {1, 2, 3, 5} (w = 1 is the minute after the decision, as v2); sell at the bid at minute w + h, h in {5, 10, 15,
+  30, 60}, capped at 15:59 (the last book of the day). No ask at entry: no trade. Missing or zero exit bid: $0. $1.40 a contract a round trip. 20 cells.
+- Reference: v2's own exit (the dataset's exit minute for the push's action), bought at w = 1.
+## Measures
+Per cell and period: trades, return on premium (sum of dollars / sum of premium), day-clustered bootstrap 95% (4,000 draws), dollars a contract, winners.
+## Choice and read (fixed now)
+- The cell with the highest return on premium on the BUILD period is chosen (one choice among 20, no other knob).
+- PASS: the chosen cell on the CHECK period (2022-2023, read once) has return on premium above 0 with a 95% bound above 0, and above 0 in both 2022 and 2023.
+  Then it becomes the entry / hold module for the blend and goes on to the exit module and the reserved-year read.
+- FAIL otherwise. Expectation written now: likely FAIL (step 2: -1.4% with v2's exits; a same-day ATM option needs about 5-6 cents of SPY move to break even
+  over 15-30 minutes); the grid shows where the loss is smallest, which the exit module uses.
+## Checks
+Independent code review before the run; table timing checked by its own review; unrounded figures decide.

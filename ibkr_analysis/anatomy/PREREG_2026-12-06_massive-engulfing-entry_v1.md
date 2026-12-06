@@ -27,3 +27,15 @@ Control: 20 random minutes per entry, same day and side, 09:36 to 15:44.
   spike (bar j volume >= 2 x the median of the 20 bars before) or not.
 - A screen on 2019-2020; a pass leads to a written plan for forward paper days and the reserved 2021; never 2022-2025.
 - Expected, written first: about 50-52%, not significant; fail about 3 in 4.
+
+## Amendment 1 (before any run; owner and Qwen audit)
+- Owner: "well no ... i think along the line of 2x and upper massive, shd give a good weight". The primary threshold becomes body >= 2 x the
+  previous body; 3 x and 4 x are shown.
+- Qwen fixes adopted: "not stretched" requires all three z values known and <= 1 (unknown is excluded and counted); every candidate is kept
+  and the 10-minute de-clustering is applied per variant at analysis time; the variant "no stretch filter" (all >= 2 x) is shown; unresolved
+  first touches are reported by reason; empty groups are guarded. The control is drawn for every candidate (20 random minutes, same day and
+  side) and compared, per day, for the de-clustered primary entries only.
+- Not adopted: Qwen's point that a 15m candle before 09:45 should be unknown. As in the earlier screens, Bollinger bands run across days on
+  completed candles, so before 09:45 the last completed 15m candle is the previous day's last.
+Re-check (Qwen): "stretched only" now excludes unknown-z candidates. Qwen's point (a) does not apply: prices are integer ticks (1/10,000 $),
+so the 1.0 floor on the previous body is one tick, and the previous candle is required to be red (or green), so its body is never zero.

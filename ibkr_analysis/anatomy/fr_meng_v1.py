@@ -30,10 +30,9 @@ def job(args):
     d, = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); o, h, l, c, v = day.o, day.h, day.l, day.c, day.v
     rng = np.random.default_rng(d); out, ctl = [], []
     for side in (1, -1):
-        free = -1
         for m in range(M_FIRST, M_LAST + 1):
             j = m - 571
-            if m < free or j < 21 or not all(np.isfinite(x) for x in (o[j], c[j], o[j - 1], c[j - 1])): continue
+            if j < 21 or not all(np.isfinite(x) for x in (o[j], c[j], o[j - 1], c[j - 1])): continue
             if not (side * (c[j] - o[j]) > 0 and side * (c[j - 1] - o[j - 1]) < 0): continue
             if not (max(o[j], c[j]) >= max(o[j - 1], c[j - 1]) and min(o[j], c[j]) <= min(o[j - 1], c[j - 1])): continue
             ratio = abs(c[j] - o[j]) / max(abs(c[j - 1] - o[j - 1]), 1.0)
@@ -42,19 +41,30 @@ def job(args):
             zz = [z1]
             for tf in (5, 15):
                 _, mid_, sd_ = band_at(tf, i, m); zz.append(side * (c[j] - mid_) / (2 * sd_) if np.isfinite(mid_) else np.nan)
-            stretched = bool(np.isfinite(zz).any() and np.nanmax(zz) > 1)
+            z_known = bool(np.isfinite(zz).all()); stretched = bool(not z_known or max(zz) > 1)            # amendment 1: unknown counts as not eligible
             c15, mid15, _ = band_at(15, i, m); t15 = day.trend(15, m)
             with_trend = bool(t15 == side or (np.isfinite(c15) and side * (c15 - mid15) > 0))
             vm = np.nanmedian(v[j - 20:j]); spike = bool(np.isfinite(vm) and vm > 0 and v[j] >= 2 * vm)
             lvl = day.level_score(m, side, l[j] if side > 0 else h[j], ext_before=m)[0]
             ft, tm, why = first_touch(day, sec, m, side, 1.0)
             je = j + 1; f = lambda k: side * (o[je + k] / o[je] - 1) * 1e4 if je + k < 390 and np.isfinite(o[je + k]) and np.isfinite(o[je]) else np.nan
-            out.append(dict(di=d, m=m, side=side, ratio=float(ratio), stretched=stretched, with_trend=with_trend, spike=spike, at_floor=bool(lvl >= 0.5),
+            cw = cn = 0
+            for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
+                r0 = first_touch(day, sec, int(mm), side, 1.0)[0]
+                if r0 != 0: cn += 1; cw += int(r0 > 0)
+            out.append(dict(di=d, m=m, side=side, ratio=float(ratio), z_known=z_known, ctl_w=cw, ctl_n=cn, stretched=stretched, with_trend=with_trend, spike=spike, at_floor=bool(lvl >= 0.5),
                             ft=ft, tm=tm, why=why, f5=f(5), f15=f(15)))
-            if ratio >= 3 and not stretched:
-                free = m + 10
-                for mm in rng.integers(M_FIRST, M_LAST + 1, 20): ctl.append(dict(di=d, side=side, ft=first_touch(day, sec, int(mm), side, 1.0)[0]))
     return out, ctl
+
+
+def declust(x):
+    """10 minutes per day and side, applied to each variant on its own (amendment 1)."""
+    keep, last = [], {}
+    for r_ in x.sort_values(["di", "side", "m"]).itertuples():
+        k = (r_.di, r_.side)
+        if k in last and r_.m - last[k] < 10: continue
+        last[k] = r_.m; keep.append(r_.Index)
+    return x.loc[keep]
 
 
 def share(x, col="ft"):
@@ -67,18 +77,21 @@ def share(x, col="ft"):
 
 
 if __name__ == "__main__":
-    res = run_pool(job, [(d,) for d in DAYS]); A = pd.DataFrame([x for r_ in res for x in r_[0]]); R = pd.DataFrame([x for r_ in res for x in r_[1]])
+    res = run_pool(job, [(d,) for d in DAYS]); A = pd.DataFrame([x for r_ in res for x in r_[0]])
     A.to_parquet(os.path.join(OUT, "meng_2019_2020.parquet"))
-    P = A[(A.ratio >= 3) & ~A.stretched]
-    out = {"candidates_2x": int(len(A)), "primary_entries": int(len(P)), "count_first_ok": bool(len(P) >= 200), "primary": share(P), "control": share(R),
+    if not len(A): raise SystemExit("no candidates")
+    V = lambda mask: declust(A[mask]); P = V((A.ratio >= 2) & ~A.stretched)
+    out = {"candidates_2x": int(len(A)), "primary_entries": int(len(P)), "count_first_ok": bool(len(P) >= 200), "primary": share(P), "excluded_unknown_z": int((~A.z_known).sum()), "unresolved": {str(a): int(b) for a, b in P["why"].value_counts().items()},
+           "control_share": float(P["ctl_w"].sum() / max(1, P["ctl_n"].sum())),
            "primary_f5_f15": {"f5": float(P["f5"].mean()), "f15": float(P["f15"].mean())}}
-    ea = P[P.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean(); ra = R[R.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean()
-    jj = ea.index.intersection(ra.index); dd = (ea[jj] - ra[jj]).to_numpy(); bi = np.random.default_rng(19).integers(0, len(dd), (4000, len(dd)))
-    out["paired_vs_control"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
-    out["shown"] = {"calls": share(P[P.side == 1]), "puts": share(P[P.side == -1]), "ratio2_not_stretched": share(A[(A.ratio >= 2) & ~A.stretched]),
-                    "ratio4_not_stretched": share(A[(A.ratio >= 4) & ~A.stretched]), "ratio3_stretched_only": share(A[(A.ratio >= 3) & A.stretched]),
+    ea = P[P.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean(); g_ = P.groupby("di")[["ctl_w", "ctl_n"]].sum(); ra = (g_["ctl_w"] / g_["ctl_n"].where(g_["ctl_n"] > 0))
+    jj = ea.index.intersection(ra.dropna().index); dd = (ea[jj] - ra[jj]).to_numpy()
+    if len(dd) < 2: out["paired_vs_control"] = {"days": int(len(dd)), "insufficient": True}
+    else: bi = np.random.default_rng(19).integers(0, len(dd), (4000, len(dd))); out["paired_vs_control"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+    out["shown"] = {"calls": share(P[P.side == 1]), "puts": share(P[P.side == -1]), "ratio3_not_stretched": share(V((A.ratio >= 3) & ~A.stretched)), "ratio4_not_stretched": share(V((A.ratio >= 4) & ~A.stretched)),
+                    "ratio2_no_stretch_filter": share(V(A.ratio >= 2)), "ratio2_stretched_only": share(V((A.ratio >= 2) & A.stretched & A.z_known)),   # audit 2 (Qwen b)
                     "at_floor": share(P[P.at_floor]), "not_at_floor": share(P[~P.at_floor]), "with_trend": share(P[P.with_trend]), "against_trend": share(P[~P.with_trend]),
                     "volume_spike": share(P[P.spike]), "no_spike": share(P[~P.spike]), "calls_with_trend": share(P[(P.side == 1) & P.with_trend])}
     s = out["primary"]; p = out["paired_vs_control"]
-    out["pass"] = bool(out["count_first_ok"] and not s.get("insufficient") and s["share"] > 0.5 and s["lb"] > 0.5 and s["y2019"] > 0.5 and s["y2020"] > 0.5 and p["lb"] > 0)
+    out["pass"] = bool(out["count_first_ok"] and not s.get("insufficient") and not p.get("insufficient") and s["share"] > 0.5 and s["lb"] > 0.5 and s["y2019"] > 0.5 and s["y2020"] > 0.5 and p["lb"] > 0)
     json.dump(out, open(os.path.join(OUT, "meng_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))

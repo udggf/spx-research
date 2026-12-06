@@ -1,0 +1,241 @@
+Audit this screen script against its preregistration. Look for look-ahead (decision at the close of 1m bar m, j = m - 571, END-labelled; entry at the open of bar j+1; 5m candle q ends at 575+5q, 15m at 585+15q; flat index i*n+q), wrong engulfing / side logic for calls (+1) and puts (-1), the stretch condition, de-clustering, the control, and statistics errors. load_sec and first_touch are exec'd from an already audited file (shown below). Brief, real problems only, line + fix. End with RUN or FIX FIRST.
+=== PREREG ===
+# PREREG 6 Dec 2026: the owner's massive engulfing as a direct entry, no entry when stretched (screen, 2019-2020)
+
+Written before any number below is computed. Owner, 6 Dec: "massive bullish engulfing direct enter i said"; "almost 4 times the previous
+one"; "i dont open entries when it already high"; "i tried to only open entries when reversal is predicted or trend same, no oversold
+overbought"; "i am not as good at put". The 21 Nov test of ordinary engulfings (any size) found no edge on 1m; the massive form alone was
+never tested.
+
+## Entry (1-minute bars, 2019-01-01 to 2020-12-31, decisions 09:36 to 15:44 New York)
+- Massive bullish engulfing at bar j: bar j green, bar j-1 red, bar j's body covers bar j-1's body, and bar j's body >= 3 x bar j-1's body
+  (primary; 2 x and 4 x shown). Bearish mirror for puts.
+- Not stretched (primary condition, the owner's "no oversold overbought"): at bar j's close, side x z <= 1 on the 1m, 5m and 15m Bollinger
+  bands (20, 2; z = (close - mid) / (2 sd); 5m and 15m from completed candles).
+- Entry at the open of bar j+1. One entry per day and side per 10 minutes.
+- No score, no follow-through, no level requirement in the primary.
+
+## Outcome (exit-free)
+First-touch at +- 1 U (U = the engine's causal average 5-minute range), the rule and 1-second tie resolution of
+`PREREG_2026-12-06_first-touch-direction_v1.md`. Also shown: SPY move 5 and 15 minutes after entry (bp).
+Control: 20 random minutes per entry, same day and side, 09:36 to 15:44.
+
+## Reading (decided now)
+- Primary (calls and puts pooled): first-touch share above 50% with a day-clustered 2.5% bound above 50%, above 50% in 2019 and in 2020,
+  and above the random control on the paired per-day difference (bound above 0). Count first: fewer than 200 entries means the screen
+  cannot see 5 points; say so.
+- Shown: calls and puts apart (he trades mainly calls); 2 x / 4 x; with the stretch condition removed; at a floor (engine level score >= 0.5)
+  or not; with the 15m trend (engine label equal to the side, or 15m close on the side's side of its mid band) or against; with a volume
+  spike (bar j volume >= 2 x the median of the 20 bars before) or not.
+- A screen on 2019-2020; a pass leads to a written plan for forward paper days and the reserved 2021; never 2022-2025.
+- Expected, written first: about 50-52%, not significant; fail about 3 in 4.
+=== SCRIPT ===
+"""Massive engulfing as a direct entry, not stretched (PREREG_2026-12-06_massive-engulfing-entry_v1.md). 2019-2020. Engine unchanged."""
+import os, sys, json, hashlib
+sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+WORLD = World(O0, H0, L0, C0, V0)
+_src = open("fr_ft_v1.py").read(); exec(_src[_src.index("def load_sec"):_src.index("def job")])         # load_sec, first_touch: the audited first-touch code
+M_FIRST, M_LAST = 577, 945
+DAYS = [d for d in ALLD if 20190101 <= d <= 20201231]; assert DAYS and max(DAYS) <= 20201231
+
+
+def roll_band(X):
+    flat = X.reshape(-1); ok = np.isfinite(flat); mid = np.full(flat.shape, np.nan); sd = np.full(flat.shape, np.nan)
+    s_ = pd.Series(flat[ok]); mid[ok] = s_.rolling(20, min_periods=20).mean().to_numpy(); sd[ok] = s_.rolling(20, min_periods=20).std(ddof=0).to_numpy()
+    return mid, sd
+
+
+M1, S1 = [a.reshape(C0.shape) for a in roll_band(C0)]
+BANDS = {5: (WORLD.c5, *roll_band(WORLD.c5)), 15: (WORLD.c15, *roll_band(WORLD.c15))}
+
+
+def band_at(tf, i, m):
+    X, mid, sd = BANDS[tf]; n = X.shape[1]; q = (m - 575) // 5 if tf == 5 else (m - 585) // 15; k = i * n + q; ks = k
+    while ks >= 0 and not np.isfinite(mid[ks]) and k - ks < n: ks -= 1
+    if ks < 0 or not np.isfinite(mid[ks]) or not sd[ks] > 0: return np.nan, np.nan, np.nan
+    return X.reshape(-1)[ks], mid[ks], sd[ks]
+
+
+def job(args):
+    d, = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); o, h, l, c, v = day.o, day.h, day.l, day.c, day.v
+    rng = np.random.default_rng(d); out, ctl = [], []
+    for side in (1, -1):
+        free = -1
+        for m in range(M_FIRST, M_LAST + 1):
+            j = m - 571
+            if m < free or j < 21 or not all(np.isfinite(x) for x in (o[j], c[j], o[j - 1], c[j - 1])): continue
+            if not (side * (c[j] - o[j]) > 0 and side * (c[j - 1] - o[j - 1]) < 0): continue
+            if not (max(o[j], c[j]) >= max(o[j - 1], c[j - 1]) and min(o[j], c[j]) <= min(o[j - 1], c[j - 1])): continue
+            ratio = abs(c[j] - o[j]) / max(abs(c[j - 1] - o[j - 1]), 1.0)
+            if ratio < 2: continue                                                                     # 2 x is the smallest shown variant
+            z1 = side * (c[j] - M1[i, j]) / (2 * S1[i, j]) if np.isfinite(M1[i, j]) and S1[i, j] > 0 else np.nan
+            zz = [z1]
+            for tf in (5, 15):
+                _, mid_, sd_ = band_at(tf, i, m); zz.append(side * (c[j] - mid_) / (2 * sd_) if np.isfinite(mid_) else np.nan)
+            stretched = bool(np.isfinite(zz).any() and np.nanmax(zz) > 1)
+            c15, mid15, _ = band_at(15, i, m); t15 = day.trend(15, m)
+            with_trend = bool(t15 == side or (np.isfinite(c15) and side * (c15 - mid15) > 0))
+            vm = np.nanmedian(v[j - 20:j]); spike = bool(np.isfinite(vm) and vm > 0 and v[j] >= 2 * vm)
+            lvl = day.level_score(m, side, l[j] if side > 0 else h[j], ext_before=m)[0]
+            ft, tm, why = first_touch(day, sec, m, side, 1.0)
+            je = j + 1; f = lambda k: side * (o[je + k] / o[je] - 1) * 1e4 if je + k < 390 and np.isfinite(o[je + k]) and np.isfinite(o[je]) else np.nan
+            out.append(dict(di=d, m=m, side=side, ratio=float(ratio), stretched=stretched, with_trend=with_trend, spike=spike, at_floor=bool(lvl >= 0.5),
+                            ft=ft, tm=tm, why=why, f5=f(5), f15=f(15)))
+            if ratio >= 3 and not stretched:
+                free = m + 10
+                for mm in rng.integers(M_FIRST, M_LAST + 1, 20): ctl.append(dict(di=d, side=side, ft=first_touch(day, sec, int(mm), side, 1.0)[0]))
+    return out, ctl
+
+
+def share(x, col="ft"):
+    x = x[x[col] != 0]
+    if len(x) < 20: return {"n": int(len(x)), "insufficient": True}
+    w = (x[col] > 0).astype(float); g = x.assign(w=w).groupby("di")["w"]; sm, cn = g.sum().to_numpy(), g.count().to_numpy()
+    bt = sm[(bi := np.random.default_rng(18).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
+    yr = lambda q: float((x[q][col] > 0).mean()) if q.any() else float("nan")
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "share": float(w.mean()), "lb": float(np.percentile(bt, 2.5)), "y2019": yr(x["di"] < 20200101), "y2020": yr(x["di"] >= 20200101)}
+
+
+if __name__ == "__main__":
+    res = run_pool(job, [(d,) for d in DAYS]); A = pd.DataFrame([x for r_ in res for x in r_[0]]); R = pd.DataFrame([x for r_ in res for x in r_[1]])
+    A.to_parquet(os.path.join(OUT, "meng_2019_2020.parquet"))
+    P = A[(A.ratio >= 3) & ~A.stretched]
+    out = {"candidates_2x": int(len(A)), "primary_entries": int(len(P)), "count_first_ok": bool(len(P) >= 200), "primary": share(P), "control": share(R),
+           "primary_f5_f15": {"f5": float(P["f5"].mean()), "f15": float(P["f15"].mean())}}
+    ea = P[P.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean(); ra = R[R.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean()
+    jj = ea.index.intersection(ra.index); dd = (ea[jj] - ra[jj]).to_numpy(); bi = np.random.default_rng(19).integers(0, len(dd), (4000, len(dd)))
+    out["paired_vs_control"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+    out["shown"] = {"calls": share(P[P.side == 1]), "puts": share(P[P.side == -1]), "ratio2_not_stretched": share(A[(A.ratio >= 2) & ~A.stretched]),
+                    "ratio4_not_stretched": share(A[(A.ratio >= 4) & ~A.stretched]), "ratio3_stretched_only": share(A[(A.ratio >= 3) & A.stretched]),
+                    "at_floor": share(P[P.at_floor]), "not_at_floor": share(P[~P.at_floor]), "with_trend": share(P[P.with_trend]), "against_trend": share(P[~P.with_trend]),
+                    "volume_spike": share(P[P.spike]), "no_spike": share(P[~P.spike]), "calls_with_trend": share(P[(P.side == 1) & P.with_trend])}
+    s = out["primary"]; p = out["paired_vs_control"]
+    out["pass"] = bool(out["count_first_ok"] and not s.get("insufficient") and s["share"] > 0.5 and s["lb"] > 0.5 and s["y2019"] > 0.5 and s["y2020"] > 0.5 and p["lb"] > 0)
+    json.dump(out, open(os.path.join(OUT, "meng_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))
+=== fr_ft_v1.py (source of load_sec, first_touch) ===
+"""First-touch direction of full-read arm A entries, 2019-2020 (PREREG_2026-12-06_first-touch-direction_v1.md, part 1). Engine unchanged."""
+import os, sys, json, hashlib
+sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+WORLD = World(O0, H0, L0, C0, V0)
+SEC = os.path.expanduser("~/mm/spy1s/out"); KS = (1.0, 0.5, 2.0); M_FIRST, M_LAST = 577, 945
+T = pd.read_parquet(os.path.join(OUT, "exit_trades_2019_2020.parquet")); assert T["di"].min() >= 20190101 and T["di"].max() <= 20201231 and len(T) == 1200
+
+
+def load_sec(d, i):
+    p = os.path.join(SEC, f"{d}.parquet")
+    if not os.path.exists(p): return None
+    x = pd.read_parquet(p); assert str(x["ts"].dt.tz) == "America/New_York"
+    sod = (x["ts"].dt.hour * 3600 + x["ts"].dt.minute * 60 + x["ts"].dt.second).to_numpy(); c = np.round(x["c"].to_numpy(float) * 1e4)
+    j = sod // 60 + 1 - 571; ok = (j >= 0) & (j < 390); sod, c, j = sod[ok], c[ok], j[ok]
+    keep = np.isfinite(c) & np.isfinite(L0[i, j]) & (c >= L0[i, j] - 200) & (c <= H0[i, j] + 200)
+    if keep.any(): assert abs(np.nanmedian(c[keep]) / np.nanmedian(C0[i]) - 1) < 0.01            # audit (Qwen 1): same price units as the engine
+    return sod[keep], c[keep]
+
+
+def first_touch(day, sec, m, side, k):
+    """+1 favourable line first, -1 adverse first, 0 neither / unresolved; and minutes to the touch."""
+    o, h, l = day.o, day.h, day.l; je = m - 571 + 1; u = day.U(m)
+    if je >= 390 or not np.isfinite(o[je]) or not np.isfinite(u) or u <= 0: return 0, np.nan, "none"
+    e = o[je]; up, dn = e + k * u, e - k * u
+    hh, ll = np.nan_to_num(h[je:], nan=-np.inf), np.nan_to_num(l[je:], nan=np.inf)
+    a_up = np.flatnonzero(hh >= up); a_dn = np.flatnonzero(ll <= dn)
+    iu = a_up[0] if len(a_up) else 10 ** 6; idn = a_dn[0] if len(a_dn) else 10 ** 6
+    if iu == idn == 10 ** 6: return 0, np.nan, "none"
+    if iu != idn: first_up = iu < idn; t = min(iu, idn)
+    else:                                                                                     # both lines inside one minute: resolve with seconds
+        t = iu
+        if sec is None: return 0, np.nan, "tie_no_seconds"
+        sod, c = sec; bar_m = je + t + 571; a, b = np.searchsorted(sod, (bar_m - 1) * 60), np.searchsorted(sod, bar_m * 60)
+        cc = c[a:b]; hit = np.flatnonzero((cc >= up) | (cc <= dn))
+        if not len(hit): return 0, np.nan, "tie_no_second_beyond"
+        first_up = cc[hit[0]] >= up
+    return (1 if (first_up == (side > 0)) else -1), float(t + 1), ("tie_resolved" if iu == idn else "clean")
+
+
+def job(args):
+    d, rows = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); rng = np.random.default_rng(d); out, ctl = [], []
+    for r_ in rows:
+        m, side = int(r_["m"]), int(r_["side"]); rec = dict(di=d, m=m, side=side)
+        for k in KS: rec[f"ft{k}"], rec[f"tm{k}"], rec[f"why{k}"] = first_touch(day, sec, m, side, k)
+        out.append(rec)
+        for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
+            cr = dict(di=d, side=side)
+            for k in KS: cr[f"ft{k}"] = first_touch(day, sec, int(mm), side, k)[0]
+            ctl.append(cr)
+    return out, ctl
+
+
+def share(x, col):
+    x = x[x[col] != 0]
+    if len(x) < 20: return {"n": int(len(x)), "insufficient": True}
+    w = (x[col] > 0).astype(float); g = x.assign(w=w).groupby("di")["w"]; sm, cn = g.sum().to_numpy(), g.count().to_numpy()
+    bt = sm[(bi := np.random.default_rng(14).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
+    yr = lambda q: float((x[q][col] > 0).mean()) if q.any() else float("nan")
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "share": float(w.mean()), "lb": float(np.percentile(bt, 2.5)),
+            "y2019": yr(x["di"] < 20200101), "y2020": yr(x["di"] >= 20200101)}
+
+
+if __name__ == "__main__":
+    res = run_pool(job, [(int(d), g.to_dict("records")) for d, g in T.groupby("di")])
+    E = pd.DataFrame([x for r_ in res for x in r_[0]]); R = pd.DataFrame([x for r_ in res for x in r_[1]])
+    E.to_parquet(os.path.join(OUT, "ft_trades_2019_2020.parquet"))
+    out = {"trades": int(len(E))}
+    for k in KS:
+        c = f"ft{k}"; out[f"k{k}"] = {"entries": share(E, c), "control": share(R, c), "unresolved_share": float((E[c] == 0).mean()), "why_counts": {str(a): int(b) for a, b in E[f"why{k}"].value_counts().items()},
+                                      "mean_minutes_to_touch": float(E.loc[E[c] != 0, f"tm{k}"].mean()),
+                                      "by_side": {str(s): share(g, c) for s, g in E.groupby("side")}}
+    c = "ft1.0"; ea = E[E[c] != 0].assign(w=lambda z: (z[c] > 0).astype(float)).groupby("di")["w"].mean()
+    ra = R[R[c] != 0].assign(w=lambda z: (z[c] > 0).astype(float)).groupby("di")["w"].mean(); jj = ea.index.intersection(ra.index); dd = (ea[jj] - ra[jj]).to_numpy()
+    bi = np.random.default_rng(15).integers(0, len(dd), (4000, len(dd))); out["paired_entries_minus_control_k1"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+    V = pd.read_parquet(os.path.join(OUT, "veto_trades_2019_2020.parquet"))[["di", "m", "side", "veto"]]; assert not V.duplicated(["di", "m", "side"]).any()
+    EV = E.merge(V, on=["di", "m", "side"], how="left"); assert len(EV) == len(E) and EV["veto"].notna().all()                    # audit (Qwen 2)
+    out["k1_kept_by_owner_checks"] = share(EV[EV["veto"] == False], c); out["k1_vetoed_by_owner_checks"] = share(EV[EV["veto"] == True], c)   # noqa: E712
+    s = out["k1.0"]["entries"]; p = out["paired_entries_minus_control_k1"]
+    if s.get("insufficient"): raise SystemExit("too few resolved entries to score")                                                  # audit (Qwen 3)
+    out["pass"] = bool(s.get("share", 0) > 0.5 and s.get("lb", 0) > 0.5 and s.get("y2019", 0) > 0.5 and s.get("y2020", 0) > 0.5 and p["lb"] > 0)
+    json.dump(out, open(os.path.join(OUT, "ft_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))
+=== ENGINE Day.trend, level_score, zones_at ===
+    def trend(self, tf, m):
+        u = self.U(m); s = [x for x in self.swings[tf] if x[0] <= m]
+        lows = [x[2] for x in s if x[1] == "L"][-2:]; highs = [x[2] for x in s if x[1] == "H"][-2:]
+        if len(lows) < 2 or len(highs) < 2 or not np.isfinite(u): return 0
+        L1, L2 = lows; H1, H2 = highs; t = 0.5 * u
+        up = (L2 >= L1 - t and H2 > H1 + t) or (L2 > L1 + t); dn = (H2 <= H1 + t and L2 < L1 - t) or (H2 < H1 - t)
+        return 0 if up == dn else (1 if up else -1)
+
+    def zones_at(self, m, side, kinds=("zone5", "zone1", "swing", "dayext"), ext_before=None):
+        """Zones on `side`'s supporting side at clock m (floor-type for side +1): list of dict(kind, lo, hi, tol, fac, n).
+        ext_before: the day extreme uses only bars ending before this minute (audit 2, Fable 3: a candle cannot be its own level)."""
+        z = []; u = self.U(m)
+        for kind, tf in (("zone5", 5), ("zone1", 1)):
+            if kind not in kinds: continue
+            for f in self.lv[tf]:
+                if f["side"] != side: continue
+                st = [s for s in f["states"] if s[0] <= m]
+                if not st or (f["broken_at"] is not None and f["broken_at"] <= m): continue
+                if tf == 1 and m - st[-1][0] > 120: continue
+                t_, lo, hi, n = st[-1]; z.append(dict(kind=kind, lo=lo, hi=hi, tol=f["tol"], fac=min(1.0, 0.5 + 0.25 * (n - 1)), n=n))
+        if np.isfinite(u):
+            if "swing" in kinds:
+                s5 = [x for x in self.swings[5] if x[0] <= m and x[1] == ("L" if side > 0 else "H")]
+                if s5: z.append(dict(kind="swing", lo=s5[-1][2], hi=s5[-1][2], tol=0.5 * u, fac=1.0, n=0))
+            if "dayext" in kinds and m >= 571:
+                j = (m - 571) if ext_before is None else (ext_before - 571 - 1); seg = self.l[:j + 1] if side > 0 else self.h[:j + 1]
+                if np.isfinite(seg).any():
+                    ext = np.nanmin(seg) if side > 0 else np.nanmax(seg); z.append(dict(kind="dayext", lo=ext, hi=ext, tol=0.5 * u, fac=1.0, n=0))
+        return z
+
+    def level_score(self, t, side, price, ext_before=None):
+        """Best supporting-zone score at clock t for a story whose extreme is `price`; returns (score, stop, tests)."""
+        best, stop, nt = 0.0, None, 0
+        for zz in self.zones_at(t, side, ext_before=ext_before):
+            lo, hi, tol = zz["lo"], zz["hi"], zz["tol"]
+            dist = 0.0 if lo <= price <= hi else (lo - price if price < lo else price - hi)
+            sc = clip01(1 - dist / tol) * zz["fac"] if tol > 0 else 0.0
+            if sc > best: best, stop, nt = sc, ((lo - tol) if side > 0 else (hi + tol)), zz["n"]
+        return best, stop, nt
+

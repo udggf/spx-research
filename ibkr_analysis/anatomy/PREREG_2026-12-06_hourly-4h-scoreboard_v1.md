@@ -45,3 +45,13 @@ scoreboard" (go for this fitted search). Written and committed before any rate o
 
 ## Review
 - In-session reviewer agent reads this file and `hss_train2_v1.py` before the run; fixes go in as amendments before any rate is read.
+
+## Amendment 1 (6 Dec 2026, in-session review, before any rate was computed; dry runs print data spans only)
+- Must-fix (luck check): the outcome of a decision no longer waits for the 200-day daily warm-up (only ATR20 is needed), so shifting outcomes by whole days does not
+  move a block of missing outcomes onto valid days; base rates are computed on decisions with valid features and an outcome, as before.
+- Must-fix (early closes): the NYSE 13:00 closes 2016-2025 are dropped by name (moomoo keeps after-hours prints, so those days passed the 16:00 check); asserted.
+- SPY's two sources never mix within a day (moomoo SPY from 20 Nov 2018 only). Bad-print wicks are clamped with `spy_clean_wicks_v1.clean` on every fund (rule built
+  on SPY; clamped bars: SPY 33, QQQ 9, DIA 5, IWM 7, XLE 14, XLF 6, XLK 3, SMH 14). A decision has no outcome when the next array day is not the next exchange session
+  (moomoo SPY daily calendar): 10 such days in discovery, 7 per fund in confirmation.
+- The confirmation lower bound is the 2.5th percentile of 2,000 date-bootstrap draws (as the daily scoreboard). Dry run after the fixes: discovery 1,243 days, 8,484
+  decisions with an outcome; confirmation 963 days per fund.

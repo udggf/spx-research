@@ -18,16 +18,25 @@ PAIRS = [("T1", "T2"), ("T3", "T4"), ("S1", "S2"), ("S3", "S4"), ("S5", "S6"), (
 CONTRA = [(p + a, p + b) for p in "HF" for a, b in PAIRS] + [("D1", "D2"), ("D3", "D4")] + list(itertools.combinations(["K1", "K2", "K3", "K4"], 2))
 
 
+EARLY = {20161125, 20170703, 20171124, 20180703, 20181123, 20181224, 20190703, 20191129, 20191224, 20201127, 20211126, 20221125, 20230703, 20231124,
+         20240703, 20241129, 20241224, 20250703}                                                       # review 2: NYSE 13:00 closes (moomoo keeps after-hours prints)
+import spy_clean_wicks_v1 as WK                                                                         # review 4: bad-print wick clamp (rule built on SPY; applied to every fund)
+WICKS = {}
+
+
 def load_min(f):
-    """Regular-session 1-minute bars as (days, O, H, L, C) with shape (n, 390); days missing the 09:31 or 16:00 bar are dropped (early closes, holes)."""
+    """Regular-session 1-minute bars as (days, O, H, L, C) with shape (n, 390); early closes and days missing the 09:31 or 16:00 bar are dropped."""
     fs = sorted(glob.glob(os.path.join(H, "mm", "in", "moomoo", "1m", f, "*.parquet")))
     m = pd.concat([pd.read_parquet(x, columns=["time_key", "open", "high", "low", "close"]) for x in fs], ignore_index=True)
     if f == "SPY":
+        tm = pd.to_datetime(m["time_key"]); m = m[(tm.dt.year * 10000 + tm.dt.month * 100 + tm.dt.day) >= 20181120]   # review 3: one source per day
         old = pd.concat([pd.read_parquet(x) for x in sorted(glob.glob(os.path.join(HERE, "v33_old", "old", "SPY", "*.parquet")))], ignore_index=True)
         t0 = pd.to_datetime(old["time_key"]); old = old[(t0.dt.year * 10000 + t0.dt.month * 100 + t0.dt.day) < 20181120]
         m = pd.concat([old[["time_key", "open", "high", "low", "close"]], m], ignore_index=True)
     t = pd.to_datetime(m["time_key"]); m["di"] = (t.dt.year * 10000 + t.dt.month * 100 + t.dt.day).astype(np.int64); m["mm"] = (t.dt.hour * 60 + t.dt.minute).astype(int)
-    m = m[(m["mm"] >= 571) & (m["mm"] <= 960) & HO.keep(m["di"].to_numpy())].drop_duplicates(["di", "mm"], keep="last")
+    m = m[(m["mm"] >= 571) & (m["mm"] <= 960) & HO.keep(m["di"].to_numpy()) & ~m["di"].isin(EARLY)].drop_duplicates(["di", "mm"], keep="last")
+    X = WK.clean(m.rename(columns={"di": "date", "mm": "m", "open": "o", "high": "h", "low": "l", "close": "c"})[["date", "m", "o", "h", "l", "c"]])
+    WICKS[f] = X.attrs["n_clamped"]; m = X.rename(columns={"date": "di", "m": "mm", "o": "open", "h": "high", "l": "low", "c": "close"})
     piv = {k: m.pivot(index="di", columns="mm", values=k).reindex(columns=range(571, 961)) for k in ("open", "high", "low", "close")}
     ok = piv["close"][571].notna() & piv["close"][960].notna(); days = piv["close"].index[ok].to_numpy()
     C = piv["close"].loc[ok].ffill(axis=1).to_numpy(float)                                                   # a minute with no trade carries the last close
@@ -71,6 +80,7 @@ def bars(O, Hh, L, C, B):
 def segment(days, O, Hh, L, C):
     """Decisions of one contiguous segment: features (n, 7, 48), feature mask, outcomes up / dn and outcome mask (n, 7)."""
     n = len(days); Mh, wh = feats(*bars(O, Hh, L, C, HB)); Mf, wf = feats(*bars(O, Hh, L, C, FB))
+    nxt_ok = np.array([d + 1 < n and NEXT_SES.get(int(days[d])) == int(days[d + 1]) for d in range(n)])          # review 5
     dO, dH, dL, dC = O[:, 0], Hh.max(1), L.min(1), C[:, -1]; dCp = np.r_[np.nan, dC[:-1]]
     tr = np.nanmax(np.c_[dH - dL, np.abs(dH - dCp), np.abs(dL - dCp)], 1); atr = pd.Series(tr).rolling(20).mean().to_numpy()
     sma200 = pd.Series(dC).rolling(200).mean().to_numpy(); dd = np.diff(dC, prepend=np.nan)
@@ -86,14 +96,19 @@ def segment(days, O, Hh, L, C):
             M[d, k, :20] = Mh[ih]; M[d, k, 20:40] = Mf[jf]; M[d, k, 40:44] = dl; M[d, k, 44 + (0 if k <= 1 else 1 if k <= 3 else 2 if k <= 5 else 3)] = True
             fe[d, k] = bool(dok and wh[ih] and wf[jf])
             e = HB[k][1] - 1; g0 = d * 390 + e + 1
-            if g0 + HZ > n * 390 or not dok: continue
+            if g0 + HZ > n * 390 or not np.isfinite(atr[q]) or not nxt_ok[d]: continue       # review 1: outcome needs only ATR; review 5: next array day = next session
             P0 = C[d, e]; X = X_ATR * atr[q]; ub, lb = P0 + X, P0 - X; hu = Hf[g0:g0 + HZ] >= ub; hd = Lf[g0:g0 + HZ] <= lb
             fu = int(np.argmax(hu)) if hu.any() else 10 ** 6; fd = int(np.argmax(hd)) if hd.any() else 10 ** 6
             ok[d, k] = True
             if fu == fd and fu < 10 ** 6: amb += 1; continue
             up[d, k] = fu < fd; dn[d, k] = fd < fu
     M &= fe[:, :, None]
-    return dict(days=days, M=M, up=up, dn=dn, ok=ok, amb=amb)
+    return dict(days=days, M=M, up=up, dn=dn, ok=ok, fe=fe, amb=amb, next_missing=int((~nxt_ok[:-1]).sum()))
+
+
+SD = pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", "SPY_none.parquet"), columns=["time_key"]); _t = pd.to_datetime(SD["time_key"])
+SES = sorted(set((_t.dt.year * 10000 + _t.dt.month * 100 + _t.dt.day).astype(int)))                     # exchange sessions (half days included)
+NEXT_SES = {a: b for a, b in zip(SES[:-1], SES[1:])}
 
 
 def build(f, lo, hi):
@@ -130,7 +145,7 @@ def disc_stats(segs, cs, CH=1500):
         for dirn, key in (("UP", "up"), ("DOWN", "dn")):
             F_ = [first_cases(s, ch, s[key]) for s in segs]; f = np.concatenate([a for a, _ in F_]); y = np.concatenate([b for _, b in F_])
             out[dirn].append(np.stack([f.sum(0), y.sum(0), f[h1].sum(0), y[h1].sum(0), f[~h1].sum(0), y[~h1].sum(0)], 1))
-    base = {d: float(np.concatenate([s[k][s["ok"]] for s in segs]).mean()) for d, k in (("UP", "up"), ("DOWN", "dn"))}
+    base = {d: float(np.concatenate([s[k][s["ok"] & s["fe"]] for s in segs]).mean()) for d, k in (("UP", "up"), ("DOWN", "dn"))}   # review 1
     return {d: np.concatenate(v, 0) for d, v in out.items()}, base
 
 
@@ -143,7 +158,7 @@ def passes(st):
 def confirm(conf, cs, sel, keep_detail, disc_info):
     surv, detail = [], []
     if not sel: return surv, detail
-    base = {f: {"UP": float(np.concatenate([s["up"][s["ok"]] for s in v]).mean()), "DOWN": float(np.concatenate([s["dn"][s["ok"]] for s in v]).mean())} for f, v in conf.items()}
+    base = {f: {"UP": float(np.concatenate([s["up"][s["ok"] & s["fe"]] for s in v]).mean()), "DOWN": float(np.concatenate([s["dn"][s["ok"] & s["fe"]] for s in v]).mean())} for f, v in conf.items()}   # review 1
     for dirn, j in sel:
         rows = []
         for f, v in conf.items():
@@ -190,10 +205,11 @@ def shifted(disc, conf, rng):
 
 if __name__ == "__main__":
     cs = combos(); disc = build("SPY", D_LO, D_HI); conf = {f: build(f, C_LO, C_HI) for f in FUNDS}
+    assert not any(int(x) in EARLY for v in list(conf.values()) + [disc] for s in v for x in s["days"]), "an early-close day survived"   # review 2
     for v in list(conf.values()) + [disc]:
         for s in v: assert HO.keep(s["days"]).all()
     P("[hss] combos", len(cs), "| discovery segments", [(int(s["days"][0]), int(s["days"][-1]), len(s["days"]), int(s["ok"].sum()), s["amb"]) for s in disc],
-      "| confirmation", {f: [(int(s["days"][0]), int(s["days"][-1]), len(s["days"]), int(s["ok"].sum())) for s in v] for f, v in conf.items()})
+      "| confirmation", {f: [(int(s["days"][0]), int(s["days"][-1]), len(s["days"]), int((s["ok"] & s["fe"]).sum()), s["next_missing"]) for s in v] for f, v in conf.items()}, "| wicks clamped", WICKS, "| disc next-session gaps", [s["next_missing"] for s in disc])
     assert len(disc) == 1 and all(len(v) == 1 for v in conf.values()), "segments: expected one discovery and one confirmation segment per fund"
     _ = shifted(disc, conf, np.random.default_rng(0))                                                     # smoke test of the luck-check code before any rate
     if os.environ.get("HSS_DRY") == "1": raise SystemExit("dry run: data and features only, no rates computed")

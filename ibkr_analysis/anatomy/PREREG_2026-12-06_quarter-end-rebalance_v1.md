@@ -14,3 +14,7 @@ previous quarter)
 - PASS (freeze + forward paper): (a) mean >= +10 bp, >= 60% positive, above the control, at least 8 events. With fewer than 8: NOT JUDGEABLE. Options form (SPX
   next-day call 16:01 -> 15:55 next day, 2022-25) shown as information only (too few events).
 - Expected, written first: about 10-15 qualifying quarter-ends for (a); a small positive mean with large swings; PASS about one in five.
+
+## Amendment 1 (review, before any number)
+- The window 2010-01-01 - 2025-11-19 is applied to the data; close -> next close returns across the reserved gap (or past the last row) are removed from every line,
+  the control included. The options information line is not computed tonight (too few events in 2022-25).

@@ -8,9 +8,10 @@ H = os.path.expanduser("~")
 def load(f):
     m = pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", f"{f}_qfq.parquet")); m["d"] = pd.to_datetime(m["time_key"]).dt.strftime("%Y%m%d").astype(np.int64)
     m = m[HO.keep(m["d"].to_numpy())].drop_duplicates("d"); return m.set_index("d")["close"].astype(float)
-S, T = load("SPY"), load("TLT"); idx = S.index.intersection(T.index).sort_values(); S, T = S[idx], T[idx]; d = idx.to_numpy()
+S, T = load("SPY"), load("TLT"); idx = S.index.intersection(T.index).sort_values(); idx = idx[(idx >= 20100101) & (idx <= 20251119)]; S, T = S[idx], T[idx]; d = idx.to_numpy()   # review 2
 r1 = (S.shift(-1) / S - 1) * 1e4                                                                        # close -> next close (bp)
 gap = np.r_[False, np.diff(pd.to_datetime(pd.Series(d).astype(str)).to_numpy()).astype("timedelta64[D]").astype(int) > 10]
+r1[np.r_[gap[1:], True]] = np.nan                                                                     # review 1: no return across a gap or past the end
 q = pd.Series(d // 100, index=idx).map(lambda ym: ym // 100 * 10 + (ym % 100 - 1) // 3)               # yyyy*10 + quarter index
 m_ = pd.Series(d // 100, index=idx)
 def table(period):

@@ -86,3 +86,6 @@ Written and committed before any number of this search is computed.
   below the lower band, gap-down open, VIX jump); later rates 55-62% against 50%. DOWN: 1 of 33 repeated; one shifted DOWN run gave 55 of 110, so the luck check is
   noisy and the UP count is suggestive, not proof. 2022-23 alone (`rss_show_v1.py`): the 67% combination T3+S3+C3 2 of 5 on SPY, 38% on the funds (dead); S5+C7 7 of 9
   on SPY, 62% on the funds.
+- Information only (owner: "any other pattern above 55% consistency", `rss_consistency_v1.py`): per year 2018-2025 on the eight funds, setup 1 (S5+C7) was >= 55% in
+  6 of 7 years, the most consistent of the 19 repeating UP combinations; the others 3-5 of 6-7. On SPY days that Trading Model V1 (F1 + setup 1) does NOT already
+  trade, the other 18 combinations went up first 42-58% (mostly about 50%): the consistent part of the dip family is already in Model V1. Nothing new to add.

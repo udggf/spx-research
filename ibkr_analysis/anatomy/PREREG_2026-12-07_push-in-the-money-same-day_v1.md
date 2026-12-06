@@ -1,0 +1,31 @@
+# PREREG 7 Dec 2026: the once-a-day engine, test 1. The 5-minute push bought as a same-day SPY option about $2 IN THE MONEY, at real bid / ask.
+
+Owner, 7 Dec 2026: "we still need to find a day / hourly if not minute model ... once a day is enough to give another 2x if possible"; "Go". Written before any
+number. Target arithmetic: about 250 trades a year at 10% of the account a trade needs about +2.8% of premium a trade after costs for x2 (at 20%: +1.4%).
+
+## Why this test
+- The only frequent signal with a positive SPY result in every year tested is the plain push (go with a 5-minute move on above-normal volume; v2's selection and
+  exits): before cost +6 c a trade 2016-18, +19 c 2019-20, +12 c 2022-25. As a same-day AT-THE-MONEY option it lost: -2.37% (2016-18), -1.41% (2019-20).
+- An in-the-money option moves nearly one-for-one with SPY and holds less time value. One strike in the money was looked at in the 1 Dec cost map (no better on
+  break-even move for random entries); two strikes on the push trades themselves has not been measured.
+- This re-opens "continuation on volume as a same-day options book" (closed 6 Dec for the at-the-money form) for one contract form only. Stated.
+## Trades (nothing re-selected; the saved lists of the earlier tests)
+- 2016-2018: `v33_out/v33c5_trades.csv` (797 push trades). 2019-2020: `v33_out/v33p2_trades.csv` (525). 2022-2023: `v33_out/v33s0_baseline_trades.csv` up to
+  29 Dec 2023 (entry / exit minutes from `ag_n1_dataset.npz`, as the other lists). 2021 is never read (`holdout_2021.refuse`).
+- Quotes: `~/mm/in/opra_0dte` (cbbo-1m, timed by `ts_recv`), same-day expiry days only. Those files hold strikes from floor(day low) - 2 to ceil(day high) + 2.
+  So a strike $2 in the money exists at every minute of every day (no look-ahead in availability); $3 in the money exists only when SPY is at least $1 inside
+  the day's final range (availability depends on the rest of the day): $3 is INFORMATION with that bias stated, never the verdict.
+## Pricing (the audited rules of `v33p2_train2_v1.py`, only the strike target changes)
+- Strike: the listed strike nearest (SPY at entry - x) for a call, (SPY at entry + x) for a put, among that right's strikes quoted with an ask > 0 in the 3
+  minutes up to the entry time; x = 0 (at the money, parity check against the saved results), 1, 2 (VERDICT), 3 (information). For x > 0 the strike must be
+  within $0.50 of the target, else unpriced and counted.
+- Buy at the ask of the last quote at or before the entry time (at most 3 minutes old; missing or zero ask = unpriced); sell at the bid of the last quote at or
+  before the exit time and after the entry (at most 3 minutes old, else up to 15; missing or zero bid = $0). $1.40 a contract a round trip.
+## Measures and reading (fixed now)
+- Return on premium = sum of dollars / sum of premium, day-clustered bootstrap 95% (4,000 draws); by period (2016-18, 2019-20, 2022-23) and by year; without
+  24 Feb - 30 Apr 2020; share of quote-day trades priced; mean premium; mean entry and exit spread; the SPY cents of the priced trades.
+- Parity: the x = 0 dollars must equal the saved at-the-money dollars of the 2016-18 and 2019-20 lists (max difference under 1 cent a contract).
+- PASS ($2 in the money): return on premium >= +1.5% with the 95% lower bound above 0; above 0 in at least 2 of the 3 periods and 5 of the 7 years; above 0
+  without the Covid weeks; at least 95% of quote-day trades priced. A PASS opens a forward paper record (the honest test; the reserved year is not spent).
+- FAIL otherwise: the contract form is not the fix; the next angle is a stronger once-a-day signal, named with the result.
+- Expected, written first: -0.5% to +1.0%; PASS about one in five.

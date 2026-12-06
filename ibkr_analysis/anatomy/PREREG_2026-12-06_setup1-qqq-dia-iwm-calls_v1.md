@@ -23,3 +23,15 @@ Written and committed before any quote is requested.
 
 ## Expected, written first
 - DIA and QQQ positive at 10:30 (as SPX's +48%, smaller), IWM weaker; new days noisy. Two of three pass, roughly.
+
+## Amendment 1 (6 Dec 2026, before any quote is requested; fills gaps only, no rule above changed)
+- Data source: moomoo OpenD was tried first (owner's ask). It serves only contracts listed today: a past-expiry option chain comes back empty and every
+  expired contract is "Unknown stock" (kline and snapshot). So the paid Databento route above is used. Script: `s1qdi_v1.py` (steps signals / plan / cost / pull / score).
+- Signal days: recomputed by the scoreboard code and checked equal to `rss/setup1_newdays_v1.json` (QQQ 31 / 4 new, DIA 47 / 15, IWM 38 / 7). None is in a
+  reserved window and none is a 13:00 close, so all are priced.
+- "First listed expiry after D": the first expiry, within 7 calendar days, that has any contract on the $0.50 grid within $4 of D's raw close (moomoo unadjusted daily).
+- Control: 60 sessions drawn once (numpy seed 20261206, no replacement) from 2018 - 19 Nov 2025 sessions that are not signal days, not a 13:00 close, and whose
+  day and next session are both outside the reserved windows.
+- Exit gaps (as f1qd_v1.py): if no call of that expiry has any row at 10:30-10:33 on X, the trade is a data gap, dropped and counted; if other calls have rows
+  but the bought strike has none, the exit is $0 as written above. An expiry that falls before X (a closed day) is dropped and counted.
+- Caps enforced in the script: US$0.10 a fund (spend.json) and US$0.30 summed over the three funds' spend files, checked before each paid request.

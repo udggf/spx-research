@@ -29,3 +29,12 @@ the last 60 completed bars of each timeframe (daily: about 3 months; 4h: about 3
 - Shown: the 1DTE horizon; calls and puts apart; each timeframe alone; two of three agreeing.
 - A pass leads to one judged run on 2022-2025 with the same frozen rule, then 2021 and forward days. A fail is reported with the shown splits.
 - Expected, written first: calls look positive from the drift and do not beat "always call"; puts few; fail about 4 in 5.
+
+## Amendment 1 (before any run; Qwen audit and the owner's grading rule of 6 Dec)
+- Trend rule is his written one, strictly: up = last two swing lows rising AND last swing high above the one before (tolerance 0.5 U_tf); down
+  = mirror; else sideways (the engine's OR clause is not used).
+- U_tf = mean range of the previous 20 completed bars of that timeframe, one value per decision (not re-derived per bar).
+- Half-day sessions count as daily bars (any session with a close).
+- Warm-up: the first 70 loaded sessions are skipped, so 2019 starts in April; the 2019 figure is labelled partial.
+- The single-timeframe and two-of-three splits use the same stretch gate.
+- Shown in addition (owner: judge by his exits): the call / put entered at 09:46 graded with his exits v1 (`fr_hisexit_v1.py`, frozen).

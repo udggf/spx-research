@@ -1,0 +1,30 @@
+# PREREG 7 Dec 2026: does the CryptoPilot's head-start signal still pay under Polymarket's new settlement rule? (owner: "Do that now")
+
+Written and committed before any outcome of a new-rule market is read.
+
+## Why
+- From the 15-minute window starting 4 Dec 2026 16:45 UTC (5 Dec 02:45 AEST) Polymarket's crypto Up/Down markets settle on the 60-second TWAP at the END of
+  the window against the 60-second TWAP at the start. Before, they settled on the TWAP of the WHOLE window against the price at the start.
+- The pilot's rule check refuses the new wording, so no order has gone since 5 Dec 01:00 AEST. Nothing is changed on the VPS by this check.
+
+## Sample and signal (from the pilot's own decision records, `~/crypto_lab/data/headstart_paper/decisions_*.jsonl`, model headstart_v1.18)
+- New-rule sample: BTC and ETH windows with t0 from 4 Dec 2026 16:45 UTC to the last window settled when the script runs; the record has h_bp and n_bars >= 50;
+  |H| >= 3 bp (the pilot's MIN_BP). One record per (t0, coin), the first.
+- Side = Up if H > 0, else Down (the pilot's rule).
+- Outcome: the market's settled result from Polymarket's public market data (outcomePrices of the record's market_id). Unsettled or unclear markets are dropped and counted.
+
+## Price (fixed; no decision-time order book was recorded for these windows)
+- Every trade is priced at 0.56 a share (the pilot's cap; its live fills were 0.55-0.56) plus the pilot's fee model 0.07 x p x (1 - p) = 0.01725.
+  Break-even win rate 57.7%. Per $1 staked: win = 1 / 0.57725 - 1 = +73.2%, loss = -100%.
+- Windows where the favoured side's ask was above 0.56 (the pilot would have skipped) cannot be removed; this is stated in the result.
+
+## Reading (fixed now)
+- PRIMARY: BTC + ETH, all qualifying windows. PASS if the win rate > 57.7% AND a one-sided binomial test against 57.7% gives p < 0.10.
+  FAIL if the win rate <= 57.7%. Otherwise UNCLEAR (stays refused; more windows are collected).
+- Second line: the pilot's ETH-confirmation filter (BTC trades only when ETH's H at the same t0 is >= 3 bp the same way; ETH as primary).
+- Context, not the reading: the same rule and pricing on old-rule windows 24 Nov 00:00 - 4 Dec 16:30 UTC; SOL and XRP shown on their own.
+- Not applied (fields not recorded once the rule check failed): the late-move filter, the model-lean gate, the vol-based size. This tests the core signal only.
+- Live trading resumes only on a PASS and the owner's word; the rule check would then be changed to accept the new wording, reviewed first.
+
+## Expected, written first
+- Weaker than under the old rule (the window average carried the head start; the end price carries it less). Most likely FAIL or UNCLEAR.

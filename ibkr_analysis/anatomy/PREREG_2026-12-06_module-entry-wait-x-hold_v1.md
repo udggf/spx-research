@@ -27,3 +27,10 @@ Independent code review before the run; table timing checked by its own review; 
 2. The 15:59 cap is the clock (959 - tm), not the last book in the data; an exit minute with no book pays $0 everywhere, as written, and the count of such exits is
    reported per cell so a data hole cannot decide the choice.
 3. A signal whose bids are all missing no longer crashes the pivot.
+
+## Amendment 2 (6 Dec 2026, after the table review; before any run)
+The table is v2 (`qpath_v2.parquet`: book age and quality flags, every minute to the session's last book). Quote rules, replacing "missing or zero exit bid = $0":
+- Entry needs a FRESH valid book at minute w (age 0, ask > 0, not crossed); otherwise no trade (counted).
+- Exit uses the uncrossed book at minute w + h, up to 15 minutes old (as step 2; counted when older than 3 minutes); a book with no or zero bid = $0.
+- No book within 15 minutes at the exit = a data gap: the trade is dropped and counted, never booked as $0.
+- The cap is the session's last book (15:59, or 12:59 on a 13:00 close).

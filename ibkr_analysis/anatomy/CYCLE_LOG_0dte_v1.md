@@ -3360,3 +3360,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   not hold out of period), so forward paper only.
 - **Owner paste "1-hour pre-market candle framework" - bias rule RESULT: does not hold** (`PREREG_2026-12-06_premarket-candle-bias_v1.md`): the 08:00-09:00, 09:00-09:30 and
   09:00-10:00 candle colours call the next 90 / 60 minutes right 49.9-51.0% of 1,438 days, no year above 53% for two of them; hourly colour persistence 51.5%.
+- **Hourly / 4-hour scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_hourly-4h-scoreboard_v1.md`): 17,164 combos; discovery 3 passes (one shape: 4h close below the lower
+  band with 4h KDJ J < 0, 70% vs 39% base on 47 SPY days 2016-20; shifted runs 0), confirmation failed across funds (39% vs 41%); SPY alone 58.5% on 41 days.

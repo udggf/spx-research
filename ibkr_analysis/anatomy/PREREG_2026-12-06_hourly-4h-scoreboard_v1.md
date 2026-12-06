@@ -55,3 +55,12 @@ scoreboard" (go for this fitted search). Written and committed before any rate o
   (moomoo SPY daily calendar): 10 such days in discovery, 7 per fund in confirmation.
 - The confirmation lower bound is the 2.5th percentile of 2,000 date-bootstrap draws (as the daily scoreboard). Dry run after the fixes: discovery 1,243 days, 8,484
   decisions with an outcome; confirmation 963 days per fund.
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `hss/hss_result_v1.json`, `hss/hss_detail_v1.csv`): NOT FOUND
+- 17,164 combinations x up / down. Discovery (SPY 2016-2020, 1,243 days; base UP 38.9%): 3 passes, all one shape: 4-hour close below the lower Bollinger band AND
+  4-hour KDJ J < 0, for UP (70.2% on 47 case days; the other two add "1h EMA stack down" or "4h close below EMA20", same days). The 20 shifted runs gave 0
+  discovery passes each, so the shape is above luck in discovery.
+- Confirmation 2022-2025 FAILED: pooled by date 39.4% against a base of 40.6% (133 dates); SPY alone 58.5% on 41 days (base 40.2%), XLF 55%, IWM 52%, QQQ 43%,
+  DIA 42%, XLK 39%, XLE 30%, SMH 27%. Survivors 0 (shifted max 0). FOUND = no.
+- Reading: no hourly / 4-hour combination of this menu held across funds. The one shape that beat luck in discovery (a 4-hour oversold extreme: below the lower band
+  with J under 0) held on SPY alone later (58.5% against 40%) but not on the other funds. Information only: a SPY-only lead, close to the dip family, for new days.

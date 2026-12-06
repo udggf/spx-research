@@ -196,11 +196,11 @@ Owner's words: "in fact i was wrong after seeing it see how downtrend was still 
 - Exits: nothing hard-coded; a scenario scorecard (situations fixed in advance; each exit must beat a random exit of the same speed; placebo exits on the card). Fable's review of Carbon's exit ideas and this plan: approved ("all approved").
 - Replay Fifteen (20 cases, 5 on news days) to see where he finds an edge the bot missed; the reveal shows the whole path, not a 15-minute verdict.
 
-## 12. Still to confirm with him
-1. "Overstretched": the close at or beyond the outer Bollinger band (20, 2) on that timeframe, or something else (distance from an EMA, RSI, a run of big candles)? Do puts mirror it?
-2. The wick check on opposing candles: does an opposing candle count toward an exit only if its wick back toward the trade is smaller than its body?
-3. "Zone exit isn't wrong, depends on scenario": which scenario makes the floor / ceiling exit right (solid bounce candles, many tests, the 5m trend turning)?
-4. Holding a loss while "direction is intact": what breaks the direction (for a put: a 5m close above the last lower high, the 15m mid band reclaimed, something else)?
+## 12. Answered by him (6 Dec evening) and still open
+1. **Overstretched (answered):** the close at or beyond the outer Bollinger band (20, 2) on that timeframe; puts mirror it ("thats correct, mirrors it").
+2. **Wick check on opposing candles (open):** he asked for a drawing ("dont get it, draw it"). Drawn in chat on 6 Dec; waiting for his answer.
+3. **Zone exit (answered):** "zone acts as rejections; it is when multiple rejections happen you know its unlikely to go up or down; think of these as support and resistance". So the exit at an opposing zone is right when that zone has already rejected price several times (a proven support / resistance); a zone touched once is not a reason to leave.
+4. **What breaks the direction when holding a loss (answered):** "depends on the directionality assessment on timeframe during entry: did you enter because 1m looked reversed, or 5m, or 15m". So the hold condition is tied to the timeframe that drove the entry: an entry from a 1m reversal holds while the 1m direction holds; from 5m, the 5m; from 15m, the 15m. The trade is cut when the direction on that timeframe breaks.
 
 ## 13. Tested on 6 Dec (2019-2020 unless stated; direction on the SPY move)
 - Full read, one judged run on 2022-2025: fail. His weights -0.05 bp a trade, learned weights +0.11; both no better than random minutes. Entries came after a 5-minute run of about +0.07% in their direction.

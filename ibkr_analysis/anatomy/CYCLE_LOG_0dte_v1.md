@@ -3379,3 +3379,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Every scheduled shock (CPI / NFP mornings both ways, Fed afternoons) is priced in or reverses; none gives a single-option edge at taker prices.
 - **Research method 5 (gap down 0.30-0.85% in an uptrend, buy the open, sell 10:30) RESULT: FAIL** (`PREREG_2026-12-06_gap-down-buy-uptrend_v1.md`): SPY -0.8 bp, 55%
   winners (195 days, claimed 64-88%); SPX call -15% a trade (87).
+- **Research method 2A (fade the FOMC statement move at the 14:30 press conference) RESULT: FAIL** (`PREREG_2026-12-06_fomc-presser-fade_v1.md`): 7 big-move days +16% a
+  trade but -39% without the best 3; all 29 decisions -12% (as the same clock on other days).

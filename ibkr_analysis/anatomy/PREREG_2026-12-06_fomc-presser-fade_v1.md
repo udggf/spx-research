@@ -12,3 +12,9 @@ lost -17.7% at 14:41, which already hints at a reversal; this test is therefore 
 ## Reading (fixed now)
 - PASS (freeze + forward paper): primary mean > 0 and without the best 3 > 0 with at least 6 trades; with fewer than 6 qualifying days: NOT JUDGEABLE (reported).
 - Expected, written first: few days clear 0.50% (perhaps 6-12); fades positive on average with large swings; judgeable about half the time.
+
+## RESULT (6 Dec 2026; `fpf_result_v1.json` on train2): FAIL (judgeable, 7 days)
+- PRIMARY (|13:59 -> 14:28 move| >= 0.50%: 7 days, 2022-06-15 ... 2024-12-18): fade at 14:30 -> 15:15 +16.3% a trade (57% winners, median +45%) but without the best 3
+  -38.6% -> FAIL by the rule. 15:30: +30.4% with a median of -60% (two large winners).
+- All 29 decision days faded: -11.9% a trade at 15:15 (control at the same clock -12.4%), -11.4% at 15:30. By year: 2022 +9.1, 2023 +2.4, 2024 -66.4, 2025 +16.0.
+- Reading: big statement moves sometimes reverse hard in the press conference (a few large wins), but too few and too uneven to hold up without them. Not frozen.

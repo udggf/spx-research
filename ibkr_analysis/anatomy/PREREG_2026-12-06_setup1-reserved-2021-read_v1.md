@@ -21,3 +21,9 @@ Owner, 6 Dec 2026, asked directly: "Yes, use 2021 on setup 1". This spends the 2
 
 ## Expected, written first
 - About 58% against a base near 50%: a pass about one time in two.
+
+## RESULT (6 Dec 2026, the one read; train2 `rss/setup1_2021_read_v1.json`): PASS (small sample)
+- 2021: fired on 24 dates, 67 fund-days. Went up first (+0.5 ATR before -0.5 ATR within 2 sessions) 62.2% pooled by date against a 2021 base of 49.0% (+13 points);
+  date bootstrap 95% range 42.7% to 79.5% (so the lower end is below the base: the sample is small). SPY 6 of 7 (86%; base 50%); DIA 9/9, IWM 9/10, QQQ 5/8,
+  XLF 5/8, XLK 5/8, XLE 6/11, SMH 3/6.
+- By the bar: PASS. Setup 1 is now a candidate for option pricing (prereg first) and a forward paper record; not money. 2021 is spent.

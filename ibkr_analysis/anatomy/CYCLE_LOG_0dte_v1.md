@@ -3352,3 +3352,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   conditions (trend, stretch, candle, VIX, calendar, RSI14 30/70) on SPY 2010-2017, event outcome +-0.5 ATR within 2 sessions: none reached 70% (best 67%); luck runs
   the same. Best 65%+ combos fell to 47-62% (base 50%) on eight funds 2018-2025. Lead seen after the result: three lower closes then a gap-down open (62% on 351 fund-days,
   SPY 77% on 39), dip family, passed to the F1 notes, new days only.
+- **Setup 1 on reserved 2021 (owner: "use 2021 on setup 1") RESULT: PASS, small sample** (`PREREG_2026-12-06_setup1-reserved-2021-read_v1.md`): three lower closes then a
+  gap-down open, bounce of 0.5 ATR first within 2 sessions: 62% of 24 dates (base 49%), SPY 6 of 7; 95% range 43-80%. 2021 reserved read is now SPENT. Next: price it as
+  options (prereg first) and a forward paper record.

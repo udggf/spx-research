@@ -44,3 +44,5 @@
 - QQQ / DIA / IWM setup-1 options (side session): all FAILED; nothing added.
 - Month-end rebalancing (SPY beat TLT by >= 3 points in the month -> next day +26.5 bp, 59 cases, t 2.21): forward paper recorder `fwd_me_recorder_v1.py` now live (seen
   in these years, so forward only).
+- Price the same 90 trade days in the SPY contract (Model V1's contract; the goal check used SPX percentages with fractional contracts). The SPY next-day quotes
+  for those days are not held (only Jan-Mar 2022 and older overnight days): a Databento pull, cost quoted first, only with your yes.

@@ -22,3 +22,7 @@ second beyond either line; seconds more than 2 cents outside their minute's rang
 ## Part 2: the owner's Replay Fifteen answers (scored when he has answered all 20; shown, too few to judge)
 Same rule (k = 1, U from the engine for that day and minute), for his side and for the bot's side on each case; skips listed with the
 outcome either side would have had. Reported beside the 15 / 30 / 60-minute moves and the best / worst within 60 minutes.
+
+## Amendment 1 (before the run; Qwen audit FIX FIRST)
+Units asserted (1-second closes vs engine ticks); unresolved trades reported by reason (no touch, tie without a seconds file, tie with no second
+beyond a line); the veto merge checked one-to-one; too few resolved entries stops the run instead of reading as a fail. No rule changed.

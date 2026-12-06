@@ -1,0 +1,124 @@
+Audit this first-touch script against its preregistration (part 1). Look for look-ahead, off-by-one (1m bar m END-labelled, index j = m - 571, covers clock seconds [(m-1)*60, m*60); entry at the open of bar m+1 i.e. index je = m - 571 + 1; the entry bar's high/low after its open count), wrong side logic for calls (+1) and puts (-1), the 1-second tie resolution, the control, and statistics errors. Brief, real problems only, line + fix. End with RUN or FIX FIRST.
+=== PREREG ===
+# PREREG 6 Dec 2026: first-touch direction of the full read's entries (screen, 2019-2020), and the scoring of the owner's replay answers
+
+Written before any number below is computed. Owner, 6 Dec: exits vary ("sometimes you hold longer, hold loss for the actual trend appears"),
+so direction is judged without any exit rule: after the entry, which comes first, a move of one line in the trade's favour or one line
+against it? Fable's design note (6 Dec) also recommended a first-touch, volatility-scaled label.
+
+## Lines (scaled to the day, not fixed)
+U = the engine's causal U at the decision minute (running mean of the day's completed 5-minute ranges, previous day's when fewer than 3).
+Entry price = open of the minute after the decision. Lines at entry +- k x U, k = 1 (primary); k = 0.5 and 2 shown.
+Outcome: +1 if the favourable line is touched first (1-minute highs / lows from the entry minute to the session's last bar), -1 if the
+adverse line first, 0 if neither by the close. A minute that touches both lines is resolved with the 1-second closes of that minute (first
+second beyond either line; seconds more than 2 cents outside their minute's range are dropped); if still unresolved, 0.
+
+## Part 1: the full read's arm A entries, 2019-2020 (1,200 trades, `fr_out/exit_trades_2019_2020.parquet`)
+- Control: for each trade, 20 random minutes from 09:36 to 15:44 on the same day with the same side, same lines (U at that minute), same rule.
+- Primary: share of +1 among resolved trades (excluding 0) above 50% with a day-clustered 2.5% bound above 50%, above 50% in 2019 and in
+  2020, and above the control's share on the paired per-day difference (bound above 0).
+- Shown: k = 0.5 and 2; calls vs puts; mean minutes to the first touch; share unresolved; the share for trades the owner's context checks
+  kept (`veto_trades_2019_2020.parquet`) vs vetoed.
+- Expected, written first: about 50% for the entries and the control; fail about 4 in 5.
+
+## Part 2: the owner's Replay Fifteen answers (scored when he has answered all 20; shown, too few to judge)
+Same rule (k = 1, U from the engine for that day and minute), for his side and for the bot's side on each case; skips listed with the
+outcome either side would have had. Reported beside the 15 / 30 / 60-minute moves and the best / worst within 60 minutes.
+=== SCRIPT ===
+"""First-touch direction of full-read arm A entries, 2019-2020 (PREREG_2026-12-06_first-touch-direction_v1.md, part 1). Engine unchanged."""
+import os, sys, json, hashlib
+sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+WORLD = World(O0, H0, L0, C0, V0)
+SEC = os.path.expanduser("~/mm/spy1s/out"); KS = (1.0, 0.5, 2.0); M_FIRST, M_LAST = 577, 945
+T = pd.read_parquet(os.path.join(OUT, "exit_trades_2019_2020.parquet")); assert T["di"].min() >= 20190101 and T["di"].max() <= 20201231 and len(T) == 1200
+
+
+def load_sec(d, i):
+    p = os.path.join(SEC, f"{d}.parquet")
+    if not os.path.exists(p): return None
+    x = pd.read_parquet(p); assert str(x["ts"].dt.tz) == "America/New_York"
+    sod = (x["ts"].dt.hour * 3600 + x["ts"].dt.minute * 60 + x["ts"].dt.second).to_numpy(); c = np.round(x["c"].to_numpy(float) * 1e4)
+    j = sod // 60 + 1 - 571; ok = (j >= 0) & (j < 390); sod, c, j = sod[ok], c[ok], j[ok]
+    keep = np.isfinite(c) & np.isfinite(L0[i, j]) & (c >= L0[i, j] - 200) & (c <= H0[i, j] + 200)
+    return sod[keep], c[keep]
+
+
+def first_touch(day, sec, m, side, k):
+    """+1 favourable line first, -1 adverse first, 0 neither / unresolved; and minutes to the touch."""
+    o, h, l = day.o, day.h, day.l; je = m - 571 + 1; u = day.U(m)
+    if je >= 390 or not np.isfinite(o[je]) or not np.isfinite(u) or u <= 0: return 0, np.nan
+    e = o[je]; up, dn = e + k * u, e - k * u
+    hh, ll = np.nan_to_num(h[je:], nan=-np.inf), np.nan_to_num(l[je:], nan=np.inf)
+    a_up = np.flatnonzero(hh >= up); a_dn = np.flatnonzero(ll <= dn)
+    iu = a_up[0] if len(a_up) else 10 ** 6; idn = a_dn[0] if len(a_dn) else 10 ** 6
+    if iu == idn == 10 ** 6: return 0, np.nan
+    if iu != idn: first_up = iu < idn; t = min(iu, idn)
+    else:                                                                                     # both lines inside one minute: resolve with seconds
+        t = iu
+        if sec is None: return 0, np.nan
+        sod, c = sec; bar_m = je + t + 571; a, b = np.searchsorted(sod, (bar_m - 1) * 60), np.searchsorted(sod, bar_m * 60)
+        cc = c[a:b]; hit = np.flatnonzero((cc >= up) | (cc <= dn))
+        if not len(hit): return 0, np.nan
+        first_up = cc[hit[0]] >= up
+    return (1 if (first_up == (side > 0)) else -1), float(t + 1)
+
+
+def job(args):
+    d, rows = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); rng = np.random.default_rng(d); out, ctl = [], []
+    for r_ in rows:
+        m, side = int(r_["m"]), int(r_["side"]); rec = dict(di=d, m=m, side=side)
+        for k in KS: rec[f"ft{k}"], rec[f"tm{k}"] = first_touch(day, sec, m, side, k)
+        out.append(rec)
+        for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
+            cr = dict(di=d, side=side)
+            for k in KS: cr[f"ft{k}"] = first_touch(day, sec, int(mm), side, k)[0]
+            ctl.append(cr)
+    return out, ctl
+
+
+def share(x, col):
+    x = x[x[col] != 0]
+    if len(x) < 20: return {"n": int(len(x))}
+    w = (x[col] > 0).astype(float); g = x.assign(w=w).groupby("di")["w"]; sm, cn = g.sum().to_numpy(), g.count().to_numpy()
+    bt = sm[(bi := np.random.default_rng(14).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
+    yr = lambda q: float((x[q][col] > 0).mean()) if q.any() else float("nan")
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "share": float(w.mean()), "lb": float(np.percentile(bt, 2.5)),
+            "y2019": yr(x["di"] < 20200101), "y2020": yr(x["di"] >= 20200101)}
+
+
+if __name__ == "__main__":
+    res = run_pool(job, [(int(d), g.to_dict("records")) for d, g in T.groupby("di")])
+    E = pd.DataFrame([x for r_ in res for x in r_[0]]); R = pd.DataFrame([x for r_ in res for x in r_[1]])
+    E.to_parquet(os.path.join(OUT, "ft_trades_2019_2020.parquet"))
+    out = {"trades": int(len(E))}
+    for k in KS:
+        c = f"ft{k}"; out[f"k{k}"] = {"entries": share(E, c), "control": share(R, c), "unresolved_share": float((E[c] == 0).mean()),
+                                      "mean_minutes_to_touch": float(E.loc[E[c] != 0, f"tm{k}"].mean()),
+                                      "by_side": {str(s): share(g, c) for s, g in E.groupby("side")}}
+    c = "ft1.0"; ea = E[E[c] != 0].assign(w=lambda z: (z[c] > 0).astype(float)).groupby("di")["w"].mean()
+    ra = R[R[c] != 0].assign(w=lambda z: (z[c] > 0).astype(float)).groupby("di")["w"].mean(); jj = ea.index.intersection(ra.index); dd = (ea[jj] - ra[jj]).to_numpy()
+    bi = np.random.default_rng(15).integers(0, len(dd), (4000, len(dd))); out["paired_entries_minus_control_k1"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+    V = pd.read_parquet(os.path.join(OUT, "veto_trades_2019_2020.parquet"))[["di", "m", "side", "veto"]]; EV = E.merge(V, on=["di", "m", "side"], how="left")
+    out["k1_kept_by_owner_checks"] = share(EV[EV["veto"] == False], c); out["k1_vetoed_by_owner_checks"] = share(EV[EV["veto"] == True], c)   # noqa: E712
+    s = out["k1.0"]["entries"]; p = out["paired_entries_minus_control_k1"]
+    out["pass"] = bool(s.get("share", 0) > 0.5 and s.get("lb", 0) > 0.5 and s.get("y2019", 0) > 0.5 and s.get("y2020", 0) > 0.5 and p["lb"] > 0)
+    json.dump(out, open(os.path.join(OUT, "ft_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))
+=== ENGINE Day.U ===
+    def __init__(self, Wd, d):
+        self.w, self.d, self.i = Wd, d, ROW[d]; i = self.i
+        self.o, self.h, self.l, self.c, self.v = Wd.O[i], Wd.H[i], Wd.L[i], Wd.C[i], Wd.V[i]
+        self.prev_u = float(Wd.du[i - 1]) if i > 0 and ERA(int(DAYS_ALL[i - 1])) == ERA(d) and np.isfinite(Wd.du[i - 1]) else np.nan
+        rng5 = Wd.h5[i] - Wd.l5[i]; self.U5 = np.full(78, np.nan); acc = []
+        for q in range(78):
+            if Wd.comp5[i, q]: acc.append(rng5[q])
+            self.U5[q] = float(np.mean(acc)) if len(acc) >= 3 else self.prev_u               # audit B1: never a future candle
+        self.K = {tf: self.candles(tf) for tf in (1, 5, 15)}; self.Kend = {tf: [k[0] for k in self.K[tf]] for tf in (1, 5, 15)}
+        self.swings = {tf: self.zigzag(tf) for tf in (1, 5, 15)}
+        self.lv = {5: self.levels(5), 1: self.levels(1)}
+
+    def U(self, m):
+        q = (m - 575) // 5
+        return float(self.U5[min(q, 77)]) if q >= 0 else self.prev_u
+

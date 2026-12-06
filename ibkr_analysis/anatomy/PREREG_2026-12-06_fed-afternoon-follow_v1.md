@@ -13,3 +13,7 @@ Same quote handling as the release-day test (`rdf_train2_v1.py`, reviewed), move
 - PASS: FOMC mean > 0, without the best 3 > 0, Welch t >= 1 against the control, at least 15 trades. A pass is frozen as written and recorded forward.
 - Expected, written first: about 28 decisions; the first move after the statement is often reversed during the press conference (14:30): negative to flat.
   PASS about one in eight.
+
+## Amendment 1 (review, before any number)
+- The FOMC set is asserted: 29 scheduled decisions from 4 May 2022 to 29 Oct 2025, printed; decision days without a quote file listed; missing exit rows counted
+  and also shown booked at -100%. The 13:59 book (stamp 839) is before the 14:00 statement under the cbbo-1m convention used by every earlier script.

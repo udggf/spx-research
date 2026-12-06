@@ -32,6 +32,9 @@ def one(d):
 
 
 if __name__ == "__main__":
+    FW = sorted(x for x in FOMC if "2022-05-02" <= x <= "2025-11-19"); print("FOMC days in window", len(FW), FW, flush=True)
+    assert len(FW) == 29, "expected 29 scheduled decisions 4 May 2022 - 29 Oct 2025"                     # review must-fix
+    nofile = [x for x in FW if x not in D.FILES]
     days = [d for d in D.DAYS if d not in D.HALF]
     with Pool(4) as p: R = p.map(one, days, chunksize=8)
     rows, drop = [], {}
@@ -43,7 +46,8 @@ if __name__ == "__main__":
         row = dict(d=r["date"], g=g, side=cp)
         for xn in EX: b = tr[xn]; row[xn] = np.nan if b is None else (b - tr["ask"] - D.COMM) / tr["ask"] * 100
         rows.append(row)
-    T = pd.DataFrame(rows); F, C = T[T.g == "FOMC"], T[T.g == "CTL"]; out = dict(drops=drop, fomc_days=int(len(F)))
+    T = pd.DataFrame(rows); F, C = T[T.g == "FOMC"], T[T.g == "CTL"]; out = dict(drops=drop, fomc_days=int(len(F)), no_file_FOMC=nofile)
+    out["X1441_missing_exit_FOMC"] = int(F.X1441.isna().sum()); out["X1441_at0_fomc_mean"] = float(F.X1441.fillna(-100.0).mean()) if len(F) else None   # review
     for xn in EX: out[xn] = dict(fomc=D.st(F[xn]), control=D.st(C[xn]), welch=D.welch(F[xn], C[xn]))
     out["by_year"] = {y: [int(g.X1441.notna().sum()), round(float(g.X1441.mean()), 1)] for y, g in F.groupby(F.d.str[:4])}
     p = out["X1441"]["fomc"]; out["PASS"] = bool(p.get("n", 0) >= 15 and p.get("mean", -1) > 0 and p.get("without_best_3", -1) > 0 and out["X1441"]["welch"] >= 1)

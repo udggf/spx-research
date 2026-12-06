@@ -162,6 +162,8 @@ for d, td in T.groupby("date"):
                     bid = float(np.nan_to_num(qo["bid_px_00"].iloc[-1])); rec.update(priced=True, ask_in=ask, bid_out=bid, exit_quote_late=late, usd=100.0 * (bid - ask) - FEE_USD, prem=100.0 * ask)
         recs.append(rec)
 T = T.merge(pd.DataFrame(recs), on=["date", "tm"], how="left", validate="1:1"); T["year"] = T["date"] // 10000; T.to_csv(os.path.join(OUT, "v33c5_trades.csv"), index=False)
+_pa = T.loc[T["priced"] == True, "ask_in"]; assert len(_pa) and 0.05 <= float(_pa.median()) <= 10.0, "implausible option price scale"   # audit hardening  # noqa: E712
+P("[v33c5] priced sample:\n" + T.loc[T["priced"] == True, ["date", "tm", "right", "spy_in", "ask_in", "bid_out", "usd"]].head(5).to_string())  # noqa: E712
 
 
 def cr1(v, g):
@@ -180,7 +182,8 @@ def summ(x, n=4000, seed=41):
 
 
 out = {"trades": int(len(T)), "K": K, "look_ahead_score_bad": bad, "look_ahead_wick_bad": la, "with_quote_file": int(T["has_file"].sum()), "priced": int((T["priced"] == True).sum()),  # noqa: E712
-       "bands": T["band"].value_counts().to_dict(), "wick_vetoed": int(T["wick"].sum())}
+       "bands": T["band"].value_counts().to_dict(), "wick_vetoed": int(T["wick"].sum()),
+       "unpriced_with_file": int((T["has_file"] & (T["priced"] != True)).sum()), "exit_quote_late": int(T["exit_quote_late"].fillna(False).astype(bool).sum())}  # noqa: E712
 for nm, x in (("all", T), ("volatile", T[T["band"] == "volatile"]), ("candidate", T[T["cand"]]), ("normal", T[T["band"] == "normal"]), ("calm", T[T["band"] == "calm"]),
               ("all_without_wick", T[~T["wick"]])):
     out[nm] = summ(x); out[nm]["by_year"] = {str(y): summ(g) for y, g in x.groupby("year")}

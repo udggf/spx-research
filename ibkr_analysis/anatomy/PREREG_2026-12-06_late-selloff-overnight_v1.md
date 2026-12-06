@@ -30,3 +30,11 @@ Barbon et al. 2021, Lou, Polk & Skouras 2019. Overnight grant: "keep working on 
 - No must-fix. SPY / QQQ / DIA overnight returns add the dividend back when the next session is an ex-date (bars are unadjusted); the count of such signal nights is
   reported. The SPX block skips a pair whose next quote file is not the next exchange session, reads each file once, and reports signal days without a trade.
   F1 days are filtered by the reserved-window guard. With fewer than 4 trades, "without the best 3" is undefined and counts as a fail.
+
+## RESULT (6 Dec 2026, after Amendment 1; `lso_result_v1.json`): FAIL (the opposite of the research's claim on our data)
+- A, SPY 2016 - Nov 2025: 66 signal days; 15:55 -> next open -13.2 bp (t -0.92, median +4.1, 55% up) against +3.9 bp on other days (t 2.42); to next 10:30 -13.6 bp;
+  to next close +6.8 bp. Years: 2018 -6.6 (12), 2020 -15.3 (13), 2022 -18.8 (19), 2025 -30.5 (8); positive only 2016, 2019, 2024 (few cases).
+- C: QQQ -20.4 bp (81), DIA -25.3 (38), IWM -1.9 (82) against +3 to +7 on other days. 21 of 66 SPY days are within a session of an F1 day.
+- B, SPX next-day call 16:01 -> 09:36: -7.2% a trade (26 trades, 31% winners, without the best 3 -23.8%); 10:30 -5.4%; control about 0%.
+- Reading: on 2016-2025 a late-day selloff of this size is followed by a LOWER open on average (the selloff continues overnight), not the documented reversal; the
+  research's top signal does not hold here. Closed.

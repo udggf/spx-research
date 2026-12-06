@@ -3371,3 +3371,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Cross-asset (HYG / TLT / GLD stress) daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_cross-asset-scoreboard_v1.md`): 0 of 3,543 combinations passed discovery.
 - **SPY option-flow daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_option-flow-scoreboard_v1.md`): 0 of 3,506 combinations passed discovery (2015-17).
 - **Intraday capitulation scoreboard (5m / 15m) RESULT: NOT FOUND** (`PREREG_2026-12-06_capitulation-scoreboard-5m-15m_v1.md`): 0 of 23,461 combinations passed discovery.
+- **Research signal 1 (late selloff -> close to next open) RESULT: FAIL** (`PREREG_2026-12-06_late-selloff-overnight_v1.md`): SPY -13.2 bp overnight on 66 days (other days
+  +3.9); QQQ / DIA worse; SPX next-day call -7.2% a trade (26). The selloff tends to continue overnight on 2016-2025.

@@ -15,3 +15,8 @@ Result (SPY %, exit at the next open after the exit bar):
 Caveats: 16 trades; the exits are Claude's coding of his rules; the cases are bot losers (with the bot's own exits) drawn at random from
 2022-2025; +0.04% of SPY a trade is about break-even on a same-day option after spreads.
 Per-case detail: `fr_out_local/rp_hisexit.json`.
+
+## Against random sides with the same exits (Fable's day-1 check, 6 Dec evening)
+10,000 shuffles of call / put across his 16 moments, same exits: mean 12.5 winners and +0.27% total. His 13 winners: 50% of shuffles do as
+well or better. His +0.64% total: 23% of shuffles do as well or better. "Call every time" on the same 16: +0.81%. So the replay does not show a
+direction edge: the exit shape wins most trades for any side, and his total is within what random sides produce.

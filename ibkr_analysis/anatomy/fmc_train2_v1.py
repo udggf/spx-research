@@ -4,7 +4,8 @@
 verbatim up to its trade loop. NORMAL mornings reported as a control. Writes qms/fmc_result_v1.json."""
 import os
 _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "qms_train2_v2.py")).read()
-_head = _src.split("rows, la_bad, rng = [], 0, np.random.default_rng(7)")[0]; assert len(_head) < len(_src); exec(_head)
+_head = _src.split("rows, la_bad, rng = [], 0, np.random.default_rng(7)")[0]; assert len(_head) < len(_src)
+import hashlib; HEAD_SHA = hashlib.sha256(_head.encode()).hexdigest()[:16]; exec(_head)                                  # review: the reused code is pinned by its hash in the output
 EXITS = {"H30": 30, "H60": 60, "CLOSE": None}
 rows, la_bad, rng = [], 0, np.random.default_rng(11)
 for d in DAYS:
@@ -24,6 +25,9 @@ for d in DAYS:
         a = q[(q["qm"] == T) & q["ok"] & (q["right"] == R)]
         if not len(a): gap("no_strike"); continue
         ks = np.array(sorted(a["K"].unique())); K = float(ks[int(np.argmin(np.abs(ks - spot)))]); lg = Leg(q[(q["right"] == R) & (q["K"] == K)])
+        fk = pd.DataFrame({"right": R, "K": spot + 0.01, "qm": [T + 1, T + 2, T + 30], "bid": 1.0, "ask": 1.1, "ok": True})          # review 3: fake nearer strikes after T
+        a2 = pd.concat([q, fk], ignore_index=True); a2 = a2[(a2["qm"] == T) & a2["ok"] & (a2["right"] == R)]; ks2 = np.array(sorted(a2["K"].unique()))
+        la_bad += int(float(ks2[int(np.argmin(np.abs(ks2 - spot)))]) != K)
         j = np.searchsorted(lg.qm, T + 1)
         if not (j < len(lg.qm) and lg.qm[j] == T + 1 and lg.ok[j]): gap("no_entry_book"); continue
         ask = float(lg.ask[j]); cost = 100.0 * ask + COMM
@@ -44,7 +48,7 @@ def cs(x0, n=4000, seed=93):
     bb = u.to_numpy()[i_].sum(1) / c.to_numpy()[i_].sum(1)
     return {"days": int(len(u)), "ret_per_dollar": float(u.sum() / c.sum()), "lo95": float(np.percentile(bb, 2.5)), "hi95": float(np.percentile(bb, 97.5)),
             "win_pct": float((x["usd"] > 0).mean() * 100), "calls_pct": float((x["side"] > 0).mean() * 100), "dropped": int(x0["dropped"].sum()),
-            "ret_if_dropped_were_0": float(x0["usd"].sum() / x0["cost"].sum())}
+            "ret_if_dropped_were_0": float(x0["usd"].sum() / x0["cost"].sum()), "exits_on_late_book": int(x["late"].fillna(False).astype(bool).sum()) if "late" in x else 0}
 
 
 Bd, Ck = X[X["date"] <= 20201222], X[X["date"] >= 20220110]; out = {"gaps": GAPS, "build": {}, "check": {}, "control_normal": {}}
@@ -56,5 +60,13 @@ ok = [k for k, v in out["build"].items() if v.get("days", 0) >= 30]; best = max(
 T_, ex_ = int(best.split("_")[0][1:]), best.split("_")[1]
 cc = Ck[(Ck["T"] == T_) & (Ck["exit"] == ex_) & (Ck["state"] == "FAST")]; out["check"][best] = cs(cc)
 out["check"]["by_year"] = {str(y): cs(g) for y, g in cc.groupby(cc["date"] // 10000)}
-c = out["check"][best]; out["PASS"] = bool(c.get("ret_per_dollar", -1) > 0 and c.get("lo95", -1) > 0)
+# Amendment 1 (review): 2022-2023 is partly seen (the quiet-morning study read the 11:00 fast-morning PUT); calls on up mornings are the unseen part.
+for per, Z in (("build", Bd), ("check", Ck)):
+    zz = Z[(Z["T"] == T_) & (Z["exit"] == ex_)]
+    out[per + "_by_side"] = {("calls" if s_ > 0 else "puts"): cs(zz[(zz["state"] == "FAST") & (zz["side"] == s_)]) for s_ in (1, -1)}
+    out[per + "_by_year_side"] = {f"{y}_{'calls' if s_ > 0 else 'puts'}": cs(g) for (y, s_), g in zz[zz["state"] == "FAST"].groupby([zz["date"] // 10000, "side"])}
+    out[per + "_normal_control_chosen_cell"] = cs(zz[zz["state"] == "NORMAL"])
+c = out["check"][best]; cu = out["check_by_side"]["calls"]
+out["zero_bound_sign_flip"] = bool((c.get("ret_per_dollar", 0) > 0) != (c.get("ret_if_dropped_were_0", 0) > 0)); out["reused_head_sha256_16"] = HEAD_SHA
+out["PASS"] = bool(c.get("ret_per_dollar", -1) > 0 and c.get("lo95", -1) > 0 and cu.get("ret_per_dollar", -1) > 0)
 json.dump(out, open(os.path.join(OUT, "fmc_result_v1.json"), "w"), indent=1, default=float); print("FMC_END")

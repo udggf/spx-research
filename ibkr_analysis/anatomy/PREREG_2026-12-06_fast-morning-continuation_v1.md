@@ -19,3 +19,9 @@ dollar above 0 with a day-clustered 95% bound above 0. FAIL otherwise. Expectati
 and the quiet-morning study's best fast-morning cell leaned on 2022's falling market.
 ## Checks
 Independent review before the result is read; look-ahead tests as in `qms_train2_v2.py` (state rebuilt from randomised later prices; entry book stamped T+1).
+
+## Amendment 1 (6 Dec 2026, after the independent review: no look-ahead, no code error; a first run's output is unread)
+The 2022-2023 check is PARTLY SEEN: the quiet-morning study read the 11:00 put on fast mornings there (+41%, 2022 +80%, 2023 -25%); this test's down-morning puts are
+those trades. So: results are reported by side and by year x side; a PASS also needs the unseen part (calls on up mornings, chosen cell, check) above 0; any pass is a
+lead for forward paper only. Added: the NORMAL-morning control on check for the chosen cell, a fake-strike look-ahead test, exits on late books, a $0-bound sign flag,
+and a hash of the reused qms code.

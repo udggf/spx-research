@@ -1,0 +1,22 @@
+# PREREG 6 Dec 2026: module test 3, which signals to take (selection by expected move size), real same-day bid / ask (written before any result is computed)
+
+Owner, 6 Dec: three modules on top of v2, "all approved". Modules 1 (entry / hold) and 2 (exits) FAILED: no timing or exit turns the push positive at real bid / ask.
+The last piece: does a subset of signals, chosen by information known at the signal, have moves big enough to clear the option cost?
+
+## Fixed parts
+Push signals from the quote-path table v2 (build 2016-2020, check 2022-2023), entry at w = 1 (fresh ask), exit at v2's OWN exit minute (no choice from modules 1-2),
+module 1 / 2 quote rules (exit book up to 15 minutes; no bid = $0; missing or crossed book = dropped and counted; $0 bound reported); fee $1.40.
+## Selectors (each known at the signal; fixed now)
+- S1 time of day: the signal at or before 13:00 New York (tm <= 780) / after.
+- S2 push size: the signal's score (|5-minute push| / dec_vol, the push rule's own score) at or above the median score of the previous 60 push signals / below
+  (causal; signals with fewer than 30 earlier signals have no value and are left out of S2).
+- S3 fear: the previous session's VIX close at or above 20 / below (CBOE VIX history, `~/mm/oos/VIX_History_ext.csv`).
+Six subsets (3 selectors x 2 sides).
+## Choice and read (fixed now)
+- On BUILD, the subset with the highest return on premium among those with at least 100 trades is chosen (one choice among six).
+- PASS: on CHECK (2022-2023, read once) the chosen subset's return on premium is above 0 with a 95% bound above 0, above 0 in 2022 and in 2023, and above all push
+  signals with the same exit on the check years. Then it is the selection module for the blend.
+- FAIL otherwise. Expectation written now: low. The volatile-day split (a fear-like selector) failed on 2016-2018; v2's time-of-day split (11:00-13:00 best) was
+  found on its own 2022-2025 trades.
+## Checks
+Independent code review before the run; unrounded figures decide.

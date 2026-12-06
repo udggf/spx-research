@@ -3323,3 +3323,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   -3 to -5.5%, later entry worse); chosen buy +2 min / hold 60 min: -0.80% build, +5.09% check 2022-2023 (95% -5.6 to +16.8). Next: exit module.
 - **Module test 2 (exits) RESULT: FAIL** (`PREREG_2026-12-06_module-exits_v1.md`): every exit rule negative on 2016-2020 (hold to close -9.4%, trailing to close -10.1%,
   owner's band take-profit + 60 min best at -1.34% with 56% winners); on 2022-2023 it made +0.98% (2023 -4.1%), below v2's own exit on the same signals.
+- **Module test 3 (signal selection) RESULT: FAIL** (`PREREG_2026-12-06_module-signal-selection_v1.md`): chosen "before 13:00" +0.68% build, +1.05% check (bound below 0,
+  below all signals +2.34%); after-13:00 flipped from -6.5% (build) to +4.6% (check). **The three modules are done: nothing turns v2's signals reliably positive at real
+  same-day bid / ask.** Owner (6 Dec): open to lottery-style tickets ("3c to $3 once a year"); next test = cheap far-out same-day options by day type (2022-2025 trade bars).

@@ -24,3 +24,10 @@ no book = dropped and counted; $0 bound reported); fee $1.40 a contract. Every e
   expected to be clear (module 1's chosen cell had a 95% range of -5.6% to +16.8% there).
 ## Checks
 Independent code review before the run; unrounded figures decide.
+
+## Amendment 1 (6 Dec 2026, after the independent code review: no look-ahead, no off-by-one; before any run)
+1. "Above v2's own exit on the same signals" is computed on the signals traded under both the chosen rule and v2's exit (both rates on that shared set, with the
+   day-clustered bound of the difference reported).
+2. Decision minutes skipped for a missing or crossed book are counted (trades with any skipped decision minute).
+3. Per-year figures use that year's own rows only.
+4. Exits on a book older than 3 minutes are counted; cells whose exit-gap share is over 1% are flagged (module 1's Amendments 2-3 reports).

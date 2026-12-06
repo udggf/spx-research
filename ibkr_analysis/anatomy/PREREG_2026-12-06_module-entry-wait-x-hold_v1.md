@@ -34,3 +34,10 @@ The table is v2 (`qpath_v2.parquet`: book age and quality flags, every minute to
 - Exit uses the uncrossed book at minute w + h, up to 15 minutes old (as step 2; counted when older than 3 minutes); a book with no or zero bid = $0.
 - No book within 15 minutes at the exit = a data gap: the trade is dropped and counted, never booked as $0.
 - The cap is the session's last book (15:59, or 12:59 on a 13:00 close).
+
+## Amendment 3 (6 Dec 2026, after the re-review; before any run)
+- Reasons a signal is not traded are counted per cell (no time left, no fresh entry book, exit with no book within 15 minutes, crossed exit book; for the v2-exit
+  reference also no exit minute and exit before entry). A crossed exit book is dropped and counted (110 crossed rows in 1.0 million).
+- Because a missing exit book is more likely on a losing option (a quote that stops changing), each cell also reports its return on premium with the dropped exits
+  booked at $0, as a bound (not the decision figure); the result flags whether the choice changes under that bound and any cell whose exit-gap share is over 1%.
+- Asserts: one book per signal and minute; every session's last bar is 16:00 or 13:00.

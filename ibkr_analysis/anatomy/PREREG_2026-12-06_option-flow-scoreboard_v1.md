@@ -1,0 +1,19 @@
+# PREREG 6 Dec 2026: daily scoreboard with SPY option-flow conditions (fear / complacency in what option traders did that day): new information
+
+Owner, 6 Dec 2026 overnight: "keep working on improving, all approved"; "if those fail keep trying, if they hold freeze them". Written and committed before any rate.
+Same machinery, bars and luck check as the cross-asset scoreboard (`rssx_train2_v1.py` pattern, reviewed).
+
+## New conditions (6; SPY option flow, `~/mm/in/options_flow_5m_spy_qqq_iwm_2015_2023_v1.parquet`, summed over the regular session of day t, 5-minute rows with
+mod <= 960; each ranked against the 60 sessions before t)
+- O1 put / call volume ratio >= its 80th percentile (heavy puts); O2 <= 20th (light puts).
+- O3 net aggressive put buying (put ask-side minus bid-side volume, over put volume) >= 80th percentile; O4 <= 20th (put selling).
+- O5 net aggressive call buying (same for calls) >= 80th percentile; O6 <= 20th.
+- Contradictory: O1/O2, O3/O4, O5/O6. The SPY flow is a market-wide input for every fund (as VIX). Days without flow are left out.
+
+## Search
+- Combinations of the daily scoreboard's 32 conditions plus these 6 holding at least one O, no contradictory pair; UP and DOWN.
+- Discovery SPY Jun 2015 - Dec 2017 (halves to / after 31 Dec 2016); confirmation 2018 - 2023 (flow ends Dec 2023; reserved gap removed) on the eight funds; the daily
+  scoreboard's bars; 20 shifted runs; FOUND only above the largest. Survivors frozen and checked against Model V1.
+
+## Expected, written first
+- Heavy aggressive put buying on a dip day may mark fear (bounce); a short discovery window (about 2.5 years) makes 40-case triples rare. FOUND about one in six.

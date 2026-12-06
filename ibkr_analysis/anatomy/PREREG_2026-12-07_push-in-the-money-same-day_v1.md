@@ -55,3 +55,12 @@ number. Target arithmetic: about 250 trades a year at 10% of the account a trade
   direction and not the strike. Whether a mid-price limit fills at a push without being picked off cannot be answered with 1-minute quotes.
 - Next, named: a fill test on real option trade prints (would a limit at the mid have traded in the next 30-60 seconds, and what did those filled trades make).
   Needs a small paid pull of trade-level data around the entries and exits: cost to be quoted first, pulled only on the owner's yes to the amount.
+
+## Correction to "Next, named" (7 Dec 2026, same day, after reading the record)
+- The mid-fill test named above is WITHDRAWN: it repeats cycle 7 (1 Dec, `PREREG_2026-12-01_cycle7-nochase-midfill_v1.md`, FAIL on 2023 trade prints: 88-90% of
+  at-the-money SPY same-day quotes are 1 cent wide, and on the wider ones the fills are the losers, the misses the fast winners). No pull is asked for.
+- Also checked before naming anything else, all already on record: a longer expiry as the carrier (CS1 / cost map, 2 Dec: for a 15-minute hold the next-day option
+  needs 56.8% right against 55.2% same-day on SPX; of the 5.2 points above 50%, 4.5 are spread and commission and only 0.7 is time decay, so a longer expiry saves
+  little); selling strength below the 200-day average (26 Nov: next-session versions and every option form fail).
+- Reading that stands: the push earns about the round-trip cost of the option (bid / ask plus commission, about 5 cents against a 5-cent edge). Strike (today),
+  fill (cycle 7) and expiry (CS1) do not change that. The once-a-day search moves to a bigger move, not a cheaper carrier.

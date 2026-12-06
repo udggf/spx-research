@@ -3417,3 +3417,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Crypto head start against the new rule rebuilt on Feb - Nov 2026 RESULT: FAIL, narrowly** (`PREREG_2026-12-07_crypto-headstart-newrule-history_v1.md`): rebuild
   matches 99.8% of real settlements; 8,589 signals win 57.05% under the new rule (old rule ~61%), break-even at the real price (~0.566) is 58.3%; pays only
   below 0.553. Next: buy only when the real ask is 2 cents under a fixed |H| win-rate table, on paper.
+- **Correction (7 Dec, same day):** the "mid-fill test on trade prints" named above is withdrawn: cycle 7 (1 Dec) already ran it and it FAILED. Longer expiry as
+  the carrier is ruled out by CS1 (2 Dec), selling strength below the 200-day by the 26 Nov tests. The push earns about its own round-trip cost; strike, fill and
+  expiry do not change that. Next test must bring a bigger move, not a cheaper carrier.

@@ -33,3 +33,8 @@ Shown: top tenth (the owner expects 60%+ when everything is combined); deciles; 
 - Contamination stated: some lines came from Replay Fifteen cases dated 2022-2025 (6 of about 970 sessions) and the engine's cut-offs were
   set on 2019-2020; the full read's own judged trades were on 2022-2025 (a different rule).
 - A pass leads to forward paper days and the 2021 check; a fail is reported with the decile table and the weights.
+
+## Amendment 1 (before any run; Qwen audit FIX FIRST, all five adopted)
+Days without a 1-second file or failing the unit check are listed and left out of both fit and judged run, not dropped silently; the fit is
+write-once and the freeze carries the hash of `cands.parquet` and the days used; candidates start at 09:36 as written (the volume median
+uses the bars available, up to 20); the cross-validation scales inside each fold; the random-control minutes are seeded per candidate.

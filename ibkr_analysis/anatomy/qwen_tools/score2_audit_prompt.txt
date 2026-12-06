@@ -1,0 +1,372 @@
+Audit this scorecard script against its preregistration BEFORE the 2019-2020 fit and the one judged 2022-2025 run. Look for: look-ahead (decision at the close of 1m bar m, j = m - 571, END-labelled; entry at the open of j+1; engine candidates in cands.parquet are causal at their minute m; 5m candle q ends at 575+5q, 15m at 585+15q; flat index i*n+q); any leak of 2022-2025 into weights or cuts; wrong side logic (+1 call, -1 put) in any line; the freeze / hash / write-once gate; the cross-validation (days kept together); statistics (day-clustered bootstrap, paired per-day tests, pass rule). load_sec / first_touch come from the audited fr_ft_v1.py (shown). Brief, real problems only, line + fix. End with RUN or FIX FIRST.
+=== PREREG ===
+# PREREG 6 Dec 2026: the owner's entry scorecard v2 (any of his signs opens a candidate; all lines scored; learned weights 2019-2020; one judged run 2022-2025)
+
+Written before any number below is computed. Supersedes v1 (never run). Owner: "the trigger aint massive engulfing could be everything we
+discussed past two days"; "entry 1 scorecard combining all those inputs"; earlier "model learn weight" (approved 5 Dec).
+
+## Candidates (decision at the close of 1m bar m, side +1 call / -1 put, 09:36-15:44 New York)
+A minute and side is a candidate when ANY of these fires: an engine candidate of the full read (`fr_out/cands.parquet`, engine
+059c7ca342e2c470: recovery, rejection, pullback-hold or continuation, on 1m or 5m), or a massive engulfing (1m bar j opposite in colour to
+j-1, body covering it, body >= 2 x j-1's body). Hard gate (owner: no entries when overbought / oversold): side x z <= 1 on the 1m, 5m and 15m
+Bollinger bands, all three known. De-clustering: the first candidate per day and side, then nothing on that side for 10 minutes. Entry at
+the open of m+1.
+
+## Lines
+- Engine signs (max over that minute's engine candidates on that side; 0 if none): s0 level, s1 wick, s2 follow-through, s3 engulfing, s4
+  Bollinger mid reclaim, s5 key EMA / VWAP reclaim, s6 big candle on volume; verdict flags (recovery or rejection, pullback-hold,
+  continuation); test count of the level (capped at 5, scaled 0-1).
+- Owner lines of 6 Dec: massive engulfing (>= 2 x); volume spike (bar j volume >= 2 x the median of the 20 bars before); 15m mid side; 15m
+  trend label = side; 5m trend label not against; lower / upper band holds in trend check NOT firing; call; wick on j or j-1 >= body on the
+  trade's side; momentum (1m EMA 9 vs EMA 20 on the side); reversal (close j-1 vs close j-6 against the side by >= 0.5 U).
+
+## Weights (2019-2020 only, then frozen)
+L2-regularised logistic regression of "first touch at +-1 U goes the trade's way" (resolved candidates only; the rule and 1-second ties of
+`PREREG_2026-12-06_first-touch-direction_v1.md`) on the lines (standardised on 2019-2020). The penalty is chosen from {0.01, 0.1, 1} by
+5-fold cross-validation with whole days kept together (log-loss). Cuts on the predicted probability: top third, bottom third and top tenth
+from 2019-2020. Frozen with the hashes of this script, the engine and the first-touch code; the judged run is write-once.
+
+## Judged run (2022-01-10 to 2025-11-19, once). Primary, all must hold:
+(1) top-third first-touch share above 50% with a day-clustered 2.5% bound above 50%; (2) above 50% in at least 3 of 2022-2025; (3) above
+the bottom third, paired per day (bound above 0); (4) above 20 random minutes per candidate (same day and side), paired per day over the
+resolved top-third candidates (bound above 0).
+Shown: top tenth (the owner expects 60%+ when everything is combined); deciles; calls / puts; the weights; top-third count per day; fixed
+5 / 15-minute moves; the 2019-2020 cross-validated share of the top third.
+- Contamination stated: some lines came from Replay Fifteen cases dated 2022-2025 (6 of about 970 sessions) and the engine's cut-offs were
+  set on 2019-2020; the full read's own judged trades were on 2022-2025 (a different rule).
+- A pass leads to forward paper days and the 2021 check; a fail is reported with the decile table and the weights.
+=== SCRIPT ===
+"""Owner's entry scorecard v2 (PREREG_2026-12-06_entry-scorecard_v2.md). FR_MODE2=fit (2019-2020, freezes) | judge (2022-2025, write-once)."""
+import os, sys, json, hashlib
+MODE2 = os.environ.get("FR_MODE2", "fit"); sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+SELF = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16]
+WORLD = World(O0, H0, L0, C0, V0); SEC = os.path.expanduser("~/mm/spy1s/out"); M_FIRST, M_LAST = 577, 944
+_src = open("fr_ft_v1.py").read(); FTH = hashlib.sha256(_src.encode()).hexdigest()[:16]; exec(_src[_src.index("def load_sec"):_src.index("def job")])
+FROZEN, JUDGED = os.path.join(OUT, "scorecard2_frozen.json"), os.path.join(OUT, "scorecard2_judge.json")
+LINES = ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "v_turn", "v_pull", "v_cont", "tests", "meng", "spike", "mid15", "trend15", "t5_ok", "band_ok", "call", "wick", "mom", "rev"]
+if MODE2 == "fit": Y0, Y1 = 20190101, 20201231
+elif MODE2 == "judge": Y0, Y1 = 20220110, 20251119
+else: raise SystemExit("FR_MODE2 must be fit or judge")
+DAYS = [d for d in ALLD if Y0 <= d <= Y1]; assert DAYS
+
+
+def roll_band(X):
+    flat = X.reshape(-1); ok = np.isfinite(flat); mid = np.full(flat.shape, np.nan); sd = np.full(flat.shape, np.nan)
+    s_ = pd.Series(flat[ok]); mid[ok] = s_.rolling(20, min_periods=20).mean().to_numpy(); sd[ok] = s_.rolling(20, min_periods=20).std(ddof=0).to_numpy()
+    return mid, sd
+
+
+M1, S1 = [a.reshape(C0.shape) for a in roll_band(C0)]; UP1, DN1 = M1 + 2 * S1, M1 - 2 * S1
+BANDS = {5: (WORLD.c5, *roll_band(WORLD.c5)), 15: (WORLD.c15, *roll_band(WORLD.c15))}
+
+
+def band_at(tf, i, m):
+    X, mid, sd = BANDS[tf]; n = X.shape[1]; q = (m - 575) // 5 if tf == 5 else (m - 585) // 15; k = i * n + q; ks = k
+    while ks >= 0 and not np.isfinite(mid[ks]) and k - ks < n: ks -= 1
+    if ks < 0 or not np.isfinite(mid[ks]) or not sd[ks] > 0: return np.nan, np.nan, np.nan
+    return X.reshape(-1)[ks], mid[ks], sd[ks]
+
+
+CD = pd.read_parquet(os.path.join(OUT, "cands.parquet")); CD = CD[(CD["di"] >= Y0) & (CD["di"] <= Y1)]; CBY = {int(d): g for d, g in CD.groupby("di")}
+
+
+def is_meng(o, c, j, side):
+    if j < 1 or not all(np.isfinite(x) for x in (o[j], c[j], o[j - 1], c[j - 1])): return False
+    if not (side * (c[j] - o[j]) > 0 and side * (c[j - 1] - o[j - 1]) < 0): return False
+    if not (max(o[j], c[j]) >= max(o[j - 1], c[j - 1]) and min(o[j], c[j]) <= min(o[j - 1], c[j - 1])): return False
+    return abs(c[j] - o[j]) >= 2 * abs(c[j - 1] - o[j - 1])
+
+
+def job(args):
+    d, = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); o, h, l, c, v = day.o, day.h, day.l, day.c, day.v
+    g = CBY.get(d); eng = {}
+    if g is not None:
+        for (m, side), gg in g.groupby(["m", "side"]):
+            vd = set(gg["verdict"])
+            eng[(int(m), int(side))] = dict(**{f"s{k}": float(gg[f"s{k}"].max()) for k in range(7)}, v_turn=int(bool(vd & {"recovery", "rejection"})),
+                                            v_pull=int("pullback-hold" in vd), v_cont=int("continuation" in vd), tests=float(min(gg["tests"].max(), 5)) / 5.0)
+    rng = np.random.default_rng(d); out = []
+    for side in (1, -1):
+        last = -100
+        for m in range(M_FIRST, M_LAST + 1):
+            j = m - 571
+            if m - last < 10 or j < 21 or not np.isfinite(c[j]): continue
+            me = is_meng(o, c, j, side); e = eng.get((m, side))
+            if e is None and not me: continue
+            zz = [side * (c[j] - M1[i, j]) / (2 * S1[i, j]) if np.isfinite(M1[i, j]) and S1[i, j] > 0 else np.nan]
+            for tf in (5, 15):
+                _, mid_, sd_ = band_at(tf, i, m); zz.append(side * (c[j] - mid_) / (2 * sd_) if np.isfinite(mid_) else np.nan)
+            if not (np.isfinite(zz).all() and max(zz) <= 1): continue                                       # hard gate: not stretched
+            last = m
+            e = e or dict(**{f"s{k}": 0.0 for k in range(7)}, v_turn=0, v_pull=0, v_cont=0, tests=0.0)
+            vm = np.nanmedian(v[j - 20:j]); c15, mid15, _ = band_at(15, i, m); t5, t15 = day.trend(5, m), day.trend(15, m); u_ = day.U(m)
+            v1 = False
+            if t5 == -side:
+                for k in (j - 2, j - 1, j):
+                    touched = (l[k] <= DN1[i, k] and c[k] >= DN1[i, k]) if side < 0 else (h[k] >= UP1[i, k] and c[k] <= UP1[i, k])
+                    if touched and any((c[k2] >= M1[i, k2]) if side < 0 else (c[k2] <= M1[i, k2]) for k2 in range(k + 1, j + 1)): v1 = True; break
+            wk = lambda k: ((min(o[k], c[k]) - l[k]) if side > 0 else (h[k] - max(o[k], c[k]))) >= abs(c[k] - o[k])
+            e9, e20 = WORLD.e9[i, j], WORLD.e20[i, j]
+            L = dict(e, meng=int(me), spike=int(np.isfinite(vm) and vm > 0 and v[j] >= 2 * vm), mid15=int(np.isfinite(c15) and side * (c15 - mid15) > 0),
+                     trend15=int(t15 == side), t5_ok=int(t5 != -side), band_ok=int(not v1), call=int(side == 1), wick=int(wk(j) or wk(j - 1)),
+                     mom=int(np.isfinite(e9) and np.isfinite(e20) and side * (e9 - e20) > 0),
+                     rev=int(np.isfinite(u_) and np.isfinite(c[j - 6]) and np.isfinite(c[j - 1]) and side * (c[j - 1] - c[j - 6]) <= -0.5 * u_))
+            ft, tm, why = first_touch(day, sec, m, side, 1.0)
+            cw = cn = 0
+            for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
+                r0 = first_touch(day, sec, int(mm), side, 1.0)[0]
+                if r0 != 0: cn += 1; cw += int(r0 > 0)
+            je = j + 1; f = lambda k: side * (o[je + k] / o[je] - 1) * 1e4 if je + k < 390 and np.isfinite(o[je + k]) and np.isfinite(o[je]) else np.nan
+            out.append(dict(di=d, m=m, side=side, ft=ft, why=why, ctl_w=cw, ctl_n=cn, f5=f(5), f15=f(15), **L))
+    return out
+
+
+def share(x):
+    x = x[x["ft"] != 0]
+    if len(x) < 20: return {"n": int(len(x)), "insufficient": True}
+    w = (x["ft"] > 0).astype(float); g = x.assign(w=w).groupby("di")["w"]; sm, cn = g.sum().to_numpy(), g.count().to_numpy()
+    bt = sm[(bi := np.random.default_rng(22).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "share": float(w.mean()), "lb": float(np.percentile(bt, 2.5)),
+            "by_year": {int(y): float((g_["ft"] > 0).mean()) for y, g_ in x.groupby(x["di"] // 10000)}}
+
+
+def paired(a, bw):
+    ea = a[a.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean(); jj = ea.index.intersection(bw.dropna().index); dd = (ea[jj] - bw[jj]).to_numpy()
+    if len(dd) < 2: return {"days": int(len(dd)), "insufficient": True}
+    bi = np.random.default_rng(23).integers(0, len(dd), (4000, len(dd))); return {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+
+
+if __name__ == "__main__":
+    if os.path.exists(JUDGED): raise SystemExit("refused: the judged run has already been made (write-once)")
+    if MODE2 == "judge":
+        if not os.path.exists(FROZEN): raise SystemExit("refused: no frozen weights")
+        FZ = json.load(open(FROZEN))
+        if FZ["script"] != SELF or FZ["engine"] != _h or FZ["ft"] != FTH: raise SystemExit("refused: script, engine or first-touch code changed since the fit")
+    A = pd.DataFrame([x for r_ in run_pool(job, [(d,) for d in DAYS]) for x in r_]); A.to_parquet(os.path.join(OUT, f"score2_{MODE2}.parquet"))
+    if MODE2 == "fit":
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.model_selection import GroupKFold
+        Rz = A[A.ft != 0].reset_index(drop=True); X = Rz[LINES].to_numpy(float); y = (Rz.ft > 0).astype(int).to_numpy(); grp = Rz["di"].to_numpy()
+        mu, sd = X.mean(0), X.std(0); sd[sd == 0] = 1.0; Xs = (X - mu) / sd
+        cv, oof = {}, {}
+        for C_ in (0.01, 0.1, 1.0):
+            p = np.zeros(len(y))
+            for tr, te in GroupKFold(5).split(Xs, y, grp):
+                p[te] = LogisticRegression(C=C_, max_iter=2000).fit(Xs[tr], y[tr]).predict_proba(Xs[te])[:, 1]
+            cv[str(C_)] = float(-np.mean(y * np.log(np.clip(p, 1e-9, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-9, 1)))); oof[str(C_)] = p
+        Cb = min(cv, key=cv.get); M_ = LogisticRegression(C=float(Cb), max_iter=2000).fit(Xs, y)
+        Xa = (A[LINES].to_numpy(float) - mu) / sd; A["p"] = M_.predict_proba(Xa)[:, 1]
+        cut, lo, c10 = [float(A["p"].quantile(q)) for q in (2 / 3, 1 / 3, 0.9)]
+        if not cut > lo: raise SystemExit("ties: thirds overlap")
+        Rz["oof"] = oof[Cb]; oc = float(Rz["oof"].quantile(2 / 3))
+        FZ = {"lines": LINES, "mu": mu.tolist(), "sd": sd.tolist(), "coef": M_.coef_[0].tolist(), "intercept": float(M_.intercept_[0]), "C": float(Cb), "cv_logloss": cv,
+              "cut_top_third": cut, "cut_bottom_third": lo, "cut_top_tenth": c10, "script": SELF, "engine": _h, "ft": FTH, "fit_candidates": int(len(A)),
+              "fit_per_day": float(len(A) / len(DAYS)), "fit_top_third_in_sample": share(A[A.p >= cut]), "fit_top_third_cross_validated": share(Rz[Rz.oof >= oc]),
+              "fit_all": share(A), "weights_readable": dict(zip(LINES, (M_.coef_[0] / sd).round(4).tolist()))}
+        json.dump(FZ, open(FROZEN, "w"), indent=1, default=float); print(json.dumps(FZ, indent=1, default=float))
+    else:
+        Xa = (A[LINES].to_numpy(float) - np.array(FZ["mu"])) / np.array(FZ["sd"]); z = Xa @ np.array(FZ["coef"]) + FZ["intercept"]; A["p"] = 1 / (1 + np.exp(-z))
+        top, bot = A[A.p >= FZ["cut_top_third"]], A[A.p <= FZ["cut_bottom_third"]]; assert not (set(top.index) & set(bot.index))
+        g_ = top[top.ft != 0].groupby("di")[["ctl_w", "ctl_n"]].sum(); ctl = g_["ctl_w"] / g_["ctl_n"].where(g_["ctl_n"] > 0)
+        bot_day = bot[bot.ft != 0].assign(w=lambda q: (q.ft > 0).astype(float)).groupby("di")["w"].mean()
+        out = {"candidates": int(len(A)), "per_day": float(len(A) / len(DAYS)), "top_third": share(top), "bottom_third": share(bot), "all": share(A),
+               "top_tenth": share(A[A.p >= FZ["cut_top_tenth"]]), "top_minus_bottom": paired(top, bot_day), "top_minus_random": paired(top, ctl),
+               "top_calls": share(top[top.side == 1]), "top_puts": share(top[top.side == -1]), "top_per_day": float(len(top) / len(DAYS)),
+               "top_f5": float(top["f5"].mean()), "top_f15": float(top["f15"].mean()), "realised_shares": {"top": float(len(top) / len(A)), "bottom": float(len(bot) / len(A))}}
+        dec = pd.qcut(A["p"].rank(method="first"), 10, labels=False); out["by_decile"] = {int(q): share(A[dec == q]).get("share") for q in range(10)}
+        t = out["top_third"]; yrs = t.get("by_year", {}); npos = sum(1 for y_ in (2022, 2023, 2024, 2025) if yrs.get(y_, 0) > 0.5)
+        out["pass"] = bool(not t.get("insufficient") and t["share"] > 0.5 and t["lb"] > 0.5 and npos >= 3 and out["top_minus_bottom"].get("lb", -1) > 0 and out["top_minus_random"].get("lb", -1) > 0)
+        json.dump(out, open(JUDGED, "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))
+=== fr_ft_v1.py ===
+"""First-touch direction of full-read arm A entries, 2019-2020 (PREREG_2026-12-06_first-touch-direction_v1.md, part 1). Engine unchanged."""
+import os, sys, json, hashlib
+sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+WORLD = World(O0, H0, L0, C0, V0)
+SEC = os.path.expanduser("~/mm/spy1s/out"); KS = (1.0, 0.5, 2.0); M_FIRST, M_LAST = 577, 945
+T = pd.read_parquet(os.path.join(OUT, "exit_trades_2019_2020.parquet")); assert T["di"].min() >= 20190101 and T["di"].max() <= 20201231 and len(T) == 1200
+
+
+def load_sec(d, i):
+    p = os.path.join(SEC, f"{d}.parquet")
+    if not os.path.exists(p): return None
+    x = pd.read_parquet(p); assert str(x["ts"].dt.tz) == "America/New_York"
+    sod = (x["ts"].dt.hour * 3600 + x["ts"].dt.minute * 60 + x["ts"].dt.second).to_numpy(); c = np.round(x["c"].to_numpy(float) * 1e4)
+    j = sod // 60 + 1 - 571; ok = (j >= 0) & (j < 390); sod, c, j = sod[ok], c[ok], j[ok]
+    keep = np.isfinite(c) & np.isfinite(L0[i, j]) & (c >= L0[i, j] - 200) & (c <= H0[i, j] + 200)
+    if keep.any(): assert abs(np.nanmedian(c[keep]) / np.nanmedian(C0[i]) - 1) < 0.01            # audit (Qwen 1): same price units as the engine
+    return sod[keep], c[keep]
+
+
+def first_touch(day, sec, m, side, k):
+    """+1 favourable line first, -1 adverse first, 0 neither / unresolved; and minutes to the touch."""
+    o, h, l = day.o, day.h, day.l; je = m - 571 + 1; u = day.U(m)
+    if je >= 390 or not np.isfinite(o[je]) or not np.isfinite(u) or u <= 0: return 0, np.nan, "none"
+    e = o[je]; up, dn = e + k * u, e - k * u
+    hh, ll = np.nan_to_num(h[je:], nan=-np.inf), np.nan_to_num(l[je:], nan=np.inf)
+    a_up = np.flatnonzero(hh >= up); a_dn = np.flatnonzero(ll <= dn)
+    iu = a_up[0] if len(a_up) else 10 ** 6; idn = a_dn[0] if len(a_dn) else 10 ** 6
+    if iu == idn == 10 ** 6: return 0, np.nan, "none"
+    if iu != idn: first_up = iu < idn; t = min(iu, idn)
+    else:                                                                                     # both lines inside one minute: resolve with seconds
+        t = iu
+        if sec is None: return 0, np.nan, "tie_no_seconds"
+        sod, c = sec; bar_m = je + t + 571; a, b = np.searchsorted(sod, (bar_m - 1) * 60), np.searchsorted(sod, bar_m * 60)
+        cc = c[a:b]; hit = np.flatnonzero((cc >= up) | (cc <= dn))
+        if not len(hit): return 0, np.nan, "tie_no_second_beyond"
+        first_up = cc[hit[0]] >= up
+    return (1 if (first_up == (side > 0)) else -1), float(t + 1), ("tie_resolved" if iu == idn else "clean")
+
+
+def job(args):
+    d, rows = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); rng = np.random.default_rng(d); out, ctl = [], []
+    for r_ in rows:
+        m, side = int(r_["m"]), int(r_["side"]); rec = dict(di=d, m=m, side=side)
+        for k in KS: rec[f"ft{k}"], rec[f"tm{k}"], rec[f"why{k}"] = first_touch(day, sec, m, side, k)
+        out.append(rec)
+        for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
+            cr = dict(di=d, side=side)
+            for k in KS: cr[f"ft{k}"] = first_touch(day, sec, int(mm), side, k)[0]
+            ctl.append(cr)
+    return out, ctl
+
+
+def share(x, col):
+    x = x[x[col] != 0]
+    if len(x) < 20: return {"n": int(len(x)), "insufficient": True}
+    w = (x[col] > 0).astype(float); g = x.assign(w=w).groupby("di")["w"]; sm, cn = g.sum().to_numpy(), g.count().to_numpy()
+    bt = sm[(bi := np.random.default_rng(14).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
+    yr = lambda q: float((x[q][col] > 0).mean()) if q.any() else float("nan")
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "share": float(w.mean()), "lb": float(np.percentile(bt, 2.5)),
+            "y2019": yr(x["di"] < 20200101), "y2020": yr(x["di"] >= 20200101)}
+
+
+if __name__ == "__main__":
+    res = run_pool(job, [(int(d), g.to_dict("records")) for d, g in T.groupby("di")])
+    E = pd.DataFrame([x for r_ in res for x in r_[0]]); R = pd.DataFrame([x for r_ in res for x in r_[1]])
+    E.to_parquet(os.path.join(OUT, "ft_trades_2019_2020.parquet"))
+    out = {"trades": int(len(E))}
+    for k in KS:
+        c = f"ft{k}"; out[f"k{k}"] = {"entries": share(E, c), "control": share(R, c), "unresolved_share": float((E[c] == 0).mean()), "why_counts": {str(a): int(b) for a, b in E[f"why{k}"].value_counts().items()},
+                                      "mean_minutes_to_touch": float(E.loc[E[c] != 0, f"tm{k}"].mean()),
+                                      "by_side": {str(s): share(g, c) for s, g in E.groupby("side")}}
+    c = "ft1.0"; ea = E[E[c] != 0].assign(w=lambda z: (z[c] > 0).astype(float)).groupby("di")["w"].mean()
+    ra = R[R[c] != 0].assign(w=lambda z: (z[c] > 0).astype(float)).groupby("di")["w"].mean(); jj = ea.index.intersection(ra.index); dd = (ea[jj] - ra[jj]).to_numpy()
+    bi = np.random.default_rng(15).integers(0, len(dd), (4000, len(dd))); out["paired_entries_minus_control_k1"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+    V = pd.read_parquet(os.path.join(OUT, "veto_trades_2019_2020.parquet"))[["di", "m", "side", "veto"]]; assert not V.duplicated(["di", "m", "side"]).any()
+    EV = E.merge(V, on=["di", "m", "side"], how="left"); assert len(EV) == len(E) and EV["veto"].notna().all()                    # audit (Qwen 2)
+    out["k1_kept_by_owner_checks"] = share(EV[EV["veto"] == False], c); out["k1_vetoed_by_owner_checks"] = share(EV[EV["veto"] == True], c)   # noqa: E712
+    s = out["k1.0"]["entries"]; p = out["paired_entries_minus_control_k1"]
+    if s.get("insufficient"): raise SystemExit("too few resolved entries to score")                                                  # audit (Qwen 3)
+    out["pass"] = bool(s.get("share", 0) > 0.5 and s.get("lb", 0) > 0.5 and s.get("y2019", 0) > 0.5 and s.get("y2020", 0) > 0.5 and p["lb"] > 0)
+    json.dump(out, open(os.path.join(OUT, "ft_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))
+=== ENGINE World, Day.U, trend, candidates_at, to_rows ===
+class World:
+    """All causal arrays for one version of the prices (real, planted, mirrored or spoiled). Rows = DAYS_ALL[:nd]."""
+    def __init__(self, O, H, L, C, V):
+        self.O, self.H, self.L, self.C, self.V = O, H, L, C, V; nd = O.shape[0]
+        def obs_ind(X, fn):                                                             # audit 2 (Kimi): indicators over OBSERVED bars only, mapped back (no phantom bars after early closes)
+            flat = X.reshape(-1); ok = np.isfinite(flat); out = np.full(flat.shape, np.nan)
+            out[ok] = fn(flat[ok]); return out.reshape(X.shape)
+        self.e9, self.e20 = obs_ind(C, lambda s: ema(s, 9)), obs_ind(C, lambda s: ema(s, 20))
+        self.bb1 = obs_ind(C, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
+        tp = (H + L + C) / 3.0; vv = np.nan_to_num(V); self.vwap = np.cumsum(np.nan_to_num(tp) * vv, 1) / np.maximum(np.cumsum(vv, 1), 1)
+        comp = (np.isfinite(C) & np.isfinite(O) & np.isfinite(H) & np.isfinite(L)).reshape(nd, 78, 5).all(2)
+        o5 = O[:, 0::5].copy(); c5 = C[:, 4::5].copy()
+        with np.errstate(all="ignore"):
+            import warnings; warnings.simplefilter("ignore")
+            h5 = np.nanmax(H.reshape(nd, 78, 5), 2); l5 = np.nanmin(L.reshape(nd, 78, 5), 2); v5 = np.nansum(V.reshape(nd, 78, 5), 2)
+            comp15 = comp.reshape(nd, 26, 3).all(2)
+            self.h15 = np.nanmax(H.reshape(nd, 26, 15), 2); self.l15 = np.nanmin(L.reshape(nd, 26, 15), 2)
+        for z in (o5, h5, l5, c5, v5): z[~comp] = np.nan
+        self.o5, self.h5, self.l5, self.c5, self.v5, self.comp5 = o5, h5, l5, c5, v5, comp
+        self.e9_5, self.e20_5, self.e50_5 = obs_ind(c5, lambda s: ema(s, 9)), obs_ind(c5, lambda s: ema(s, 20)), obs_ind(c5, lambda s: ema(s, 50))
+        self.bb5 = obs_ind(c5, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
+        self.o15 = O[:, 0::15].copy(); self.c15 = C[:, 14::15].copy()
+        for z in (self.o15, self.c15, self.h15, self.l15): z[~comp15] = np.nan
+    def __init__(self, Wd, d):
+        self.w, self.d, self.i = Wd, d, ROW[d]; i = self.i
+        self.o, self.h, self.l, self.c, self.v = Wd.O[i], Wd.H[i], Wd.L[i], Wd.C[i], Wd.V[i]
+        self.prev_u = float(Wd.du[i - 1]) if i > 0 and ERA(int(DAYS_ALL[i - 1])) == ERA(d) and np.isfinite(Wd.du[i - 1]) else np.nan
+        rng5 = Wd.h5[i] - Wd.l5[i]; self.U5 = np.full(78, np.nan); acc = []
+        for q in range(78):
+            if Wd.comp5[i, q]: acc.append(rng5[q])
+            self.U5[q] = float(np.mean(acc)) if len(acc) >= 3 else self.prev_u               # audit B1: never a future candle
+        self.K = {tf: self.candles(tf) for tf in (1, 5, 15)}; self.Kend = {tf: [k[0] for k in self.K[tf]] for tf in (1, 5, 15)}
+        self.swings = {tf: self.zigzag(tf) for tf in (1, 5, 15)}
+        self.lv = {5: self.levels(5), 1: self.levels(1)}
+
+    def U(self, m):
+        q = (m - 575) // 5
+        return float(self.U5[min(q, 77)]) if q >= 0 else self.prev_u
+
+    def candles(self, tf):
+        w, i, out = self.w, self.i, []
+    def trend(self, tf, m):
+        u = self.U(m); s = [x for x in self.swings[tf] if x[0] <= m]
+        lows = [x[2] for x in s if x[1] == "L"][-2:]; highs = [x[2] for x in s if x[1] == "H"][-2:]
+        if len(lows) < 2 or len(highs) < 2 or not np.isfinite(u): return 0
+        L1, L2 = lows; H1, H2 = highs; t = 0.5 * u
+        up = (L2 >= L1 - t and H2 > H1 + t) or (L2 > L1 + t); dn = (H2 <= H1 + t and L2 < L1 - t) or (H2 < H1 - t)
+        return 0 if up == dn else (1 if up else -1)
+
+def candidates_at(day, m):
+    """All candidates at clock m: list of dict(m, side, tf, verdict, s (7), clarity, stop, tests, u, t1, t5, t15)."""
+    out = []; u = day.U(m); j = m - 571
+    if j < 0 or not np.isfinite(day.c[j]) or not np.isfinite(u) or u <= 0: return out
+    tr5 = day.trend(5, m)
+    for tf in (1, 5):
+        K = candle_list_up_to(day, tf, m)
+        if len(K) < 3: continue
+        if tf == 1 and K[-1][0] != m: continue
+        if tf == 5 and m - K[-1][0] >= 5: continue
+        sw = [x for x in day.swings[tf] if x[0] <= m]
+        for side in (1, -1):
+            verdict, p_use = None, None
+            for p in (len(K) - 1, len(K) - 2):
+                if p < 2: continue
+                e, o, h, l, c, v = K[p]
+                ext = l if side > 0 else h
+                lows3 = [x[3] for x in K[p - 2:p + 1]] if side > 0 else [-x[2] for x in K[p - 2:p + 1]]
+                at_lvl = day.level_score(e, side, ext, ext_before=e - (tf - 1))[0] >= 0.5   # day extreme from bars before this candle's first bar
+                ext_ok = (l if side > 0 else -h) <= min(lows3) or at_lvl
+                half = ((c - l) / (h - l) >= 0.5) if (side > 0 and h > l) else (((h - c) / (h - l) >= 0.5) if h > l else False)
+                body = abs(c - o); wick = (min(o, c) - l) if side > 0 else (h - max(o, c))
+                ft = p + 1 < len(K) and side * (K[p + 1][4] - c) > 0
+                eng = side * (c - o) > 0 and max(o, c) >= max(K[p - 1][1], K[p - 1][4]) and min(o, c) <= min(K[p - 1][1], K[p - 1][4])
+                if ext_ok and (ft or (half and (wick >= body or eng))): verdict, p_use = ("recovery" if side > 0 else "rejection"), p; break
+            if verdict is None and tr5 == side:
+                sl = [x[2] for x in day.swings[5] if x[0] <= m and x[1] == ("L" if side > 0 else "H")]
+                last3 = K[-3:]; pull = any(side * (x[4] - x[1]) < 0 for x in last3)
+                held = side * ((K[-1][3] - K[-2][3]) if side > 0 else (K[-1][2] - K[-2][2])) >= 0
+                above = bool(sl) and all(side * ((x[3] if side > 0 else x[2]) - sl[-1]) > 0 for x in last3)
+                if pull and held and above: verdict, p_use = "pullback-hold", len(K) - 1
+            if verdict is None and (tr5 == side or tr5 == 0):                               # continuation: beyond the last swing extreme or an opposing zone edge by more than its own tol
+                c = K[-1][4]; refs = []
+                sx = [x[2] for x in sw if x[1] == ("H" if side > 0 else "L")]
+                if sx: refs.append((sx[-1], 0.5 * u))
+                for zz in day.zones_at(K[-1][0] - 1, -side, kinds=("zone5", "zone1")): refs.append(((zz["hi"] if side > 0 else zz["lo"]), zz["tol"]))   # audit 2 (Fable 2): zones known before the breaking candle closed
+                for ref, tol_ in refs:
+                    if side * (c - ref) > tol_: verdict, p_use = "continuation", len(K) - 1; break
+            if verdict is None: continue
+            e, o, h, l, c, v = K[p_use]
+            lvl, stop, ntest = day.level_score(e, side, l if side > 0 else h, ext_before=e - (tf - 1))   # audit B3: level and stop both at the pattern candle's end
+            ue = day.U(e)
+            if stop is None: stop = (l - 0.5 * ue) if side > 0 else (h + 0.5 * ue)            # audit 2 (Kimi): fallback stop with U known at the pattern end
+            s = (lvl,) + scores_for(day, tf, K, p_use, side, m)
+            out.append(dict(m=m, side=side, tf=tf, verdict=verdict, s=s, clarity=float(np.dot(W, s) / sum(W)), stop=float(stop), tests=int(ntest), u=float(u),
+                            t1=day.trend(1, m), t5=tr5, t15=day.trend(15, m)))
+    return out
+
+
+def last_dec(day):
+    nb = np.flatnonzero(np.isfinite(day.c))
+    return min(LAST_DEC, 571 + int(nb[-1]) - HOLD - 1) if len(nb) else FIRST_DEC - 1
+
+
+def all_candidates(day): return [cd for m in range(FIRST_DEC, last_dec(day) + 1) for cd in candidates_at(day, m)]
+def to_rows(d, cs): return [dict(di=d, **{k: v for k, v in cd.items() if k != "s"}, **{f"s{k}": cd["s"][k] for k in range(7)}) for cd in cs]
+def from_rows(rows): return [dict(**{k: r_[k] for k in ("m", "side", "tf", "verdict", "clarity", "stop", "tests", "u", "t1", "t5", "t15")}, s=tuple(r_[f"s{k}"] for k in range(7)), u_rel=r_.get("u_rel", 1.0)) for r_ in rows]

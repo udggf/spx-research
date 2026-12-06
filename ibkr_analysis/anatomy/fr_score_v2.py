@@ -11,7 +11,9 @@ LINES = ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "v_turn", "v_pull", "v_cont",
 if MODE2 == "fit": Y0, Y1 = 20190101, 20201231
 elif MODE2 == "judge": Y0, Y1 = 20220110, 20251119
 else: raise SystemExit("FR_MODE2 must be fit or judge")
-DAYS = [d for d in ALLD if Y0 <= d <= Y1]; assert DAYS
+DAYS = [d for d in ALLD if Y0 <= d <= Y1 and os.path.exists(os.path.join(SEC, f"{d}.parquet"))]; assert DAYS                  # audit (Qwen 1)
+NO_SEC = [d for d in ALLD if Y0 <= d <= Y1 and d not in set(DAYS)]
+CH = hashlib.sha256(open(os.path.join(OUT, "cands.parquet"), "rb").read()).hexdigest()[:16]                                        # audit (Qwen 2)
 
 
 def roll_band(X):
@@ -42,19 +44,22 @@ def is_meng(o, c, j, side):
 
 
 def job(args):
-    d, = args; i = ROW[d]; day = Day(WORLD, d); sec = load_sec(d, i); o, h, l, c, v = day.o, day.h, day.l, day.c, day.v
+    d, = args; i = ROW[d]; day = Day(WORLD, d)
+    try: sec = load_sec(d, i)
+    except AssertionError: return [dict(di=d, bad_day=True)]                                                                       # audit (Qwen 1): reported, not silent
+    o, h, l, c, v = day.o, day.h, day.l, day.c, day.v
     g = CBY.get(d); eng = {}
     if g is not None:
         for (m, side), gg in g.groupby(["m", "side"]):
             vd = set(gg["verdict"])
             eng[(int(m), int(side))] = dict(**{f"s{k}": float(gg[f"s{k}"].max()) for k in range(7)}, v_turn=int(bool(vd & {"recovery", "rejection"})),
                                             v_pull=int("pullback-hold" in vd), v_cont=int("continuation" in vd), tests=float(min(gg["tests"].max(), 5)) / 5.0)
-    rng = np.random.default_rng(d); out = []
+    out = []
     for side in (1, -1):
         last = -100
         for m in range(M_FIRST, M_LAST + 1):
             j = m - 571
-            if m - last < 10 or j < 21 or not np.isfinite(c[j]): continue
+            if m - last < 10 or j < 6 or not np.isfinite(c[j]): continue                                                  # audit (Qwen 3): 09:36 onward
             me = is_meng(o, c, j, side); e = eng.get((m, side))
             if e is None and not me: continue
             zz = [side * (c[j] - M1[i, j]) / (2 * S1[i, j]) if np.isfinite(M1[i, j]) and S1[i, j] > 0 else np.nan]
@@ -63,7 +68,7 @@ def job(args):
             if not (np.isfinite(zz).all() and max(zz) <= 1): continue                                       # hard gate: not stretched
             last = m
             e = e or dict(**{f"s{k}": 0.0 for k in range(7)}, v_turn=0, v_pull=0, v_cont=0, tests=0.0)
-            vm = np.nanmedian(v[j - 20:j]); c15, mid15, _ = band_at(15, i, m); t5, t15 = day.trend(5, m), day.trend(15, m); u_ = day.U(m)
+            vm = np.nanmedian(v[max(0, j - 20):j]); c15, mid15, _ = band_at(15, i, m); t5, t15 = day.trend(5, m), day.trend(15, m); u_ = day.U(m)
             v1 = False
             if t5 == -side:
                 for k in (j - 2, j - 1, j):
@@ -76,7 +81,7 @@ def job(args):
                      mom=int(np.isfinite(e9) and np.isfinite(e20) and side * (e9 - e20) > 0),
                      rev=int(np.isfinite(u_) and np.isfinite(c[j - 6]) and np.isfinite(c[j - 1]) and side * (c[j - 1] - c[j - 6]) <= -0.5 * u_))
             ft, tm, why = first_touch(day, sec, m, side, 1.0)
-            cw = cn = 0
+            cw = cn = 0; rng = np.random.default_rng([d, m, (side + 1) // 2])                                             # audit (Qwen 5): seeded per candidate
             for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
                 r0 = first_touch(day, sec, int(mm), side, 1.0)[0]
                 if r0 != 0: cn += 1; cw += int(r0 > 0)
@@ -102,11 +107,15 @@ def paired(a, bw):
 
 if __name__ == "__main__":
     if os.path.exists(JUDGED): raise SystemExit("refused: the judged run has already been made (write-once)")
+    if MODE2 == "fit" and os.path.exists(FROZEN): raise SystemExit("refused: the fit is already frozen (write-once)")             # audit (Qwen 2)
     if MODE2 == "judge":
         if not os.path.exists(FROZEN): raise SystemExit("refused: no frozen weights")
         FZ = json.load(open(FROZEN))
-        if FZ["script"] != SELF or FZ["engine"] != _h or FZ["ft"] != FTH: raise SystemExit("refused: script, engine or first-touch code changed since the fit")
-    A = pd.DataFrame([x for r_ in run_pool(job, [(d,) for d in DAYS]) for x in r_]); A.to_parquet(os.path.join(OUT, f"score2_{MODE2}.parquet"))
+        if FZ["script"] != SELF or FZ["engine"] != _h or FZ["ft"] != FTH or FZ["cands"] != CH: raise SystemExit("refused: script, engine or first-touch code changed since the fit")
+    A = pd.DataFrame([x for r_ in run_pool(job, [(d,) for d in DAYS]) for x in r_])
+    BAD = sorted(int(x) for x in A.loc[A.get("bad_day", pd.Series(False, index=A.index)).fillna(False).astype(bool), "di"]) if "bad_day" in A else []
+    A = A[~A["di"].isin(BAD)].drop(columns=[c_ for c_ in ("bad_day",) if c_ in A]); USED = sorted(set(DAYS) - set(BAD))
+    A.to_parquet(os.path.join(OUT, f"score2_{MODE2}.parquet"))
     if MODE2 == "fit":
         from sklearn.linear_model import LogisticRegression
         from sklearn.model_selection import GroupKFold
@@ -115,8 +124,9 @@ if __name__ == "__main__":
         cv, oof = {}, {}
         for C_ in (0.01, 0.1, 1.0):
             p = np.zeros(len(y))
-            for tr, te in GroupKFold(5).split(Xs, y, grp):
-                p[te] = LogisticRegression(C=C_, max_iter=2000).fit(Xs[tr], y[tr]).predict_proba(Xs[te])[:, 1]
+            for tr, te in GroupKFold(5).split(X, y, grp):                                                                    # audit (Qwen 4): scaler inside each fold
+                m_, s_ = X[tr].mean(0), X[tr].std(0); s_[s_ == 0] = 1.0
+                p[te] = LogisticRegression(C=C_, max_iter=2000).fit((X[tr] - m_) / s_, y[tr]).predict_proba((X[te] - m_) / s_)[:, 1]
             cv[str(C_)] = float(-np.mean(y * np.log(np.clip(p, 1e-9, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-9, 1)))); oof[str(C_)] = p
         Cb = min(cv, key=cv.get); M_ = LogisticRegression(C=float(Cb), max_iter=2000).fit(Xs, y)
         Xa = (A[LINES].to_numpy(float) - mu) / sd; A["p"] = M_.predict_proba(Xa)[:, 1]
@@ -124,8 +134,8 @@ if __name__ == "__main__":
         if not cut > lo: raise SystemExit("ties: thirds overlap")
         Rz["oof"] = oof[Cb]; oc = float(Rz["oof"].quantile(2 / 3))
         FZ = {"lines": LINES, "mu": mu.tolist(), "sd": sd.tolist(), "coef": M_.coef_[0].tolist(), "intercept": float(M_.intercept_[0]), "C": float(Cb), "cv_logloss": cv,
-              "cut_top_third": cut, "cut_bottom_third": lo, "cut_top_tenth": c10, "script": SELF, "engine": _h, "ft": FTH, "fit_candidates": int(len(A)),
-              "fit_per_day": float(len(A) / len(DAYS)), "fit_top_third_in_sample": share(A[A.p >= cut]), "fit_top_third_cross_validated": share(Rz[Rz.oof >= oc]),
+              "cut_top_third": cut, "cut_bottom_third": lo, "cut_top_tenth": c10, "script": SELF, "engine": _h, "ft": FTH, "cands": CH, "days_used": len(USED), "days_no_seconds": NO_SEC, "days_bad_units": BAD, "fit_candidates": int(len(A)),
+              "fit_per_day": float(len(A) / len(USED)), "why": {str(a): int(b) for a, b in A["why"].value_counts().items()}, "fit_top_third_in_sample": share(A[A.p >= cut]), "fit_top_third_cross_validated": share(Rz[Rz.oof >= oc]),
               "fit_all": share(A), "weights_readable": dict(zip(LINES, (M_.coef_[0] / sd).round(4).tolist()))}
         json.dump(FZ, open(FROZEN, "w"), indent=1, default=float); print(json.dumps(FZ, indent=1, default=float))
     else:
@@ -133,9 +143,10 @@ if __name__ == "__main__":
         top, bot = A[A.p >= FZ["cut_top_third"]], A[A.p <= FZ["cut_bottom_third"]]; assert not (set(top.index) & set(bot.index))
         g_ = top[top.ft != 0].groupby("di")[["ctl_w", "ctl_n"]].sum(); ctl = g_["ctl_w"] / g_["ctl_n"].where(g_["ctl_n"] > 0)
         bot_day = bot[bot.ft != 0].assign(w=lambda q: (q.ft > 0).astype(float)).groupby("di")["w"].mean()
-        out = {"candidates": int(len(A)), "per_day": float(len(A) / len(DAYS)), "top_third": share(top), "bottom_third": share(bot), "all": share(A),
+        out = {"candidates": int(len(A)), "per_day": float(len(A) / len(USED)), "days_used": len(USED), "days_no_seconds": NO_SEC, "days_bad_units": BAD,
+               "why": {str(a): int(b) for a, b in A["why"].value_counts().items()}, "top_third": share(top), "bottom_third": share(bot), "all": share(A),
                "top_tenth": share(A[A.p >= FZ["cut_top_tenth"]]), "top_minus_bottom": paired(top, bot_day), "top_minus_random": paired(top, ctl),
-               "top_calls": share(top[top.side == 1]), "top_puts": share(top[top.side == -1]), "top_per_day": float(len(top) / len(DAYS)),
+               "top_calls": share(top[top.side == 1]), "top_puts": share(top[top.side == -1]), "top_per_day": float(len(top) / len(USED)),
                "top_f5": float(top["f5"].mean()), "top_f15": float(top["f15"].mean()), "realised_shares": {"top": float(len(top) / len(A)), "bottom": float(len(bot) / len(A))}}
         dec = pd.qcut(A["p"].rank(method="first"), 10, labels=False); out["by_decile"] = {int(q): share(A[dec == q]).get("share") for q in range(10)}
         t = out["top_third"]; yrs = t.get("by_year", {}); npos = sum(1 for y_ in (2022, 2023, 2024, 2025) if yrs.get(y_, 0) > 0.5)

@@ -3340,3 +3340,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   on trade bars (worst prices).
 - **Fast-morning continuation 2024-Nov 2025 RESULT: FAIL** (`PREREG_2026-12-06_fast-morning-continuation-2024-2025_v1.md`): -11.8% at worst trade prices (91 days); calibration on
   2022-23 shows worst-trade fills cost ~11-12 points vs real quotes, so about break-even at real prices: the 2022-23 gain (+11%) did not repeat.
+- **Candle entries without the confirming candle (owner 6 Dec) RESULT: no difference** (`PREREG_2026-12-06_candle-no-confirmation-split_v1.md`, split of the scorecard v2
+  candidates): morning right way 48.8% vs 50.9% confirmed (2019-20), 50.0% vs 50.1% (2022-25); 15-min moves under 0.5 bp against a ~4 bp option cost.

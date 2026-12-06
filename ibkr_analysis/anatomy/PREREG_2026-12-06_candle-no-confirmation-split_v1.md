@@ -20,3 +20,10 @@ Written before the split is computed. It is a DESCRIPTION of candidates already 
 - "Not waiting is better" only if the morning difference is above 0 with its lower bound above 0 in BOTH periods. "Waiting is better" in the mirror case. Otherwise no
   difference shown.
 - Either way, a form is worth an options test only if its 15-minute move is at least 4 bp (the measured cost of a same-day ATM option) in both periods.
+
+## RESULT (6 Dec 2026; `candle_noconf_split_train2_v1.py`, train2 `fr_out/candle_noconf_split_v1.json`): no difference shown; nothing near the cost
+- Morning (09:36-11:30), right-way share, no confirmation vs confirmed: 2019-20 48.8% vs 50.9% (paired -1.8 points, 95% -4.1 to +0.4); 2022-25 50.0% vs 50.1%
+  (paired +0.1, -1.4 to +1.6). Scorecard top third: 2019-20 50.1% vs 52.3% (-3.1, -6.9 to +0.9); 2022-25 49.8% vs 50.4% (+1.6, -1.2 to +4.3).
+- 15-minute SPY move in the trade's direction, morning, every group: -0.4 to +0.4 bp (cost to beat about 4 bp). Whole day the same: under 1 bp.
+- Reading by the rule: neither "not waiting is better" nor "waiting is better"; no form reaches 4 bp. Dropping the confirmation candle neither helps nor hurts;
+  the candle signs, with or without the scorecard, are a coin flip at the 1-U first touch on these years.

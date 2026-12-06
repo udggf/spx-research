@@ -3338,3 +3338,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Fast-morning continuation RESULT: FAIL narrowly, strongest same-day lead so far** (`PREREG_2026-12-06_fast-morning-continuation_v1.md`): fast mornings, 11:00, ATM option with
   the morning's move, sold 30 min later: +2.1% build (normal mornings -4.9%), +11.1% check 2022-23 (95% -1.7 to +24.7; both years positive; unseen calls +19.3%). Next: 2024-Nov 2025
   on trade bars (worst prices).
+- **Fast-morning continuation 2024-Nov 2025 RESULT: FAIL** (`PREREG_2026-12-06_fast-morning-continuation-2024-2025_v1.md`): -11.8% at worst trade prices (91 days); calibration on
+  2022-23 shows worst-trade fills cost ~11-12 points vs real quotes, so about break-even at real prices: the 2022-23 gain (+11%) did not repeat.

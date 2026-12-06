@@ -37,7 +37,7 @@ Script `crypto_headstart_history_v1.py` (VPS; outputs `~/headstart_history_v1/`)
   agrees only 83.5% (its start price is not the 60 s mean), so the old-rule figures below are rough.
 - Price on the real new-rule markets: highest BUY print on the favoured side in [t0-10, t0+10) averaged 0.566 (median 0.57, 218 windows); break-even 58.3%.
 - PRIMARY (BTC + ETH, 1 Feb - 14 Nov 2026, 8,589 signals of 50,874 windows): new-rule win rate 57.05%, below 58.3% (p 0.99). FAIL.
-  BTC 57.5% (3,697), ETH 56.7% (4,892); ETH confirmation 57.4% (7,566); Feb - Jun 57.8%, Jul - 14 Nov 56.1%. No month reached 59.3%; November 55.2%.
+  BTC 57.5% (3,697), ETH 56.7% (4,892); ETH confirmation 57.4% (7,566); Feb - Jun 57.8%, Jul - 14 Nov 56.1%. Best month February 59.3% (538), 7 of 10 months below 58.3%; November 55.2%.
 - The signal would pay at a price up to 0.553. The live pilot's fills were 0.55 - 0.56 and the print proxy runs about 1 cent dear, so the true margin is
   about zero either way: no edge worth money.
 - Rough old-rule figure on the same windows: 61.4% (the old rule gave the head start about 4 points more; this is what the change took away).

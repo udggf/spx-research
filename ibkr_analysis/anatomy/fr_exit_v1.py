@@ -26,6 +26,13 @@ def reversal_sign(o, c, j, side):
     return bool(two or big_engulf_against(o, c, j, side))
 
 
+def solid_against(o, c, h, l, k, side):
+    """Amendment 2: candle k closes against the position and its wick toward the trade is smaller than its body."""
+    if not (np.isfinite(o[k]) and np.isfinite(c[k]) and np.isfinite(h[k]) and np.isfinite(l[k])) or side * (c[k] - o[k]) >= 0: return False
+    body = abs(c[k] - o[k]); wick = (h[k] - max(o[k], c[k])) if side < 0 else (min(o[k], c[k]) - l[k])
+    return bool(wick < body)
+
+
 def manage_x(day, entry_m, side, stop, cut, score_fn, by_m, mode):
     """engine.manage with the extra exits of `mode` ('', 'B', 'E', 'BE'); returns (exit_m, bp, reason)."""
     o, c, h, l = day.o, day.c, day.h, day.l; i = day.i; je = entry_m - 571 + 1
@@ -46,6 +53,10 @@ def manage_x(day, entry_m, side, stop, cut, score_fn, by_m, mode):
         if reason is None and mode in ("B", "BE") and side * (c[j] - px_in) > 0 and ((side > 0 and h[j] >= UP[i, j]) or (side < 0 and l[j] <= DN[i, j])): reason = "band"
         if reason is None and mode in ("E", "BE") and big_engulf_against(o, c, j, side): reason = "engulf"
         if reason is None and mode == "R" and reversal_sign(o, c, j, side): reason = "reversal"
+        if reason is None and mode == "W":
+            if side * (c[j] - px_in) > 0:
+                if reversal_sign(o, c, j, side): reason = "w_profit"
+            elif (j >= 2 and all(solid_against(o, c, h, l, k, side) for k in (j - 2, j - 1, j))) or big_engulf_against(o, c, j, side): reason = "w_loss"
         if reason is None and mode == "BR" and armed and reversal_sign(o, c, j, side): reason = "band_reversal"
         armed = armed or at_band                                                                     # XBR: armed at the close of a band bar, exits from the next bar on
         if reason is None and m >= entry_m + HOLD: reason = "time"
@@ -66,7 +77,7 @@ def job(args):
     out = []
     for t in run_book(day, cs, clarity, CA, 0.05):
         best = max(bm[t["m"]], key=clarity); r = dict(di=d, m=t["m"], side=t["side"], bp_book=t["bp"])
-        for mode, nm in (("", "OWN"), ("B", "XB"), ("E", "XE"), ("BE", "XBE"), ("R", "XR"), ("BR", "XBR")):
+        for mode, nm in (("", "OWN"), ("B", "XB"), ("E", "XE"), ("BE", "XBE"), ("R", "XR"), ("BR", "XBR"), ("W", "XW")):
             xm, bp, why = manage_x(day, t["m"], t["side"], best["stop"], CA, clarity, bm, mode)
             r.update({f"{nm}_bp": bp, f"{nm}_hold": (xm - t["m"]) if xm is not None else None, f"{nm}_why": why})
         out.append(r)
@@ -88,7 +99,7 @@ if __name__ == "__main__":
     if abs(rate / CAL["rate_at_cA"] - 1) > 0.01: raise SystemExit(f"trade set differs from the calibrated arm A: {rate} vs {CAL['rate_at_cA']}")
     out = {"trades": int(len(T)), "rate": rate, "days": int(T["di"].nunique()), "own_matches_book_max_abs": float((T["OWN_bp"] - T["bp_book"]).abs().max())}
     if out["own_matches_book_max_abs"] > 1e-9: raise SystemExit(f"OWN does not reproduce the book: {out}")
-    for v in ("XB", "XE", "XBE", "XR", "XBR"):
+    for v in ("XB", "XE", "XBE", "XR", "XBR", "XW"):
         S = paired(T, f"{v}_bp"); early = T[f"{v}_hold"] < T["OWN_hold"]                         # audit (Qwen 1): strictly earlier than OWN
         S.update(early_share=float(early.mean()), mean_hold=float(T[f"{v}_hold"].mean()), own_hold=float(T["OWN_hold"].mean()),
                  early_trades_variant_bp=float(T.loc[early, f"{v}_bp"].mean()) if early.any() else None,

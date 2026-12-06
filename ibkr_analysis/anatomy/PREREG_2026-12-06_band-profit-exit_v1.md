@@ -36,3 +36,11 @@ making lower low" / "two opposite candle or 1 big bullish engulfing for puts". A
 - Pass rule for XB and XBR each: mean paired difference above 0, day-clustered bound above 0 at 1.25% (two primaries), above 0 in 2019 and 2020.
 Audit fixes (Qwen): early exits counted only when the exit minute is strictly before OWN's; the engulfing warm-up starts at j >= 20; the
 trade set is checked against the stored training rate at c_A (trades per session within 1% of `rate_at_cA` = 2.405).
+
+## Amendment 2 (6 Dec 2026, before any result was read; the first run's output was not opened and is overwritten)
+Owner: "thats for takeprofit, for entered in loss or similar maybe 3 check the wick of those as well cause after 3m it starts dropping".
+- XW (shown): OWN, or earlier at the close of bar j when (a) the trade is in profit at j (1m close beyond the entry in its favour) and a
+  reversal sign shows (two opposing candles in a row, or the big engulfing against), or (b) it is not in profit and bars j-2, j-1, j are three
+  "solid" opposing candles in a row (closed against the position, with the wick toward the trade, i.e. the upper wick of a green candle for a
+  put and the lower wick of a red candle for a call, smaller than the body), or the big engulfing against. Sold at the next open.
+- The wick definition is Claude's working reading, to be confirmed by the owner. XB and XBR stay the primaries.

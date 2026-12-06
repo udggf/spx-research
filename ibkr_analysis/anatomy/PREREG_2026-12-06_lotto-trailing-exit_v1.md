@@ -21,3 +21,11 @@ Expectation written now: modest. Spikes in 1-5 cent tickets often reverse within
 minute's low.
 ## Checks
 Independent code review before the run; the entry bar must be found again with the recorded entry price.
+
+## Amendment 1 (6 Dec 2026, after the independent code review: no look-ahead, no unit error; a first run had been made, its output unread and overwritten)
+1. The hindsight best-price bound is reported per cell (build and check) as prescribed above.
+2. The trail test is in whole numbers (100 x close <= (100 - G) x peak, G = 30 or 50), so exact boundaries trigger.
+3. Every entry bar must be found again (asserted before anything is written).
+4. The fill bar must start after the decision bar and within 14 minutes of the decision; no duplicate bars per contract and minute.
+5. Fills on a single print (high = low, or volume <= 1) are counted, and each cell also reports its return with those sold at the following bar's low (not used in
+   the read). Tickets must pass `holdout_2021.keep`.

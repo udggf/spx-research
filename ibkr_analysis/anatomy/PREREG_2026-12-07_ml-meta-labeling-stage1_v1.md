@@ -27,3 +27,9 @@ Stage 1 measures prediction only (out-of-sample AUC). No money test unless the b
 ## Amendment 1 (review, before any run)
 - No must-fix. Events without a VIX value are counted (LightGBM treats them as missing). The purge removes the last 5 event days before each test year (labels resolve
   within the day, so nothing leaks). Top / bottom deciles are pooled over the test years (information only).
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `mls/mls_result_v1.json`): FAIL
+- 1,112 Noise-Area breakout events 2016 - Nov 2025 (base: 29.1% exit in profit, mean +2.5 bp before cost: the primary rule wins rarely and relies on a few long runs).
+- Out-of-sample AUC pooled 0.536 (needs 0.60); by year 2018 0.567, 2019 0.544, 2020 0.611, 2022 0.417, 2023 0.488, 2024 0.583, 2025 0.494 (3 of 7 >= 0.55; needs 6).
+  Shuffled-label null 0.497-0.522. Top decile (pooled) 38.7% winners, +4.3 bp; bottom decile 25.0%, -0.6 bp.
+- Reading: the meta-model adds a little ranking (0.536 vs 0.51 null) but far below the bar and unstable by year; closed for this primary signal. No stage 2.

@@ -3387,3 +3387,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Exhaustion Close Reversal (owner's playbook, setup 1) RESULT: PASS** (`PREREG_2026-12-07_exhaustion-close-reversal_v1.md`): SPY 79 trades 2016-25, 77% winners, +52.8 bp
   (t 3.55), 7 of 8 years positive; SPX next-day call 2022-25 +23% (09:36) to +58% (15:55) on 37; 49 trades on days Model V1 does not trade (+50 bp, 80%). Frozen;
   forward recorder `fwd_ecr_recorder_v1.py` live. Candidate third part of Model V1 (owner decides).
+- **ML meta-labeling stage 1 (owner's playbook; LightGBM on Noise-Area breakouts) RESULT: FAIL** (`PREREG_2026-12-07_ml-meta-labeling-stage1_v1.md`): out-of-sample AUC 0.536
+  (null 0.51), 3 of 7 years >= 0.55; base win 29%, +2.5 bp. No money test.

@@ -3312,3 +3312,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (95% -7.1 to +17.4); normal -4.1%, calm -2.7%. Continuation on volume closed for same-day options on held data.
 - **v3.3 summary:** v2 = a plain 5-minute push on volume; the push moves SPY the right way in all six usable years (about 3 bp a trade, +12 to +19 cents at $680) but a
   same-day ATM option's spread and decay cost more; next-day no better; one strike in the money no lower break-even (A4); volatile days point the right way, too few to judge.
+- **v3.3 step 4 RESULT (6 Dec 2026): owner's wick vetoes on 1,607 push trades** (`PREREG_2026-12-06_v3.3-wick-vetoes-on-push_v1.md`, audit OK). 1-minute V1: wrong way (vetoed
+  +22.8 c vs kept +6.7). 5-minute V2: 54 vetoed at -40.9 c vs kept +16.5, worse in 4 of 6 years, bound -0.10 at the two-veto level (+0.11 alone): not shown, right way;
+  options 2019-2020 -1.41% -> -0.79%. Next: push + volatile days - 5-minute rejection wick on 2016 - Nov 2018 (data parity check first).

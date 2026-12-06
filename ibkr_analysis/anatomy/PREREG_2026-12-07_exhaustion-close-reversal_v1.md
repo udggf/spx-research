@@ -25,3 +25,14 @@ Source: `research/OWNER_UPLOAD_2026-12-07_SPY_Directionality_ML_Meta-Labeling_Pl
 ## Amendment 1 (review, before any number)
 - One trade at a time (a signal while a trade is open is skipped and counted); trades that cannot complete (a reserved gap or an early close inside the hold) are
   counted; the window 4 Jan 2016 - 19 Nov 2025 is applied to signal days; core results are written before the information blocks.
+
+## RESULT (7 Dec 2026, after Amendment 1; `ecr_result_v1.json`): PASS
+- SPY 2016 - Nov 2025, the rule exactly as the playbook states it: 79 trades (8.9 a year; 8 signals skipped while a trade was open; none dropped), +52.8 bp a trade
+  (t 3.55, 77.2% winners, median +58.9, without the best 3 +35.1), mean hold 1.77 sessions, against +8.6 bp for an ordinary hold of that length. Years: 2016 +5.9 (4),
+  2017 +59.1 (6), 2018 -15.2 (9), 2019 +7.2 (9), 2020 +127.4 (14), 2023 +29.7 (19), 2024 +35.4 (10), 2025 +145.1 (8). Exits: gap-up open 32 (+87.2), first strong close
+  day 1-3 40, time stop 2 (-158). Stretch A only +33.1 (21), B only +44.3 (19), both +67.5 (39); below SMA200 with VIX > 28: 4 trades +337.
+- Options (information): SPX call expiring the next session, 16:01 ask on D, 37 trades 2022-25: sold 09:36 +23.1% (t 2.34, 59% winners), 10:30 +26.6%, 12:00 +35.9%,
+  15:55 +58.3% (t 2.33, 57% winners, without the best 3 +31.6%).
+- Overlap: 30 of 79 within a session of a Trading Model V1 day (F1 25, setup 1 15); the 49 NEW days (5.5 a year): +50.3 bp, 80% winners.
+- PASS -> frozen as written (owner tonight: "if they hold, freeze them"): forward paper record `PREREG_2026-12-07_exhaustion-close-forward-paper_v1.md`.
+  Joining Trading Model V1 is the owner's decision.

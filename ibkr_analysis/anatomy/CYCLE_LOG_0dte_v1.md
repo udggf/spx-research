@@ -3307,3 +3307,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **v3.3 step 2 RESULT (6 Dec 2026): FAIL as options, SPY move holds** (`PREREG_2026-12-06_v3.3-plain-push-2019-2020-real-quotes_v1.md`; audit by an in-session reviewer
   after the Qwen / Kimi call was refused by the permission checker; it caught quote timing by the stale `ts_event`, fixed before the run). Plain push 2019-2020:
   +19.1 +- 10.6 c before cost (without Covid +18.5 +- 8.5); same-day ATM at real bid / ask -1.41% of premium (95% -7.1 to +3.9) on 288 trades.
+- **v3.3 step 3 RESULT (6 Dec 2026): FAIL by the rule, same direction, too few days** (`PREREG_2026-12-06_v3.3-volatile-days-2019-2020_v1.md`; audit by an in-session reviewer: u put
+  on v2's pooled four-symbol scale, reserved rows cut before use). Volatile days (prior 14-day vol >= 1.3x): +5.35% of premium at real bid / ask on 45 priced trades, 16 days
+  (95% -7.1 to +17.4); normal -4.1%, calm -2.7%. Continuation on volume closed for same-day options on held data.
+- **v3.3 summary:** v2 = a plain 5-minute push on volume; the push moves SPY the right way in all six usable years (about 3 bp a trade, +12 to +19 cents at $680) but a
+  same-day ATM option's spread and decay cost more; next-day no better; one strike in the money no lower break-even (A4); volatile days point the right way, too few to judge.

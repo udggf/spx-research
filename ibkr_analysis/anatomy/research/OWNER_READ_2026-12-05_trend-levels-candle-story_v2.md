@@ -158,3 +158,9 @@ Owner's words (with his drawings on the 1m and 5m charts, decision 15:33): "to b
 - His drawing: 5m swings high 591.3 -> low 588.1 -> lower high 589.5 -> pullback; 1m: the last swing low (~587.4) marked as not broken.
 - Read: a rising 1m Bollinger mid band plus a higher low (the previous swing low not broken) favours a call even while the 5m shows lower highs and a red pullback. The code took a put (rejection) here and did not use the slope of the mid band.
 - Candidate input for the next version: slope of the 1m (and 5m) Bollinger mid band over the last few candles, and "previous swing low intact" for calls (mirror for puts).
+
+## Addendum 6 Dec 2026 (owner, after the reveal of Replay Fifteen case r01): he withdrew his call
+Owner's words: "in fact i was wrong after seeing it see how downtrend was still intact. it only rebounded minutes later because of excessive oversold and i got lucky if it werent there i would have been dead" and, on the bot's put: "this isnt [wrong] to put, just had to exit 4m or 5m when the big bullish engulfing came".
+- Entry: with the 5m downtrend intact (lower highs, price under the mid band) the put was the right side; his call relied on the 1m mid band slope and was lucky.
+- Exit rules he gives: (a) take profit when the move runs far beyond the outer Bollinger band in the trade's favour (oversold for a put, overbought for a call); (b) exit on a big 1m engulfing candle against the position (here 15:38, out at about 587.67 for +0.09% instead of -0.075%).
+- This is the stretch rule from the other side: do not enter into a stretch; take profit when the trade runs into one.

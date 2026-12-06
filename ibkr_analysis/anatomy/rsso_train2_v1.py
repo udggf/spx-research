@@ -13,7 +13,7 @@ FL = FL[(FL.symbol == "SPY") & (FL["mod"] <= 960)].copy(); FL["d"] = pd.to_datet
 G = FL.groupby("d").sum(numeric_only=True).sort_index()
 pc = G.put_volume / G.call_volume.clip(lower=1); pn = (G.put_ask_volume - G.put_bid_volume) / G.put_volume.clip(lower=1); cn = (G.call_ask_volume - G.call_bid_volume) / G.call_volume.clip(lower=1)
 def rank60(s):
-    r = s.rolling(61).apply(lambda w: (w[:-1] < w[-1]).mean(), raw=True); return dict(zip(s.index, r))     # share of the 60 sessions before that are lower
+    r = s.rolling(61, min_periods=21).apply(lambda w: (w[:-1] < w[-1]).mean(), raw=True); return dict(zip(s.index, r))     # Amendment 2: 20-60 sessions before
 PC, PN, CN = rank60(pc), rank60(pn), rank60(cn)
 
 

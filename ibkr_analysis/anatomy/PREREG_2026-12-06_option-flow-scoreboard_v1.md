@@ -21,3 +21,6 @@ mod <= 960; each ranked against the 60 sessions before t)
 ## Amendment 1 (dry run, before any rate)
 - The flow data ends in Dec 2023, so the 2022-23 confirmation piece is about 300 sessions after its warm-up: too short for the luck check's shifts of >= 250
   sessions. Confirmation is 2018 - 22 Dec 2020 on the eight funds (one segment); a survivor's 2022-23 record is reported as information.
+## Amendment 2 (dry run, before any rate)
+- Discovery came out under the 600 sessions the luck check needs (flow starts Jun 2015 and the ranks needed 60 sessions before). The ranks now use the 20 to 60
+  sessions before the day (all available up to 60, at least 20), so discovery starts about July 2015.

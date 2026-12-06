@@ -36,3 +36,18 @@ FAIL on intraday breakouts, AUC 0.536): same model settings, no tuning.
   ranks the Model V1 days (F1, setup 1, exhaustion close) among the SPY events.
 - Expected, written first: AUC 0.52-0.56; PASS about one in ten. These years were seen by the daily scoreboard and tonight's tests: a PASS would still need the
   forward record.
+
+## Amendment 1 (owner, 7 Dec 2026: "Add 3.2 inputs like floor ceilings"; written before any number)
+v3.2's floors and ceilings (`fr_engine_train2_v1.py`: a level is a price tested more than once with spaced tests; it is broken by a close through it) are added as
+inputs, in a simplified form that works at 15:56 on daily + today's bars (the engine itself reads one intraday chart at a time; not ported). All known at 15:56;
+P = the 15:56 price; distances in ATR20 units; "previous sessions" never include today's bars after 15:56.
+- Day levels: distance from P to yesterday's low and high; to the lowest low and highest high of the previous 2, 5 and 20 sessions (the owner's look-back windows:
+  two days, a week, a month).
+- Daily floors and ceilings: a swing low (a daily low below the lows of the 2 sessions each side, confirmed before today) in the previous 20 sessions is a floor;
+  a swing high likewise a ceiling. Inputs: distance from P down to the nearest floor at or below P; distance up to the nearest ceiling above P; the number of the
+  previous 20 sessions whose low came within 0.25 ATR of that nearest floor (its tests); the number of floors broken today (floor between P and yesterday's close).
+- Today's floor: distance from P to today's low (to 15:56); the number of spaced tests of today's low (5-minute bars, at least 3 bars apart, whose low is within
+  0.10 ATR of the day's low); whether today's low sits on a floor (number of the previous 5 sessions whose low is within 0.25 ATR of today's low).
+- Break or hold: P below the lowest low of the previous 2 sessions (flag); below the previous 5 (flag); the day's low went below yesterday's low but P is back
+  above it (a failed break, flag).
+Everything else in the rules is unchanged. The tolerances (0.25 and 0.10 ATR, 2 sessions each side, 3 bars apart) are fixed here and not searched.

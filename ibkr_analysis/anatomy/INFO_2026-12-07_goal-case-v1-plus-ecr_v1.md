@@ -42,3 +42,14 @@ question for the owner's ECR decision: on those days, what would compounding at 
 - Price: the entry strike must be at the money for real (call mid within $1 of put mid at the entry stamp, else dropped and counted); days with no SPY expiry
   counted apart from missing files; zero exit bids counted for the ECR 15:55 form too. The SPY run has fewer days than the SPX run: not like for like (stated).
 - The exit-bid rule here (first row with a valid bid within 3 minutes) is slightly kinder than the SPX module's; stated.
+
+## RESULT 2 (7 Dec 2026, `gcq_result_v1.json`): the SPY contract, whole contracts (information on seen days, NOT a test)
+- Pull: 258 requests, US$0.042574 spent (quote $0.043, cap $0.05). 86 of 91 days priced; 5 days in 2022 had no SPY expiry the next session (11 May, 13 Jun,
+  26 Sep, 10 Oct, 12 Oct: 4 F1 days and 1 other), nothing else dropped. Median call price $204 a contract. 3 exit bids were zero on the exit used.
+- Per part, SPY contract after $1.40 commission: setup 1 (17, sold 10:30) +45.9% a trade, 76% winners; F1 (37, sold 15:55) +57.2%, 49% winners; exhaustion close
+  only (32, sold 09:36) +28.4%, 66% winners (+53.9% held to 15:55). These agree with the SPX figures (+48.3%, +50.0%, +28.8%).
+- $5,000, 10% a trade, whole contracts: parts 1 + 2 alone -> $40,124 (worst drop -29%); all three parts -> $99,577 (worst drop -28%; years x1.30 part 2022,
+  x3.68 2023, x2.15 2024, x1.94 part 2025); with part 3 held to 15:55 -> $182,923 (-34%). No trade was skipped for size (a $204 contract fits 10% of $5k).
+- 20% a trade: all three parts -> $898,678, worst drop -52%; 30%: -71%; 50%: -93%.
+- Not like for like with the SPX run (86 days against 90; the 2022 part year differs for that reason). Reading unchanged: on seen days about x2 a year at 10% in
+  2024-25, x10 a year only in 2023 at 20%+ with drops over 50%. The SPY contract reproduces the SPX percentages, so the fractional-contract assumption did not flatter.

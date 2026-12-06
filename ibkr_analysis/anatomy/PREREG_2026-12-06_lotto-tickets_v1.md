@@ -30,3 +30,9 @@ reach 5x, 10x, 20x, 50x, 100x by T.
   minute's high and the commission (a $0.65 commission is 22% of a 3-cent ticket).
 ## Checks
 Independent code review before the run; look-ahead test (strike choice and entry use bars ending by T or starting at or after T only).
+
+## Amendment 1 (6 Dec 2026, owner: "we can predict volatility? why not use it then on those cheap lottery tickets"; before any run)
+A sixth day type, FAST: today's realised movement (root of summed squared 1-minute log returns from the 09:31 close to T) at least 1.5 x its median at the same T
+over the previous 20 sessions; known at T. 24 cells (2 times x 2 targets x 6 day types); the choice and pass rules are unchanged. Context written now: move size is
+far more predictable than direction (our measures rank it at 0.62-0.72 against about 0.51), but option prices already include the expected move (cycle 4: straddles
+bought on big forecasts lost more; CS1: the fastest tenth still lost -1.8%), so FAST pays only if cheap tails stay underpriced on fast days.

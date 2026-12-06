@@ -27,6 +27,19 @@ def flags(d):
             "DIPNEXT": d in DIPNEXT}
 
 
+# FAST (owner 6 Dec: "we can predict volatility, why not use it on those tickets"): today's realised movement from the 09:31 close to T, at least 1.5 x its median at
+# the same T over the previous 20 sessions (known at T; module 1-3's switch definition with a fixed 1.5 multiple)
+PIV = spy.pivot(index="di", columns="m", values="close").reindex(index=DAYS, columns=range(571, 961)).ffill(axis=1).to_numpy(float)
+LR2 = np.nan_to_num(np.diff(np.log(PIV), axis=1) ** 2); RVM = np.concatenate([np.full((len(DAYS), 1), np.nan), np.sqrt(np.cumsum(LR2, axis=1))], axis=1)
+DIX = {int(d): i for i, d in enumerate(DAYS)}
+
+
+def fast(d, T):
+    i = DIX[d]; j = T - 571
+    if i < 20: return False
+    ref = np.nanmedian(RVM[i - 20:i, j]); return bool(np.isfinite(ref) and ref > 0 and RVM[i, j] >= 1.5 * ref)
+
+
 DS = {y: pads.dataset(os.path.join(L.MM, "in", "hf_spy_options", f"hf_spy_options_{y}.parquet")) for y in (2022, 2023, 2024, 2025)}
 rows, la_bad, la_n = [], 0, 0; rng = np.random.default_rng(9)
 for d in DAYS:
@@ -59,7 +72,7 @@ for d in DAYS:
                 elif len(late): sale, sold, hit = float(late["low"].iloc[-1]), True, False
                 else: sale, sold, hit = 0.0, False, False
                 usd = 100.0 * (sale - entry) - COMM - (COMM if sold else 0.0); cost = 100.0 * entry + COMM
-                rows.append(dict(date=d, T=T, right=R, K=K, spot=spot, entry=entry, m=m_, hit=hit, sale=sale, usd=usd, cost=cost, max_mult=mx, **fl))
+                rows.append(dict(date=d, T=T, right=R, K=K, spot=spot, entry=entry, m=m_, hit=hit, sale=sale, usd=usd, cost=cost, max_mult=mx, FAST=fast(d, T), **fl))
 X = pd.DataFrame(rows); X.to_csv(os.path.join(OUT, "lotto_tickets_v1.csv"), index=False); assert la_bad == 0, f"look-ahead test failed on {la_bad}"
 P(f"[lotto] tickets {len(X) // 2}, days {X['date'].nunique()}, look-ahead test {la_n} checked 0 changed [{time.time() - T00:.0f}s]")
 
@@ -80,7 +93,7 @@ for T in TIMES:
     b = B[(B["T"] == T) & (B["m"] == 10)]; out["hit_table_build"][str(T)] = {f">={k}x": float((b["max_mult"] >= k).mean()) for k in (2, 5, 10, 20, 50, 100)}
 for T in TIMES:
     for m_ in MULTS:
-        for dt_ in ("ALL", "FOMC", "VIX25", "GAP", "DIPNEXT"):
+        for dt_ in ("ALL", "FOMC", "VIX25", "GAP", "DIPNEXT", "FAST"):
             out["build"][f"T{T}_m{m_}_{dt_}"] = cellstats(B[(B["T"] == T) & (B["m"] == m_) & B[dt_]])
 ok = [k for k, v in out["build"].items() if v.get("days", 0) >= 15]
 best = max(ok, key=lambda k: out["build"][k]["ret_per_dollar"]); out["chosen"] = best

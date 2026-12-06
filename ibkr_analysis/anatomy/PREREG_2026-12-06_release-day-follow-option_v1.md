@@ -32,3 +32,10 @@ Owner, 6 Dec 2026: "forget directions, it's about planning volatility"; "no stra
 
 ## Review
 - In-session reviewer agent reads this file and `rdf_train2_v1.py` before the run; fixes go in as amendments before any number is read.
+
+## Amendment 1 (6 Dec 2026, after the in-session review, before any number of this test was computed)
+- Must-fix: the data window ends 19 Nov 2025, not 1 Dec (the reserved-window guard keeps a margin from 20 Nov 2025); the NFP of 20 Nov 2025 is lost. Files before
+  2 May 2022 are not opened.
+- Half days as D or X are left out (NFP 5 Jul 2024 had a 13:00 close on D). A pair with a missing session between D and X is left out and counted (NYSE closures
+  listed in the script). Release dates without a file are counted. An index level needs at least 3 strikes, else "no level" (counted).
+- PASS also needs the mean without the 3 best release days above 0 (same-day option returns are skewed). This only makes a pass harder.

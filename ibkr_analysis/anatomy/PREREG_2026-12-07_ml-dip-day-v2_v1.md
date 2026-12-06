@@ -1,0 +1,38 @@
+# PREREG 7 Dec 2026: ML version 2, "which weak closes bounce" (meta-labeling on the dip family, daily + minute inputs). Stage 1 = ranking only, no money.
+
+Owner, 7 Dec 2026: "Yes please use the minute by minute part that worked as well" (to: write the rules for the dip-day ML version 2). Read as: the model gets the
+minute-data inputs of the dip day (how the day traded into the close) beside the daily inputs. Written before any number. Method = stage 1 (`mls_train2_v1.py`,
+FAIL on intraday breakouts, AUC 0.536): same model settings, no tuning.
+
+## Events (the primary signal: a wide net on the family that holds)
+- Funds: SPY, QQQ, DIA, IWM, SMH, XLK, XLF, XLE (moomoo 1-minute, regular session, early closes dropped, wicks clamped; `css_train2_v1.load_min_v`).
+- Window 4 Jan 2016 - 19 Nov 2025 for SPY; the other funds from their first minute bar; `holdout_2021.keep` applied (2021 and everything from 20 Nov 2025 out).
+- Decision time 15:56 ET (as the exhaustion close). Event = a fund-day whose 15:56 price sits in the bottom 30% of the day's range to 15:56
+  (IBS = (P - Low) / (High - Low) <= 0.30), with at least 60 earlier sessions in the same data segment and the next session present.
+- Entry price P1 = the 15:57 close.
+## Label (event outcome, not a fixed clock)
+- y = 1 if, from the next session's first bar on, the price touches P1 + 0.5 x ATR20 before P1 - 0.5 x ATR20 (1-minute highs / lows; ATR20 = mean true range of the
+  20 sessions before the event day; both in one bar = 0; neither within 2 sessions = sign of the last close against P1). Overnight gaps count: the first bar's
+  open beyond a level is a touch. Secondary label (information): next session's 15:55 close > P1.
+## Inputs (all known at 15:56 of the event day; no input from 15:57 or later)
+- Daily (today's "close" = the 15:56 price): distance from SMA20 / SMA50 / SMA200 of prior closes; returns over 1, 3, 5, 10, 20 sessions; number of lower closes in
+  a row; today's opening gap in units of the 20-day sd of daily returns; ATR20 as % of price; RSI(2) and RSI(14); yesterday's IBS; lowest-of-7 flag; below
+  yesterday's low flag; day of week; sessions to month end; VIX previous close and its 1-day and 5-day change; FOMC decision next session (official list).
+- Minute ("how the day traded"): IBS at 15:56; open -> 15:56 return; returns over the last 30 / 60 / 120 minutes; minute of the day's low (0-1); share of the
+  day's range made after 15:00; 15:56 price vs session VWAP in ATR20 units; volume of the last 30 minutes and of the day vs the 20-session median of the same span;
+  realized volatility of the day (1-minute) vs its 20-session median; first-hour return; drop from the day's high in ATR20 units; RSI(6) on 5-minute closes and on
+  15-minute closes at 15:55; count of 5-minute bars closing lower in the last hour.
+- Market context for the non-SPY funds: SPY's open -> 15:56 return and SPY's IBS at 15:56 that day. Fund as a category.
+## Model and validation (fixed now)
+- LightGBM, stage 1's parameters unchanged (300 trees, learning rate 0.03, 15 leaves, min 50 a leaf, 0.8 row / column sampling, seed 7).
+- Expanding walk-forward by calendar year, test years 2019, 2020, 2022, 2023, 2024, 2025; training = all earlier events, with the last 5 sessions before each test
+  year purged (labels run up to 2 sessions).
+- Luck check: the same walk with training labels shuffled, 5 seeds. Date-clustered bootstrap (1,000 resamples of event dates) for the pooled AUC interval.
+- Reported by regime (label at decision time): above / below SMA200; VIX previous close < 18, 18-25, > 25; and for SPY events alone.
+## Reading
+- PASS: pooled out-of-sample AUC >= 0.60 (owner's rule) AND >= 5 of the 6 years >= 0.55 AND shuffled mean < 0.53 AND SPY-only AUC >= 0.57.
+  A PASS only opens a separately pre-registered money test (next-day calls on the top-ranked events, real quotes). No money number in this stage.
+- Information either way: single-input AUCs (IBS, 5-day return, VIX) to show what the model adds; top and bottom decile bounce rates; whether the model's score
+  ranks the Model V1 days (F1, setup 1, exhaustion close) among the SPY events.
+- Expected, written first: AUC 0.52-0.56; PASS about one in ten. These years were seen by the daily scoreboard and tonight's tests: a PASS would still need the
+  forward record.

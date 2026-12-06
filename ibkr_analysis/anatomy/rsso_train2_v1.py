@@ -7,9 +7,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as HO
 import rss_train2_v1 as R
 H = os.path.expanduser("~")
-BN = ["O1", "O2", "O3", "O4", "O5", "O6"]; NB = len(R.NAMES); BASE = list(R.NAMES); R.D_MID = 20161231; R.C_HI = 20231229   # halves; flow ends Dec 2023
+BN = ["O1", "O2", "O3", "O4", "O5", "O6"]; NB = len(R.NAMES); BASE = list(R.NAMES); R.D_MID = 20161231   # halves
 FL = pd.read_parquet(os.path.join(H, "mm", "in", "options_flow_5m_spy_qqq_iwm_2015_2023_v1.parquet"))
-FL = FL[(FL.symbol == "SPY") & (FL["mod"] <= 960)].copy(); FL["d"] = pd.to_datetime(FL["date"]).dt.strftime("%Y%m%d").astype(np.int64); FL = FL[HO.keep(FL["d"].to_numpy())]
+EARLYD = {20151127, 20151224, 20161125, 20170703, 20171124, 20180703, 20181123, 20181224, 20190703, 20191129, 20191224, 20201127, 20201224, 20221125, 20230703, 20231124}
+FL = FL[(FL.symbol == "SPY") & (FL["mod"] >= 570) & (FL["mod"] <= 955)].copy(); FL["d"] = pd.to_datetime(FL["date"]).dt.strftime("%Y%m%d").astype(np.int64); FL = FL[HO.keep(FL["d"].to_numpy())]
+FL = FL[~(FL["d"].isin(EARLYD) & (FL["mod"] > 775))]                                                  # review: bars START-labelled; regular session only (13:00 on half days)
 G = FL.groupby("d").sum(numeric_only=True).sort_index()
 pc = G.put_volume / G.call_volume.clip(lower=1); pn = (G.put_ask_volume - G.put_bid_volume) / G.put_volume.clip(lower=1); cn = (G.call_ask_volume - G.call_bid_volume) / G.call_volume.clip(lower=1)
 def rank60(s):

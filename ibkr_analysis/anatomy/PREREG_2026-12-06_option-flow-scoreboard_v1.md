@@ -24,3 +24,6 @@ mod <= 960; each ranked against the 60 sessions before t)
 ## Amendment 2 (dry run, before any rate)
 - Discovery came out under the 600 sessions the luck check needs (flow starts Jun 2015 and the ranks needed 60 sessions before). The ranks now use the 20 to 60
   sessions before the day (all available up to 60, at least 20), so discovery starts about July 2015.
+## Amendment 3 (review, before any rate)
+- The flow file's 5-minute rows are START-labelled (570 = 09:30-09:35; rows run to 970 = 16:10-16:15, after the stock close). Day sums now use 570-955 (09:30-16:00),
+  and 570-775 on NYSE 13:00 closes. Flow covers 2,162 SPY days.

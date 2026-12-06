@@ -17,3 +17,11 @@ agent before reading any result (Qwen/Kimi external calls were refused by the pe
 Facts: F1 = dip-buy v2.0 signal day (triggers fear / deep / ordinary), at-the-money next-expiry call bought 16:01, sold 15:55 next session. 180 trades +28.8% a trade (t 2.9).
 By trigger: fear +58% (37), deep +33% (50), ordinary +15% (93; about +2% before 2022). The 10:30 exit FAILED out of period (cycle 39): 15:55 stays. Best stake about 10% of the
 account (+31% a year, worst drop -41%); 50% and above ruin it ($5,000 -> $86 at 50%, $29 at 100%; `~/mm/conf_v1/cycle40_sizing_extended_v1.json`).
+
+## Review of `f1filt_train2_v1.py` (arrived after the hand-off; apply before reading its result)
+No filter looks ahead by reading; choice, pass, build-only median and half-day list are correct. Fix first:
+1. The look-ahead test cannot fail: DH / DL / DC / LH are precomputed from unspoiled arrays and Cl is never spoiled; NaN spoiling is skipped by nan-functions. Move the derived
+   arrays into `derive(H, Lo, Cl)`, spoil rows i+1: with RANDOM values, re-derive, compare on every row; add a positive control (spoil row i -> features must change).
+2. Guard the exit session X too: drop trades unless `HO.keep(X)` and X <= 20251119 (e.g. 19 Nov 2025 -> 20 Nov; 22 Dec 2020 -> 23 Dec), counted.
+3. Count signal days with no bars. 4. Remove half days from the reference windows (or set their LH / DL to NaN). 5. Cut the file seam explicitly (cycle 30 <= 20220428,
+   cycle 33 >= 20220429). 6. Report trades with no filter value (LATESELL has none from 10 Jan to about late Oct 2022; FLOOR until about 8 Feb 2022).

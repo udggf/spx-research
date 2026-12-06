@@ -109,12 +109,13 @@ def zone_snapshots(i):
     return snaps
 
 
-def relevant(zs, ref, price, tol):
-    """Up to 5 levels nearest to price: unbroken 2-test floors / ceilings and the prior-day high, low, close."""
-    lv = [dict(side=z["side"], lo=z["lo"], hi=z["hi"], tol=z["tol"]) for z in zs]
-    for r in ref: lv.append(dict(side=1 if r <= price else -1, lo=r, hi=r, tol=tol))
+def relevant(zs, ref, price, tol, top=5):
+    """Up to 5 levels nearest to price: unbroken 2-test floors / ceilings and the prior-day high, low, close (each with a stable key)."""
+    lv = [dict(side=z["side"], lo=z["lo"], hi=z["hi"], tol=z["tol"], key=("z", z["side"], float(z["anchor"]))) for z in zs]
+    for r in ref: lv.append(dict(side=1 if r <= price else -1, lo=r, hi=r, tol=tol, key=("r", float(r))))
     dist = lambda z: 0.0 if z["lo"] <= price <= z["hi"] else min(abs(price - z["lo"]), abs(price - z["hi"]))
-    return sorted(lv, key=dist)[:5]
+    lv = sorted(lv, key=dist)
+    return lv[:top] if top else lv
 
 
 def is_eng(o_, c_, j, side, k=2.0):
@@ -133,6 +134,7 @@ def day_job(args):
     pdh, pdl, pdc = np.nanmax(H0[pi]), np.nanmin(L0[pi]), pc[-1]
     j0 = int(np.flatnonzero(np.isfinite(o))[0]); gap = -1 if o[j0] < pdl else (1 if o[j0] > pdh else 0)
     out, free_at = [], -1
+    armed, used = {}, set()                                                                              # amendment 1: one entry per visit
     for m in range(M_FIRST, M_LAST + 1):
         j = m - 571
         if m <= free_at or j < 3 or not np.isfinite(c[j]): continue
@@ -141,32 +143,37 @@ def day_job(args):
         u5 = S5["U"][p5]
         if not np.isfinite(u5) or u5 <= 0: continue
         tol = 0.5 * u5; t5, t15 = S5["trend"][p5], S15["trend"][p15]
+        for z in relevant(snaps[p5], (pdh, pdl, pdc), c[j], tol, top=None):                             # arm levels price has moved away from
+            if (z["side"] > 0 and c[j] > z["hi"] + u5) or (z["side"] < 0 and c[j] < z["lo"] - u5): armed[z["key"]] = True
         rel = relevant(snaps[p5], (pdh, pdl, pdc), c[j], tol)
         five_close = (m - 575) % 5 == 0 and S5["flat"][p5] == i * 78 + (m - 575) // 5
         for side in (1, -1):
-            setups = []
-            floors = [z for z in rel if z["side"] == side]
+            setups = []; fired_keys = []
+            floors = [z for z in rel if z["side"] == side and armed.get(z["key"], False)]
             near = lambda price: any(z["lo"] - z["tol"] <= price <= z["hi"] + z["tol"] for z in floors)
             ext = (lambda k: l[k]) if side > 0 else (lambda k: h[k])
             # S1 floor bounce
             touched = [z for z in floors if any(z["lo"] - z["tol"] <= ext(k) <= z["hi"] + z["tol"] for k in (j - 2, j - 1, j))]
             if touched and side * (c[j] - o[j]) > 0 and side * (c[j] - c[j - 1]) > 0 \
                     and all(side * (c[j] - (z["lo"] if side > 0 else z["hi"])) > -z["tol"] for z in touched):
-                setups.append("S1")
+                setups.append("S1"); fired_keys += [z["key"] for z in touched]
             # S2 pullback-hold
             if t5 == side and p5 >= 3:
                 last3 = range(p5 - 2, p5 + 1); sw = S5["swl"][p5] if side > 0 else S5["swh"][p5]
                 if np.isfinite(sw) and any(side * (S5["c"][q] - S5["o"][q]) < 0 for q in last3) and \
                         all(side * ((S5["l"][q] if side > 0 else S5["h"][q]) - sw) > 0 for q in last3) and side * (c[j] - o[j]) > 0 and \
-                        side * (c[j] - (h[j - 1] if side > 0 else l[j - 1])) > 0:
-                    setups.append("S2")
+                        side * (c[j] - (h[j - 1] if side > 0 else l[j - 1])) > 0 and ("p", side, float(sw)) not in used:
+                    setups.append("S2"); fired_keys.append(("p", side, float(sw)))
             # S3 break (at a 5m close): the opposing side's zone broken
             if five_close and t5 != -side and (p5 - 1) in snaps:                                       # zones as they stood before this candle
                 opp = [z for z in relevant(snaps[p5 - 1], (pdh, pdl, pdc), S5["c"][p5 - 1], tol) if z["side"] == -side]
-                if any(side * (S5["c"][p5] - (z["hi"] if side > 0 else z["lo"])) > z["tol"] for z in opp): setups.append("S3")
+                brk = [z for z in opp if side * (S5["c"][p5] - (z["hi"] if side > 0 else z["lo"])) > z["tol"] and ("b",) + z["key"] not in used]
+                if brk: setups.append("S3"); fired_keys += [("b",) + z["key"] for z in brk]
             # S4 massive engulfing at a floor (1m, or the 5m candle closing at m)
-            if (is_eng(o, c, j, side) and near(ext(j))) or (five_close and p5 >= 1 and is_eng(S5["o"], S5["c"], p5, side) and near(S5["l"][p5] if side > 0 else S5["h"][p5])):
-                setups.append("S4")
+            e1 = is_eng(o, c, j, side) and near(ext(j)); px5 = S5["l"][p5] if side > 0 else S5["h"][p5]
+            e5 = five_close and p5 >= 1 and is_eng(S5["o"], S5["c"], p5, side) and near(px5)
+            if e1 or e5:
+                setups.append("S4"); fired_keys += [z["key"] for z in floors if (e1 and z["lo"] - z["tol"] <= ext(j) <= z["hi"] + z["tol"]) or (e5 and z["lo"] - z["tol"] <= px5 <= z["hi"] + z["tol"])]
             if not setups: continue
             veto = []
             if any(s in ("S1", "S4") for s in setups) and not any(s in ("S2", "S3") for s in setups) and (t5 == -side or t15 == -side): veto.append("trend")
@@ -174,8 +181,8 @@ def day_job(args):
             if np.isfinite(zs).any() and np.nanmax(zs) >= 1: veto.append("stretch")
             if t5 == -side:
                 for k in (j - 2, j - 1, j):
-                    touched = (l[k] <= DN[i, k]) if side < 0 else (h[k] >= UP[i, k])
-                    if touched and any(((c[k2] >= MID.reshape(C0.shape)[i, k2]) if side < 0 else (c[k2] <= MID.reshape(C0.shape)[i, k2])) for k2 in range(k, j + 1)):
+                    hitb = (l[k] <= DN[i, k]) if side < 0 else (h[k] >= UP[i, k])
+                    if hitb and any(((c[k2] >= MID.reshape(C0.shape)[i, k2]) if side < 0 else (c[k2] <= MID.reshape(C0.shape)[i, k2])) for k2 in range(k, j + 1)):
                         veto.append("bandhold"); break
             if gap == -side and not (np.isfinite(S15["mid"][p15]) and side * (S15["c"][p15] - S15["mid"][p15]) > 0): veto.append("gap")
             z15 = z_of(S15, p15, 1)
@@ -185,6 +192,9 @@ def day_job(args):
             pct, hold = his_exit(day, m, side); alt, _ = his_exit(day, m, -side)
             if pct is None or alt is None: continue
             rec.update(pct=pct * 100, alt=alt * 100, hold=hold, taken=True); out.append(rec)
+            for k_ in fired_keys:                                                                        # amendment 1: the visit / pullback / break is used
+                if k_[0] in ("z", "r"): armed[k_] = False
+                else: used.add(k_)
             free_at = m + hold; break
     return out
 

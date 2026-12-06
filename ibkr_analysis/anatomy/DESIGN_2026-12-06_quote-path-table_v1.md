@@ -12,3 +12,10 @@ Every module is judged in option money at real bid / ask, so one table serves th
 - Output: train2 `~/mm/ag_work/qpath/qpath_v1.parquet` (signal, k, strike offset, bid, ask, spy) and `qpath_signals_v1.csv`.
 - Use: entry timing (buy at minute k after the signal), hold horizon (sell at minute h), exits (rules read along the path, decisions only from data up to each
   minute). Each module test gets its own prereg and audit; nothing is chosen from this table without one.
+
+## Amendment 1 (6 Dec 2026, after the table review and the module-1 review; `qpath_build_train2_v2.py`, output `qpath_v2.parquet`)
+Every minute to the session's last book (15:59, or 12:59 on a 13:00 close, from the day's last bar); each row carries the book's age (minutes, up to 15; -1 = no book)
+and flags (no ask, crossed, valid), so a missing book is never booked as a zero bid; strikes need a quote with an ask > 0 in the 3 minutes up to the signal; ts_recv
+asserted on whole minutes and no duplicate book per minute; no 2021 file opened; 2016-2018 bars filtered and de-duplicated; SPY carried forward within the day; a
+reason is written for every signal without a strike; a side-signed moneyness column. Known limit: the signals were thinned by v2's own exit (no new signal while a
+trade is open); a different exit is read on the same signal list.

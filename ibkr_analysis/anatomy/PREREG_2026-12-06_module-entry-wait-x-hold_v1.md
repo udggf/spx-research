@@ -20,3 +20,10 @@ Per cell and period: trades, return on premium (sum of dollars / sum of premium)
   over 15-30 minutes); the grid shows where the loss is smallest, which the exit module uses.
 ## Checks
 Independent code review before the run; table timing checked by its own review; unrounded figures decide.
+
+## Amendment 1 (6 Dec 2026, after the independent code review; before any run)
+1. The table is extended to the close (every minute to 15:59), so the h = 60 cells are true 60-minute holds and v2's own exit (reference) is never cut at 60 minutes;
+   the script asserts the table reaches max(w) + max(h).
+2. The 15:59 cap is the clock (959 - tm), not the last book in the data; an exit minute with no book pays $0 everywhere, as written, and the count of such exits is
+   reported per cell so a data hole cannot decide the choice.
+3. A signal whose bids are all missing no longer crashes the pivot.

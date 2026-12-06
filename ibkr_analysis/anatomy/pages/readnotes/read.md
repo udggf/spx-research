@@ -210,4 +210,4 @@ Owner's words: "in fact i was wrong after seeing it see how downtrend was still 
 - His bigger-chart checks: the trades they keep are better than the ones they reject (not significant).
 - First touch of the bot's entries: 48.4% his way vs 51.3% for random minutes.
 - Massive engulfing (2x, not stretched): 50.3% vs 49.0% random (better than random); calls 51.6%, with a volume spike 52.8% (picked after looking; to be confirmed).
-- Next: the entry scorecard (fit on 2019-2020, judged once on 2022-2025), then the hold and exit scorecards.
+- Entry scorecard (every sign as a line, weights learned on 2019-2020, judged once on 2022-2025): fail. Top third 50.6% his way, top tenth 50.7% (he expected 60%+); top vs bottom third +1.1 points (not significant). The minutes where his signs fire beat random minutes by about 3 points, but the score does not rank them.

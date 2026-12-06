@@ -38,3 +38,15 @@ Shown: top tenth (the owner expects 60%+ when everything is combined); deciles; 
 Days without a 1-second file or failing the unit check are listed and left out of both fit and judged run, not dropped silently; the fit is
 write-once and the freeze carries the hash of `cands.parquet` and the days used; candidates start at 09:36 as written (the volume median
 uses the bars available, up to 20); the cross-validation scales inside each fold; the random-control minutes are seeded per candidate.
+
+## Result (6 Dec 2026 ~21:30 AEST; fit then one judged run; audits Qwen RUN after fixes, Kimi RUN): FAIL
+Fit (2019-2020): 33,299 candidates (66.7 a day); the cross-validation chose the strongest penalty (C 0.01; log-loss 0.69358 vs 0.69360 and
+0.69361: the lines carry almost nothing). Largest weights (per unit): band check not firing +0.21, massive engulfing +0.14, 5m trend not against
+-0.09, call +0.08, pullback-hold -0.08, reversal +0.08; the rest under 0.07. Top third in sample 52.4%, cross-validated 50.8%.
+Judged (2022-01-10 to 2025-11-19, 970 days, 64,195 candidates, no day excluded):
+- Top third 50.6% (bound 49.7%; 2022 50.7, 2023 51.1, 2024 50.3, 2025 50.1). Fails (1). Years above 50%: 4 of 4.
+- Top minus bottom third, paired per day: +1.1 points (bound -0.5). Fails (3).
+- Top minus random minutes: +2.9 points (bound +2.2). Passes (4): candidate minutes beat random minutes, but the score does not rank them.
+- Top tenth 50.7% (owner expected 60%+). Deciles 48.7%-51.0%, flat. Top-third calls 50.9%, puts 49.5%. Fixed moves +5 min +0.03 bp, +15 min -0.01 bp.
+Reading: combining every line from the two days, weighted by the data, does not separate trades that go his way from those that do not;
+the moments his signs fire are slightly better than random minutes (about 3 points), and the size of that is a few cents of SPY.

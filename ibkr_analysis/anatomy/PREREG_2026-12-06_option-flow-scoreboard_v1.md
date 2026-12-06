@@ -27,3 +27,7 @@ mod <= 960; each ranked against the 60 sessions before t)
 ## Amendment 3 (review, before any rate)
 - The flow file's 5-minute rows are START-labelled (570 = 09:30-09:35; rows run to 970 = 16:10-16:15, after the stock close). Day sums now use 570-955 (09:30-16:00),
   and 570-775 on NYSE 13:00 closes. Flow covers 2,162 SPY days.
+
+## RESULT (6 Dec 2026, after Amendments 1-3; train2 `rss/rsso_result_v1.json`): NOT FOUND
+- 3,506 combinations with at least one SPY option-flow condition. Discovery (SPY Jun 2015 - Dec 2017, 631 days): 0 passes; shifted runs 0. Option traders' heavy
+  put buying or put selling on the day adds no strong setup on this menu (short discovery window: about 2.5 years).

@@ -3369,3 +3369,4 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **VIX-curve daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_vix-curve-scoreboard_v1.md`): front-end VIX spike + VVIX >= 110 bounced 71% vs 47% on 65 SPY days
   2011-17 (beat 20 shifted runs), then 52.6% vs 49.8% on eight funds 2018-25.
 - **Cross-asset (HYG / TLT / GLD stress) daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_cross-asset-scoreboard_v1.md`): 0 of 3,543 combinations passed discovery.
+- **SPY option-flow daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_option-flow-scoreboard_v1.md`): 0 of 3,506 combinations passed discovery (2015-17).

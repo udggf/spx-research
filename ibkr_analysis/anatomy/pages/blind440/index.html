@@ -1,0 +1,158 @@
+<title>Blind 440</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one chart at a time; view and line toggles above, chart with volume strip, six answer buttons and skip below; no reveal anywhere */
+:root{--bg:#f5f6f8;--panel:#ffffff;--fg:#141a21;--muted:#5b6472;--line:#dde2e8;--accent:#2557b8;--up:#16926a;--down:#cf3f38;--bb:#2557b8;--vwap:#9a5b00;--vol:rgba(91,100,114,.28);--sep:rgba(91,100,114,.35);
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1317;--panel:#171c22;--fg:#e5e9ee;--muted:#9ba4b0;--line:#2a313a;--accent:#86a8ff;--up:#35c58f;--down:#f06b62;--bb:#86a8ff;--vwap:#f0b35a;--vol:rgba(155,164,176,.28);--sep:rgba(155,164,176,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1317;--panel:#171c22;--fg:#e5e9ee;--muted:#9ba4b0;--line:#2a313a;--accent:#86a8ff;--up:#35c58f;--down:#f06b62;--bb:#86a8ff;--vwap:#f0b35a;--vol:rgba(155,164,176,.28);--sep:rgba(155,164,176,.35);color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+h1{font-size:19px;font-weight:600;margin:0}
+.sub{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.case{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+canvas{width:100%;height:400px;display:block;touch-action:pan-y;cursor:grab}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grp{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
+.grp .lbl{font-size:13px;font-weight:600}
+.grp.c .lbl{color:var(--up)}.grp.p .lbl{color:var(--down)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.row button{font:inherit;font-size:15px;font-weight:600;padding:12px 4px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.grp.c .row button{border-color:var(--up)}.grp.p .row button{border-color:var(--down)}
+.skip{font:inherit;font-size:15px;font-weight:600;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;width:100%}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:12px;color:var(--muted)}
+.msg{font-size:14px;line-height:1.6}
+.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+</style>
+<div class="wrap">
+  <h1>Blind 440: call the direction</h1>
+  <p class="sub">440 SPY moments from 2019–2020, date hidden and prices rescaled. Some charts come back later, some are upside down: answer each as you see it. Pick call or put with how sure you are (1 unsure, 3 sure), or skip. Each answer is saved once and can't be changed. Nothing is revealed until all 440 are done. Five sittings of 88; stop any time and it resumes where you left off.</p>
+  <div class="bar"><span class="case" id="lbl">Loading…</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="seg" role="group" aria-label="Zoom"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit">Fit</button></div>
+      <div class="seg" role="group" aria-label="Lines"><button id="oBB" aria-pressed="true">Bollinger</button><button id="oEMA" aria-pressed="false">EMA</button><button id="oV" aria-pressed="true">VWAP</button></div>
+      <div class="seg" role="group" aria-label="Candle size"><button id="v1" aria-pressed="true">1m</button><button id="v5" aria-pressed="false">5m</button><button id="v15" aria-pressed="false">15m</button><button id="v60" aria-pressed="false">1h</button><button id="vD" aria-pressed="false">Day</button></div>
+    </div></div>
+  <div class="panel"><canvas id="cv" aria-label="SPY candles up to the decision minute"></canvas>
+    <div class="legend"><span>Bollinger 20, 2 (dashed = mid)</span><span>EMA 8 / 20 / 60 / 120 / 250 = gold / pink / teal / violet / grey</span><span>VWAP (today) = amber</span><span>dashed grey: prior day high / low / close</span><span>5m, 15m, 1h show two prior sessions</span></div></div>
+  <div class="ans" id="ans">
+    <div class="grp c"><span class="lbl">Call</span><div class="row"><button id="c1">1</button><button id="c2">2</button><button id="c3">3</button></div></div>
+    <div class="grp p"><span class="lbl">Put</span><div class="row"><button id="p1">1</button><button id="p2">2</button><button id="p3">3</button></div></div>
+  </div>
+  <button class="skip" id="sk">Skip</button>
+  <div class="note" id="save">1 = unsure, 3 = sure. Decision at the close of the last candle shown (New York time).</div>
+  <div class="panel msg" id="brk" hidden></div>
+</div>
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const EMAS = [[8, "#e0a020"], [20, "#d0508a"], [60, "#3b9fb8"], [120, "#8a6cd0"], [250, "#7a8a99"]];
+const IDS = Array.from({length: 440}, (_, k) => "b" + String(k + 1).padStart(3, "0"));
+let files = {}, ans = {}, idx = 0, tf = 1, showBB = true, showEMA = false, showV = true, zoom = 1, pan = 0, view = {showN: 1}, db = null, busy = false, onBreak = false;
+const bucket = (m, t) => t === 60 ? Math.min(960, 570 + Math.ceil((m - 570) / 60) * 60) : 570 + Math.ceil((m - 570) / t) * t;
+function agg(rows, t) {                       // rows: [day, endMinute, o, h, l, c, v]
+  const out = []; let cur = null;
+  for (const r of rows) { const k = r[0] + ":" + bucket(r[1], t);
+    if (!cur || cur.k !== k) { if (cur) out.push(cur.b); cur = {k, b: [r[0], bucket(r[1], t), r[2], r[3], r[4], r[5], r[6]]}; }
+    else { cur.b[3] = Math.max(cur.b[3], r[3]); cur.b[4] = Math.min(cur.b[4], r[4]); cur.b[5] = r[5]; cur.b[6] += r[6]; } }
+  if (cur) out.push(cur.b); return out; }
+function series(c) {
+  const today = c.today.map(r => [2, r[0], r[1], r[2], r[3], r[4], r[5]]);
+  if (tf === 1) return today;
+  if (tf === "D") { const d = c.daily.map((r, k) => [k - 20, 0, r[0], r[1], r[2], r[3], 0]);
+    const t = c.today; d.push([2, 0, t[0][1], Math.max(...t.map(x => x[2])), Math.min(...t.map(x => x[3])), t[t.length - 1][4], 0]); return d; }
+  const prev = c.prev.map(r => [r[0], r[1], r[2], r[3], r[4], r[5], r[6]]);
+  return agg(prev, tf).concat(agg(today, tf)); }
+function draw() {
+  const id = IDS[idx], c = files.cases && files.cases[id]; const cv = document.getElementById("cv");
+  const r = cv.getBoundingClientRect(), dp = devicePixelRatio || 1; cv.width = r.width * dp; cv.height = r.height * dp;
+  const g = cv.getContext("2d"); g.setTransform(dp, 0, 0, dp, 0, 0); g.clearRect(0, 0, r.width, r.height); if (!c) return;
+  const all = series(c).map(b => ({b}));
+  const cl = all.map(s => s.b[5]);
+  all.forEach((s, k) => { if (k >= 19) { const w = cl.slice(k - 19, k + 1), mu = w.reduce((a, v) => a + v, 0) / 20, sd = Math.sqrt(w.reduce((a, v) => a + (v - mu) ** 2, 0) / 20); s.mid = mu; s.up = mu + 2 * sd; s.dn = mu - 2 * sd; } });
+  for (const [n] of EMAS) { const a = 2 / (n + 1); let e = null; all.forEach(s => { e = e === null ? s.b[5] : a * s.b[5] + (1 - a) * e; s["e" + n] = e; }); }
+  if (tf !== "D") { let pv = 0, vv = 0; all.forEach(s => { if (s.b[0] === 2) { pv += (s.b[3] + s.b[4] + s.b[5]) / 3 * s.b[6]; vv += s.b[6]; s.vw = vv > 0 ? pv / vv : undefined; } }); }
+  const N0 = all.length, showN = Math.min(N0, Math.max(12, Math.round(N0 / zoom))); pan = Math.max(0, Math.min(pan, N0 - showN));
+  const seq = all.slice(N0 - pan - showN, N0 - pan); view = {showN};
+  const W = r.width, H = r.height, L = 6, R = 54, T = 8, B = 20, VH = Math.round((H - T - B) * 0.16), PH = H - T - B - VH - 6, n = seq.length + (pan ? 0 : 2);
+  const vis = seq.flatMap(s => [s.b[3], s.b[4]].concat(showBB && s.up ? [s.up, s.dn] : [])); let lo = Math.min(...vis), hi = Math.max(...vis);
+  for (const p of [c.pdh, c.pdl, c.pdc]) if (tf !== "D" && p > lo - (hi - lo) * .5 && p < hi + (hi - lo) * .5) { lo = Math.min(lo, p); hi = Math.max(hi, p); }
+  const pad = (hi - lo) * .05 || .1; lo -= pad; hi += pad;
+  const X = k => L + (k + .5) / n * (W - L - R), Y = p => T + (hi - p) / (hi - lo) * PH, bw = Math.max(1.2, (W - L - R) / n * .62);
+  g.font = "11px " + css("--mono"); g.fillStyle = css("--muted"); g.strokeStyle = css("--line"); g.lineWidth = 1; g.textBaseline = "middle"; g.textAlign = "left";
+  const sp = hi - lo, st = sp > 16 ? 4 : sp > 8 ? 2 : sp > 4 ? 1 : sp > 1.5 ? .5 : .25;
+  for (let p = Math.ceil(lo / st) * st; p <= hi; p += st) { g.beginPath(); g.moveTo(L, Y(p)); g.lineTo(W - R, Y(p)); g.stroke(); g.fillText(p.toFixed(2), W - R + 4, Y(p)); }
+  g.textAlign = "center"; g.textBaseline = "top"; let lastX = -1e9;
+  seq.forEach((s, k) => { const m = s.b[1]; const tick = tf === "D" ? false : (tf <= 5 ? m % 30 === 0 : (tf === 15 ? (m === 630 || m === 780 || m === 900) : (m === 630 || m === 810)));
+    if (tick && X(k) - lastX > 44) { g.fillText(hm(m), X(k), H - B + 4); lastX = X(k); } });
+  g.strokeStyle = css("--sep"); seq.forEach((s, k) => { if (k && s.b[0] !== seq[k - 1].b[0] && tf !== "D") { const x = X(k) - (W - L - R) / n / 2; g.beginPath(); g.moveTo(x, T); g.lineTo(x, H - B); g.stroke(); } });
+  if (tf !== "D") { g.setLineDash([5, 4]); g.strokeStyle = css("--muted"); for (const [p, nm] of [[c.pdh, "PDH"], [c.pdl, "PDL"], [c.pdc, "PDC"]]) if (p > lo && p < hi) { g.beginPath(); g.moveTo(L, Y(p)); g.lineTo(W - R, Y(p)); g.stroke(); g.textAlign = "left"; g.textBaseline = "bottom"; g.fillStyle = css("--muted"); g.fillText(nm, L + 2, Y(p) - 1); } g.setLineDash([]); }
+  const line = (key, col, dash, wd) => { g.strokeStyle = col; g.lineWidth = wd; g.setLineDash(dash); g.beginPath(); let on = false;
+    seq.forEach((s, k) => { const v = s[key]; if (v === undefined) { on = false; return; } const y = Math.min(T + PH, Math.max(T, Y(v))); on ? g.lineTo(X(k), y) : g.moveTo(X(k), y); on = true; }); g.stroke(); g.setLineDash([]); g.lineWidth = 1; };
+  if (showBB) { line("up", css("--bb"), [], 1.1); line("dn", css("--bb"), [], 1.1); line("mid", css("--bb"), [4, 3], 1); }
+  if (showEMA) for (const [nn, col] of EMAS) line("e" + nn, col, [], 1.1);
+  if (showV && tf !== "D") line("vw", css("--vwap"), [], 1.4);
+  const vmax = Math.max(1, ...seq.map(s => s.b[6])); const vy = T + PH + 6;
+  seq.forEach((s, k) => { const b = s.b, up = b[5] >= b[2], col = up ? css("--up") : css("--down"), x = X(k);
+    g.strokeStyle = col; g.beginPath(); g.moveTo(x, Y(b[3])); g.lineTo(x, Y(b[4])); g.stroke(); g.fillStyle = col;
+    const y0 = Y(Math.max(b[2], b[5])), y1 = Y(Math.min(b[2], b[5])); g.fillRect(x - bw / 2, y0, bw, Math.max(1, y1 - y0));
+    if (tf !== "D" && b[6]) { g.fillStyle = css("--vol"); const hh = VH * b[6] / vmax; g.fillRect(x - bw / 2, vy + VH - hh, bw, hh); } }); }
+function setButtons(dis) { for (const k of ["c1", "c2", "c3", "p1", "p2", "p3", "sk"]) document.getElementById(k).disabled = dis; }
+async function ensure() {
+  const s = Math.floor(idx / 88) + 1; if (files["s" + s]) return;
+  const j = await (await fetch("blind_s" + s + ".json")).json(); files["s" + s] = true; files.cases = files.cases || {}; for (const c of j) files.cases[c.id] = c; }
+async function show() {
+  while (idx < 440 && ans[IDS[idx]]) idx++;
+  const done = Object.keys(ans).length, lbl = document.getElementById("lbl"), brk = document.getElementById("brk");
+  if (idx >= 440) { lbl.textContent = "All 440 answered"; brk.hidden = false; brk.textContent = "Done. Tell Claude: your answers are closed and scored only now, with the rules fixed before you started."; setButtons(true); draw(); return; }
+  if (onBreak) return;
+  setButtons(true); lbl.textContent = "Loading…";
+  try { await ensure(); } catch (e) { lbl.textContent = "Could not load the charts. Reload the page."; return; }
+  const c = files.cases[IDS[idx]]; pan = 0;
+  lbl.textContent = `Chart ${idx + 1} of 440 · sitting ${Math.floor(idx / 88) + 1} of 5 · decision ${hm(c.t)} New York · answered ${done}`;
+  setButtons(false); draw(); }
+async function answer(pick, conf) {
+  if (busy) return; busy = true; setButtons(true);
+  const id = IDS[idx], rec = {pick, conf, at: new Date().toISOString()}, sv = document.getElementById("save");
+  try {
+    if (db) { const ex = await db.doc("answers/" + id).get(); if (ex && ex.exists) { ans[id] = ex.data(); } else { await db.doc("answers/" + id).set(rec); ans[id] = rec; }
+      await db.doc("progress/state").set({next: idx + 1, at: rec.at}); sv.textContent = "Saved."; }
+    else { ans[id] = rec; sv.textContent = "Saved on this device only; tell Claude."; }
+    try { localStorage.setItem("blind440", JSON.stringify(ans)); } catch (e) {}
+  } catch (e) { sv.textContent = "Not saved: check the connection and press again."; busy = false; setButtons(false); return; }
+  busy = false; idx++;
+  if (idx < 440 && idx % 88 === 0) { onBreak = true; const brk = document.getElementById("brk"); brk.hidden = false; brk.replaceChildren();
+    const p = document.createElement("div"); p.textContent = `Sitting ${idx / 88} of 5 done. Take a break; it resumes here whenever you come back.`;
+    const b = document.createElement("button"); b.className = "skip"; b.style.marginTop = "8px"; b.textContent = "Start the next sitting";
+    b.onclick = () => { onBreak = false; brk.hidden = true; show(); }; brk.append(p, b); setButtons(true); return; }
+  show(); }
+for (const [k, v] of [["c1", ["Call", 1]], ["c2", ["Call", 2]], ["c3", ["Call", 3]], ["p1", ["Put", 1]], ["p2", ["Put", 2]], ["p3", ["Put", 3]], ["sk", ["Skip", 0]]])
+  document.getElementById(k).onclick = () => answer(v[0], v[1]);
+const setTf = v => { tf = v; pan = 0; zoom = 1; for (const [id, t] of [["v1", 1], ["v5", 5], ["v15", 15], ["v60", 60], ["vD", "D"]]) document.getElementById(id).setAttribute("aria-pressed", String(t === v)); draw(); };
+for (const [id, t] of [["v1", 1], ["v5", 5], ["v15", 15], ["v60", 60], ["vD", "D"]]) document.getElementById(id).onclick = () => setTf(t);
+const tog = (id, f) => document.getElementById(id).onclick = () => { f(); draw(); };
+tog("oBB", () => { showBB = !showBB; document.getElementById("oBB").setAttribute("aria-pressed", String(showBB)); });
+tog("oEMA", () => { showEMA = !showEMA; document.getElementById("oEMA").setAttribute("aria-pressed", String(showEMA)); });
+tog("oV", () => { showV = !showV; document.getElementById("oV").setAttribute("aria-pressed", String(showV)); });
+const setZoom = z => { zoom = Math.max(1, Math.min(40, z)); draw(); };
+document.getElementById("zIn").onclick = () => setZoom(zoom * 1.6); document.getElementById("zOut").onclick = () => setZoom(zoom / 1.6);
+document.getElementById("zFit").onclick = () => { zoom = 1; pan = 0; draw(); };
+const cvEl = document.getElementById("cv"); let drag = null;
+cvEl.addEventListener("wheel", e => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.25 : 0.8)); }, {passive: false});
+cvEl.addEventListener("pointerdown", e => { drag = {x: e.clientX, pan}; cvEl.setPointerCapture(e.pointerId); });
+cvEl.addEventListener("pointermove", e => { if (!drag) return; const w = cvEl.getBoundingClientRect().width - 60; const dc = Math.round((e.clientX - drag.x) / (w / Math.max(1, view.showN))); const np = Math.max(0, drag.pan + dc); if (np !== pan) { pan = np; draw(); } });
+const endDrag = () => { drag = null; }; cvEl.addEventListener("pointerup", endDrag); cvEl.addEventListener("pointercancel", endDrag);
+addEventListener("resize", draw);
+try { ans = JSON.parse(localStorage.getItem("blind440") || "{}"); } catch (e) {}
+(async () => {
+  try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+  if (db) { try { const p = await db.doc("progress/state").get(); if (p && p.exists) { const n = (p.data() || {}).next || 0; for (let k = 0; k < n; k++) if (!ans[IDS[k]]) ans[IDS[k]] = {pick: "saved"}; } } catch (e) {} }
+  show(); })();
+</script>

@@ -14,3 +14,13 @@ question for the owner's ECR decision: on those days, what would compounding at 
 - The ECR day list is ECR's own one-trade-at-a-time list (signals while an earlier ECR SPY trade was open are not in it), so ECR's count here is a little low.
 - Fractional contracts are assumed: one SPX call (about $1,500-4,000) is more than 10% of $5,000. In practice the SPY contract (1/10 size; Model V1 says "use the SPY
   contract") or XSP would be used; percentage returns are taken as equal (stated, not measured here). 2022 (from May) and 2025 (to 18 Nov) are part years.
+
+## RESULT (7 Dec 2026, `gcv_result_v1.json`; information on seen days, NOT a test)
+- 90 trade days 2 May 2022 - 18 Nov 2025 (3.55 years): setup 1 17 (+48.3% a trade at 10:30), F1 41 (+50.0% at 15:55), ECR-only 32 (+28.8% at 09:36; +62.6% at
+  15:55). 1 day without an entry quote, no missing exit bid, no day dropped.
+- 10% a trade (Model V1's cap): V1 alone $5,000 -> $45,409 (worst drop -32%; years x1.09 part 2022, x2.73, x1.76, x1.73 part 2025);
+  V1 + ECR (09:36) -> $106,909 (worst drop -33%; x1.09, x4.14, x2.36, x2.00); V1 + ECR held to 15:55 -> $235,922 (-37%).
+- 20%: V1 + ECR (09:36) -> $721,510 but worst drop -57%; 30%: -75%; 50%: -95% (the ceiling ruins it: 2022 alone x0.35).
+- Reading: on these (already seen, partly hand-picked) days, adding ECR roughly doubles the 10% path with no larger drawdown; ten times a year ($5k -> $50k) appeared
+  only in 2023 and only at 20%+, with drops near 60%. At 10% the record shows about x2 - x2.4 a year in 2024-25. Forward records decide; nothing here is a measurement
+  of the future.

@@ -13,11 +13,7 @@ spy = L.load_rth("SPY", cols=("open", "close"), first="2022-01", last="2025-11")
 spy = spy[HO.keep(spy["di"].to_numpy()) & (spy["di"] >= B0) & (spy["di"] <= C1)]; HO.refuse(spy["di"].to_numpy(), "lotto bars")
 DAYS = sorted(spy["di"].unique()); CL = spy.set_index(["di", "m"])["close"]; OP = spy.set_index(["di", "m"])["open"]
 LASTM = spy.groupby("di")["m"].max().to_dict(); DCLOSE = spy.groupby("di")["close"].last()
-full = L.load_rth("SPY", cols=("close",), first="2021-12", last="2025-11"); full["di"] = L.date_int(full["date"])
-full = full[(full["di"] >= 20211201) & (full["di"] < 20211231) | (full["di"] >= B0)]                                   # only the last December 2021 close is read for the first gap
-PREVC = {}
-dl = sorted(full["di"].unique()); fc = full.groupby("di")["close"].last()
-for a, b in zip(dl[:-1], dl[1:]): PREVC[int(b)] = float(fc[a])
+PREVC = {int(b): float(DCLOSE[a]) for a, b in zip(DAYS[:-1], DAYS[1:])}                                              # no 2021 file is opened: the first day has no gap value
 VX = pd.read_csv(os.path.join(L.MM, "oos", "VIX_History_ext.csv")); VX["di"] = pd.to_datetime(VX["DATE"], format="%m/%d/%Y").dt.strftime("%Y%m%d").astype(np.int64)
 VX = VX.drop_duplicates("di").sort_values("di").set_index("di")["CLOSE"]
 CAL = json.load(open(os.path.join(HERE, "official_calendar_2016_2025.json"))); FOMC = {int(x.replace("-", "")) for x in CAL["fomc"]}

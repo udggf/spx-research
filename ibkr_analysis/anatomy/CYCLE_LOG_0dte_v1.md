@@ -3375,3 +3375,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   +3.9); QQQ / DIA worse; SPX next-day call -7.2% a trade (26). The selloff tends to continue overnight on 2016-2025.
 - **Research signal 2 (fade the CPI / jobs morning move, GEX > 0, VIX > 18) RESULT: FAIL** (`PREREG_2026-12-06_release-fade-gamma_v1.md`): primary -9.6% a trade (15); all
   fades +0.4% (80). Release mornings carry no option edge either way.
+- **Fed afternoon, follow the first post-statement move RESULT: FAIL** (`PREREG_2026-12-06_fed-afternoon-follow_v1.md`): -17.7% a trade at 14:41 (29 decisions, 28% winners).
+  Every scheduled shock (CPI / NFP mornings both ways, Fed afternoons) is priced in or reverses; none gives a single-option edge at taker prices.

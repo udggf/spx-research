@@ -44,3 +44,7 @@ not used as the pass rule).
 The first-touch code is hashed into the freeze; the judged run is write-once (and the fit refuses once it exists); the random control is
 built from the same resolved top-third candidates; the bottom-third and top-tenth cuts are frozen from 2019-2020 like the top-third cut; the
 fit stops if score ties make the thirds overlap, and the realised shares are reported.
+
+## Superseded before any result (6 Dec 2026)
+Owner: "well no the trigger aint massive engulfing could be everything we discussed past two days". The fit of this version was started,
+then stopped and its output deleted unread. Replaced by `PREREG_2026-12-06_entry-scorecard_v2.md`.

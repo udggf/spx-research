@@ -3414,3 +3414,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   2016-23 at real bid / ask: at the money +0.41%, $1 in -0.23%, $2 in -1.02% (verdict), $3 in -1.86%: spreads widen faster than time value falls. At the money
   the spread costs about 2.5% of premium a trade; at mid fills the same trades would make about +2.9%. Next named: a mid-fill test on option trade prints (paid
   pull, owner's yes needed).
+- **Crypto head start against the new rule rebuilt on Feb - Nov 2026 RESULT: FAIL, narrowly** (`PREREG_2026-12-07_crypto-headstart-newrule-history_v1.md`): rebuild
+  matches 99.8% of real settlements; 8,589 signals win 57.05% under the new rule (old rule ~61%), break-even at the real price (~0.566) is 58.3%; pays only
+  below 0.553. Next: buy only when the real ask is 2 cents under a fixed |H| win-rate table, on paper.

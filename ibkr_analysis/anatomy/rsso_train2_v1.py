@@ -44,7 +44,8 @@ if __name__ == "__main__":
           "| O shares (disc %)", {BN[i]: round(float(np.concatenate([p[1][:, NB + i] for p in disc]).mean() * 100), 1) for i in range(len(BN))}, flush=True)
     assert len(disc) == 1 and disc[0][0][0] <= 20150915, "discovery must start in 2015"   # review
     assert {len(v) for v in conf.values()} == {2}, "two confirmation segments per fund"
-    for k in range(2):
+    conf = {f: [v[0]] for f, v in conf.items()}; R.C_HI = 20201222                                                # Amendment 1: confirmation 2018-2020 only (2022-23 piece too short to shift)
+    for k in range(1):
         for j in (0, -1): assert max(int(v[k][0][j]) for v in conf.values()) - min(int(v[k][0][j]) for v in conf.values()) < 100, "segment misaligned"
     for v in list(conf.values()) + [disc]:
         for p in v: assert HO.keep(p[0]).all()

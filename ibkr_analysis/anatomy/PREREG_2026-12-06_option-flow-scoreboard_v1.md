@@ -17,3 +17,7 @@ mod <= 960; each ranked against the 60 sessions before t)
 
 ## Expected, written first
 - Heavy aggressive put buying on a dip day may mark fear (bounce); a short discovery window (about 2.5 years) makes 40-case triples rare. FOUND about one in six.
+
+## Amendment 1 (dry run, before any rate)
+- The flow data ends in Dec 2023, so the 2022-23 confirmation piece is about 300 sessions after its warm-up: too short for the luck check's shifts of >= 250
+  sessions. Confirmation is 2018 - 22 Dec 2020 on the eight funds (one segment); a survivor's 2022-23 record is reported as information.

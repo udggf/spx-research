@@ -41,13 +41,13 @@ def window(coin, t0):
         if oc != ["Up", "Down"] or not m.get("closed") or sorted(px) != [0.0, 1.0]: return dict(coin=coin, t0=t0, err="not settled")
         kl = get(cl, KL, {"symbol": f"{coin}USDT", "interval": "1s", "startTime": (t0 - 60) * 1000, "limit": 1000}) or []
         closes = {int(r[0]) // 1000: math.log(float(r[4])) for r in kl}
-        buys, off = [], 0
+        buys, cur = [], None                                                     # fix after a zero-trade first run: v2 pages by cursor only
         while True:
-            tr = get(cl, TRADES, {"condition": m["conditionId"], "limit": 1000, "offset": off, "start": t0 + 300, "end": t0 + 810})
-            if not tr: break
+            tr = get(cl, TRADES, {"condition": m["conditionId"], "limit": 1000, **({"cursor": cur} if cur else {})})
+            if tr is None: return dict(coin=coin, t0=t0, err="trades request failed")
             buys += [(int(x["timestamp"]), x["token_id"], float(x["price"])) for x in tr.get("data", []) if x.get("side") == "BUY"]
-            if not tr.get("pagination", {}).get("has_more"): break
-            off += 1000
+            cur = (tr.get("pagination") or {}).get("next_cursor")
+            if not (tr.get("pagination") or {}).get("has_more") or not cur: break
         return dict(coin=coin, t0=t0, up=int(px[0] == 1.0), wording=wording, tok_up=tok[0], tok_dn=tok[1], closes=closes, buys=buys, n_kl=len(kl))
 
 

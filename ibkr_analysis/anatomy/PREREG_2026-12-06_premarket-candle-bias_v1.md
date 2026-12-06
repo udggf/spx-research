@@ -23,3 +23,11 @@ cycle 41); a lead would be reviewed before anything is priced.
 
 ## Expected, written first
 - About 50-52% for B1 and B2 (the pre-market move is mostly in the opening price already); hourly persistence near 50%. Holds about one time in eight.
+
+## RESULT (6 Dec 2026; `pmc_result_v1.json`): does NOT hold (all three readings a coin flip)
+- 1,438 days (2019 - 19 Nov 2025, reserved window and early closes out).
+- B1 08:00-09:00 candle: right 50.2% of days (2019 48.9, 2020 52.9, 2022 52.7, 2023 49.8, 2024 50.6, 2025 46.2); event outcome 50.1%; signed move -0.7 bp.
+- B2 09:00-09:30: 49.9%; event 48.8%; +1.1 bp. B3 the paste's full 09:00-10:00 candle vs 10:00-11:00: 51.0%; -0.3 bp.
+- Hourly colour persistence (regular session): the next hour has the same colour 51.5% of the time (7,253 pairs). The claimed momentum persistence is about nil.
+- Reading: the pre-market candle colour does not set the morning's direction on SPY. The bias rule is closed; the entry sub-strategies without it are ordinary
+  morning entries (first-5-minute breaks and opening moves were tested in other forms and lost as same-day options).

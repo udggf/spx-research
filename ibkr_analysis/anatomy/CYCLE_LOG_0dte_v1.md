@@ -3358,3 +3358,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Setup 1 as the overnight SPX call RESULT: FAIL by the rule** (`PREREG_2026-12-06_setup1-overnight-call_v1.md`, 17 signals Oct 2022 - Nov 2025): sold 15:55 next day +7.9%
   a trade, without the best 3 -34.8%. Information only: sold 10:30 next day +48% (76% winners, all four years positive, t 2.32); picked after the fact (F1's 10:30 exit did
   not hold out of period), so forward paper only.
+- **Owner paste "1-hour pre-market candle framework" - bias rule RESULT: does not hold** (`PREREG_2026-12-06_premarket-candle-bias_v1.md`): the 08:00-09:00, 09:00-09:30 and
+  09:00-10:00 candle colours call the next 90 / 60 minutes right 49.9-51.0% of 1,438 days, no year above 53% for two of them; hourly colour persistence 51.5%.

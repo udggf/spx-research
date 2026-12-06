@@ -10,7 +10,7 @@ Source: pasted by the owner into the 0DTE session, 6 Dec 2026, no author named. 
 Claim status (Claude, 6 Dec 2026):
 - "The 09:00 candle close, evaluated before the 09:30 open": INCONSISTENT as written. A 09:00-10:00 candle closes at 10:00, after the window opens. Tested as
   readable at 09:30: the 08:00-09:00 candle and the 09:00-09:30 part; and the full 09:00-10:00 candle for 10:00-11:00 (`PREREG_2026-12-06_premarket-candle-bias_v1.md`).
-- "Hourly candle colours persist (positive autocorrelation)": NOT CHECKED here before; measured in the same prereg (information).
+- "Hourly candle colours persist": FALSE on SPY 2019-2025 (51.5% same colour next hour). Bias rule: FALSE (49.9-51.0% right). See the prereg RESULT.
 - "A 1-year backtest shows positive expectancy": UNVERIFIED (no data or method given). "A 3-year learning curve": opinion.
 - Case studies: anecdotes (three winning trades), not evidence of an edge.
 - Nearest earlier tests: early-morning entries with the move since 09:31 (-6.4% a trade as same-day options, 2022-23); fast-morning continuation; the release-day

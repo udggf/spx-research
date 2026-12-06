@@ -24,3 +24,14 @@ question for the owner's ECR decision: on those days, what would compounding at 
 - Reading: on these (already seen, partly hand-picked) days, adding ECR roughly doubles the 10% path with no larger drawdown; ten times a year ($5k -> $50k) appeared
   only in 2023 and only at 20%+, with drops near 60%. At 10% the record shows about x2 - x2.4 a year in 2024-25. Forward records decide; nothing here is a measurement
   of the future.
+
+## Amendment 2 (7 Dec 2026, written before the pull and before any SPY-contract number): the same days in the SPY contract, whole contracts
+- Owner, 7 Dec 2026: yes to the Databento pull at the quoted US$0.043 (86 of 91 days; 5 days in 2022 have no SPY expiry the next session: no SPY trade those days).
+  Hard cap in the script US$0.05, own ledger `~/mm/in/gcq_spy/spend.json`, every request cost-checked and reserved before it is sent.
+- Pull per day d (next session X): SPY calls and puts expiring X, strikes round(close) +-18, d 15:55-16:04; SPY calls +-5 on X 09:36-12:04 and 15:55-15:59. cbbo-1m.
+- Entry: at-the-money strike by put-call parity at the first stamp 16:01-16:03 with a valid call and put (the recorder's `atm`), call ask. Exit bid: the first row
+  at the exit stamp or within 3 minutes after it with a finite bid > 0, else 0 (counted). Exits by part as above (setup 1 10:30, F1 15:55, ECR 09:36; ECR 15:55 beside).
+  If the entry strike is outside the +-5 exit pull, the trade is dropped and counted.
+- Commission $1.40 a contract round trip (Model V1's figure). Whole contracts: n = floor(f x equity / (ask x 100)); n = 0 -> no trade (counted). Fractional shown
+  beside it for comparison with the SPX figures. Start $5,000; f = 10%, 20%, 30%, 50%.
+- Still information on seen days, not a test.

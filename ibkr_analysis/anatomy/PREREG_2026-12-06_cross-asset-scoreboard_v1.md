@@ -15,3 +15,7 @@ Same machinery, bars and luck check as the VIX-curve scoreboard (`PREREG_2026-12
 
 ## Expected, written first
 - Credit selling with an equity dip may mark forced selling (bounce); most such days are already F1 days. FOUND about one time in five.
+
+## Amendment 1 (in-session review, before any rate)
+- No must-fix. A fund row on a date missing from the session calendar no longer passes the previous-session test. The overlap of any survivor with Model V1 days is
+  computed after the result by a separate script (as for the daily scoreboard).

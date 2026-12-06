@@ -14,7 +14,7 @@ def series(f):
 SES = np.array(sorted(pd.to_datetime(pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", "SPY_qfq.parquet"))["time_key"]).dt.strftime("%Y%m%d").astype(np.int64)))
 def feats(f):
     """Per date: return in sd units (sd of the 20 returns before), and 'lowest close of 20'; a return needs the previous row to be the previous session."""
-    d, c = series(f); p = np.searchsorted(SES, d); prev = np.r_[False, np.diff(p) == 1]; r = np.r_[np.nan, c[1:] / c[:-1] - 1]; r[~prev] = np.nan
+    d, c = series(f); p = np.searchsorted(SES, d); prev = np.r_[False, np.diff(p) == 1] & np.isin(d, SES); r = np.r_[np.nan, c[1:] / c[:-1] - 1]; r[~prev] = np.nan
     sd = pd.Series(r).shift(1).rolling(20).std(ddof=1).to_numpy(); low20 = c <= pd.Series(c).rolling(20).min().to_numpy()
     return dict(zip(d, r / sd)), dict(zip(d, low20 & np.isfinite(sd)))
 HZ_, HL_ = feats("HYG"); TZ_, _ = feats("TLT"); GZ_, _ = feats("GLD")

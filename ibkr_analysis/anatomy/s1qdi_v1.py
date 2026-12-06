@@ -180,7 +180,7 @@ def load(key):
     t = pd.to_datetime(q.ts_recv, utc=True).dt.tz_convert(NY); s = q.symbol.astype(str)
     ev = pd.to_datetime(q.ts_event, utc=True).dt.tz_convert(NY) if "ts_event" in q else t
     return pd.DataFrame(dict(exp=s.str[6:12], cp=s.str[12], K=s.str[13:21].astype(int) / 1000, qm=(t.dt.hour * 60 + t.dt.minute).astype(int),
-                             bid=q.bid_px_00.astype(float), ask=q.ask_px_00.astype(float), em=(ev.dt.hour * 60 + ev.dt.minute).astype(int))).drop_duplicates(["exp", "cp", "K", "qm"])
+                             bid=q.bid_px_00.astype(float), ask=q.ask_px_00.astype(float), em=(ev.dt.hour * 60 + ev.dt.minute).fillna(-1).astype(int))).drop_duplicates(["exp", "cp", "K", "qm"])
 
 
 def atm(q, exp, minute):

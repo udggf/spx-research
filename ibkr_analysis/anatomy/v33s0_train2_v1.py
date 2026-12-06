@@ -160,6 +160,7 @@ if ok_par:
     out["M3"]["baseline"] = {"spy_c": line(B, "result_c"), "by_year": {str(y): line(B[B["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)},
                              "calls_pct": round(100 * float((B["action"] == CALL).mean()), 1), "shared_trades_with_v2": int(len(set(zip(B["date"], B["tm"])) & set(zip(T["date"], T["tm"]))))}
     out["M3"]["v2"] = {"spy_c": line(T, "result_c")}; out["M3"]["v2_minus_baseline"] = boot_diff(T, B, "result_c")
+    B.to_csv(os.path.join(OUT, "v33s0_baseline_trades.csv"), index=False)                                                     # for the next-day contract test
     P("[M3] baseline %s | v2 %s | v2-baseline %s" % (out["M3"]["baseline"]["spy_c"], out["M3"]["v2"]["spy_c"], out["M3"]["v2_minus_baseline"]))
 else:
     out["M3"]["baseline"] = "not reported: parity failed (needs 99% reproduced, at most 1% extra, no duplicates)"

@@ -21,3 +21,7 @@ Source: `research/OWNER_UPLOAD_2026-12-07_SPY_Directionality_ML_Meta-Labeling_Pl
 - Information: overlap with Model V1 days (same or adjacent session); the SPX next-session call bought 16:01 on D and sold at 09:36 / 10:30 / 15:55 next day
   (cycle 38 pricing, 2022-05 - 2025-11).
 - Expected, written first: win about 60%, mean +10 to +30 bp; much overlap with F1 / setup 1. PASS about one in three.
+
+## Amendment 1 (review, before any number)
+- One trade at a time (a signal while a trade is open is skipped and counted); trades that cannot complete (a reserved gap or an early close inside the hold) are
+  counted; the window 4 Jan 2016 - 19 Nov 2025 is applied to signal days; core results are written before the information blocks.

@@ -28,9 +28,11 @@ if __name__ == "__main__":
             if b is None: cnt(xn + "_no_exit")
         rows.append(row)
     T = pd.DataFrame(rows); out = dict(drops=drop, releases=int(len(T)))
+    miss = [r["x"] for r in rows if GEX.get(D.PREV[r["x"]]) is None or VIX.get(D.PREV[r["x"]]) is None]; out["missing_gex_or_vix"] = miss   # review must-fix
+    assert not miss, f"GEX / VIX missing for {miss}"
     for nm, m in (("PRIMARY_down_gexpos_vix18", T.down & T.gex_pos & T.vix18), ("all_fades", T.down | ~T.down), ("down_fades", T.down), ("up_fades", ~T.down),
                   ("down_gexpos", T.down & T.gex_pos), ("down_vix18", T.down & T.vix18)):
-        out[nm] = {xn: D.st(T[m][xn]) for xn in ("X1006", "X1036")}; out[nm]["by_year"] = {y: [int(len(g)), round(float(g.X1006.mean()), 1)] for y, g in T[m].groupby(T[m].x.str[:4])}
+        out[nm] = {xn: D.st(T[m][xn]) for xn in ("X1006", "X1036")}; out[nm]["by_year"] = {y: [int(g.X1006.notna().sum()), round(float(g.X1006.mean()), 1)] for y, g in T[m].groupby(T[m].x.str[:4])}
     p = out["PRIMARY_down_gexpos_vix18"]["X1006"]
     out["PASS"] = bool(p.get("n", 0) >= 10 and p.get("mean", -1) > 0 and p.get("without_best_3", -1) > 0)
     json.dump(out, open(os.path.join(HERE, "rfg_result_v1.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))

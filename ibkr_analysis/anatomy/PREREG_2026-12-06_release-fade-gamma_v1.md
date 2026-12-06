@@ -15,3 +15,7 @@ follow-option_v1.md`, -3.9% a trade), on the same quotes and code (`rdf_train2_v
 ## Reading (fixed now)
 - PASS: primary mean > 0, without the best 3 > 0, at least 10 trades; a pass is frozen as written and recorded forward. Expected 10-20 primary trades: low power.
 - Expected, written first: down-move fades in long-gamma regimes slightly positive at 10:06; the all-fades line near the follow test's mirror. PASS about one in five.
+
+## Amendment 1 (review, before any number)
+- GEX and VIX coverage of every previous session is asserted (a missing value would silently drop a row from the primary group). By-year counts exclude missing
+  exits. Two extra information lines (down moves with GEX > 0 only; with VIX > 18 only). Planned possibility: fewer than 10 primary trades = FAIL by the rule (low power).

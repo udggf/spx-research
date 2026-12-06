@@ -18,6 +18,9 @@ vx = pd.read_csv(os.path.join(H, "mm", "oos", "VIX_History_ext.csv")); vx["d"] =
 vx = vx[HO.keep(vx["d"].to_numpy())]; VIX = dict(zip(vx["d"], vx["CLOSE"].astype(float)))
 
 
+WICKS, VOLSWITCH = {}, {}
+
+
 def load_min_v(f):
     """hss load_min with volume: regular session, early closes dropped, one SPY source a day, wicks clamped; (days, O, H, L, C, V)."""
     fs = sorted(glob.glob(os.path.join(H, "mm", "in", "moomoo", "1m", f, "*.parquet")))
@@ -32,6 +35,7 @@ def load_min_v(f):
     vol = m.set_index(["di", "mm"])["volume"]
     X = S.WK.clean(m.rename(columns={"di": "date", "mm": "m", "open": "o", "high": "h", "low": "l", "close": "c"})[["date", "m", "o", "h", "l", "c"]])
     m = X.rename(columns={"date": "di", "m": "mm", "o": "open", "h": "high", "l": "low", "c": "close"}); m["volume"] = vol.reindex(pd.MultiIndex.from_arrays([m.di, m.mm])).to_numpy()
+    assert m["volume"].notna().all(); WICKS[f] = X.attrs["n_clamped"]                                    # review: guard the re-attachment; clamp count printed
     piv = {k: m.pivot(index="di", columns="mm", values=k).reindex(columns=range(571, 961)) for k in ("open", "high", "low", "close", "volume")}
     ok = piv["close"][571].notna() & piv["close"][960].notna(); days = piv["close"].index[ok].to_numpy()
     C = piv["close"].loc[ok].ffill(axis=1).to_numpy(float)
@@ -47,16 +51,21 @@ def segment(days, O, Hh, L, C, V):
     tp = (Hh + L + C) / 3; vwap = np.cumsum(tp * V, 1) / np.maximum(np.cumsum(V, 1), 1)
     slot = V.reshape(n, 26, 15).sum(2); smed = pd.DataFrame(slot).shift(1).rolling(20).median().to_numpy()      # same 15-minute slot, 20 sessions before
     runlow = np.minimum.accumulate(L, axis=1)
+    vbad = np.zeros(n, bool)                                                                     # review: volume units at the SPY source switch (20 Nov 2018)
+    sw = int(np.searchsorted(days, 20181120))
+    if 20 <= sw <= n - 20:
+        dv = V.sum(1); r = float(np.median(dv[sw:sw + 20]) / max(np.median(dv[sw - 20:sw]), 1)); VOLSWITCH["ratio_after_over_before"] = round(r, 3)
+        if not 0.67 <= r <= 1.5: vbad[sw:sw + 20] = True
     NC = len(NAMES); M = np.zeros((n, 26, NC), bool); fe = np.zeros((n, 26), bool); up = np.zeros((n, 26), bool); dn = np.zeros((n, 26), bool); ok = np.zeros((n, 26), bool); amb = 0
     Hf, Lf = Hh.reshape(-1), L.reshape(-1)
     for d in range(1, n):
-        q = d - 1; dok = np.isfinite(atr[q]) and np.isfinite(sma200[q]) and int(days[q]) in VIX
+        q = d - 1; dok = np.isfinite(atr[q]) and np.isfinite(sma200[q]) and int(days[q]) in VIX and nxt_ok[q] and not vbad[d]   # review: q is the previous SESSION
         for k in range(26):
             e = 15 * k + 14; px = C[d, e]; i5, i15 = d * 78 + 3 * k + 2, d * 26 + k
             row = np.zeros(NC, bool); row[:20] = M5[i5]; row[20:40] = M15[i15]
-            if np.isfinite(atr[q]):
+            if np.isfinite(atr[q]) and nxt_ok[q]:
                 row[40] = px - dC[q] <= -0.5 * atr[q]; row[41] = px - dC[q] <= -1.0 * atr[q]; row[42] = px <= vwap[d, e] - 0.3 * atr[q]
-            row[43] = L[d, e - 14:e + 1].min() <= runlow[d, e] + 1e-12 and (e < 15 or L[d, e - 14:e + 1].min() < runlow[d, e - 15])
+            row[43] = e >= 15 and L[d, e - 14:e + 1].min() < runlow[d, e - 15]                       # review (must-fix): a NEW low, never true at 09:45
             if np.isfinite(smed[d, k]) and smed[d, k] > 0: row[44] = slot[d, k] >= 2 * smed[d, k]; row[45] = slot[d, k] >= 3 * smed[d, k]
             if dok: row[46] = dC[q] > sma200[q]; row[47] = dC[q] < sma200[q]; row[48] = VIX[int(days[q])] >= 25
             row[49 + KB(k)] = True; M[d, k] = row
@@ -103,7 +112,7 @@ if __name__ == "__main__":
         for s in v: assert HO.keep(s["days"]).all()
     P("[css] combos", len(cs), "| discovery", [(int(s["days"][0]), int(s["days"][-1]), len(s["days"]), int((s["ok"] & s["fe"]).sum()), s["amb"], s["next_missing"]) for s in disc],
       "| confirmation", {f: [(int(s["days"][0]), int(s["days"][-1]), len(s["days"]), int((s["ok"] & s["fe"]).sum()), s["next_missing"]) for s in v] for f, v in conf.items()},
-      "| condition firing share (discovery)", {NAMES[i]: round(float(disc[0]["M"][:, :, i].mean()) * 100, 2) for i in range(len(NAMES))})
+      "| wicks", WICKS, "| volume switch", VOLSWITCH, "| condition firing share (discovery)", {NAMES[i]: round(float(disc[0]["M"][:, :, i].mean()) * 100, 2) for i in range(len(NAMES))})
     assert len(disc) == 1 and all(len(v) == 1 for v in conf.values())
     _ = S.shifted(disc, conf, np.random.default_rng(0))
     if os.environ.get("CSS_DRY") == "1": raise SystemExit("dry run: data and features only, no rates computed")

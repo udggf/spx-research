@@ -37,3 +37,10 @@ early closes dropped, one SPY source a day, wick clamp, next-session check, luck
 
 ## Review
 - In-session reviewer agent reads this file and `css_train2_v1.py` before the run; fixes go in as amendments before any rate is read.
+
+## Amendment 1 (6 Dec 2026, in-session review, before any rate; dry runs print data spans and condition shares only)
+- Must-fix: P4 (a new low of the day in the last 15 minutes) is never true at 09:45 (it was always true there, making P4 a copy of the 09:45 time slot).
+- The previous close, the daily ATR, SMA200 and VIX are used only when the previous array day is the previous exchange session (else the decision has no valid
+  features). SPY volume units are compared across the source switch (20 Nov 2018): if the median daily volume of the 20 sessions after over the 20 before is outside
+  0.67-1.5, those 20 sessions get no valid features. The re-attached volume is asserted complete; clamped wick counts are printed.
+- Noted: P1 with P2 equals P2 and V1 with V2 equals V2 (about 100 duplicate combinations); they appear in real and shifted runs alike, so FOUND is unaffected.

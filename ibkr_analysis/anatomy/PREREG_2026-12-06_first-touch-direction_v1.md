@@ -26,3 +26,11 @@ outcome either side would have had. Reported beside the 15 / 30 / 60-minute move
 ## Amendment 1 (before the run; Qwen audit FIX FIRST)
 Units asserted (1-second closes vs engine ticks); unresolved trades reported by reason (no touch, tie without a seconds file, tie with no second
 beyond a line); the veto merge checked one-to-one; too few resolved entries stops the run instead of reading as a fail. No rule changed.
+
+## Result, part 1 (6 Dec 2026 ~13:40 AEST; `fr_ft_v1.py`, `fr_out/ft_2019_2020.json`; Qwen fixes applied): FAIL
+Lines at +-1 U (one average 5-minute range): the favourable line came first on 48.4% of 1,196 resolved entries (bound 45.7%; 2019 49.9%,
+2020 46.8%); random minutes on the same days and sides 51.3%; paired per day -2.9 points (bound -6.2). Mean 20 minutes to the first touch;
+0.3% unresolved (3 ties resolved by seconds). k = 0.5: 47.2% (control 50.8%); k = 2: 48.7% (control 52.9%). Puts 49.9%, calls 46.6%.
+Kept by the owner's context checks: 51.7% (290, bound 45.9%) vs vetoed 47.4% (906).
+Reading: with no exit rule at all, the full read's entries go the wrong way first slightly more often than random minutes; the owner's
+checks lift the kept ones to about a coin flip.

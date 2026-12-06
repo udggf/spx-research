@@ -3389,3 +3389,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   forward recorder `fwd_ecr_recorder_v1.py` live. Candidate third part of Model V1 (owner decides).
 - **ML meta-labeling stage 1 (owner's playbook; LightGBM on Noise-Area breakouts) RESULT: FAIL** (`PREREG_2026-12-07_ml-meta-labeling-stage1_v1.md`): out-of-sample AUC 0.536
   (null 0.51), 3 of 7 years >= 0.55; base win 29%, +2.5 bp. No money test.
+- **10:30 outlier breakout (owner's playbook, setup 3) RESULT: FAIL** (`PREREG_2026-12-07_1030-outlier-breakout_v1.md`): 25 SPY trades in 10 years, +6.4 bp (t 0.88),
+  44% winners; SPX same-day call median -33%, -29% without the best 3. Closed.

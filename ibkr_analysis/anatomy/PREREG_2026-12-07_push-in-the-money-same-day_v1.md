@@ -29,3 +29,11 @@ number. Target arithmetic: about 250 trades a year at 10% of the account a trade
   without the Covid weeks; at least 95% of quote-day trades priced. A PASS opens a forward paper record (the honest test; the reserved year is not spent).
 - FAIL otherwise: the contract form is not the fix; the next angle is a stronger once-a-day signal, named with the result.
 - Expected, written first: -0.5% to +1.0%; PASS about one in five.
+
+## Amendment 1 (reviewer, before any number)
+- Parity is enforced: on 2016-18 and 2019-20 the at-the-money re-pricing must price exactly the same trades as the saved lists and match within 1 cent a contract,
+  or the result is not a PASS.
+- Stale quotes: the age of each entry and exit quote is stored; asks below intrinsic value and zero-bid exits are counted; the return on premium is also shown
+  for trades whose entry quote is stamped at the entry minute itself (after a push an old ask is too cheap, more so in the money).
+- The pass gates test unrounded numbers; the number of years judged (at least 10 priced trades) is printed.
+- Reviewer's note on the $3 line: it is biased DOWN (it drops entries within about $1 of the day's final low / high, which are good entries), not up.

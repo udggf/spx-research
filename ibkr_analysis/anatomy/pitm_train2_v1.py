@@ -54,7 +54,9 @@ for d, td in T.groupby("date"):
                 if len(qi) and len(qo) and np.isfinite(ask) and ask > 0:
                     bid = float(np.nan_to_num(qo["bid_px_00"].iloc[-1])); bi = float(np.nan_to_num(qi["bid_px_00"].iloc[-1])); ao = float(np.nan_to_num(qo["ask_px_00"].iloc[-1]))
                     rec.update({f"p{x}": True, f"K{x}": K, f"usd{x}": 100.0 * (bid - ask) - FEE_USD, f"prem{x}": 100.0 * ask, f"late{x}": late,
-                                f"spr_in{x}": 100.0 * (ask - bi), f"spr_out{x}": 100.0 * (ao - bid) if ao > 0 else np.nan, f"itm{x}": sgn * (r["spy_in"] - K)})
+                                f"spr_in{x}": 100.0 * (ask - bi), f"spr_out{x}": 100.0 * (ao - bid) if ao > 0 else np.nan, f"itm{x}": sgn * (r["spy_in"] - K),
+                                f"age_in{x}": t_in - float(qi["sec"].iloc[-1]), f"age_out{x}": t_out - float(qo["sec"].iloc[-1]), f"zero_bid{x}": bid <= 0,   # review 5c
+                                f"ask_below_intrinsic{x}": ask < sgn * (r["spy_in"] - K) - 0.05})
         recs.append(rec)
 T = T.merge(pd.DataFrame(recs), on=["date", "tm"], how="left", validate="1:1"); T["year"] = T["date"] // 10000
 T["covid"] = (T["date"] >= 20200224) & (T["date"] <= 20200430); T.to_csv(os.path.join(OUT, "pitm_trades.csv"), index=False)
@@ -65,12 +67,16 @@ def cr1(v, g):
     return float(np.sqrt((s ** 2).sum()) / len(v) * np.sqrt(G / max(G - 1, 1))) if G > 1 else float("nan")
 
 
-def money(Tx, x, n=4000, seed=21):
+def money(Tx, x, n=4000, seed=21, fresh=False):
     t = Tx[Tx[f"p{x}"] == True]  # noqa: E712
+    if fresh: t = t[t[f"age_in{x}"] <= 0.0]                                          # review 5c: entry quote stamped at the entry minute itself
     if len(t) < 10: return {"n": int(len(t))}
     days = np.unique(t["date"]); g = t.groupby("date"); u = g[f"usd{x}"].sum().reindex(days).to_numpy(); p = g[f"prem{x}"].sum().reindex(days).to_numpy()
     i = np.random.default_rng(seed).integers(0, len(days), (n, len(days))); b = 100.0 * u[i].sum(1) / p[i].sum(1)
-    return {"n": int(len(t)), "days": int(len(days)), "rop_pct": round(100.0 * float(t[f"usd{x}"].sum() / t[f"prem{x}"].sum()), 2), "lo95": round(float(np.percentile(b, 2.5)), 2),
+    return {"n": int(len(t)), "days": int(len(days)), "rop_raw": 100.0 * float(t[f"usd{x}"].sum() / t[f"prem{x}"].sum()), "lo95_raw": float(np.percentile(b, 2.5)),
+            "age_in_mean_s": round(float(t[f"age_in{x}"].mean()), 1), "age_in_share_0": round(float((t[f"age_in{x}"] <= 0).mean()), 3), "age_out_mean_s": round(float(t[f"age_out{x}"].mean()), 1),
+            "zero_bid_exits": int(t[f"zero_bid{x}"].sum()), "ask_below_intrinsic": int(t[f"ask_below_intrinsic{x}"].sum()),
+            "rop_pct": round(100.0 * float(t[f"usd{x}"].sum() / t[f"prem{x}"].sum()), 2), "lo95": round(float(np.percentile(b, 2.5)), 2),
             "hi95": round(float(np.percentile(b, 97.5)), 2), "usd_mean": round(float(t[f"usd{x}"].mean()), 2), "usd_se": round(cr1(t[f"usd{x}"], t["date"]), 2),
             "mean_trade_pct": round(100.0 * float((t[f"usd{x}"] / t[f"prem{x}"]).mean()), 2), "prem_mean": round(float(t[f"prem{x}"].mean()), 1), "win_pct": round(100 * float((t[f"usd{x}"] > 0).mean()), 1),
             "spread_in_c": round(float(t[f"spr_in{x}"].mean()), 2), "spread_out_c": round(float(t[f"spr_out{x}"].mean()), 2), "itm_usd_mean": round(float(t[f"itm{x}"].mean()), 2),
@@ -82,11 +88,14 @@ out = {"trades": int(len(T)), "on_quote_days": int(len(F)), "by_period_trades": 
        "spy_cents_all": round(float(T["result_c"].mean()), 2), "spy_cents_quote_days": round(float(F["result_c"].mean()), 2)}
 sv = F[F["usd_saved"].notna() & (F["p0"] == True)]  # noqa: E712
 out["parity_atm_max_abs_usd"] = round(float((sv["usd0"] - sv["usd_saved"]).abs().max()), 4); out["parity_rows"] = int(len(sv))
+old = F[F["period"] != "2022-23"]; out["parity_priced_mismatch"] = int(((old["p0"] == True) != old["usd_saved"].notna()).sum())   # review 1b  # noqa: E712
+PARITY = out["parity_priced_mismatch"] == 0 and out["parity_atm_max_abs_usd"] < 0.01; out["parity_ok"] = bool(PARITY)
 for x in XS:
     out[f"itm{x}"] = {"priced_share": round(float((F[f"p{x}"] == True).mean()), 3), "all": money(F, x), "by_period": {p: money(g, x) for p, g in F.groupby("period")},  # noqa: E712
                       "by_year": {str(y): money(g, x) for y, g in F.groupby("year")}, "without_covid": money(F[~F["covid"]], x),
-                      "calls": money(F[F["right"] == "C"], x), "puts": money(F[F["right"] == "P"], x)}
-m = out["itm2"]; per = [v.get("rop_pct") for v in m["by_period"].values() if "rop_pct" in v]; yrs = [v.get("rop_pct") for v in m["by_year"].values() if "rop_pct" in v]
-out["PASS"] = bool(m["all"].get("rop_pct", -9) >= 1.5 and m["all"].get("lo95", -9) > 0 and sum(1 for v in per if v > 0) >= 2 and sum(1 for v in yrs if v > 0) >= 5
-                   and m["without_covid"].get("rop_pct", -9) > 0 and m["priced_share"] >= 0.95)
+                      "calls": money(F[F["right"] == "C"], x), "puts": money(F[F["right"] == "P"], x), "fresh_entry_quote": money(F, x, fresh=True)}
+m = out["itm2"]; per = [v.get("rop_raw") for v in m["by_period"].values() if "rop_raw" in v]; yrs = [v.get("rop_raw") for v in m["by_year"].values() if "rop_raw" in v]
+out["years_judged"] = len(yrs); share2 = float((F["p2"] == True).mean())  # noqa: E712
+out["PASS"] = bool(PARITY and m["all"].get("rop_raw", -9) >= 1.5 and m["all"].get("lo95_raw", -9) > 0 and sum(1 for v in per if v > 0) >= 2 and sum(1 for v in yrs if v > 0) >= 5   # review 6a: unrounded
+                   and m["without_covid"].get("rop_raw", -9) > 0 and share2 >= 0.95)
 json.dump(out, open(os.path.join(OUT, "pitm_result.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))

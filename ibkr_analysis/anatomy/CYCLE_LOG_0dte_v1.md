@@ -3304,3 +3304,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **v3.3 step 1 RESULT (6 Dec 2026): next-day contract NOT better, NOT positive** (`PREREG_2026-12-06_v3.3-next-day-contract_v1.md`). Paired on v2's 804 trades: return on premium same-day +1.40%,
   next-day +1.04% (N - S -0.36, 95% -2.1 to +1.4); baseline N - S -1.19. Next-day after a pessimistic spread +0.76% (bound -0.99). It cuts slow losers and fast winners alike.
 - Next (v3.3 step 2): the plain push (no fitting) on Dec 2018 - Dec 2020 at REAL same-day bid / ask (OPRA quotes), an independent check of whether continuation on volume pays as options.
+- **v3.3 step 2 RESULT (6 Dec 2026): FAIL as options, SPY move holds** (`PREREG_2026-12-06_v3.3-plain-push-2019-2020-real-quotes_v1.md`; audit by an in-session reviewer
+  after the Qwen / Kimi call was refused by the permission checker; it caught quote timing by the stale `ts_event`, fixed before the run). Plain push 2019-2020:
+  +19.1 +- 10.6 c before cost (without Covid +18.5 +- 8.5); same-day ATM at real bid / ask -1.41% of premium (95% -7.1 to +3.9) on 288 trades.

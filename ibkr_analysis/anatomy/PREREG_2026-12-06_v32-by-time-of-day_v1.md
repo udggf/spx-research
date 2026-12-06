@@ -32,3 +32,11 @@ Added as reporting (it can only add detail; a FAIL cannot become a PASS): the pa
 and the result per segment; calls and puts apart; always-call per segment; per year; a flag for a mean at or above the 4 bp cost bar; the build top fifth reproduced
 (7,086 rows, side skill +0.4675 bp). S1 is relabelled 09:40-10:00 (the grid has no decision before 09:40, so the owner's first-five-minute edge is not tested here).
 Because 2022-2025 had already been read once for this model, this split is a second, subgroup read: any positive finding is exploratory and would need forward days.
+
+## RESULT (6 Dec 2026; `fr_out/v32time_result_v1.json`): FAIL
+- Build 2019-2020, top fifth (result bp / side skill): 09:40-10:00 +0.27 / +0.79; 10:00-11:30 -0.13 / +0.03; 11:30-13:30 +1.10 / +1.13 (bound +0.10 to +2.23);
+  13:30-16:00 -0.25 / +0.10. First two hours +0.03 vs rest +0.36 (paired -0.33, 95% -1.52 to +0.77): the morning was NOT better.
+- Check 2022-2025: 09:40-10:00 +0.61 / +0.81; 10:00-11:30 +0.28 / +0.27; 11:30-13:30 -0.41 / -0.30; 13:30-16:00 +0.04 / +0.05. First two hours +0.38 (95% -0.09 to
+  +0.85), positive in 2022-2025 (+0.82, +0.44, +0.02, +0.18), vs rest -0.17 (paired +0.55, 95% -0.02 to +1.11); calls +0.31 (5,622), puts +1.13 (551).
+- By the rule: FAIL (build ordering opposite; check bound below 0). Every slice is far under the 4-5 bp a same-day option needs. The earliest slice (09:40-10:00)
+  had positive skill in both periods, echoing the owner's "first trade of the day" strength, at under 1 bp.

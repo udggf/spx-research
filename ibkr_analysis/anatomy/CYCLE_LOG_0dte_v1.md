@@ -3333,3 +3333,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   fast mornings +7.1% build, +41% check (2022 +80%, 2023 -25%; bound -11%).
 - **Lottery trailing exits RESULT: PASS by the loose rule, break-even in substance** (`PREREG_2026-12-06_lotto-trailing-exit_v1.md`): every trailing cell worse than fixed 2x on
   2022-23 (best -31%); chosen 10:00 day-after-dip tickets +0.5% on 2024-25 (+$1.65 on 54 tickets; -$145 without the best day; -0.1% with single-print fills corrected). Not a candidate.
+- **v3.2 by time of day RESULT: FAIL** (`PREREG_2026-12-06_v32-by-time-of-day_v1.md`, owner "does my v3.2 improve in the first two hours"): build first 2h +0.03 bp vs rest +0.36
+  (midday best); check first 2h +0.38 vs rest -0.17 (paired +0.55, bound -0.02). 09:40-10:00 skill positive in both periods (+0.8). All under 1 bp against a 4-5 bp option cost.

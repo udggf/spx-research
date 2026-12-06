@@ -12,3 +12,10 @@ Source: `research/OWNER_UPLOAD_2026-12-07_SPY_Directionality_ML_Meta-Labeling_Pl
 ## Reading (fixed now)
 - PASS (freeze): SPY mean >= +10 bp, t >= 2, positive in >= 60% of years with >= 5 trades; AND the option form mean > 0 and without the best 3 > 0.
 - Expected, written first: SPY a few bp positive (v2-like continuation); the same-day option negative. PASS about one in six.
+
+## Amendment 1 (reviewer, before any number)
+- Option exit: first quote row after the entry minute and at or after the SPY exit minute (within 3 minutes) with a finite bid > 0; a trade with no such row is
+  dropped in the PASS form and reported separately with the bid as 0.
+- Days with no SPY volume before 10:31 are skipped and counted (no VWAP). Trades a year = trades / (eligible sessions / 252).
+- Side check: SPY exit at the bar after the stop (one-minute latency). Option trade count shown beside the SPY trades from 2 May 2022.
+- The "09:31 open" is the open of the first 1-minute bar (the 09:30 opening print).

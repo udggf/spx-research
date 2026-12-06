@@ -34,3 +34,13 @@ SPY move in the trade's direction from the entry open to the open 5 and 15 minut
 - Qwen's point 1 is not adopted: V4 uses the 1-minute close against each timeframe's band, which is the definition this prereg cites (amendment 1
   of the 1-second screen: "1m close ... minus that timeframe's Bollinger mid"); here the 1m close of the decision minute m. Kept as written.
 - Qwen's point 2 adopted: the trade file is also checked to start on or after 2019-01-01.
+
+## Result (6 Dec 2026 ~13:00 AEST; `fr_veto_v1.py`, `fr_out/veto_2019_2020.json`; Qwen FIX FIRST -> fixed / not adopted, Kimi RUN): FAIL
+1,200 trades; 294 kept (24.5%), 906 vetoed by at least one check. Move in the trade's direction (bp; day-clustered 2.5% bound; 2019 / 2020):
+- 15-minute fixed hold: ALL -1.66; KEPT -0.47 (-2.80; +0.40 / -1.44); VETOED -2.05. KEPT minus VETOED per day: +1.88 (bound -1.41, 163 days).
+- 5-minute: KEPT +0.21 (-0.99). Own exit: KEPT -0.87. Own exit with the band take-profit: KEPT -0.38.
+- Alone: V1 vetoed 0 trades (the full read's puts never came off a held lower band in a 5m uptrend under this definition); V2 120 (kept
+  -1.67 / vetoed -1.65); V3 623 (kept -1.37 / vetoed -1.93); V4 369 (kept -1.72 / vetoed -1.54).
+- Kept puts +0.36, kept calls -1.32 at 15 minutes.
+Reading: the checks remove worse trades on average (kept beat vetoed by about 1.9 bp), but what is left still does not move the trade's way
+and the difference is not shown. Fails every primary condition.

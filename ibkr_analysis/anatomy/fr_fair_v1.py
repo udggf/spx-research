@@ -24,27 +24,29 @@ def seq_from(Om, Hm, Lm, Cm, n_per_day):
     mid = pd.Series(S["c"]).rolling(20, min_periods=20).mean().to_numpy(); sd = pd.Series(S["c"]).rolling(20, min_periods=20).std(ddof=0).to_numpy()
     S["mid"], S["sd"] = mid, sd
     # zigzag with minimum reversal U (confirmed at candle p) and the trend label at every candle (his rule, strictly)
-    trend = np.zeros(len(pos), dtype=int); swl = np.full(len(pos), np.nan); dirn, eh, el = 0, None, None; lows, highs = [], []
+    trend = np.zeros(len(pos), dtype=int); swl = np.full(len(pos), np.nan); swl_id = np.full(len(pos), -1); swh_id = np.full(len(pos), -1)
+    dirn, eh, el = 0, None, None; lows, highs, low_ids, high_ids = [], [], [], []
     for p in range(len(pos)):
         u = U[p]; h_, l_ = S["h"][p], S["l"][p]
         if np.isfinite(u) and u > 0:
             if dirn == 0:
                 eh = h_ if eh is None else max(eh, h_); el = l_ if el is None else min(el, l_)
-                if eh - l_ >= u: highs.append(eh); dirn, el = -1, l_
-                elif h_ - el >= u: lows.append(el); dirn, eh = 1, h_
+                if eh - l_ >= u: highs.append(eh); high_ids.append(p); dirn, el = -1, l_
+                elif h_ - el >= u: lows.append(el); low_ids.append(p); dirn, eh = 1, h_
             elif dirn == 1:
                 if h_ > eh: eh = h_
-                elif eh - l_ >= u: highs.append(eh); dirn, el = -1, l_
+                elif eh - l_ >= u: highs.append(eh); high_ids.append(p); dirn, el = -1, l_
             else:
                 if l_ < el: el = l_
-                elif h_ - el >= u: lows.append(el); dirn, eh = 1, h_
+                elif h_ - el >= u: lows.append(el); low_ids.append(p); dirn, eh = 1, h_
         if len(lows) >= 2 and len(highs) >= 2 and np.isfinite(u):
             L1, L2 = lows[-2:]; H1, H2 = highs[-2:]; t = 0.5 * u
             up = (L2 >= L1 - t) and (H2 > H1 + t); dn = (H2 <= H1 + t) and (L2 < L1 - t)
             trend[p] = 0 if up == dn else (1 if up else -1)
-        if lows: swl[p] = lows[-1]
+        if lows: swl[p] = lows[-1]; swl_id[p] = low_ids[-1]
+        if highs: swh_id[p] = high_ids[-1]
         S.setdefault("swh", np.full(len(pos), np.nan))[p] = highs[-1] if highs else np.nan
-    S["trend"], S["swl"] = trend, swl
+    S["trend"], S["swl"], S["swl_id"], S["swh_id"] = trend, swl, swl_id, swh_id
     return S
 
 
@@ -136,21 +138,25 @@ def day_job(args):
     j0 = int(np.flatnonzero(np.isfinite(o))[0]); gap = -1 if o[j0] < pdl else (1 if o[j0] > pdh else 0)
     out, free_at = [], -1
     armed, used = {}, set()                                                                              # amendment 1: one entry per visit
-    for m in range(M_FIRST, M_LAST + 1):
+    armed_at = {}
+    for m in range(571, M_LAST + 1):
         j = m - 571
-        if m <= free_at or j < 3 or not np.isfinite(c[j]): continue
+        if j < 3 or not np.isfinite(c[j]): continue
         p5 = at(S5, i, m, None); p15 = at(S15, i, m, None)
         if p5 < 0 or p15 < 0 or p5 not in snaps: continue
         u5 = S5["U"][p5]
         if not np.isfinite(u5) or u5 <= 0: continue
         tol = 0.5 * u5; t5, t15 = S5["trend"][p5], S15["trend"][p15]
-        for z in relevant(snaps[p5], (pdh, pdl, pdc), c[j], tol, top=None):                             # arm levels price has moved away from
-            if (z["side"] > 0 and c[j] > z["hi"] + u5) or (z["side"] < 0 and c[j] < z["lo"] - u5): armed[z["key"]] = True
+        for z in relevant(snaps[p5], (pdh, pdl, pdc), c[j], tol, top=None):                             # audit 2 (Kimi 1): arming tracked on every bar
+            if (z["side"] > 0 and c[j] > z["hi"] + u5) or (z["side"] < 0 and c[j] < z["lo"] - u5):
+                if not armed.get(z["key"], False): armed[z["key"]] = True; armed_at[z["key"]] = m
+        if m < M_FIRST or m <= free_at: continue
+        cands = []
         rel = relevant(snaps[p5], (pdh, pdl, pdc), c[j], tol)
         five_close = (m - 575) % 5 == 0 and S5["flat"][p5] == i * 78 + (m - 575) // 5
         for side in (1, -1):
             setups = []; fired_keys = []
-            floors = [z for z in rel if z["side"] == side and armed.get(z["key"], False)]
+            floors = [z for z in rel if z["side"] == side and armed.get(z["key"], False) and armed_at.get(z["key"], 10 ** 6) < m - 2]   # armed before the visit
             near = lambda price: any(z["lo"] - z["tol"] <= price <= z["hi"] + z["tol"] for z in floors)
             ext = (lambda k: l[k]) if side > 0 else (lambda k: h[k])
             # S1 floor bounce
@@ -160,11 +166,11 @@ def day_job(args):
                 setups.append("S1"); fired_keys += [z["key"] for z in touched]
             # S2 pullback-hold
             if t5 == side and p5 >= 3:
-                last3 = range(p5 - 2, p5 + 1); sw = S5["swl"][p5] if side > 0 else S5["swh"][p5]
+                last3 = range(p5 - 2, p5 + 1); sw = S5["swl"][p5] if side > 0 else S5["swh"][p5]; sw_id = int(S5["swl_id"][p5] if side > 0 else S5["swh_id"][p5])
                 if np.isfinite(sw) and any(side * (S5["c"][q] - S5["o"][q]) < 0 for q in last3) and \
                         all(side * ((S5["l"][q] if side > 0 else S5["h"][q]) - sw) > 0 for q in last3) and side * (c[j] - o[j]) > 0 and \
-                        side * (c[j] - (h[j - 1] if side > 0 else l[j - 1])) > 0 and ("p", side, float(sw)) not in used:
-                    setups.append("S2"); fired_keys.append(("p", side, float(sw)))
+                        side * (c[j] - (h[j - 1] if side > 0 else l[j - 1])) > 0 and ("p", side, sw_id) not in used:
+                    setups.append("S2"); fired_keys.append(("p", side, sw_id))
             # S3 break (at a 5m close): the opposing side's zone broken
             if five_close and t5 != -side and (p5 - 1) in snaps:                                       # zones as they stood before this candle
                 opp = [z for z in relevant(snaps[p5 - 1], (pdh, pdl, pdc), S5["c"][p5 - 1], tol) if z["side"] == -side]
@@ -190,13 +196,19 @@ def day_job(args):
             if t15 == 0 and np.isfinite(z15) and abs(z15) >= 0.8: veto.append("unclear15")
             rec = dict(di=d, m=m, side=side, setups="+".join(setups), veto="+".join(veto), t5=int(t5), t15=int(t15))
             if veto: out.append(rec); continue
+            cands.append((side, rec, fired_keys))
+        if len(cands) == 2:                                                                              # audit 2 (Kimi 2): call and put both clear -> wait
+            for _, rec, _f in cands: rec["veto"] = "conflict"; out.append(rec)
+            continue
+        if len(cands) == 1:
+            side, rec, fired_keys = cands[0]
             pct, hold = his_exit(day, m, side); alt, _ = his_exit(day, m, -side)
             if pct is None or alt is None: continue
             rec.update(pct=pct * 100, alt=alt * 100, hold=hold, taken=True); out.append(rec)
             for k_ in fired_keys:                                                                        # amendment 1: the visit / pullback / break is used
-                if k_[0] in ("z", "r"): armed[k_] = False
+                if k_[0] in ("z", "r"): armed[k_] = False; armed_at.pop(k_, None)
                 else: used.add(k_)
-            free_at = m + hold; break
+            free_at = m + hold
     return out
 
 

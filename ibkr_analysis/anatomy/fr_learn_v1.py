@@ -12,6 +12,7 @@ VOLREF = {}
 def feats(i, n, m, day):
     """Continuous inputs at the close of bar m (all from bars <= m)."""
     o, h, l, c, v = day.o, day.h, day.l, day.c, day.v; j = m - 571
+    if j < 6 or j >= 389: return None                                                                  # audit (Qwen 1): no wrap-around
     p5 = at(S5, i, m, None); p15 = at(S15, i, m, None); u = S5["U"][p5] if p5 >= 0 else np.nan
     if not np.isfinite(u) or u <= 0 or not np.isfinite(c[j]): return None
     f = {}
@@ -39,7 +40,7 @@ def feats(i, n, m, day):
     ref = [V0[ROW[DI[k]], j] for k in range(n - 20, n) if np.isfinite(V0[ROW[DI[k]], j])]
     f["vrel"] = float(np.log((v[j] + 1) / (np.median(ref) + 1))) if ref and np.isfinite(v[j]) else 0.0
     f["tod"] = float(m - 570)
-    u20 = [S5["U"][at(S5, ROW[DI[k]], 900, None)] for k in range(n - 20, n)]
+    u20 = [S5["U"][at(S5, ROW[DI[k]], m, None)] for k in range(n - 20, n)]                              # audit (Qwen 2): same clock minute
     f["u_rel"] = float(u / np.nanmean(u20)) if np.isfinite(np.nanmean(u20)) else 1.0
     f["cheat3"] = float(np.sign(c[min(389, j + 3)] - o[min(389, j + 1)])) if np.isfinite(c[min(389, j + 3)]) else 0.0      # control only, never a model input
     return {k: float(np.nan_to_num(x)) for k, x in f.items()}
@@ -76,25 +77,31 @@ if __name__ == "__main__":
             return pd.DataFrame(dict(di=df["di"], r=r, sk=sk))
         def st(t, col):
             g = t.groupby("di")[col]; sm, cn = g.sum().to_numpy(), g.count().to_numpy(); bt = sm[(bi := np.random.default_rng(61).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
-            return {"n": int(len(t)), "mean_bp": float(t[col].mean()), "lb": float(np.percentile(bt, 2.5)), "win": float((t[col] > 0).mean()),
-                    "y2019": float(t[t.di < 20200101][col].mean()), "y2020": float(t[t.di >= 20200101][col].mean())}
+            def yb(u_):
+                g2 = u_.groupby("di")[col]; a2, b2 = g2.sum().to_numpy(), g2.count().to_numpy()
+                if len(a2) < 10: return float("nan")
+                b_ = a2[(i2 := np.random.default_rng(62).integers(0, len(a2), (4000, len(a2))))].sum(1) / b2[i2].sum(1); return float(np.percentile(b_, 2.5))
+            a19, a20 = t[t.di < 20200101], t[t.di >= 20200101]                                          # audit (Qwen 3): per-year bounds
+            return {"n": int(len(t)), "days": int(t["di"].nunique()), "mean_bp": float(t[col].mean()), "lb": float(np.percentile(bt, 2.5)), "win": float((t[col] > 0).mean()),
+                    "y2019": float(a19[col].mean()), "y2020": float(a20[col].mean()), "lb2019": yb(a19), "lb2020": yb(a20), "days2019": int(a19["di"].nunique()), "days2020": int(a20["di"].nunique())}
         G = X[X.grid == 1]; out = {"rows": int(len(G)), "days": int(G["di"].nunique())}
         for nm, col in (("model", "pred"), ("shuffled_labels", "pred_shuf"), ("cheat_control", "pred_cheat")):
             top = G[G[col].abs() >= G[col].abs().quantile(0.8)]; T = side_res(top, col)
             out[nm] = {"top_fifth_result": st(T, "r"), "top_fifth_side_skill": st(T, "sk"), "all_side_skill": st(side_res(G, col), "sk")}
         # head to head on his blind moments (out of fold: the model never saw those days)
-        rows = []
+        rows, seen = [], set()
         for cid, a in ANS.items():
             k = BLIND[cid]
             if k["kind"] == "mirror" or a.get("pick") not in ("Call", "Put"): continue
             r = X[(X.di == k["d"]) & (X.m == k["m"])]
             if r.empty: continue
-            r = r.iloc[0]; hs = 1 if a["pick"] == "Call" else -1; bs = 1 if r["pred"] > 0 else -1
+            if (k["d"], k["m"], a["pick"]) in seen: continue                                                # audit (Qwen 4): a repeat chart counts once
+            seen.add((k["d"], k["m"], a["pick"])); r = r.iloc[0]; hs = 1 if a["pick"] == "Call" else -1; bs = 1 if r["pred"] > 0 else -1
             rows.append(dict(id=cid, his=r["call"] if hs > 0 else r["put"], bot=r["call"] if bs > 0 else r["put"], agree=int(hs == bs), call=r["call"], put=r["put"]))
         H = pd.DataFrame(rows)
         out["head_to_head"] = {"n": int(len(H)), "his_mean_bp": float(H["his"].mean()), "bot_mean_bp": float(H["bot"].mean()), "his_winners": int((H["his"] > 0).sum()),
                                "bot_winners": int((H["bot"] > 0).sum()), "agree_share": float(H["agree"].mean()), "always_call_bp": float(H["call"].mean()),
                                "random_side_bp": float(((H["call"] + H["put"]) / 2).mean())} if len(H) else {"n": 0}
         m_ = out["model"]; t, s = m_["top_fifth_result"], m_["top_fifth_side_skill"]
-        out["pass"] = bool(t["mean_bp"] > 0 and t["lb"] > 0 and s["mean_bp"] > 0 and s["lb"] > 0 and t["y2019"] > 0 and t["y2020"] > 0 and s["y2019"] > 0 and s["y2020"] > 0)
+        out["pass"] = bool(t["mean_bp"] > 0 and t["lb"] > 0 and s["mean_bp"] > 0 and s["lb"] > 0 and t["lb2019"] > 0 and t["lb2020"] > 0 and s["lb2019"] > 0 and s["lb2020"] > 0)
         json.dump(out, open(os.path.join(OUT, "learn_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))

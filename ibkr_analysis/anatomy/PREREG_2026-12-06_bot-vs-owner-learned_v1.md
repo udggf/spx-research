@@ -26,3 +26,7 @@ his blind moments, are predicted by a model that never saw that day).
   often they agree.
 - Controls: shuffled labels must give about 0; a cheat input (the next 3-minute move) must light up.
 - A pass leads to a written plan for 2021 (owner's go). Expected, written first: top fifth +0 to +1 bp, side skill about 0 (Fable's 50-52%).
+
+## Amendment 1 (before the run; Qwen audit)
+Minutes too early for three prior candles are dropped (no wrap-around); "U relative to its 20-day average" compares the same clock minute; the
+pass needs the day-clustered bound above 0 in each year separately (as written); a repeated blind chart counts once in the head-to-head.

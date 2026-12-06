@@ -54,3 +54,8 @@ Everything else is unchanged.
 - Clarified, not changed: the trend veto applies to reversal setups only (S1, S4); a signal that is also a pullback-hold (S2) or a break (S3)
   is a trend setup and is not vetoed by it, as the prereg's setup list implies. "Once per pullback" is applied within a session (days are run
   separately); a pullback to the same swing on a later session counts as a new episode.
+
+## Amendment 3 (before the run; Kimi audit FIX FIRST, all three adopted)
+Levels arm and disarm on every bar from the open, also while a trade is open, and S1 / S4 need the level armed before the touch window;
+when a call and a put both clear their vetoes at the same minute, no trade is taken (his "if they contradict, wait"); a pullback is identified
+by its confirmed swing, not its price.

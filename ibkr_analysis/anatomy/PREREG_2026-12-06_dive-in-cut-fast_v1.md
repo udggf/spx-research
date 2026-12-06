@@ -26,3 +26,10 @@ per day and side per 10 minutes. 2019-2020 only.
 - Expected, written first: the cut shrinks the failed group's loss to about -1 bp but also cuts many later winners that dip back through
   the line first; net about 0 to +0.5 bp, not significant. Fail about 3 in 4.
 - A pass leads to a written plan for forward paper days and the 2022-2025 1-second data is NOT used (this read's years are spent).
+
+## Result (6 Dec 2026 ~15:00 AEST; `fr_dive_v1.py`, `fr_out/dive_2019_2020.json`; Qwen RUN): FAIL
+20,994 events. Dive in, cut at the line, hold 5 minutes: -0.02 bp (bound -0.09; 2019 -0.04, 2020 -0.01); without the cut -0.07; paired +0.04
+(bound -0.09). The cut fired on 93% of events, a median 6 seconds after entry (price sits on the line and crosses back almost at once):
+cut events -0.77 bp, the 7% never cut +9.4 bp. With take-profit -0.05; 15-minute hold -0.07. After the SPY spread (0.33 bp) every variant
+is about -0.35 bp. Reading: a reclaimed line is crossed back within seconds nearly every time, so "cut the moment it fails" turns into a
+string of small losses; the few that hold do run, but they cannot be told apart at the entry second.

@@ -19,3 +19,9 @@ next minute's open. Outcome: SPY % in the trade's direction.
 Shown, per group: mean %, day-clustered 2.5% bound, win share, mean hold, 2019 / 2020. A screen pass: top third mean above 0 with bound above 0
 in both years and above the random control (paired per day, bound above 0). A pass leads to a written plan for a judged test on 2021 (owner's
 go) or forward days; 2022-2025 is not used again for this scorecard.
+
+## Amendment 1 (before any result was read; Qwen audit)
+Adopted: per-year day-clustered bounds (both above 0 for a pass), the paired control on trades where both are known, a clean result for small
+groups. A first launch with the unfixed script was stopped and its output deleted unread. Not adopted: Qwen's "wick inverted" point. The
+owner's own confirmed rule (6 Dec, with a drawing) is the upper wick of a green candle against a put and the lower wick of a red candle
+against a call, which the code does. The 5m swing used is the one confirmed by entry (the engine records swings at their confirmation minute).

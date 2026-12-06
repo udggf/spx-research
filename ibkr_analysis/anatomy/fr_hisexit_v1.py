@@ -60,18 +60,25 @@ def job(args):
 
 def st(x, col):
     x = x.dropna(subset=[col])
-    if len(x) < 20: return {"n": int(len(x))}
+    if len(x) < 20: return {"n": int(len(x)), "mean_pct": float("nan"), "lb": float("nan"), "y2019": float("nan"), "y2020": float("nan"), "lb2019": float("nan"), "lb2020": float("nan")}
     g = x.groupby("di")[col]; sm, cn = g.sum().to_numpy(), g.count().to_numpy(); bt = sm[(bi := np.random.default_rng(41).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
     return {"n": int(len(x)), "mean_pct": float(x[col].mean()), "lb": float(np.percentile(bt, 2.5)), "win": float((x[col] > 0).mean()),
-            "y2019": float(x[x.di < 20200101][col].mean()), "y2020": float(x[x.di >= 20200101][col].mean())}
+            "y2019": float(x[x.di < 20200101][col].mean()), "y2020": float(x[x.di >= 20200101][col].mean()), "lb2019": yb(x[x.di < 20200101], col), "lb2020": yb(x[x.di >= 20200101], col)}
+
+
+def yb(x, col):
+    """Day-clustered 2.5% bound within one year (audit: per-year bounds, as the prereg asks)."""
+    g = x.groupby("di")[col]; sm, cn = g.sum().to_numpy(), g.count().to_numpy()
+    if len(sm) < 10: return float("nan")
+    bt = sm[(bi := np.random.default_rng(43).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1); return float(np.percentile(bt, 2.5))
 
 
 if __name__ == "__main__":
     R = pd.DataFrame([x for rr in run_pool(job, [(int(d), g.to_dict("records")) for d, g in A.groupby("di")]) for x in rr]); R.to_parquet(os.path.join(OUT, "hisexit_2019_2020.parquet"))
     out = {g: st(R[R.grp == g], "pct") for g in ("top", "middle", "bottom")}; out["all"] = st(R, "pct"); out["random_control"] = st(R, "ctl")
     out["top_hold_min"] = float(R[R.grp == "top"]["hold"].mean())
-    T = R[R.grp == "top"]; dd = (T.groupby("di")["pct"].mean() - T.groupby("di")["ctl"].mean()).dropna().to_numpy(); bi = np.random.default_rng(42).integers(0, len(dd), (4000, len(dd)))
+    T = R[R.grp == "top"]; T2 = T.dropna(subset=["pct", "ctl"]); dd = (T2.groupby("di")["pct"].mean() - T2.groupby("di")["ctl"].mean()).dropna().to_numpy(); bi = np.random.default_rng(42).integers(0, len(dd), (4000, len(dd)))
     out["top_minus_random"] = {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
     out["top_calls"] = st(T[T.side == 1], "pct"); out["top_puts"] = st(T[T.side == -1], "pct")
-    s = out["top"]; out["screen_pass"] = bool(s["mean_pct"] > 0 and s["lb"] > 0 and s["y2019"] > 0 and s["y2020"] > 0 and out["top_minus_random"]["lb"] > 0)
+    s = out["top"]; out["screen_pass"] = bool(s["mean_pct"] > 0 and s["lb"] > 0 and s["lb2019"] > 0 and s["lb2020"] > 0 and out["top_minus_random"]["lb"] > 0)
     json.dump(out, open(os.path.join(OUT, "hisexit_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))

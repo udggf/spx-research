@@ -1,6 +1,6 @@
 """Learned model v2: v1 inputs + 1-second order flow (PREREG_2026-12-06_learned-orderflow_v2.md). FR_STEP=rows | fit."""
 import os, sys, json
-STEP = os.environ.get("FR_STEP", "rows")
+MY_STEP = os.environ.get("FR_STEP", "rows")
 _l1 = open("fr_learn_v1.py").read().rsplit("\nif __name__ == \"__main__\":", 1)[0]; os.environ["FR_STEP"] = "lib"; exec(_l1)        # v1 inputs, rows, helpers
 SEC = os.path.expanduser("~/mm/spy1s/out")
 
@@ -46,7 +46,7 @@ def row_job2(args):
 
 
 if __name__ == "__main__":
-    if STEP == "rows":
+    if MY_STEP == "rows":
         X = pd.DataFrame([r for rr in run_pool(row_job2, [(d,) for d in DAYS]) for r in rr]); X.to_parquet(os.path.join(OUT, "learn_rows_v2_2019_2020.parquet")); print("rows", len(X), "sec_ok", X["sec_ok"].mean())
     else:
         src = open("fr_learn_v1.py").read(); fit = src[src.index('        from sklearn.ensemble'):]

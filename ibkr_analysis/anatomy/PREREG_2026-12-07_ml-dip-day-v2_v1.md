@@ -51,3 +51,10 @@ P = the 15:56 price; distances in ATR20 units; "previous sessions" never include
 - Break or hold: P below the lowest low of the previous 2 sessions (flag); below the previous 5 (flag); the day's low went below yesterday's low but P is back
   above it (a failed break, flag).
 Everything else in the rules is unchanged. The tolerances (0.25 and 0.10 ATR, 2 sessions each side, 3 bars apart) are fixed here and not searched.
+
+## Amendment 2 (owner, 7 Dec 2026: "Add it in dont tell to use it. Let it decide and optimise"; before any number)
+- The floor / ceiling inputs go in as raw measurements only: no rule, veto or filter is built from them; the model finds its own cut-offs (or ignores them).
+- So that the tolerance is the model's choice too, every "test count" is given at three tolerances instead of one: 0.10, 0.25 and 0.50 ATR (tests of the nearest
+  daily floor; today's low on a floor of the previous 5 sessions; spaced 5-minute tests of today's low at 0.05, 0.10 and 0.20 ATR).
+- The model's own settings stay fixed (stage 1's): they are not searched on these seen years. Information line added: the pooled AUC with and without the
+  floor / ceiling inputs (same walk), to show what they add.

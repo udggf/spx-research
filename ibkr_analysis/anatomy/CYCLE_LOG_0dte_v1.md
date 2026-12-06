@@ -3408,3 +3408,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   the trailing side at minute 10, on fresh windows after 7 Dec only, paper.
 - **QUEUED for tonight (owner, 7 Dec 2026: "book that for tonight"):** the exhaustion close rule on QQQ / DIA / IWM, shares first (free, data held); options only
   if the shares pass. Not started. Daytime focus (owner): SPX / SPY.
+- **Crypto 15-minute: buy the trailing side at minute 10 RESULT: FAIL** (`PREREG_2026-12-07_crypto-trailing-side_v1.md`, unseen Nov windows): 17.4% of 2,750 won at
+  0.202, -23.9% per $1 (t -5.8). With the leader result (80% at 0.85), both sides lose at taker prices: the spread is the cost, the odds look fair. Next: the maker side.

@@ -24,3 +24,16 @@ Written and committed before any trailing-side price is read and before any wind
 
 ## Expected, written first
 - The highest-print price is dear on a cheap token (1 cent is about 7% of a 0.15 price), so a real but small edge could be hidden. Most likely UNCLEAR.
+
+## RESULT (7 Dec 2026): TEST A FAIL - the side behind is dear too; the idea is closed (test B not needed)
+Script `crypto_trailing_side_v1.py` (VPS; outputs `~/trailing_side_v1/`). Test A windows 1 - 30 Nov: 5,760 looked up, 18 markets not found, 6 trade requests failed
+after retries; all found markets carry the old wording.
+- TEST A (1 - 30 Nov, BTC + ETH): 2,750 trades, 17.4% won at an average price of 0.202: -23.9% per $1, t -5.8. FAIL. BTC -31.0% (1,508, t -5.8), ETH -15.4%
+  (1,242, t -2.4). Not traded: lead under 5 bp 1,420, no print 993, price outside 0.03 - 0.97 573.
+- Description (1 - 6 Dec, where the idea was seen): 668 trades, 18.6% won at 0.222: -33.1% per $1.
+- Against what was written first ("most likely UNCLEAR"): a clear FAIL.
+- What it shows: at taker prices BOTH sides lose. The side ahead wins about 80% for about 85 cents, the side behind about 17-19% for about 20-22 cents; the two
+  prices add to about 1.05-1.07 against a payout of 1. The spread (and this dear price proxy) is the cost; the market's odds themselves look fair.
+- The reading said the idea goes to paper only if A passes, so test B (new-rule windows from 7 Dec) is not needed and will not be scored.
+- Next test: be the one who is paid the spread, not the one who pays it - resting limit orders (maker side) in these markets. The LP recorder (`ct-lprec`)
+  and the in-window books recorded before 5 Dec are the starting data; prereg first, paper only.

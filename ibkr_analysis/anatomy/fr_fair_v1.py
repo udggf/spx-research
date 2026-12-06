@@ -7,7 +7,7 @@ WORLD = World(O0, H0, L0, C0, V0)
 exec(_hx[_hx.index("flat = C0.reshape"):_hx.index("A = pd.read_parquet")])                             # frozen 1m bands + his_exit (unchanged)
 Y0, Y1 = 20190101, 20201231
 DI = [int(d) for d in DAYS_ALL]; ND = len(DI)
-M_FIRST, M_LAST = 577, 931                                                                            # decisions 09:36-15:30
+M_FIRST, M_LAST = 576, 930                                                                            # decisions 09:36-15:30 (audit: bar m ends at clock m)
 
 
 # ---------- candle series across sessions (completed candles only), in time order
@@ -112,7 +112,8 @@ def zone_snapshots(i):
 def relevant(zs, ref, price, tol, top=5):
     """Up to 5 levels nearest to price: unbroken 2-test floors / ceilings and the prior-day high, low, close (each with a stable key)."""
     lv = [dict(side=z["side"], lo=z["lo"], hi=z["hi"], tol=z["tol"], key=("z", z["side"], float(z["anchor"]))) for z in zs]
-    for r in ref: lv.append(dict(side=1 if r <= price else -1, lo=r, hi=r, tol=tol, key=("r", float(r))))
+    for r in ref:
+        sd_ = 1 if r <= price else -1; lv.append(dict(side=sd_, lo=r, hi=r, tol=tol, key=("r", sd_, float(r))))          # audit: side in the key
     dist = lambda z: 0.0 if z["lo"] <= price <= z["hi"] else min(abs(price - z["lo"]), abs(price - z["hi"]))
     lv = sorted(lv, key=dist)
     return lv[:top] if top else lv
@@ -201,7 +202,7 @@ def day_job(args):
 
 def stat(x, col):
     x = x.dropna(subset=[col])
-    if len(x) < 20: return {"n": int(len(x)), "insufficient": True}
+    if len(x) < 20: return {"n": int(len(x)), "insufficient": True, "mean_bp": float("nan"), "lb": float("nan"), "y2019": float("nan"), "y2020": float("nan")}
     g = x.groupby("di")[col]; sm, cn = g.sum().to_numpy(), g.count().to_numpy(); bt = sm[(bi := np.random.default_rng(51).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
     return {"n": int(len(x)), "days": int(x["di"].nunique()), "mean_bp": float(x[col].mean()), "lb": float(np.percentile(bt, 2.5)), "win": float((x[col] > 0).mean()),
             "y2019": float(x[x.di < 20200101][col].mean()), "y2020": float(x[x.di >= 20200101][col].mean())}

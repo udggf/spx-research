@@ -47,3 +47,10 @@ His read trades a level once per visit ("the third visit usually bounces"), so t
 - S2 fires once per pullback (once per confirmed 5m swing low / high).
 - S3 fires once per broken level.
 Everything else is unchanged.
+
+## Amendment 2 (before the run; Qwen audit)
+- Adopted: the prior-day level's key includes its side, so a level armed as a ceiling is not used as a floor; the decision window is 09:36-15:30
+  exactly (bar 576 to bar 930); small-group guard in the statistics.
+- Clarified, not changed: the trend veto applies to reversal setups only (S1, S4); a signal that is also a pullback-hold (S2) or a break (S3)
+  is a trend setup and is not vetoed by it, as the prereg's setup list implies. "Once per pullback" is applied within a session (days are run
+  separately); a pullback to the same swing on a later session counts as a new episode.

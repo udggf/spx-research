@@ -37,3 +37,21 @@ number. Target arithmetic: about 250 trades a year at 10% of the account a trade
   for trades whose entry quote is stamped at the entry minute itself (after a push an old ask is too cheap, more so in the money).
 - The pass gates test unrounded numbers; the number of years judged (at least 10 priced trades) is printed.
 - Reviewer's note on the $3 line: it is biased DOWN (it drops entries within about $1 of the day's final low / high, which are good entries), not up.
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `v33_out/pitm_result.json`): FAIL
+- 1,917 push trades, 1,123 on same-day quote days (2016-18 339, 2019-20 288, 2022-23 496); all priced at every strike (the $3 line 1,121). Parity: at the money
+  reproduces the saved results exactly (627 rows, difference 0.0, no mismatch). Every entry quote is stamped at the entry minute; no zero-bid exit; no ask below
+  intrinsic value. SPY move of these trades: +19 "cents" a trade in the dataset's unit (SPY scaled to $680, about 2.8 bp of price).
+- Return on premium at real bid / ask after $1.40:
+  at the money +0.41% (95% -2.79 to +3.51; premium $97; spread 2.2 c in, 2.6 c out);
+  $1 in the money -0.23% (-2.68 to +2.23; $159; 3.8 / 4.9 c);
+  $2 in the money (VERDICT) -1.02% (-2.92 to +0.84; $240; 6.9 / 8.2 c); by period 2016-18 -3.09%, 2019-20 -0.94%, 2022-23 +0.09%; years positive 1 of 7;
+  $3 in the money -1.86% (-3.33 to -0.39; $329; 11.4 / 12.6 c).
+- By the rule: FAIL. Going in the money makes it WORSE at every step: the spread widens (2 c -> 7 c -> 11 c) faster than the time value falls. The whole push
+  move is about 2.8 bp of price; a $2-in-the-money round trip costs about 2.7 bp in spread and commission.
+- Information: at the money in 2022-23 (daily expiries, tighter markets) +1.92% (2022 +3.31%, 2023 +0.05%); calls -0.17%, puts +0.91% over all years.
+- Arithmetic worth keeping: at the money the trade loses about 2.4 c of spread on a 97 c premium, i.e. about 2.5% of premium a trade. Filled at the MID on both
+  sides the same trades would show about +2.9% a trade, which is the x2-a-year target. So the gap between this signal and the goal is the fill, not the
+  direction and not the strike. Whether a mid-price limit fills at a push without being picked off cannot be answered with 1-minute quotes.
+- Next, named: a fill test on real option trade prints (would a limit at the mid have traded in the next 30-60 seconds, and what did those filled trades make).
+  Needs a small paid pull of trade-level data around the entries and exits: cost to be quoted first, pulled only on the owner's yes to the amount.

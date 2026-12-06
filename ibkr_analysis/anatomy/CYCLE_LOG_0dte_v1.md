@@ -3410,3 +3410,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   if the shares pass. Not started. Daytime focus (owner): SPX / SPY.
 - **Crypto 15-minute: buy the trailing side at minute 10 RESULT: FAIL** (`PREREG_2026-12-07_crypto-trailing-side_v1.md`, unseen Nov windows): 17.4% of 2,750 won at
   0.202, -23.9% per $1 (t -5.8). With the leader result (80% at 0.85), both sides lose at taker prices: the spread is the cost, the odds look fair. Next: the maker side.
+- **Once-a-day engine, test 1: push as a same-day SPY option in the money RESULT: FAIL** (`PREREG_2026-12-07_push-in-the-money-same-day_v1.md`): 1,123 trades
+  2016-23 at real bid / ask: at the money +0.41%, $1 in -0.23%, $2 in -1.02% (verdict), $3 in -1.86%: spreads widen faster than time value falls. At the money
+  the spread costs about 2.5% of premium a trade; at mid fills the same trades would make about +2.9%. Next named: a mid-fill test on option trade prints (paid
+  pull, owner's yes needed).

@@ -41,3 +41,9 @@ it was stopped and those entries are dropped. Changes, all before any cost or qu
 8. Free checks reported: strike at the edge of the requested range, forward more than $1 from the close (unadjusted closes), entry books not updated after the close.
 - Owner, 6 Dec 2026 (during the cost step): "i dont want to expand just yet, but sure". The test runs; a SUPPORTS verdict does NOT add QQQ / DIA to F1's forward
   record or to any trading. It is reported, and adding them waits for the owner's word.
+
+## Amendment 2 (6 Dec 2026, written while the QQQ pull was running; no QQQ / DIA result has been computed or seen)
+Secondary read, added on the owner's question "is F1 deep dip dip buy?": on SPY, F1 by trigger (F1-RA pooled, all years, seen) is fear A +58.3% (37), deep B +33.3% (50),
+ordinary C +15.2% (93; +2.6% in 2013-15 and +2.0% in 2016-Apr 2022, +38.9% in 2022-26). Written now as a test on QQQ / DIA, which this split has never seen:
+SUPPORTED if, on QQQ + DIA P2 signal trades (one value per night, as Amendment 1), the A + B mean is above 0 and above the C mean with a Welch t of at least 1.
+Reported beside: each trigger's mean and count per fund. It does not change the main verdict.

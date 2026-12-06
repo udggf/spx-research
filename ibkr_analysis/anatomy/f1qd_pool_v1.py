@@ -51,4 +51,11 @@ for lab, keep in (("with_2022_26_leg", L), ("without_2022_26_leg", L[L["leg"] !=
     n = keep.groupby("date")["r"].mean()
     out["pooled_with_SPY_F1_by_night_" + lab] = {"nights": int(len(n)), "mean_pct": float(n.mean()), "t": tstat(n), "legs_trades": keep["leg"].value_counts().to_dict(),
                                                  "bar": "candidate leg only if t >= 2.5"}
+# Amendment 2 (written before any QQQ / DIA result): deep + fear (A, B) against ordinary (C), one value per night
+ab = sig[sig["tg"].isin(["A", "B"])].groupby("date")["r1601"].mean(); cc_ = sig[sig["tg"] == "C"].groupby("date")["r1601"].mean()
+out["secondary_trigger_split"] = {"AB_nights": int(len(ab)), "AB_mean_pct": float(ab.mean()) if len(ab) else None, "C_nights": int(len(cc_)), "C_mean_pct": float(cc_.mean()) if len(cc_) else None,
+                                  "welch_t_AB_vs_C": welch(ab, cc_),
+                                  "by_fund_trigger": {f"{f}_{t}": [int(len(g)), float(g["r1601"].mean())] for (f, t), g in sig.groupby(["fund", "tg"])}}
+st_ = out["secondary_trigger_split"]
+st_["SUPPORTED"] = bool(st_["AB_mean_pct"] is not None and st_["C_mean_pct"] is not None and st_["AB_mean_pct"] > 0 and st_["AB_mean_pct"] > st_["C_mean_pct"] and st_["welch_t_AB_vs_C"] >= 1)
 json.dump(out, open(os.path.join(H, "f1qd", "f1qd_pooled_v1.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))

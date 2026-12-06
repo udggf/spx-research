@@ -28,3 +28,17 @@ Written and committed before any outcome of a new-rule market is read.
 
 ## Expected, written first
 - Weaker than under the old rule (the window average carried the head start; the end price carries it less). Most likely FAIL or UNCLEAR.
+
+## RESULT (7 Dec 2026): FAIL - the pilot stays refused
+Script `crypto_newrule_check_v1.py` (VPS, read-only; outputs `~/newrule_check_v1/`). Wording check: all 487 new-period markets carry the new text, all 1,312
+old-period markets the old text. 4 windows not yet settled were dropped.
+- PRIMARY, new rule (BTC + ETH, 4 Dec 16:45 UTC - 6 Dec): 121 of 228 won = 53.1% against the 57.7% break-even; -8.1% per $1 staked; p 0.93. FAIL.
+- With the ETH-confirmation filter: 54.4% of 195, -5.8% per $1. BTC 52.1% (119), ETH 54.1% (109); SOL 47.7% (132), XRP 53.5% (127).
+- By UTC day: 4 Dec (part) 39% of 38, 5 Dec 52% of 132, 6 Dec 64% of 58.
+- Context, old rule (24 Nov - 4 Dec 16:30 UTC, same pricing): 57.3% of 588 (-0.7% per $1); with ETH confirmation 58.1% of 515 (+0.6%). So at a flat 0.56
+  the core signal was only about break-even even before the change; the live pilot's +$28 on 44 fills came with its extra filters and its real prices.
+- Against what was written first ("weaker; most likely FAIL or UNCLEAR"): as expected.
+- Limits: every trade priced at 0.56 (no book recorded); windows the pilot would have skipped (ask above 0.56) are included; the late-move filter, model-lean
+  gate and vol sizing are not applied. Two and a quarter days is short, but 53% is below break-even, not near it.
+- Next test: an entry inside the window instead of before it, made for the new end-against-start rule (the in-window recorder `ct-inwindow` has logged every
+  BTC / ETH window since 25 Nov): prereg first, then a paper book; live only on a pass and the owner's word.

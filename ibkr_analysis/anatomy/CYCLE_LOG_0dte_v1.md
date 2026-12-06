@@ -3397,3 +3397,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (worst drop -33%); x10 a year only in 2023 at 20%+ (drops ~60%). Forward records decide.
 - **Owner 7 Dec (morning): exhaustion close joins Trading Model V1 as part 3; SPY quote pull approved ($0.0426 spent).** Goal case in the SPY contract, whole
   contracts (`gcq_result_v1.json`, seen days): $5k at 10% a trade May 2022 - Nov 2025 -> $99.6k with all three parts (drop -28%), $40k with parts 1 + 2.
+- **CryptoPilot under Polymarket's new settlement rule RESULT: FAIL, stays refused** (`PREREG_2026-12-07_crypto-pilot-new-rule-check_v1.md`): from 5 Dec 02:45 AEST
+  markets settle on the end-of-window 60 s TWAP (was the whole-window TWAP) and the pilot's rule check has refused every market since. Head-start signal
+  (|H| >= 3 bp) on BTC + ETH new-rule windows: 53.1% of 228 against a 57.7% break-even at 0.56 (-8.1% per $1); old rule 57.3% of 588. Next: an in-window entry built for the new rule.

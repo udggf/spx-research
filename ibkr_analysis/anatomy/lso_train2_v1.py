@@ -13,7 +13,7 @@ def signals(f, lo, hi):
     days, O, Hh, L, C = S.load_min(f); w = (days >= lo) & (days <= hi); days, O, C = days[w], O[w], C[w]; rows = []
     for d in range(len(days) - 1):
         if S.NEXT_SES.get(int(days[d])) != int(days[d + 1]): continue                                  # next array day = next session
-        op = O[d, 0]; r1 = C[d, 959 - 571 - 30] / op - 1; r2 = C[d, 955 - 571] / C[d, 900 - 571] - 1      # 15:30 close (bar 930 = index 359), 15:55 vs 15:00
+        op = O[d, 0]; r1 = C[d, 930 - 571] / op - 1; r2 = C[d, 955 - 571] / C[d, 900 - 571] - 1      # 15:30 close (bar 930 = index 359), 15:55 vs 15:00
         x0 = C[d, 955 - 571]; on = (O[d + 1, 0] / x0 - 1) * 1e4; t1030 = (C[d + 1, 630 - 571] / x0 - 1) * 1e4; tcl = (C[d + 1, 389] / x0 - 1) * 1e4
         rows.append(dict(d=int(days[d]), sig=bool(r1 <= -0.010 and r2 <= -0.0025), on=on, t1030=t1030, tclose=tcl))
     return pd.DataFrame(rows)

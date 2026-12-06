@@ -44,3 +44,7 @@ early closes dropped, one SPY source a day, wick clamp, next-session check, luck
   features). SPY volume units are compared across the source switch (20 Nov 2018): if the median daily volume of the 20 sessions after over the 20 before is outside
   0.67-1.5, those 20 sessions get no valid features. The re-attached volume is asserted complete; clamped wick counts are printed.
 - Noted: P1 with P2 equals P2 and V1 with V2 equals V2 (about 100 duplicate combinations); they appear in real and shifted runs alike, so FOUND is unaffected.
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `css/css_result_v1.json`): NOT FOUND
+- 23,461 combinations at 26 decision times a day. Discovery (SPY 2016-2020, 1,243 days): 0 passes; shifted runs 0. No combination of intraday capitulation signs
+  (day's drop, VWAP distance, new low, volume spike, 5m / 15m oversold, wick, fear, time of day) reached 70% for a 0.5-ATR bounce first, even with the overnight allowed.

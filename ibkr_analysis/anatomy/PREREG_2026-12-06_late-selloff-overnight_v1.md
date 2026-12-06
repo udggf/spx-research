@@ -25,3 +25,8 @@ Barbon et al. 2021, Lou, Polk & Skouras 2019. Overnight grant: "keep working on 
 
 ## Review
 - In-session reviewer agent reads this file and `lso_train2_v1.py` before the run.
+
+## Amendment 1 (in-session review, before any number)
+- No must-fix. SPY / QQQ / DIA overnight returns add the dividend back when the next session is an ex-date (bars are unadjusted); the count of such signal nights is
+  reported. The SPX block skips a pair whose next quote file is not the next exchange session, reads each file once, and reports signal days without a trade.
+  F1 days are filtered by the reserved-window guard. With fewer than 4 trades, "without the best 3" is undefined and counts as a fail.

@@ -84,11 +84,13 @@ if __name__ == "__main__":
     import css_train2_v1 as CS                                                                       # volume comes with css's loader (same cleaning)
     d2, _, _, _, _, V = CS.load_min_v("SPY"); assert (d2 == days).all()
     w = (days >= 20160104) & (days <= 20251119); E = build_events(days[w], O[w], Hh[w], L[w], C[w], V[w]); assert HO.keep(E.d.to_numpy()).all()
+    out_cov = int(E.vix.isna().sum()); print("events with no VIX (counted):", out_cov, flush=True)                                   # review 1
     E.to_parquet(os.path.join(OUT, "mls_events_v1.parquet"))
     print("events", len(E), "base win", round(E.y.mean(), 3), "by side", E.groupby("side").y.mean().round(3).to_dict(), flush=True)
     P, m = walk(E); out = dict(events=int(len(E)), base_win=float(E.y.mean()), mean_ret_bp=float(E.ret_bp.mean()))
     out["auc_pooled"] = float(roc_auc_score(P.y, P.p)); out["auc_by_year"] = {str(y): float(roc_auc_score(g.y, g.p)) for y, g in P.groupby("yr") if g.y.nunique() == 2}
     q = P.p.rank(pct=True); out["top_decile"] = dict(n=int((q >= 0.9).sum()), win=float(P[q >= 0.9].y.mean()), ret_bp=float(P[q >= 0.9].ret_bp.mean()))
+    out["vix_missing_events"] = out_cov; out["note"] = "purge = last 5 event days before each test year (labels resolve the same day); deciles pooled over test years"
     out["bottom_decile"] = dict(n=int((q <= 0.1).sum()), win=float(P[q <= 0.1].y.mean()), ret_bp=float(P[q <= 0.1].ret_bp.mean()))
     out["null_auc"] = [float(roc_auc_score(Pn.y, Pn.p)) for Pn in (walk(E, s)[0] for s in (11, 22, 33, 44, 55))]
     out["feature_gain_last_model"] = dict(sorted(zip(FEATS, m.booster_.feature_importance("gain").round(1).tolist()), key=lambda x: -x[1])[:12])

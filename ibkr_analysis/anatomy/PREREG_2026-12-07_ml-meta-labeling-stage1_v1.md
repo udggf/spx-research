@@ -23,3 +23,7 @@ Stage 1 measures prediction only (out-of-sample AUC). No money test unless the b
   real option prices, its own prereg). FAIL -> the meta-model is closed for this primary signal.
 - Information: the base win rate of the primary signal, top-decile win rate out of sample, feature gains.
 - Expected, written first: AUC 0.52-0.56 (our earlier ML on SPY minute features: 0.51-0.56); PASS about one in ten.
+
+## Amendment 1 (review, before any run)
+- No must-fix. Events without a VIX value are counted (LightGBM treats them as missing). The purge removes the last 5 event days before each test year (labels resolve
+  within the day, so nothing leaks). Top / bottom deciles are pooled over the test years (information only).

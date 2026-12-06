@@ -16,3 +16,7 @@ PASS: return per dollar above 0 with a day-clustered 95% bound above 0 (4,000 dr
 A pass on these worst-price fills makes the rule a candidate for a forward paper record (the owner's decision for any money); a fail closes it at this form.
 ## Checks
 Independent review before the result is read; look-ahead test (state and direction rebuilt with randomised later prices; strike unchanged with fake later strikes).
+
+## Amendment 1 (6 Dec 2026, after the independent review: rule, timing, fills, costs, dates correct, no look-ahead; a first run's output is unread)
+Added: FAST minus NORMAL with a bootstrap range (each group's days drawn separately), year x side, and an assert of one bar per contract and minute. The PASS line is
+unchanged. The lottery test's chosen cell on these years was FOMC afternoons, not FAST mornings, so this rule has not been read here.

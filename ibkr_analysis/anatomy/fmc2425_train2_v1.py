@@ -57,7 +57,7 @@ for d in DAYS:
     K = pick(tb, spot)
     fake = pd.DataFrame({"right": R, "strike": [spot + 0.01] * 3, "sm": [T, T + 1, T + 30], "high": 1.0, "low": 1.0}); la_bad += int(pick(pd.concat([tb, fake]), spot) != K)
     if K is None: gap("no_strike"); continue
-    c = tb[tb["strike"] == K]; e = c[(c["sm"] >= T + 1) & (c["sm"] <= T + 5)]
+    c = tb[tb["strike"] == K]; assert not c["sm"].duplicated().any(), "two bars in one minute"; e = c[(c["sm"] >= T + 1) & (c["sm"] <= T + 5)]
     if not len(e): gap("no_entry_print"); continue
     esm = int(e["sm"].iloc[0]); ask = float(e["high"].iloc[0]); x = c[(c["sm"] >= esm + 30) & (c["sm"] <= esm + 45)]
     cost = 100.0 * ask + COMM
@@ -81,5 +81,10 @@ def cs(x0, n=4000, seed=95):
 F, N = X[X["state"] == "FAST"], X[X["state"] == "NORMAL"]
 out = {"gaps": gaps, "FAST": cs(F), "NORMAL_control": cs(N), "FAST_by_year": {str(y): cs(g) for y, g in F.groupby(F["date"] // 10000)},
        "FAST_by_side": {("calls" if s > 0 else "puts"): cs(g) for s, g in F.groupby("side")}}
+out["FAST_by_year_side"] = {f"{y}_{'calls' if s > 0 else 'puts'}": cs(g) for (y, s), g in F.groupby([F["date"] // 10000, "side"])}
+def _draw(x, seed):
+    x = x[~x["dropped"]]; g = x.groupby("date"); u, c_ = g["usd"].sum().to_numpy(), g["cost"].sum().to_numpy(); i_ = np.random.default_rng(seed).integers(0, len(u), (4000, len(u)))
+    return u[i_].sum(1) / c_[i_].sum(1)
+dd_ = _draw(F, 96) - _draw(N, 97); out["FAST_minus_NORMAL"] = {"diff": out["FAST"]["ret_per_dollar"] - out["NORMAL_control"]["ret_per_dollar"], "lo95": float(np.percentile(dd_, 2.5)), "hi95": float(np.percentile(dd_, 97.5))}
 f = out["FAST"]; out["PASS"] = bool(f.get("ret_per_dollar", -1) > 0 and f.get("lo95", -1) > 0)
 json.dump(out, open(os.path.join(OUT, "fmc2425_result_v1.json"), "w"), indent=1, default=float); P("FMC2425_END")

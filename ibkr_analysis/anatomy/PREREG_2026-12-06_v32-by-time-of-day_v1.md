@@ -26,3 +26,9 @@ An independent reviewer reads the code before the split is read.
 ## Run note (6 Dec 2026)
 Reproduction check passed (14,362 top-fifth rows, +0.069595 bp, identical to the judged run). The run's last line, printed to show the reproduction, also showed the
 overall verdict (PASS false) before the review returned; the segment figures were not read until the review.
+
+## Amendment 1 (6 Dec 2026, after the independent review: no bug; the overall verdict FAIL had already been seen with the reproduction line)
+Added as reporting (it can only add detail; a FAIL cannot become a PASS): the paired day difference first-two-hours minus rest with its bootstrap bound; side skill
+and the result per segment; calls and puts apart; always-call per segment; per year; a flag for a mean at or above the 4 bp cost bar; the build top fifth reproduced
+(7,086 rows, side skill +0.4675 bp). S1 is relabelled 09:40-10:00 (the grid has no decision before 09:40, so the owner's first-five-minute edge is not tested here).
+Because 2022-2025 had already been read once for this model, this split is a second, subgroup read: any positive finding is exploratory and would need forward days.

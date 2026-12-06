@@ -18,7 +18,7 @@ def prep(X):
     X = X[X["grid"] == 1].copy(); X = X[X["pred"] != 0]; s = np.sign(X["pred"])
     X["sk"] = np.where(s > 0, X["call"] - X["put"], X["put"] - X["call"]) / 2; X["r"] = np.where(s > 0, X["call"], X["put"])
     X["top"] = X["pred"].abs() >= X["pred"].abs().quantile(0.8)
-    X["seg"] = np.where(X["m"] <= 600, "S1_0930_1000", np.where(X["m"] <= 690, "S2_1000_1130", np.where(X["m"] <= 810, "S3_1130_1330", "S4_1330_1600")))
+    X["seg"] = np.where(X["m"] <= 600, "S1_0940_1000", np.where(X["m"] <= 690, "S2_1000_1130", np.where(X["m"] <= 810, "S3_1130_1330", "S4_1330_1600")))
     X["first2h"] = X["m"] <= 690; return X
 
 
@@ -47,3 +47,18 @@ b, c = out["build_2019_2020"]["top_fifth"], out["check_2022_2025"]["top_fifth"]
 out["PASS"] = bool(b["first_two_hours"]["result"]["mean_bp"] > b["rest_of_day"]["result"]["mean_bp"] and c["first_two_hours"]["result"]["mean_bp"] > 0
                    and c["first_two_hours"]["result"]["lo95"] > 0 and c["first_two_hours"]["result"]["mean_bp"] > c["rest_of_day"]["result"]["mean_bp"])
 json.dump(out, open(os.path.join(OUT, "v32time_result_v1.json"), "w"), indent=1, default=float); print(json.dumps({"repro": repro, "PASS": out["PASS"]}))
+# Amendment 1 (after the review; the overall verdict FAIL had already been seen, so these can only add detail, never turn it into a pass)
+ab = A[A["top"]]; assert len(ab) == 7086 and abs(float(ab["sk"].mean()) - 0.46746242947056255) < 1e-6, f"build does not reproduce: {len(ab)} {ab['sk'].mean()}"
+def paired(T, seed=82):
+    f = T[T["first2h"]].groupby("di")["r"].agg(["sum", "count"]); r_ = T[~T["first2h"]].groupby("di")["r"].agg(["sum", "count"])
+    days = np.union1d(f.index, r_.index); fs, fc = f["sum"].reindex(days, fill_value=0).to_numpy(), f["count"].reindex(days, fill_value=0).to_numpy()
+    rs, rc = r_["sum"].reindex(days, fill_value=0).to_numpy(), r_["count"].reindex(days, fill_value=0).to_numpy()
+    i = np.random.default_rng(seed).integers(0, len(days), (4000, len(days))); d = fs[i].sum(1) / np.maximum(fc[i].sum(1), 1) - rs[i].sum(1) / np.maximum(rc[i].sum(1), 1)
+    return {"diff_bp": float(T[T["first2h"]]["r"].mean() - T[~T["first2h"]]["r"].mean()), "lo95": float(np.percentile(d, 2.5)), "hi95": float(np.percentile(d, 97.5))}
+for per, X in (("build_2019_2020", A), ("check_2022_2025", B)):
+    T = X[X["top"]]; o = out[per]["top_fifth"]
+    o["paired_first2h_minus_rest"] = paired(T)
+    o["first2h_calls"] = st(T[T["first2h"] & (T["pred"] > 0)], "r"); o["first2h_puts"] = st(T[T["first2h"] & (T["pred"] < 0)], "r")
+    o["always_call_by_segment"] = {s: float(g["call"].mean()) for s, g in T.groupby("seg")}
+    o["first2h_mean_at_or_above_4bp_cost_bar"] = bool(o["first_two_hours"]["result"]["mean_bp"] >= 4.0)
+json.dump(out, open(os.path.join(OUT, "v32time_result_v1.json"), "w"), indent=1, default=float); print("V32TIME_AMEND1_DONE")

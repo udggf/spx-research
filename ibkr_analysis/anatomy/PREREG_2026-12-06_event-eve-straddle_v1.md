@@ -34,3 +34,6 @@ Owner, 6 Dec 2026: "then forget directions, it's about planning volatility". Wri
 
 ## Review
 - In-session reviewer agent reads this file and `evs_train2_v1.py` before the run; fixes go in as amendments before any number is read.
+
+## SUPERSEDED, never run (6 Dec 2026): owner "no straddle", "buy options". No number of this test was computed; the review was stopped. Replaced by
+`PREREG_2026-12-06_release-day-follow-option_v1.md` (one option, bought after the release in the direction of its move).

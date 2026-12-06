@@ -17,3 +17,10 @@ Source: Gemini paste (`research/OWNER_PASTE_2026-12-06_gemini-six-more-flow-meth
 ## Amendment 1 (review, before any number)
 - The 200-day average restarts after the reserved gap (2021 is never read), so 2022 signals begin about October 2022. The dividend file is asserted to hold at least
   4 ex-dates a year 2016-2025 (minute bars are unadjusted: moomoo raw and the old SPY file). In B a missing exit row is booked at $0 (as the rule says).
+
+## RESULT (6 Dec 2026, after Amendment 1; `gfo_result_v1.json` on train2): FAIL
+- A, SPY 2016 - Nov 2025: 195 signal days; 09:30 -> 10:30 -0.8 bp (t -0.31), 55% up, median +5.3 bp; control +1.6 bp. To 11:00 -2.7 bp (58% up); to the close -1.8 bp
+  (58% up). By year (10:30): 2016 +14.2 (5), 2017 -1.9, 2018 +4.7, 2019 +0.4, 2020 +2.2, 2023 -4.4, 2024 -6.1, 2025 -2.5. The claimed 64-88% win rate is not seen
+  (55-58%); small gains with occasional large losses average to zero.
+- B, SPXW same-day call 09:32 ask -> 10:31 bid: -15.0% a trade (87 trades, t -2.74, 40% winners) against -2.3% on other days.
+- Closed.

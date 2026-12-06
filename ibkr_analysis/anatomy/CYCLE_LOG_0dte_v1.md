@@ -3377,3 +3377,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   fades +0.4% (80). Release mornings carry no option edge either way.
 - **Fed afternoon, follow the first post-statement move RESULT: FAIL** (`PREREG_2026-12-06_fed-afternoon-follow_v1.md`): -17.7% a trade at 14:41 (29 decisions, 28% winners).
   Every scheduled shock (CPI / NFP mornings both ways, Fed afternoons) is priced in or reverses; none gives a single-option edge at taker prices.
+- **Research method 5 (gap down 0.30-0.85% in an uptrend, buy the open, sell 10:30) RESULT: FAIL** (`PREREG_2026-12-06_gap-down-buy-uptrend_v1.md`): SPY -0.8 bp, 55%
+  winners (195 days, claimed 64-88%); SPX call -15% a trade (87).

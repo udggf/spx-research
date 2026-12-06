@@ -35,3 +35,15 @@ Independent code review before the run; look-ahead test (state and strike from d
 4. Look-ahead tests rebuilt: the state is recomputed from raw prices with everything after T randomised (that day and all later days); the strike pick is re-run with
    fake nearer strikes added after T; the entry book must be stamped T+1 and sales come from books after the decision minute.
 5. The owner's case QUIET_FOMC cannot reach 30 days, so it cannot be chosen; it is reported on build and check as a description only.
+
+## RESULT (6 Dec 2026, v2 after Amendment 1; train2 `qms/qms_result_v2.json`): FAIL
+- 6,153 trades on 1,026 days, none dropped; 34 sessions without a movement state, 1 without an entry book; look-ahead tests 0.
+- Realised move after T against the straddle's price at T (median ratio): QUIET 0.55-0.70, NORMAL 0.61-0.72, FOMC 0.66-0.76, FAST 0.81: options are dearer than the
+  move that follows in every state, most of all after a quiet morning.
+- Build 2016-2020, return per dollar: quiet-morning straddle -18.8% (11:00) / -26.5% (12:30); FOMC straddle -30.9% / -23.9%; QUIET_FOMC straddle -30.7% / -28.0%
+  (9 / 12 days); normal -15% to -22%; FAST near zero (straddle +2.4% at 11:00); best: PUT alone at 11:00 on FAST mornings +7.1% (96 days; 95% -25% to +42%). 5x straddle
+  hits: 0-1 per cell.
+- Chosen T660_FAST_PUT. Check 2022-2023 (read once): +41.0% (34 days; 95% -10.6% to +96.8%), 2022 +79.8%, 2023 -24.8%: FAIL by the bound. The owner's case on check
+  (5-7 days): straddle +15.1% / -1.6%, call -4.8% / -32.8%, put +35.7% / +31.2% (description only).
+- Reading: after a quiet morning the rest-of-day move is smaller than the option price, so same-day options are overpriced there, not cheap; only already-fast
+  mornings are near fair, and the one positive check leaned on 2022's falling market.

@@ -3328,3 +3328,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   same-day bid / ask.** Owner (6 Dec): open to lottery-style tickets ("3c to $3 once a year"); next test = cheap far-out same-day options by day type (2022-2025 trade bars).
 - **Lottery tickets RESULT: FAIL** (`PREREG_2026-12-06_lotto-tickets_v1.md`, owner "3c to $3 once a year"): 1-5 cent same-day tickets lose about half of every dollar
   (ALL -52% to -58%; 10x hits ~5%, 100x ~0.1%); best Fed afternoon (13:00, 10x) -3.9% build, -35.9% check. Next (owner): quiet start that turns volatile; straddle for 5x.
+- **Quiet-morning straddle / single side for 5x RESULT: FAIL** (`PREREG_2026-12-06_quiet-morning-straddle_v1.md`, owner's mispricing question): realised move after T is
+  0.55-0.81 of the straddle price in every state (quiet mornings the dearest); quiet straddles -19% / -27%; Fed -24% / -31%; only fast mornings near fair; chosen 11:00 put on
+  fast mornings +7.1% build, +41% check (2022 +80%, 2023 -25%; bound -11%).

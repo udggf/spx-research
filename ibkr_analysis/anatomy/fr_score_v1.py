@@ -5,7 +5,7 @@ exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0
 _h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
 SELF = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16]
 WORLD = World(O0, H0, L0, C0, V0); SEC = os.path.expanduser("~/mm/spy1s/out"); M_FIRST, M_LAST = 577, 945
-_src = open("fr_ft_v1.py").read(); exec(_src[_src.index("def load_sec"):_src.index("def job")])         # audited load_sec, first_touch
+_src = open("fr_ft_v1.py").read(); FTH = hashlib.sha256(_src.encode()).hexdigest()[:16]; exec(_src[_src.index("def load_sec"):_src.index("def job")])         # audited load_sec, first_touch
 LINES = ["L1_spike", "L2_mid15", "L3_trend15", "L4_t5_not_against", "L5_band_ok", "L6_call", "L7_wick", "L8_momentum", "L9_reversal"]
 FROZEN = os.path.join(OUT, "scorecard_frozen.json")
 if MODE2 == "fit": DAYS = [d for d in ALLD if 20190101 <= d <= 20201231]
@@ -88,10 +88,12 @@ def lg(p): p = min(max(p, 1e-6), 1 - 1e-6); return float(np.log(p / (1 - p)))
 
 
 if __name__ == "__main__":
+    JUDGED = os.path.join(OUT, "scorecard_judge.json")
+    if os.path.exists(JUDGED): raise SystemExit("refused: the judged run has already been made (write-once)")       # audit (Qwen 2)
     if MODE2 == "judge":
         if not os.path.exists(FROZEN): raise SystemExit("refused: no frozen weights")
         FZ = json.load(open(FROZEN))
-        if FZ["script"] != SELF or FZ["engine"] != _h: raise SystemExit(f"refused: script or engine changed since the fit ({FZ['script']} vs {SELF})")
+        if FZ["script"] != SELF or FZ["engine"] != _h or FZ.get("ft") != FTH: raise SystemExit(f"refused: script, engine or first-touch code changed since the fit")   # audit (Qwen 1)
     A = pd.DataFrame([x for r_ in run_pool(job, [(d,) for d in DAYS]) for x in r_]); A.to_parquet(os.path.join(OUT, f"score_{MODE2}.parquet"))
     R = A[A.ft != 0]
     if MODE2 == "fit":
@@ -99,21 +101,23 @@ if __name__ == "__main__":
         for k in LINES:
             on, off = R[R[k] == 1], R[R[k] == 0]
             W[k] = 0.0 if min(len(on), len(off)) < 100 else lg((on.ft > 0).mean()) - lg((off.ft > 0).mean())
-        A["score"] = sum(W[k] * A[k] for k in LINES); cut = float(A["score"].quantile(2 / 3))
+        A["score"] = sum(W[k] * A[k] for k in LINES); cut = float(A["score"].quantile(2 / 3)); lo = float(A["score"].quantile(1 / 3)); c10 = float(A["score"].quantile(0.9))
+        if not cut > lo: raise SystemExit("score ties make the top and bottom thirds overlap")                          # audit (Qwen 5)
         top = A[A.score >= cut]
-        FZ = {"weights": W, "cut_top_third": cut, "script": SELF, "engine": _h, "fit_candidates": int(len(A)), "fit_top_third": share(top), "fit_all": share(A),
-              "line_counts": {k: int(A[k].sum()) for k in LINES}, "fit_top_tenth": share(A[A.score >= float(A["score"].quantile(0.9))])}
+        FZ = {"weights": W, "cut_top_third": cut, "cut_bottom_third": lo, "cut_top_tenth": c10, "script": SELF, "engine": _h, "ft": FTH,    # audit (Qwen 1, 4, 6)
+              "fit_share_top": float(len(top) / len(A)), "fit_share_bottom": float((A.score <= lo).mean()), "fit_candidates": int(len(A)), "fit_top_third": share(top), "fit_all": share(A),
+              "line_counts": {k: int(A[k].sum()) for k in LINES}, "fit_top_tenth": share(A[A.score >= c10])}
         json.dump(FZ, open(FROZEN, "w"), indent=1, default=float); print(json.dumps(FZ, indent=1, default=float))
     else:
         W, cut = FZ["weights"], FZ["cut_top_third"]; A["score"] = sum(W[k] * A[k] for k in LINES)
-        lo_cut = float(A["score"].quantile(1 / 3)); top, bot = A[A.score >= cut], A[A.score <= lo_cut]
-        g_ = top.groupby("di")[["ctl_w", "ctl_n"]].sum(); ctl = g_["ctl_w"] / g_["ctl_n"].where(g_["ctl_n"] > 0)
+        top, bot = A[A.score >= cut], A[A.score <= FZ["cut_bottom_third"]]; assert not (set(top.index) & set(bot.index))      # audit (Qwen 4, 5)
+        g_ = top[top.ft != 0].groupby("di")[["ctl_w", "ctl_n"]].sum();                                                                  # audit (Qwen 3) ctl = g_["ctl_w"] / g_["ctl_n"].where(g_["ctl_n"] > 0)
         bot_day = bot[bot.ft != 0].assign(w=lambda z: (z.ft > 0).astype(float)).groupby("di")["w"].mean()
         out = {"candidates": int(len(A)), "top_third": share(top), "bottom_third": share(bot), "all": share(A), "top_minus_bottom": paired(top, bot_day, "bottom third"),
                "top_minus_random": paired(top, ctl, "random minutes"), "top_calls": share(top[top.side == 1]), "top_puts": share(top[top.side == -1]),
                "top_per_day": float(len(top) / len(DAYS)), "top_f5": float(top["f5"].mean()), "top_f15": float(top["f15"].mean())}
         dec = pd.qcut(A["score"].rank(method="first"), 10, labels=False); out["by_decile"] = {int(q): share(A[dec == q]).get("share") for q in range(10)}
-        out["top_tenth"] = share(A[dec == 9])
+        out["top_tenth"] = share(A[A.score >= FZ["cut_top_tenth"]]); out["realised_shares"] = {"top": float(len(top) / len(A)), "bottom": float(len(bot) / len(A))}   # audit (Qwen 6)
         out["line_lift_judge"] = {k: (lg((R[R[k] == 1].ft > 0).mean()) - lg((R[R[k] == 0].ft > 0).mean())) if min((R[k] == 1).sum(), (R[k] == 0).sum()) >= 100 else None for k in LINES}
         t = out["top_third"]; yrs = t.get("by_year", {}); npos = sum(1 for y in (2022, 2023, 2024, 2025) if yrs.get(y, 0) > 0.5)
         out["pass"] = bool(not t.get("insufficient") and t["share"] > 0.5 and t["lb"] > 0.5 and npos >= 3 and out["top_minus_bottom"].get("lb", -1) > 0 and out["top_minus_random"].get("lb", -1) > 0)

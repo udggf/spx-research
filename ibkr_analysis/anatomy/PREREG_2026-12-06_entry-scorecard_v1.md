@@ -39,3 +39,8 @@ Three lines added (same rules: binary, known at the decision, weight = logit lif
   of j-6), so the engulfing marks a turn.
 Shown in addition: the first-touch share of the top tenth by score (the owner expects 60%+ when everything is added together; this is reported,
 not used as the pass rule).
+
+## Amendment 2 (before any run; Qwen audit FIX FIRST, all six adopted)
+The first-touch code is hashed into the freeze; the judged run is write-once (and the fit refuses once it exists); the random control is
+built from the same resolved top-third candidates; the bottom-third and top-tenth cuts are frozen from 2019-2020 like the top-third cut; the
+fit stops if score ties make the thirds overlap, and the realised shares are reported.

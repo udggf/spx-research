@@ -24,3 +24,12 @@ Owner, 6 Dec 2026: "go" (price setup 1 as options after its 2021 pass). Written 
 ## Amendment 1 (review, before any pricing)
 - Asserted that X is the next SPY session for every D (a missing SPX file would otherwise shift the expiry); signal days without an SPX file are listed; control
   days must be eligible under the scoreboard's rule (same as signal days), ineligible days counted; worker start method fixed to fork. No rule changed.
+
+## RESULT (6 Dec 2026; `setup1_call_result_v1.json`): FAIL by the rule (primary 15:55 exit); morning exits strong but information only
+- 17 signal days (25 Oct 2022 - 18 Nov 2025), 738 control days; drops: 14 control half days, 1 control ineligible; no signal day lacked an SPX file.
+- PRIMARY E1 sold 15:55 next day: +7.9% a trade (t 0.27), 53% winners, median +5.1%, without the best 3 -34.8% (fails), years 2022 -25, 2023 +5, 2024 -13, 2025 +73
+  (2 of 4 positive); control -1.9%. FAIL.
+- Information only (cannot change the verdict; choosing the best exit after the fact): sold 09:36 +30.4% (t 1.83); 10:30 +48.3% (t 2.32, 76% winners, without best 3
+  +17.8%, all four years positive, Welch 2.34 against the control -1.2%); 12:00 +33.8%. E2 10:30 +31.1% (t 2.52). The bounce comes the next morning and is often
+  given back by the close. Caution: F1's own "10:30 exit is best" did not hold out of period (cycle 39), and these 2022-2025 days were part of the scoreboard check.
+- Next: the morning exit is a lead for a forward paper record only (setup 1, 16:01 call, sold 10:30 next day), written down before the first new signal.

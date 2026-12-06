@@ -3355,3 +3355,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Setup 1 on reserved 2021 (owner: "use 2021 on setup 1") RESULT: PASS, small sample** (`PREREG_2026-12-06_setup1-reserved-2021-read_v1.md`): three lower closes then a
   gap-down open, bounce of 0.5 ATR first within 2 sessions: 62% of 24 dates (base 49%), SPY 6 of 7; 95% range 43-80%. 2021 reserved read is now SPENT. Next: price it as
   options (prereg first) and a forward paper record.
+- **Setup 1 as the overnight SPX call RESULT: FAIL by the rule** (`PREREG_2026-12-06_setup1-overnight-call_v1.md`, 17 signals Oct 2022 - Nov 2025): sold 15:55 next day +7.9%
+  a trade, without the best 3 -34.8%. Information only: sold 10:30 next day +48% (76% winners, all four years positive, t 2.32); picked after the fact (F1's 10:30 exit did
+  not hold out of period), so forward paper only.

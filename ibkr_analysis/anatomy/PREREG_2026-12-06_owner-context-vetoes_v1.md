@@ -29,3 +29,8 @@ SPY move in the trade's direction from the entry open to the open 5 and 15 minut
 - Count first: fewer than 150 KEPT trades means the screen cannot see 2-3 bp; say so.
 - A pass leads to a written plan for forward days; never to 2022-2025. A screen on years used to set the cut-off can reject, not confirm.
 - Expected, written first: KEPT a little above VETOED (V3 does most of the work), KEPT near +0.5 bp, not significant; fail about 3 in 4.
+
+## Amendment 1 (before the run; Qwen audit)
+- Qwen's point 1 is not adopted: V4 uses the 1-minute close against each timeframe's band, which is the definition this prereg cites (amendment 1
+  of the 1-second screen: "1m close ... minus that timeframe's Bollinger mid"); here the 1m close of the decision minute m. Kept as written.
+- Qwen's point 2 adopted: the trade file is also checked to start on or after 2019-01-01.

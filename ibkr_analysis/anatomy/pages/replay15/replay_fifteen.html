@@ -67,6 +67,8 @@ function agg(bars, t){ if (t === 1) return bars.map(b => b.slice()); const o = [
   for (const b of bars){ const k = bucket(b[0], t); if (!cur || cur[0] !== k){ if (cur) o.push(cur); cur = [k, b[1], b[2], b[3], b[4]]; } else { cur[2] = Math.max(cur[2], b[2]); cur[3] = Math.min(cur[3], b[3]); cur[4] = b[4]; } }
   if (cur) o.push(cur); return o; }
 function closeAt(c, m){ const b = c.bars.find(x => x[0] === m); return b ? b[4] : null; }
+function excursion(c, mins){ const e = closeAt(c, c.em); if (!e) return null; const w = c.bars.filter(b => b[0] > c.em && b[0] <= c.em + mins); if (!w.length) return null;
+  return {up: (Math.max(...w.map(b => b[2])) / e - 1) * 1e4, dn: (Math.min(...w.map(b => b[3])) / e - 1) * 1e4}; }
 function move(c, mins){ const e = closeAt(c, c.em), x = closeAt(c, c.em + mins); return (e && x) ? (x / e - 1) * 1e4 : null; }
 function draw(){
   if (!CASES.length) return; const c = CASES[i], done = !!ans[c.id], cv = document.getElementById("cv"), r = cv.getBoundingClientRect(), dp = devicePixelRatio || 1;
@@ -115,8 +117,9 @@ function show(){
     out.replaceChildren(); const p1 = document.createElement("div"), p2 = document.createElement("div"), p3 = document.createElement("div"), p4 = document.createElement("div");
     p1.textContent = `You: ${a.pick}` + (a.why && a.why.length ? ` (${a.why.join(", ")})` : "");
     const m15 = move(c, 15);
-    if (a.pick !== "Skip" && m15 !== null){ const s = document.createElement("span"); const ok = (a.pick === "Call") === (m15 > 0); s.className = ok ? "ok" : "no"; s.textContent = ok ? "  right at 15 min" : "  wrong at 15 min"; p1.appendChild(s); }
-    p2.textContent = `SPY after the decision: 1 min ${f(move(c,1))} · 5 min ${f(move(c,5))} · 15 min ${f(move(c,15))} · 30 min ${f(move(c,30))}  (100 bp = 1%)`;
+    const ex = excursion(c, 60);
+    p2.textContent = `SPY after the decision: 5 min ${f(move(c,5))} · 15 min ${f(move(c,15))} · 30 min ${f(move(c,30))} · 60 min ${f(move(c,60))}  (100 bp = 1%)`;
+    if (a.pick !== "Skip" && ex){ const s_ = a.pick === "Call" ? 1 : -1, sp = document.createElement("div"); sp.textContent = `Your side within 60 min: best ${f(s_ > 0 ? ex.up : -ex.dn)} · worst ${f(s_ > 0 ? ex.dn : -ex.up)} (no fixed exit; judge it by your own exit)`; p2.after(sp); }
     p3.textContent = `Bot: ${c.bot_side > 0 ? "Call" : "Put"} (${c.bot_verdict} on ${c.bot_tf}m), out at ${hm(c.bot_exit)}, ${c.bot_bp.toFixed(1)} bp`;
     p4.textContent = new Date(String(c.d).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3") + "T12:00:00").toDateString(); p4.style.color = "var(--muted)";
     out.append(p1, p2, p3, p4); out.hidden = false; }
@@ -132,7 +135,7 @@ async function pick(p){
 function finish(){
   let n = 0, ok = 0, sum = 0; for (const c of CASES){ const a = ans[c.id], m = move(c, 15); if (a && a.pick !== "Skip" && m !== null){ n++; const s = a.pick === "Call" ? m : -m; sum += s; if (s > 0) ok++; } }
   const el = document.getElementById("final"); el.hidden = false;
-  el.textContent = `Your calls right at 15 minutes: ${ok} of ${n} (${n ? Math.round(100 * ok / n) : 0}%), average ${n ? (sum / n).toFixed(1) : "0"} bp your way. ${db ? "Claude can read your answers from this page." : "This view could not save to the page; tell Claude your score."}`;
+  el.textContent = `(Fixed 15-minute check only; Claude also scores each case by its whole path.) Your calls right at 15 minutes: ${ok} of ${n} (${n ? Math.round(100 * ok / n) : 0}%), average ${n ? (sum / n).toFixed(1) : "0"} bp your way. ${db ? "Claude can read your answers from this page." : "This view could not save to the page; tell Claude your score."}`;
   el.scrollIntoView({behavior: "smooth"});
 }
 document.getElementById("aC").onclick = () => pick("Call"); document.getElementById("aP").onclick = () => pick("Put"); document.getElementById("aS").onclick = () => pick("Skip");

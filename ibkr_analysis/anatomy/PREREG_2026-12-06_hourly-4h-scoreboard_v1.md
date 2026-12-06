@@ -64,3 +64,7 @@ scoreboard" (go for this fitted search). Written and committed before any rate o
   DIA 42%, XLK 39%, XLE 30%, SMH 27%. Survivors 0 (shifted max 0). FOUND = no.
 - Reading: no hourly / 4-hour combination of this menu held across funds. The one shape that beat luck in discovery (a 4-hour oversold extreme: below the lower band
   with J under 0) held on SPY alone later (58.5% against 40%) but not on the other funds. Information only: a SPY-only lead, close to the dip family, for new days.
+- Information only, after the result (owner: overlap check, `h4_oversold_overlap_v1.py`): the 4-hour oversold shape on SPY fired on 47 days in 2016-20 (35 within one
+  session of a Trading Model V1 day) and 41 in 2022-25 (26 near Model V1). New days: 12 in 2016-20 (75% up first) and 15 in 2022-25 (60%, base about 40%), about 2.4 and
+  3.8 a year, but often in pairs (a 16:00 firing and the next day's 10:30 firing read the same 4-hour bar), so about 2 separate episodes a year. It fires at the
+  4-hour closes: 10:30 (yesterday's bar) 43-49%, 13:30 about 29%, 16:00 about 25%. Mostly the dip family Model V1 already trades.

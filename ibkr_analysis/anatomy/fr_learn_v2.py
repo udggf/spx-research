@@ -23,11 +23,12 @@ def flow(sec, m, u):
         a, b = np.searchsorted(sod, t1 - w), np.searchsorted(sod, t1)
         if b - a < 5: return f
         cc, vv, ss = c[a:b], v[a:b], sod[a:b]; dc = np.diff(cc); sg = np.sign(dc)
-        f[f"imb{w}"] = float(np.sum(sg * vv[1:]) / max(1.0, np.sum(vv[1:])))
+        f[f"imb{w}"] = float(np.sum(sg * vv[1:]) / max(1.0, np.sum(vv)))                                # audit: divided by the window volume
         f[f"hlo{w}"] = float((ss[np.argmax(cc)] - ss[np.argmin(cc)]) / w)
         if w == 300: f["rv300"] = float(np.std(dc) / u) if u > 0 else 0.0
     a30, b = np.searchsorted(sod, t1 - 1800), np.searchsorted(sod, t1); a60 = np.searchsorted(sod, t1 - 60)
-    f["act60"] = float(np.log((b - a60 + 1) / ((b - a30) / 30.0 + 1))); f["sec_ok"] = 1.0
+    n60, n1800 = b - a60, b - a30                                                                     # audit: the stated ratio
+    f["act60"] = float(np.log(n60 / (n1800 / 30.0))) if n60 > 0 and n1800 > 0 else 0.0; f["sec_ok"] = 1.0
     return f
 
 

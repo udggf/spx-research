@@ -25,3 +25,13 @@ QUIET <= 0.7x, NORMAL, FAST >= 1.5x. Also FOMC (decision day, 14:00 announcement
   found Fed afternoons the least overpriced. The QUIET_FOMC cell is the owner's case in its sharpest form (quiet morning, scheduled 14:00 shock).
 ## Checks
 Independent code review before the run; look-ahead test (state and strike from data up to T only; entry from T+1).
+
+## Amendment 1 (6 Dec 2026, after the independent code review: no look-ahead found; a first run's output is unread and not used; script now `qms_train2_v2.py`)
+1. Exits use the last uncrossed book at or before the minute, up to 15 minutes old (as modules 1-3); a trade with no such book is dropped and counted (split by hit),
+   with its $0 bound reported; skipped decision minutes and exits on a book older than 3 minutes are counted.
+2. FOMC = scheduled 14:00 decisions only (unscheduled 2019-10-11, 2020-03-23, 2020-03-31, 2020-08-27 and Jackson Hole 2025-08-22 removed; 8 a year, 7 in 2020).
+3. The movement reference needs its 20 sessions within 40 calendar days (no reference across the reserved gap; early 2022 days get no state, counted); a day needs
+   SPY bars at the open and at T. FOMC days keep their row (state "NA") when the movement state is missing.
+4. Look-ahead tests rebuilt: the state is recomputed from raw prices with everything after T randomised (that day and all later days); the strike pick is re-run with
+   fake nearer strikes added after T; the entry book must be stamped T+1 and sales come from books after the decision minute.
+5. The owner's case QUIET_FOMC cannot reach 30 days, so it cannot be chosen; it is reported on build and check as a description only.

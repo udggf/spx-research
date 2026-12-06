@@ -3315,3 +3315,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **v3.3 step 4 RESULT (6 Dec 2026): owner's wick vetoes on 1,607 push trades** (`PREREG_2026-12-06_v3.3-wick-vetoes-on-push_v1.md`, audit OK). 1-minute V1: wrong way (vetoed
   +22.8 c vs kept +6.7). 5-minute V2: 54 vetoed at -40.9 c vs kept +16.5, worse in 4 of 6 years, bound -0.10 at the two-veto level (+0.11 alone): not shown, right way;
   options 2019-2020 -1.41% -> -0.79%. Next: push + volatile days - 5-minute rejection wick on 2016 - Nov 2018 (data parity check first).
+- **v3.3 step 5 RESULT (6 Dec 2026): FAIL** (`PREREG_2026-12-06_v3.3-candidate-2016-2018_v1.md`; data parity via Amendment 1 PASS; audit OK). Candidate (push, volatile
+  days, no 5-minute rejection wick) on 2016 - Nov 2018: -5.5% of premium at real bid / ask on 22 priced trades (14 days, all 2018); all push trades +6.0 c SPY, -2.4% as
+  options. Continuation on volume closed as a same-day options book on all held data. v2 stays the benchmark; v3.3 adds nothing that pays.

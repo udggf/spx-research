@@ -5,7 +5,7 @@ exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0
 _h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
 WORLD = World(O0, H0, L0, C0, V0)
 _src = open("fr_ft_v1.py").read(); exec(_src[_src.index("def load_sec"):_src.index("def job")])         # load_sec, first_touch: the audited first-touch code
-M_FIRST, M_LAST = 577, 945
+M_FIRST, M_LAST = 577, 945; SEC = os.path.expanduser("~/mm/spy1s/out")
 DAYS = [d for d in ALLD if 20190101 <= d <= 20201231]; assert DAYS and max(DAYS) <= 20201231
 
 

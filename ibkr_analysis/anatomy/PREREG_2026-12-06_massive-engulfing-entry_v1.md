@@ -39,3 +39,15 @@ Control: 20 random minutes per entry, same day and side, 09:36 to 15:44.
   completed candles, so before 09:45 the last completed 15m candle is the previous day's last.
 Re-check (Qwen): "stretched only" now excludes unknown-z candidates. Qwen's point (a) does not apply: prices are integer ticks (1/10,000 $),
 so the 1.0 floor on the previous body is one tick, and the previous candle is required to be red (or green), so its body is never zero.
+
+## Result (6 Dec 2026 ~16:00 AEST; `fr_meng_v1.py`, `fr_out/meng_2019_2020.json`; Qwen RUN after fixes): FAIL on the primary, better than random
+15,233 candidates at >= 2 x; 9,562 primary entries (>= 2 x, not stretched, de-clustered), 9,510 resolved.
+- First touch at +-1 U went the entry's way 50.3% (bound 49.4%; 2019 50.1%, 2020 50.4%). Random minutes, same days and sides: 49.0%. Paired
+  per day +1.3 points (bound +0.4): above the control, but the share itself does not clear 50% with its bound. Fails the primary.
+- Fixed holds: +5 min -0.05 bp, +15 min +0.10 bp.
+- Shown: calls 51.6% (4,695; bound 49.9%; 2019 51.6%, 2020 51.7%); puts 48.9%. Volume spike 52.8% (1,035; bound 49.9%; 52.5% / 53.1%);
+  no spike 49.9%. 3 x 50.4%, 4 x 50.4%; stretched only 49.1%; with the 15m trend 50.0%, against 50.5%; calls with the trend 51.1%.
+  "At a floor" is not a useful split (8,806 of 9,510 qualify).
+Reading: the massive engulfing beats random minutes slightly, and the owner's calls side and volume spikes are the best groups (51-53%), but
+none is shown on its own, and a 52% first touch at one average 5-minute range is about 1-3 cents of SPY, far below an option's cost. These
+groups were picked after looking, so they need a fresh test before anything is built on them.

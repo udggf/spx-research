@@ -80,3 +80,9 @@ Written and committed before any number of this search is computed.
   after the result from 12 printed lines, and 2018-2025 is the data that made it look good, so it is a lead for new days only, not a finding. It is a dip-buy relative
   (F1 family) and is passed to the F1 session's notes.
 - Reading: with this menu, no combination of daily conditions called the next two days' 0.5-ATR move at 70%, and the ones near 65% mostly fell to a coin flip later.
+- Information only, after the result (owner: "any repeatable ones above 50%", `rss_repeat_v1.py`): of 171 UP combinations at least 10 points above base on SPY
+  2010-17 (>= 40 cases), 19 were also >= 5 points above base on the eight funds 2018-25 (>= 100 fund-days); five shifted runs gave 0-6 for UP. Early vs later edge
+  correlation 0.32 (shifted -0.05 to 0.36). All 19 are one family: an uptrend (above SMA200 / SMA50 above SMA200) or below SMA50, plus a short-term dip (RSI2 < 10,
+  below the lower band, gap-down open, VIX jump); later rates 55-62% against 50%. DOWN: 1 of 33 repeated; one shifted DOWN run gave 55 of 110, so the luck check is
+  noisy and the UP count is suggestive, not proof. 2022-23 alone (`rss_show_v1.py`): the 67% combination T3+S3+C3 2 of 5 on SPY, 38% on the funds (dead); S5+C7 7 of 9
+  on SPY, 62% on the funds.

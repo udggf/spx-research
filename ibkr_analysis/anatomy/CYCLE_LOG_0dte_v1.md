@@ -3326,3 +3326,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Module test 3 (signal selection) RESULT: FAIL** (`PREREG_2026-12-06_module-signal-selection_v1.md`): chosen "before 13:00" +0.68% build, +1.05% check (bound below 0,
   below all signals +2.34%); after-13:00 flipped from -6.5% (build) to +4.6% (check). **The three modules are done: nothing turns v2's signals reliably positive at real
   same-day bid / ask.** Owner (6 Dec): open to lottery-style tickets ("3c to $3 once a year"); next test = cheap far-out same-day options by day type (2022-2025 trade bars).
+- **Lottery tickets RESULT: FAIL** (`PREREG_2026-12-06_lotto-tickets_v1.md`, owner "3c to $3 once a year"): 1-5 cent same-day tickets lose about half of every dollar
+  (ALL -52% to -58%; 10x hits ~5%, 100x ~0.1%); best Fed afternoon (13:00, 10x) -3.9% build, -35.9% check. Next (owner): quiet start that turns volatile; straddle for 5x.

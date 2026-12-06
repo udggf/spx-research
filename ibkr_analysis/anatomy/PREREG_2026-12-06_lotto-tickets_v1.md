@@ -46,3 +46,12 @@ A first run of the unreviewed script was started and stopped after the review ar
 4. The look-ahead test can fail now: on every ticket, prices of all bars from T on are randomised and fake strikes added at T; the strike pick must not change.
 5. Prices are compared in whole cents (1-5 cents; the 10x / 20x levels). Reported also: the best day's share of the total and the total without the best day;
    picked strikes with no entry print, per cell.
+
+## RESULT (6 Dec 2026, v2 after Amendment 2; train2 `lotto/lotto_result_v2.json`, every hit in `lotto/lotto_hits_v2.csv`): FAIL
+- 3,547 tickets on 891 days; look-ahead test changed 0 of 3,550; 3 picked strikes with no entry print.
+- Hit table, build (1-5 cent tickets bought at the minute's high): 10:00: >=2x 27%, >=5x 9.6%, >=10x 5.4%, >=20x 2.0%, >=50x 0.6%, >=100x 0%;
+  13:00: 34% / 11.0% / 5.0% / 1.8% / 0.5% / 0.12%.
+- Build, return per dollar of tickets: ALL days -52% to -58% (no bootstrap positive); GAP, VIX25, FAST, DIPNEXT -50% to -95%; best: FOMC 13:00 10x -3.9%
+  (16 days, 3 hits on 2 days; without the best day -$103 on $172 of tickets).
+- Chosen FOMC 13:00 10x. Check 2024 - 19 Nov 2025 (read once): -35.9% (15 days, 2 hits on 2 days; bootstrap positive 14%); 2024 +16.9%, 2025 -95.5%.
+- Reading: cheap same-day tickets are priced at about twice their worth on average, wild days included; Fed-day afternoons are the least overpriced but not positive.

@@ -22,3 +22,10 @@ Six subsets (3 selectors x 2 sides).
 Independent code review before the run; unrounded figures decide.
 - Note added before the script was written (no result seen): the push score's scale differs by data era (dec_vol sources: about 12,600 in 2016-2018, 11,300 in
   2019-2020, 5,800 in 2022), so S2's rolling median of the previous 60 signals restarts in each era (2016-2018, 2019-2020, 2022-2023), with at least 30 earlier signals.
+
+## Amendment 1 (6 Dec 2026, after the independent code review: no look-ahead, no reserved date; before any run)
+1. S2's median of "the previous 60 push signals" is computed over ALL push signals (with or without a same-day quote file), then only signals with a quoted strike
+   are traded. Eras follow the dec_vol source: to 19 Nov 2018 (panel build), 20 Dec 2018 - 2020 (v2's dataset), 2022-2023.
+2. The VIX lookup checks unique dates, a previous close within 5 calendar days, and a finite value.
+3. If no subset reaches 100 build trades, the result is recorded as FAIL (no crash). 4. The score merge asserts one score per signal.
+5. Reported also: whether the choice is the same with dropped exits booked at $0.

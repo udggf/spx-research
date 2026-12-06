@@ -9,7 +9,7 @@ import holdout_2021 as HO
 FEE, W = 1.40, 1
 Q = pd.read_parquet(os.path.join(HERE, "qpath", "qpath_v2.parquet")); M = pd.read_csv(os.path.join(HERE, "qpath", "qpath_signals_v2.csv"))
 HO.refuse(M["date"].to_numpy(), "mod3"); Q = Q[Q["off"] == 0].sort_values(["sid", "k"]); assert not Q.duplicated(["sid", "k"]).any()
-M = M[M["K0"].notna() & (M["set"] == "push")].copy(); assert set(M["last_m"].unique()) <= {960, 780}
+M = M[M["set"] == "push"].copy(); assert not M.duplicated(["date", "tm"]).any()                                    # review 1: selectors on ALL push signals first
 ASK, BID, AGE = {}, {}, {}
 for sid, g in Q.groupby("sid"):
     k = g["k"].to_numpy(); n = int(k.max()) + 1; a = np.full(n, np.nan); b = np.full(n, np.nan); ag = np.full(n, -1)
@@ -22,13 +22,20 @@ for path_, s_ in ((os.path.join(HERE, "ag_n1_dataset.npz"), "spy"), (os.path.joi
     for dt_, tm_, e1, e5 in zip(Z["dec_dt"][s], Z["dec_tm"][s], Z["Y_exm"][s][:, 1], Z["Y_exm"][s][:, 5]): EX[(int(dt_), int(tm_))] = (int(e1), int(e5))
 # selectors, all known at the signal
 V = os.path.join(HERE, "v33_out"); SU = pd.concat([pd.read_csv(os.path.join(V, f))[["date", "tm", "su"]] for f in ("v33c5_trades.csv", "v33p2_trades.csv", "v33s0_baseline_trades.csv")], ignore_index=True)
+assert not SU.drop_duplicates(["date", "tm", "su"]).duplicated(["date", "tm"]).any(), "two scores for one signal"   # review 4
 SU = SU.drop_duplicates(["date", "tm"]); M = M.merge(SU, on=["date", "tm"], how="left", validate="m:1"); assert M["su"].notna().all()
 M["era"] = np.where(M["date"] <= 20181119, "2016-18", np.where(M["date"] <= 20201222, "2019-20", "2022-23")); M = M.sort_values(["date", "tm"]).reset_index(drop=True)
 M["su_ref"] = np.nan
 for e, g in M.groupby("era"):
     v = g["su"].to_numpy(); M.loc[g.index, "su_ref"] = [np.median(v[max(0, i - 60):i]) if i >= 30 else np.nan for i in range(len(v))]     # previous 60 signals, same era
 VX = pd.read_csv(os.path.join(os.path.expanduser("~/mm"), "oos", "VIX_History_ext.csv")); VX["di"] = pd.to_datetime(VX["DATE"], format="%m/%d/%Y").dt.strftime("%Y%m%d").astype(np.int64)
-VX = VX.sort_values("di").set_index("di")["CLOSE"]; M["vix_prev"] = [float(VX[VX.index < d].iloc[-1]) for d in M["date"]]                     # the previous session's close
+VX = VX.sort_values("di").set_index("di")["CLOSE"]; assert VX.index.is_unique                                                              # review 2
+vp = []
+for d in M["date"]:
+    prev = VX[VX.index < d]; pd_ = pd.Timestamp(str(prev.index[-1])); assert (pd.Timestamp(str(d)) - pd_).days <= 5 and np.isfinite(prev.iloc[-1]), f"VIX gap before {d}"
+    vp.append(float(prev.iloc[-1]))
+M["vix_prev"] = vp                                                                                                                         # the previous session's close
+M = M[M["K0"].notna()].reset_index(drop=True); assert set(M["last_m"].unique()) <= {960, 780}                                              # review 1: trade only signals with a strike
 SEL = {"S1_before_1300": M["tm"] <= 780, "S1_after_1300": M["tm"] > 780, "S2_bigger_push": M["su_ref"].notna() & (M["su"] >= M["su_ref"]),
        "S2_smaller_push": M["su_ref"].notna() & (M["su"] < M["su_ref"]), "S3_vix_20_up": M["vix_prev"] >= 20, "S3_vix_under_20": M["vix_prev"] < 20}
 M = M.set_index("sid")
@@ -81,7 +88,10 @@ build_m = M["date"] <= 20201222; check_m = M["date"] >= 20220101
 out = {"signals": {"build": int(build_m.sum()), "check": int(check_m.sum())}, "build": {"ALL": stats(cell(M[build_m]))}, "check": {}}
 for nm, s in SEL.items(): out["build"][nm] = stats(cell(M[build_m & s.to_numpy()]))
 ok = [k for k in SEL if out["build"][k].get("n", 0) >= 100 and "rop_pct" in out["build"][k]]
+if not ok:                                                                                                                                 # review 3
+    out.update(chosen=None, PASS=False); json.dump(out, open(os.path.join(HERE, "qpath", "mod3_result.json"), "w"), indent=1, default=float); print("no subset with 100 trades: FAIL"); sys.exit(0)
 best = max(ok, key=lambda k: out["build"][k]["rop_pct"]); out["chosen"] = best
+out["choice_same_with_dropped_exits_at_0"] = best == max(ok, key=lambda k: out["build"][k]["rop_pct_if_dropped_exits_were_0"])
 C = cell(M[check_m & SEL[best].to_numpy()]); A_ = cell(M[check_m]); out["check"][best] = stats(C); out["check"]["by_year"] = by_year(C); out["check"]["ALL"] = stats(A_)
 for nm, s in SEL.items():
     if nm != best: out["check"]["other_" + nm] = stats(cell(M[check_m & s.to_numpy()]))       # reported only, after the choice

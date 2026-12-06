@@ -1,0 +1,185 @@
+You are auditing a short analysis script before it is run. Find concrete defects only: look-ahead (any value used at a decision that is not known by the close of the decision bar), index or off-by-one errors, unit errors, wrong merges, statistics errors, and every place the code does not do what the pre-registration says. For each defect: where, why, the fix. If none, say OK. End with one line: FIX FIRST or OK. Answer first, briefly.
+
+Facts: SPY 1-minute bars are END-labelled (m = 571 is the bar 09:30-09:31; column j = m - 571). A decision at minute tm is made at the close of bar tm. Y_moves / result_c are cents of SPY scaled to a $680 SPY. dec_vol is a prior-14-day volatility (known before the day). The function simulate() is copied verbatim from the frozen model's code (body withheld by the owner's rule; the pre-registration describes it); its correctness is tested by the parity control in the script.
+
+=== PRE-REGISTRATION
+# PREREG 6 Dec 2026: v3.3 step 0, three measurements on v2's (N6's) 907 walk-forward trades (written before any run)
+
+Owner, 6 Dec: "leave it to you to keep working improving", after asking what Carbon and Fable think about carrying v3 over to v2. Their answers (train2
+`~/gemini/out/carbon_v33.md`, `~/fable/out/v33_review_01.md`; facts sent: `~/fable/attach/v33_facts.md`) agree that no v3 rule should be added to v2 (no
+stretch / no-chase veto, levels, candle stories, order flow), and that v3.3 should work on cost and on when to trade. Fable asked for these checks before any
+reserved data. Nothing is fitted. Only usable dates (10 Jan 2022 - 19 Nov 2025); `holdout_2021.keep` on every price row, `refuse` on every trade date.
+Script `v33s0_train2_v1.py`, output `v33_out/v33s0_result.json`. Units: `result_c` / `Y_moves` are cents of SPY scaled to a $680 SPY; real cents = that x price / 680.
+
+## M1. Cost bridge (descriptive)
+On the priced trades of `n6_out/n6_option_reprice_trades_v1.csv` (option trade prices, 2022-2025): option change per share (cents) regressed on the real SPY
+move of the trade (cents) and the minutes held, with an intercept. Reported: the bridge from the mean SPY move to the mean dollars a contract: what delta
+0.5 would give; what the realised sensitivity gives; the part not explained by the move (decay per minute held, plus the rest); fees; measured. By expiry
+(same day / next day) and by hold (under 15, 15-45, over 45 minutes). This answers Fable's point that +18 cents of SPY "should" be about +8% of a $1.15
+premium but measured +0.7%.
+
+## M2. A volatility switch known at the decision (Fable's definition, no fitted number)
+At the decision minute tm (END-labelled bar), RV = square root of the sum of squared one-minute log close-to-close returns from the 09:31 bar to bar tm.
+Reference = median of the same quantity at the same tm over the previous 20 usable sessions (at least 15 needed, else no switch value). Switch on: RV >= reference.
+Reported for the 907 trades, switch on vs off: count, SPY cents a trade (day-clustered error), dollars a contract at trade prices (A) and estimated bid/ask (C),
+by year; the difference on - off with a day-clustered bootstrap; overlap with the 14-day volatility split already seen (u >= 1.3, u < 0.8).
+This cannot validate the switch (the same trades showed a volatility split); it measures how much of the +39 cents survives with a definition known at the time.
+
+## M3. Plain baseline: go with the last 5-minute push on above-normal volume, same selection and exits as v2
+On every SPY decision row of v2's four test folds (`n6_gate_train2_v1.py` FOLDS): push = close[tm] - close[tm - 5] (in the $680-cent units);
+volume above normal = summed volume of bars tm-4..tm at or above the median of the same sum at the same tm over the previous 20 usable sessions (at least 15).
+Score = |push| / dec_vol if volume is above normal, else 0; action = call target if push > 0, put target if push < 0. Selection exactly as v2's `simulate`
+(rank only: score at or above the 98th percentile of the previous 60 days' scores in the fold, first 20 days of each fold untraded, one position at a time:
+the next decision must be at or after the previous exit minute); outcome `Y_moves` and exit `Y_exm` of the chosen action, so the exits are v2's.
+**Parity control first:** the same selection run on v2's own saved walk-forward predictions (`n6_out/n6_wf_scores_v1.parquet`, score = max(call, put))
+must reproduce the 907 trades (date, minute, action) at least 99%; else M3 is not reported.
+Reported: baseline trades, SPY cents a trade before cost (day-clustered error), by year; v2 minus baseline with a day-clustered bootstrap of both means (4,000 draws).
+Read: if v2 is not above the baseline by a 95% bound above 0, "v2's learned surfaces add nothing measurable over the plain push".
+
+## What follows
+If M2's switch keeps a positive mean after estimated bid/ask and the switched-off trades are at or below zero: step 1 is Fable's reverse fold (the N6
+recipe fitted on 10 Jan 2022 - 19 Nov 2025, predicting Dec 2018 - Dec 2020, switch on vs off, at real same-day quotes where they exist; stop unless switched-on
+trades are above zero and above the switched-off trades, also without 24 Feb - 30 Apr 2020), with its own prereg. Calendar 2021 stays untouched.
+
+=== SCRIPT v33s0_train2_v1.py
+#!/usr/bin/env python3
+"""PREREG_2026-12-06_v3.3-step0-measurements_v1.md: three measurements on v2's (N6's) 907 walk-forward trades; nothing is fitted.
+M1 cost bridge, M2 a volatility switch known at the decision, M3 a plain 5-minute push baseline with v2's selection and exits (after a parity control).
+SPY bars END-labelled (m = 571 is the 09:31 bar; j = m - 571). Usable dates only. Writes v33_out/v33s0_result.json."""
+import os, sys, json, warnings
+import numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import holdout_2021 as HO
+import n6_inputs_lib as L
+warnings.filterwarnings("ignore", category=RuntimeWarning)
+OUT = os.path.join(HERE, "v33_out"); os.makedirs(OUT, exist_ok=True); P = lambda *a: print(*a, flush=True)  # noqa: E731
+FOLDS = [("2022", 20220110, 20221231), ("2023", 20230101, 20231231), ("2024", 20240101, 20241231), ("2025", 20250101, 20251119)]  # n6_gate_train2_v1.py FOLDS
+CALL, PUT, SPY = 1, 5, 0
+
+# ---- trades: v2's 907 and their option prices
+T = pd.read_csv(os.path.join(HERE, "n6_out", "n6_gate_trades_v1.csv")); assert len(T) == 907
+HO.refuse(T["date"].to_numpy(), "v33s0 trades")
+R = pd.read_csv(os.path.join(HERE, "n6_out", "n6_option_reprice_trades_v1.csv")); assert len(R) == 907
+assert not T.duplicated(["date", "tm"]).any() and not R.duplicated(["date", "tm"]).any()
+T = T.merge(R.drop(columns=["u"]), on=["date", "tm"], how="left", validate="1:1"); assert len(T) == 907 and np.allclose(T["result_c"], T["spy_result_c"])
+MED_COST = float(json.load(open(os.path.join(HERE, "n6_out", "n6_option_reprice_results_v1.json")))["spread"]["median_round_trip_cost_vs_trade_prices_usd"])
+T["priced"] = T["priced"].astype(bool); T["C_usd"] = T["A_usd"] - 100.0 * MED_COST
+
+# ---- dataset rows (SPY), outcomes and exits of each action
+D = np.load(os.path.join(HERE, "ag_n1_dataset.npz"))
+dt = D["dec_dt"].astype(np.int64); tm = D["dec_tm"].astype(np.int64); sym = D["dec_sym"].astype(int); entm = D["dec_entm"].astype(np.int64)
+Y = D["Y_moves"].astype(np.float64); EXM = D["Y_exm"].astype(np.int64); dvol = D["dec_vol"].astype(np.float64)
+spy_rows = np.where(sym == SPY)[0]; key = pd.Series(spy_rows, index=pd.MultiIndex.from_arrays([dt[spy_rows], tm[spy_rows]]))
+ix = key.reindex(pd.MultiIndex.from_arrays([T["date"], T["tm"]])).to_numpy(); assert np.isfinite(ix.astype(float)).all(); ix = ix.astype(np.int64)
+assert np.allclose(Y[ix, T["action"].to_numpy()], T["result_c"], atol=1e-3)
+T["hold"] = EXM[ix, T["action"].to_numpy()] - entm[ix]; assert (T["hold"] > 0).all()
+
+# ---- SPY 1-minute bars, usable days from 2022 only (no reference reaches back across the reserved 2021)
+spy = L.load_rth("SPY", cols=("close", "volume"), first="2022-01"); spy["di"] = L.date_int(spy["date"]); spy = spy[HO.keep(spy["di"].to_numpy())]
+HO.refuse(spy["di"].to_numpy(), "v33s0 bars"); DAYS = np.array(sorted(spy["di"].unique())); DI = {int(d): i for i, d in enumerate(DAYS)}
+C = spy.pivot(index="di", columns="m", values="close").reindex(index=DAYS, columns=range(571, 961)).to_numpy(float)
+V = spy.pivot(index="di", columns="m", values="volume").reindex(index=DAYS, columns=range(571, 961)).to_numpy(float)
+P("[v33s0] usable SPY days %d (%d - %d)" % (len(DAYS), DAYS[0], DAYS[-1]))
+
+
+def prior_median(A, n=20, need=15):
+    """Median at each clock column over the previous n days (rows before i only); nan unless at least `need` finite values."""
+    out = np.full(A.shape, np.nan)
+    for i in range(len(A)):
+        w = A[max(0, i - n):i]
+        if len(w) < need: continue
+        out[i] = np.where(np.isfinite(w).sum(0) >= need, np.nanmedian(w, axis=0), np.nan)
+    return out
+
+
+lr2 = np.nan_to_num(np.diff(np.log(C), axis=1) ** 2)                                     # return of bar j (j >= 1) = log C[j] / C[j - 1]
+RV = np.concatenate([np.zeros((len(C), 1)), np.sqrt(np.cumsum(lr2, axis=1))], axis=1)    # RV[:, j]: bars 1..j, known at the close of bar j
+RV[~np.isfinite(C)] = np.nan; RVREF = prior_median(RV)
+VS = sum(V[:, 4 - k:390 - k] for k in range(5)); VS = np.concatenate([np.full((len(V), 4), np.nan), VS], axis=1)   # VS[:, j] = volume of bars j-4..j
+VSREF = prior_median(VS)
+
+
+def cr1(v, g):
+    v = np.asarray(v, float); s = pd.Series(v - v.mean()).groupby(np.asarray(g)).sum().to_numpy(); G = len(s)
+    return float(np.sqrt((s ** 2).sum()) / len(v) * np.sqrt(G / max(G - 1, 1))) if G > 1 else float("nan")
+
+
+def line(x, col):
+    x = x[np.isfinite(x[col].to_numpy(float))]
+    return {"n": int(len(x)), "mean": round(float(x[col].mean()), 2) if len(x) else None, "se": round(cr1(x[col], x["date"]), 2) if len(x) > 1 else None,
+            "win_pct": round(100 * float((x[col] > 0).mean()), 1) if len(x) else None}
+
+
+def boot_diff(a, b, col, n=4000, seed=7):
+    """Day-clustered bootstrap of mean(a) - mean(b); a day is drawn once for both sets."""
+    a = a[np.isfinite(a[col])]; b = b[np.isfinite(b[col])]; days = np.union1d(a["date"].unique(), b["date"].unique())
+    f = lambda x: (x.groupby("date")[col].sum().reindex(days, fill_value=0).to_numpy(), x.groupby("date").size().reindex(days, fill_value=0).to_numpy())  # noqa: E731
+    (sa, ca), (sb, cb) = f(a), f(b); i = np.random.default_rng(seed).integers(0, len(days), (n, len(days)))
+    d = sa[i].sum(1) / np.maximum(ca[i].sum(1), 1) - sb[i].sum(1) / np.maximum(cb[i].sum(1), 1)
+    return {"diff": round(float(a[col].mean() - b[col].mean()), 2), "lo95": round(float(np.percentile(d, 2.5)), 2), "hi95": round(float(np.percentile(d, 97.5)), 2)}
+
+
+out = {"usable_days": int(len(DAYS)), "median_round_trip_cost_usd_a_share": MED_COST}
+
+# ---- M1 cost bridge
+Rp = T[T["priced"]].copy(); Rp["move_c"] = Rp["spy_result_c"] * Rp["spy_in"] / 680.0; Rp["dopt_c"] = (Rp["opt_out"] - Rp["opt_in"]) * 100.0
+
+
+def bridge(x):
+    X = np.column_stack([np.ones(len(x)), x["move_c"], x["hold"]]); a, b, c = np.linalg.lstsq(X, x["dopt_c"].to_numpy(), rcond=None)[0]
+    mv, hd, prem = float(x["move_c"].mean()), float(x["hold"].mean()), float(x["opt_in"].mean() * 100)
+    meas = float(x["dopt_c"].mean() - 1.40)
+    return {"trades": int(len(x)), "mean_premium_c": round(prem, 1), "mean_spy_move_real_c": round(mv, 2), "mean_hold_min": round(hd, 1),
+            "if_delta_0.5_c": round(0.5 * mv, 2), "sensitivity_b": round(float(b), 3), "move_part_c": round(float(b) * mv, 2),
+            "decay_per_min_c": round(float(c), 3), "decay_part_c": round(float(c) * hd, 2), "intercept_c": round(float(a), 2), "fee_c": 1.40,
+            "measured_net_c_a_share": round(meas, 2), "measured_net_pct_of_mean_premium": round(100 * meas / prem, 2),
+            "mean_of_trade_returns_pct": round(float(x["A_ret"].mean()), 2), "est_bid_ask_net_c_a_share": round(meas - 100 * MED_COST, 2)}
+
+
+out["M1"] = {"all": bridge(Rp)}
+for nm, m in (("same_day", Rp["dte"] == 0), ("next_day", Rp["dte"] == 1), ("hold_lt15", Rp["hold"] < 15), ("hold_15_45", (Rp["hold"] >= 15) & (Rp["hold"] <= 45)), ("hold_gt45", Rp["hold"] > 45)):
+    if m.sum() >= 30: out["M1"][nm] = bridge(Rp[m])
+P("[M1] %s" % json.dumps(out["M1"]["all"]))
+
+# ---- M2 volatility switch known at the decision
+j = (T["tm"] - 571).to_numpy(); ii = np.array([DI.get(int(d), -1) for d in T["date"]]); assert (ii >= 0).all()
+T["rv"] = RV[ii, j]; T["rvref"] = RVREF[ii, j]; T["sw"] = np.where(np.isfinite(T["rvref"]), (T["rv"] >= T["rvref"]).astype(float), np.nan)
+on, off = T[T["sw"] == 1], T[T["sw"] == 0]
+out["M2"] = {"no_switch_value": int(T["sw"].isna().sum()), "on": {}, "off": {}}
+for nm, x in (("on", on), ("off", off)):
+    out["M2"][nm] = {"spy_c": line(x, "result_c"), "A_usd": line(x[x["priced"]], "A_usd"), "C_usd_est": line(x[x["priced"]], "C_usd"),
+                     "by_year_spy_c": {str(y): line(x[x["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)}}
+out["M2"]["on_minus_off"] = {"spy_c": boot_diff(on, off, "result_c"), "C_usd_est": boot_diff(on[on["priced"]], off[off["priced"]], "C_usd")}
+ub = pd.cut(T["u"], [-np.inf, 0.8, 1.3, np.inf], labels=["calm", "normal", "volatile"], right=False)
+out["M2"]["overlap_with_14day_split"] = {str(k): {"switch_on": int(((ub == k) & (T["sw"] == 1)).sum()), "switch_off": int(((ub == k) & (T["sw"] == 0)).sum())} for k in ("calm", "normal", "volatile")}
+P("[M2] on %s | off %s | on-off %s" % (out["M2"]["on"]["spy_c"], out["M2"]["off"]["spy_c"], out["M2"]["on_minus_off"]))
+
+
+# ---- M3 plain push baseline with v2's selection (parity control first)
+def simulate(rows, su, act):
+    """[body withheld: the frozen model selection rule, copied verbatim; see the pre-registration M3]"""
+W = pd.read_parquet(os.path.join(HERE, "n6_out", "n6_wf_scores_v1.parquet")); wk = pd.Series(np.arange(len(W)), index=pd.MultiIndex.from_arrays([W["di"].astype(np.int64), W["m"].astype(np.int64)]))
+par, base = [], []
+for name, a0, a1 in FOLDS:
+    rows = spy_rows[(dt[spy_rows] >= a0) & (dt[spy_rows] <= a1)]
+    wi = wk.reindex(pd.MultiIndex.from_arrays([dt[rows], tm[rows]])).to_numpy(); assert np.isfinite(wi.astype(float)).all(), "a v2 decision row has no saved score"
+    wi = wi.astype(np.int64); pc, pp = W["n6_call"].to_numpy(float)[wi], W["n6_put"].to_numpy(float)[wi]
+    par.append(simulate(rows, np.maximum(pc, pp), np.where(pc >= pp, CALL, PUT)))
+    jj = tm[rows] - 571; di = np.array([DI.get(int(d), -1) for d in dt[rows]]); ok = di >= 0
+    c0 = np.where(ok, C[np.maximum(di, 0), jj], np.nan); c5 = np.where(ok, C[np.maximum(di, 0), jj - 5], np.nan); push = (c0 / c5 - 1.0) * 68000.0
+    vs = np.where(ok, VS[np.maximum(di, 0), jj], np.nan); vr = np.where(ok, VSREF[np.maximum(di, 0), jj], np.nan); vok = np.isfinite(vs) & np.isfinite(vr) & (vs >= vr)
+    su = np.where(vok & np.isfinite(push), np.abs(np.nan_to_num(push)) / dvol[rows], 0.0); act = np.where(push > 0, CALL, PUT)
+    b = simulate(rows, su, act); b["fold"] = name; base.append(b)
+    P("[M3] fold %s: rows %d, no bar day %d, volume above normal %.1f%%, baseline trades %d" % (name, len(rows), int((~ok).sum()), 100 * vok.mean(), len(b)))
+PAR = pd.concat(par, ignore_index=True); B = pd.concat(base, ignore_index=True)
+k1 = set(zip(PAR["date"], PAR["tm"], PAR["action"])); k0 = set(zip(T["date"], T["tm"], T["action"])); match = len(k1 & k0) / len(k0)
+out["M3"] = {"parity": {"reproduced_pct": round(100 * match, 2), "replica_trades": int(len(PAR)), "v2_trades": 907, "extra_in_replica": int(len(k1 - k0))}}
+P("[M3] parity: %.2f%% of v2's 907 reproduced (replica %d trades, %d not in v2)" % (100 * match, len(PAR), len(k1 - k0)))
+if match >= 0.99:
+    out["M3"]["baseline"] = {"spy_c": line(B, "result_c"), "by_year": {str(y): line(B[B["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)},
+                             "calls_pct": round(100 * float((B["action"] == CALL).mean()), 1), "shared_trades_with_v2": int(len(set(zip(B["date"], B["tm"])) & set(zip(T["date"], T["tm"]))))}
+    out["M3"]["v2"] = {"spy_c": line(T, "result_c")}; out["M3"]["v2_minus_baseline"] = boot_diff(T, B, "result_c")
+    P("[M3] baseline %s | v2 %s | v2-baseline %s" % (out["M3"]["baseline"]["spy_c"], out["M3"]["v2"]["spy_c"], out["M3"]["v2_minus_baseline"]))
+else:
+    out["M3"]["baseline"] = "not reported: parity under 99%"
+json.dump(out, open(os.path.join(OUT, "v33s0_result.json"), "w"), indent=1, default=float); P("V33S0_END")

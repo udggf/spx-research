@@ -49,3 +49,15 @@ Written and committed before any number of this search is computed.
 
 ## Review
 - In-session reviewer agent reads this file and `rss_train2_v1.py` before the run; fixes go in as amendments before any number is read.
+
+## Amendment 1 (6 Dec 2026, owner's changes and the in-session review, before any rate of this search was computed; only a data / feature dry run was made)
+- Owner "no need pre 2010": discovery = SPY 4 Jan 2010 - 29 Dec 2017 (halves 2010-2013 / 2014-2017, same bars: >= 40 cases, >= 70%, >= 60% with >= 10 cases in
+  each half). Confirmation = 2018 - 19 Nov 2025 (reserved gap and margins removed as before) on the same eight funds and bars. All prices from moomoo daily qfq (the
+  Yahoo 1993-2015 files and the dividend adjustment are no longer used). Check made before the run: moomoo SPY raw daily bars equal Yahoo regular-session bars on
+  2015-2019 (median ratio 1.00000; closes off by > 0.1% on 0.3% of days), and qfq / raw changes only on about 1.5% of days (ex-dividend days), i.e. multiplicative.
+- Owner "RSI 30 daily": two conditions added, R1 Wilder RSI(14) < 30 and R2 RSI(14) > 70 (contradictory pair). 32 conditions.
+- Review (must-fix): the luck check now draws ONE time offset per segment per shifted run, shared by all eight funds on a common date grid, so funds still move
+  together on a date (separate offsets made luck pass the cross-fund bars too rarely and tilted the verdict toward FOUND).
+- Review (should-fix / notes): empty-result guard on the output files; offsets asserted >= 250 sessions. VIX's daily close is at 16:15 New York, 15 minutes after
+  the funds' 16:00 close, so V1-V5 hold up to 15 minutes of later information; a decision is taken as made at 16:15 (index and ETF options trade until 16:15), and
+  any option-pricing prereg that follows must use the 16:15 prints. D2 (last session of the month) reads the trading calendar, known in advance.

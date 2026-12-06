@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""PREREG_2026-12-06_rare-setup-scoreboard_v1.md: combinations (1-3) of 30 daily conditions at the close; outcome = +-0.5 ATR20 first touch within 2 sessions.
-Discovery SPY 1993-2015; confirmation 2016-2025 on eight funds; luck check by 20 time-shifted outcome runs. Writes rss/rss_result_v1.json, rss/rss_survivors_v1.csv."""
+"""PREREG_2026-12-06_rare-setup-scoreboard_v1.md (+ Amendment 1): combinations (1-3) of 32 daily conditions at the close; outcome = +-0.5 ATR20 first touch within 2 sessions.
+Discovery SPY 2010-2017; confirmation 2018-2025 on eight funds (moomoo daily qfq); luck check by 20 time-shifted outcome runs (one shared offset per segment across funds). Writes rss/rss_result_v1.json, rss/rss_survivors_v1.csv."""
 import os, sys, json, itertools, time
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -8,31 +8,16 @@ import holdout_2021 as HO
 H = os.path.expanduser("~"); OUT = os.path.join(HERE, "rss"); os.makedirs(OUT, exist_ok=True); T00 = time.time()
 X_ATR, HZ, NPLAC = 0.5, 2, 20
 FUNDS = ["SPY", "QQQ", "DIA", "IWM", "XLE", "XLF", "XLK", "SMH"]
-D_LO, D_HI, D_MID, C_LO, C_HI = 19930101, 20151231, 20041231, 20160101, 20251119
-NAMES = ["T1", "T2", "T3", "T4", "T5", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "V1", "V2", "V3", "V4", "V5", "D1", "D2"]
-CONTRA = [("T1", "T2"), ("T3", "T4"), ("S1", "S2"), ("S3", "S4"), ("S5", "S6"), ("S7", "S8"), ("C3", "C4"), ("C5", "C6"), ("C7", "C8"), ("V1", "V2"), ("V3", "V4")]
+D_LO, D_HI, D_MID, C_LO, C_HI = 20100101, 20171231, 20131231, 20180101, 20251119            # Amendment 1 (owner: "no need pre 2010")
+NAMES = ["T1", "T2", "T3", "T4", "T5", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "V1", "V2", "V3", "V4", "V5", "D1", "D2", "R1", "R2"]   # R1 / R2: Amendment 1 (owner: "RSI 30 daily")
+CONTRA = [("T1", "T2"), ("T3", "T4"), ("S1", "S2"), ("S3", "S4"), ("S5", "S6"), ("S7", "S8"), ("C3", "C4"), ("C5", "C6"), ("C7", "C8"), ("V1", "V2"), ("V3", "V4"), ("R1", "R2")]
 di = lambda s: pd.to_datetime(s).dt.strftime("%Y%m%d").astype(np.int64)                                   # noqa: E731
-
-
-def adjust(df, div):
-    """Backward dividend adjustment: bars before each ex-date are scaled by (1 - amount / close of the bar before the ex-date)."""
-    df = df.sort_values("d").reset_index(drop=True); f = np.ones(len(df)); dd = df["d"].to_numpy()
-    for ex, amt in zip(div["d"], div["amount"]):
-        i = int(np.searchsorted(dd, ex))
-        if 0 < i < len(df): f[:i] *= 1 - amt / df["close"].iloc[i - 1]
-    for c in ("open", "high", "low", "close"): df[c] = df[c].to_numpy() * f
-    return df
 
 
 def load():
     vx = pd.read_csv(os.path.join(H, "mm", "oos", "VIX_History_ext.csv")); vx["d"] = di(pd.to_datetime(vx.DATE, format="%m/%d/%Y")); vx = vx[HO.keep(vx["d"].to_numpy())]
     VIX = dict(zip(vx["d"], vx["CLOSE"].astype(float)))
-    a = pd.read_csv(os.path.join(H, "mm", "in", "long_hist", "spy_daily_1993_2014_yahoo.csv")); b = pd.read_csv(os.path.join(H, "fwdD", "data", "SPY_daily_current.csv"))
-    b["date"] = b["date"].astype(str).str[:10]; s = pd.concat([a, b[b["date"] <= "2015-12-31"]], ignore_index=True); s["d"] = di(s["date"])
-    dv = pd.concat([pd.read_csv(os.path.join(H, "mm", "in", "long_hist", "spy_dividends_1993_2014_yahoo.csv")), pd.read_csv(os.path.join(H, "fwdD", "data", "SPY_div_current.csv"))])
-    dv["d"] = di(dv["ex_date"]); dv = dv[dv["d"] <= 20151231].drop_duplicates("d")
-    s = adjust(s[["d", "open", "high", "low", "close"]].drop_duplicates("d"), dv); assert HO.keep(s["d"].to_numpy()).all()
-    data = {"SPY_DISC": s}
+    data = {}                                                                   # Amendment 1: every fund, SPY included, from moomoo daily qfq (2010 on)
     for f in FUNDS:
         m = pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", f"{f}_qfq.parquet")); m["d"] = di(m["time_key"])
         m = m[HO.keep(m["d"].to_numpy())][["d", "open", "high", "low", "close"]].drop_duplicates("d").sort_values("d").reset_index(drop=True); data[f] = m
@@ -45,6 +30,13 @@ def rsi2(c):
     r = 100 - 100 / (1 + ag / np.where(al > 0, al, np.nan)); r[(al == 0) & (ag > 0)] = 100.0; r[:3] = np.nan; return r
 
 
+def rsi14(c):
+    """Wilder RSI(14) (Amendment 1); the first 28 values are left out while the averages settle."""
+    d = np.diff(c, prepend=np.nan); g = pd.Series(np.where(d > 0, d, 0.0)); l = pd.Series(np.where(d < 0, -d, 0.0))
+    ag, al = g.ewm(alpha=1 / 14, adjust=False).mean().to_numpy(), l.ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+    r = 100 - 100 / (1 + ag / np.where(al > 0, al, np.nan)); r[(al == 0) & (ag > 0)] = 100.0; r[:28] = np.nan; return r
+
+
 def segment_features(g, VIX):
     """Features and outcomes for one contiguous segment (no gap of more than 10 calendar days inside)."""
     O, Hh, L, C = (g[k].to_numpy(float) for k in ("open", "high", "low", "close")); n = len(g); d = g["d"].to_numpy()
@@ -52,7 +44,7 @@ def segment_features(g, VIX):
     Cp = np.r_[np.nan, C[:-1]]; tr = np.nanmax(np.c_[Hh - L, np.abs(Hh - Cp), np.abs(L - Cp)], axis=1); tr[0] = Hh[0] - L[0]
     atr = S(tr).rolling(20).mean().to_numpy(); sma200 = S(C).rolling(200).mean().to_numpy(); sma50 = S(C).rolling(50).mean().to_numpy()
     sma20 = S(C).rolling(20).mean().to_numpy(); sd20c = S(C).rolling(20).std(ddof=0).to_numpy(); ret = C / Cp - 1; sdr = S(ret).shift(1).rolling(20).std(ddof=1).to_numpy()
-    r2 = rsi2(C); lo5 = S(C).rolling(5).min().to_numpy(); hi5 = S(C).rolling(5).max().to_numpy(); rng = Hh - L; rng7 = S(rng).rolling(7).min().to_numpy()
+    r2 = rsi2(C); r14 = rsi14(C); lo5 = S(C).rolling(5).min().to_numpy(); hi5 = S(C).rolling(5).max().to_numpy(); rng = Hh - L; rng7 = S(rng).rolling(7).min().to_numpy()
     body = np.abs(C - O); lw = np.minimum(O, C) - L; uw = Hh - np.maximum(O, C); pos = np.where(rng > 0, (C - L) / np.where(rng > 0, rng, 1), np.nan)
     v = np.array([VIX.get(int(x), np.nan) for x in d]); vp = np.r_[np.nan, v[:-1]]; v10 = S(v).rolling(10).mean().to_numpy()
     c1, c2, c3 = np.r_[np.nan, C[:-1]], np.r_[np.nan, np.nan, C[:-2]], np.r_[np.nan, np.nan, np.nan, C[:-3]]
@@ -63,8 +55,8 @@ def segment_features(g, VIX):
          "S7": C < sma20 - 2 * sd20c, "S8": C > sma20 + 2 * sd20c,
          "C1": (lw >= 2 * body) & (pos >= 0.5), "C2": (uw >= 2 * body) & (pos <= 0.5), "C3": ret <= -1.5 * sdr, "C4": ret >= 1.5 * sdr, "C5": pos <= 0.2, "C6": pos >= 0.8,
          "C7": O / Cp - 1 <= -0.5 * sdr, "C8": O / Cp - 1 >= 0.5 * sdr, "C9": (Hh <= Hp) & (L >= Lp), "C10": rng <= rng7,
-         "V1": v >= 25, "V2": v <= 13, "V3": v / vp - 1 >= 0.15, "V4": v / vp - 1 <= -0.10, "V5": v >= 1.1 * v10, "D1": wd == 4, "D2": last_m}
-    inputs = [atr, sma200, sma50, sma20, sd20c, sdr, r2, lo5, hi5, rng7, pos, v, vp, v10, c3, Hp]
+         "V1": v >= 25, "V2": v <= 13, "V3": v / vp - 1 >= 0.15, "V4": v / vp - 1 <= -0.10, "V5": v >= 1.1 * v10, "D1": wd == 4, "D2": last_m, "R1": r14 < 30, "R2": r14 > 70}
+    inputs = [atr, sma200, sma50, sma20, sd20c, sdr, r2, r14, lo5, hi5, rng7, pos, v, vp, v10, c3, Hp]
     up, dn, amb = np.zeros(n, bool), np.zeros(n, bool), np.zeros(n, bool); has_out = np.zeros(n, bool)
     for t in range(n - HZ):
         X = X_ATR * atr[t]
@@ -113,8 +105,21 @@ def fire(M, cs):
 def shifted(parts, rng):
     out = []
     for d, M, up, dn, amb in parts:
-        n = len(d); s = int(rng.integers(250, n - 250)) if n > 600 else int(rng.integers(1, n))
+        n = len(d); assert n > 600; s = int(rng.integers(250, n - 250))                                     # review 5
         out.append((d, M, np.roll(up, s), np.roll(dn, s), np.roll(amb, s)))
+    return out
+
+
+def shifted_conf(conf, rng):
+    """Review 1 (must-fix): ONE offset per segment per run, shared by all funds on a common date grid, so the funds still move together on a date."""
+    assert len({len(v) for v in conf.values()}) == 1
+    out = {f: [] for f in conf}
+    for k in range(len(conf["SPY"])):
+        grid = np.unique(np.concatenate([conf[f][k][0] for f in conf])); n = len(grid); assert n > 600; s = int(rng.integers(250, n - 250))
+        for f in conf:
+            d, M, up, dn, amb = conf[f][k]; src = grid[(np.searchsorted(grid, d) - s) % n]
+            i = np.minimum(np.searchsorted(d, src), len(d) - 1); ok = d[i] == src
+            out[f].append((d[ok], M[ok], up[i][ok], dn[i][ok], amb[i][ok]))
     return out
 
 
@@ -159,7 +164,7 @@ def run(disc, conf, cs, keep_detail=False):
 
 if __name__ == "__main__":
     data, VIX = load(); cs = combos()
-    disc = build(data["SPY_DISC"][(data["SPY_DISC"]["d"] >= D_LO) & (data["SPY_DISC"]["d"] <= D_HI)].reset_index(drop=True), VIX)
+    disc = build(data["SPY"][(data["SPY"]["d"] >= D_LO) & (data["SPY"]["d"] <= D_HI)].reset_index(drop=True), VIX)
     conf = {f: build(data[f], VIX) for f in FUNDS}
     for f, parts in conf.items():
         for p in parts: assert HO.keep(p[0]).all()
@@ -169,9 +174,10 @@ if __name__ == "__main__":
     print(f"[rss] real: discovery passes {len(res)}, survivors {len(surv)} [{time.time() - T00:.0f}s]", flush=True)
     rng = np.random.default_rng(2026); plac = []
     for r in range(NPLAC):
-        r_res, r_surv, _, _ = run(shifted(disc, rng), {f: shifted(v, rng) for f, v in conf.items()}, cs)
+        r_res, r_surv, _, _ = run(shifted(disc, rng), shifted_conf(conf, rng), cs)
         plac.append([len(r_res), len(r_surv)]); print(f"[rss] shifted run {r + 1}: discovery {len(r_res)}, survivors {len(r_surv)} [{time.time() - T00:.0f}s]", flush=True)
-    D = pd.DataFrame(detail); D.to_csv(os.path.join(OUT, "rss_detail_v1.csv"), index=False); D[D.survivor].to_csv(os.path.join(OUT, "rss_survivors_v1.csv"), index=False)
+    D = pd.DataFrame(detail)
+    if len(D): D.to_csv(os.path.join(OUT, "rss_detail_v1.csv"), index=False); D[D.survivor].to_csv(os.path.join(OUT, "rss_survivors_v1.csv"), index=False)   # review 2
     amb = {"disc": int(sum(p[4].sum() for p in disc)), "conf": {f: int(sum(p[4].sum() for p in v)) for f, v in conf.items()}}
     out = dict(combos=len(cs), discovery_passes=len(res), survivors=len(surv), placebo=plac, placebo_max_survivors=int(max(s for _, s in plac)),
                FOUND=bool(len(surv) > max(s for _, s in plac)), base_discovery=base_d, ambiguous_days=amb,

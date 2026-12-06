@@ -38,3 +38,9 @@ Written and committed before any number of this test is computed.
 
 ## Review
 - In-session reviewer agent reads this file and `emnc_train2_v1.py` before the run; fixes go in as amendments before any number is read.
+
+## Amendment 1 (6 Dec 2026, after the in-session review, before any number of this test was computed)
+- Review verdict: nothing must be fixed. Wording made exact (no change to the code's rules): the exit is the bid of the last book at or before T+1+H; if that book is
+  crossed or more than 15 minutes old the trade is dropped (it does not step back to an earlier book). A book with no bid sells at $0. Strike ties go to the lower
+  strike. If bar T is missing, spot is the last earlier bar of the same day. "No entry book" also covers a crossed T+1 book or one with no ask.
+- Code: the reused head's hash is now asserted equal to the one fmc ran with (not only recorded); an information-only flag says whether the -100% bound flips the sign.

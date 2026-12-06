@@ -6,6 +6,7 @@ import os
 _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "qms_train2_v2.py")).read()
 _head = _src.split("rows, la_bad, rng = [], 0, np.random.default_rng(7)")[0]; assert len(_head) < len(_src)
 import hashlib; HEAD_SHA = hashlib.sha256(_head.encode()).hexdigest()[:16]; exec(_head)
+assert HEAD_SHA == json.load(open(os.path.join(OUT, "fmc_result_v1.json")))["reused_head_sha256_16"], "reused head changed"   # review 2: pinned, not just recorded
 TS, HS = (575, 580, 585, 600), (15, 30, 60)
 rows, la_bad, rng = [], 0, np.random.default_rng(13)
 for d in DAYS:
@@ -65,6 +66,6 @@ for T in TS:
     for h in HS:
         out["check_all_cells_info_only"][f"T{T}_H{h}"] = cs(Ck[(Ck["T"] == T) & (Ck["H"] == h)])
 c = out["check"]; yy = out["check_by_year"]
-out["reused_head_sha256_16"] = HEAD_SHA
+out["reused_head_sha256_16"] = HEAD_SHA; out["minus100_sign_flip_info_only"] = bool((c.get("ret_per_dollar", 0) > 0) != (c.get("ret_if_dropped_were_minus100", 0) > 0))   # review 7
 out["PASS"] = bool(c.get("ret_per_dollar", -1) > 0 and c.get("lo95", -1) > 0 and all(yy.get(y, {}).get("ret_per_dollar", -1) > 0 for y in ("2022", "2023")))
 json.dump(out, open(os.path.join(OUT, "emnc_result_v1.json"), "w"), indent=1, default=float); print("EMNC_END")

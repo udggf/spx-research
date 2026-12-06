@@ -68,3 +68,6 @@ scoreboard" (go for this fitted search). Written and committed before any rate o
   session of a Trading Model V1 day) and 41 in 2022-25 (26 near Model V1). New days: 12 in 2016-20 (75% up first) and 15 in 2022-25 (60%, base about 40%), about 2.4 and
   3.8 a year, but often in pairs (a 16:00 firing and the next day's 10:30 firing read the same 4-hour bar), so about 2 separate episodes a year. It fires at the
   4-hour closes: 10:30 (yesterday's bar) 43-49%, 13:30 about 29%, 16:00 about 25%. Mostly the dip family Model V1 already trades.
+- Information only (owner: "no 4hr, 1hr only", `h1only_v1.py`): the 3,160 combinations built from 1-hour conditions (time of day and daily allowed, no 4-hour):
+  779 had >= 40 SPY days in 2016-20; the best reached 61-62% (none 65%); UP base 39%, DOWN 34%. Later (2022-25, 8 funds) the best ones made 36-45% against bases of
+  36-41%: nothing held. The best UP: 1h close below EMA20 + hammer wick at the 16:00 close (61% -> 44% vs 41%).

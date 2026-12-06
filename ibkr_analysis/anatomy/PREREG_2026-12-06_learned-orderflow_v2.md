@@ -11,3 +11,10 @@ Variants tried on 2019-2020 so far for this model: 2 (this one included).
 - act60: log of the number of priced seconds in the last 60 seconds over the average per minute in the last 30 minutes.
 - rv300: standard deviation of 1-second close changes over the last 300 seconds, in units of U.
 Missing 1-second data for a row sets these to 0 and a flag sec_ok = 0.
+
+## Result (6 Dec 2026 evening; Qwen fixes; `fr_out/learn_v2_2019_2020.json`): FAIL on the per-year rule, the strongest sliver so far
+Top fifth: result +0.21 bp (bound -0.29); side skill +0.47 bp (pooled bound +0.01; 2019 +0.07, bound -0.30; 2020 +0.80, bound -0.01). All rows
+side skill +0.09 bp. Shuffled labels about 0; cheat +9.9 bp. Head-to-head on his 75 blind calls / puts: the model +1.6 bp a trade (34 winners) vs
+his -2.7 bp (34 winners); they agree on 64%.
+Reading: order flow lifts the model's sliver from +0.37 to +0.47 bp (top fifth), still not shown in 2019 on its own and about a hundredth of a
+percent of SPY: far below what a same-day option needs. No more variants on 2019-2020 for this model (2 tried); next steps go to the owner.

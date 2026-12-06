@@ -1,0 +1,96 @@
+<title>v3.2 vs v2 Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one reading column; verdict, two side-by-side model cards (stack on phone), then the v3.2 test chain, the live record, next steps */
+:root{--bg:#f4f6f8;--panel:#ffffff;--fg:#141a21;--muted:#59626f;--line:#dce2e8;--accent:#2557b8;--neg:#c23b34;--pos:#14835e;--warn:#9a5b00;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1317;--panel:#171c22;--fg:#e5e9ee;--muted:#9ba4b0;--line:#2a313a;--accent:#86a8ff;--neg:#f07068;--pos:#3cc390;--warn:#f0b35a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1317;--panel:#171c22;--fg:#e5e9ee;--muted:#9ba4b0;--line:#2a313a;--accent:#86a8ff;--neg:#f07068;--pos:#3cc390;--warn:#f0b35a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:24px;font-weight:600;margin:0;text-wrap:balance}h2{font-size:18px;font-weight:600;margin:0 0 8px;text-wrap:balance}h3{font-size:15px;font-weight:600;margin:0 0 4px}
+p{margin:0}ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.muted{color:var(--muted)}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.neg{color:var(--neg)}.pos{color:var(--pos)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.two{grid-template-columns:1fr}}
+.kv{display:flex;flex-direction:column;gap:6px}.kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:4px;font-size:14px}
+.kv div span:last-child{font-family:var(--mono);text-align:right}
+.step{border-left:3px solid var(--line);padding-left:12px;border-radius:0}
+.step.fail{border-left-color:var(--neg)}.step.lead{border-left-color:var(--warn)}
+</style>
+<div class="wrap">
+  <header>
+    <span class="tag neg">v3.2 DID NOT BEAT v2</span>
+    <h1>v3.2 (your read as a bot) against the v2 frozen tree</h1>
+    <p class="muted">6 Dec 2026. Every figure is a pre-registered, audited run; SPY move per trade, in cents of SPY or in % where stated (100 bp = 1%). Option costs are not included unless said.</p>
+  </header>
+
+  <section class="panel">
+    <h2>Bottom line</h2>
+    <ul>
+      <li>Every form of v3.2 lands within about half a cent of SPY a trade of zero, on years it was not built on.</li>
+      <li>v2 looked far better on the years it was designed on (+12.8 cents a trade), kept a little on later held-out months (+3.0 cents), was about zero on the sealed May–Oct 2026 read, and lost on real 1DTE option quotes (−1.8% a trade).</li>
+      <li>So v2 is still the benchmark, and neither model beats an option's cost yet. v2's live record is 3 sessions old: 2 trades, +46 cents in all.</li>
+    </ul>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <h2>v3.2: your read</h2>
+      <div class="kv">
+        <div><span>What it is</span><span>trend → levels → candle story → 1m clarity, your weights</span></div>
+        <div><span>Full read, judged 2022–2025</span><span class="neg">−0.2 ¢ / trade</span></div>
+        <div><span>Learned-weights arm</span><span>+0.5 ¢ (not significant)</span></div>
+        <div><span>Rebuilt per reviewers, 2019–2020</span><span class="neg">−0.45 ¢</span></div>
+        <div><span>Learned model, unseen 2022–2025</span><span>+0.5 ¢ (top fifth, n.s.)</span></div>
+        <div><span>On real options</span><span>not reached</span></div>
+        <div><span>Live record</span><span>none</span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>v2: frozen tree</h2>
+      <div class="kv">
+        <div><span>What it is</span><span>LightGBM trees on SPY bars, frozen 2 Dec</span></div>
+        <div><span>Design years 2022–Oct 2025</span><span class="pos">+12.8 ¢ / trade (t 2.6)</span></div>
+        <div><span>Held-out Nov 2025–Apr 2026</span><span>+3.0 ¢</span></div>
+        <div><span>Sealed May–Oct 2026</span><span>about 0</span></div>
+        <div><span>Real 1DTE quotes</span><span class="neg">−1.8% a trade</span></div>
+        <div><span>Live since 2 Dec</span><span>3 sessions, 2 trades, +46 ¢</span></div>
+        <div><span>Needs for a verdict</span><span>about 730 trades</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Every v3.2 test, in order</h2>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="step fail"><h3>1. Full read, judged once on 2022–2025 (5–6 Dec)</h3><p>1,722 trades with your weights: −0.05 bp a trade, below random minutes. Learned weights: +0.11 bp, not significant. Entries came after a +0.07% run already made.</p></div>
+      <div class="step fail"><h3>2. Fixes tried on 2019–2020</h3><p>Layer by layer, entering at the second of a reclaim, cutting at once when it fails, your exits on the bot's trades (band take-profit the only help, +0.65 bp), your bigger-chart vetoes, the massive engulfing as its own trigger (50.3% vs 49.0% random; calls 51.6%), an entry scorecard of every line: all within half a basis point of zero.</p></div>
+      <div class="step fail"><h3>3. Independent reviews (Fable max, Carbon)</h3><p>The measuring was honest, but the code was not your read: signals almost every minute, 17–32 zones, trend blank much of the morning, late entries. A planted edge proved the pipeline can see one (50.8% → 65.4%).</p></div>
+      <div class="step fail"><h3>4. Rebuilt the way they said, graded with your exits (2019–2020)</h3><p>Few relevant zones, your trend rule carried over days, entry at the level, one entry per visit, your vetoes: 5,529 trades, −0.15 bp; side choice no better than a coin.</p></div>
+      <div class="step fail"><h3>5. A learning model, then with second-by-second order flow</h3><p>Best fifth picked the better side by +0.47 bp on 2019–2020 (not shown in both years). Frozen and run once on 2022–2025: +0.12 bp, positive every year but not shown. Closed.</p></div>
+      <div class="step fail"><h3>6. Your start-of-day 1h / 4h / daily trend</h3><p>Nothing beyond SPY's normal upward drift.</p></div>
+      <div class="step lead"><h3>Your own calls, for comparison</h3><p>Your ~690 real fills: first touch your way 49.4%; your exits about 0.00% a trade (they win 55%, losses are bigger). Blind 440 sitting 1: about break-even once the target was clear. On your 75 blind moments the learned model made +1.6 bp a trade against your −2.7 bp (small sample).</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Live forward records on the server</h2>
+    <ul>
+      <li><b>v2 frozen tree:</b> counted from 2 Dec; 3 sessions, 2 trades (4 Dec: one +50 ¢, one −4 ¢), +46 ¢ in all. The plain-reversal control: 0 trades. Next read at 60 counted days.</li>
+      <li><b>Overnight 1DTE call after a dip signal (cycle 29):</b> no new signal since 2 Dec, so 0 forward trades. Its back-test: +42.8% a trade on 62 trades (t 2.0), skewed: the median trade lost 29% and five trades made most of the gain.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>What this means and what is next</h2>
+    <ul>
+      <li>Direction over the next 1–15 minutes looks priced in: your read built fairly, learned models with second data, and your own calls all sit at about zero. A same-day option needs several times more than any of them showed.</li>
+      <li>v2 stays the benchmark, recording live; it is judged only on new days.</li>
+      <li>The overnight 1DTE lead keeps recording; it has the bigger moves an option needs. When it fires, its trades are graded on real quotes, and your exit style can be tested on top of it.</li>
+      <li>Your exits are the one part with real skill (more winners than losers); they need an entry with direction to pay.</li>
+    </ul>
+  </section>
+</div>

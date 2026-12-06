@@ -44,3 +44,12 @@ Owner: "thats for takeprofit, for entered in loss or similar maybe 3 check the w
   "solid" opposing candles in a row (closed against the position, with the wick toward the trade, i.e. the upper wick of a green candle for a
   put and the lower wick of a red candle for a call, smaller than the body), or the big engulfing against. Sold at the next open.
 - The wick definition is Claude's working reading, to be confirmed by the owner. XB and XBR stay the primaries.
+
+## Result (6 Dec 2026 ~11:45 AEST; `fr_exit_v1.py`, `fr_out/exit_2019_2020.json`; audits Qwen RUN x3, Kimi RUN): neither primary passes
+1,200 arm A trades on 442 of 499 days (2.405 a session, equal to the calibrated rate; OWN reproduces the book exactly). OWN mean -0.69 bp.
+Paired difference against OWN (bp; day-clustered 2.5% bound; 2019 / 2020):
+- XB band profit-take (primary): +0.65 (-0.06; 1.25% bound -0.15), 2019 -0.30, 2020 +1.66. Exits early on 51% of trades, hold 3.5 vs 6.9 min. Book -0.03 bp. FAIL (bound, 2019).
+- XBR band then reversal sign (primary): +0.02 (1.25% bound -0.49). FAIL.
+- Shown: XE big engulfing +0.00; XBE +0.57 (-0.17); XR two opposing candles -0.17 (-0.68); XW profit / loss split with the wick check +0.07 (-0.45).
+Reading: taking profit at the band is the only exit that moves the book materially (from -0.69 to -0.03 bp a trade) and it is not shown on both
+years; holding past the band for a reversal sign gives the gain back. No exit turns these entries positive: the entries carry no direction.

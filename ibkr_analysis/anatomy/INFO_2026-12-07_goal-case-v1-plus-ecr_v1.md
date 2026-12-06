@@ -35,3 +35,10 @@ question for the owner's ECR decision: on those days, what would compounding at 
 - Commission $1.40 a contract round trip (Model V1's figure). Whole contracts: n = floor(f x equity / (ask x 100)); n = 0 -> no trade (counted). Fractional shown
   beside it for comparison with the SPX figures. Start $5,000; f = 10%, 20%, 30%, 50%.
 - Still information on seen days, not a test.
+
+## Amendment 3 (reviewer, before the pull)
+- Pull: each paid reply is written to a `.dbn` file first and converted from disk (a crash never pays twice); atomic parquet write; one pull at a time (lock);
+  a symbology error stops the run unless it is the day's first (entry) request, which means no SPY expiry the next session.
+- Price: the entry strike must be at the money for real (call mid within $1 of put mid at the entry stamp, else dropped and counted); days with no SPY expiry
+  counted apart from missing files; zero exit bids counted for the ECR 15:55 form too. The SPY run has fewer days than the SPX run: not like for like (stated).
+- The exit-bid rule here (first row with a valid bid within 3 minutes) is slightly kinder than the SPX module's; stated.

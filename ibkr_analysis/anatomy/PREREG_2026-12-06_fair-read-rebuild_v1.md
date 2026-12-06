@@ -39,3 +39,11 @@ daily reset, confirmation lag, de-clustering, the band check bug, contaminated c
 - Shown: each setup alone, calls / puts, trades per day, win share, median hold, what each veto removed.
 - A pass leads to one judged run on 2021 with the owner's go; 2022-2025 is not used for this version. A fail is reported with the shown splits.
 - Expected, written first: trades fall to a few a day; mean about 0 to +1 bp; side skill about 0; fail about 3 in 4.
+
+## Amendment 1 (before the run; after a one-day smoke test on 12 Jun 2019 that showed 33 trades in the day; one trade's result was printed, no other outcome seen)
+His read trades a level once per visit ("the third visit usually bounces"), so the setups were firing far too often. Added:
+- A level is armed when price has been at least U5 away from it (above a floor's high + U5, below a ceiling's low - U5) since the last trade off it;
+  S1 and S4 fire only on armed levels, and firing disarms every level it touched. Levels start disarmed when first seen.
+- S2 fires once per pullback (once per confirmed 5m swing low / high).
+- S3 fires once per broken level.
+Everything else is unchanged.

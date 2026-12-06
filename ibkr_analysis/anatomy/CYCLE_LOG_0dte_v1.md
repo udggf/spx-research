@@ -3362,3 +3362,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   09:00-10:00 candle colours call the next 90 / 60 minutes right 49.9-51.0% of 1,438 days, no year above 53% for two of them; hourly colour persistence 51.5%.
 - **Hourly / 4-hour scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_hourly-4h-scoreboard_v1.md`): 17,164 combos; discovery 3 passes (one shape: 4h close below the lower
   band with 4h KDJ J < 0, 70% vs 39% base on 47 SPY days 2016-20; shifted runs 0), confirmation failed across funds (39% vs 41%); SPY alone 58.5% on 41 days.
+- **Owner question: pre-market vs regular session (description, `pm_corr_v1.py`, SPY 1,458 days 2019 - Nov 2025):** the gap (previous close to 09:30) against
+  09:30-11:00: correlation -0.16, same direction 46.9% (a mild early fade); against the whole session: +0.04, 50.1% (none); the 04:00-09:30 pre-market move the same.
+  Gap ups over 0.5% went on to an up session 70% in 2019 and 2020 but 53-59% in 2022-2025 with about zero average move; gap downs over 0.5% bounced more often
+  lately (55-64% up days 2023-2025). The link changes sign across years (gap vs day correlation +0.13 / +0.14 in 2019-20, -0.03 to -0.13 in 2023-25): no stable rule.

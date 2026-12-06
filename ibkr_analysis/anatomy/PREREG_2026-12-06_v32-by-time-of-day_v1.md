@@ -22,3 +22,7 @@ bootstrap 95% bounds (4,000), counts, by year.
 ## Checks
 Reproduction check: the check-period top-fifth totals must equal the judged run (+0.07 bp result, 14,362 rows, `fr_out/learn_v2_oos_2022_2025.json`) before any split.
 An independent reviewer reads the code before the split is read.
+
+## Run note (6 Dec 2026)
+Reproduction check passed (14,362 top-fifth rows, +0.069595 bp, identical to the judged run). The run's last line, printed to show the reproduction, also showed the
+overall verdict (PASS false) before the review returned; the segment figures were not read until the review.

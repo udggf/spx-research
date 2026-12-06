@@ -1,0 +1,37 @@
+# Trading Model V1 (named by the owner, 6 Dec 2026)
+
+Owner, 6 Dec 2026: "save f1 and setup 1 name Trading Model V1". Paper only. Nothing here is traded with money; each part is judged on its own forward record.
+Not financial advice: these are rules measured on past data, written down so they can be checked on new days.
+
+## What it is
+Two rare daily signals on SPY, each bought as a call at 16:01 on the signal day and sold the next session. Most days: no trade.
+About 17 trade days a year together (Feb 2023 - Nov 2025: F1 38 days, setup 1 15 days, 6 shared = 47 days in about 2.75 years); about 12-14 separate dips a year,
+because F1 signals can come several days in a row.
+
+## Part 1: F1 (frozen 2 Dec 2026, CYCLE_LOG_0dte_v1.md "F1 forward paper: the frozen rule")
+- Signal: dip-buy v2.0 triggers A / B / C on SPY at the daily close, exactly as `~/fwdV/fwd_v20_tracker_v1.py` computes them (deep dip / fear days in an uptrend).
+- Trade: SPY call of the next listed expiry, at the money by put-call parity, bought at the 16:01 ask on the signal day (13:01 on an early close); sold at the 15:55 bid
+  of the next session (12:55 on an early close). Missing or zero bid = $0. $1.40 a contract round trip. About $240 a contract. SPX recorded beside it.
+- Evidence: cycle 29 (SPX 2022-26) about +43% a trade on 63 signals; cycle 30 (SPY 2016 - Apr 2022) out of period; QQQ / DIA extension handled in the F1 session.
+- Forward record: train2 `~/fwdQ/fwd_f1_recorder_v1.py`, counts from 2 Dec 2026; first look at 10 signals.
+
+## Part 2: Setup 1 (frozen 6 Dec 2026, PREREG_2026-12-06_setup1-forward-paper_v1.md)
+- Signal, at SPY's close on day 3: three lower closes in a row (day 1 below the day before, day 2 below day 1, day 3 below day 2), AND day 3 opened at least
+  0.5 x the standard deviation of the previous 20 daily returns below day 2's close (about a 0.4-0.6% gap down). Both must hold.
+- Trade: call expiring the next session, at the money by parity, bought at the 16:01 ask on day 3; sold at the 10:30 bid the next morning. Headline book SPX
+  ($2.60 a contract round trip); the SPY book (about a tenth of the price, the size a $5k account can hold) recorded beside it.
+- Evidence: found by the rare-setup scoreboard (PREREG_2026-12-06_rare-setup-scoreboard_v1.md, a lead seen after a NOT FOUND result); reserved 2021 read PASS
+  (62% vs 49% bounce-first, SPY 6 of 7); options 2022-2025: 15:55 exit FAIL (+7.9%), 10:30 exit +48% a trade, 13 of 17 winners (10:30 chosen after the fact).
+- Forward record: train2 `~/fwdQ/fwd_s1_recorder_v1.py`, counts from 7 Dec 2026; first look at 10 signals (about 18 months).
+
+## How the two parts fit
+- Same day for both: 6 of setup 1's 17 days (2023-2025) were also F1 days (5 of 6 won at 10:30, +64% average); setup 1's own 11 days: 8 won, +40% average.
+- On a shared day the model takes one trade, not two, unless a later written rule says otherwise (6 shared cases are too few to set a size rule).
+- Exits differ by part (F1 15:55, setup 1 10:30) because each was frozen on its own evidence; neither is changed before its forward review.
+
+## Size and risk (to be decided by the owner before any money)
+- Each call can expire worthless: 4 of setup 1's 17 calls lost 44-62% at 10:30, and held to the close 6 of 17 went to zero.
+- Earlier sizing work (cycle 40): 10% of the account a trade grew the record; 50% and 100% a trade ruined it. Use the SPY contract.
+
+## Status
+- Both parts on forward paper on train2. Model V1 is judged as a whole once both parts have 10 forward trades each.

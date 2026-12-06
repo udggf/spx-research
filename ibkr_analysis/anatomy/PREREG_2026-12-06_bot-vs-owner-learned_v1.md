@@ -30,3 +30,12 @@ his blind moments, are predicted by a model that never saw that day).
 ## Amendment 1 (before the run; Qwen audit)
 Minutes too early for three prior candles are dropped (no wrap-around); "U relative to its 20-day average" compares the same clock minute; the
 pass needs the day-clustered bound above 0 in each year separately (as written); a repeated blind chart counts once in the head-to-head.
+
+## Result (6 Dec 2026 evening; `fr_learn_v1.py`, `fr_out/learn_2019_2020.json`; Qwen fixes, re-check RUN): FAIL (close, tiny)
+35,429 rows on 499 days, out of fold by day. Top fifth by confidence: result +0.22 bp (bound -0.26; 2019 +0.04, 2020 +0.38); side skill +0.37 bp
+(bound -0.06; 2019 +0.03, 2020 +0.68). All rows' side skill +0.13 bp (bound -0.01). Controls: shuffled labels about 0 (+0.07 side skill top
+fifth); cheat input +9.2 bp side skill (the pipeline sees an edge when one exists).
+Head-to-head on his 75 blind calls / puts (out of fold): his mean -2.7 bp (34 winners), the model +0.84 bp (38 winners), they agree on 67%;
+always-call -1.3 bp, random side -0.6 bp. Small sample.
+Reading: the model learns a sliver (about 0.4 bp a trade at best, a few cents of SPY in a hundred), not significant in either year and far
+below what a same-day option needs; on his 75 moments it beat his calls, but 75 is too few to say it is better than him.

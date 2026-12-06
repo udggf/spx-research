@@ -59,3 +59,10 @@ Everything else is unchanged.
 Levels arm and disarm on every bar from the open, also while a trade is open, and S1 / S4 need the level armed before the touch window;
 when a call and a put both clear their vetoes at the same minute, no trade is taken (his "if they contradict, wait"); a pullback is identified
 by its confirmed swing, not its price.
+
+## Result (6 Dec 2026 evening; `fr_fair_v1.py`, `fr_out/fair_v1_2019_2020.json`; audits Qwen RUN after fixes, Kimi fixes adopted, Qwen re-check RUN): FAIL
+499 days; 33,335 signals, 27,806 vetoed (trend 16,677, gap 8,734, stretch 6,052, unclear 15m 3,947, band holds 52, conflict 26); 5,529 trades
+(11.1 a day; median hold 4 minutes). With his exits: mean -0.15 bp (bound -0.51; 2019 0.00, 2020 -0.31), win 53%. Side skill -0.06 bp (bound
+-0.35). Always-call at the same moments +0.01 bp. Calls -0.04, puts -0.29. By setup: floor bounce (S1) +0.03 bp (2,945), pullback-hold (S2)
++0.10 (1,480), break (S3) -1.28 (435), massive engulfing alone (S4) +1.68 (44), S1+S4 -1.13 (321).
+Reading: built the way the reviewers said, with his exits, the read still has no direction on these years; the setups that fire most are flat.

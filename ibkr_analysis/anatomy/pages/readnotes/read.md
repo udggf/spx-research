@@ -212,3 +212,7 @@ Owner's words: "in fact i was wrong after seeing it see how downtrend was still 
 - First touch of the bot's entries: 48.4% his way vs 51.3% for random minutes.
 - Massive engulfing (2x, not stretched): 50.3% vs 49.0% random (better than random); calls 51.6%, with a volume spike 52.8% (picked after looking; to be confirmed).
 - Entry scorecard (every sign as a line, weights learned on 2019-2020, judged once on 2022-2025): fail. Top third 50.6% his way, top tenth 50.7% (he expected 60%+); top vs bottom third +1.1 points (not significant). The minutes where his signs fire beat random minutes by about 3 points, but the score does not rank them.
+- 6 Dec evening, rebuilt read (reviewers' fixes, few zones, trend carried over, entry at the level, his exits): fail, -0.15 bp a trade on 5,529 trades (2019-2020); side skill -0.06 bp.
+- Learned model (continuous inputs, out of fold by day, his exits as the label): top fifth side skill +0.37 bp, not significant; on his 75 blind calls it made +0.84 bp a trade vs his -2.7 bp (they agreed 67% of the time).
+- Start-of-day 1h / 4h / daily trend read: nothing beyond SPY's drift (2019-2020).
+- Blind 440 sitting 1 (88 charts): 34 of 75 winners with his exits, mean -0.03%; after knowing the target, about break-even.

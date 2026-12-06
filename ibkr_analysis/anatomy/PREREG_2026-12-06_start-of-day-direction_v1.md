@@ -38,3 +38,10 @@ the last 60 completed bars of each timeframe (daily: about 3 months; 4h: about 3
 - Warm-up: the first 70 loaded sessions are skipped, so 2019 starts in April; the 2019 figure is labelled partial.
 - The single-timeframe and two-of-three splits use the same stretch gate.
 - Shown in addition (owner: judge by his exits): the call / put entered at 09:46 graded with his exits v1 (`fr_hisexit_v1.py`, frozen).
+
+## Result (6 Dec 2026 afternoon; `fr_sod_v1.py`, `fr_out/sod_2019_2020.json`; Qwen fixes applied): FAIL (count first)
+456 sessions screened (6 Mar 2019 - 31 Dec 2020; 2019 partial). All three timeframes agreed and not stretched on only 35 days (26 calls, 9
+puts): fewer than the 60 needed. Same day to 15:55: -3.7 bp (bound -40.6); vs always-call on those days -16.5 bp. 1DTE: +36 bp (bound -20,
+35 days). His exits from 09:46: -6.0 bp. Shown: two of three agreeing (201 days) -0.0 bp; daily trend alone +1.9 bp (260); 4h alone +1.1
+(255); 1h alone -3.8 (220); always-call on all days +5.6 bp. Reading: the start-of-day trend read adds nothing beyond SPY's upward drift on
+these years; the 1DTE figure rests on 35 days and a wide bound.

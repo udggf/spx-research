@@ -31,11 +31,14 @@ assert np.allclose(Y[ix, T["action"].to_numpy()], T["result_c"], atol=1e-3)
 T["hold"] = EXM[ix, T["action"].to_numpy()] - entm[ix]; assert (T["hold"] > 0).all()
 
 # ---- SPY 1-minute bars, usable days from 2022 only (no reference reaches back across the reserved 2021)
-spy = L.load_rth("SPY", cols=("close", "volume"), first="2022-01"); spy["di"] = L.date_int(spy["date"]); spy = spy[HO.keep(spy["di"].to_numpy())]
+spy = L.load_rth("SPY", cols=("close", "volume"), first="2022-01"); spy["di"] = L.date_int(spy["date"])
+spy = spy[HO.keep(spy["di"].to_numpy()) & (spy["di"] >= 20220110) & (spy["di"] <= 20251119)]                           # audit (Kimi 2): the usable calendar only
 HO.refuse(spy["di"].to_numpy(), "v33s0 bars"); DAYS = np.array(sorted(spy["di"].unique())); DI = {int(d): i for i, d in enumerate(DAYS)}
-C = spy.pivot(index="di", columns="m", values="close").reindex(index=DAYS, columns=range(571, 961)).to_numpy(float)
+assert DAYS[0] >= 20220110 and DAYS[-1] <= 20251119
+C0 = spy.pivot(index="di", columns="m", values="close").reindex(index=DAYS, columns=range(571, 961)).to_numpy(float)
+C = pd.DataFrame(C0).ffill(axis=1).to_numpy(); N_FILLED = int((~np.isfinite(C0) & np.isfinite(C)).sum())          # audit (Qwen 3): a missing minute carries the last close
 V = spy.pivot(index="di", columns="m", values="volume").reindex(index=DAYS, columns=range(571, 961)).to_numpy(float)
-P("[v33s0] usable SPY days %d (%d - %d)" % (len(DAYS), DAYS[0], DAYS[-1]))
+P("[v33s0] usable SPY days %d (%d - %d); minute closes carried forward %d; days without the 09:31 bar %d" % (len(DAYS), DAYS[0], DAYS[-1], N_FILLED, int((~np.isfinite(C[:, 0])).sum())))
 
 
 def prior_median(A, n=20, need=15):
@@ -48,9 +51,9 @@ def prior_median(A, n=20, need=15):
     return out
 
 
-lr2 = np.nan_to_num(np.diff(np.log(C), axis=1) ** 2)                                     # return of bar j (j >= 1) = log C[j] / C[j - 1]
-RV = np.concatenate([np.zeros((len(C), 1)), np.sqrt(np.cumsum(lr2, axis=1))], axis=1)    # RV[:, j]: bars 1..j, known at the close of bar j
-RV[~np.isfinite(C)] = np.nan; RVREF = prior_median(RV)
+lr2 = np.diff(np.log(C), axis=1) ** 2                                                   # return of bar j (j >= 1) = log C[j] / C[j - 1]; base = the 09:31 close
+RV = np.concatenate([np.full((len(C), 1), np.nan), np.sqrt(np.cumsum(lr2, axis=1))], axis=1)   # RV[:, j]: returns of bars 1..j, known at the close of bar j; j = 0 undefined
+RV[~np.isfinite(C[:, 0])] = np.nan; RVREF = prior_median(RV)                             # audit (Qwen 3, 4): no 09:31 close = no value that day; NaN propagates
 VS = sum(V[:, 4 - k:390 - k] for k in range(5)); VS = np.concatenate([np.full((len(V), 4), np.nan), VS], axis=1)   # VS[:, j] = volume of bars j-4..j
 VSREF = prior_median(VS)
 
@@ -70,18 +73,20 @@ def boot_diff(a, b, col, n=4000, seed=7):
     """Day-clustered bootstrap of mean(a) - mean(b); a day is drawn once for both sets."""
     a = a[np.isfinite(a[col])]; b = b[np.isfinite(b[col])]; days = np.union1d(a["date"].unique(), b["date"].unique())
     f = lambda x: (x.groupby("date")[col].sum().reindex(days, fill_value=0).to_numpy(), x.groupby("date").size().reindex(days, fill_value=0).to_numpy())  # noqa: E731
-    (sa, ca), (sb, cb) = f(a), f(b); i = np.random.default_rng(seed).integers(0, len(days), (n, len(days)))
-    d = sa[i].sum(1) / np.maximum(ca[i].sum(1), 1) - sb[i].sum(1) / np.maximum(cb[i].sum(1), 1)
-    return {"diff": round(float(a[col].mean() - b[col].mean()), 2), "lo95": round(float(np.percentile(d, 2.5)), 2), "hi95": round(float(np.percentile(d, 97.5)), 2)}
+    (sa, ca), (sb, cb) = f(a), f(b); i = np.random.default_rng(seed).integers(0, len(days), (n, len(days))); na, nb = ca[i].sum(1), cb[i].sum(1)
+    d = np.where((na > 0) & (nb > 0), sa[i].sum(1) / np.maximum(na, 1) - sb[i].sum(1) / np.maximum(nb, 1), np.nan)          # audit (Qwen 8): empty draws undefined
+    return {"diff": round(float(a[col].mean() - b[col].mean()), 2), "lo95": round(float(np.nanpercentile(d, 2.5)), 2), "hi95": round(float(np.nanpercentile(d, 97.5)), 2),
+            "valid_draws": int(np.isfinite(d).sum())}
 
 
-out = {"usable_days": int(len(DAYS)), "median_round_trip_cost_usd_a_share": MED_COST}
+out = {"usable_days": int(len(DAYS)), "minute_closes_carried_forward": N_FILLED, "median_round_trip_cost_usd_a_share": MED_COST}
 
 # ---- M1 cost bridge
 Rp = T[T["priced"]].copy(); Rp["move_c"] = Rp["spy_result_c"] * Rp["spy_in"] / 680.0; Rp["dopt_c"] = (Rp["opt_out"] - Rp["opt_in"]) * 100.0
 
 
 def bridge(x):
+    if len(x) < 30: return {"trades": int(len(x)), "small_n": True}                                                        # audit (Qwen 7, Kimi 5): every slice is reported
     X = np.column_stack([np.ones(len(x)), x["move_c"], x["hold"]]); a, b, c = np.linalg.lstsq(X, x["dopt_c"].to_numpy(), rcond=None)[0]
     mv, hd, prem = float(x["move_c"].mean()), float(x["hold"].mean()), float(x["opt_in"].mean() * 100)
     meas = float(x["dopt_c"].mean() - 1.40)
@@ -94,17 +99,20 @@ def bridge(x):
 
 out["M1"] = {"all": bridge(Rp)}
 for nm, m in (("same_day", Rp["dte"] == 0), ("next_day", Rp["dte"] == 1), ("hold_lt15", Rp["hold"] < 15), ("hold_15_45", (Rp["hold"] >= 15) & (Rp["hold"] <= 45)), ("hold_gt45", Rp["hold"] > 45)):
-    if m.sum() >= 30: out["M1"][nm] = bridge(Rp[m])
+    out["M1"][nm] = bridge(Rp[m])
 P("[M1] %s" % json.dumps(out["M1"]["all"]))
 
 # ---- M2 volatility switch known at the decision
 j = (T["tm"] - 571).to_numpy(); ii = np.array([DI.get(int(d), -1) for d in T["date"]]); assert (ii >= 0).all()
-T["rv"] = RV[ii, j]; T["rvref"] = RVREF[ii, j]; T["sw"] = np.where(np.isfinite(T["rvref"]), (T["rv"] >= T["rvref"]).astype(float), np.nan)
+T["rv"] = RV[ii, j]; T["rvref"] = RVREF[ii, j]; valid = np.isfinite(T["rv"]) & np.isfinite(T["rvref"]) & (j >= 1)                 # audit (Qwen 2, Kimi 4)
+T["sw"] = np.where(valid, (T["rv"] >= T["rvref"]).astype(float), np.nan)
 on, off = T[T["sw"] == 1], T[T["sw"] == 0]
 out["M2"] = {"no_switch_value": int(T["sw"].isna().sum()), "on": {}, "off": {}}
 for nm, x in (("on", on), ("off", off)):
     out["M2"][nm] = {"spy_c": line(x, "result_c"), "A_usd": line(x[x["priced"]], "A_usd"), "C_usd_est": line(x[x["priced"]], "C_usd"),
-                     "by_year_spy_c": {str(y): line(x[x["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)}}
+                     "by_year_spy_c": {str(y): line(x[x["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)},
+                     "by_year_A_usd": {str(y): line(x[x["priced"] & (x["date"] // 10000 == y)], "A_usd") for y in (2022, 2023, 2024, 2025)},     # audit (Kimi 5)
+                     "by_year_C_usd_est": {str(y): line(x[x["priced"] & (x["date"] // 10000 == y)], "C_usd") for y in (2022, 2023, 2024, 2025)}}
 out["M2"]["on_minus_off"] = {"spy_c": boot_diff(on, off, "result_c"), "C_usd_est": boot_diff(on[on["priced"]], off[off["priced"]], "C_usd")}
 ub = pd.cut(T["u"], [-np.inf, 0.8, 1.3, np.inf], labels=["calm", "normal", "volatile"], right=False)
 out["M2"]["overlap_with_14day_split"] = {str(k): {"switch_on": int(((ub == k) & (T["sw"] == 1)).sum()), "switch_off": int(((ub == k) & (T["sw"] == 0)).sum())} for k in ("calm", "normal", "volatile")}
@@ -130,21 +138,24 @@ for name, a0, a1 in FOLDS:
     wi = wk.reindex(pd.MultiIndex.from_arrays([dt[rows], tm[rows]])).to_numpy(); assert np.isfinite(wi.astype(float)).all(), "a v2 decision row has no saved score"
     wi = wi.astype(np.int64); pc, pp = W["n6_call"].to_numpy(float)[wi], W["n6_put"].to_numpy(float)[wi]
     par.append(simulate(rows, np.maximum(pc, pp), np.where(pc >= pp, CALL, PUT)))
-    jj = tm[rows] - 571; di = np.array([DI.get(int(d), -1) for d in dt[rows]]); ok = di >= 0
-    c0 = np.where(ok, C[np.maximum(di, 0), jj], np.nan); c5 = np.where(ok, C[np.maximum(di, 0), jj - 5], np.nan); push = (c0 / c5 - 1.0) * 68000.0
-    vs = np.where(ok, VS[np.maximum(di, 0), jj], np.nan); vr = np.where(ok, VSREF[np.maximum(di, 0), jj], np.nan); vok = np.isfinite(vs) & np.isfinite(vr) & (vs >= vr)
-    su = np.where(vok & np.isfinite(push), np.abs(np.nan_to_num(push)) / dvol[rows], 0.0); act = np.where(push > 0, CALL, PUT)
+    jj = tm[rows] - 571; di = np.array([DI.get(int(d), -1) for d in dt[rows]]); ok = (di >= 0) & (jj >= 5)                 # audit (Qwen 1, Kimi 1): never a negative column
+    d0, j0, j5 = np.maximum(di, 0), np.maximum(jj, 0), np.maximum(jj - 5, 0)
+    c0 = np.where(ok, C[d0, j0], np.nan); c5 = np.where(ok, C[d0, j5], np.nan); push = (c0 - c5) / c0 * 68000.0          # $680-cent units on the decision price
+    vs = np.where(ok, VS[d0, j0], np.nan); vr = np.where(ok, VSREF[d0, j0], np.nan); vok = np.isfinite(vs) & np.isfinite(vr) & (vs >= vr)
+    elig = ok & vok & np.isfinite(push) & (push != 0)                                                                        # audit (Qwen 5): no direction on a zero push
+    su = np.where(elig, np.abs(np.nan_to_num(push)) / dvol[rows], 0.0); act = np.where(elig & (push > 0), CALL, np.where(elig, PUT, -1))
     b = simulate(rows, su, act); b["fold"] = name; base.append(b)
     P("[M3] fold %s: rows %d, no bar day %d, volume above normal %.1f%%, baseline trades %d" % (name, len(rows), int((~ok).sum()), 100 * vok.mean(), len(b)))
-PAR = pd.concat(par, ignore_index=True); B = pd.concat(base, ignore_index=True)
-k1 = set(zip(PAR["date"], PAR["tm"], PAR["action"])); k0 = set(zip(T["date"], T["tm"], T["action"])); match = len(k1 & k0) / len(k0)
-out["M3"] = {"parity": {"reproduced_pct": round(100 * match, 2), "replica_trades": int(len(PAR)), "v2_trades": 907, "extra_in_replica": int(len(k1 - k0))}}
-P("[M3] parity: %.2f%% of v2's 907 reproduced (replica %d trades, %d not in v2)" % (100 * match, len(PAR), len(k1 - k0)))
-if match >= 0.99:
+PAR = pd.concat(par, ignore_index=True); B = pd.concat(base, ignore_index=True); assert (B["action"] != -1).all()
+dup = int(PAR.duplicated(["date", "tm"]).sum())                                                                                # audit (Kimi 3): one-to-one comparison
+k1 = set(zip(PAR["date"], PAR["tm"], PAR["action"])); k0 = set(zip(T["date"], T["tm"], T["action"])); match = len(k1 & k0) / len(k0); extra = len(k1 - k0) / len(k0)
+out["M3"] = {"parity": {"reproduced_pct": round(100 * match, 2), "extra_pct": round(100 * extra, 2), "duplicates": dup, "replica_trades": int(len(PAR)), "v2_trades": 907}}
+P("[M3] parity: %.2f%% of v2's 907 reproduced, %.2f%% extra, %d duplicates (replica %d trades)" % (100 * match, 100 * extra, dup, len(PAR)))
+if match >= 0.99 and extra <= 0.01 and dup == 0:
     out["M3"]["baseline"] = {"spy_c": line(B, "result_c"), "by_year": {str(y): line(B[B["date"] // 10000 == y], "result_c") for y in (2022, 2023, 2024, 2025)},
                              "calls_pct": round(100 * float((B["action"] == CALL).mean()), 1), "shared_trades_with_v2": int(len(set(zip(B["date"], B["tm"])) & set(zip(T["date"], T["tm"]))))}
     out["M3"]["v2"] = {"spy_c": line(T, "result_c")}; out["M3"]["v2_minus_baseline"] = boot_diff(T, B, "result_c")
     P("[M3] baseline %s | v2 %s | v2-baseline %s" % (out["M3"]["baseline"]["spy_c"], out["M3"]["v2"]["spy_c"], out["M3"]["v2_minus_baseline"]))
 else:
-    out["M3"]["baseline"] = "not reported: parity under 99%"
+    out["M3"]["baseline"] = "not reported: parity failed (needs 99% reproduced, at most 1% extra, no duplicates)"
 json.dump(out, open(os.path.join(OUT, "v33s0_result.json"), "w"), indent=1, default=float); P("V33S0_END")

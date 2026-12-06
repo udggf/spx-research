@@ -3290,3 +3290,14 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Reversal exit on T's 852 priced trades 2022 - Oct 2025** (`PREREG_2026-12-05_t-trades-reversal-exit_v1.md`, audited by Qwen and Kimi, Amendment 1): NOT SHOWN. Fair fills A +0.18% vs B +0.29% (bound -2.9 points); pessimistic -12.2% vs -11.2%. The exit is not the problem; the entries have no early direction edge.
 - **Wick veto on T's trades** (`PREREG_2026-12-05_t-trades-wick-veto_v1.md`, audited, Amendment 1): 1-minute failed extreme NOT SHOWN (vetoes 41%, no difference). 5-minute failed extreme (shown only): 35 vetoed trades lost -6.0% vs kept +0.45% (fair), worse in 3 of 4 years: a lead under the 40-trade floor.
 - **Third test of a floor / ceiling the day built** (`PREREG_2026-12-05_third-test-floor-ceiling_v1.md`, Amendments 1-4 after Qwen / Kimi audits; look-ahead 0 of 52,845; rehearsal recovered 6.5 of 7 bp): FAIL, +0.05 bp a trade on 11,402 trades (about 7.8 a day), first-touch control -0.03. The level alone carries nothing; the owner's full read adds trend, candle story and clarity: next.
+
+### v3.3 step 0 on v2 = N6 (6 Dec 2026 evening AEST; Claude): v2 = a plain 5-minute push on volume; option loss is time decay
+- Owner: "no live", then "leave it to you" and, on his own read, "I've given up on my approach, I tried what I could". Carbon (`research/CARBON_2026-12-06_v3.3-transfer.md`) and Fable
+  (`fable_out/FABLE_2026-12-06_v3.3-transfer-review.md`): no v3 rule transfers to v2 (v2 is continuation at the band edge; the no-chase veto would delete it); work on cost and when to trade.
+- Correction: v2 is N6, not book T; the v3.2 report showed T's numbers under v2 (fixed in the artifact; first v3.3 prereg superseded).
+- `PREREG_2026-12-06_v3.3-step0-measurements_v1.md` (+ Amendments 1-2 after Qwen / Kimi audits), `v33s0_train2_v1.py`:
+  - M1 cost bridge: +18 c ($680 units) = 12.5 real cents; option +$3.14 a contract at trade prices (2.3% of $1.38), about +$2.14 at bid / ask. Same-day +$1.71; next-day (92, all 2022) +$15.65.
+    Decay: about -10.6 option cents a trade same-day vs -2.2 next-day; held over 45 min -$8.40 a contract.
+  - M2 a volatility switch known at the decision: on +22.2 +- 9.5 c (508), off +12.6 +- 6.4 (399); difference not shown. The 14-day calm / volatile split is not reproduced; reverse fold not run.
+  - M3 plain baseline (5-minute push on above-normal volume, v2's selection and exits): +12.3 +- 6.5 c on 1,082 trades vs v2 +18.0 +- 6.0; v2 - baseline +5.7 (95% -9.8 to +21.0): v2's surfaces add nothing measurable.
+- Next: `PREREG_2026-12-06_v3.3-next-day-contract_v1.md` (same entries and exit minutes on the next-day contract vs same-day, paired, both trade sets).

@@ -20,3 +20,5 @@ Six subsets (3 selectors x 2 sides).
   found on its own 2022-2025 trades.
 ## Checks
 Independent code review before the run; unrounded figures decide.
+- Note added before the script was written (no result seen): the push score's scale differs by data era (dec_vol sources: about 12,600 in 2016-2018, 11,300 in
+  2019-2020, 5,800 in 2022), so S2's rolling median of the previous 60 signals restarts in each era (2016-2018, 2019-2020, 2022-2023), with at least 30 earlier signals.

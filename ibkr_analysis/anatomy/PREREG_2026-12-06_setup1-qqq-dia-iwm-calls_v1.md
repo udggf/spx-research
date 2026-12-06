@@ -35,3 +35,25 @@ Written and committed before any quote is requested.
 - Exit gaps (as f1qd_v1.py): if no call of that expiry has any row at 10:30-10:33 on X, the trade is a data gap, dropped and counted; if other calls have rows
   but the bought strike has none, the exit is $0 as written above. An expiry that falls before X (a closed day) is dropped and counted.
 - Caps enforced in the script: US$0.10 a fund (spend.json) and US$0.30 summed over the three funds' spend files, checked before each paid request.
+
+## RESULT (6 Dec 2026): all three FAIL; none joins Model V1
+Bought: 590 requests, US$0.0290 (QQQ $0.0095, DIA $0.0087, IWM $0.0108; matches the friend2 ledger), owner's "Yes, buy US$0.029"; no request failed, no reserved day
+requested. Script `s1qdi_v1.py` (review by an independent agent before the paid step; its three fixes went in before any request). One more fix after the pull and
+before any number was printed: rows with no event timestamp crashed the score step; they now carry event minute -1 (only the stale-book check uses it).
+Per trade, after $1.40 a contract; PRIMARY = P2.
+- QQQ (31 signal days): P2 +12.2% (55% winners, median +9.9%, t 0.86), without the best 3 -6.0%; control +3.5% (59). FAIL (without the best 3 below 0).
+  P1 (expiry is X, 17): +11.4%, without the best 3 -25.2%; control -12.2% (29). New days (4): P2 +39.8%, without the best 3 -60.7%.
+- DIA (47): P2 -4.4% (38% winners, median -9.1%), without the best 3 -11.4%; control -6.3% (60). FAIL (mean below 0). P1 (12): +2.0%, without the best 3 -28.1%;
+  control -11.3% (11). New days (15): P2 -10.8% (33% winners).
+- IWM (38): P2 -8.7% (39% winners, median -8.4%), without the best 3 -17.8%; control -10.8% (59). FAIL (mean below 0). P1 (22): -14.6%; control -15.2% (28).
+  New days (7): P2 -26.4%.
+- Joins Model V1's forward record: none (needs a pass and positive new days; QQQ's new days are positive but QQQ fails).
+- Drops: QQQ 1 control day with no listed expiry (28 Dec 2023); IWM 1 day with no exit quote for any call of the expiry. Checks: forward more than $1 from the close
+  on 2 / 1 / 1 days; no strike at the edge of the grid; every exit had a row for the bought strike.
+- Against what was written first ("DIA and QQQ positive, IWM weaker; two of three pass"): wrong. Only QQQ is positive and it rests on its best 3 days.
+- Description only, not part of the reading: by period, QQQ +10% (2018-20, 16) and +14% (2022-25, 15); DIA -4% / -5%; IWM -18% / -1%. Median entry spread 1.6% (QQQ),
+  7.1% (DIA), 2.1% (IWM) of the ask. The 10:30 exit was picked on SPX 2022-25 after the fact (+48% there); on three other funds over 2018-2025 it does not carry over.
+- Why it failed, as far as the data shows: the bounce the stock-level split counted (DIA 67% on new days) does not reach the 10:30 bid often enough to pay an
+  at-the-money call's premium; winners are 38-55%, not SPX's 76%.
+- Next test: the same frozen trade on SPY options for SPY's own setup-1 days 2018 - Sep 2022 (before the SPX period, 2021 excluded). That is the direct
+  out-of-period check of Model V1's setup-1 leg, which this result puts in doubt.

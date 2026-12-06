@@ -3381,3 +3381,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   winners (195 days, claimed 64-88%); SPX call -15% a trade (87).
 - **Research method 2A (fade the FOMC statement move at the 14:30 press conference) RESULT: FAIL** (`PREREG_2026-12-06_fomc-presser-fade_v1.md`): 7 big-move days +16% a
   trade but -39% without the best 3; all 29 decisions -12% (as the same clock on other days).
+- **Setup 1 as QQQ / DIA / IWM calls, sold 10:30 next day RESULT: FAIL on all three** (`PREREG_2026-12-06_setup1-qqq-dia-iwm-calls_v1.md`, 2018 - Nov 2025, US$0.029):
+  P2 QQQ +12.2% (31) but -6.0% without the best 3; DIA -4.4% (47); IWM -8.7% (38); controls +3.5 / -6.3 / -10.8%. None joins Model V1. Next: the same trade on SPY
+  options 2018 - Sep 2022, the out-of-period check of Model V1's setup-1 leg.

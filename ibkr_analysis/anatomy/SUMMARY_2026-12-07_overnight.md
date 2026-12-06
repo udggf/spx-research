@@ -42,4 +42,5 @@
 ## Next (named, not started)
 - Your decision: add the exhaustion close to Model V1 (forward record runs either way).
 - QQQ / DIA / IWM setup-1 options (side session): all FAILED; nothing added.
-- Month-end rebalancing (SPY beat TLT by >= 3 points in the month -> next day +26.5 bp, 59 cases, t 2.21): forward paper recorder `fwd_me_recorder_v1.py` now live
+- Month-end rebalancing (SPY beat TLT by >= 3 points in the month -> next day +26.5 bp, 59 cases, t 2.21): forward paper recorder `fwd_me_recorder_v1.py` now live (seen
+  in these years, so forward only).

@@ -8,7 +8,7 @@ import holdout_2021 as HO
 import rss_train2_v1 as R
 H = os.path.expanduser("~"); VF = os.path.join(H, "mm", "in", "vix_family_yahoo")
 BN = ["B1", "B2", "B3", "B4", "B5", "B6"]; NB = len(R.NAMES)
-R.NAMES = R.NAMES + BN; R.D_LO = 20110101                                                          # labels for confirm detail; discovery from 2011
+BASE = list(R.NAMES); R.D_LO = 20110101                                                               # discovery from 2011 (VIX9D); NAMES extended after the build
 def series(nm):
     x = pd.read_csv(os.path.join(VF, f"{nm}_daily.csv")); x["d"] = pd.to_datetime(x["date"]).dt.strftime("%Y%m%d").astype(np.int64)
     x = x[HO.keep(x["d"].to_numpy())].drop_duplicates("d"); return dict(zip(x["d"], x["close"].astype(float)))
@@ -36,9 +36,10 @@ def combos():
 
 
 if __name__ == "__main__":
-    data, VIX = R.load(); cs = combos()
+    data, VIX = R.load()
     disc = add_b(R.build(data["SPY"][(data["SPY"]["d"] >= R.D_LO) & (data["SPY"]["d"] <= R.D_HI)].reset_index(drop=True), VIX))
     conf = {f: add_b(R.build(data[f][data[f]["d"] >= 20130701].reset_index(drop=True), VIX)) for f in R.FUNDS}
+    R.NAMES = BASE + BN; cs = combos()                                                                         # build used the 32 base names; labels and combos use all 38
     print("[rssb] combos", len(cs), "| discovery", [(int(p[0][0]), int(p[0][-1]), len(p[0])) for p in disc], "| conf", {f: [(int(p[0][0]), int(p[0][-1]), len(p[0])) for p in v] for f, v in conf.items()},
           "| B shares (disc %)", {BN[i]: round(float(np.concatenate([p[1][:, NB + i] for p in disc]).mean() * 100), 1) for i in range(len(BN))}, flush=True)
     assert len(disc) == 1 and len({len(v) for v in conf.values()}) == 1

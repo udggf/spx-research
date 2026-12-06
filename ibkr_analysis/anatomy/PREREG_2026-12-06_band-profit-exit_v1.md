@@ -24,3 +24,15 @@ engine's own candidates (`cands.parquet`) and book rules, on 2019-01-01 to 2020-
 - This is a screen on the years used to set the cut-off; a pass leads to a plan for forward days, never to 2022-2025.
 - Expected, written first: XB slightly above OWN (it banks some of the moves OWN gives back), not significant; XE about zero, as the 5m
   engulfing exit was on T and N6 (5 Dec).
+
+## Amendment 1 (6 Dec 2026, before any run; owner's refinement this morning and the Qwen audit)
+Owner: "i like to sell as i head for take profit but i may hold other times say if no sign of more than 2 opposing action candle at a row and
+making lower low" / "two opposite candle or 1 big bullish engulfing for puts". Added (1m bars, decided at a bar's close, sold at the next open):
+- Reversal sign at bar j: bars j-1 and j both closed against the position (green for a put, red for a call), or bar j is the big engulfing
+  against the position defined for XE.
+- XR (shown): OWN, or earlier at the first reversal sign after entry.
+- XBR (co-primary): OWN, or earlier at the first reversal sign after the trade has been in profit at a bar that reached the outer band in its
+  favour (the XB condition arms it; it then holds until a reversal sign). This is the closest coding of his description.
+- Pass rule for XB and XBR each: mean paired difference above 0, day-clustered bound above 0 at 1.25% (two primaries), above 0 in 2019 and 2020.
+Audit fixes (Qwen): early exits counted only when the exit minute is strictly before OWN's; the engulfing warm-up starts at j >= 20; the
+trade set is checked against the stored training rate at c_A (trades per session within 1% of `rate_at_cA` = 2.405).

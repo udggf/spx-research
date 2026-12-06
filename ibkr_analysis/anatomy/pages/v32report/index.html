@@ -31,8 +31,9 @@ p{margin:0}ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
     <h2>Bottom line</h2>
     <ul>
       <li>Every form of v3.2 lands within about half a cent of SPY a trade of zero, on years it was not built on.</li>
-      <li>v2 looked far better on the years it was designed on (+12.8 cents a trade), kept a little on later held-out months (+3.0 cents), was about zero on the sealed May–Oct 2026 read, and lost on real 1DTE option quotes (−1.8% a trade).</li>
-      <li>So v2 is still the benchmark, and neither model beats an option's cost yet. v2's live record is 3 sessions old: 2 trades, +46 cents in all.</li>
+      <li>v2 (the N6 chart model) made +18 cents a trade before cost on unseen 2022 – Nov 2025 (907 trades), +9 after cost (t 1.5, just under its pass bar). As real options it was about break-even. Its reserved year (Dec 2025 – Nov 2026) is still unread.</li>
+      <li>So v2 is still the benchmark, and neither model beats an option's cost yet.</li>
+      <li class="muted">Correction, 6 Dec: an earlier version of this page showed book T's numbers (a sibling tree) under v2. v2 is N6; T's figures are now under the live records.</li>
     </ul>
   </section>
 
@@ -52,13 +53,13 @@ p{margin:0}ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
     <section class="panel">
       <h2>v2: frozen tree</h2>
       <div class="kv">
-        <div><span>What it is</span><span>LightGBM trees on SPY bars, frozen 2 Dec</span></div>
-        <div><span>Design years 2022–Oct 2025</span><span class="pos">+12.8 ¢ / trade (t 2.6)</span></div>
-        <div><span>Held-out Nov 2025–Apr 2026</span><span>+3.0 ¢</span></div>
-        <div><span>Sealed May–Oct 2026</span><span>about 0</span></div>
-        <div><span>Real 1DTE quotes</span><span class="neg">−1.8% a trade</span></div>
-        <div><span>Live since 2 Dec</span><span>3 sessions, 2 trades, +46 ¢</span></div>
-        <div><span>Needs for a verdict</span><span>about 730 trades</span></div>
+        <div><span>What it is</span><span>N6 chart model (candle × momentum learned), frozen 3 Dec</span></div>
+        <div><span>How it trades</span><span>goes with a strong push at the band edge</span></div>
+        <div><span>Unseen 2022–Nov 2025, before cost</span><span class="pos">+18.0 ¢ / trade (907)</span></div>
+        <div><span>After 9 ¢ cost</span><span>+9.0 ± 6.0 ¢ (t 1.5)</span></div>
+        <div><span>As real options</span><span>about break-even (+0.7% to −0.3%)</span></div>
+        <div><span>Reserved year Dec 2025–Nov 2026</span><span>not read</span></div>
+        <div><span>Forward since 3 Dec</span><span>first 20 sessions untraded</span></div>
       </div>
     </section>
   </div>
@@ -79,7 +80,8 @@ p{margin:0}ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
   <section class="panel">
     <h2>Live forward records on the server</h2>
     <ul>
-      <li><b>v2 frozen tree:</b> counted from 2 Dec; 3 sessions, 2 trades (4 Dec: one +50 ¢, one −4 ¢), +46 ¢ in all. The plain-reversal control: 0 trades. Next read at 60 counted days.</li>
+      <li><b>v2 (N6):</b> recording from 3 Dec; its first 20 sessions are untraded by its own rule.</li>
+      <li><b>Book T (sibling tree, LightGBM):</b> +12.8 ¢ a trade 2022–Oct 2025, +3.0 ¢ Nov 2025–Apr 2026, about 0 May–Oct 2026, −1.8% a trade on real 1DTE quotes. Live from 2 Dec: 2 trades (4 Dec: +50 ¢ and −4 ¢).</li>
       <li><b>Overnight 1DTE call after a dip signal (cycle 29):</b> no new signal since 2 Dec, so 0 forward trades. Its back-test: +42.8% a trade on 62 trades (t 2.0), skewed: the median trade lost 29% and five trades made most of the gain.</li>
     </ul>
   </section>
@@ -88,7 +90,7 @@ p{margin:0}ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:
     <h2>What this means and what is next</h2>
     <ul>
       <li>Direction over the next 1–15 minutes looks priced in: your read built fairly, learned models with second data, and your own calls all sit at about zero. A same-day option needs several times more than any of them showed.</li>
-      <li>v2 stays the benchmark, recording live; it is judged only on new days.</li>
+      <li>v2 (N6) stays the benchmark. Its fair test is one read of the reserved year, Dec 2025 – Nov 2026.</li>
       <li>The overnight 1DTE lead keeps recording; it has the bigger moves an option needs. When it fires, its trades are graded on real quotes, and your exit style can be tested on top of it.</li>
       <li>Your exits are the one part with real skill (more winners than losers); they need an entry with direction to pay.</li>
     </ul>

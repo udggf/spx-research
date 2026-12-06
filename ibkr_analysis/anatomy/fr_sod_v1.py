@@ -32,7 +32,7 @@ def trend_of(B):
     B = B[-60:]; sw, dirn, eh, el = [], 0, None, None
     for k, (h, l, c) in enumerate(B):
         if dirn == 0:
-            eh = max(eh, h); el = min(el, l)
+            eh = h if eh is None else max(eh, h); el = l if el is None else min(el, l)                    # audit 2: initialise extremes
             if eh - l >= u: sw.append(("H", eh)); dirn, el = -1, l
             elif h - el >= u: sw.append(("L", el)); dirn, eh = 1, h
         elif dirn == 1:
@@ -83,7 +83,8 @@ MID[_ok] = _s.rolling(20, min_periods=20).mean().to_numpy(); SD[_ok] = _s.rollin
 WORLD = World(O0, H0, L0, C0, V0); _days = {}
 def _hisx(d, side):
     if d not in _days: _days[d] = Day(WORLD, d)
-    return his_exit(_days[d], 586, side)[0]                                                          # decision minute 09:46 bar END = 586 -> entry at the 09:46 open
+    x = his_exit(_days[d], 586, side)[0]; return None if x is None else x * 100.0                     # audit 2: bp like the other outcomes
+                                                             # decision minute 09:46 bar END = 586 -> entry at the 09:46 open
 X["hisx"] = [_hisx(int(r.di), int(r.side)) for r in X.itertuples()]
 
 
@@ -106,7 +107,7 @@ def stat(x, col):
 
 P = pick(X, 3)
 d_ = (P["same"] - P["long_same"]).dropna().to_numpy(); bi = np.random.default_rng(32).integers(0, max(1, len(d_)), (5000, max(1, len(d_))))
-out = {"first_screened_day": int(R["di"].min()), "days_screened": int(R["di"].nunique()), "trade_days": int(P["di"].nunique()), "count_first_ok": bool(P["di"].nunique() >= 60),
+out = {"first_screened_day": int(R["di"].min()), "y2019_is_partial": True, "days_screened": int(R["di"].nunique()), "trade_days": int(P["di"].nunique()), "count_first_ok": bool(P["di"].nunique() >= 60),
        "primary_same_day": stat(P, "same"), "vs_always_call": {"mean": float(d_.mean()) if len(d_) else None, "lb": float(np.percentile(d_[bi].mean(1), 2.5)) if len(d_) > 1 else None},
        "shown": {"next_day_1dte": stat(P, "nextday"), "calls": stat(P[P.side == 1], "same"), "puts": stat(P[P.side == -1], "same"),
                  "two_of_three": stat(pick(X, 2), "same"), "daily_only": stat(gate(X[(X.td == X.side)]), "same"), "four_h_only": stat(gate(X[(X.t4 == X.side)]), "same"),

@@ -29,3 +29,13 @@ Independent code review before the run; the entry bar must be found again with t
 4. The fill bar must start after the decision bar and within 14 minutes of the decision; no duplicate bars per contract and minute.
 5. Fills on a single print (high = low, or volume <= 1) are counted, and each cell also reports its return with those sold at the following bar's low (not used in
    the read). Tickets must pass `holdout_2021.keep`.
+
+## RESULT (6 Dec 2026, after Amendment 1 and a fix of the cell filter; train2 `lotto/trail_result_v1.json`): PASS by the written (deliberately loose) rule; break-even in substance
+- Entry bars all found again; 3,547 tickets.
+- Build 2022-2023: every trailing cell negative and worse than the fixed 2x target (ALL days: trailing -56% to -71% per dollar; fixed 2x -49% to -58%). Best:
+  A3_g50_T600_DIPNEXT (arm at 3x, trail 50%, 10:00 tickets the day after a dip-buy signal) -31.0% (21 days, trailing sales on 7).
+- Check 2024 - 19 Nov 2025 (read once): +0.5% per dollar, total +$1.65 on 54 tickets over 27 days, trailing sales on 11 days -> PASS by the rule (above 0, 2+ days).
+  Without the best day -$145; bootstrap positive 46%; 2024 -60.9%, 2025 +50.8%; with the 2 single-print fills sold at the next low -0.1%.
+- Hindsight best-price bound (not achievable): +134% / +163% build, +163% / +174% check on all days; Fed afternoons +219% / +794%.
+- Reading: trailing exits do not turn cheap tickets into money; the spikes reverse faster than a close-based trail can sell. The pass is noise around zero and is not a
+  trading candidate; at most a forward paper record, the owner's decision.

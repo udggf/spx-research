@@ -3331,3 +3331,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Quiet-morning straddle / single side for 5x RESULT: FAIL** (`PREREG_2026-12-06_quiet-morning-straddle_v1.md`, owner's mispricing question): realised move after T is
   0.55-0.81 of the straddle price in every state (quiet mornings the dearest); quiet straddles -19% / -27%; Fed -24% / -31%; only fast mornings near fair; chosen 11:00 put on
   fast mornings +7.1% build, +41% check (2022 +80%, 2023 -25%; bound -11%).
+- **Lottery trailing exits RESULT: PASS by the loose rule, break-even in substance** (`PREREG_2026-12-06_lotto-trailing-exit_v1.md`): every trailing cell worse than fixed 2x on
+  2022-23 (best -31%); chosen 10:00 day-after-dip tickets +0.5% on 2024-25 (+$1.65 on 54 tickets; -$145 without the best day; -0.1% with single-print fills corrected). Not a candidate.

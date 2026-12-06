@@ -30,7 +30,10 @@ def one(d):
 
 
 if __name__ == "__main__":
-    days, O, Hh, L, C = S.load_min("SPY"); n = len(days); dc = C[:, -1]; sma = pd.Series(dc).rolling(200).mean().to_numpy(); rows = []
+    days, O, Hh, L, C = S.load_min("SPY"); n = len(days); dc = C[:, -1]; rows = []
+    seg = np.r_[0, np.cumsum(np.diff(pd.to_datetime(pd.Series(days).astype(str)).to_numpy()).astype("timedelta64[D]").astype(int) > 10)]   # review: the SMA restarts after the reserved gap
+    sma = pd.Series(dc).groupby(seg).transform(lambda s: s.rolling(200).mean()).to_numpy()
+    yrs_div = pd.Series([k // 10000 for k in DIV]).value_counts(); assert all(yrs_div.get(y, 0) >= 4 for y in range(2016, 2026)), yrs_div   # review: dividend file coverage
     for i in range(1, n):
         if S.NEXT_SES.get(int(days[i - 1])) != int(days[i]) or not np.isfinite(sma[i - 1]): continue
         pc = dc[i - 1] - DIV.get(int(days[i]), 0.0); gap = O[i, 0] / pc - 1; op = O[i, 0]
@@ -44,7 +47,7 @@ if __name__ == "__main__":
     sigs = {f"{d // 10000}-{d // 100 % 100:02d}-{d % 100:02d}" for d in sg.d}; B = []
     for d, r in R.items():
         if "ask" not in r: continue
-        b = r["bid"]; B.append(dict(d=d, sig=d in sigs, ret=np.nan if b is None else (b - r["ask"] - D.COMM) / r["ask"] * 100))
+        b = r["bid"]; B.append(dict(d=d, sig=d in sigs, missing_exit=b is None, ret=((0.0 if b is None else b) - r["ask"] - D.COMM) / r["ask"] * 100))   # review: missing exit = $0
     B = pd.DataFrame(B); out["B_spx_call_0932_1031"] = dict(signal=D.st(B[B.sig].ret), control=D.st(B[~B.sig].ret), signal_days_in_window=int(sum(1 for s in sigs if "2022-05-02" <= s <= "2025-11-19")))
     a = out["A_r1030"]["signal"]; yrs = [v for v in out["A_by_year"].values() if v[0] >= 5]; b = out["B_spx_call_0932_1031"]["signal"]
     out["PASS"] = bool(a.get("mean", -1) >= 8 and a.get("t", 0) >= 2 and a.get("win", 0) >= 0.58 and (sum(1 for v in yrs if v[1] > 0) >= 0.6 * len(yrs) if yrs else False)

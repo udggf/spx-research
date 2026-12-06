@@ -3384,3 +3384,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Setup 1 as QQQ / DIA / IWM calls, sold 10:30 next day RESULT: FAIL on all three** (`PREREG_2026-12-06_setup1-qqq-dia-iwm-calls_v1.md`, 2018 - Nov 2025, US$0.029):
   P2 QQQ +12.2% (31) but -6.0% without the best 3; DIA -4.4% (47); IWM -8.7% (38); controls +3.5 / -6.3 / -10.8%. None joins Model V1. Next: the same trade on SPY
   options 2018 - Sep 2022, the out-of-period check of Model V1's setup-1 leg.
+- **Exhaustion Close Reversal (owner's playbook, setup 1) RESULT: PASS** (`PREREG_2026-12-07_exhaustion-close-reversal_v1.md`): SPY 79 trades 2016-25, 77% winners, +52.8 bp
+  (t 3.55), 7 of 8 years positive; SPX next-day call 2022-25 +23% (09:36) to +58% (15:55) on 37; 49 trades on days Model V1 does not trade (+50 bp, 80%). Frozen;
+  forward recorder `fwd_ecr_recorder_v1.py` live. Candidate third part of Model V1 (owner decides).

@@ -10,3 +10,5 @@
 - `~/fwdQ/fwd_ecr_recorder_v1.py` (copy of the setup-1 recorder; signal from Yahoo 1-minute regular-session bars of the day, Yahoo daily closes for the 200-day
   average and previous closes, ^VIX daily; macro veto from `~/mm/gex/cal/macro_2021_2026.json`). Counts from 7 Dec 2026. Review with Model V1 after 10 signals.
 - Known limit: Yahoo 1-minute history covers only the last few days, so a parity check against the 2016-2025 backtest is not possible; the rule code is copied.
+- Live 7 Dec 2026 (AEST): cron 21:18 / 22:18 UTC on weekdays (after the US close, while the day's 1-minute bars are in Yahoo's window) and 12:18 / 14:18 UTC daily
+  (to price the next morning's exits). Dry run clean; no signal in the last 7 sessions.

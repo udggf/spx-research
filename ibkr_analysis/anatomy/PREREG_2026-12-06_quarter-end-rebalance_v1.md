@@ -18,3 +18,14 @@ previous quarter)
 ## Amendment 1 (review, before any number)
 - The window 2010-01-01 - 2025-11-19 is applied to the data; close -> next close returns across the reserved gap (or past the last row) are removed from every line,
   the control included. The options information line is not computed tonight (too few events in 2022-25).
+
+## RESULT (6 Dec 2026, after Amendment 1; `qer_result_v1.json` on train2): PASS by the rule, with two caveats
+- 55 usable quarters 2010 - Q3 2025. (a) Quarter ends with SPY's quarter-to-date lead over TLT >= 5%: 27; SPY close T -> close T+1 +40.2 bp (70% up, median +42, t 2.65)
+  against +5.1 bp on all other days. PASS (>= 10 bp, >= 60% up, above control, >= 8 events).
+- Mirror (lead <= -5%): -35.9 bp (10; median +24.8). (b) Pre-positioning (T-4 with lead <= -5%, close T-4 -> close T): +149 bp (11, 73% up, t 1.53); its mirror -2.7.
+  Month-ends: lead >= 3% -> next day +26.5 bp (59, 68% up, t 2.21); lead <= -3% -> -26.0 (33).
+- Caveat 1 (decay): 2010-2020 carries it; the nine 2022-2025 cases: +264, -42, +12, -4, -17, +21, -25, -3, +34 bp (median -3; the mean rests on 30 Sep 2022).
+- Caveat 2 (options, information): SPX call expiring the next session, 16:01 ask -> 15:55 bid next day, on the 2022-25 cases: +204, -100, (no row), -99, -99, -25, -100,
+  -92, +105% (mean about -26%); sold at 09:36: +16, +48, -20, -41, +10, +18, +7, -66, -53%.
+- Owner rule tonight: "if they hold, freeze them": frozen as a SPY-level LEAD on forward paper (`PREREG_2026-12-06_quarter-end-forward-paper_v1.md`), NOT part of
+  Trading Model V1 (its recent years and its option form are weak).

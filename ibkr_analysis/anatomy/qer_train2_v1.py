@@ -33,7 +33,7 @@ def st(a):
                 t=round(float(a.mean() / (a.std(ddof=1) / np.sqrt(len(a)))), 2) if len(a) > 2 else None, values=[round(float(x), 1) for x in a])
 Q = table(q); M = table(m_); ctl = r1[~pd.Series(d, index=idx).isin(Q["T"])].dropna()
 out = dict(quarters=int(len(Q)), control_close_to_next=st(ctl.values) | {"values": None},
-           a_bounce_dR_ge5=st(Q[Q.dR >= 5].bounce) | {"days": [int(x) for x in Q[Q.dR >= 5].T]}, b_pre_dR4_le_minus5=st(Q[Q.dR4 <= -5].pre) | {"days": [int(x) for x in Q[Q.dR4 <= -5].T]},
+           a_bounce_dR_ge5=st(Q[Q.dR >= 5].bounce) | {"days": [int(x) for x in Q.loc[Q.dR >= 5, "T"]]}, b_pre_dR4_le_minus5=st(Q[Q.dR4 <= -5].pre) | {"days": [int(x) for x in Q.loc[Q.dR4 <= -5, "T"]]},
            c_bounce_dR_le_minus5=st(Q[Q.dR <= -5].bounce), c_pre_dR4_ge5=st(Q[Q.dR4 >= 5].pre),
            c_month_bounce_dR_ge3=st(M[M.dR >= 3].bounce), c_month_bounce_dR_le_minus3=st(M[M.dR <= -3].bounce))
 a = out["a_bounce_dR_ge5"]; out["JUDGEABLE"] = bool(a.get("n", 0) >= 8)

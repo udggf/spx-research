@@ -3335,3 +3335,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   2022-23 (best -31%); chosen 10:00 day-after-dip tickets +0.5% on 2024-25 (+$1.65 on 54 tickets; -$145 without the best day; -0.1% with single-print fills corrected). Not a candidate.
 - **v3.2 by time of day RESULT: FAIL** (`PREREG_2026-12-06_v32-by-time-of-day_v1.md`, owner "does my v3.2 improve in the first two hours"): build first 2h +0.03 bp vs rest +0.36
   (midday best); check first 2h +0.38 vs rest -0.17 (paired +0.55, bound -0.02). 09:40-10:00 skill positive in both periods (+0.8). All under 1 bp against a 4-5 bp option cost.
+- **Fast-morning continuation RESULT: FAIL narrowly, strongest same-day lead so far** (`PREREG_2026-12-06_fast-morning-continuation_v1.md`): fast mornings, 11:00, ATM option with
+  the morning's move, sold 30 min later: +2.1% build (normal mornings -4.9%), +11.1% check 2022-23 (95% -1.7 to +24.7; both years positive; unseen calls +19.3%). Next: 2024-Nov 2025
+  on trade bars (worst prices).

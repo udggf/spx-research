@@ -25,3 +25,12 @@ The 2022-2023 check is PARTLY SEEN: the quiet-morning study read the 11:00 put o
 those trades. So: results are reported by side and by year x side; a PASS also needs the unseen part (calls on up mornings, chosen cell, check) above 0; any pass is a
 lead for forward paper only. Added: the NORMAL-morning control on check for the chosen cell, a fake-strike look-ahead test, exits on late books, a $0-bound sign flag,
 and a hash of the reused qms code.
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `qms/fmc_result_v1.json`): FAIL by the rule, narrowly - the strongest same-day lead so far
+- 5,151 rows on 895 days, 1 dropped; look-ahead tests 0 (state, spot, direction; fake strikes).
+- Build 2016-2020, FAST mornings (return per dollar): 11:00 H30 +2.1% (96 days; 95% -7.8 to +12.1), H60 -5.9%, CLOSE -21.8%; 12:30 H30 -5.0%, H60 -8.7%, CLOSE -11.1%.
+  NORMAL mornings, same cells: -4.9%, -0.1%, -11.3%, -7.2%, -8.4%, -18.8%.
+- Chosen 11:00 H30. Check 2022-2023 (partly seen for the puts): +11.1% (34 days; 95% -1.7 to +24.7); 2022 +8.9%, 2023 +15.0%; calls (unseen part) +19.3% (15 days,
+  73% winners; 95% -0.6 to +38.3); puts +4.4%; year x side: 2022 puts +11.8, calls +5.0; 2023 puts -10.4, calls +41.0. NORMAL control on check -1.6%.
+- By the rule: FAIL (bound -1.7%). Positive in both periods and above normal mornings in both; 34 check days. Next (named now): the same rule unchanged on 2024 - 19 Nov
+  2025 with option TRADE bars (buy at the minute's high, sell at the minute's low), a period this rule has not seen.

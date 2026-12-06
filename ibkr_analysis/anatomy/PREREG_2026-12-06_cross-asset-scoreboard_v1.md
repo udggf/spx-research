@@ -19,3 +19,7 @@ Same machinery, bars and luck check as the VIX-curve scoreboard (`PREREG_2026-12
 ## Amendment 1 (in-session review, before any rate)
 - No must-fix. A fund row on a date missing from the session calendar no longer passes the previous-session test. The overlap of any survivor with Model V1 days is
   computed after the result by a separate script (as for the daily scoreboard).
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `rss/rssx_result_v1.json`): NOT FOUND
+- 3,543 combinations with at least one credit / bond / gold condition. Discovery (SPY Feb 2012 - Dec 2017, 1,368 days): 0 passes. Shifted runs: 0 in 19 of 20, 6 in one
+  (discovery passes; 0 survivors). Nothing reached 70%: HYG / TLT / GLD stress on the day adds no strong setup on this menu.

@@ -3368,3 +3368,4 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   lately (55-64% up days 2023-2025). The link changes sign across years (gap vs day correlation +0.13 / +0.14 in 2019-20, -0.03 to -0.13 in 2023-25): no stable rule.
 - **VIX-curve daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_vix-curve-scoreboard_v1.md`): front-end VIX spike + VVIX >= 110 bounced 71% vs 47% on 65 SPY days
   2011-17 (beat 20 shifted runs), then 52.6% vs 49.8% on eight funds 2018-25.
+- **Cross-asset (HYG / TLT / GLD stress) daily scoreboard RESULT: NOT FOUND** (`PREREG_2026-12-06_cross-asset-scoreboard_v1.md`): 0 of 3,543 combinations passed discovery.

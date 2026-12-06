@@ -44,3 +44,11 @@ Written and committed before any number of this test is computed.
   crossed or more than 15 minutes old the trade is dropped (it does not step back to an earlier book). A book with no bid sells at $0. Strike ties go to the lower
   strike. If bar T is missing, spot is the last earlier bar of the same day. "No entry book" also covers a crossed T+1 book or one with no ask.
 - Code: the reused head's hash is now asserted equal to the one fmc ran with (not only recorded); an information-only flag says whether the -100% bound flips the sign.
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `qms/emnc_result_v1.json`, head sha c4a62beb8d5ef423 = fmc's): FAIL
+- 12,411 trade rows on 1,042 days, 8 dropped (exit gaps); look-ahead 0.
+- Build 2016-2020: all 12 cells negative, -2.8% to -11.4% of premium a trade; winners 35-41%. Chosen 09:35 entry, 30-minute hold (-2.8%, 95% -6.5 to +1.0).
+- Check 2022-2023, chosen cell: -6.4% a trade (95% -10.5 to -2.3), 406 days, winners 38%; 2022 -6.3%, 2023 -6.6%; calls -5.5%, puts -7.3%.
+- Information only: every check cell -4.2% to -7.3%; by state at T, check FAST +1.8% (47 days, -13 to +18), NORMAL -8.2%, QUIET -4.1%.
+- Reading: buying the opening move without waiting loses about 5-7% of premium a trade at real prices. Closed for same-day ATM options on held data. As written first
+  (build -3% to -8%), except the check was worse than the -2% expected.

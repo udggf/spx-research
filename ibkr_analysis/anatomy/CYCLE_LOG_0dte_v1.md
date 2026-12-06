@@ -3342,3 +3342,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   2022-23 shows worst-trade fills cost ~11-12 points vs real quotes, so about break-even at real prices: the 2022-23 gain (+11%) did not repeat.
 - **Candle entries without the confirming candle (owner 6 Dec) RESULT: no difference** (`PREREG_2026-12-06_candle-no-confirmation-split_v1.md`, split of the scorecard v2
   candidates): morning right way 48.8% vs 50.9% confirmed (2019-20), 50.0% vs 50.1% (2022-25); 15-min moves under 0.5 bp against a ~4 bp option cost.
+- **Early morning, no confirmation (owner 6 Dec) RESULT: FAIL** (`PREREG_2026-12-06_early-morning-no-confirmation_v1.md`): same-day ATM option with the move since 09:31,
+  bought 09:35-10:00, held 15-60 min, real bid / ask: every build cell -2.8% to -11.4%; chosen 09:35 / 30 min -6.4% on 2022-23 (95% -10.5 to -2.3), both years negative.
+  Next: CPI / jobs-report eve straddle (1DTE, bought at the close, sold after the next open), data check first.

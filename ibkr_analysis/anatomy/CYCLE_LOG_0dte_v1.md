@@ -3406,3 +3406,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Crypto in-window entry for the new 15-minute rule RESULT: FAIL** (`PREREG_2026-12-07_crypto-inwindow-newrule_v1.md`): buying the side ahead at minute 10
   (lead >= 5 bp, BTC + ETH) won 79.7% of 232 at 0.852: -7.3% per $1 (t -2.2); all nine minute / lead cells negative, old rule too. Next (seen after the result):
   the trailing side at minute 10, on fresh windows after 7 Dec only, paper.
+- **QUEUED for tonight (owner, 7 Dec 2026: "book that for tonight"):** the exhaustion close rule on QQQ / DIA / IWM, shares first (free, data held); options only
+  if the shares pass. Not started. Daytime focus (owner): SPX / SPY.

@@ -21,6 +21,14 @@ def load():
     for f in FUNDS:
         m = pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", f"{f}_qfq.parquet")); m["d"] = di(m["time_key"])
         m = m[HO.keep(m["d"].to_numpy())][["d", "open", "high", "low", "close"]].drop_duplicates("d").sort_values("d").reset_index(drop=True); data[f] = m
+    # Amendment 2: moomoo SPY lacks 18-27 Jul 2011 (8 sessions); filled from the Yahoo raw daily file, scaled by the qfq / raw close ratio of 15 Jul 2011
+    # (no SPY ex-dividend date between 17 Jun and 16 Sep 2011, so one factor holds across the hole; checked against 28 Jul below).
+    y = pd.read_csv(os.path.join(H, "mm", "in", "long_hist", "spy_daily_1993_2014_yahoo.csv")); y["d"] = di(y["date"]); s = data["SPY"]
+    k = float(s.loc[s["d"] == 20110715, "close"].iloc[0]) / float(y.loc[y["d"] == 20110715, "close"].iloc[0])
+    k2 = float(s.loc[s["d"] == 20110728, "close"].iloc[0]) / float(y.loc[y["d"] == 20110728, "close"].iloc[0]); assert abs(k2 / k - 1) < 0.001, (k, k2)
+    fill = y[(y["d"] >= 20110718) & (y["d"] <= 20110727)][["d", "open", "high", "low", "close"]].copy(); assert len(fill) == 8 and not fill["d"].isin(s["d"]).any()
+    for c in ("open", "high", "low", "close"): fill[c] = fill[c] * k
+    data["SPY"] = pd.concat([s, fill]).sort_values("d").reset_index(drop=True)
     return data, VIX
 
 
@@ -165,10 +173,18 @@ def run(disc, conf, cs, keep_detail=False):
 if __name__ == "__main__":
     data, VIX = load(); cs = combos()
     disc = build(data["SPY"][(data["SPY"]["d"] >= D_LO) & (data["SPY"]["d"] <= D_HI)].reset_index(drop=True), VIX)
-    conf = {f: build(data[f], VIX) for f in FUNDS}
+    c0 = 20130701                                       # re-review 2 + Amendment 2: one common start for the confirmation funds (SMH trades only sparsely before July 2013)
+    conf = {f: build(data[f][data[f]["d"] >= c0].reset_index(drop=True), VIX) for f in FUNDS}
     for f, parts in conf.items():
         for p in parts: assert HO.keep(p[0]).all()
     print(f"[rss] combos {len(cs)}; discovery days {sum(len(p[0]) for p in disc)}; confirmation days " + str({f: int(sum(((p[0] >= C_LO) & (p[0] <= C_HI)).sum() for p in v)) for f, v in conf.items()}) + f" [{time.time() - T00:.0f}s]", flush=True)
+    print("[rss] segments (first eligible, last eligible, days): disc", [(int(p[0][0]), int(p[0][-1]), len(p[0])) for p in disc], "conf start", c0, flush=True)   # re-review 1, 3
+    for f, parts in conf.items(): print("   ", f, [(int(p[0][0]), int(p[0][-1]), len(p[0])) for p in parts], flush=True)
+    nseg = {len(v) for v in conf.values()}; assert nseg == {2}, nseg                                                                        # re-review 1: checked BEFORE any rate
+    for k in range(2):                                                                                       # segment k covers the same span in every fund
+        for j in (0, -1): assert len({int(v[k][0][j]) for v in conf.values()}) <= 3 and max(int(v[k][0][j]) for v in conf.values()) - min(int(v[k][0][j]) for v in conf.values()) < 100, "segment %d misaligned" % k
+    assert len(disc) == 1, "discovery must be one segment"
+    _ = shifted_conf(conf, np.random.default_rng(0)); _ = shifted(disc, np.random.default_rng(0))                                           # smoke test of the luck-check code
     if os.environ.get("RSS_DRY") == "1": raise SystemExit("dry run: data and features only, no rates computed")
     res, surv, detail, base_d = run(disc, conf, cs, keep_detail=True)
     print(f"[rss] real: discovery passes {len(res)}, survivors {len(surv)} [{time.time() - T00:.0f}s]", flush=True)

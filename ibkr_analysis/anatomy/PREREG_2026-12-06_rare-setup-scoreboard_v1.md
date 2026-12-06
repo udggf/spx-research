@@ -61,3 +61,12 @@ Written and committed before any number of this search is computed.
 - Review (should-fix / notes): empty-result guard on the output files; offsets asserted >= 250 sessions. VIX's daily close is at 16:15 New York, 15 minutes after
   the funds' 16:00 close, so V1-V5 hold up to 15 minutes of later information; a decision is taken as made at 16:15 (index and ETF options trade until 16:15), and
   any option-pricing prereg that follows must use the 16:15 prints. D2 (last session of the month) reads the trading calendar, known in advance.
+
+## Amendment 2 (6 Dec 2026, re-review and data checks, before any rate was computed; dry runs print data spans only)
+- Data holes found by the dry run: moomoo daily lacks 18-27 Jul 2011 for SPY (also DIA, XLE, XLF, before the confirmation start); SMH trades only sparsely before
+  July 2013. SPY's 8 missing sessions are filled from the Yahoo raw daily file scaled by the qfq / raw ratio of 15 Jul 2011 (no ex-dividend date in between; the
+  ratio on 28 Jul agrees within 0.1%, asserted). Discovery is now one segment: first eligible day 26 Oct 2010, last 27 Dec 2017, 1,769 days (halves: 26 Oct 2010 -
+  31 Dec 2013 and 2014-2017).
+- Confirmation funds all start on 1 Jul 2013 (one common start, so the shared-offset luck check has the same date grid for every fund); first eligible day about
+  15 Apr 2014; the 2018-2025 window (1,517 days per fund) is unchanged. Segment spans are printed and asserted equal across funds, and the luck-check code is run
+  once on the data, before any rate is computed.

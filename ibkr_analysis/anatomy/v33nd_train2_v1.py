@@ -37,8 +37,11 @@ allexp = sorted({e for y in DS for e in pc.unique(DS[y].to_table(columns=["expir
 
 def day_bars(d, e):
     """Option trade bars of expiry e on New York day d (start minute, minutes after midnight New York)."""
-    if e is None or e.year not in DS: return None
-    tb = DS[e.year].to_table(columns=["ts", "right", "strike", "close"], filter=pads.field("expiry") == e).to_pandas()
+    if e is None: return None
+    ys = [y for y in sorted({d.year, e.year}) if y in DS]                                                                     # audit (Qwen 2): trade-day year and expiry year
+    if not ys: return None
+    tb = pd.concat([DS[y].to_table(columns=["ts", "right", "strike", "close"], filter=pads.field("expiry") == e).to_pandas() for y in ys], ignore_index=True)
+    tb = tb.drop_duplicates(["ts", "right", "strike"]).reset_index(drop=True)
     ny = tb["ts"].dt.tz_convert("America/New_York"); tb = tb[(ny.dt.date == d).to_numpy()].copy(); ny = ny[tb.index]
     tb["ms"] = (ny.dt.hour * 60 + ny.dt.minute).to_numpy(); return tb
 
@@ -62,8 +65,8 @@ for d, td in A.groupby("d", sort=True):
     e0 = d if d in EXPSET else None; e1 = allexp[bisect.bisect_right(allexp, d)] if bisect.bisect_right(allexp, d) < len(allexp) else None
     bS, bN = day_bars(d, e0), day_bars(d, e1)
     for _, r in td.iterrows():
-        rec = {"set": r["set"], "date": int(r["date"]), "tm": int(r["tm"]), "right": r["right"], "hold": int(r["exm"] - r["entm"]), "result_c": float(r["result_c"]),
-               "same_day_exists": e0 is not None, "n_dte": (e1 - d).days if e1 is not None else -1}
+        rec = {"set": r["set"], "date": int(r["date"]), "tm": int(r["tm"]), "action": int(r["action"]), "right": r["right"], "hold": int(r["exm"] - r["entm"]), "result_c": float(r["result_c"]),
+               "same_day_exists": e0 is not None, "n_dte": (e1 - d).days if e1 is not None else -1, "S_bars": bS is not None and len(bS) > 0, "N_bars": bN is not None and len(bN) > 0}
         for arm, b in (("S", bS), ("N", bN)):
             K, pin, pout = price(b, r); ok = bool(pin == pin and pout == pout and pin > 0)
             rec.update({arm + "_K": K, arm + "_in": pin, arm + "_out": pout, arm + "_ok": ok, arm + "_usd": 100.0 * (pout - pin - FEE) if ok else np.nan, arm + "_prem": 100.0 * pin if ok else np.nan})
@@ -73,8 +76,11 @@ P("[v33nd] priced: %s [%.0fs]" % ({s: (int(g["S_ok"].sum()), int(g["N_ok"].sum()
 
 # check: S arm on v2's trades = v2's repricing where that used a same-day contract
 RP = pd.read_csv(os.path.join(HERE, "n6_out", "n6_option_reprice_trades_v1.csv")); RP = RP[(RP["dte"] == 0) & RP["priced"].astype(bool)]
-J = R[R["set"] == "v2"].merge(RP, on=["date", "tm"], how="inner"); same = (np.abs(J["S_K"] - J["strike"]) < 1e-6) & np.isclose(J["S_in"], J["opt_in"]) & np.isclose(J["S_out"], J["opt_out"])
-check = {"compared": int(len(J)), "identical_pct": round(100 * float(same.mean()), 2)}; P("[v33nd] check against v2's repricing: %s" % check); assert check["identical_pct"] >= 99.0, "S arm differs from v2's repricing"
+RV2 = R[R["set"] == "v2"]; assert not RV2.duplicated(["date", "tm"]).any() and not RP.duplicated(["date", "tm"]).any()        # audit (Qwen 3, Kimi 2): one-to-one, full coverage
+J = RP.merge(RV2, on=["date", "tm"], how="left", validate="one_to_one", indicator=True, suffixes=("_rp", "")); assert (J["_merge"] == "both").all() and len(J) == len(RP) > 0
+same = (J["right_rp"] == J["right"]) & (np.abs(J["S_K"] - J["strike"]) < 1e-6) & np.isclose(J["S_in"], J["opt_in"]) & np.isclose(J["S_out"], J["opt_out"])
+check = {"eligible": int(len(RP)), "compared": int(len(J)), "identical_pct": round(100 * float(same.mean()), 2)}; P("[v33nd] check against v2's repricing: %s" % check)
+assert check["identical_pct"] >= 99.0, "S arm differs from v2's repricing"
 
 
 def cr1(v, g):
@@ -114,13 +120,16 @@ def paired(x, n=4000, seed=12):
 
 out = {"check_S_vs_v2_repricing": check, "spread_used_usd_a_share": SPREAD, "sets": {}}
 for s, x in R.groupby("set"):
-    o = {"trades": int(len(x)), "no_same_day_expiry": int((~x["same_day_exists"]).sum()), "next_expiry_days_ahead": {str(k): int(v) for k, v in x["n_dte"].value_counts().sort_index().items()}}
+    o = {"trades": int(len(x)), "no_same_day_expiry": int((~x["same_day_exists"]).sum()), "next_expiry_days_ahead": {str(k): int(v) for k, v in x["n_dte"].value_counts().sort_index().items()},
+         "S_unpriced_same_day_exists": int((x["same_day_exists"] & ~x["S_ok"]).sum()), "S_no_bars": int((x["same_day_exists"] & ~x["S_bars"]).sum()),
+         "N_unpriced": int((~x["N_ok"]).sum()), "N_no_bars": int((~x["N_bars"]).sum())}
     o["S"] = arm_stats(x, "S", [("trade_prices", 0.0), ("spread", SPREAD)]); o["N"] = arm_stats(x, "N", [("trade_prices", 0.0), ("spread", SPREAD), ("spread_x2", 2 * SPREAD)])
     o["paired"] = paired(x); o["paired_by_year"] = {str(y): paired(x[x["year"] == y]) for y in (2022, 2023, 2024, 2025)}
-    o["paired_by_hold"] = {nm: paired(x[m]) for nm, m in (("lt15", x["hold"] < 15), ("15_45", (x["hold"] >= 15) & (x["hold"] <= 45)), ("gt45", x["hold"] > 45))}
+    o["EXPLORATORY_not_registered_paired_by_hold"] = {nm: paired(x[m]) for nm, m in (("lt15", x["hold"] < 15), ("15_45", (x["hold"] >= 15) & (x["hold"] <= 45)), ("gt45", x["hold"] > 45))}
     out["sets"][s] = o; P("[v33nd] %s: S %s | N %s | paired %s" % (s, o["S"], o["N"], o["paired"]))
 v, bl = out["sets"]["v2"], out["sets"]["baseline"]; yrs = [y for y in v["paired_by_year"].values() if y.get("n", 0) >= 20]
 sgn = np.sign(v["paired"].get("N_minus_S", 0)); same_years = sum(np.sign(y["N_minus_S"]) == sgn for y in yrs)
-out["read"] = {"N_better_contract": bool(v["paired"].get("lo95", -1) > 0 and same_years >= min(3, len(yrs)) and np.sign(bl["paired"].get("N_minus_S", 0)) == sgn > 0),
+better = sgn > 0 and v["paired"].get("lo95", -1) > 0 and len(yrs) >= 3 and same_years >= 3 and np.sign(bl["paired"].get("N_minus_S", 0)) > 0   # audit (Qwen 1, Kimi 1)
+out["read"] = {"N_better_contract": bool(better),
                "years_counted": len(yrs), "years_same_sign": int(same_years), "N_positive_as_options": bool(v["N"].get("rop_lo95_last_spread", -1) > 0)}
 P("[v33nd] READ %s" % out["read"]); json.dump(out, open(os.path.join(OUT, "v33nd_result.json"), "w"), indent=1, default=float); P("V33ND_END [%.0fs]" % (time.time() - T0))

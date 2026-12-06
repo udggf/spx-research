@@ -31,3 +31,11 @@ Independent code review before the run; unrounded figures decide.
 2. Decision minutes skipped for a missing or crossed book are counted (trades with any skipped decision minute).
 3. Per-year figures use that year's own rows only.
 4. Exits on a book older than 3 minutes are counted; cells whose exit-gap share is over 1% are flagged (module 1's Amendments 2-3 reports).
+
+## RESULT (6 Dec 2026, after Amendment 1; train2 `qpath/mod2_result.json`): FAIL
+- Build 2016-2020 (627 push signals; no data-gap flags): every rule negative. C -9.43%; S10-60 -3.25%; S10-C -5.71%; S20-60 -1.93%; S20-C -8.91%; T-60 -2.67%;
+  T-C -10.13%; B-60 -1.34% (winners 56%, median hold 24 min); B-C -4.27%. References: v2's exit -1.68%, fixed 60 min -1.55%.
+- Chosen B-60 (the owner's band take-profit while in profit, else 60 minutes). Check 2022-2023 (read once): +0.98% (95% -4.1 to +6.6), 2022 +4.98%, 2023 -4.08%;
+  below v2's own exit on the same 496 signals (+2.34%; difference 95% -5.1 to +2.5). v2's own signals 2022-2023: B-60 -2.86%, v2's exit -1.18%, fixed 60 min -0.54%.
+- Reading: the band take-profit raises the win rate but not the money; holding to the close loses most (afternoon decay); no exit turns the push positive at real
+  bid / ask. Modules 1 and 2 together: the best entry / hold / exit combinations sit near -1% on the build years and inside the noise on the check years.

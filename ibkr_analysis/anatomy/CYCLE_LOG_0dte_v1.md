@@ -3321,3 +3321,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Owner 6 Dec: three modules (entry / hold / exit) on top of v2.** Shared quote-path table v2 (`DESIGN_2026-12-06_quote-path-table_v1.md`, 1.0 M minute rows, two reviews).
   **Module test 1 (entry wait x hold) RESULT: FAIL by the rule** (`PREREG_2026-12-06_module-entry-wait-x-hold_v1.md`): every cell negative on 2016-2020 (short holds
   -3 to -5.5%, later entry worse); chosen buy +2 min / hold 60 min: -0.80% build, +5.09% check 2022-2023 (95% -5.6 to +16.8). Next: exit module.
+- **Module test 2 (exits) RESULT: FAIL** (`PREREG_2026-12-06_module-exits_v1.md`): every exit rule negative on 2016-2020 (hold to close -9.4%, trailing to close -10.1%,
+  owner's band take-profit + 60 min best at -1.34% with 56% winners); on 2022-2023 it made +0.98% (2023 -4.1%), below v2's own exit on the same signals.

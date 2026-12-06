@@ -1,0 +1,55 @@
+<title>SPY Read Notebook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one reading column; open questions first, then decisions and results, then the full read in his words, all from read.md */
+:root{--bg:#f4f6f8;--panel:#ffffff;--fg:#141a21;--muted:#59626f;--line:#dce2e8;--accent:#2557b8;--ask:#9a5b00;--askbg:#fff6e6;--code:#eef2f7;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1317;--panel:#171c22;--fg:#e5e9ee;--muted:#9ba4b0;--line:#2a313a;--accent:#86a8ff;--ask:#f0b35a;--askbg:#2a2214;--code:#1f2630;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1317;--panel:#171c22;--fg:#e5e9ee;--muted:#9ba4b0;--line:#2a313a;--accent:#86a8ff;--ask:#f0b35a;--askbg:#2a2214;--code:#1f2630;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-size:24px;font-weight:600;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.panel.ask{background:var(--askbg);border-color:var(--ask)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.ask .eyebrow{color:var(--ask)}
+.md h2{font-size:19px;font-weight:600;margin:22px 0 8px;text-wrap:balance}
+.md h3{font-size:16px;font-weight:600;margin:16px 0 6px}
+.md h2:first-child,.md h3:first-child{margin-top:0}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:6px 0;padding-left:22px}
+.md li{margin:4px 0}
+.md code{font-family:var(--mono);font-size:13px;background:var(--code);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.md hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.md strong{font-weight:600}
+.md a{color:var(--accent)}
+.err{color:var(--muted);font-size:14px}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Your read, decisions and open questions</h1>
+    <p>One note for 5 and 6 Dec 2026, in your words where you gave them. Times are New York. 100 bp = 1%.</p>
+  </header>
+  <section class="panel ask"><p class="eyebrow">Still to confirm with you</p><div class="md" id="ask"><p class="err">Loading…</p></div></section>
+  <section class="panel"><p class="eyebrow">Decisions</p><div class="md" id="dec"></div></section>
+  <section class="panel"><p class="eyebrow">Tested so far</p><div class="md" id="res"></div></section>
+  <section class="panel"><p class="eyebrow">Your full read, with every addition</p><div class="md" id="read"></div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+const put = (id, md) => {
+  const el = document.getElementById(id);
+  try { el.innerHTML = window.marked ? marked.parse(md) : ""; if (!window.marked) { const p = document.createElement("pre"); p.style.whiteSpace = "pre-wrap"; p.textContent = md; el.appendChild(p); } }
+  catch (e) { el.textContent = md; }
+};
+const cut = (s, a, b) => { const i = s.indexOf(a); if (i < 0) return ""; const j = b ? s.indexOf(b, i + a.length) : -1; return s.slice(i, j < 0 ? undefined : j); };
+fetch("read.md").then(r => r.text()).then(md => {
+  const strip = t => t.replace(/^## [^\n]*\n/, "");
+  put("ask", strip(cut(md, "\n## 12.", "\n## 13.").trim()));
+  put("dec", strip(cut(md, "\n## 11.", "\n## 12.").trim()));
+  put("res", strip(cut(md, "\n## 13.").trim()));
+  const i = md.indexOf("\n## 11."); put("read", i < 0 ? md : md.slice(0, i));
+}).catch(() => { document.getElementById("ask").innerHTML = '<p class="err">The note did not load. Reload the page.</p>'; });
+</script>

@@ -49,4 +49,5 @@ because F1 signals can come several days in a row.
 ## Status
 - All three parts on forward paper on train2. Model V1 is judged as a whole once each part has 10 forward trades.
 - Goal check on days already seen (`INFO_2026-12-07_goal-case-v1-plus-ecr_v1.md`, information only): $5,000 at 10% a trade, May 2022 - Nov 2025 -> about $107k
-  with part 3 (about $45k without), worst drop -33%.
+  with part 3 (about $45k without), worst drop -33% (SPX percentages). In the SPY contract with whole contracts: about $100k (about $40k
+  without), worst drop -28%.

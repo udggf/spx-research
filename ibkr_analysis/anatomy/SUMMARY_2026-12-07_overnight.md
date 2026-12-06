@@ -1,10 +1,10 @@
-# Overnight summary, Sun 6 Dec 22:58 - Mon 7 Dec 2026 (AEST), updated 01:10
+# Overnight summary, Sun 6 Dec 22:58 - Mon 7 Dec 2026 (AEST), updated 7 Dec 08:40
 
 ## Trading Model V1 (unchanged, on forward paper)
 - F1 (dip-buy v2.0 day -> SPY call 16:01, sold 15:55 next day) + setup 1 (three lower closes, third day opens with a gap down -> call 16:01, sold 10:30 next morning).
   About 17 trade days a year. Recorders on train2: `fwd_f1_recorder_v1.py`, `fwd_s1_recorder_v1.py`.
 
-## NEW tonight: one PASS, frozen (candidate third part of Model V1, your call)
+## NEW tonight: one PASS, frozen; part 3 of Model V1 since 7 Dec morning (your word)
 - Exhaustion Close Reversal (your playbook, setup 1): at 15:56 SPY closes in the bottom 15% of the day's range, below yesterday's low and >= 0.75% down
   (or the lowest close of 7 days), in an uptrend (or VIX > 28); no Fed / CPI / jobs next day. Buy the close, sell on a gap-up open or the first strong close.
 - SPY 2016-25: 79 trades, 77% winners, +52.8 bp a trade (t 3.55), 7 of 8 years positive.
@@ -40,9 +40,9 @@
   next-day move.
 
 ## Next (named, not started)
-- Your decision: add the exhaustion close to Model V1 (forward record runs either way).
+- DECIDED 7 Dec morning: the exhaustion close is part 3 of Trading Model V1 (your word). Its option exit is not frozen; the 09:36 exit is reported until the review.
 - QQQ / DIA / IWM setup-1 options (side session): all FAILED; nothing added.
 - Month-end rebalancing (SPY beat TLT by >= 3 points in the month -> next day +26.5 bp, 59 cases, t 2.21): forward paper recorder `fwd_me_recorder_v1.py` now live (seen
   in these years, so forward only).
-- Price the same 90 trade days in the SPY contract (Model V1's contract; the goal check used SPX percentages with fractional contracts). The SPY next-day quotes
-  for those days are not held (only Jan-Mar 2022 and older overnight days): a Databento pull, cost quoted first, only with your yes.
+- DONE 7 Dec morning (your yes, US$0.0426 spent): the same days in the SPY contract with whole contracts (86 days; median call $204). $5,000 at 10% a trade ->
+  $99,577 with all three parts (worst drop -28%; x3.68 in 2023, x2.15 in 2024, x1.94 in part 2025); parts 1 + 2 alone -> $40,124. Matches the SPX percentages.

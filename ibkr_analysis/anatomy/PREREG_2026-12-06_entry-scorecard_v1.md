@@ -30,3 +30,12 @@ Shown: calls / puts in the top third; each line's 2022-2025 lift beside its 2019
 moves; the top third's count per day.
 - Known contamination, stated: the owner's L4 / L5 rules came partly from Replay Fifteen cases dated 2022-2025 (6 of about 970 sessions).
 - A pass leads to forward paper days and the 2021 check; a fail is reported with the decile table and the next design.
+
+## Amendment 1 (before the fit was run; owner: "momentum trade info, wick, reversal all added together 60%+")
+Three lines added (same rules: binary, known at the decision, weight = logit lift on 2019-2020):
+- L7 wick: bar j or bar j-1 has a wick on the trade's side (lower wick for a call, upper for a put) at least as long as its body.
+- L8 momentum: the engine's 1m EMA 9 above its 1m EMA 20 at bar j for a call (below for a put).
+- L9 reversal: over bars j-5 to j-1 price moved against the side by at least 0.5 U (for a call, close of j-1 at least 0.5 U below the close
+  of j-6), so the engulfing marks a turn.
+Shown in addition: the first-touch share of the top tenth by score (the owner expects 60%+ when everything is added together; this is reported,
+not used as the pass rule).

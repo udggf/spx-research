@@ -6,7 +6,7 @@ _h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16
 SELF = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16]
 WORLD = World(O0, H0, L0, C0, V0); SEC = os.path.expanduser("~/mm/spy1s/out"); M_FIRST, M_LAST = 577, 945
 _src = open("fr_ft_v1.py").read(); exec(_src[_src.index("def load_sec"):_src.index("def job")])         # audited load_sec, first_touch
-LINES = ["L1_spike", "L2_mid15", "L3_trend15", "L4_t5_not_against", "L5_band_ok", "L6_call"]
+LINES = ["L1_spike", "L2_mid15", "L3_trend15", "L4_t5_not_against", "L5_band_ok", "L6_call", "L7_wick", "L8_momentum", "L9_reversal"]
 FROZEN = os.path.join(OUT, "scorecard_frozen.json")
 if MODE2 == "fit": DAYS = [d for d in ALLD if 20190101 <= d <= 20201231]
 elif MODE2 == "judge": DAYS = [d for d in ALLD if 20220110 <= d <= 20251119]
@@ -54,6 +54,10 @@ def job(args):
                     if touched and any((c[k2] >= M1[i, k2]) if side < 0 else (c[k2] <= M1[i, k2]) for k2 in range(k + 1, j + 1)): v1 = True; break
             L = dict(L1_spike=int(np.isfinite(vm) and vm > 0 and v[j] >= 2 * vm), L2_mid15=int(np.isfinite(c15) and side * (c15 - mid15) > 0),
                      L3_trend15=int(t15 == side), L4_t5_not_against=int(t5 != -side), L5_band_ok=int(not v1), L6_call=int(side == 1))
+            wk = lambda k: ((min(o[k], c[k]) - l[k]) if side > 0 else (h[k] - max(o[k], c[k]))) >= abs(c[k] - o[k])          # amendment 1
+            u_ = day.U(m); e9, e20 = WORLD.e9[i, j], WORLD.e20[i, j]
+            L.update(L7_wick=int(wk(j) or wk(j - 1)), L8_momentum=int(np.isfinite(e9) and np.isfinite(e20) and side * (e9 - e20) > 0),
+                     L9_reversal=int(np.isfinite(u_) and np.isfinite(c[j - 6]) and np.isfinite(c[j - 1]) and side * (c[j - 1] - c[j - 6]) <= -0.5 * u_))
             ft, tm, why = first_touch(day, sec, m, side, 1.0)
             cw = cn = 0
             for mm in rng.integers(M_FIRST, M_LAST + 1, 20):
@@ -98,7 +102,7 @@ if __name__ == "__main__":
         A["score"] = sum(W[k] * A[k] for k in LINES); cut = float(A["score"].quantile(2 / 3))
         top = A[A.score >= cut]
         FZ = {"weights": W, "cut_top_third": cut, "script": SELF, "engine": _h, "fit_candidates": int(len(A)), "fit_top_third": share(top), "fit_all": share(A),
-              "line_counts": {k: int(A[k].sum()) for k in LINES}}
+              "line_counts": {k: int(A[k].sum()) for k in LINES}, "fit_top_tenth": share(A[A.score >= float(A["score"].quantile(0.9))])}
         json.dump(FZ, open(FROZEN, "w"), indent=1, default=float); print(json.dumps(FZ, indent=1, default=float))
     else:
         W, cut = FZ["weights"], FZ["cut_top_third"]; A["score"] = sum(W[k] * A[k] for k in LINES)
@@ -109,6 +113,7 @@ if __name__ == "__main__":
                "top_minus_random": paired(top, ctl, "random minutes"), "top_calls": share(top[top.side == 1]), "top_puts": share(top[top.side == -1]),
                "top_per_day": float(len(top) / len(DAYS)), "top_f5": float(top["f5"].mean()), "top_f15": float(top["f15"].mean())}
         dec = pd.qcut(A["score"].rank(method="first"), 10, labels=False); out["by_decile"] = {int(q): share(A[dec == q]).get("share") for q in range(10)}
+        out["top_tenth"] = share(A[dec == 9])
         out["line_lift_judge"] = {k: (lg((R[R[k] == 1].ft > 0).mean()) - lg((R[R[k] == 0].ft > 0).mean())) if min((R[k] == 1).sum(), (R[k] == 0).sum()) >= 100 else None for k in LINES}
         t = out["top_third"]; yrs = t.get("by_year", {}); npos = sum(1 for y in (2022, 2023, 2024, 2025) if yrs.get(y, 0) > 0.5)
         out["pass"] = bool(not t.get("insufficient") and t["share"] > 0.5 and t["lb"] > 0.5 and npos >= 3 and out["top_minus_bottom"].get("lb", -1) > 0 and out["top_minus_random"].get("lb", -1) > 0)

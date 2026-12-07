@@ -375,3 +375,18 @@ The hourly call is not a high-VIX trade; the band that sorted the hold-to-close 
 **Clock correction (7 Dec 2026, 22:25 AEST).** The time labels on additions 5-10 ("8 Dec ~01:15 ... ~03:30 AEST", "owner, 8 Dec") were written
 without checking the clock and are wrong. The git commit times are the record: additions 7-10 were written and run on 7 Dec 2026 between 21:39
 and 22:05 AEST, each rule committed before its run. Nothing else changes.
+
+### Independent code review of additions 3, 7, 8 (7 Dec 2026, evening AEST; reviewer read-only, own recomputation): no blocking finding
+- Checked and reproduced: timing (decision on the bar ending at t, entry close of t+1, exit close of t+61; option stamps line up with the bar
+  closes), the added votes (independent loop, 0 differing rows), net points, the scores, the card rungs, and all 591 option trades repriced from
+  the raw quote files (differences 0.0).
+- **Finding 1 (matters).** The 3-point bar sits on the one-decimal rounding: the short-stretch vote alone (score 2.98 -> 3.0) and hourly turn +
+  solid candle + heavy volume (1.1 + 1.4 + 0.5) trade only because of it. Calls without those trades: 2022-23 +0.64% on 130 (filed +1.47% on
+  143; the 13 dropped trades averaged +9.8%), 2019-20 +1.18% (one trade), 2017-18 unchanged. Shares 2022-25 +8.7c against +14.1c (money a year
+  about 631 against 1,096); 2019-20 +11.1c; 2017-18 +9.3c. The written reading (HOURLY CALL PAYS) holds either way; the 2022-23 figure is thinner.
+- Finding 2 (small). Addition 7's shares rows include 13:00-close days, where later decisions were held on after-hours prints (8 / 0 / 2 rows
+  at 3 points). The call test excluded those days.
+- Finding 3 (small). Bars of 3-7 Jan 2022 were read as look-back (inherited bound). They change the contraction-day vote's score from 2.79 to
+  2.57 (down 1.91 to 1.81) and two rows at 2.5 points; the 3-point rung is identical either way.
+- Notes: the quote files' strike range follows the day's final high and low (no code uses it; no trade was lost to it); the three best days of
+  each period sum to 206 / 211 / 153 points against period totals of 210 / 148 / 115; before spread and fee the call is +4.6 / +4.1 / +5.3%.

@@ -20,7 +20,7 @@ form is worth a forward record.
 - HOLDS or WEAK: recorded forward beside U2 in the new record's own files.
 - DOES NOT PAY: the sell side is dropped from the forward record; where it lost is written here.
 
-## RESULT (8 Dec 2026 ~08:26 AEST, one run, `hbp_result_v1.json`, trades in train2 `hbp_trades_v1.csv`): DOES NOT PAY (by the written bar)
+## RESULT (8 Dec 2026 ~08:25 AEST, one run, `hbp_result_v1.json`, trades in train2 `hbp_trades_v1.csv`): DOES NOT PAY (by the written bar)
 In-the-money SPY put held one hour, real ask in / real bid out, commission included:
 - Calm uptrend (the filtered form): 86 puts on 45 days, +4.25% a trade, 52% winners, median +2.0%, score 0.92 (WEAK needed 1.0).
   Periods +2.43% (18) / +1.66% (35) / +7.98% (33): positive in all three, but small in two. Shares on the same trades +38.7c.

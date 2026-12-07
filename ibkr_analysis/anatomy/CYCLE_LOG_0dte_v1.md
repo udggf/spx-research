@@ -3476,3 +3476,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   The exhaustion family is mapped: other funds, a looser close and depth add nothing; about 11 nights a year, 5.5 of them new to Model V1.
   Next: the two kinds of night the playbook itself removes, each one cell fixed before the run, SPY shares, free: (a) below the 200-day average with VIX at or
   under 28; (b) the night before a Fed decision / CPI / jobs report. Then a round-3 prompt to Carbon with today's five results, if the owner wants one.
+- **The nights the exhaustion close playbook removes RESULT: both cells FAIL the bars as set** (`PREREG_2026-12-07_exhaustion-close-removed-nights_v1.md`,
+  `ecrg_train2_v1.py`): (a) at or below the 200-day average with VIX <= 28: 11 trades in 7.2 years, +33.6 bp, 82% winners, t 1.74 (bar 2); (b) the eve of a Fed /
+  CPI / jobs day: 5 trades, all won (+181 bp), too few to read (bar 10). The gate and veto do not visibly carry the signal (the close-position limit does), but it is
+  2 nights a year at most. Playbook unchanged; tagging such nights in the forward record is the owner's decision. The exhaustion family is now fully mapped.
+  Owner has a round-3 prompt for Carbon (events that can be counted from a free source; no model described).
+  Next: the same removed-nights question for part 1 (F1's dip signals outside its uptrend gate), one cell, after checking the dip-buy record for an earlier read.

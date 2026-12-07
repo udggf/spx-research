@@ -29,3 +29,15 @@ on file are the trades below the 200-day average WITH VIX over 28 (4 trades, +33
 - Added: the kind of event for cell (b) (Fed / CPI / jobs); the trades that the "Model V1 day on D" block alone removes (it is fixed at 16:00, three minutes
   after this entry), as information for both cells; three sanity checks (cell (b) nights are frozen-rule signals, cell (a) nights are not, neither is a
   frozen-rule trade).
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `ecrg_result_v1.json`): both cells FAIL the bars as set; neither looks like a dead cell
+- Self-check passed (79 trades). Window 18 Oct 2016 - 11 Nov 2025 less the reserved gap, 7.21 years.
+- **(a) Calm downtrend (at or below the 200-day average, VIX <= 28): 11 trades (1.5 a year; bar 10: met), +33.6 bp (bar +20: met), winners 82% (9 of 11;
+  bar 65%: met), t 1.74 (bar 2: FAILS).** Years with 3: 2018 +37.9, 2023 +46.2 (both positive: met). Ordinary hold of that length +10.8 bp. Losers: 12 May 2020
+  -108, 25 Oct 2023 -37. FAIL on t alone.
+- **(b) Event eve: 5 trades in 7.2 years (bar 10: FAILS, too few to read).** All 5 won, mean +181 bp (20 Mar 2020 +606 before a Fed day; the other four +32 to
+  +108): Fed 2, jobs 2, CPI 1. Without the Model V1 block: 7 trades, 6 won.
+- Against the expectation written first: (a) better than expected (+34 against -20 to +20); (b) as expected (about 1 a year, too few).
+- Reading: unlike the close-position limit (near misses -6 bp), the playbook's regime gate and event veto do not visibly carry the signal: the nights they remove
+  look like the nights they keep, on 16 trades (14 won). That is 2 nights a year at most and it is seen data, so by the rule fixed above both cells are closed
+  and the playbook stays as written. Whether the forward recorder should also tag such nights (no rule change, no cost) is the owner's decision.

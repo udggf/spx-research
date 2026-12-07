@@ -18,7 +18,7 @@ intraday ideas on 5-minute or 10-minute bars. Carbon was NOT told about Model V1
   (from memory, not re-read). Details wrong: quarterly changes take effect after the close of the third Friday, not "the Friday before the third Friday".
   Frequency is not counted: a gap over $30B needs an added company of about $45B+, which is mostly a 2023-2025 event.
 - Scale check: $30B is about 0.06% of the index's float; with about a quarter held passively the forced selling of the rest is about $7-8B at the close.
-- Status: TO TEST on shares (free), after a change list with dates and values is built from free sources. An overlay at most (about 5 a year).
+- Status: TESTED 7 Dec on shares: NOT FOUND (`PREREG_2026-12-07_carbon-r2-index-change-flow_v1.md`): 13 checkable dates of +$30B in 9 years; SPY rose 9.6 bp into the close instead of falling (t -1.4); the days around look the same.
 
 ## Idea 2: one-day drop of more than $40B in the Fed's overnight reverse repo balance (13:15 ET) -> same-day put, 13:20 to 15:50
 - Record check: NOT on file.

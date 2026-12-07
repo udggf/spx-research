@@ -55,3 +55,16 @@ committed before any SPY number on these days is read. The change list was parse
   included, spin-offs out) are shown as information.
 - On incomplete dates the missing removed company may have been bought for cash (funds then receive cash, which offsets the purchase) or for shares of another
   member (no offset). That is not sorted here, so those dates are information only. The names of the large additions were checked by eye against Yahoo's names.
+
+## RESULT (7 Dec 2026, after Amendments 1 and 2; train2 `cid/spchg_result_v1.json`): NOT FOUND
+- Coverage: 159 change dates in the window, 145 held by SPY, 40 complete; known gap of +$30B or more on 34 held dates, 13 of them complete (the verdict cell).
+- **Verdict cell (13 dates, short SPY 15:45 to 15:59 on T-1): mean -9.6 bp (bar +6: FAILS; the sign is the other way, SPY ROSE), t -1.38, SPY fell on 31% of dates.**
+  Dates: LVS 2019 +15.8, KDP+ON 2022 +22.3, PLTR+DELL 2024 +19.2, SMCI 2024 +5.6 against TSLA 2020 -52.6, OTIS+CARR 2020 -54.1, DASH 2025 -40.0, APP+HOOD 2025 -11.3.
+- Day profile, same 14 minutes: T-2 -9.0, T-1 -9.6, T (effective day) -6.0, T+1 -7.3: nothing special about T-1. Size buckets: $0-10B +1.5 (10), $10-30B +2.2 (10),
+  $30B+ -9.6 (13): not rising. To 16:00 instead of 15:59: -4.5. All sessions, same window: +0.4 bp (2,206).
+- Information: without the dates marked spin-off (9; the mark also caught TSLA, whose removed company had a spin-off, so this cell wrongly leaves TSLA out):
+  -0.6 bp. Wider cell on known values, incomplete dates included, spin-offs out (30 dates): +0.2 bp (t 0.04). All 145 change dates: -2.3 bp (t -1.28).
+  Third Fridays 9 of the 13: -8.2; other days -12.9.
+- Against the expectation written first (15-30 dates, mean inside +/-3 bp, NOT FOUND six in seven): fewer dates (13) and a mean outside the band on the wrong side.
+- Reading: on the days a large company joined, SPY did not sag into the close; if anything it rose, and the neighbouring days look the same. Carbon's count
+  (5-6 a year) was about 3 a year on values that can be checked. Closed; no option stage; the buying side (cash deals) is not built.

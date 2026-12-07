@@ -93,3 +93,13 @@
   keeps 3c by the model's own chance, but it is NOT a price the backtest scored: the forward reads value every signal at the price the recorded books
   say it would fill at (send-time book for the dry run, after-decision books beside it), never at the decision ask when that ask was gone.
 - Reported with the reads: share of signals filling at the decision ask, above it but within the cap, and not at all; return of each group.
+
+## Addition (7 Dec 2026, ~20:18 AEST): tightening on the model's confidence (owner's question; descriptive, same 18 days, no decision)
+`crypto_realask_confidence_v1.py`, the 574 either-model trades, by the trading model's chance for its side:
+- 0.50-0.54: 146 trades, 54.8% won at ask 0.459, +14.9% a trade; 0.54-0.56: 110, 58.2%, +15.0%; 0.56-0.58: 88, 56.8%, +8.5%; 0.58-0.60: 80, 57.5%,
+  +5.6%; 0.60 and up: 148, 67.6% at ask 0.556, +18.0%.
+- Filters "only when the chance is at least X": 0.54 total +54.5 Sharpe 9.7; 0.56 +38.0 / 8.3; 0.58 +30.6 / 8.5; 0.60 +26.1 / 8.1 - all below
+  the unfiltered +76.2 / 12.0. The win rate rises (59.4% to 67.3%) while profit and Sharpe fall: the profit is in the gap between chance and price.
+- Stake weights at the same total staked: in proportion to chance above 50% +74.4 / Sharpe 10.4; in proportion to edge +81.4 / 12.5; 1.5 when the
+  other model also gives 53%+, else 0.75: +75.5 / 11.5. Only edge-weighting is ahead, and by less than this sample can show.
+- The forward reads also report the edge-weighted stake (weight = edge / mean edge of the read's trades) beside the flat stake, by Sharpe. Reported only.

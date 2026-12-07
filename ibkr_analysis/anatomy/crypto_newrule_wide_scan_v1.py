@@ -57,8 +57,8 @@ def build():
 def levels(R, cuts):
     S = R[R.H60.abs() >= MIN_BP].copy(); sg = np.sign(S.H60)
     S["size"] = pd.cut(S.H60.abs(), SIZE, right=False, labels=SIZE_L).astype(str)
+    zz = S.H60.abs() / S.vol                                                    # before vol becomes a label
     S["vol"] = np.where(S.vol.isna(), "na", np.where(S.vol < cuts["vol"][0], "low", np.where(S.vol < cuts["vol"][1], "mid", "high")))
-    zz = S.H60.abs() / S.vol
     S["z"] = np.where(zz.isna(), "na", np.where(zz < cuts["z"][0], "low", np.where(zz < cuts["z"][1], "mid", "high")))
     S["prior"] = np.where(S.prior.isna(), "na", np.where(S.prior * sg > 0, "with", "against"))
     S["late"] = np.where(S.late.isna(), "na", np.where(S.late < 0, "<0", np.where(S.late < 0.5, "0-0.5", np.where(S.late <= 1, "0.5-1", ">1"))))

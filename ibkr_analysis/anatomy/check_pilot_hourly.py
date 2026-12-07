@@ -6,6 +6,7 @@ Checks, for the windows of the last N hours:
      clears (and the two do not clear opposite sides), on the clearing side, limit = the larger clearing cap
   3. every order decision has its ledger row; a fill never above its limit; no order the vault or exchange refused (status ERROR)
   4. each settled result agrees with the exchange's result and with shares - paid - fee (won) or - paid - fee (lost)
+  4b. the markets' rules text is unchanged from the copy saved on 8 Dec, and no window was skipped for rule wording
   5. Discord has seen every final row (and every settled one as settled); the services are running."""
 import csv, datetime, glob, json, math, os, re, subprocess, sys, time
 import httpx
@@ -76,6 +77,19 @@ for x in L:
     if abs(exp - float(x["pnl"])) > 0.01: bad.append(f"{x['coin']} {hm(int(x['t0']))}: pnl {x['pnl']}, expected {exp:.4f}")
 for x in L:
     if x["pnl"] in ("", None) and x["status"] in ("FILLED", "PARTIAL") and int(x["t0"]) + 900 + 600 < now: bad.append(f"{x['coin']} {hm(int(x['t0']))}: not settled 10 min after the close")
+
+# 4b. the markets' rules text: any change from the copy saved on 8 Dec (settlement source, tie rule, averaging) is a problem, and so is
+#     any window the pilot skipped because the wording check failed (the pilot then goes quiet instead of trading)
+skipped = [f"{r['coin']} {hm(r['t0'])}" for r in D if str(r.get("skip", "")).startswith("rule wording")]
+if skipped: bad.append("pilot skipped for rule wording: " + ", ".join(skipped[:6]))
+REF = f"{R}/data/health/rules_ref.json"; ref = json.load(open(REF)) if os.path.exists(REF) else {}; t_now = int(now // 900 * 900)
+for coin in ("BTC", "ETH", "SOL", "XRP"):
+    try:
+        ev = c.get("https://gamma-api.polymarket.com/events", params={"slug": f"{coin.lower()}-updown-15m-{t_now}"}).json()
+        m = ev[0]["markets"][0]; txt = " ".join((m.get("description") or "").split()) + " | " + str(m.get("resolutionSource")) + " | " + str(m.get("outcomes"))
+        if coin not in ref: ref[coin] = txt; json.dump(ref, open(REF, "w"), indent=1)      # first run: save today's text as the reference
+        elif txt != ref[coin]: bad.append(f"{coin} rules text CHANGED from the saved copy: {txt[:200]}")
+    except Exception as e: bad.append(f"{coin} rules text could not be read: {type(e).__name__}")
 
 # 5. Discord and services
 st = json.load(open(f"{R}/data/health/discord_state.json")).get("live_seen", {})

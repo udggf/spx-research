@@ -43,3 +43,14 @@ Fewer than 20 nights = "too few", not a pass. No "without the best N" bar (owner
 - PASS: report to the owner with the option figures; propose tagging hold nights free in the forward record (as Amendment 2 of the forward prereg); any paid
   recording or change to part 3 is the owner's decision.
 - FAIL: closed; the reading goes in the cycle log with the next test named.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the first run)
+No blocker; the verdict cell and the look-ahead check were found clean (a hold night uses only what is known at the 15:56 check of m). Changes, none to the verdict:
+- The control is the frozen rule's own eligible nights (200-day average warmed up), not every night in the window (which would add falling 2022 and flatter the cell).
+- The result file lists every hold night, excluded ones too, with the reason.
+- Stated: setup 1 days exist from Nov 2022 only, so in 2016-2020 "Model V1 day" means an F1 day; the two periods are filtered slightly differently.
+- Self-checks added: no dropped trade, exactly 61 hold nights (31 trades) before the exclusions. A "too few" label. One mean per trade as information, since the
+  nights of one trade are not independent.
+- Watch item: 8 Apr 2025 (the night before the tariff-pause rally) may sit in the cell; the result will say where it landed and give the mean without that one night
+  as information (one named night, not a "best N" bar).
+- Stated: the Fed list holds a few unscheduled dates (inherited from the frozen rule); none follows a hold night.

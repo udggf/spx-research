@@ -32,13 +32,16 @@ if __name__ == "__main__":
             if nd in X.FOMC or nd in X.MACRO: why.append("event_next")
             rows.append(dict(d=dm, entry_d=int(t.d), exit_d=int(t.x), j=m - d + 1, how=t.how, excluded="+".join(why), ret=float(night(m, I57)),
                              to_open=float(((O[m + 1, 0] + DIV.get(nd, 0.0)) / C[m, I57] - 1) * 1e4), to_1030=float(night(m, I1030))))
-    R = pd.DataFrame(rows); assert R.d.is_unique; V = R[R.excluded == ""]
+    R = pd.DataFrame(rows); assert R.d.is_unique and core["dropped"] == 0 and len(R) == int((T.hold - 1).sum()) == 61; V = R[R.excluded == ""]      # review 5
     first = [float(night(ix[int(t.d)], I57)) for t in T.itertuples() if t.hold >= 2 and nxt[ix[int(t.d)]]]
-    elig = [i for i in range(n - 1) if nxt[i] and X.LO <= int(days[i]) <= X.HI]; ctrl = [float(night(i, I57)) for i in elig]
-    out = dict(self_check="frozen rule reproduced: 79 trades", hold_nights_all=int(len(R)), verdict_cell=X.st(V.ret), PASS=passes(V.d, V.ret),
+    es = set(core["elig"]); elig = [i for i in range(n - 1) if nxt[i] and int(days[i]) in es]; ctrl = [float(night(i, I57)) for i in elig]
+    pt = V.groupby("entry_d").ret.mean().to_numpy()                                                    # review 10: one mean per trade (nights of one trade are not independent)
+    out = dict(self_check="frozen rule: 79 trades, none dropped, 61 hold nights", hold_nights_all=int(len(R)), verdict_cell=X.st(V.ret), PASS=passes(V.d, V.ret),
+               verdict=("too few" if len(V) < 20 else ("PASS" if passes(V.d, V.ret) else "FAIL")), per_trade_mean_info=X.st(pt),
+               note="setup 1 days exist from Nov 2022 only, so in 2016-2020 a Model V1 day means an F1 day (review 3)",
                by_period={"2016_2020": X.st(V.ret[V.d < 20210101]), "2022_2025": X.st(V.ret[V.d > 20210101])}, by_year=X.by_year(V.d, V.ret) if len(V) else {},
                by_night={str(int(j)): X.st(g.ret) | dict(n=int(len(g))) for j, g in V.groupby("j")}, to_open=X.st(V.to_open), to_1030=X.st(V.to_1030),
                excluded={k: X.st(g.ret) | dict(n=int(len(g))) for k, g in R[R.excluded != ""].groupby("excluded")}, all_hold_nights_info=X.st(R.ret),
-               first_night_of_trades_that_held_info=X.st(first), control_all_nights=X.st(ctrl), list=V.round(1).to_dict("records"))
+               first_night_of_trades_that_held_info=X.st(first), control_eligible_nights=X.st(ctrl), list=R.round(1).to_dict("records"))
     json.dump(out, open(os.path.join(X.HERE, "ecrh_result_v1.json"), "w"), indent=1, default=float)
     print(json.dumps({k: v for k, v in out.items() if k != "list"}, indent=1, default=float))

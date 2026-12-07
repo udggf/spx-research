@@ -1,0 +1,35 @@
+# PREREG 7 Dec 2026: Carbon round 2, idea 1: S&P 500 additions, forced closing flow in the other stocks, share stage
+
+Source and record check: `research/CARBON_2026-12-07_round2-ideas.md` (not on file; Carbon's evidence is asserted for this claim). Free data only. Written and
+committed before any SPY number on these days is read. The change list was parsed before this file (414 rows, about 20 a year); no price was looked at.
+
+## Thesis (Carbon's)
+- When a large company joins the index in place of a small one, index funds must sell a slice of every other member at the close of the last session before the
+  change takes effect (T-1), to pay for it. SPY should be pushed DOWN into that close, more so the larger the gap in value.
+
+## Data (all free, all on train2)
+- Changes: the public page "Historical components of the S&P 500" (effective date, added and removed ticker), parsed by `spchg_parse_v1.py`.
+- Value of a company at the close of T-2 (known before the trade): Yahoo daily close, put back on the unsplit basis of that day, times the share count last
+  reported at or before T-2 (Yahoo fundamentals; where the history starts later, the earliest count, flagged). A ticker Yahoo no longer carries has no value.
+- Gap of a T-1 date = sum of added values less sum of removed values, in $ billion. A date where any value is missing is "incomplete": it stays out of the
+  verdict and is reported apart (with the gap from the values that are known).
+- SPY 1-minute bars, 4 Jan 2016 - 19 Nov 2025, reserved rows dropped; T-1 must be a full session held.
+
+## What is NOT tested here
+- Carbon's other side (a large member bought for cash, funds must BUY the rest): it needs the cash share of each deal, collected by hand, and the acquired
+  companies have no free price history. Stated, not run. A pass on the selling side would justify that work.
+
+## Measure and reading (fixed now; no "without the best N" bar)
+- Trade (shares): sell SPY at the 15:45 price of T-1, cover at the 15:59 price. Signed return = minus SPY's move. Unit: bp (1 bp = 6.8 cents at $680).
+- **Verdict cell: complete dates with a gap of +$30B or more.**
+  **FOUND:** at least 12 dates in the window, mean signed return >= +6 bp (Carbon's low figure; an option trade of 14 minutes needs about 2 bp plus margin),
+  t >= 2, AND the mean is larger than both neighbours in the day profile (the same 14 minutes on T-2 and on the effective day T) AND the size buckets rise
+  ($0-10B < $10-30B < $30B+).
+- NOT FOUND otherwise: closed; no option stage; the buying side is not built.
+- Full profile (information), as Carbon asked: every 15-minute window from 14:00 to 16:00 on T-1 (the last one also as 15:45-16:00); days T-5 to T+2 for the
+  15:45-15:59 window; buckets $0-10B, $10-30B, $30B+; the incomplete dates; third-Friday dates apart from the rest (index option expiry and the quarterly share
+  rebalance fall on the same close).
+- Coverage is reported first: dates in the window, complete dates, and every date of +$30B with its tickers, so a wrong value can be seen.
+
+## Expected, written first
+- 15 to 30 complete dates of +$30B or more in 9 years (about 2 to 3 a year, fewer than Carbon's 5 to 6), mean inside +/-3 bp. NOT FOUND about six in seven.

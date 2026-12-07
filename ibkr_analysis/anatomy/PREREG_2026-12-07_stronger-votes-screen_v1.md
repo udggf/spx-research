@@ -299,3 +299,13 @@ $210-235, spread about 2% of the price.
   positive in 2022-23 and 2017-18, mixed in 2019-20.
 - By year: 2022 -0.5, 2023 +2.8, 2019 -3.2, 2020 +6.0, 2017 +1.2, 2018 +1.7.
 **Caution:** weights and bars were chosen on these same days; a 1.4% edge is inside what that choice alone could produce. New days are the judge.
+
+### Description after addition 8 (owner: "Overlap with v1?"; `svs9_overlap_diag_train2_v1.py`, `svs9_overlap_diag_v1.json`; no verdict)
+
+Hourly 3-point up trades against card v1's gated up trades (five equal votes, hold to close), 2022-25 / 2019-20 / 2017-18.
+- Days: hourly 169 / 88 / 81; card v1 147 / 82 / 71; both 71 / 43 / 31 (about half of each).
+- Hourly trades on a card-v1 day: 108 of 301 / 94 of 186 / 70 of 171; of those, at or after card v1's entry: 108 / 93 / 68 (nearly all).
+- Hourly call on card-v1 days against other days: -0.6% vs +2.8% / +3.4% vs -0.4% / +1.7% vs +1.4% (no steady difference).
+- Card v1 in shares after cost, on days the hourly card later reaches 3 points against days it does not: +169 vs +16 / +172 vs +31 / +118 vs -60
+  cents (71 vs 76 / 43 vs 39 / 31 vs 40 trades). **This split uses hindsight**: the hourly signal comes after card v1's entry and fires because
+  the price kept rising. It is not a filter; it says card v1's money is made on the days the move carries on.

@@ -3493,3 +3493,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   test (20 Mar 2020, +606 bp) was the eve of an unscheduled date.
   Next: the frozen rule with the calendar a trader could really have had (scheduled Fed days only; CPI and jobs dates for 2016-2020 added from the BLS archive):
   does part 3's PASS stand as the forward recorder applies it, and the event-eve cell on its full sample. Prereg first.
+- **7 Dec 2026, part 3 forward record: removed nights are now tagged, free (owner "Yes"); calendar gap fixed.** Amendments 1-3 of
+  `PREREG_2026-12-07_exhaustion-close-forward-paper_v1.md`. (1) Found on the way: the recorder's event calendar had no CPI / jobs date after Nov 2026, so the veto
+  would have fired on Fed days only (first case the eve of the 10 Dec CPI). BLS dates Dec 2026 - Dec 2027 added (`macro_fwd_add_v1.json`); a signal past the
+  calendar's end (17 Nov 2027) is refused, not recorded. Nothing had been recorded yet. (2) `~/fwdQ/fwd_ecr_tags_v1.py` (cron 22:22 / 23:22 UTC weekdays) stores one
+  row of free Yahoo facts per session and derives the calm-downtrend and event-eve nights, SPY shares, frozen entry and exit, with the test's blocks. No option
+  request, no key, no spend. Checks: replayed on 2016-2025 it reproduces the record exactly (79 frozen, 11 and 5 cell trades, same blocked and dropped counts);
+  hand-built self-test of holes, early closes, open trades and the file round trip passes; independent review, 8 fixes before install (one a real crash under
+  pandas 3 from the first early-close row). Read once at the part 3 review. Model V1 unchanged.

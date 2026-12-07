@@ -51,7 +51,11 @@ def atm(q, lo, hi, off=0.0):
     return None
 
 
-MACRO = {e["date"] for e in json.load(open(os.path.expanduser("~/mm/gex/cal/macro_2021_2026.json"))) if e["kind"] in ("CPI", "NFP", "FOMC")}
+# Amendment 1 (7 Dec 2026): the first file holds no CPI / jobs date after Nov 2026, so the veto would have stopped firing for them. The BLS dates of Dec 2026 - Dec 2027
+# are added from macro_fwd_add_v1.json, and a signal whose next session lies past the calendar's end (CAL_END) is not recorded (fail closed) until the file is extended.
+CAL = json.load(open(os.path.expanduser("~/mm/gex/cal/macro_2021_2026.json"))) + json.load(open(os.path.join(HERE, "macro_fwd_add_v1.json")))
+MACRO = {e["date"] for e in CAL if e["kind"] in ("CPI", "NFP", "FOMC")}
+CAL_END = min(max(e["date"] for e in CAL if e["kind"] == k) for k in ("CPI", "NFP", "FOMC"))
 
 
 def signal_days():
@@ -76,6 +80,8 @@ def signal_days():
         sa = last < prev.low and last / prev.close - 1 <= -0.0075; sb = last < float(DL.close.iloc[i - 6:i].min())
         x = sessions[i + 1] if i + 1 < len(sessions) else None
         nx_macro = x in MACRO if x else False
+        if x and x > CAL_END:
+            log(day, "not evaluated: the event calendar ends", CAL_END, "(extend macro_fwd_add_v1.json)"); continue
         if reg and ibs <= 0.15 and (sa or sb) and not nx_macro:
             out.append(dict(day=day, tg="ECR", close=last, x=x, first=True))
     return out

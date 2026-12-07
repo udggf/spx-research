@@ -16,6 +16,8 @@
 !*results*.json
 !*report*.json
 !*verdict*.json
+# public release dates the part 3 forward recorder reads for its veto (7 Dec 2026)
+!macro_fwd_add_v1.json
 
 # data, backups, apps, environments
 databento/

@@ -24,7 +24,7 @@ Reported beside: the filed (all-period) weights on the same rows, buys and sells
 A HOLDS: the busy-hour card side is the base; next it is priced as single calls and puts at real quotes (rule first) and the forward
 record takes rule A beside rule B. FAILS: the weights were the edge; the card is rebuilt with weights fitted per fold only, or dropped.
 
-## RESULT (8 Dec 2026 ~09:44 AEST; one run; `hbo_result_v1.json`; the all-period weights reproduce the filed ones exactly)
+## RESULT (8 Dec 2026 ~09:43 AEST; one run; `hbo_result_v1.json`; the all-period weights reproduce the filed ones exactly)
 
 **Both rules HOLD by the written words, with weights that never saw the period they trade. About 40% of the filed edge was the weight fit.**
 - A CARD ANY (side at |net| >= 1): 1,195 trades on 586 days, +28.4c after cost, right 56%, score 2.92 (bar 2.5). Folds after cost:

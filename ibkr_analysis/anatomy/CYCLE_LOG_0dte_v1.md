@@ -3681,3 +3681,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Gate description (not reviewed): every up trade has gate A; gate C and all-four-gates lean the same way in both periods on 64 / 34 trades: recorded,
   not used. Lead: direction holds on both periods; four option forms costed, none passes both; on SPX quotes the ITM call (+10.4%) and wide spread
   carry it. Next: remove the exit cost by holding SPX to cash settlement (plan first); forward tally of the ITM call and wide spread.
+- **Up signal on SPX held to cash settlement RESULT: adds 2-5 points; wide spread +11.2% (t 2.49), ITM call +12.3% (t 2.39)**
+  (`PREREG_2026-12-07_up-signal-hold-to-settlement_v1.md`, `sfx_train2_v1.py`, reviewed first, one run, seen days, SPX only; entries from the filed
+  trade files, payoff from the official S&P 500 close, checked against the stamp-960 level: largest gap $2.23). Wide spread +11.2% [15:55: +7.8%],
+  paired +3.5 (t 3.81): settle replaces 15:55; years +18.8 / +17.4 / -1.6 / +8.4. ITM call +12.3% [+10.4%], paired +1.9 (t 1.99): keeps 15:55 by the
+  rule. Narrow spread +5.2% [0.0%], paired +5.2 (t 6.48), still not a trade. ATM +23.0% [+20.1%], not significant. A mechanical saving, not new
+  evidence; cannot be seen on 2019-20 (SPY settles in shares). One SPX wide spread is $3,240: over half a $5k account. Next: SPY same-day options on
+  the 2022-2023 up trades (the small-account instrument, quotes on file), plan first; a forward recorder for the three forms.

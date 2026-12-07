@@ -59,3 +59,40 @@ Changes before any number:
 4. The strike of the in-the-money call is cross-checked between the two runs that filed it (its depth in % of the level must agree).
 5. The checks on the filed entries run before the quote files are opened.
 Said here: the money figure (total profit / total price paid) is shown beside the mean of %, as in the call-spread run; no rule reads it.
+
+## RESULT (7 Dec 2026): leaving the SPX position to settle adds 2-5 points. Wide spread +11.2% (t 2.49), in-the-money call +12.3% (t 2.39), narrow spread +5.2% (t 1.48). Seen days, SPX only.
+Script at the amendment 1 commit (`8982e5d`, md5 f7b2c91a...), run once (`sfx_result_v1.json`, md5 34d0cadc..., read-only on train2; `sfx_trades_v1.csv`).
+203 trades. Close check: the stamp-960 level exists on every trade day; largest gap to the official close $2.23, median $0.38, none over $3.
+% of price paid; in brackets the 15:55 figure of the same trades.
+
+- **Wide spread B (buy 0.65% in, sell 0.65% out): +11.2% (t 2.49)**, 60% winners, median +18%, +$351 a spread on about $3,240 [+7.8%, +$241]. Paired
+  difference +3.5 points (t 3.81): **SETTLE REPLACES 15:55.** By year +18.8 / +17.4 / -1.6 / +8.4.
+- **In-the-money call: +12.3% (t 2.39)**, 57% winners, +$419 a contract on about $3,580 [+10.4%, +$360]. Paired difference +1.9 points (t 1.99): by
+  the written rule (t >= 2.0) it KEEPS 15:55. By year at settlement +20.9 / +23.2 / -2.0 / +5.3.
+- **Narrow spread A: +5.2% (t 1.48)**, 71% winners, +$118 a spread on about $2,360 [0.0%, -$3]. Paired difference +5.2 points (t 6.48): SETTLE REPLACES
+  15:55, and it is still not a trade by itself. By year +9.7 / +7.0 / -7.2 / +8.4.
+- **ATM call: +23.0% (t 2.22)** [+20.1%]; paired difference +2.9 (t 1.20): KEEPS 15:55.
+- Entry time (wide spread at settlement): 09:45-10:00 +22.4% (t 2.53, 63 trades); 10:05-10:30 -1.2%; 10:35-12:00 +13.9%; later +2.4%.
+- 2024 stays the losing year in every form (-2% to -7%); 2025 is +5% to +8%.
+
+**Against what was written first:** in-the-money call "+12% to +14%": came +12.3. Narrow spread "+3% to +5%": came +5.2. Wide spread "+9% to +11%":
+came +11.2. ATM "about no change, noisier": came +2.9, not significant. Paired t of 2.0: narrow spread yes, wide spread yes (I gave 45%), in-the-money
+call missed by a hair, ATM no. "Cannot turn the narrow spread into a trade by itself; does nothing for 2024": both held.
+
+**What this is and is not:**
+- It is a mechanical saving on seen days: the exit quote is not crossed. It is not new evidence that the signal works.
+- It applies to SPX-style options only (cash-settled). The 2019-20 check period cannot see it.
+- These are SPX prices: one wide spread is about $3,240, more than half of a $5,000 account. The small-account version is XSP (one tenth, cash
+  settled; no quotes on file) or SPY (settles in shares, so it must be sold before the close; same-day quotes for 2022-2023 are on file).
+- For the goal: +11% of the price paid a trade on about 58 trades a year is worth a forward tally; it is not $50k by itself. The trade is a total
+  loss about one time in eight, so it cannot carry half the account each time. At 10-15% of the account a trade it is roughly a doubling a year if
+  the +11% holds, and the last two years (2024 -2%, 2025 +8%) are well under it.
+
+**What follows (no reserved year):**
+- Forms for the forward tally, exits fixed: wide spread held to settlement; in-the-money call sold at 15:55 (settlement shown beside it); ATM call
+  sold at 15:55. A recorder for new days in real option prices is the next piece of work on this lead (own plan; the existing forward recorders in
+  `~/fwdQ` are the pattern).
+- **Next test, named now: the instrument a $5,000 account can hold.** SPY same-day options on the 2022-2023 up trades (quotes on file; the same days
+  on which the SPX version made +19% to +23%): in-the-money call and wide spread sold at 15:55, real quotes. It says whether the small-account
+  version keeps what the SPX version shows, or loses it to SPY's exit cost. Plan and review first.
+- Model V1 does not change on this file.

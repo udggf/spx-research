@@ -35,6 +35,7 @@ VAULT_URL = os.getenv("SAFE_PASSAGE_VAULT_URL", "http://127.0.0.1:8788")
 SLIP, CAP = 0.01, 0.56
 MIN_SHARES = 5.0                            # the 15-minute markets' orderMinSize (read 20 Nov 2026)
 CANCEL_AFTER_S = 2.0                        # live mode: cancel any unfilled remainder this long after sending
+SETTLE_AFTER_S = 20                         # a result is looked for from this long after the window ends (was 120; the winner was named at 29-65 s, 7 Dec 2026)
 PENDING_STALE_S = 60.0                      # startup recovery: PENDING rows older than this become POST_UNKNOWN
 REREAD_AFTER_S = 0.75                       # live mode: an order read that shows less than the full size is read once more after this
 OPEN_BET_S = 3600.0                         # an unsettled order younger than this still counts in today's stop after midnight UTC
@@ -751,7 +752,7 @@ class SignerExecutor(DryRunExecutor):
 
         def due(r: dict) -> bool:
             return (r.get("mode") == "live" and r.get("pnl") in ("", None) and bool(r.get("market_id"))
-                    and r.get("status") in ("FILLED", "PARTIAL", "SENT_CANCEL_FAILED") and int(r["t0"]) + 900 + 120 <= time.time())
+                    and r.get("status") in ("FILLED", "PARTIAL", "SENT_CANCEL_FAILED") and int(r["t0"]) + 900 + SETTLE_AFTER_S <= time.time())
 
         ups: dict = {}
         for mid in sorted({r["market_id"] for r in self.ledger.rows() if due(r)}):   # network first, on a throwaway snapshot

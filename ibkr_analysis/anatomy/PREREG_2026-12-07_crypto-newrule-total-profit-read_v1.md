@@ -58,3 +58,15 @@
 - Known before computing: the review gave t of daily totals 2.17 for S1-base alone and 2.74 for M2 alone; either and both-clear are not known.
 - The forward reads rank the same four rules by Sharpe. The group lines above (dropped / confirmed) stay as written. With 19 days the ratios will not be
   statistically separable; the choice is the owner's criterion applied to the evidence there is.
+
+## RESULT of the Sharpe addition (7 Dec 2026, ~15:50 AEST): a tie between either model and M2 alone; by the tie rule either model keeps the order rule
+`crypto_realask_sharpe_v1.py`, 19 days, four coins, margin 0.03, flat stake. Annualised daily Sharpe (per-day mean / sd in stakes):
+- Either model: **12.0** (+4.01 / 6.41), total +76.2; on 15-minute windows 13.1; $10 fill 11.4; published fee 13.7.
+- M2 alone: **12.0** (+2.66 / 4.23), total +50.5; windows 12.9; $10 fill 11.6; published fee 13.4.
+- S1-base alone: 9.5 (+2.94 / 5.91), total +55.9. Both models clear: 9.1 (+1.63 / 3.40), total +30.9.
+- Shown only: either at 0.04 10.2, at 0.05 11.5; M2 at 0.02 7.1, at 0.04 7.3.
+- Resampling the 19 days 20,000 times: either model has the highest Sharpe in 51% of resamples, M2 alone in 46%, the other two in 3%.
+  90% range of each ratio about 4.5 to 23: the two leaders cannot be told apart; both are clearly ahead of S1-base alone (highest in 0.6%).
+- **Tie within 0.1, so the rule with more total profit keeps the order rule: either model (v1.8 as deployed, no change).**
+- A Sharpe of 12 on 19 in-sample days is not a forecast: the margin sits on this sample's peak and the rule was built on it. The forward reads rank the
+  four rules by Sharpe on new windows.

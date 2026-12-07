@@ -48,3 +48,7 @@ Owner: "If data no tezort daya bento limit 50 approved", confirmed as **US$50**.
 - Never pull calendar 2021 or anything from 20 Nov 2025 on. Pulls for the held-out years (2017-18, 2024 - 19 Nov 2025) may be downloaded but not read
   by a screen.
 - The hourly record's own option book keeps its separate US$0.10 cap; do not touch `hc_fwd/spend.json`.
+
+## Entry test: fill rule (from the cost research filed in `RESEARCH_2026-12-07_next-hour-predictors_claims_v1.md`)
+A resting bid is filled only when a later 1-minute bar trades strictly BELOW the bid price; a touch is not a fill. Report the trades missed (and what
+they would have paid) beside the trades filled, and judge on money a year including the missed ones as zero, not on mean per filled trade.

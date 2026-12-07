@@ -21,3 +21,15 @@ Note: our card's votes are of the "plain TA" kind the reply calls dead; our own 
 Test order (cheap, data on file, each with its own prereg): 3 same-slot lag; 5 VIX-conditioned reversal; 1 day-move continuation at 14:35; 2 size
 forecast (as an option-choice tool). 4, 6, 7, 8 after those. Screening years as the wide screen: 2019-20 and 2022-23 only; 2017-18 and 2024 - 19 Nov
 2025 held out.
+
+## Second reply (owner pasted 8 Dec 2026 ~00:00 AEST): execution cost of SPY shares - claims and our status
+- Claim: round trip in SPY shares for small size is about 0.4-0.75 bps (1-cent spread = 0.137 bps, fees about 0.07-0.09 bps a leg, tiny impact under
+  about 1,000 shares, a little drift from the delay between signal and fill); stress days about 0.7-1.25 bps. NOT checked against a primary source.
+- Our status: the hourly card charges 9 cents per $680 = 1.32 bps round trip in shares, about twice the reply's figure, so our share results are
+  costed on the safe side. It does not change the option results: those use real option bid / ask quotes plus $1.30 a contract, and the option
+  spread (about 0.8% of price on the in-the-money call) is the cost that matters for us.
+- Claim that matters tonight: a resting buy order fills almost always when price falls through it (the losing trades) and misses a large share of
+  the best trades that run away at once; never count a fill just because the low touched the bid. APPLIES to the entry test: a resting bid counts
+  as filled only when a later bar trades BELOW the bid price (not at it), skipped trades stay in the money-a-year figure as zero, and the winners
+  missed are reported beside the losers kept.
+- Not for us now: sizing rules for $1M+ and futures against SPY (we buy single options on a small account).

@@ -21,3 +21,10 @@ and never varied).
 
 ## Expected, written first
 - 6 to 10 trades a year, mean +10 to +25 bp, winners 60-65%. PASS about one in four.
+
+## Amendment 1 (independent review of `ecrn_train2_v1.py`, before any number)
+- The rule loop was found to carry only the two stated changes; the blocked nights use nothing after the close of D except one point: a Model V1 day on D is
+  fixed at 16:00, three minutes after this entry at 15:57. The block is kept as written; the trades it alone removes are shown as information.
+- Added before the run: the copied loop must reproduce the frozen rule's 79 trades (second self-check); an import-path fix; information on trades whose hold runs
+  into a later frozen-rule entry or Model V1 day (the block applies on the entry night only, so "a night Model V1 does not trade" is true of the entry night).
+- The 4-a-year bar is the average over the window, as in today's fund test.

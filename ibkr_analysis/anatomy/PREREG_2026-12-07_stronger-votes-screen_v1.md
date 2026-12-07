@@ -137,3 +137,16 @@ As addition 3 says (v2 is at least BETTER IN PART). The up trades of measure 2 (
 in) and the at-the-money call with the reviewed fills (`sfy_train2_v1.one`), on the SPY same-day quote days of 2022-2023, 2019-2020 and 2017-2018
 (half days dropped). Reading: v2's call is BETTER if its in-the-money mean is above v1's in each of the three periods; else NO GAIN ON THE CALL.
 Expected: NO GAIN (70%): nine trades in ten are the same trade. Script `svs5_train2_v1.py`, result `svs5_result_v1.json`.
+
+## RESULT of addition 4 (7 Dec 2026, `svs5_result_v1.json`): NO GAIN ON THE CALL
+
+SPY in-the-money call ($2 in), up trades with gates A, C, D, v1 against v2:
+- 2022-2023: v1 +15.5% on 62 trades; v2 +17.5% on 55 (at the money +18.5% / +21.4%).
+- 2019-2020: v1 +6.1% on 46; v2 +4.5% on 48.
+- 2017-2018: v1 -4.4% on 32; v2 +0.3% on 29.
+Above v1 in two periods, below in one: not the written "better". 121 of the priced trades are the same trade in both cards. The trades v2 removes
+were losers in all three periods (-14.5% / -8.2% / -14.6% on 10 / 3 / 7 trades); the trades it adds were mixed (-46.9% / -18.8% / +11.4% on 3 / 5 / 4).
+
+**Where the card stands after today.** In shares the card as traded beats the average day in all three periods (+88 / +89 / +41 cents, v2
++95 / +82 / +55): the direction is real and small, about 0.12% of the index a trade. The call turns that into money only when days are large
+(2022-2023). Extra votes from SPY's own chart do not change that: the nine-vote card trades nine in ten of the same trades.

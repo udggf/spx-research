@@ -3731,3 +3731,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   card signal on a trend day +17 / +12 / +27 cents, t 1.1), as events 0 of 109 (NEW0 1-hour turns high +47 / +53 / +19, t 2.4; three hourly
   "turns weak" events t -2.0). Thread: hourly momentum carries on. The card's own up signal is +24 / +30 / -8 cents over the average day. Next: votes
   from outside SPY's chart (other markets at the same minute; the option market), and the free paper recorder (card + the hourly-turn event).
+- **Card v2 (five votes + four high-score turn events), 7 Dec ~00:30 AEST 8 Dec: BETTER IN PART in shares, NO GAIN ON THE CALL** (owner: "add the
+  high score ones"; additions 3-4 of `PREREG_2026-12-07_stronger-votes-screen_v1.md`, `svs4_train2_v1.py`, `svs5_train2_v1.py`, not reviewed). Added:
+  NEW0 1-hour turns high (up); RSI 1-hour turns low, a bigger chart turns stretched low, daily Bollinger turns low (down). First up signal, no
+  gates, over the average day: v1 +24 / +30 / -8 -> v2 +48 / +53 / +3 cents (score 1.3 -> 2.8; the down votes cancel weak up signals). As traded
+  with gates: v1 +88 / +89 / +41, v2 +95 / +82 / +55 (both 2.8). SPY ITM call: 2022-23 +15.5 -> +17.5%, 2019-20 +6.1 -> +4.5%, 2017-18 -4.4 -> +0.3%.
+  Correction: the gated card beats the average day by ~+77 cents (not +25: that was the ungated signal). Next: votes from outside SPY's chart
+  (other markets at the same minute, the option market), same method; recorder records v1 and v2.

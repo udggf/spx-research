@@ -20,7 +20,7 @@ The idea comes from seeing 2017-18 fail, and all four periods have been read for
 If the sell side is positive in one regime in all periods that have trades there: a sell-side form "D3 only in that regime" is written as
 its own prereg and goes to the forward paper record beside U2 (puts priced at real quotes first, on file to 2023).
 
-## RESULT (8 Dec 2026 ~08:26 AEST, one run, `hbr_result_v1.json`): description, no verdict
+## RESULT (8 Dec 2026 ~08:24 AEST, one run, `hbr_result_v1.json`): description, no verdict
 Busy-hour SELL (D3), shares after cost, four periods in order 2017-18 / 2019-20 / 2022-23 / 2024-25:
 - SPY above its 200-day average: +18.3c (35) / +49.3c (92) / +56.3c (39) / +35.8c (73). Positive in all four. 239 trades.
 - VIX at or under 20: +51.3c (36) / +30.2c (47) / +36.7c (35) / +37.6c (63). Positive in all four. 181 trades.

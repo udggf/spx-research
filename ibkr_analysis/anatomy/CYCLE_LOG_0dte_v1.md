@@ -3575,3 +3575,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   correlation 0.88 (the "shares rank nights wrongly for calls" point does not hold in general). After strong closes both call and put lose 20-30 points. Friday
   calls cost the same against VIX as other nights. End-of-day events on SPY closed in option terms too; Model V1 unchanged.
   Next: turn of the month as a one-day call (the one cell where the two rankings differ; +15.9 points in-sample on 1,080 nights), by period, then real quotes 2022-25.
+- **Scorecard blend and candle inputs under the real-ask rule, 7 Dec ~04:37 AEST: no candidate replaces S1-base by the rule** (`PREREG_2026-12-07_crypto-realask-variants_v1.md`).
+  BTC / ETH, margin 0.03: S1-base +10.5% (241); M2 scorecard blend +19.0% (113, all weeks positive, misses the 150-trade line); S1-candle +13.3% (266,
+  last week -4.0%). Both forecast better (logloss 0.68595 / 0.68563 vs 0.68684). Flow inputs about zero. Next: the three models on SOL / XRP.

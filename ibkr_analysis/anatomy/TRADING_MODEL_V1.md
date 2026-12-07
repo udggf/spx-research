@@ -34,10 +34,6 @@ because F1 signals can come several days in a row.
 - Evidence: SPY 2016 - Nov 2025, the rule as the owner's playbook states it: 79 trades, 77% winners, +52.8 bp a trade (t 3.55), 7 of 8 years positive; 49 of the 79
   on days parts 1 and 2 do not trade (+50 bp, 80% winners).
 - Forward record: train2 `~/fwdQ/fwd_ecr_recorder_v1.py`, counts from 7 Dec 2026; first look at 10 signals.
-- Evidence re-read, 7 Dec 2026, with the event calendar a trader could really have had (scheduled Fed days only; CPI / jobs eves vetoed in 2016-2020 too, as
-  the forward recorder does): 76 trades, 79% winners, +64.0 bp a trade (t 3.87), 7 of 8 years positive. The rule STANDS. Four 2016-2020 trades leave, one enters
-  (20 Mar 2020, +606 bp); the other 75 average +56.7 bp. `PREREG_2026-12-07_exhaustion-close-knowable-calendar_v1.md`. The first figures above stay for the record.
-- Tagged beside the record, free, shares only (owner 7 Dec: "Yes"): the two kinds of night the rule removes (calm downtrend; event eve). No rule change.
 
 ## How the parts fit
 - Same day for both: 6 of setup 1's 17 days (2023-2025) were also F1 days (5 of 6 won at 10:30, +64% average); setup 1's own 11 days: 8 won, +40% average.

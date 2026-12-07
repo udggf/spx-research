@@ -28,7 +28,7 @@ def bars():
     real = os.path.join(HOME, "mm", "in", "moomoo", "1m")
     for kind, (lo, hi) in SPAN.items():
         assert hi <= LASTREAD
-        P = pd.read_parquet(PANEL, filters=[("d", ">=", lo), ("d", "<=", hi)]); assert len(P) and P.d.max() <= hi <= LASTREAD and P.d.min() >= lo
+        P = pd.read_parquet(PANEL, engine="pyarrow", filters=[("d", ">=", lo), ("d", "<=", hi)]); assert len(P) and P.d.max() <= hi <= LASTREAD and P.d.min() >= lo
         me = P.m.to_numpy(int) + 1                                              # the file labels a bar by its first minute; moomoo by its last
         P["time_key"] = P.d + " " + pd.Series(me // 60, index=P.index).astype(str).str.zfill(2) + ":" + pd.Series(me % 60, index=P.index).astype(str).str.zfill(2) + ":00"
         d = os.path.join(ROOT[kind], "in", "moomoo", "1m", "SPY"); os.makedirs(d, exist_ok=True)
@@ -97,7 +97,8 @@ def read():
     T["ds"] = T.d.astype(str).str[:4] + "-" + T.d.astype(str).str[4:6] + "-" + T.d.astype(str).str[6:8]; assert T.ds.is_unique and (T.ds >= FIRST).all() and (T.ds <= LAST).all()
     n_days = int(len(T)); T = T[f3(T)].reset_index(drop=True)
     vx = pd.read_csv(os.path.join(HOME, "mm", "oos", "VIX_yahoo_daily.csv")); vx["date"] = vx.date.astype(str).str[:10]; vx = vx[(vx.date >= "2016-12-01") & (vx.date <= LAST)].dropna(subset=["close"]).sort_values("date"); assert vx.date.is_unique
-    vd, vc = vx.date.to_numpy(), vx.close.to_numpy(float); T["vix"] = [float(vc[np.searchsorted(vd, x) - 1]) for x in T.ds]          # the last close BEFORE the trade day
+    vd, vc = vx.date.to_numpy(), vx.close.to_numpy(float); vi = np.searchsorted(vd, T.ds.to_numpy()); assert (vi > 0).all(), "VIX file starts after a trade day"      # amendment 1
+    assert all((pd.Timestamp(x) - pd.Timestamp(vd[i - 1])).days <= 5 for x, i in zip(T.ds, vi)), "stale VIX close"; T["vix"] = vc[vi - 1]                          # the last close BEFORE the trade day
     drops = dict(days_with_a_signal=n_days, frozen_up=int((T.s > 0).sum()), frozen_down=int((T.s < 0).sum()), up_no_spy_file=int(((T.s > 0) & ~T.ds.isin(FILES)).sum()), down_no_spy_file=int(((T.s < 0) & ~T.ds.isin(FILES)).sum()),
                  up_half_day=int(((T.s > 0) & T.ds.isin(FILES) & T.ds.isin(HALF)).sum()), down_half_day=int(((T.s < 0) & T.ds.isin(FILES) & T.ds.isin(HALF)).sum()))
     J = T[T.ds.isin(FILES) & ~T.ds.isin(HALF)].reset_index(drop=True)
@@ -127,7 +128,8 @@ def read():
     U = res["sides"]["UP"]; order = ["HOLDS", "SAME SIGN", "DOES NOT HOLD"]; rd = {}
     for a in ("ITM", "ATM"):
         lo = U["by_vix"].get("under 15", {}); pays = any(Y.lab(lo.get(k, {})) == "HOLDS" for k in (a, a + "_at0")) and all(Y.lab(lo.get(k, {})) == "HOLDS" for k in (a, a + "_at0"))
-        rd[a] = dict(whole_period=max(Y.lab(U["all"][a]), Y.lab(U["all"][a + "_at0"]), key=order.index), under_15=lo.get(a, {}), PREDICTION="CONTRADICTED" if pays else "STANDS")
+        rd[a] = dict(whole_period=max(Y.lab(U["all"][a]), Y.lab(U["all"][a + "_at0"]), key=order.index), under_15=lo.get(a, {}),
+                     PREDICTION="NOT JUDGED (fewer than 5 trades under 15)" if lo.get(a, {}).get("n", 0) < 5 else ("CONTRADICTED" if pays else "STANDS"))   # amendment 1
     res["reading"] = rd
     D.to_csv(os.path.join(HERE, "sfz_trades_v1.csv"), index=False); json.dump(res, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); print(json.dumps(res, default=float))
 

@@ -62,3 +62,21 @@ calmest year on record; 2018 had two volatile stretches. Neither year has been u
 - Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfz_train2_v1.py bars | prep overlap | prep early | check | read`
+
+## Amendment 1 (7 Dec 2026, after the independent review of `sfz_train2_v1.py`, before the overlap check and before any 2017-2018 number)
+
+Reviewer: an independent read-only agent (source and markdown only; nothing run, no data opened). Fixes made:
+
+1. **VIX lookup guarded (blocker).** The run stops if the VIX file starts after a trade day or if the close used is more than 5 calendar days before
+   the trade day. Without this a missing row would silently give a wrong band.
+2. **Small under-15 group.** With fewer than 5 up trades under VIX 15 the prediction is written `NOT JUDGED`, not `STANDS` (the plan was silent; a
+   group that small cannot support either word).
+3. **The 2016-2023 file is read with the pyarrow engine named**, so the date filter removes rows before they are loaded (22 Dec 2020 is the last
+   row read). The bars written before this amendment were read the same way (pyarrow 26 is the default engine on the server; last date printed
+   2020-12-22).
+
+Notes recorded, no change: the in-the-money option is $2 in the money as in every earlier run; its depth in percent of the index is written beside the
+result (SPY was near 250 in 2017-2018, so $2 is deeper in percent than in 2022-2023). The "extra trades" share is counted against the reviewed count,
+which is harsher than the plan needs. The 2017 option files have the same layout as the 2022 files (schema compared, no price read).
+
+Run before this amendment (inputs only, no result): `bars` and `prep overlap` (2019-2020 inputs rebuilt, 37,235 decision rows).

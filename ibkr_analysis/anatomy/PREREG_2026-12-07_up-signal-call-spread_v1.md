@@ -93,3 +93,61 @@ Changes before any number:
    because on SPX a shallower strike is taken when the 0.65% one has no valid quote at t0. On the down side only the level is checked against the
    earlier run (the SPX file of that run holds no strike column).
 5. The trade file is written before the result file is locked.
+
+## RESULT (7 Dec 2026): DOES NOT PAY. The direction is there at mid-prices in both periods (+6.9% / +11.7% of debit); crossing two legs each way cost 7 points on SPX and 18 on SPY 2019-20.
+Script at the amendment 1 commit (`29fc570`, md5 d7c2f9b5...), run once (`sfs_result_v1.json`, md5 604b6f08..., read-only on train2; `sfs_trades_v1.csv`).
+203 SPX and 71 SPY card-UP trades, level and ATM strike rebuilt identically (asserted); every trade has both legs at entry and exit on arms A, B and
+the mirror (no missing fill, so the second figure equals the main one); no SPY trade left out by the range guard. Seen days: a design step. % of debit.
+
+**Arm A (buy about 0.65% in the money, sell the ATM strike), card UP: the verdict.**
+- SPX 2022-25: **+0.0% a trade (t 0.01)**, 70% winners, median +20%, -$3 a spread on a median debit of $2,360 (width $30, debit 73% of width). Money
+  figure (total profit / total debit) -0.1%. By year +3.1 / +3.5 / -13.1 / +3.1.
+- SPY 2019-20: **-6.5% (t -1.58)**, 49% winners, -$9 a spread on $152. Money figure -5.9%. 2019 -1.8%, 2020 -11.6%.
+- Pooled -1.7% (t -0.62); 3 of 6 years above 0. Mean above 0 in neither period: DOES NOT PAY.
+
+**Why (where it won and lost):**
+- **At mid-prices the same spreads made +6.9% on SPX (t 1.93) and +11.7% on SPY (t 2.47); pooled +8.1% (t 2.78).** By year at the mid: 2019 +14.6,
+  2020 +8.4, 2022 +14.8, 2023 +9.8, 2024 -8.5, 2025 +8.5. That is the size written first (share drift x net delta, about +9% of debit).
+- **Cost took all of it: 6.9 points of debit on SPX, 18.2 points on SPY 2019-20** (written first: 4-5). Two legs are crossed twice, and at 15:55 a day
+  that closed just past the sold strike still has the sold call carrying time value: on SPY the trades that closed beyond K made +9% (69% winners)
+  where the payoff at expiry would be about +30%; on SPX +29% (all winners).
+- **The day closed beyond the sold strike 63% of the time in BOTH periods** (between the strikes 25% / 30%; below the bought strike 12% / 7%). On
+  down-signal days the put version closed beyond its strike 44% / 46% of the time.
+- **Direction with the structure taken out (A minus the mirror put spread, same trades): +18.2 points on SPX (t 2.88), +13.4 on SPY (t 1.71), pooled
+  +16.9 (t 3.33).** The mirror lost 18.1% / 19.9%.
+- 2024 lost at the mid as well (-8.5%): the card had no direction that year, as every earlier test found.
+
+**Arm B (sell about 0.65% out of the money instead):** SPX +7.8% (t 1.80), 60% winners, +$241 a spread on $3,240, money figure +7.2%; by year +15.6 /
++13.1 / -5.9 / +6.0. SPY 2019-20 +0.0% (t 0.01). Pooled +5.8% (t 1.65). Cost 3.7 points on SPX, 10.7 on SPY. It behaves like the single in-the-money
+call (+10.4% / +1.9% on the same trades).
+
+**Entry time (SPX, arm A / arm B):** 09:45-10:00 +6.1 / +19.7 (t 2.37, 63 trades); 10:05-10:30 -6.7 / -4.9; 10:35-12:00 +0.2 / +9.6; later -2.3 / -0.7.
+SPY 2019-20 does not repeat it (09:45-10:00 -14.7 / -8.3 on 18 trades; 10:05-10:30 best). Not a rule.
+
+**Down side (put spread on card-DOWN days, shown only):** SPX -3.2% (t -1.16), SPY -11.9% (t -2.77); against the mirror call spread +0.4 / -2.3
+points: no direction, as before.
+
+**Against what was written first:** arm A on SPX "+1% to +6%": came 0.0 (just under). SPY "-4% to +5%": came -6.5 (under). "DOES NOT PAY 55%": came.
+A minus mirror above 0 in both: came. The structure's own premium "above 0 in 2019-20": wrong at quotes (-13.2; costs), about +5 at the mid. Arm B
+"SPX +5 to +10, SPY about 0": came. Down side "-5 to 0": SPX yes, SPY worse. My cost guess (4-5 points) was the error: real two-leg cost is 7 and 18.
+
+**Description on seen days, not reviewed (`sfs_diag_train2_v1.py`): the up trades by gate.** Every frozen up trade already has gate A (with the day's
+move). Gate C (above VWAP, at most 2 crosses) leans the same way in both periods (SPX 48 trades: shares +116 cents, in-the-money call +14.6%, arm B
++14.3%; SPY 16 trades: +116 cents, +13.6%, +10.6%), and so do the trades with all four gates (26 / 8 trades: in-the-money call +19.7% / +21.4%). 64
+and 34 trades over five and a half years: too few to act on, and chosen after seeing both periods. Recorded, not used.
+
+**Where the lead stands, plainly:**
+- The up signal's direction is the same in both open periods: shares +0.11-0.13% a trade, +8% of a spread's debit at the mid (t 2.8 pooled), call
+  spread over put spread by 17 points (t 3.3), the day closing past the entry level 63% of the time.
+- Four option forms are now costed on both periods (ATM call, in-the-money call, narrow spread, wide spread). None passes both. On present-market
+  quotes (SPX 2022-25) the single in-the-money call (+10.4%, t 2.0) and the wide spread (+7.8%) carry it; the narrow spread does not. On 2019-20 costs
+  nothing does.
+- The wall is now measured: it is the cost of getting in and out, against an edge of about a tenth of a percent of the index a trade.
+
+**What follows (no reserved year):**
+- **Next test, named now: take the exit cost away.** SPX options settle in cash at the close, so the in-the-money call and the spreads can be left to
+  expire instead of being sold at 15:55: no exit quote to cross and no exit commission. Same trades, SPX 2022-25, real entry quotes, payoff from the
+  index's own close. It cannot be checked on 2019-20 (SPY options settle in shares, which a small account cannot take), so it is a design step on the
+  present-market files and its judge is the forward tally. Plan and review first.
+- The forward tally on new days carries the in-the-money call and the wide spread beside the plain ATM call (free).
+- Model V1 does not change on this file.

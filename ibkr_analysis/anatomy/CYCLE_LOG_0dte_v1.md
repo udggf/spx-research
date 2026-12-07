@@ -3672,3 +3672,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   winners, +$360 on $3,580; years +21.8 / +18.8 / -6.1 / +5.0); SPY +1.9% (t 0.28, -$5 a contract). Lead: direction holds on both periods (call beats put
   by 43-45 points; shares +77 / +80 cents); an option that needs size paid in 2022-23 only. Next: a call spread (paid for direction, not size) on both
   open periods, real quotes on both legs, plan first; forward tally of the ATM and ITM call beside it.
+- **Up signal as a call spread RESULT: DOES NOT PAY; direction is there at the mid, two-leg cost eats it**
+  (`PREREG_2026-12-07_up-signal-call-spread_v1.md`, `sfs_train2_v1.py`, reviewed first, one run, seen days; owner "go"). Arm A (buy 0.65% in the money,
+  sell ATM, hold to 15:55): SPX 2022-25 +0.0% of debit (t 0.01, 203 trades, 70% winners, -$3 on $2,360); SPY 2019-20 -6.5% (t -1.58, 71 trades);
+  pooled -1.7%; 3 of 6 years above 0. At the mid: +6.9% / +11.7% (pooled +8.1%, t 2.78; 5 of 6 years above 0, 2024 -8.5). Cost of two legs each way:
+  6.9 points on SPX, 18.2 on SPY (my guess was 4-5). Day closed beyond the sold strike 63% in both periods. A minus mirror put spread +18.2 (t 2.88) /
+  +13.4 (t 1.71), pooled +16.9 (t 3.33). Arm B (sell 0.65% out): SPX +7.8% (t 1.80, +$241 on $3,240), SPY 0.0. Down side: no direction (-3.2 / -11.9).
+  Gate description (not reviewed): every up trade has gate A; gate C and all-four-gates lean the same way in both periods on 64 / 34 trades: recorded,
+  not used. Lead: direction holds on both periods; four option forms costed, none passes both; on SPX quotes the ITM call (+10.4%) and wide spread
+  carry it. Next: remove the exit cost by holding SPX to cash settlement (plan first); forward tally of the ITM call and wide spread.

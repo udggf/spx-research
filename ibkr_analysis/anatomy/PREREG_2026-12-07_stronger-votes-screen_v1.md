@@ -350,3 +350,14 @@ about +3% a trade to match it. Script `svs10_train2_v1.py` (not reviewed; the pr
   average to the close). The hourly weights were scored on a one-hour hold and that is what they find.
 - By entry hour and by year nothing is steady (cells of 6-18 trades).
 So the 60-minute hold stays the form for the hourly card.
+
+## Addition 10, written before any number: the 60-minute hourly call by the prior day's VIX
+
+**Why.** Filed earlier for the hold-to-close card: prior-day VIX is the only measure that ranks the size of the move, and its calls lost under
+VIX 15 in every period. The hourly call pays a fixed cost each trade (spread, commission, an hour of time value: about 5% of the price), so it
+should need hours that move enough. Same band rule, no new cut-off.
+**What.** The priced trades of addition 8 (`svs9_trades_*_v1.csv`, ITM call, 60-minute hold), split by the last VIX close before the trade day
+(`~/mm/oos/VIX_yahoo_daily.csv`, as `sfz_train2_v1.py`): under 15 / 15 to 20 / 20 and over. Bars 2.5, 3, 4.
+**Reading (3 points).** VIX SPLIT HOLDS if, in each period with at least 20 trades on both sides, the mean at VIX 15 and over is above the mean
+under 15, and the mean at 15 and over is above zero in every period. Else DOES NOT HOLD. **Expected:** HOLDS 55%.
+Script `svs11_train2_v1.py` (description on trades already priced; not reviewed), result `svs11_result_v1.json`.

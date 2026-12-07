@@ -19,3 +19,6 @@
 - No option is recorded: the option leg would need paid quotes and is added only on the owner's yes to an amount.
 - Known limit: Yahoo's volume is not the same feed as the test's; the rule ranks each day against its own previous 20 sessions on the same feed.
 - Counts from 8 Dec 2026. First forward JOLTS day: 5 Jan 2027. First look: after 5 JOLTS signals or 24 months, whichever comes first, beside the control rows.
+
+## Amendment 1 (review of the recorder, before it was installed)
+- A row that holds only a note (a missing bar, short volume history) is retried on later runs instead of being final. The backfill reaches 29 days. The summary is written before the first signal. The 20 previous sessions are full sessions only (half days left out), as in the test. No look-ahead or bar-label error was found.

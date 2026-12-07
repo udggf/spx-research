@@ -3770,3 +3770,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   all 58 measures on SPY's own chart are used up at both holds.
 - **Clock correction (7 Dec 2026, 22:25 AEST):** the entries above labelled "8 Dec ~01:15 ... ~03:30 AEST" (weighted ladder, 2.5-point rung, hourly
   card, hourly call, first signal to the close, VIX split) were all on 7 Dec 2026, evening AEST; git commit times are the record.
+- **Hourly card: owner "APPROVED" (7 Dec 2026, evening AEST) -> code review, freeze, forward paper record.** Independent review of additions 3 / 7 / 8:
+  no blocking finding; all 591 option trades repriced from the raw quotes by the reviewer (differences 0.0). Finding that matters: the 3-point
+  bar sits on rounded points (short-stretch vote alone 2.98 -> 3.0; hourly turn + solid candle + heavy volume 1.1 + 1.4 + 0.5): without those
+  trades the call is +0.6 / +1.2 / +1.5% (filed +1.5 / +1.3 / +1.5) and 2022-25 shares +8.7c (filed +14.1c). Small: after-hours holds on
+  13:00-close days in the shares rows; 3-7 Jan 2022 look-back bars (3-point rung unchanged). Rule written:
+  `PREREG_2026-12-07_hourly-card-forward-paper_v1.md` (frozen as filed, net stored so the above-3.0 reading is possible; counted from 8 Dec 2026;
+  first look 30 trades, verdict 90). Recorder `hc_fwd_record_train2_v1.py`: parity on Oct-Dec 2023 = 52 of 52 filed rows; under a second
+  independent review before the freeze file and the cron line. Option book not started: needs the owner's yes to US$0.10 for the life of the record.

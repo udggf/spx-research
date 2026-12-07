@@ -122,3 +122,15 @@ stand-in price. That prereg's rule: rescore before any freeze. This amendment is
 - Next, named: (1) dry-run read of "buy when p_side >= real ask + fee + margin" on new-rule windows - prereg before the first read;
   (2) stage 2 on real asks (inputs: p_side minus ask, spread, Up/Down depth, ask change t0-20 -> t0-5), first fit on the 3,416 old-rule books;
   (3) volatility forecast for the remaining 15 minutes as a stage-1 input; (4) Antigravity's second-by-second order-flow inputs.
+
+## Amendment 3 (7 Dec 2026, ~13:42 AEST, before it is run): stage 2 on real asks, first fit on the old pilot's 3,482 recorded books
+Owner, 7 Dec: "Do those now". Carbon review #2: a second stage must know something stage 1 does not - the real book.
+- Rows: every window with a recorded t0-5 s book (16 Nov - 4 Dec 2026), S1-base walk-forward side. Label: that side won at the ACTUAL settlement.
+- Inputs known at t0-5 s: logit of the model's chance; logit of the best ask; ask minus bid on that side; ask_up + ask_dn - 1; log of dollars at the
+  best ask; head start aligned to the side. Model: logistic regression on standardised inputs (few parameters; 3,482 rows cannot carry more).
+- Test: leave one week out (16 - 22 Nov, 23 - 29 Nov, 30 Nov - 4 Dec); every row scored by the fit that did not see its week.
+- Rules compared on those rows, return at the recorded ask and actual settlement: S1 = p_side >= ask + fee + 0.03 (the forward rule);
+  S2 = stage-2 chance >= ask + fee + 0.03; GATE = S1 and stage-2 chance >= ask + fee.
+- Kept only if S2 or GATE beats S1's mean by >= 2 points a trade with >= 150 trades and all three weeks positive. Script `crypto_newrule_stage2ask_v1.py`.
+- Expected, written first: not kept (too few rows; the ask is already in S1's rule). The coefficients are reported either way: do spread, depth or
+  the two asks' sum carry anything.

@@ -22,7 +22,8 @@ from newrule_feats import features, FEATS
 from newrule_m2 import M2
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.9"   # v1.9 (7 Dec, owner: "go all approved"): the order limit is the cap itself, not best ask + 1c
+VERSION = "newrule_paper_v1.10"   # v1.10 (7 Dec, owner: "the ledger should update the second it resolves"): results are booked every 5 s between windows (settle_soon), not once per 15-minute pass; the order rule is unchanged
+# was "newrule_paper_v1.9"   # v1.9 (7 Dec, owner: "go all approved"): the order limit is the cap itself, not best ask + 1c
 # was "newrule_paper_v1.8"   # v1.8 (7 Dec, owner: "the only key is that it makes more profit"): order if EITHER model clears (S1-base or M2), PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md
 # was "newrule_paper_v1.7"   # v1.7 (7 Dec): the order rule uses the M2 scorecard blend snapshot (PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md, PASS); S1-base stays logged
 # was "newrule_paper_v1.6"   # v1.6 (7 Dec): review fixes - no order later than 2.5 s before the open, lookups retried together,
@@ -226,6 +227,16 @@ async def main():
             b = await read_book(c, tok, t0_); return {"asks": b["asks"], "bids": b["bids"]}, b.get("err", ""), b["at"]
         EX, how = await asyncio.to_thread(build_executor, out, rb); print(f"order path: {how}", flush=True)
         if isinstance(EX, live_exec.SignerExecutor): keep.add(asyncio.create_task(EX.recover_when_stale()))
+        async def settle_soon():                                                     # v1.10: book a real order's result within seconds of the market resolving.
+            while True:                                                              # No network call unless a filled order is waiting for its result (EX.settle reads the
+                await asyncio.sleep(5)                                               # ledger first); quiet from 100 s before each open to 5 s after it (the order seconds).
+                if not 5 <= time.time() % 900 <= 800: continue
+                try:
+                    n = await EX.settle(lambda mid: market_outcome(c, mid))
+                    if n: print(f"LIVE settled {n} order(s)", flush=True)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"LIVE settle error: {exc!r}", flush=True)
+        if isinstance(EX, live_exec.SignerExecutor): keep.add(asyncio.create_task(settle_soon()))
         def submit_done(task):                                                       # an order task that failed must show in the log
             keep.discard(task)
             if not task.cancelled() and task.exception() is not None: print(f"order task error: {task.exception()!r}", flush=True)

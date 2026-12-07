@@ -3797,7 +3797,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   NO NEW VOTE. 9 measures (QQQ / IWM / biggest 7 / SMH against SPY, HYG, TLT, UVXY surprise), 36 tries, build + check: 0 PASS, 1 LEAN (biggest 7
   stocks newly leading SPY over the last hour: next hour +18.7 / +26.6c, score 2.78). Index-fund lead-lag does not carry into SPY's next hour.
   Frozen record untouched. Next: the option market's own hour.
-- 7 Dec 2026 ~23:30 AEST. Hourly card step 4b, votes from the option market's own hour (`PREREG_2026-12-07_hourly-option-hour-votes_v1.md`,
+- 7 Dec 2026 ~23:20 AEST. Hourly card step 4b, votes from the option market's own hour (`PREREG_2026-12-07_hourly-option-hour-votes_v1.md`,
   `hoo_train2_v1.py`): NO NEW VOTE. 4 measures (implied move change, implied against realised, skew, skew change), 16 tries, three periods:
   0 PASS, 0 LEAN. Option prices carry size, not direction; skew rising = slightly weaker next hour (-2.3, under the bar). Description: the card's
   call paid +3.6 / +2.9 / +3.4% when options got dearer over the last hour against -2.5 / +2.1 / -0.8% when they got cheaper; same order for

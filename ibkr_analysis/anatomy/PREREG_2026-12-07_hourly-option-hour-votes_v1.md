@@ -63,7 +63,7 @@ Any PASS 8%; BIGGER EDGE 4%. An option-side tilt in the call's own return by thi
 - Nothing: step 4 is closed for these two families; the hourly card stands as frozen and the forward record judges it. The next angle for a bigger
   edge per trade is then the entry itself (the first minutes after the decision), written first.
 
-## RESULT (7 Dec 2026 ~23:30 AEST = 13:30 UTC, one run, `hoo_result_v1.json`): NO NEW VOTE
+## RESULT (7 Dec 2026 ~23:20 AEST = 13:20 UTC, one run, `hoo_result_v1.json`): NO NEW VOTE
 
 Parity held (3-point trades on quote days 143 / 111 / 78 and quote days 412 / 306 / 248, as the filed option run). Values on 91-100% of rows.
 16 tries, **0 PASS, 0 LEAN**.

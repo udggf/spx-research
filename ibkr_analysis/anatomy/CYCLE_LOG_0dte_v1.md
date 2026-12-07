@@ -3620,3 +3620,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   small-range year: the trade is long the size of the day's move, and one option price paid on a 14.7-VIX day buys less move than it needs. That makes the
   option form the open question: a low-VIX day also has a cheaper option. Next: the same trades on real same-day SPX option quotes (allowed days from Apr
   2023, which includes 2024), plan first, result in % of the price paid by year and by VIX band. 2021 stays closed.
+- **Independent review of the M2 result, 7 Dec ~15:20 AEST: reproduces, no leakage, but TOTAL profit does not favour M2 alone** (`REVIEW_2026-12-07_m2-scorecard-blend-independent_v1.md`;
+  owner: "the only key is that it makes more profit"). 18 days, four coins, units of stake: S1-base +55.9 (500 trades), M2 +50.5 (277), either model clears
+  +75.2 (575; $50 fill +54.6). The trades M2 drops made +26.0 units; the trades only M2 takes +19.4. My swap rule judged profit per trade: withdrawn.
+  Dry run v1.8 orders when either model clears (rule made after seeing the sample). Next: forward total-profit read of the three rules and the two
+  "only" groups, 14 Dec interim, 21 Dec decision (`PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md`).

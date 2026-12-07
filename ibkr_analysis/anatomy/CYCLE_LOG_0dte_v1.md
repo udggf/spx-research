@@ -3602,3 +3602,21 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (t 2.09; 2019 +37, 2020 +93; calls +79, puts +52); ungated +54.8 (t 2.30). Reading: the gate as a whole did not separate on the check (gated vs rejected
   t 0.38); only D held in both periods (+57 / -18, +92 / +47); the exit (to the close, not 60 minutes) is what changed the size. 2024 loses; calls carry it.
   Next: the same trades on real same-day SPX option quotes (allowed days from Apr 2023); the one read of calendar 2021 as the judge needs the owner's go.
+- **Follow-through trade: why 2024 lost, and what the result depends on (owner, 7 Dec: "Don't open it yet ... I want to understand why 2024 failed. What's
+  the dependency on a rule?")** (`sft_diag_train2_v1.py`, `sft_diag_result_v1.json`). DESCRIPTION ONLY on the allowed years (2019-2020, 2022 - Nov 2025): not
+  reviewed, no rule chosen, 2021 not opened; reproduces the frozen gated figures (asserted). SPY cents after 9.
+  2024 (119 trades, -57.1): lost on calls (-73) and puts (-49), in both halves (-51 / -63), in every VIX band, under every vote, and under gates A, D, E.
+  The day ended the trade's way 67% of the time (other years 67-78%), so direction was not the main fault. Size was: when right the trade made +112 (other
+  years +121 to +418), when wrong it lost -403; the median trade went 224 against before it went 194 for (the only year where against > for). Year: VIX
+  median 14.7 (lowest), 82% of days above the 20-day mean (highest), one-way days 34%. Puts into the uptrend -32 (68 trades); calls above the 20-day mean -95.
+  Pooled: VIX under 15 is flat in every year (-4 on 196; without 2024 +14); 15-20 +47; 20-28 +74; over 28 +132. But 2024 also lost at VIX 15-20 (-79 on 41),
+  so low VIX is part of it, not all. Entries 09:45-10:00 carry most of the money (+99.9, t 2.96, 248 trades); 10:05-10:30 +5.5.
+  Dependency (build / check / 2024): frozen +45.6 / +63.4 / -57.1. No gate -1.2 / +54.8 / -39.4. Gate alone: A +24.5 / +54.6 / -69.7; C +110.3 / +23.9 /
+  +32.4 (26 trades); D +48.2 / +83.3 / -42.0; E +43.4 / +39.5 / -41.4. Leave one gate out: A +76.5 / +34.7 / +2.4; C +47.7 / +65.7 / -47.1; D +42.5 / +44.5 /
+  -48.9; E +67.5 / +67.0 / -39.5. Three of 4: +76.4 / +37.2 / +3.3. Leave one vote out: F1 +38.1 / +15.2 / -38.0; F3 +36.5 / +54.6; F4 +34.7 / +69.7; G2 +39.2 /
+  +47.6; G3 +61.2 / +43.8. Three votes needed: +63.2 / -10.2. Exits: 60 min +15.8 / +42.7 / -6.5; 120 +21.2 / +61.6; 180 +23.3 / +59.6; flip +40.0 / +44.0.
+  Calls +77.8 (t 2.88, 332 trades), puts +31.3 (t 1.32, 417). Reading: no single rule carries it and none rescues 2024 without costing the check; the
+  result leans most on the hold to the close, the hourly-turn vote (F1) and the quiet-day gate (D); gates A and E add nothing reliable. 2024 is a
+  small-range year: the trade is long the size of the day's move, and one option price paid on a 14.7-VIX day buys less move than it needs. That makes the
+  option form the open question: a low-VIX day also has a cheaper option. Next: the same trades on real same-day SPX option quotes (allowed days from Apr
+  2023, which includes 2024), plan first, result in % of the price paid by year and by VIX band. 2021 stays closed.

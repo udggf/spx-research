@@ -5,12 +5,12 @@ import json, os, sys
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import svs_train2_v1 as V
-RES = os.path.join(HERE, "svs2_result_v1.json"); NM = V.CTX + V.M1; ix = lambda n: NM.index(n)   # noqa: E731
+RES = os.path.join(HERE, "svs2_result_v2.json"); NM = V.CTX + V.M1; ix = lambda n: NM.index(n)   # noqa: E731
 TREND = ["daily EMA stack", "hourly average slope", "price against hourly average", "30-min slope", "MACD 1-hour", "RSI 1-hour"]; BIG = TREND[:2]
 DIP = ["15-min Bollinger position", "RSI 15-min", "100-min Bollinger position", "price against VWAP"]
 if __name__ == "__main__":
     assert not os.path.exists(RES), "the confluence screen has been run"
-    P = {k: V.load(*v) for k, v in V.PERIODS.items()}; Fb = P["build"][1]; cut = {n: np.quantile(Fb[:, ix(n)][np.isfinite(Fb[:, ix(n)])], [1 / 3, 2 / 3]) for n in set(TREND + DIP + ["day push from the open"])}
+    P = {k: V.load(*v) for k, v in V.PERIODS.items()}; Fb = P["build"][1]; cut = {n: (np.quantile(Fb[:, ix(n)][np.isfinite(Fb[:, ix(n)])], [1 / 3, 2 / 3]) if len(np.unique(Fb[:, ix(n)][np.isfinite(Fb[:, ix(n)])])) > 6 else np.array([0.0, 0.0])) for n in set(TREND + DIP + ["day push from the open"])}   # v2: a measure with 6 or fewer values is cut at zero, as the plan says (v1 cut the daily EMA stack at its top value: no up state could hold)
 
     def states(k, u):
         """u = +1 for the up trade, -1 for the mirror"""

@@ -54,3 +54,22 @@ card's up signal. K10 at least 4 TREND + the card's up signal.
 
 Pass rule: mean excess of one sign in all three periods, at least 30 trades in each, pooled t of 3.0 or more (20 states). LEAN: 2.3 to 3.0, recorded,
 not used. Expected: 0 or 1 pass. Script `svs2_train2_v1.py`, result `svs2_result_v1.json`.
+
+## RESULT of the confluence screen (7 Dec 2026, `svs2_result_v2.json`): 20 states, 0 PASS, 0 LEAN
+
+`svs2_result_v1.json` is a bugged first run and is not used: it cut the daily EMA stack at its top value instead of at zero (the plan's rule for a
+measure with 6 or fewer values), so no up state that needs the stack could hold. Fixed in one line, rerun as v2; the down side is unchanged.
+
+- Trend aligned (5-6 of 6), with or without a trigger: -4 / -30 / +34 cents over the average day. Nothing.
+- **Pullback in an uptrend** (with or without a trigger): -34 / -38 / +7, pooled t -2.1. Buying the intraday dip in an uptrend did worse than average.
+- Dip + trigger, washed out + trigger: about zero, signs mixed.
+- **The card's signal on a day that is already a trend day** (4+ trend measures, beyond VWAP, pushed from the open) is the only state with one sign in
+  all three periods on both sides: up +17 / +12 / +27 cents (t 1.1), down +18 / +14 / +85 (t 1.3). Too weak for LEAN (2.3). Recorded only.
+
+## Addition 2, written before any number: the same 58 measures as EVENTS (the moment a state turns on)
+
+The first screen asked "is the measure high / low". TA is normally used at the turn: a cross, a flip, a re-entry. Event = the state holds at this
+5-minute decision and did not hold at the decision 5 minutes earlier on the same day (the first decision of a day is never an event). One trade a
+day at the first event; same in / out, same excess measure, same three periods, same cut-offs, same pass rule as the first screen (one sign in all
+three periods, at least 40 trades in each, pooled t 3.3 or more; LEAN 2.5 to 3.3). Script `svs3_train2_v1.py`, result `svs3_result_v1.json`.
+Expected: 0 to 2 passes.

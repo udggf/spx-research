@@ -23,3 +23,17 @@
 ## Expected, written first
 - V: the model already uses rv60; a tercile cut removes winners and losers alike. Chance one qualifies ~15%.
 - E: few trades (about 1 - 2% each); too small to move Sharpe by 1.0. Chance ~5%.
+
+## RESULT (8 Dec 2026, ~11:00 AEST): NONE OF THE SIX QUALIFIES - one near miss that halves the worst drop (V2, skip the quiet third)
+`crypto_loss_cut_vol_usopen_v1.py` (train2). 503 trades had cut points (first two days kept whole). HOLD +76.2, Sharpe 12.0, worst day -13.4, drop 18.5.
+- V1 (skip the wildest third): +57.0 (75%), Sharpe 11.7, worst day -8.7, drop 12.0; 0/3 weeks.
+- **V2 (skip the quietest third): +67.9 (89%), Sharpe 13.2, worst day -5.6, worst drop 8.7; removed 84 losses and 101 wins; better in 1/3 weeks;
+  beats 86% of random skips.** Passes Sharpe (+1.2) and drop; misses total (89% against 90%), weeks (1 of 3) and the random-skip check (86%).
+- V3 (middle third only): +48.6 (64%), 11.9, worst day -2.4, drop 6.2.
+- E1 (skip 13:30 UTC): 4 trades, +74.6, 11.6. E2 (skip 14:30 / 14:45 UTC): 18 trades of which 15 won; skipping them costs: +65.9, 10.6. E3 +64.3, 10.3.
+- By volatility third (descriptive, cut points from earlier days): top 200 trades, won 58%, +9.6% a trade; middle 118, 65%, +25.7%; bottom 185,
+  55%, +4.5%. The quiet third earns least, and skipping it removed almost as many losses as wins (84 / 101), which no other skip did today.
+- Against what was written first: V closer than expected (V2 a near miss); E as expected (and the US-open windows were mostly winners).
+- **Next, written before the forward rows are read (14 Dec read):** V2 unchanged (cut points from earlier days only, per coin). Confirmed only if,
+  on the forward rows, the quiet third again earns less a trade than the other two together AND V2's Sharpe beats flat's AND its worst drop is
+  smaller. Twenty-one loss-cut rules have been scored on this sample now; V2's near miss is read with that in mind.

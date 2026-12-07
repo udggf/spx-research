@@ -54,7 +54,7 @@ pass or lean.
 At least one PASS 15%; at least one LEAN 35%. The 58 inputs of the first hourly screen were the pick of these families and found nothing new.
 
 ---
-# RESULT (8 Dec 2026 ~01:20 AEST = 7 Dec 15:20 UTC; one run, `hws_result_v1.json`)
+# RESULT (8 Dec 2026 ~01:08 AEST = 7 Dec 15:08 UTC; one run, `hws_result_v1.json`)
 
 **NOTHING NEW. 0 PASS, 0 LEAN.**
 

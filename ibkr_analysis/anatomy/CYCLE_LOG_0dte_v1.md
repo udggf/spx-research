@@ -3422,3 +3422,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   expiry do not change that. Next test must bring a bigger move, not a cheaper carrier.
 - **Crypto new-rule wide scan RESULT: FOUND (3 survivors, luck 0), price unproven** (`PREREG_2026-12-07_crypto-newrule-wide-scan_v1.md`): all three need a "late move"
   (half to all of the head start in the last 10 s): e.g. size 5-8 & late 0.5-1 won 61.0% / 62.3% vs 57.3% break-even. Next: a forward paper watcher with the real ask.
+- **Crypto late-move + early-model agreement RESULT: FAIL** (`PREREG_2026-12-07_crypto-late-plus-model_v1.md`, 16 Nov - 7 Dec, new rule rebuilt): 58.2% of 189 vs
+  58.3% break-even. The late-move filter gave nothing on these fresh weeks (57.0% of 395 vs 56.9% unfiltered); model agreement alone 60.5% of 598 (p 0.14). Next: score that line on windows from 7 Dec from existing logs.

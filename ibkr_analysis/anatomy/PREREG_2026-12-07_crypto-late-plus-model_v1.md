@@ -23,3 +23,17 @@ Written and committed before the run. Research only: public Binance prices, the 
 
 ## Expected, written first
 - Model agreement adds a few points on top of late; PRIMARY around 60-63% on about 100 trades: UNCLEAR most likely.
+
+## RESULT (7 Dec 2026): FAIL - at break-even, and the late-move edge did not show on these fresh weeks
+Script `crypto_late_plus_model_v1.py` (VPS; outputs `~/late_plus_model_v1/`). 4,036 windows (16 Nov - 7 Dec), 172 without an early reading, 3,864 used.
+Rebuilt outcome = real settlement on 431 of 432 new-period windows.
+- PRIMARY (|H| >= 3, late 0.5-1, model agrees): 110 of 189 = 58.2% against 58.3% break-even (p 0.54). FAIL (equal to break-even, not above it).
+  BTC 51/95, ETH 59/94; old period 94/153 (61%), new period 16/36 (44%).
+- Late only: 57.0% of 395 - no better than |H| >= 3 alone (56.9% of 1,251). The wide scan's late-move family (59.4% in its Jul - Nov check) did not hold on
+  these three weeks, which come after its history ended (14 Nov).
+- Late & model against: 55.8% of 206.
+- Model agrees (no late filter): 60.5% of 598 (p 0.14 against break-even), new period 61/105 (58%). The best line here, about 2 points over break-even,
+  not significant.
+- Against what was written first ("60-63%, UNCLEAR"): FAIL; the late filter, not the model, is what fell short.
+- Next test: the model-agrees line on windows from 7 Dec on, scored from what the VPS already logs (the pilot's H, the early readings, public prints and
+  outcomes), so no new process is needed; prereg before scoring, at least 300 trades (about two weeks).

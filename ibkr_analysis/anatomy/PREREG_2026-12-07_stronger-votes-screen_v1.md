@@ -189,3 +189,9 @@ breakout: by then the move has already been made. The extra points mark a later,
 periods. **Caution, as written before the run:** the weights are these same days' scores and 2 points is the best of five rungs, so this is the most
 fitted figure of the day; 9 to 23 priced calls a period cannot carry it. In effect the 2-point weighted card is "the NEW0 hourly turn, or the push +
 the breakout, with the gates".
+
+## Addition 6, written before any number: one more rung at 2.5 points (owner, 8 Dec: "2.5?")
+
+Same weighted card, same measures, bar = 2.5 points. At 2.5 the NEW0 hourly turn (2.4) no longer trades alone: it needs one more vote, or the push
+(1.4) with the quiet-day breakout (1.1). Shown beside the 2- and 3-point rungs; no new reading rule. It is a sixth rung looked at on the same days,
+so it adds to the fitting caution rather than removing it. Script `svs7_train2_v1.py`, result `svs7_result_v1.json`.

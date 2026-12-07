@@ -3703,3 +3703,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Loss categories and factor analysis, 7 Dec ~20:40 AEST: losses are not predictable from the inputs** (owner's request; total-profit PREREG, addition). 233 losses:
   never ahead 55%, led then reversed 18%, back and forth 13%, late flip 8%. 23 factors: none passes the many-tests line; all together AUC 0.516 on unseen days.
   One hint (chasing 5-minute momentum loses more, p 0.01 - 0.06) goes to the forward read as a split, not a rule. Confidence filters and exits already NO GAIN.
+- **2017-2018 open check, 7 Dec ~21:30 AEST: the rebuild check FAILED, the read was not run** (`PREREG_2026-12-07_up-signal-2017-2018-open-check_v1.md`,
+  `sfz_train2_v1.py`, reviewed; amendment 1). Votes rebuilt from the 2016-2023 minute file reproduce 90.4% of the reviewed 2019-2020 trades (rule 95%),
+  7.9% extra (rule 5%); up trades 91.5% / 3.7%. Cause: two price vendors (open / close differ by a cent on 6% of minutes, volume on a third), and the
+  first-signal-of-the-day rule lets one flipped vote move the trade. The rebuilt trades give the same answer on 2019-2020 (shares +107 vs +105 cents;
+  SPY ITM call +7.2% vs +6.1%, 40 trades shared). No 2017-2018 number computed. Next: owner's word on running 2017-2018 with this rebuild
+  (Amendment 2 first); the forward recorder builds its votes from its own feed either way.

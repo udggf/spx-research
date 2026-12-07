@@ -80,3 +80,31 @@ result (SPY was near 250 in 2017-2018, so $2 is deeper in percent than in 2022-2
 which is harsher than the plan needs. The 2017 option files have the same layout as the 2022 files (schema compared, no price read).
 
 Run before this amendment (inputs only, no result): `bars` and `prep overlap` (2019-2020 inputs rebuilt, 37,235 decision rows).
+
+## OVERLAP CHECK RESULT (7 Dec 2026): FAILED. The 2017-2018 read was NOT run; no 2017-2018 trade or price has been computed.
+
+`sfz_check_v1.json` (md5 0c34a14f2a79..., locked on the server). Rule: at least 95% of the reviewed frozen-without-E trades of 2 Jan 2019 - 22 Dec 2020
+reproduced exactly, at most 5% extra.
+
+- Reviewed 177 trades, rebuilt 174. **Reproduced exactly 90.4% (160 of 177). Extra 7.9%.** Both miss the rule.
+- Up trades alone: 82 reviewed, 91.5% reproduced, 3.7% extra. Down trades: 95, 89.5%, 11.6% extra.
+
+**Why (description on the same seen years, `sfz_diag_train2_v1.py`, `sfz_diag2_train2_v1.py`; not reviewed):**
+
+- The rebuild code works: the five votes differ on 0.03% to 1.4% of the 35,870 five-minute decisions (hourly turn 0.2%, solid candle 0.3%, short
+  stretch 0.03%, quiet-day breakout 1.4%, heavy-volume candle 0.7%); gates A, C, D differ on under 0.5% of matched trades.
+- The cause is the price feed, not the code. The two minute files are two vendors' bars: the open and the close of a minute differ by a cent on about
+  6% of minutes, highs and lows on 0.5%, the volume is identical on only 67% of minutes (the day's volume is 2% lower in the 2016-2023 file), and the
+  day's high differs on 7% of days. Votes are yes / no tests against a level, so a cent flips one now and then.
+- The trade is the FIRST 2+ signal of the day, so one flipped vote moves the whole trade. Of the 17 trades not reproduced: 8 are the same day and side at
+  another minute (5 to 85 minutes apart), 6 no longer pass the gates, 2 have no trade that day, 1 is on the other side.
+- **The rebuilt trades give the same answer.** Up trades in shares after cost: +105 cents reviewed, +107 rebuilt. As single SPY in-the-money calls
+  (same fills, 2019-2020 quote days): reviewed 46 trades +6.1% (median +7.0%, 54% winners); rebuilt 42 trades +7.2% (median +7.0%, 55% winners);
+  40 trades are the same trade. At-the-money: +1.5% against +2.0%.
+
+**What this says about the trade itself:** about one trade in ten depends on which price feed is used. A live feed will not match either file to the
+cent, so the forward recorder must build its votes from the feed it trades on, and a back-test and a live record will differ by about that much.
+
+**State:** the read stays closed under the written rule. Running 2017-2018 with this rebuild (the same frozen rule on another vendor's bars, 91% of
+up trades identical, same call result on 2019-2020) needs the owner's word, because it replaces a rule that failed. If he says yes it is written as
+Amendment 2 before the run, with nothing else changed (same trade, same fills, same prediction, same reading).

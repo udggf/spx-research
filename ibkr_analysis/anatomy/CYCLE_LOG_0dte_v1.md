@@ -3709,3 +3709,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   first-signal-of-the-day rule lets one flipped vote move the trade. The rebuilt trades give the same answer on 2019-2020 (shares +107 vs +105 cents;
   SPY ITM call +7.2% vs +6.1%, 40 trades shared). No 2017-2018 number computed. Next: owner's word on running 2017-2018 with this rebuild
   (Amendment 2 first); the forward recorder builds its votes from its own feed either way.
+- **Votes, weights and magnitude, 7 Dec ~22:15 AEST (owner's questions; description on seen days, nothing fitted, not reviewed;
+  `sfv_votes_diag_train2_v1.py`, `sfm_magnitude_diag_train2_v1.py`).** Votes / weights: 196 of 203 up signals are exactly two votes; no vote is better
+  in both periods (hourly turn +13.2 vs +4.4 without on SPX, -0.3 vs +6.4 on SPY 2019-20; solid candle +17.9 then -24.1; quiet-day breakout +4.4 then
+  +5.9); only the push from a low daily position is good in both (+21.9 on 23, +43.7 on 6 trades: too few); the three dropped votes add nothing
+  (VWAP reclaim agreeing ~0; pre-FOMC -25). Magnitude: of seven measures known at the signal only the prior day's VIX ranks the SIZE of the later move
+  in both periods (rank correlation 0.37 / 0.44; day goes 0.5%+ further our way: under 15 10% / 5%, 15-20 18% / 14%, 20 and over 34% / 34%; call
+  -2.7 / -1.6, +8.2 / -3.5, +18.2 / +5.6). Gap size weak (0.10 / 0.19); move so far, range so far, volume, prior-day range, signal time: no common
+  order. Next: VIX band as the magnitude read on untouched days (the 2017-2018 read is the low-VIX half, on hold on the owner's word; forward recorder
+  records the band).

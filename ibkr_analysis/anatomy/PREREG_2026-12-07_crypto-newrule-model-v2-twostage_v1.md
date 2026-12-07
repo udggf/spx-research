@@ -39,3 +39,15 @@ VPS changed. The frozen v1 and its dry-run book (ct-newrule) stay as they are.
 ## Expected, written first
 - More history and weighting: small gain (logloss -0.0005 to -0.001). Candle shapes: about nothing. Flow inputs: the best chance of a real gain.
   Stage 2: at most 1 - 2 points. On 2021 - 22: better than v1 by 1 - 2 points, t >= 2 in one of the two years at most.
+
+## Development log
+- 7 Dec, data: Binance perp premium index 1 min and funding 2021 - 6 Dec 2026 (bulk files + API for 6 Dec); Coinbase 1 min downloading. Candle inputs built
+  for every panel (5-min engulfing on ~17% of windows, dojis ~9%; body_15 vs r15m correlation 0.73 - they carry little the returns do not).
+- S1-base (v1 inputs, 2023 - 24 history + development months before m, half-life 12 months): logloss 0.68781 (v1 0.68880). Decision-time price refit
+  0.464 + 0.087 x table + 0.354 x (p_side - 0.5). Margin 0.05: 4.8 a day, 62.4%, +8.2% a trade (t 5.3, 20/21 months, BTC +7.8%, ETH +8.7%, 2025 +8.0%,
+  2026 +8.4%). Margin 0.03: 20.5 a day, 60.0%, +5.8%.
+- S1-candle: logloss 0.68796 (worse than base). Margin 0.05: 4.1 a day, +7.2% (t 4.3, 17/21). Worse than base: out.
+- Stage 2 (meta-label) on S1-base, Oct 2025 - Dec 2026 (432 days): stage 1 alone margin 0.05: 5.0 a day, 62.7%, +8.75% (14/15 months). Stage 1 + 2:
+  margin2 0: 69 a day +3.8%; 0.02: 45 a day +4.9%; 0.04: 18 a day 59.6% +6.2%. Stage 2 does not beat stage 1 alone (needs +1 point): NOT kept. Its most
+  confident group (> 0.06 over the hurdle) wins 62.3%, the same as stage 1's own confident trades - with the same inputs it relearns stage 1.
+- Dry-run book, first 6 decisions (7 Dec 02:15 - 02:45 UTC): real best ask minus fitted price +0.004 on average (from -0.06 to +0.07); no trade yet.

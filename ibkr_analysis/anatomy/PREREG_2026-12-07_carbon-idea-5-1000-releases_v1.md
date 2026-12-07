@@ -24,3 +24,6 @@ Source: `research/CARBON_2026-12-07_second-edge-ideas.md`, idea 5. Carbon's thre
 ## Reading
 - PASS: option stage written as an amendment before any option price is read.
 - FAIL: closed. Carbon's ideas are then all tested, repeated or untestable on data held; a new prompt goes to Carbon (it must not describe our own model).
+
+## Amendment 1 (review, before any number)
+- Review found no look-ahead and no blocking defect. One information line fixed (release-day counts by kind use the same sessions as the total). Noted: signals a year is about 1% high because early closes are dropped from the session count; it only matters within 1% of the bar.

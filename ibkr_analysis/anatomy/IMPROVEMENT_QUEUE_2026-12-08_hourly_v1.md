@@ -13,3 +13,8 @@ Run only after the first pass through the night's queue; each is a NEW pre-writt
 - 2a. Rare events pooled by family (about 20 families, 40 tries, bar 3.5), same screening years (2019-20, 10 Jan 2022 - 29 Dec 2023). Second look;
   the first look was 1,776 single-input tries.
 - 2b. Description only: the frozen card's trades split by "a 15-minute doji just printed" (largest single score, 3.48, under the bar).
+
+## 3. Research ideas 3, 5, 1, 2, A, C, B (8 Dec ~01:14 AEST): NO NEW VOTE (largest 1.48); size of the next hour IS predictable
+- 3a. Size against option price: last hour's movement top third -> is a single at-the-money call / put on the card's direction cheap against the
+  next hour's move? SPY option days to 29 Dec 2023. Mispricing question (owner, 6 Dec).
+- 3b. Continuation (outside usual range + VWAP) at 13:35 and 14:35 only, as a vote; second look after the slot breakdown; bar 3.3.

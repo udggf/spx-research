@@ -1,0 +1,21 @@
+The owner's instruction, verbatim: "Audit it ask fable api".
+
+Attached is one bundle: the written rules (each PREREG file was committed before its run and has its RESULT appended), and the code, for
+one day's work on an hourly SPY scorecard: (a) a "busy hour" condition on a frozen scorecard, tested on screening years, then on kept-back
+years, then priced at real option quotes, then put on a forward paper record; (b) five pools of candidate extra votes, each screened on
+"screening years" and then checked on 2017-18; two cells were also read on 2 Jan 2024 - 19 Nov 2025.
+
+Context you need: bars are 1-minute SPY bars labelled by END minute (571 = 09:31 .. 960 = 16:00, New York). A decision at minute t buys at
+the close of t+1 and sells at the close of t+61. Outcomes are in cents per $680 of SPY. `holdout_2021.py` hides 23 Dec 2020 - 7 Jan 2022 and
+20 Nov 2025 onward. Modules imported but not attached (sft_train2_v1, svs_train2_v1, svs4_train2_v1, context_lib, a100_features_v2,
+0DTE quote loaders) were reviewed earlier; say where your conclusion depends on one of them.
+
+Please audit, as an independent reviewer:
+1. Code: look-ahead, off-by-one in minute indexing, wrong joins, period leaks (any path by which hidden or kept-back days reach a screen),
+   the busy-hour volatility measure and its cutoffs, the option pricing in hbc / hbp, and the forward recorder hb_fwd_record_train2_v1.py
+   (it is live on a cron and has had no independent read).
+2. Method: is each result's wording (PASS / LEAN / FAIL) what the pre-written rule gives? Where were rules bent, bars chosen after seeing
+   numbers, or the same days used twice? How much of the kept-back data is now spent, and for what?
+3. The standing claim: "buy when the card's net score >= 2 in a busy hour" - how strong is the evidence really, given everything tried
+   that day? What is the single most informative next test?
+List findings by severity (must fix / should fix / note), each with file and line or quoted code. Say plainly what you could not check.

@@ -3764,3 +3764,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   up days and loses 30-64% on down days; in 2019-20 the call won on 40% of days with SPY up on 62% (small up days do not cover time value + spread).
   The hourly signal's edge sits in the next hour. Also filed: overlap with card v1 about half the days; with Trading Model V1 2-5% of hourly trades
   (the hourly card adds about 39 new trading days a year). Next: the 60-minute hourly call split by prior-day VIX under 15 / 15 and over.
+- **Hourly call by prior-day VIX, 8 Dec ~03:30 AEST: DOES NOT HOLD** (addition 10, `svs11_train2_v1.py`). 3 points: under 15 +3.6 / +0.2 / +1.0%; 15 and
+  over +0.6 / +1.9 / +2.6% (2022-23 reversed; no order inside 15+). Hours move more at high VIX but the card is not more often right and the call costs
+  more. Next: hourly votes from OUTSIDE SPY's chart (QQQ / IWM against SPY over the last hour, the option market's own hour), same hourly screen;
+  all 58 measures on SPY's own chart are used up at both holds.

@@ -361,3 +361,13 @@ should need hours that move enough. Same band rule, no new cut-off.
 **Reading (3 points).** VIX SPLIT HOLDS if, in each period with at least 20 trades on both sides, the mean at VIX 15 and over is above the mean
 under 15, and the mean at 15 and over is above zero in every period. Else DOES NOT HOLD. **Expected:** HOLDS 55%.
 Script `svs11_train2_v1.py` (description on trades already priced; not reviewed), result `svs11_result_v1.json`.
+
+### RESULT of addition 10 (8 Dec ~03:30 AEST; `svs11_result_v1.json`, not reviewed): DOES NOT HOLD
+
+3 points, ITM call, 60-minute hold, by the prior day's VIX close (2022-23 / 2019-20 / 2017-18):
+- Under 15: **+3.6%** (42 trades) / +0.2% (38) / +1.0% (54).
+- 15 and over: **+0.6%** (101) / +1.9% (73) / +2.6% (24). Above zero in each period, but 2022-23 is the wrong way round.
+- Inside 15 and over there is no order either: 2019-20 has -8.3% at 15-20 (21 trades) and +6.1% at 20 and over (52); 2022-23 has +2.1% and -0.4%.
+- The typical hour does move more with VIX (33-54 cents under 15, 98-237 cents at 20 and over), but the card is not more often right there
+  (2022-23: SPY up 69% of hours under 15, 72% above), and the call costs more when VIX is high, so the bigger move is already paid for.
+The hourly call is not a high-VIX trade; the band that sorted the hold-to-close card does not sort it. Prediction (HOLDS 55%): wrong.

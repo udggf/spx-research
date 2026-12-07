@@ -10,7 +10,7 @@ and `ZDTE_INVENTORY_2026-11-26.md` the same day.
 | 2 | Short dealer gamma (bottom quarter of 252 days) and SPY 1.25 daily sd or more from the PREVIOUS close at 14:00, same sign since the open: follow it to 15:55 | 25 a year, +28 to +36 bp | Near inventory row 17 (gamma regime follow-through: not confirmed; late-day reversal 2024-25), cycle A1 (SPX spread to settlement after a strong move: -6%), cycle 15. Low |
 | 3 | 13:00 Treasury auctions (10Y / 20Y / 30Y): TLT 12:59 -> 13:02 move 1.5 sd or more, SPY not yet moved 0.35%; side by the sign of the 60-day SPY-TLT correlation (abs > 0.15); hold to 15:55 | 20 a year, +24 to +32 bp | TESTED 7 Dec: FAIL (+5 bp, same as non-auction days). Closed |
 | 4 | Turn of the month (T-1, T+1, T+2) only when T-8..T-2 fell 0.5%+; SPX next-day debit spread to settlement | 22 a year, +28 to +35 bp | Calendar closed by rule on 2 Dec (cycle 32: turn of month worth nothing). Conditional variant; last |
-| 5 | 10:00 releases (ISM x2, JOLTS): 6-minute SPY move 0.25%+ on top-fifth volume, follow to 15:55 | 21 a year, +28 to +38 bp | Not tested (CPI / jobs release-day test failed 6 Dec; those are 08:30). JOLTS dates held. Frequency claim doubtful. Third |
+| 5 | 10:00 releases (ISM x2, JOLTS): 6-minute SPY move 0.25%+ on top-fifth volume, follow to 15:55 | 21 a year, +28 to +38 bp | TESTED 7 Dec: FAIL (4 a year, t 1.3, same as non-release days). Closed |
 | 6 | Fade the FOMC statement move at the 14:30 press conference, SPX spread | 6 a year | TESTED 6 Dec: FAIL (`PREREG_2026-12-06_fomc-presser-fade_v1.md`). Closed |
 | 7 | VIX settlement Wednesdays: settlement print vs spot VIX at 09:32, trade the gap to 11:00 | 9 a year, +18 to +25 bp | No intraday VIX held. Parked |
 

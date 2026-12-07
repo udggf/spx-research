@@ -27,3 +27,15 @@ Source: `research/CARBON_2026-12-07_second-edge-ideas.md`, idea 5. Carbon's thre
 
 ## Amendment 1 (review, before any number)
 - Review found no look-ahead and no blocking defect. One information line fixed (release-day counts by kind use the same sessions as the total). Noted: signals a year is about 1% high because early closes are dropped from the session count; it only matters within 1% of the bar.
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `cid/cid5_result_v1.json`): FAIL, closed
+- 2 Feb 2016 - 19 Nov 2025, 8.5 years, 273 release days (JOLTS 102, ISM Manufacturing 93, ISM Services 93). 36 signals, 4.2 a year (bar 18; Carbon said 21).
+- Signal +25.8 bp (bar 21: met on the mean) but t 1.34 (bar 2.3), 56% winners, median +19.0, and +0.6 without the best 3. 2022-2025: +12.0 (23, t 0.88).
+- The same fast six minutes on heavy volume at 10:05 on NON-release days: +21.8 bp (65). Difference +4.0 (t 0.13). The release adds nothing.
+  Release days without the move: -1.1 bp (237).
+- By release: JOLTS +69.5 (14, t 2.07, +28.0 without the best 3), ISM Manufacturing -1.6 (11), ISM Services +0.4 (13). Up moves +58.5 (17), down moves -3.6 (19).
+  Years: 2016 -87 (1), 2018 -39 (2), 2019 -10.6 (6), 2020 +219.8 (4), 2022 -3.9 (10), 2023 +19.0 (6), 2024 +4.8 (4), 2025 +60.7 (3).
+- Clock profile (same reading, all sessions): 10:05 +23.2 (101, t 1.47), 10:35 +2.4 (47), 11:05 +64.6 (49, t 2.43), 11:35 -42.5 (24), 12:05 +17.4 (32),
+  13:05 -3.1 (36), 14:05 -21.5 (58). Scatter with no pattern by clock; a fast heavy six minutes does not reliably continue.
+- Verdict: FAIL on count, t and the control. Closed. As expected (written first: 3 to 8 a year). Carbon's first list is now fully dealt with: ideas 1, 3, 5
+  tested and failed; 6 a repeat; 2 and 4 variants of closed tests; 7 untestable on data held. A new prompt goes to Carbon (owner: do not describe our model).

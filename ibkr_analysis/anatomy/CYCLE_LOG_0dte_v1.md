@@ -3433,3 +3433,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Next: Carbon's idea 5 (10:00 releases), share stage; tonight the booked exhaustion close on QQQ / DIA / IWM.
 - **Old crypto pilot setup (head start + model agrees) under the new rule, model walk-forward Jun - Nov 2026 RESULT: FAIL, narrowly**
   (`PREREG_2026-12-07_crypto-pilot-setup-walkforward_v1.md`): 57.8% of 2,273 vs 58.3% break-even; model against 54.8%, head start alone 56.1%. Break-even price ~0.561.
+- **Carbon's idea 5 (10:00 ISM / JOLTS releases, follow a fast heavy six minutes to the close) RESULT: FAIL** (`PREREG_2026-12-07_carbon-idea-5-1000-releases_v1.md`):
+  36 signals in 8.5 years (4.2 a year, bar 18), +25.8 bp but t 1.34 and +0.6 without the best 3; the same reading on non-release days +21.8 (difference t 0.13).
+  Carbon's first list is closed. Owner: second prompt to Carbon, without describing our model.

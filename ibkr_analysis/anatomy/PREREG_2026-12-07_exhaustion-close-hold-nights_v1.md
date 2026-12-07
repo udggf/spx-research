@@ -54,3 +54,17 @@ No blocker; the verdict cell and the look-ahead check were found clean (a hold n
 - Watch item: 8 Apr 2025 (the night before the tariff-pause rally) may sit in the cell; the result will say where it landed and give the mean without that one night
   as information (one named night, not a "best N" bar).
 - Stated: the Fed list holds a few unscheduled dates (inherited from the frozen rule); none follows a hold night.
+
+## RESULT (7 Dec 2026, after Amendment 1; `ecrh_result_v1.json`, one run): FAIL
+- Self-checks: 79 frozen trades, none dropped, 61 hold nights from 31 trades. After the exclusions 35 nights (26 removed: 17 Model V1 days, 8 frozen signal
+  days, 5 event eves, some both).
+- **Verdict cell: 35 nights, +2.2 bp (bar 20), 57% winners (bar 60%), t 0.13 (bar 2).** 2016-20: 21 nights, +22.8 bp, 71%. 2023-25: 14 nights, -28.7 bp, 36%.
+  The eligible-night control is +7.0 bp. To the next open +3.1 bp, to 10:30 +1.3 bp. One mean per trade: +15.7 bp on 23 trades (t 1.13).
+- By position: night 2 -8.9 (18), night 3 -3.0 (9), night 4 -10.3 (4), night 5 +76.2 (4).
+- Watch item: 8 Apr 2025 (+945 bp) was a Model V1 day and so was NOT in the cell; the cell holds no outsized night (best +214, worst -287).
+- Where the hold's money is: the excluded nights. Model V1 days inside an open trade: 13 nights, +105 bp, 69% winners; frozen signal days: 8 nights, +51 bp.
+  Those nights are already bought by the option record (the recorder takes every signal) or by parts 1 and 2. All 61 hold nights together: +28.9 bp (t 1.42).
+- The first night of the 31 trades that went on to hold: -47.5 bp, 32% winners (selected on the outcome; descriptive only).
+- Against the expectation written first: lower than the +10 to +35 bp guessed. Under +10 bp, so closed as written.
+- Reading: a still-open exhaustion trade is not a signal by itself. The share rule's later gains come on days when the dip signal fires AGAIN, and those nights
+  are already in the record. No extra call nights here; nothing changes in Trading Model V1.

@@ -3482,3 +3482,14 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   2 nights a year at most. Playbook unchanged; tagging such nights in the forward record is the owner's decision. The exhaustion family is now fully mapped.
   Owner has a round-3 prompt for Carbon (events that can be counted from a free source; no model described).
   Next: the same removed-nights question for part 1 (F1's dip signals outside its uptrend gate), one cell, after checking the dip-buy record for an earlier read.
+- **7 Dec 2026, part 1 removed nights: NOT RUN, already in the record.** Part BF (25 Nov, `PREREG_2026-11-24_optB-dip-buy-scrutiny_v1.md`): a calm dip below the
+  200-day average FAILED on 1994-2015 (71 trades, shares +0.14%, estimated call -18.7%; real quotes 2014-25 -2.0% a trade), with "do not re-test".
+- **7 Dec 2026, hold nights of an open exhaustion close trade: FAIL** (`PREREG_2026-12-07_exhaustion-close-hold-nights_v1.md`, `ecrh_train2_v1.py`, reviewed before
+  the run): the later nights of a still-open frozen trade, SPY shares 15:57 to 15:57, not counting Model V1 days, frozen signal days and event eves: 35 nights,
+  +2.2 bp, 57% winners, t 0.13 (2016-20 +22.8 on 21; 2023-25 -28.7 on 14). The hold's later gains sit on nights when a signal fires again (V1 days inside an open
+  trade: 13 nights, +105 bp), which the record already buys. Closed.
+  Found by the reviewer on the way: the Fed list used by the frozen rule's veto holds unscheduled dates (11 Oct 2019, 23 and 31 Mar 2020, 27 Aug 2020, 22 Aug 2025)
+  that nobody could know the evening before, and the CPI / jobs veto starts in 2021 only (stated at the time). One of the 5 event-eve trades of the removed-nights
+  test (20 Mar 2020, +606 bp) was the eve of an unscheduled date.
+  Next: the frozen rule with the calendar a trader could really have had (scheduled Fed days only; CPI and jobs dates for 2016-2020 added from the BLS archive):
+  does part 3's PASS stand as the forward recorder applies it, and the event-eve cell on its full sample. Prereg first.

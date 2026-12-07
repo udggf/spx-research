@@ -54,3 +54,8 @@ recorded asks, fee 0.07 p (1 - p); "published fee" = 0.05 BTC, 0.01 other coins.
     each window once +12.0% (t 1.91). By coin: BTC +17.2% (71), ETH +24.5% (36), SOL +15.5% (76), XRP +18.0% (86).
 - Forward snapshot (`crypto_newrule_m2_snapshot_v1.py`, 275,698 training rows to 6 Dec): the live module `newrule_m2.py` gives the research formula's
   chance exactly (20,000 rows, difference 0.0); live inputs against the tested inputs on 476 windows of 1 - 4 Dec, four coins: difference 0.0.
+
+## Addition (7 Dec 2026, ~15:20 AEST): independent review, owner's test is total profit - the swap to M2 ALONE is withdrawn
+- `REVIEW_2026-12-07_m2-scorecard-blend-independent_v1.md`: the result reproduces, no leakage; but in total S1-base made +55.9 units against M2's +50.5
+  at the best ask (level at $50 fills, M2 ahead at $100), and the trades M2 drops made +26.0 units. The rule above judged profit per trade.
+- The dry run's order rule becomes "either model clears" (`PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md`), which keeps both groups.

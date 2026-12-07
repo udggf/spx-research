@@ -22,7 +22,8 @@ from newrule_feats import features, FEATS
 from newrule_m2 import M2
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.7"   # v1.7 (7 Dec): the order rule uses the M2 scorecard blend snapshot (PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md, PASS); S1-base stays logged
+VERSION = "newrule_paper_v1.8"   # v1.8 (7 Dec, owner: "the only key is that it makes more profit"): order if EITHER model clears (S1-base or M2), PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md
+# was "newrule_paper_v1.7"   # v1.7 (7 Dec): the order rule uses the M2 scorecard blend snapshot (PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md, PASS); S1-base stays logged
 # was "newrule_paper_v1.6"   # v1.6 (7 Dec): review fixes - no order later than 2.5 s before the open, lookups retried together,
 # slug checked, ETH no longer needed for SOL / XRP, price ceiling 0.60 (a $3 stake buys the 5-share minimum), preflight covers four orders
 # was "newrule_paper_v1.5"   # v1.5 (7 Dec): SOL and XRP added (PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md, REPLICATES)
@@ -140,6 +141,20 @@ class Model:
                     p3=p3, side3="Up" if p3 >= 0.5 else "Down", p3_side=max(p3, 1 - p3))
 
 
+def pick_order(r: dict):
+    """v1.8 order rule (PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md): each model clears if the best ask of ITS side is at or below ITS cap
+    (cap rounded down with the largest fee: never under 3c kept). Order if at least one clears; no order if the two clear opposite sides.
+    Returns (side or None, cap or None, per-model detail, reason for no order)."""
+    c = {}
+    for name, sk, pk in (("S1-base", "side2", "p2_side"), ("M2", "side3", "p3_side")):
+        asks = r["books"][r[sk]]["asks"]; cap = min(math.floor((r[pk] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)
+        c[name] = dict(side=r[sk], cap=cap, best=asks[0][0] if asks else None, ok=bool(asks) and asks[0][0] <= cap + 1e-9)
+    ok = [n for n in c if c[n]["ok"]]
+    if not ok: return None, None, c, "best ask above both caps"
+    if len({c[n]["side"] for n in ok}) > 1: return None, None, c, "the two models clear opposite sides"
+    return c[ok[0]]["side"], max(c[n]["cap"] for n in ok), c, None
+
+
 async def market_outcome(c, market_id: str):
     """1 if Up won, 0 if Down won, None while unresolved or unreadable (as headstart_paper.market_outcome)."""
     try:
@@ -246,16 +261,14 @@ async def main():
                         asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
                         r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,
                                  take_ask_m05=bool(asks) and r["p_side"] >= asks[0][0] + fee(asks[0][0]) + 0.05)
-                    if "side3" in r and "skip" not in r and "books" in r:              # real-ask rule (M2 scorecard blend from v1.7; S1-base logged): buy if the ask leaves 3c after the fee
-                        a2 = r["books"][r["side2"]]["asks"]; r["best_ask2"] = a2[0][0] if a2 else None
-                        asks = r["books"][r["side3"]]["asks"]; r["best_ask3"] = asks[0][0] if asks else None
-                        cap = min(math.floor((r["p3_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 3c kept
+                    if "side3" in r and "skip" not in r and "books" in r:              # real-ask rule, either model (v1.8): buy if the ask leaves 3c after the fee by S1-base or by M2
+                        oside, cap, per, why = pick_order(r); r["best_ask2"] = per["S1-base"]["best"]; r["best_ask3"] = per["M2"]["best"]
                         tok_ok = mk[x].get("outcomes") == ["Up", "Down"] and bool(mk[x].get("market_id"))   # token order and a market to settle against
                         late = time.time() > t0 - LATEST                             # the tested rule decides about 5 s before the open; never send a late order
-                        it = None if (not tok_ok or late) else live_exec.make_intent(t0, x, r["side3"].upper(), mk[x]["tok_up" if r["side3"] == "Up" else "tok_dn"], asks,
-                                                                           cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
-                        r["order"] = dict(rule="real-ask 3c, M2", side=r["side3"], cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else
-                                                                    f"too late ({time.time() - t0:+.1f} s)" if late else f"best ask above cap {cap}"))
+                        it = None if (oside is None or not tok_ok or late) else live_exec.make_intent(t0, x, oside.upper(), mk[x]["tok_up" if oside == "Up" else "tok_dn"], r["books"][oside]["asks"],
+                                                                                             cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
+                        r["order"] = dict(rule="real-ask 3c, either model", side=oside, cap=cap, models=per, sent=it is not None, mode=EX.mode, why=None if it is not None else (
+                            why or ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"too late ({time.time() - t0:+.1f} s)" if late else "no intent")))
                         if it is not None:
                             task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done)
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)

@@ -90,3 +90,29 @@ the present card does (its first up signal: +24 / +30 / -8 cents over the averag
 in 2019-2025; dip-buying inside an uptrend does worse (t -2.1); the only repeated lean is hourly momentum carrying on. Part of the card's "right 56-62%
 of the time" is the market's own upward drift: measured against the average move from the same minute its edge is about +25 cents, not +80.
 Not reviewed (a screen). Every period used is a seen period.
+
+## Addition 3, written before any number: card v2 = the five votes PLUS the high-score events (owner, 7 Dec: "add the high score ones")
+
+The owner pointed out that none of the card's five votes clears the screen's bar alone either (scores 0.0 to 1.4; the whole card 1.3), so holding the
+new events to 3.3 while keeping the old votes was inconsistent. He asked for the high-score ones to be added.
+
+**Which.** Every event of the event screen with one sign in all three periods and a pooled score of 1.9 or more (fixed now, from the filed result):
+- up vote: **NEW0 1-hour turns high** (+2.42);
+- down votes: **RSI 1-hour turns low** (-2.04), **a bigger chart becomes stretched low** (-2.00), **daily Bollinger position turns low** (-1.96).
+
+**How an event votes.** The vote is on from the decision at which the state turns on until the state stops holding (a state already on at the day's
+first decision is not a turn and does not vote). One point each, like the five votes.
+
+**Card v2.** Net count of the nine votes; signal when one side leads by 2 or more; side = the sign. Nothing else changes.
+
+**Measured two ways, v1 beside v2, three periods (2022-25, 2019-20, 2017-18):**
+1. As in the screen: the first 2+ signal of the day, no gates, in at the next minute's close, out at 15:55, cents a share over the average move from
+   the same minute.
+2. As traded: the reviewed trade chain (`sft_train2_v1.trades()`, its vote function extended in memory, no file changed), gates as for 2017-2018
+   (at least 2 of A, C, D), shares after the 9-cent cost and over the average move.
+
+**Reading (up side, the side we buy calls on).** v2 is CLEARLY BETTER if its excess is above v1's in each of the three periods on both measures
+and its pooled score on measure 1 is 2.0 or more; BETTER IN PART if above v1 in each period on one measure; else NO CLEAR GAIN. Down side shown.
+Expected: NO CLEAR GAIN 55%, BETTER IN PART 30%, CLEARLY BETTER 15% (one added up vote that fires on about one day in nine moves few signals).
+Whatever the word: the votes were picked on these same three periods, so this is a build step; the judge is new days, and the call is costed on
+real quotes only if v2 is at least BETTER IN PART. Script `svs4_train2_v1.py` (not reviewed), result `svs4_result_v1.json`.

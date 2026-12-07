@@ -70,3 +70,17 @@
 - **Tie within 0.1, so the rule with more total profit keeps the order rule: either model (v1.8 as deployed, no change).**
 - A Sharpe of 12 on 19 in-sample days is not a forecast: the margin sits on this sample's peak and the rule was built on it. The forward reads rank the
   four rules by Sharpe on new windows.
+
+## Addition (7 Dec 2026, ~15:54 AEST): do the orders actually fill - real evidence so far, and a recorder (written before it has recorded anything)
+**Owner, 7 Dec:** "this sounds too good to be true. Did you check that the orders will actually get traded under the current system?"
+- Real orders through this order path (old pilot, `data/live_pilot/intents.csv`, 24 Nov - 4 Dec): 56 intents; 5 refused by the vault ("Daily BUY cap
+  $30.00 reached"), 2 blocked by the loss stop; 49 reached the exchange, 44 filled in full (90%), 5 not filled (the price ran away while the order
+  travelled, with 0 - 4c of room). Fill price minus the ask at decision: 32 at 0, 8 better by 1 - 2c, 4 worse by 1c; all 44 within ask + 1c (the new
+  rule's limit). 44 fills: $128.13 staked, 30 won, +$28.28 (fee by formula, not a charged amount).
+- The backtest assumes every signal fills. The vault's daily BUY cap, if still $30, would refuse about two-thirds of this rule's orders at a $3 stake.
+- Recorder `newrule_after_rec.py` (records only): both tokens' books 3.5, 2.5 and 1.5 s before the open for every window, four coins.
+- Reading, on or after 14 Dec 11:00 AEST with the other reads (earlier counts are information only): for every row where rule E signals,
+  "still there" = the side's best ask 2.5 s before the open is at or below min(ask at decision + 1c, cap). Reported: share still there (and at 3.5 /
+  1.5 s), and the return of the signals that are still there against those that are not. If fewer than 80% are still there, or the ones that vanish
+  return 10 points more than the ones that stay, the forward totals are restated on the still-there signals only and that figure is the one quoted.
+- Expected, written first: 85 - 92% still there; the vanished ones somewhat better than the rest.

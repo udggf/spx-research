@@ -3568,3 +3568,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (t 2.46) = half the call. By era ordinary: direction only before 2016; 2016-25 pair +11.9% but put alone +1.9%. Note: 1993-99 best share era (+42 bp), call +0.4%:
   shares and one-day calls rank nights differently. Model V1 unchanged.
   Next: cycle 32's end-of-day events scored on the modelled one-day call / put (1993-2025), real quotes 2022-25 as the confirming read.
+- **Cycle 32's 34 end-of-day events scored on a modelled one-day call / put, 1993 - Oct 2025 RESULT: PERSIST (just), MONEY NO, CLOSED**
+  (`PREREG_2026-12-07_eod-events-option-terms_v1.md`, `eodo_train2_v1.py`, one run): lead book +8.6 points over the every-night control (night-clustered t 2.55; shuffles
+  p95 1.33; 1998-2009 +16.5, 2010-19 -1.6, 2020-25 +6.1). One-trade-a-night book on nights that are not exhaustion signals: 1,949 nights (78 a year) +1.6% (t 0.49;
+  +9.3 / -4.4 / -14.4% by period). On the exhaustion rule's nights: 300, +27.4% (t 3.0), positive in all three periods. Share vs call ranking of the events: rank
+  correlation 0.88 (the "shares rank nights wrongly for calls" point does not hold in general). After strong closes both call and put lose 20-30 points. Friday
+  calls cost the same against VIX as other nights. End-of-day events on SPY closed in option terms too; Model V1 unchanged.
+  Next: turn of the month as a one-day call (the one cell where the two rankings differ; +15.9 points in-sample on 1,080 nights), by period, then real quotes 2022-25.

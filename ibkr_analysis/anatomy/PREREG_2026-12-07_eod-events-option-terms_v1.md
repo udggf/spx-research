@@ -71,3 +71,53 @@ number from 2022-2025, and the shuffles do not remove this. An event leading on 
 no control of its own; the shuffles' 95th percentile for the new-nights mean is quoted beside it. A pass therefore only opens stage 2 (real quotes), nothing more.
 Nights a year are per 252 eligible traded nights (hidden stretch and warm-up are not counted as time). For months traded in 2022-2025 the 60 calendar months
 before hold about 38 months of data.
+
+## RESULT (7 Dec 2026): PERSIST yes (only just), MONEY no. CLOSED. The money is on the exhaustion nights; the other lead nights make nothing.
+Script at the amendment 1 commit (`a3979ab`), run once (`eodo_result_v1.json`, md5 f2b5c932..., read-only on train2). 7,567 eligible nights 11 Nov 1993 - 31 Oct
+2025; traded from 2 Nov 1998 (6,313 nights). Cost scales reproduced (0.774 / 0.938 on 876 sessions). All figures modelled, % of the price paid.
+
+**The every-night control (traded nights):** call +1.5% (t 0.84), put -8.4% (t -4.2).
+
+**PERSIST: met by the written rule, narrowly.** Lead book 3,592 rows, +8.6 points above the control, night-clustered t 2.55 (bar 2.5). Shuffles: 95th
+percentile 1.33, largest 2.67; 2 of the 100 reached the real figure.
+- By period: 1998-2009 +16.5 (t 3.24); 2010-2019 -1.6 (t -0.33); 2020-2025 +6.1 (t 0.69). The persistence is a pre-2010 fact.
+- 5 lead cells in a typical month (0 to 12). 18% of lead rows are puts. Rows from events leading both ways in the same month: 0.3% (the artefact the
+  reviewer warned of is not what carries it).
+- The call leads are the weak-close family, as expected: 2-day RSI low +18.7% (276 rows), RSI sum low +18.0% (436), three closes down +15.6% (222), lowest
+  close of 20 days +14.1% (193), under the lower band +25.4% (101), and one calendar cell, turn of the month +13.5% (447).
+
+**MONEY, the new nights of the one-trade-a-night book: not met.** 1,949 nights (78 a year), **+1.6%** (bar +15%), t 0.49 (bar 2), 35% winners.
+- Calls +4.4% (1,565); puts -9.8% (384). By period: 1998-2009 +9.3% (t 1.91); 2010-2019 **-4.4%**; 2020-2025 **-14.4%** (167 nights).
+- Shuffles on the same cell: median -3.3%, 95th percentile +3.0%. The real +1.6% is inside the shuffles.
+- The same book on the nights the exhaustion rule signals: 300 nights (12 a year), **+27.4%** (t 3.0), 45% winners, at the dearest cost scale;
+  1998-2009 +32.2% (134), 2010-2019 +20.5% (138), 2020-2025 +37.9% (28). Positive in every period.
+- Information, by subtraction of two cells: the 74 signal nights that the share rule skips because a trade is open make about +17%. Part 3's recorder
+  already takes every signal.
+
+**The 34 events over the whole sample (information; in-sample, 68 cells looked at):**
+- Share ranking against call ranking: rank correlation **0.88** (I wrote 0.6 to 0.8). They mostly agree. **My point after the put-and-pair test, that share
+  screens may have ranked nights wrongly for a call, does not hold up as a general lesson.** The earlier share screens were not misleading.
+- Best calls: RSI sum low +23.1 points over the control, RSI low +21.5, under the lower band +20.7, three closes down +19.9, turn of the month +15.9
+  (1,080 nights), lowest close of 20 days +15.6. Turn of the month is the one place the two rankings differ (shares +11 bp against +5 on any night).
+- After a strong close **both** the call and the put lose heavily even though the option is cheap there (scale 0.69-0.72): above the upper band -32 / -30,
+  highest close of 20 days -29 / -23, 2-day RSI high -25 / -23. The day after strength is smaller than priced. That is a seller's fact (outside the
+  owner's rules); for a buyer it only says: never buy either side after a strong close.
+- What the market charges against VIX: dearest after a close under the lower band 0.93, a 20-day low 0.91, a big down day 0.90; cheapest after a 20-day
+  high 0.69 and on Mondays 0.70. Model V1's nights are the dear ones, and they still pay.
+- Weekdays: nothing (-6.5 to +2.6). Friday's call, which covers the weekend, costs the same against VIX as the average night (0.774): no weekend markdown to buy.
+
+**Against what was written first:** PERSIST came (I gave 1 chance in 4), with a larger lead-book figure than expected (+8.6 against +2 to +6). MONEY failed
+as expected and by more than expected (+1.6% against +3% to +10%). Few put leads: as expected.
+
+**What it says, plainly:**
+- Weakness bought at the close exists in option terms as it does in shares, and outside the exhaustion rule's nights it has not paid a one-day call since
+  2010. This is cycle 32 stage 2's answer (real quotes, 3.5 years) again, now on 27 years of modelled options.
+- The frozen exhaustion rule picks the nights that pay: +27% modelled in each of the three periods at the dearest cost. That supports part 3 as it stands.
+- **End-of-day events on SPY are closed as a source of more nights, in option terms as well as share terms.** Stage 2 does not open.
+- Where the goal stands: Model V1's roughly 22 nights a year remain the only nights with an edge. More nights will not come from SPY's own daily bars.
+
+**Next test, named now:** the turn of the month as a one-day call, on real quotes. It is the single cell where the option ranking and the share ranking
+disagree, it is not a weak-close night (so its nights are new), and there are about 34 a year. It was picked after seeing 68 cells, so the model figure is
+a lead and nothing more. Test: its by-period model figures first; then the real 16:01-ask-to-next-day-bid results of the turn-of-month nights of 2022-2025
+that are not Model V1 days, against the other sessions. Free, data held, plan and review first. Stated now: even if real at +10%, about 34 such nights a
+year add little toward the goal on their own (a small edge per night); it is worth the few minutes because the nights are independent of Model V1's.

@@ -25,3 +25,21 @@
 ## Expected, written first
 - D: results of 15-minute windows barely depend on the last few, so pausing skips winners and losers alike; no D rule qualifies (chance ~10%).
 - A: trades where both models clear do somewhat better a trade, but dropping the others cuts the total below 90%; chance one qualifies ~20%.
+
+## RESULT (8 Dec 2026, ~10:40 AEST): NONE OF THE SEVEN QUALIFIES
+`crypto_loss_cut_day_agree_v1.py` (train2). HOLD +76.2, Sharpe 12.0, worst day -13.4, worst drop 18.5, weeks [19.3, 42.8, 14.2].
+- D1 (2 losses in a row -> skip 60 min): +54.5 (71%), Sharpe 12.8, worst day -8.7, drop 14.2; removed 46 losses and 75 wins; 1/3 weeks; 81% of random.
+- D2 (3 in a row): +68.7 (90%), 12.1, -10.7, 15.8; removed 25 losses, 37 wins; 1/3; 67%.
+- D3 (stop the day at -3 per $1): +49.6 (65%), 9.1, worst day -3.9, drop 9.1; removed 37 losses, 69 wins; 1/3; 10%.
+- D4 (stop the day at -5): +56.1 (74%), 9.1, -5.9, 11.0; removed 24 losses, 49 wins; 1/3; 4%.
+- A1 (both models only): +30.9 (41%), 9.1; A2 (skip M2-only): +56.9 (75%), 9.6; A3 (skip S1-only): +50.3 (66%), 12.0, worst day -7.0, drop 9.0.
+- By who cleared (descriptive): both 201 trades, won 60%, +15.4% a trade; S1 only 298, 58%, +8.7%; M2 only 75, 64%, +25.8%. Every group earns.
+- Against what was written first: D as expected (pauses remove about two wins for each loss); A as expected (every group earns, so dropping one cuts
+  the total).
+- Reading: the losses do not bunch in time and no group of trades loses, so skipping trades removes more profit than loss. A day stop does what it
+  says to the worst day (D3: -13.4 -> -3.9, drop 18.5 -> 9.1) at the cost of a third of the total and Sharpe 12.0 -> 9.1. The live pilot's daily
+  stop ($15 at a $3 stake = 5 stakes, with open orders counted at full cost) sits between D3 and D4: in this backtest it costs about a quarter
+  of the profit for a smaller worst day. That trade-off is the owner's call, not a finding to act on.
+  **Next:** the only loss-side lever left that did not cost profit here is the k >= 3 / :00 pair already queued for the 14 Dec forward read; and a
+  stake rule that leans on M2-only and both-model trades (the higher-return groups) is written below for the same read, before those rows are read:
+  A4 stake 1 for S1-only, 1.5 for both and for M2-only, scored by Sharpe at equal average stake against flat.

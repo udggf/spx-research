@@ -4,7 +4,7 @@ Checks, for the windows of the last N hours:
   1. one decision per 15-minute window, made about 5 s before the open; no errors in the recorder's log
   2. each model's cap = floor((p_side - 0.0175 - 0.03) * 100) / 100, never above 0.60; "clears" = best ask <= cap; an order exactly when one
      clears (and the two do not clear opposite sides), on the clearing side, limit = the larger clearing cap
-  3. every order decision has its ledger row; a fill never above its limit
+  3. every order decision has its ledger row; a fill never above its limit; no order the vault or exchange refused (status ERROR)
   4. each settled result agrees with the exchange's result and with shares - paid - fee (won) or - paid - fee (lost)
   5. Discord has seen every final row (and every settled one as settled); the services are running."""
 import csv, datetime, glob, json, math, os, re, subprocess, sys, time
@@ -62,6 +62,7 @@ for r in D:
     if o.get("side") and o.get("mode") == "live" and (r["t0"], r["coin"]) not in key and r["t0"] < now - 30: bad.append(f"{r['coin']} {hm(r['t0'])}: order decided, no ledger row")
 for x in L:
     if x["fill_avg"] not in ("", None) and float(x["fill_avg"]) > float(x["limit"]) + 1e-9: bad.append(f"{x['coin']} {hm(int(x['t0']))}: filled {x['fill_avg']} above limit {x['limit']}")
+    if x["status"] == "ERROR" and int(x["t0"]) >= lo: bad.append(f"{x['coin']} {hm(int(x['t0']))}: order not sent, " + next((v for v in x.values() if isinstance(v, str) and "Error" in v), "")[:120])
 
 # 4. settled results against the exchange
 c = httpx.Client(timeout=8.0)

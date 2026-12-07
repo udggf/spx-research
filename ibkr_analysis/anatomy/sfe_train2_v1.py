@@ -28,11 +28,11 @@ def one(job):
     return dict(date=d, why=None, K=K, ask=float(e.ask.iloc[0]), entry_qm=eq, qm=path.qm.to_numpy(int).tolist(), bid=[b if b > 0 else 0.0 for b in path.bid.to_numpy(float).tolist()])
 
 
-def first_bid(r, m):
-    """Bid of the first quote row in stamps m..m+3 (None if no row)."""
+def first_bid(r, m, w=3):
+    """Bid of the first quote row in stamps m..m+w (None if no row)."""
     for q_, b in zip(r["qm"], r["bid"]):
-        if m <= q_ <= m + 3: return b
-        if q_ > m + 3: break
+        if m <= q_ <= m + w: return b
+        if q_ > m + w: break
     return None
 
 
@@ -68,7 +68,7 @@ if __name__ == "__main__":
         for n in (30, 60):                                                      # E: conditional on SPY; X: every trade (control)
             m = t0 + 1 + n; row[f"E{n}"] = row["HOLD"]; row[f"X{n}"] = row["HOLD"]; row[f"E{n}_sold"] = False
             if m + 3 >= 955: continue                                           # too late in the day for this arm: HOLD
-            b = first_bid(q, m + 1); p_n = float(px.get((r_.d, m), np.nan))
+            b = first_bid(q, m + 1, 2); p_n = float(px.get((r_.d, m), np.nan))
             if b is None or not np.isfinite(p_n) or not np.isfinite(e_px): cnt(f"E{n}_fallback_hold"); continue
             row[f"X{n}"] = ret(b)
             if (p_n - e_px) * s <= 0: row[f"E{n}"] = ret(b); row[f"E{n}_sold"] = True
@@ -76,7 +76,7 @@ if __name__ == "__main__":
         for q_, b in zip(q["qm"], q["bid"]):
             if q_ >= 952: break
             if b <= 0.5 * ask:
-                b2 = first_bid(q, q_ + 1)
+                b2 = first_bid(q, q_ + 1, 2)
                 if b2 is None: cnt("STOP50_fallback_hold")
                 else: row["STOP50"] = ret(b2); row["STOP50_sold"] = True
                 break

@@ -58,3 +58,15 @@ they would have paid) beside the trades filled, and judge on money a year includ
 - "In charge" for this night means: choose, order and run the queued tests without asking. It does NOT lift the standing rules: calendar 2021 and
   20 Nov 2025 onward stay closed; the held-out years (2017-18, 2 Jan 2024 - 19 Nov 2025) are not read to check a pass; paper only, no orders;
   the frozen record, recorders, crontab, Model V1 files and the weather bot are not touched; prereg before every number.
+
+## Owner, 8 Dec 2026 ~00:10 AEST: "If anything fails understand why then queue later improvements"
+For every test tonight that fails or only leans:
+1. Run the breakdown BEFORE writing the result: by period and year, by decision slot, by SPY up-hour against down-hour, by day type (trend / quiet,
+   VIX level known the day before), and where the idea won against where it lost. Write the mechanism in the RESULT, never just "no edge".
+2. From that breakdown, write at most TWO concrete improvements, each with the reason it should fix the failure, into
+   `IMPROVEMENT_QUEUE_2026-12-08_hourly_v1.md` (create it; one entry per idea: test it came from, what failed and why, the change, the data needed,
+   the years it may use). An improvement is a NEW pre-written test, never a re-run with a bar moved after seeing the result.
+3. Improvements are run only after the first pass through tonight's queue is filed, in the order written, each with its own prereg; they use the
+   same screening years (2019-20, 10 Jan 2022 - 29 Dec 2023) and the same held-out years. Say in each prereg that it is a second look at seen days
+   and how many variants of that idea have now been tried.
+4. Anything not reached stays in the queue file for the next night; the morning summary lists it.

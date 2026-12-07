@@ -1,0 +1,51 @@
+# PREREG 7 Dec 2026: the exhaustion close rule on SPY daily bars 1993 - 2015, read by leg
+
+Why: the read of the never-seen stretch (`PREREG_2026-12-07_exhaustion-close-2021-read_v1.md`) left one question open. On 23 new trades the ordinary leg
+(SPY above its 200-day average) made -5 bp on 17 trades against +41 bp on 71 seen trades, while the VIX > 28 leg won 6 of 6 (11 of 11 over all data).
+Is the ordinary leg's +41 bp a 2016-2025 figure, or a long-run one? And does the VIX > 28 leg hold on the crises before 2016, where it has many more nights?
+Written and committed before any number. Free. Own files only; no finalised Model V1 part and no reviewed script is edited.
+
+## Data
+- SPY daily open / high / low / close, not adjusted: Yahoo file 29 Jan 1993 - 31 Dec 2014 (`~/mm/in/long_hist`), moomoo daily from 2015 with the usual
+  reserved-day filter (`holdout_2021.keep`). The two sources are compared on their shared days 2010-2014 (closes within 1 cent on 98% of days, or stop).
+- Dividends: Yahoo ex-dates to 2014, the current SPY file from 2015. VIX closes from 1990.
+- No minute bars exist before 2016, so the rule is run in a **daily form**: every "15:56" reading becomes the day's own close / high / low, and entry and
+  close exits are at the 16:00 close. Half days are ordinary sessions in this form. Everything else is the frozen rule: 200-day average of prior closes or
+  yesterday's VIX > 28; IBS <= 0.15; stretch A or B; exit at the next open if it is +0.35% or more (dividends added), else at the first close above the
+  previous day's high or with IBS > 0.75, at most 5 sessions; one trade at a time.
+- Event veto: Fed / CPI / jobs dates before 2016 are not on file, so the 1993-2015 read has **no veto** (on 2016-2025 the veto removed about 1 trade in 20).
+
+## Step 1, a gate: is the daily form the same rule? (2016 - Nov 2025, seen data)
+The daily form with calendar K's veto is set beside the minute form's 76 trades. The 1993-2015 read is made only if all of:
+- at least 60% of the minute form's entry days are daily-form entry days, and at least 60% the other way;
+- the two means differ by no more than 20 bp, and the two winners shares by no more than 8 points.
+If the gate fails, the daily form is a different rule, the script stops before the 1993-2015 trades are built, and the result is "NOT READ".
+
+## Step 2, the read (signal days Nov 1993 - 31 Dec 2015), labels fixed now
+Per leg, on unrounded values, the labels of the 2021 read: **CONFIRMS** (winners >= 65%, mean >= +20 bp, t >= 2), **IN LINE** (winners and mean met,
+t under 2), **AGAINST** (mean <= 0 or winners < 50%), **MIXED** (anything else), fewer than 5 trades "too few".
+- **Ordinary leg** (above the 200-day average): the label, and the same figures for 1993-1999, 2000-2007, 2008-2015.
+- **VIX > 28 leg:** the label, and the same eras.
+- Information: the rule's own year bar (positive in 60% of the years with 3 trades); the holding benchmark (mean close-to-close move of an eligible
+  night times the mean hold); exit kinds; the daily form's own 2016-2025 figures by leg, without the veto.
+- No "without the best N" figure.
+
+## What is and is not new about this history
+The rule itself has never been run on 1993-2015. But the history is not fresh: the dip-buy work (part 1) was built on it, cycle 32 read "close in the
+bottom fifth of the day's range" on it in general form, and close-position reversal is a published effect that was strongest before about 2010. A pass
+here is therefore expected and is weaker evidence than a forward pass. What the read can show is **the trend across eras**, which is the open question.
+
+## Expected, written first
+- Gate: passes (about 3 chances in 4). The last four minutes move the close-position reading on some days, so I expect 65-80% shared days.
+- Ordinary leg 1993-2015: about 150-220 trades, 70-75% winners, +30 to +50 bp, CONFIRMS (4 chances in 5); smaller in 2008-2015 than in 1993-2007.
+- VIX > 28 leg: about 40-70 trades, most in 1998-2003 and 2008-2011, 65-75% winners, +60 to +150 bp and wide; CONFIRMS about even odds.
+
+## What follows
+- Model V1 does not change on this file; any change to a part is the owner's decision.
+- Ordinary leg CONFIRMS with no downward step across eras: the 2021-22 figure reads as a small-sample dip in a long record.
+- Ordinary leg weaker era by era, or not confirmed: my registered advice is that part 3's ordinary leg should be expected nearer the new-night figure than
+  +41 bp, and judged on its forward record before any real money.
+- VIX > 28 leg CONFIRMS on 30 or more trades: it is the leg with the large move; the next test is that leg's nights as options on the quotes we hold.
+- The next test is named in the result either way.
+
+Script: `ecrd93_train2_v1.py`, reviewed by an independent agent before the run. train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I ecrd93_train2_v1.py`.

@@ -50,3 +50,20 @@ No blocker. The hard-coded Fed, CPI and jobs dates were checked one by one by th
 - Disclosure: while checking, the reviewer read the stored trade list and saw that four old trades sit on 2016-2020 CPI / jobs eves (10 Aug 2017 +119.3, 10 Oct 2018
   -50.0, 1 Aug 2019 -240.1, 11 Aug 2020 +86.0; together -84.8 bp). So part of the answer was visible before the run, after the rules were fixed; it is fewer leavers
   than the 5 to 9 expected. The effective window is 18 Oct 2016 - 22 Dec 2020 and Oct 2022 - Nov 2025 (200-day warm-up), so the Jan - Oct 2016 dates do nothing.
+
+## RESULT (7 Dec 2026, after Amendment 1; `ecrk_result_v1.json`, one run): the frozen rule STANDS; event eve "too few"
+- Self-checks: the old calendars give 79 / 11 / 5 as on record; the Fed dates dropped are exactly the five named; the rule and the loop agree under K.
+- **Frozen rule under K: 76 trades (10.5 a year on session-span years; the old 79 are 11.0 on the same basis), +64.0 bp a trade (bar +20), 78.9% winners (bar 65%),
+  t 3.87 (bar 2), 7 of 8 years positive (bar 60%): STANDS.** Old figures: 79 trades, +52.8 bp, 77.2%, t 3.55.
+  Years: 2016 +5.9 (4), 2017 +47.0 (5), 2018 -10.8 (8), 2019 +38.1 (8), 2020 +164.6 (14), 2023 +29.7 (19), 2024 +35.4 (10), 2025 +145.1 (8).
+- What changed: four trades leave, all 2016-2020 CPI / jobs eves (10 Aug 2017 +119.3, 10 Oct 2018 -50.0, 1 Aug 2019 -240.1, 11 Aug 2020 +86.0: together -84.8 bp),
+  and one enters (20 Mar 2020, +606.1 bp, the night before the unscheduled 23 Mar 2020 announcement). Most of the rise from +52.8 to +64.0 is that one trade
+  entering (the other 75 trades average +56.7 bp). 2023-2025 is untouched, so the option figures on record do not change.
+- **Event eve under K: 7 trades in 7.2 years (bar 10): too few.** +37.7 bp, 6 of 7 won, t 0.79; the one loser is the jobs eve of 1 Aug 2019 (-240.1).
+  By event: CPI 3 trades +85.9, jobs 3 trades -8.6, Fed 1 trade +32.2. The +181 bp first shown for this cell came from the wrongly labelled 20 Mar 2020 night.
+- Calm downtrend under K (information): unchanged, 11 trades, +33.6 bp, 82% winners, t 1.74.
+- Against the expectation written first: fewer leavers than guessed (4, not 5 to 9); one entrant as guessed; the mean (+64.0) is at the top of the +40 to +65
+  range; STANDS as expected. Event eve: 7 trades, "too few", the more likely outcome named.
+- Reading: part 3's evidence holds with the calendar the forward recorder actually applies, and the veto earns its place a little (the vetoed eves average
+  -21 bp on 4 trades in 2016-2020 and +38 bp on 7 over the whole sample, against +64 for the kept nights). Nothing changes in the rule or in Trading Model V1.
+  The figures under K are now the evidence line for part 3; the old ones stay on file, labelled.

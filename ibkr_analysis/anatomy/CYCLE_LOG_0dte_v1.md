@@ -3501,3 +3501,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   request, no key, no spend. Checks: replayed on 2016-2025 it reproduces the record exactly (79 frozen, 11 and 5 cell trades, same blocked and dropped counts);
   hand-built self-test of holes, early closes, open trades and the file round trip passes; independent review, 8 fixes before install (one a real crash under
   pandas 3 from the first early-close row). Read once at the part 3 review. Model V1 unchanged.
+- **7 Dec 2026, part 3 with the calendar a trader could have had: the frozen rule STANDS** (`PREREG_2026-12-07_exhaustion-close-knowable-calendar_v1.md`,
+  `ecrk_train2_v1.py`, reviewed before the run; dates checked one by one). Scheduled Fed days only (five unscheduled / notation dates dropped) and CPI / jobs eves
+  vetoed in 2016-2020 too: 76 trades, +64.0 bp, 78.9% winners, t 3.87, 7 of 8 years (was 79, +52.8, t 3.55). Four trades leave (-84.8 bp together), one enters
+  (20 Mar 2020, +606); the other 75 average +56.7. Event eve on its right label: 7 trades, +37.7 bp, 6 of 7 won: too few (the +181 bp first shown was the
+  mislabelled March 2020 night; corrected in the removed-nights file). 2023-25 and the option figures are untouched. Model V1 unchanged; evidence line updated.
+  Next: part 3 on the one stretch of SPY history the rule has never been run on, 23 Dec 2020 - 7 Jan 2022 (about 10 trades expected). That year was opened once,
+  on 6 Dec, for setup 1 only; reading it again for part 3 bypasses the reserved-data loader, so it waits for the owner's yes. Bars would be the rule's own, fixed
+  before the read. Until then: check Carbon's round 3 against the record when the owner pastes it.

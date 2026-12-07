@@ -41,3 +41,7 @@ on file are the trades below the 200-day average WITH VIX over 28 (4 trades, +33
 - Reading: unlike the close-position limit (near misses -6 bp), the playbook's regime gate and event veto do not visibly carry the signal: the nights they remove
   look like the nights they keep, on 16 trades (14 won). That is 2 nights a year at most and it is seen data, so by the rule fixed above both cells are closed
   and the playbook stays as written. Whether the forward recorder should also tag such nights (no rule change, no cost) is the owner's decision.
+
+## Correction (7 Dec 2026, from `PREREG_2026-12-07_exhaustion-close-knowable-calendar_v1.md`)
+Cell (b) above was read with a Fed list that held unscheduled dates and with no CPI / jobs dates before 2021. 20 Mar 2020 (+606 bp) was the eve of an unscheduled
+announcement, not a known event eve. With the calendar a trader could have had: 7 trades, +37.7 bp, 6 of 7 won, t 0.79; still too few (bar 10). Cell (a) is unchanged.

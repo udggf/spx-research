@@ -3582,3 +3582,16 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   SOL + XRP margin 0.03: M2 164 trades, 60.4% at 0.494, +17.7% (t 2.36), all three weeks positive; S1-base +11.8% (259); candle +8.7% (265, last week -9.3%).
   Four coins: M2 277 trades (15 a day), +18.2% (t 3.21), each window once +12.2% (t 1.97); S1-base +11.2% (500). Caution: M2 at margin 0.05 is flat
   (35 trades -2.3% on SOL / XRP). By the rule M2 takes over the dry run's order rule; S1-base stays logged. Next: forward snapshot, parity check, deploy (dry run).
+- **Why the 2 Dec additive scorecard (S3) failed: diagnosis on the allowed years (owner, 7 Dec: "why did it not work"; `s3_diag_train2_v1.py`, description only,
+  not reviewed, reserved year not opened; `s3_diag_result_v1.json`).** Frozen card, 10 Jan 2022 - 19 Nov 2025, 60-minute outcome, SPY cents:
+  (1) the +17.5 was an average over 5,529 five-minute moments (median 5 a day); one position at a time it was +6.4 (t 1.27; 2022 +3.2, 2023 +9.5, 2024 -1.9, 2025 +17.0),
+  under the 9-cent cost; mean of day means +5.9; 50.3% of days positive; the 10 best days = 46% of the total.
+  (2) it was a bet that the day's move continues: 72% of signals were with the day's move so far (+22.3; against it +5.2). Days that ended as trend days +42.4
+  (t 5.4), middle +12.2, back-and-forth days -13.1. By year it follows the share of trend days: 2022 43% -> +28.9; 2023 40% -> +13.6; 2024 33% -> +3.3; 2025 37% -> +26.8.
+  (3) two thirds of the total came from one pair on 205 days: hourly turn + breakout after a quiet day (1,742 moments, +37.6). On the reserved year that breakout
+  vote alone made -14.4 on 72 days.
+  (4) picking was not the main cause: votes picked on one year and read on the next stayed positive (2022->23 +11.5, 2023->24 +3.3, 2024->25 +23.4). My "mostly
+  selection" line of 2 Dec was not supported; corrected here. The first-touch figures in the result file are not usable (15 cents is inside one minute's range).
+  Reading: the card did not combine independent evidence; it was one trend-following bet on quiet-day breakouts, paid in years with many one-way days, and the
+  test year did not follow through. Whether that year had fewer one-way days cannot be checked without opening it. Open problem: telling a follow-through day
+  early (ATR / ADX at 10:30 failed on 3 Dec).

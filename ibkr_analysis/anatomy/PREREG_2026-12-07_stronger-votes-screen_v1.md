@@ -116,3 +116,24 @@ and its pooled score on measure 1 is 2.0 or more; BETTER IN PART if above v1 in 
 Expected: NO CLEAR GAIN 55%, BETTER IN PART 30%, CLEARLY BETTER 15% (one added up vote that fires on about one day in nine moves few signals).
 Whatever the word: the votes were picked on these same three periods, so this is a build step; the judge is new days, and the call is costed on
 real quotes only if v2 is at least BETTER IN PART. Script `svs4_train2_v1.py` (not reviewed), result `svs4_result_v1.json`.
+
+## RESULT of addition 3 (7 Dec 2026, `svs4_result_v1.json`): card v2 is BETTER IN PART
+
+Up side, cents a share over the average move from the same minute, 2022-25 / 2019-20 / 2017-18:
+- **Measure 1, first signal of the day, no gates:** v1 +24 / +30 / -8 (score 1.3, right 55 / 55 / 53%); **v2 +48 / +53 / +3 (score 2.8, right
+  59 / 56 / 53%)**. Above v1 in each period. Most of the gain is from the three DOWN votes cancelling weak up signals (up signals dropped on
+  105 / 52 / 59 days, added on 32 / 10 / 9): do not buy when the hourly picture has just turned weak.
+- **Measure 2, as traded (gates A, C, D):** v1 +88 / +89 / +41 (score 2.8, 147 / 82 / 71 trades, right 63 / 65 / 51%); v2 +95 / +82 / +55
+  (score 2.8, 131 / 80 / 65 trades). Above v1 in two periods, below in one: the gates were already removing most of the same weak signals.
+- Down side: measure 1 v2 slightly above v1 (score 1.7 against 1.2); measure 2 v2 below v1 (2.3 against 2.8).
+
+**Correction of an earlier statement.** "The card's up signal is only about +25 cents over the average day" is true of the UNGATED first signal. The
+card as traded (with the gates) is +88 / +89 / +41 cents over the average day in the three periods (pooled score 2.8 on 300 trades). The gates were
+chosen on 2022-25 only, so 2019-20 and 2017-18 are outside their selection.
+
+## Addition 4, written before any number: card v2's up trades as single SPY calls, beside v1
+
+As addition 3 says (v2 is at least BETTER IN PART). The up trades of measure 2 (gates A, C, D) of v1 and v2, priced as the SPY in-the-money call ($2
+in) and the at-the-money call with the reviewed fills (`sfy_train2_v1.one`), on the SPY same-day quote days of 2022-2023, 2019-2020 and 2017-2018
+(half days dropped). Reading: v2's call is BETTER if its in-the-money mean is above v1's in each of the three periods; else NO GAIN ON THE CALL.
+Expected: NO GAIN (70%): nine trades in ten are the same trade. Script `svs5_train2_v1.py`, result `svs5_result_v1.json`.

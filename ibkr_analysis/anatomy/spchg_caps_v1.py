@@ -21,7 +21,8 @@ def fetch(url, path):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r: j = json.loads(r.read()); break
         except urllib.error.HTTPError as e:
-            if e.code == 404: j = dict(not_found=True); break
+            body = e.read().decode("utf8", "replace")[:400] if e.code == 400 else ""
+            if e.code == 404 or "Data doesn't exist" in body or "No data found" in body: j = dict(not_found=True); break    # Yahoo does not carry the symbol in the window
             j = None; time.sleep(2.0)
         except Exception:  # noqa: BLE001
             j = None; time.sleep(2.0)

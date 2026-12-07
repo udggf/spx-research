@@ -44,3 +44,5 @@ committed before any SPY number on these days is read. The change list was parse
 - The neighbour and bucket comparisons in FOUND use unrounded means; a cell with fewer than 3 dates cannot be beaten (so FOUND fails). Coverage counts are of
   dates SPY holds. Incomplete dates of +$30B are listed in the result file.
 - T-1 / T-2, the short's sign, the clock columns and the thresholds were found correct.
+- Added during the data step (no SPY number read): Yahoo answers HTTP 400 "Data doesn't exist" for 15 tickers it no longer carries (delisted since); that answer
+  is now stored as "not carried" like a 404, so those companies have no value and their dates are incomplete, as the plan says.

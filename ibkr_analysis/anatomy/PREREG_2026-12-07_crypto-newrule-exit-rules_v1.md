@@ -36,3 +36,19 @@ Owner's standing order of work: loss-cutting after inputs and models; both model
 ## Expected, written first
 - Stops lower both total and Sharpe (prices swing a lot inside 15 minutes). Take-profit at 0.90 - 0.95: total about the same or slightly lower,
   Sharpe up by 0.5 to 2. Chance that a rule qualifies: about 35%.
+
+## RESULT (7 Dec 2026, ~20:12 AEST): NO EXIT RULE QUALIFIES - every one lowers both the total and the Sharpe ratio; holding to settlement is best
+`crypto_exit_trades_v1.py`, `crypto_exit_fetch_v1.py` (minute prices from Polymarket for all 574 trades; 38 with missing or short history held in every
+rule), `crypto_exit_score_v1.py`. Check: the last minute's price averaged 0.95 for winners and 0.06 for losers. Exit charged 2c under the minute's price + fee.
+- HOLD: total +76.2, Sharpe 12.0, worst drop 18.5, worst day -13.4, weeks +19.3 / +42.8 / +14.2.
+- Take-profit: TP80 +24.4 (Sharpe 4.9); TP85 +30.1 (5.7); TP90 +40.3 (7.5); TP95 +54.1 (9.7); late TP90 +45.7 (8.2); late TP95 +54.9 (9.7).
+  Worst drop unchanged (17.9 - 19.8). Worse than HOLD in all three weeks, every rule.
+- Stop-loss: SL30 +21.4 (4.7), worst day -5.8; SL20 +40.1 (7.5), worst day -8.7, worst drop 16.3. Both: TP90 + SL20 +7.3 (1.7).
+- Why: of the 295 trades TP90 sold, 288 would have won and only 7 lost (97.6% won at a price of about 0.92 after costs); of the 254 trades SL20
+  sold, 47 would have won, and a stop sells at whatever the minute's price is (-78.7% on average against -64.4% held).
+- Against what was written first: stops as expected; take-profit expected to lift Sharpe by 0.5 to 2 with a similar total - WRONG, it cut both.
+  The morning's "0.95 late wins 93%" was for any side; our own side at 0.90 or above went on to win 97.6%.
+- Stops do halve the worst day (-13.4 to -5.8 / -8.7), at the cost of half to three quarters of the profit: not a trade the Sharpe criterion accepts.
+- Limits: minute prices, not bids; one sample of 18 days; nine rules. The direction is the same in every rule and every week, so it is not a close call.
+- **Next:** losses are not saved by getting out; the lever left is what is bought and how much. Next test: stake by which model cleared (both / S1-base only /
+  M2 only made +15.4% / +8.7% / +25.8% a trade on the old sample), weights written before the forward rows are scored, judged by Sharpe on the 14 Dec read.

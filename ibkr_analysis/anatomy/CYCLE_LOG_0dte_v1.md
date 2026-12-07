@@ -3688,3 +3688,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   rule. Narrow spread +5.2% [0.0%], paired +5.2 (t 6.48), still not a trade. ATM +23.0% [+20.1%], not significant. A mechanical saving, not new
   evidence; cannot be seen on 2019-20 (SPY settles in shares). One SPX wide spread is $3,240: over half a $5k account. Next: SPY same-day options on
   the 2022-2023 up trades (the small-account instrument, quotes on file), plan first; a forward recorder for the three forms.
+- **Exit rules on the either-model trades RESULT, 7 Dec ~20:20 AEST: NO GAIN, hold to settlement** (`PREREG_2026-12-07_crypto-newrule-exit-rules_v1.md`; owner: could the
+  losing trades have been saved). 574 trades, Polymarket minute prices, exit 2c under + fee: HOLD +76.2 (Sharpe 12.0); take-profit 0.80 - 0.95 +24 to +55
+  (Sharpe 4.9 - 9.7); stops 0.30 / 0.20 +21 / +40 (4.7 / 7.5). TP90 sold 288 eventual winners to save 7 losers. Pilot LIVE since 20:04 AEST (owner's switch,
+  either model, limit = cap, stake 3). Next: stake by which model cleared, weights written before the forward read.

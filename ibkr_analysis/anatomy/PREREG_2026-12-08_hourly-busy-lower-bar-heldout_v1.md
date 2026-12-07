@@ -1,4 +1,4 @@
-# PREREG: busy-hour forms U1, U2, D3 on the kept-back years (written 8 Dec 2026 ~07:44 AEST, before any number)
+# PREREG: busy-hour forms U1, U2, D3 on the kept-back years (written 8 Dec 2026 ~07:42 AEST, before any number)
 
 Follows `PREREG_2026-12-08_hourly-busy-lower-bar_v1.md` (three passes on the screening years). Owner's word for these years: 8 Dec 2026,
 "I gave u approval". Years: 3 Jan 2017 - 31 Dec 2018 and 2 Jan 2024 - 19 Nov 2025. 2021 and 20 Nov 2025 onward stay closed.
@@ -21,7 +21,7 @@ Beside it: each year, slot, percent right, the same forms in mid / quiet hours.
 - A PASS: that form at real option quotes (single call / put, quote days on file to Dec 2023) and its own forward paper record.
 - FAIL: where it won and lost; the lead stays at "screening years only".
 
-## RESULT (8 Dec 2026 ~07:45 AEST, one run, `hbh_result_v1.json`): U2 PASS, U1 LEAN, D3 FAIL
+## RESULT (8 Dec 2026 ~07:43 AEST, one run, `hbh_result_v1.json`): U2 PASS, U1 LEAN, D3 FAIL
 Build check held (16 / 15 trades at 3 points). Busy hours only, shares after cost:
 - U2 (buy, net >= 2): 58 trades (15 a year), +45.5c, 60% right, score 2.11. 2017-18 +68.8c (27, all 2018); 2024-25 +25.1c (31).
   Years 2018 +69, 2024 +9, 2025 +35c. Four of five slots positive; 14:35 loses (-23.8c, 14).

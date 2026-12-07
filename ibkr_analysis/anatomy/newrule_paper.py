@@ -123,7 +123,7 @@ class Model:
         self.F = json.load(open(d / "frozen_newrule_v1.json")); self.T = json.load(open(d / "price_table_newrule_v1.json"))
         self.b = xgb.Booster(); self.b.load_model(str(d / "frozen_newrule_v1.xgb")); assert self.F["feats"] == FEATS
         self.edges = np.array(self.T["edges"]); self.labels = self.T["labels"]
-        self.F2 = json.load(open(d / "frozen_newrule_s1base_fwd_v1.json")); assert self.F2["feats"] == FEATS    # S1-base forward snapshot (order rule)
+        self.F2 = json.load(open(d / "frozen_newrule_s1base_fwd_v1.json")); assert self.F2["feats"] == FEATS    # S1-base forward snapshot (order rule to v1.6; logged from v1.7)
         self.b2 = xgb.Booster(); self.b2.load_model(str(d / "frozen_newrule_s1base_fwd_v1.xgb"))
         assert hashlib.sha256(open(d / "frozen_newrule_s1base_fwd_v1.xgb", "rb").read()).hexdigest() == self.F2["model_sha256"]
         self.m2 = M2(d, FEATS)    # M2 scorecard blend forward snapshot: the order rule from v1.7 (files and sha256 checked in newrule_m2.M2)
@@ -234,7 +234,7 @@ async def main():
                         f = F[x]
                         rows[x] = dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, bar_last=max(sec[x]) - t0 if sec[x] else None,
                                        feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
-                                       **(M.decide(f) if np.isfinite(f["H60"]) else dict(skip="no head start (1 s bars missing)")))
+                                       **(M.decide(f) if np.isfinite(f["H60"]) and np.isfinite(f["rv60"]) else dict(skip="no head start or no 60-minute volatility (bars missing)")))
                 toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
                 books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
                 for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk

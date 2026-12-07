@@ -44,3 +44,13 @@ and a book (1,741 each). The rebuilt models give the walk-forward's own BTC / ET
 - Done as written: SOL and XRP added to the dry-run book and its order path (v1.5, dry run). Live inputs for all four coins checked against the tested
   inputs (`newrule_feats_parity_v2.py`: 476 windows, every input within 1e-6, model chance identical).
 - Next: the forward read on new-rule windows now covers four coins (same rule, same dates: interim >= 14 Dec 11:00 AEST, decision >= 21 Dec).
+
+## Addition (7 Dec 2026, ~04:07 AEST): the fee is published and lower than assumed - same trades re-costed
+- Polymarket's fee page (docs.polymarket.com/trading/fees, read 7 Dec): taker fee = shares x rate x p x (1 - p); rate 0.05 for "Crypto - BTC 5-minute and
+  15-minute up/down", 0.01 for "all other Crypto markets"; makers pay nothing. The four live markets' own data say the same (feeSchedule: exponent 1,
+  rate 0.05 BTC / 0.01 ETH, SOL, XRP, takerOnly). Every result so far assumed rate 0.07 for all coins. Not yet checked against a charged fill.
+- Same trades (still chosen with the 0.07 rule; `crypto_realask_pubfee_v1.py`), four coins, margin 0.03: 500 trades, assumed fee +11.2% (t 2.65) ->
+  published fee +13.7% (t 3.19); counting each window once +10.2% (t 2.09); $50 fill +10.0% (t 2.39). Fee per $1 staked 3.4% -> 1.1%.
+  By coin: BTC +8.1% (162), ETH +21.0% (79), SOL +24.2% (126), XRP +6.4% (133). Margin 0.02: +8.7% (847, t 2.6); 0.05: +23.0% (145, t 2.8).
+- The rule is NOT changed after this: the order cap still takes off 1.75c + 3c, so it keeps a little more than 3c on BTC and about 4.5c on the others.
+  The forward PASS bar stays on the assumed-fee return; the published-fee return is shown beside it.

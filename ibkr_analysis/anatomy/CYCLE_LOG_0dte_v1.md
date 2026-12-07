@@ -3560,3 +3560,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Real quotes on 38 signal nights 2022-25: +7.8% sold 09:36, +18.9% sold 15:55 (t 0.8); every session -0.2% / -1.7%.
   The ordinary leg's share rise is small (+8 bp vs +5): the call gains from the next day moving more than priced. Model V1 unchanged.
   Next: the put and the call + put pair on the same nights (direction, or size of move?).
+- **Fee, 7 Dec ~04:07 AEST**: Polymarket publishes taker fee = shares x rate x p(1-p), rate 0.05 BTC 15-min, 0.01 other crypto (docs page + market data);
+  all results assumed 0.07. Same four-coin trades at the published fee: 500 trades +13.7% (t 3.2), by window +10.2% (t 2.1), $50 fill +10.0%. Rule unchanged.

@@ -195,3 +195,12 @@ the breakout, with the gates".
 Same weighted card, same measures, bar = 2.5 points. At 2.5 the NEW0 hourly turn (2.4) no longer trades alone: it needs one more vote, or the push
 (1.4) with the quiet-day breakout (1.1). Shown beside the 2- and 3-point rungs; no new reading rule. It is a sixth rung looked at on the same days,
 so it adds to the fitting caution rather than removing it. Script `svs7_train2_v1.py`, result `svs7_result_v1.json`.
+
+## RESULT of addition 6 (8 Dec 2026, `svs7_result_v1.json`): 2.5 points is about the same as 2 points
+
+Up trades, 2022-25 / 2019-20 / 2017-18:
+- With gates A, C, D, cents over the average day: 2.5 points +105 / +112 / +92 (40 / 38 / 18 trades, right 70 / 58 / 67%), pooled +105, score 3.3.
+  2 points was +134 / +112 / +90 (38 / 38 / 19), pooled +116, score 3.5.
+- Call: 2.5 points +19.5% / +12.5% / +8.2% (21 / 24 / 7 trades). 2 points was +26.6% / +11.9% / +2.0% (20 / 23 / 9).
+- No gates: 2.5 points +78 / +77 / +31 (105 / 67 / 62 trades); 2 points +61 / +58 / +18 (147 / 84 / 86). The higher bar is cleaner before the gates.
+The two rungs differ by less than their noise; most trades are the same trade. Anything from 2 to 2.5 is one card.

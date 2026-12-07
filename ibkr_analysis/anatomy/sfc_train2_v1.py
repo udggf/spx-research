@@ -89,5 +89,6 @@ if __name__ == "__main__":
     order = ["DOES NOT HOLD", "SAME SIGN", "HOLDS"]
     for nm in ("ALL", "CALLS"):
         la, lb = label(res[nm]["OPT"]), label(res[nm]["OPT_at0"]); res["VERDICT_" + nm] = min(la, lb, key=order.index); res["labels_" + nm] = [la, lb]
-    pc = res["PUTS_covid_window"]["OPT"].get("mean"); res["PUTS_IN_THE_CRASH"] = None if pc is None else ("puts paid in the crash" if pc > 0 else "puts did not pay in the crash")
+    pp = P[P.covid].OPT.dropna(); pc = float(pp.mean()) if len(pp) else None; res["puts_in_covid_window_n"] = int(len(pp))   # amendment 1 (review 3): reported under 5 trades too
+    res["PUTS_IN_THE_CRASH"] = None if pc is None else ("puts paid in the crash" if pc > 0 else "puts did not pay in the crash")
     json.dump(res, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); D.to_csv(os.path.join(HERE, "sfc_trades_v1.csv"), index=False); print(json.dumps(res, default=float))

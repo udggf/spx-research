@@ -57,3 +57,10 @@ One more fixed line, on the puts: "puts paid in the crash" if FROZEN puts in the
 - Model V1 does not change on this file. 2021 and the reserved year stay closed until the owner says.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfc_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found no fault that changes the verdict: no strike-range leak (the five strikes nearest the price are always inside the file, also at the
+day's eventual low or high; the chosen strike is the true nearest $1 strike), timing right, labels and splits as written, reserved data safe.
+One change before any number: the "puts in the crash" line is reported even with fewer than 5 trades, with its count. Said here: half days are dropped
+by list as well (the builder already skips them); a $0 exit still pays both commission sides and the first row in 15:55-15:58 is taken even with a zero
+bid (both a little harsh, as the plan's words). After the run `k_gap` is checked: every chosen strike should be within $0.50 of the level.

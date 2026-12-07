@@ -3436,3 +3436,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Carbon's idea 5 (10:00 ISM / JOLTS releases, follow a fast heavy six minutes to the close) RESULT: FAIL** (`PREREG_2026-12-07_carbon-idea-5-1000-releases_v1.md`):
   36 signals in 8.5 years (4.2 a year, bar 18), +25.8 bp but t 1.34 and +0.6 without the best 3; the same reading on non-release days +21.8 (difference t 0.13).
   Carbon's first list is closed. Owner: second prompt to Carbon, without describing our model.
+- **JOLTS shock: a LEAD on forward paper, not a pass** (owner "Go", 7 Dec; `PREREG_2026-12-07_jolts-shock-forward-paper_v1.md`, `fwd_jolts_recorder_v1.py`, train2 `~/fwdQ`, free Yahoo bars):
+  inside idea 5's FAIL, JOLTS days alone were +69.5 bp on 14 signals (t 2.07, 79% winners), under 2 a year; seen numbers, so it only counts forward. SPY shares, 10:06 to 15:55,
+  control = every non-JOLTS session. Counts from 8 Dec 2026; first JOLTS day 5 Jan 2027; first look after 5 JOLTS signals or 24 months. Not part of Trading Model V1.
+  Next: tonight's booked exhaustion close on QQQ / DIA / IWM (shares first; new nights that SPY does not signal); Carbon round 2 when the owner pastes it.

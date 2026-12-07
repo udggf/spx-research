@@ -22,3 +22,7 @@
 
 ## Amendment 1 (review of the recorder, before it was installed)
 - A row that holds only a note (a missing bar, short volume history) is retried on later runs instead of being final. The backfill reaches 29 days. The summary is written before the first signal. The 20 previous sessions are full sessions only (half days left out), as in the test. No look-ahead or bar-label error was found.
+
+## Installed (7 Dec 2026, 01:40 UTC)
+- train2 `~/fwdQ/fwd_jolts_recorder_v1.py`; cron at minute 28 of 21:00 and 22:00 UTC on weekdays and of 12:00 and 14:00 UTC daily (log `out/jolts/cron.log`).
+- Backfill: 19 volume days (9 Nov - 4 Dec 2026), no rows; dry run clean. The first session with a full 20-session volume history is about 9 Dec, so 8 Dec will carry a note row, not a reading.

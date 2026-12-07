@@ -4,7 +4,10 @@
 rows each; dec_vol within 1% on >= 99%. No outcome is judged. Writes v33_old/parity.json."""
 import os, json
 import numpy as np, pandas as pd
-W = os.path.expanduser("~/mm/ag_work"); A = np.load(os.path.join(W, "v33_old", "par_SPY.npz")); B = np.load(os.path.join(W, "ag_n1_SPY.npz"))
+W = os.path.expanduser("~/mm/ag_work"); A = dict(np.load(os.path.join(W, "v33_old", "par_SPY.npz"))); B = dict(np.load(os.path.join(W, "ag_n1_SPY.npz")))
+A["dec_vol"] = np.load(os.path.join(W, "v33_old", "par_SPY_vol.npz"))["dec_vol"]                                  # v2 computes dec_vol in its build step
+DS = np.load(os.path.join(W, "ag_n1_dataset.npz")); s = DS["dec_sym"] == 0; assert (DS["dec_dt"][s] == B["dec_dt"]).all() and (DS["dec_tm"][s] == B["dec_tm"]).all()
+B["dec_vol"] = DS["dec_vol"][s]
 
 
 def frame(Z):

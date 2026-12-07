@@ -35,7 +35,7 @@ proven. Only real new-rule books can settle it. The dry-run book `ct-newrule` re
 - Real money. The pilot switch is the owner's command only (`go_live_newrule.sh`); the order path stays a dry run.
 - Stage 2 on real asks (spread, depth, ask change t0-20 -> t0-5): separate prereg once this book has about 7 days.
 
-## Addition (7 Dec 2026, ~14:05 AEST, before any forward window is scored): review of the old-rule evidence, and the dry-run order path now follows this rule
+## Addition (7 Dec 2026, ~13:39 AEST, before any forward window is scored): review of the old-rule evidence, and the dry-run order path now follows this rule
 Owner, 7 Dec: "Do those now and fable review opus. Trading on realistic edge is what i need not fake ones."
 - Review (script `crypto_newrule_realask_review_v1.py`, books with depth and ACTUAL settlements from `crypto_oldrule_books_rich_v1.py`, 3,482 windows):
   the rebuilt new-rule outcome equals the market's actual settlement on 99.1% of windows, so the rule mix is not what made the result. On the actual

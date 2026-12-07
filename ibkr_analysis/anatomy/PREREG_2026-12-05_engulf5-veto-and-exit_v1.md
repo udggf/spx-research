@@ -23,3 +23,11 @@ Built from END-labelled 1-minute bars: the candle ending at minute e (a multiple
 
 ## Checks
 Look-ahead: veto and exit signs recomputed with every SPY price after the decision bar spoiled (all trades for the veto; 300 random exit decisions), must match; a positive control (veto one candle later must change some); the SPY move of each book's own exit recomputed from bars must match its stored move; Qwen and Kimi read the code before the result is opened.
+
+## Amendment 1 (5 Dec 2026, after the Qwen and Kimi audits `qwen_out/en_audit_qwen.md`, `qwen_out/en_audit_kimi.md`; before any result was read)
+A first run of the unaudited script printed counts only (priced T 852 / N6 748, VC vetoed 91); its result file was not opened and is overwritten. Changes:
+1. Exit look-ahead test: 300 candle ends inside each trade's real holding time (not any time of day), plus every realised early exit recomputed with all prices after its candle spoiled; both must match.
+2. X5 (shown only): the 50% cap is measured against each leg's own entry price (high paid for the pessimistic leg, open for the fair leg).
+3. A 5-minute candle needs all five bars complete in open, high, low and close.
+4. Checks raise errors instead of asserts; years with no kept trade are left out of the year rule instead of counting as NaN; holding times are also reported from the actual fill minutes.
+Not changed: Qwen's bootstrap point (both day sums come from the same grouping, so they are aligned).

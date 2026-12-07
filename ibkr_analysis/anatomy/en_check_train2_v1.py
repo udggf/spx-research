@@ -30,9 +30,9 @@ assert sum(t["book"] == "N6" for t in trades) == 907, "N6 trades outside allowed
 def candle(o, h, l, c, e):
     j1 = e - 571; j0 = j1 - 4
     if j0 < 0 or j1 >= o.size: return None
-    oo, hh, ll, cc = o[j0], h[j0:j1 + 1], l[j0:j1 + 1], c[j1]
-    if not (np.isfinite(oo) and np.isfinite(hh).all() and np.isfinite(ll).all() and np.isfinite(cc)): return None
-    return oo, hh.max(), ll.min(), cc
+    sl = slice(j0, j1 + 1)
+    if not all(np.isfinite(a[sl]).all() for a in (o, h, l, c)): return None                  # all five bars complete (Amendment 1)
+    return o[j0], h[sl].max(), l[sl].min(), c[j1]
 
 
 def engulf_against(cur, prev, side):
@@ -68,7 +68,7 @@ def last_px(Zb, i, m, mi_in):
 def money(fin, fout): return (fout - fin - FEE) / fin
 
 
-rows, drops, mv_bad, la_bad, la_n, pc_changed, cand = [], {}, {"T": 0, "N6": 0}, 0, 0, 0, []
+rows, drops, mv_bad, la_bad, la_n, pc_changed, cand, real_bad, real_n = [], {}, {"T": 0, "N6": 0}, 0, 0, 0, [], 0, 0
 def drop(k): drops[k] = drops.get(k, 0) + 1
 for t in trades:
     d, side, em, xm, bk = t["d"], t["side"], t["em"], t["xm"], t["book"]
@@ -95,26 +95,33 @@ for t in trades:
     xa = V.exit_(Z, i, xm - 570, K, side, spy_close)
     first_e = em + (5 - em % 5) if em % 5 else em + 5
     xe = next((ee for ee in range(first_e, xm, 5) if engulf_end(o, h, l, c, ee, side)), None); xmX = xe if xe is not None else xm
-    xo_m, xo_r = LAST_M, "close"                                                 # X5-only: cap / engulfing / 15:55 (fair-entry cap)
-    for m in range(em + 1, LAST_M + 1):
-        lp = last_px(Zb, i, m, mi_in)
-        if lp is not None and lp <= CAP * f_in: xo_m, xo_r = m, "cap"; break
-        if m % 5 == 0 and engulf_end(o, h, l, c, m, side): xo_m, xo_r = m, "engulf"; break
-    xx = V.exit_(Z, i, xmX - 570, K, side, spy_close); xo = V.exit_(Z, i, xo_m - 570, K, side, spy_close)
+    def x5(ref):                                                                # X5-only: cap against each leg's own entry price / engulfing / 15:55 (Amendment 1)
+        for m in range(em + 1, LAST_M + 1):
+            lp = last_px(Zb, i, m, mi_in)
+            if lp is not None and lp <= CAP * ref: return m, "cap"
+            if m % 5 == 0 and engulf_end(o, h, l, c, m, side): return m, "engulf"
+        return LAST_M, "close"
+    (xo_mp, xo_rp), (xo_m, xo_r) = x5(p_in), x5(f_in)
+    xx = V.exit_(Z, i, xmX - 570, K, side, spy_close); xo = V.exit_(Z, i, xo_m - 570, K, side, spy_close); xop = V.exit_(Z, i, xo_mp - 570, K, side, spy_close)
+    if xe is not None:                                                          # realised early exit recomputed with every price after its candle spoiled
+        o3, h3, l3, c3 = o.copy(), h.copy(), l.copy(), c.copy()
+        for z in (o3, h3, l3, c3): z[xe - 571 + 1:] = np.nan
+        real_bad += int(next((ee for ee in range(first_e, xm, 5) if engulf_end(o3, h3, l3, c3, ee, side)), None) != xe); real_n += 1
     cand.append((k, em, xm, side))
-    rows.append(dict(book=bk, date_int=d, year=d // 10000, side=side, ent_m=em, ex_own=xm, ex_X=xmX, X_early=xe is not None, ex_X5=xo_m, X5_reason=xo_r,
+    rows.append(dict(book=bk, date_int=d, year=d // 10000, side=side, ent_m=em, ex_own=xm, ex_X=xmX, X_early=xe is not None, fill_m_own=xa[2], fill_m_X=xx[2], ex_X5=xo_m, X5_reason=xo_r,
                      E5=e5, V2=v2, VC=e5 or v2, A_p=money(p_in, xa[0]), A_f=money(f_in, xa[1]), X_p=money(p_in, xx[0]), X_f=money(f_in, xx[1]),
-                     X5_p=money(p_in, xo[0]), X5_f=money(f_in, xo[1]), spy_own_bp=t["mv"] / 6.8, prem=f_in))
-assert mv_bad == {"T": 0, "N6": 0}, f"stored move check failed {mv_bad}"
-assert la_bad == 0 and pc_changed > 0, (la_bad, pc_changed)
-rng = np.random.default_rng(20261205); xla = 0                                    # exit look-ahead: 300 random (trade, candle end) decisions
-for _ in range(300):
-    k, em, xm, side = cand[int(rng.integers(len(cand)))]; ee = int(rng.integers(em // 5 + 1, LAST_M // 5 + 1)) * 5; j = ee - 571
+                     X5_p=money(p_in, xop[0]), X5_f=money(f_in, xo[1]), spy_own_bp=t["mv"] / 6.8, prem=f_in))
+if mv_bad != {"T": 0, "N6": 0}: raise RuntimeError(f"stored move check failed {mv_bad}")
+if la_bad != 0 or pc_changed == 0: raise RuntimeError(f"veto look-ahead {la_bad}, positive control {pc_changed}")
+rng = np.random.default_rng(20261205); xla, xn = 0, 0                                # exit look-ahead: 300 decisions the trade really faced (candle ends inside its holding time)
+live = [(k, em, xm, side) for (k, em, xm, side) in cand if (em // 5 + 1) * 5 < xm]
+while xn < 300:
+    k, em, xm, side = live[int(rng.integers(len(live)))]; ee = int(rng.integers(em // 5 + 1, (xm - 1) // 5 + 1)) * 5; j = ee - 571; xn += 1
     o, h, l, c = O[k], H[k], L[k], C[k]; a = engulf_end(o, h, l, c, ee, side)
     h2, l2, c2, o2 = h.copy(), l.copy(), c.copy(), o.copy()
     for z in (h2, l2, c2, o2): z[j + 1:] = np.nan
     xla += int(a != engulf_end(o2, h2, l2, c2, ee, side))
-assert xla == 0, f"exit look-ahead failed {xla}"
+if xla != 0 or real_bad != 0 or xn != 300: raise RuntimeError(f"exit look-ahead failed {xla} of {xn}, realised exits {real_bad} of {real_n}")
 R = pd.DataFrame(rows); R.to_parquet(os.path.join(OUT, "en_trades.parquet"))
 
 
@@ -136,7 +143,7 @@ def veto_block(M, v):
         x = M[f"A_{f}"].to_numpy()
         out[f"fill_{f}"] = {"all": float(x.mean()), "kept": float(x[~vt].mean()) if (~vt).any() else None, "vetoed": float(x[vt].mean()) if vt.any() else None,
                             "kept_minus_all_lb5": boot_kept_minus_all(x, vt, M["date_int"].to_numpy()),
-                            "by_year": {int(y): {"kept": float(g.loc[~g[v], f"A_{f}"].mean()), "vetoed": float(g.loc[g[v], f"A_{f}"].mean()) if g[v].any() else None, "n_vetoed": int(g[v].sum())} for y, g in M.groupby("year")}}
+                            "by_year": {int(y): {"kept": float(g.loc[~g[v], f"A_{f}"].mean()) if (~g[v]).any() else None, "vetoed": float(g.loc[g[v], f"A_{f}"].mean()) if g[v].any() else None, "n_vetoed": int(g[v].sum())} for y, g in M.groupby("year")}}
     return out
 
 
@@ -150,14 +157,14 @@ def exit_block(M, col):
 
 
 res = {"trades": {"T": sum(t["book"] == "T" for t in trades), "N6": 907}, "priced": {b: int((R["book"] == b).sum()) for b in ("T", "N6")}, "drops": drops,
-       "lookahead_veto_bad": la_bad, "lookahead_exit_bad": xla, "positive_control_changed": pc_changed, "mv_check": mv_bad,
+       "lookahead_veto_bad": la_bad, "lookahead_exit_bad": xla, "lookahead_exit_cases": xn, "realised_exit_recheck": [real_bad, real_n], "positive_control_changed": pc_changed, "mv_check": mv_bad,
        "X_early_share": round(float(R["X_early"].mean()), 3), "X5_reason_share": R["X5_reason"].value_counts(normalize=True).round(3).to_dict(),
-       "median_hold": {"own": float((R["ex_own"] - R["ent_m"]).median()), "X": float((R["ex_X"] - R["ent_m"]).median()), "X5": float((R["ex_X5"] - R["ent_m"]).median())}}
+       "median_fill_hold": {"own": float((R["fill_m_own"] + 570 - R["ent_m"]).median()), "X": float((R["fill_m_X"] + 570 - R["ent_m"]).median())}, "median_hold": {"own": float((R["ex_own"] - R["ent_m"]).median()), "X": float((R["ex_X"] - R["ent_m"]).median()), "X5": float((R["ex_X5"] - R["ent_m"]).median())}}
 res["veto"] = {v: {"pooled": veto_block(R, v), "T": veto_block(R[R["book"] == "T"], v), "N6": veto_block(R[R["book"] == "N6"], v)} for v in ("VC", "E5", "V2")}
 res["exit"] = {x: {"pooled": exit_block(R, x), "T": exit_block(R[R["book"] == "T"], x), "N6": exit_block(R[R["book"] == "N6"], x)} for x in ("X", "X5")}
 P = res["veto"]["VC"]["pooled"]; yv = [y for y, v in P["fill_f"]["by_year"].items() if v["vetoed"] is not None]
-res["VC_helps"] = bool(P["vetoed"] >= 40 and all((P[f"fill_{q}"]["kept"] or -9) > P[f"fill_{q}"]["all"] and (P[f"fill_{q}"]["kept_minus_all_lb5"] or -9) > 0 for q in ("p", "f"))
-                       and sum(P["fill_f"]["by_year"][y]["vetoed"] < P["fill_f"]["by_year"][y]["kept"] for y in yv) >= 3)
+res["VC_helps"] = bool(P["vetoed"] >= 40 and all(P[f"fill_{q}"]["kept"] is not None and P[f"fill_{q}"]["kept"] > P[f"fill_{q}"]["all"] and P[f"fill_{q}"]["kept_minus_all_lb5"] is not None and P[f"fill_{q}"]["kept_minus_all_lb5"] > 0 for q in ("p", "f"))
+                       and sum(P["fill_f"]["by_year"][y]["kept"] is not None and P["fill_f"]["by_year"][y]["vetoed"] < P["fill_f"]["by_year"][y]["kept"] for y in yv) >= 3)
 X = res["exit"]["X"]["pooled"]
 res["X_better"] = bool(all(X[f"fill_{q}"]["diff"] > 0 and X[f"fill_{q}"]["diff_lb5"] > 0 for q in ("p", "f")) and sum(X["fill_f"]["by_year"].get(y, -1) > 0 for y in (2022, 2023, 2024, 2025)) >= 3)
 json.dump(res, open(os.path.join(OUT, "en_result.json"), "w"), indent=1)

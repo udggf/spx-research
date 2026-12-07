@@ -334,3 +334,19 @@ least 20 priced trades each) AND the sum of returns a year is above the 60-minut
 BETTER. Shown: by entry hour, by year, against the hold-to-close card at 2.5 points (250 / 247 / 58).
 **Caution:** same days as the weights. **Expected:** BETTER in all three 30%; about half the trades of the 60-minute form (one a day), so it needs
 about +3% a trade to match it. Script `svs10_train2_v1.py` (not reviewed; the pricing function is the reviewed one), result `svs10_result_v1.json`.
+
+### RESULT of addition 9 (8 Dec ~03:15 AEST; one run, `svs10_result_v1.json`, script not reviewed): NOT BETTER
+
+**3 points, the first hourly signal of the day, ITM call held to 15:55 (2022-23 / 2019-20 / 2017-18):** -0.3% / -0.4% / +1.9% a trade on
+77 / 50 / 36 trades (47 / 41 / 37 a year); sum of returns a year -15 / -16 / +71 against the 60-minute form's 128 / 122 / 117. ATM call
+-8.1% / -24.0% / +11.0%. Bar 2.5: -1.7 / +4.4 / +1.6. Bar 4: -1.6 / +8.5 / -4.2 (32 / 22 / 15 trades). Prediction (BETTER 30%): held as NOT BETTER.
+
+**Why (mechanism).**
+- The direction is right: SPY is higher at the close on 64% / 62% / 67% of these days, shares after cost +12 / +52 / +46 cents.
+- The call does not keep it. SPY up to the close: call +36% / +18% / +20%. SPY down: -64% / -30% / -35%. The loss on a wrong day is still
+  about 1.7 times the gain on a right day; holding longer scaled both sides up and left the ratio where it was.
+- In 2019-20 SPY was up on 62% of the days but the call won on only 40%: on small up days the time value and the spread are more than the gain.
+- In 2022-23 the hourly signal's edge is in the hour after it (+20 cents over the average hour), not in the rest of the day (+12 cents over the
+  average to the close). The hourly weights were scored on a one-hour hold and that is what they find.
+- By entry hour and by year nothing is steady (cells of 6-18 trades).
+So the 60-minute hold stays the form for the hourly card.

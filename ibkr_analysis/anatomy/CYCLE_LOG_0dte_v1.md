@@ -3758,3 +3758,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   +4.2 (24-34 a year). Sum of returns a year 128 / 122 / 117 vs hold-to-close call 250 / 247 / 58. Mechanism: SPY up hour = call +11 to +16%, down hour
   = -18 to -35%; right 60-67% leaves 1-2%. 14:35 entry loses in two periods. My uncosted line "worse as an option" was wrong in sign, right in
   size. Next: first 3-point hourly signal of the day held to the close as a call (same direction, more room to pay); new days judge all of it.
+- **Hourly card, first signal of the day held to the close as a call, 8 Dec ~03:15 AEST: NOT BETTER** (owner: "Back to hourly scorecard"; addition 9,
+  `svs10_train2_v1.py`, not reviewed). 3 points, ITM call to 15:55: -0.3% / -0.4% / +1.9% a trade (77 / 50 / 36 trades), sum a year -15 / -16 / +71 vs the
+  60-minute form 128 / 122 / 117. Mechanism: SPY higher at the close on 62-67% of the days (shares +12 / +52 / +46c) but the call makes +18 to +36% on
+  up days and loses 30-64% on down days; in 2019-20 the call won on 40% of days with SPY up on 62% (small up days do not cover time value + spread).
+  The hourly signal's edge sits in the next hour. Also filed: overlap with card v1 about half the days; with Trading Model V1 2-5% of hourly trades
+  (the hourly card adds about 39 new trading days a year). Next: the 60-minute hourly call split by prior-day VIX under 15 / 15 and over.

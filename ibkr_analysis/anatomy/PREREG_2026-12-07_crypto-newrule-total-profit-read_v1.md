@@ -103,3 +103,13 @@
 - Stake weights at the same total staked: in proportion to chance above 50% +74.4 / Sharpe 10.4; in proportion to edge +81.4 / 12.5; 1.5 when the
   other model also gives 53%+, else 0.75: +75.5 / 11.5. Only edge-weighting is ahead, and by less than this sample can show.
 - The forward reads also report the edge-weighted stake (weight = edge / mean edge of the read's trades) beside the flat stake, by Sharpe. Reported only.
+
+## Addition (7 Dec 2026, ~20:27 AEST): how the backtest's trades lost, and the pilot's stops on that history (owner's question; descriptive)
+`crypto_realask_failures_v1.py`, the 574 either-model trades, $3 stake, days in AEST.
+- 341 won, 233 lost (40.6%); a win pays +0.91 of a stake on average, a loss -1.00. By coin, share lost: BTC 42.8%, ETH 36.4%, SOL 37.8%, XRP 43.0%.
+- Losing runs: 60 single losses, 36 runs of two, 21 of three, 8 of four, 1 of six. Two coins lost in the same window 32 times; three or four never.
+- Down days: 4 of 19 (19 Nov -7.0 stakes, 20 Nov -6.9, 25 Nov -2.5, 29 Nov -4.1). Lowest point below the starting balance -$18.62 (in the first days);
+  deepest fall from a peak $55.56; end +$228.69.
+- The pilot's stops on this history (a new order is blocked once the loss so far + 3 would pass 10):
+  - daily $10 stop: hit on 10 of the 19 days; 6 of those days would have ended up without it; total +$163.58 with the stop against +$228.69.
+  - total $10 stop: starting on each of the 19 days, the budget ran out from 11 of them, as soon as 3 trades (1 hour) and typically within 3 - 15 hours.

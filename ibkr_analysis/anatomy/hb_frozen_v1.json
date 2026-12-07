@@ -1,0 +1,29 @@
+{
+ "name": "busy-hour buy v1",
+ "main": "U2",
+ "bars": {
+  "U2": 2.0,
+  "U1": 1.0
+ },
+ "busy_cut": {
+  "635": 0.004376694489498886,
+  "695": 0.0034323764536799122,
+  "755": 0.0029055098136156602,
+  "815": 0.002721449921572869,
+  "875": 0.0028294835828144987
+ },
+ "hold_minutes": 60,
+ "cost_cents": 9.0,
+ "rv_window": 60,
+ "ffill_limit": 5,
+ "forward_from": "2026-12-08",
+ "review_at_trades": 15,
+ "verdict_at_trades": 45,
+ "verdict_score": 1.5,
+ "md5": {
+  "hb_fwd_record_train2_v1.py": "aba5870c85000d9966744f62a3055092",
+  "hbz_cuts_v1.json": "9345cce03e59c006b2918a52f7e2919a",
+  "hc_frozen_v1.json": "a1afdb22140693ada739839d4bf13745",
+  "hc_fwd_record_train2_v1.py": "2e3c4b5040080758c00567adbf2d1d93"
+ }
+}

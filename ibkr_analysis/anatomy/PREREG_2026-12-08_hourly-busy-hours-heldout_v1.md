@@ -33,3 +33,15 @@ put direction apart is not applicable (the card buys one side per trade as liste
 - PASS or LEAN: busy trades priced as single calls / puts at real quotes on these years, and a "busy" tag kept beside the forward record in
   its own file (the frozen recorder is not edited).
 - FAIL: the lead is closed with where it won and lost; next in the queue is 2a (rare events pooled by family).
+
+## RESULT (8 Dec 2026 ~07:31 AEST, one run, `hbz_result_v1.json`): LEAN
+- Busy trades, after cost: 2017-18 +40.7c (16 trades, 56% right); 2024 - 19 Nov 2025 +51.3c (15 trades, 60% right). Both positive.
+- Busy beats the rest of the card: +34.8c and +48.8c. Pooled: 31 trades on 24 days, +45.8c, score 1.89 (PASS needed 2.0).
+- By year: 2017 no busy trade at all (as said beforehand); 2018 +40.7c (16); 2024 +86.8c (5); 2025 +33.6c (10).
+- In-the-money call where quotes exist (2018 only): +2.13% (9 trades, 67% win) against +1.44% quiet (59) and +1.07% mid (10).
+- Where it won and lost: 11:35 (+110.8c, 7) and 13:35 (+144.1c, 8) carry it; 12:35 (-23.1c, 6) and 14:35 (-61.4c, 9) lose. Only about half
+  the busy trades are right (56-60%); the money is in the size of the winners, as in the description years.
+- Not the same shape everywhere: quiet hours earned in 2017-18 (+6.8c, 131 trades) and lost in 2024-25 (-9.3c, 89); mid hours earned in
+  2024-25 (+31.0c, 37). Only "busy" is positive in all four periods: +108 (25), +45 (46), +41 (16), +51 (15) = 102 trades in about 9.8 years.
+- Limits: about 10 busy trades a year; score just under the pass bar; 2024-25 is inside the card's build years.
+- Next (as written above): the busy trades as single calls / puts at real quotes, own prereg.

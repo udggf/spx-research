@@ -30,3 +30,7 @@ Run only after the first pass through the night's queue; each is a NEW pre-writt
 Busy hours (top third of last-hour movement): +108c (25 trades, 2019-20) and +45c (46 trades, 2022-23); mid about zero in both; quiet -7.5c /
 +24c. Second look "busy hours only" on 2017-18 and 2024 - 19 Nov 2025: NEEDS THE OWNER'S WORD (held-out years). Not run.
 - Still queued, not run: 2a rare events pooled by family; 2b card trades after a 15-minute doji.
+
+## Status 8 Dec ~07:31 AEST
+- Item 4 (busy hours only, kept-back years, owner's word "I gave u approval"): RUN, LEAN. +40.7c (16) in 2017-18, +51.3c (15) in 2024 - 19 Nov
+  2025; pooled score 1.89 (pass 2.0). Positive in all four periods, 102 trades in ~9.8 years. Next: busy trades at real option quotes.

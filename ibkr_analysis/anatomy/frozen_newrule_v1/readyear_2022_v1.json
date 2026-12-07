@@ -1,0 +1,39 @@
+{
+ "year": 2022,
+ "windows": 70080,
+ "days": 365.0,
+ "logloss": 0.6907,
+ "PRIMARY candidate, decision-time price": {
+  "n": 2222,
+  "per_day": 6.09,
+  "win": 0.595,
+  "price": 0.5584,
+  "mean": 0.0334,
+  "t": 1.85,
+  "BTC": 0.0107,
+  "ETH": 0.0497,
+  "H1": -0.005,
+  "H2": 0.0829,
+  "months_pos": "10/12"
+ },
+ "same trades, Amendment-1 price": {
+  "n": 2222,
+  "per_day": 6.09,
+  "win": 0.595,
+  "price": 0.5888,
+  "mean": -0.0176,
+  "t": -1.02,
+  "BTC": -0.0384,
+  "ETH": -0.0028,
+  "H1": -0.055,
+  "H2": 0.0305,
+  "months_pos": "5/12"
+ },
+ "H60>=3 alone": {
+  "n": 22273,
+  "win": 0.5371,
+  "mean": -0.0038
+ },
+ "made_money": false,
+ "reaches_bar": false
+}

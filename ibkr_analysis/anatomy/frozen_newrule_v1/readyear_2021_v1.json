@@ -1,0 +1,39 @@
+{
+ "year": 2021,
+ "windows": 69932,
+ "days": 364.2,
+ "logloss": 0.6919,
+ "PRIMARY candidate, decision-time price": {
+  "n": 2217,
+  "per_day": 6.09,
+  "win": 0.5882,
+  "price": 0.5596,
+  "mean": 0.0201,
+  "t": 1.11,
+  "BTC": 0.0373,
+  "ETH": 0.0056,
+  "H1": -0.0338,
+  "H2": 0.0695,
+  "months_pos": "7/12"
+ },
+ "same trades, Amendment-1 price": {
+  "n": 2217,
+  "per_day": 6.09,
+  "win": 0.5882,
+  "price": 0.5924,
+  "mean": -0.0337,
+  "t": -1.96,
+  "BTC": -0.0167,
+  "ETH": -0.048,
+  "H1": -0.0872,
+  "H2": 0.0154,
+  "months_pos": "5/12"
+ },
+ "H60>=3 alone": {
+  "n": 33428,
+  "win": 0.5315,
+  "mean": -0.0175
+ },
+ "made_money": false,
+ "reaches_bar": false
+}

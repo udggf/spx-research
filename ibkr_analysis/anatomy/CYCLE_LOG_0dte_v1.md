@@ -3464,3 +3464,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   **Intraday idea (HYG 0.20% 5-minute bar against SPY in the fastest tenth) RESULT: NOT FOUND** (`PREREG_2026-12-07_carbon-r2-hyg-shock_v1.md`): 15 trades in 5.45
   years (2.8 a year; Carbon claimed 20-25), -154 cents, 47% right, 11 of 15 in 2020; SPY had already moved before the HYG bar (HYG catches up). Closed with cycle 21.
   Next: Idea 1 on shares (change list from free sources first), then the depth-as-size split inside the exhaustion close rule.
+- **Frozen new-rule crypto model on older years RESULT** (`PREREG_2026-12-07_crypto-newrule-model-older-years_v1.md`): positive every year at the decision-time
+  price but significant only in 2023 - 24. 2021 58.8%, +2.0% (t 1.1); 2022 59.5%, +3.3% (t 1.85); 2023 61.5%, +7.2% (t 3.6); 2024 61.2%, +6.5% (t 3.7). At the
+  open price 2021 - 22 lose. Dry-run book (ct-newrule, started 7 Dec 02:05 UTC) first window: real asks 2.5 - 4 cents above the fitted price.

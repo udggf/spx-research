@@ -23,3 +23,5 @@ Run only after the first pass through the night's queue; each is a NEW pre-writt
 - Item 1 (bid then buy anyway): RUN, FAIL (-2.8 / -6.9 / -0.2c against buying at once). Entry closed.
 - Item 3b (continuation at 13:35 / 14:35 only): NOT run. Its numbers on the screening years are already in the slot breakdown (about +17 to +33c
   on about 535 rows, a score near 2); the only honest test is the held-out years, which need the owner's word.
+- Item 3a (size against option price): RUN, OPTIONS PRICE IT (pair loses in every bucket; busy least bad). Follow-up: the frozen card's own
+  trades by quiet / mid / busy hour (description).

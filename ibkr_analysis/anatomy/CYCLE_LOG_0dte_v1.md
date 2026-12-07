@@ -3552,3 +3552,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Real-ask rule on SOL / XRP RESULT, 7 Dec ~04:03 AEST: REPLICATES** (`PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md`): 259 trades, 58.7% at 0.508,
   +11.8% (t 2.0); thin books ($6 at best ask; $50 fill +6.1%). Four coins: 500 trades +11.2% (t 2.65; by window +7.7%, t 1.62). Working number +4 to +8% at
   small stakes. Dry-run book v1.5 now trades four coins by the real-ask rule (dry run); live inputs match the tested ones on 476 windows.
+- **First session after the exhaustion close signals as a one-day call RESULT** (`PREREG_2026-12-07_exhaustion-close-first-session-call_v1.md`,
+  `ecrfs_train2_v1.py`, reviewed before the run; owner "Go"). 415 daily-form signals 1993 - Nov 2025; modelled at-the-money call held to the next close,
+  cost scaled to 876 sessions of real SPX asks (0.82 of the VIX formula; 0.94 after VIX > 28; model check r 0.95, about 5 points kind).
+  Ordinary leg 2008-2025: LEAN, 175 nights, +17.6% of premium (t 1.64), 41% winners, control -4.1%, Welch 1.99; all years +16.1% (t 2.16).
+  VIX > 28 leg all years: PAYS, 74 nights, +49.8% (t 2.47), 50% winners, Welch 2.61; 2008-2025 +72.9% on 46; cost scale untested at VIX 45-80.
+  Real quotes on 38 signal nights 2022-25: +7.8% sold 09:36, +18.9% sold 15:55 (t 0.8); every session -0.2% / -1.7%.
+  The ordinary leg's share rise is small (+8 bp vs +5): the call gains from the next day moving more than priced. Model V1 unchanged.
+  Next: the put and the call + put pair on the same nights (direction, or size of move?).

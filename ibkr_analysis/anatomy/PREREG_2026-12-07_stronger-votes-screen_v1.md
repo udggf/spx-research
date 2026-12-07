@@ -309,3 +309,14 @@ Hourly 3-point up trades against card v1's gated up trades (five equal votes, ho
 - Card v1 in shares after cost, on days the hourly card later reaches 3 points against days it does not: +169 vs +16 / +172 vs +31 / +118 vs -60
   cents (71 vs 76 / 43 vs 39 / 31 vs 40 trades). **This split uses hindsight**: the hourly signal comes after card v1's entry and fires because
   the price kept rising. It is not a filter; it says card v1's money is made on the days the move carries on.
+
+### Description: overlap of the hourly 3-point trades with Trading Model V1 (owner: "Trading midel v1"; `svs9_overlap_modelv1_diag_train2_v1.py`; no verdict)
+
+Model V1 buys a call at 16:01 on its signal day and sells in the next session; the hourly card trades 10:35-15:36. Signal days from `~/dipq/plan.json`
+(F1, SPY), `setup1_call_result_v1.json` (2022-25 only) and `ecr_result_v1.json`. Windows: 2 May 2022 - 18 Nov 2025 / 2019-20 / 2017-18.
+- Model V1 signal days 91 / 41 / 33; hourly-card days 152 / 88 / 81.
+- Hourly card traded earlier on a signal day: 8 / 2 / 0 days. Those hourly trades lost (-197 / -66 cents a share): the day ended as a sell-off.
+  Not avoidable: the signal is known only at the close.
+- Hourly card traded in the next session, while Model V1's call is held: 7 / 5 / 3 days (7 / 9 / 3 trades; +18 / +21 / +52 cents).
+- Hourly trades on days Model V1 is not involved at all: 259 of 274 (95%) / 176 of 186 (95%) / 168 of 171 (98%).
+- They are different trades on different days: Model V1 buys dips overnight, the hourly card buys rising hours.

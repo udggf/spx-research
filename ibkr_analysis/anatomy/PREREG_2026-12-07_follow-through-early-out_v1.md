@@ -64,3 +64,42 @@ plan's words); the sale is at the next row's bid.
 Owner, 7 Dec 2026, after this plan was written: "We will have 2021 and this year to backtest. I don't really care about looking at those years." The
 2019-2020 option read named under "What follows" is therefore optional, not a required step; the judges are calendar 2021 and the reserved year, each on
 his word.
+
+## RESULT (7 Dec 2026): no arm is kept. The form stays HOLD. The early-out finds the losers, but too late: the loss is already in the price.
+Script at the amendment 1 commit (`99b76b6`, md5 c55707e1...), run once (`sfe_result_v1.json`, md5 cb8bfcbb..., read-only on train2; `sfe_trades_v1.csv`).
+HOLD of the option-quote test reproduced (asserted): 452 trades, +3.3%. Seen days: a design step. % of the price paid; arm minus HOLD trade by trade.
+
+- **E30** (out after 30 minutes if SPY is not the trade's way): 44% of trades sold. Arm +0.8%; paired difference **-2.6** (t -0.61); 2 of 4 years
+  positive; calls -3.3, puts -2.0. Worse than the clock control (X30 +1.4%). NOT KEPT.
+- **E60:** 45% sold. Arm -0.4%; paired difference **-3.7** (t -0.88); 2 of 4 years; calls -3.6, puts -3.8. Worse than X60 (+2.2%). NOT KEPT.
+- **STOP50:** 69% of trades stopped (calls 59%, puts 78%). Arm +3.5%; paired difference **+0.2** (t 0.05); calls +3.2, puts -2.2. NOT KEPT.
+- **FED** (13 trades on Fed decision days): sold at 13:55 -22.2%, held -14.9%. Not better. Not carried.
+- Counters: 4 / 5 trades too late in the day for E30 / E60; no missing quote row, no missing bar, no stop triggered by a missing bid.
+
+**Why it does not work, from the split:**
+- The condition does find the losers. Trades sold by E30 would have made -31.6% if held (t -3.3); trades it kept made +30.8% (t 3.2). E60: -40.3% against
+  +38.5% (t 4.0).
+- But at the moment the condition is known, the sold options have already lost 37% (E30) or 49% (E60). What is left is fairly priced: from the mark to
+  the close the unsold remainder returns +14% / +18% on what it is then worth (t under 1), so selling it gains nothing and pays the spread.
+- The stop is the same story: stopped trades end at -53% whether stopped or held.
+- So the "went wrong almost at once" pattern is true and cannot be traded out of: the first minutes ARE the loss.
+
+**What the split shows beyond the plan (description from the filed trades, seen days, no rule chosen):**
+- After the 30-minute mark the trade as a whole makes nothing more (in favour -0.4%, not in favour +14%, both t under 1). The whole direction edge of the
+  card is paid in the first 30-60 minutes.
+- Calls and puts differ after the mark. A call that is ahead at 30 minutes makes a further +16% to the close (t 1.5); a put that is ahead gives back 15%
+  (t -1.5; 70% of them fall). Morning falls get bought back; morning rises run on.
+- Calls by year, held: 2022 +29.9%, 2023 +41.3%, 2024 **+7.6%**, 2025 +1.4%. Puts: -3.0, +3.8, -25.3, -11.2. In 2024 the call lost 73 cents a trade in
+  SPY terms but made +7.6% as an option: the two crash days cost only the price paid. The option form does help the calls; it does not help the puts.
+- Calls by VIX: under 15 -0.6%; 15-20 +24.7%; 20-28 +20.9%; over 28 +43.0%. Calls by entry: 09:45-10:00 +38.8% (t 2.2); 10:05-10:30 -16.5%;
+  10:35-12:00 +40.5% (t 2.0); later -2.3%.
+
+**Against what was written first:** E30 sold 45-50% (came 44%), gain +0 to +6 (came -2.6, below the range); E60 +0 to +5 (came -3.7, below); STOP50 55-65%
+stopped (69%), gain -5 to +3 (+0.2). "Most likely no arm kept": came. FED "small and noisy": came, and the wrong sign.
+
+**What follows:**
+- The option form carried forward is HOLD to 15:55. Two forms are named for any later judge: ALL trades, and CALLS only (the card's up side).
+- Owner's word (amendment 1): the judges are calendar 2021 and the reserved year, on his word. The 2019-2020 SPY option read is optional.
+- Next step on the same lead, named now: the put side. Half the trades are puts and they lose 10%; the split says the fall is bought back after the
+  first half hour. Test, plan first: on card-DOWN days, do nothing for the put, and instead look at whether the buy-back is itself a trade (a call
+  bought 30-60 minutes after a card-DOWN signal that has gone the card's way) on these same quote days. If it is, the card has a use on both kinds of day.

@@ -3647,3 +3647,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   -21.7%. Entry 09:45-10:00 +23.2%; 10:05-10:30 -24.7%; 10:35-12:00 +18.7%; later -23.0%. Ungated -0.8%; rejected -5.3%. Expectations written first all
   held. Next on the same lead: a conditional early-out and no hold through a Fed decision, in option terms, calls and puts apart (plan first); forward
   tally in option terms. 2021 stays closed.
+- **Follow-through trade, early way out in real option prices RESULT: no arm kept; form stays HOLD** (`PREREG_2026-12-07_follow-through-early-out_v1.md`,
+  `sfe_train2_v1.py`, reviewed first, one run, seen days). Paired with HOLD (+3.3%): E30 -2.6 (t -0.6; 44% sold), E60 -3.7 (45% sold), STOP50 +0.2 (69%
+  stopped), FED 13 trades -22.2% sold against -14.9% held. The condition finds the losers (sold trades -32% / -40% if held; kept trades +31% / +39%, t 3-4)
+  but they have already lost 37% / 49% when it is known, and the remainder is fairly priced. Description from the filed trades: the card's whole edge is
+  paid in the first 30-60 minutes; a call ahead at 30 minutes makes a further +16% (t 1.5), a put ahead gives back 15% (70% of them fall). Calls held, by
+  year: +29.9 / +41.3 / +7.6 (2024) / +1.4; puts -3.0 / +3.8 / -25.3 / -11.2. Calls under VIX 15: -0.6%. Owner (7 Dec): the judges are calendar 2021 and the
+  reserved year, on his word; the 2019-20 option read is optional. Next: the put side (card-DOWN days): is the buy-back after the first half hour a trade.

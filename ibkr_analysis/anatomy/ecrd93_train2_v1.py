@@ -28,7 +28,8 @@ def daily():
     DIV = {int(k): float(v) for k, v in zip(di(pd.to_datetime(y.ex_date.astype(str))), y.amount)}; n0 = len(DIV)
     DIV.update({int(k): float(v) for k, v in zip(di(pd.to_datetime(c.ex_date.astype(str))), c.amount) if int(k) >= 20150101})
     assert y.ex_date.is_unique and c.ex_date.is_unique and n0 >= 85, "dividend rows"                     # review 3
-    assert all(sum(1 for k in DIV if k // 10000 == yr) == 4 for yr in range(1993, 2026)), ("dividends: 4 a year expected", {yr: sum(1 for k in DIV if k // 10000 == yr) for yr in range(1993, 2026)})
+    assert all(sum(1 for k in DIV if k // 10000 == yr) == (5 if yr == 2004 else 4) for yr in range(1993, 2026)), (   # 15 Nov 2004: the special payout passed on from Microsoft
+        "dividends: 4 a year expected", {yr: sum(1 for k in DIV if k // 10000 == yr) for yr in range(1993, 2026)})
     return D, DIV, chk
 
 

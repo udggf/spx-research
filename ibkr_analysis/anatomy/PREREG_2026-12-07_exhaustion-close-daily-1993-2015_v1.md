@@ -76,3 +76,7 @@ Highs and lows differ by more than 3 cents on about 1 day in 10 in 2014 (the two
   (2010-2012) are not used anywhere in this test.
 - A caution that follows: the gate certifies the daily form on moomoo bars (2016-2025), while 1993-2014 uses Yahoo bars. A few cents of difference in a
   day's high or low can move a close-position reading across 0.15 on a borderline day. The pre-2016 read is of the rule on Yahoo's bars.
+
+## Amendment 4 (7 Dec 2026, third stop on a data check, still before any number)
+The dividend check stopped the run: 2004 has five SPY ex-dates, not four. The fifth (15 Nov 2004, $0.351) is real: the fund passed on Microsoft's one-off
+$3 payout. The check now expects five in 2004 and four in every other year 1993-2025. Nothing else changed.

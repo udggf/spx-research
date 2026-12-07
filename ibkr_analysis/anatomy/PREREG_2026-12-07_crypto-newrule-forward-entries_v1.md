@@ -39,3 +39,12 @@ no new process on the VPS, nothing on the VPS changed, no orders.
 
 ## Expected, written first
 - A at margin 0.05 near +3 to +8% a trade; B about 3 points worse; C no better than A. UNCLEAR is the most likely reading after 14 days.
+
+## Addition (7 Dec 2026, owner: "No need frozen data straight to pilot if you deem it good enough"), before any forward window is scored
+- Claude's judgement: not good enough for money yet (+6.5% a trade on 2024 only at the decision-time price; +1.7% at the open price; real asks never
+  measured). Good enough for the pilot as a DRY RUN that reads the real order book at t0-5 s.
+- Started on the VPS 7 Dec 02:05 UTC: unit ct-newrule, `newrule_paper.py` (no order path), live inputs from `newrule_feats.py`, checked identical to the
+  training panel on 148 windows of 4 - 6 Dec (every input < 1e-6, model p equal). Real asks replace the after-the-fact print proxy for entry A.
+- The reading of this prereg is unchanged (14 days, on or after 21 Dec); the dry-run book's real-ask results are shown beside it (rules take_m05 = the frozen
+  rule filled at the walked real asks; take_m03; take_ask_m05 = buy only if p_side >= real best ask + fee + 0.05). Switching money on stays the owner's
+  own command (go_live script pattern); nothing here can place an order.

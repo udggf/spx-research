@@ -3420,3 +3420,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Correction (7 Dec, same day):** the "mid-fill test on trade prints" named above is withdrawn: cycle 7 (1 Dec) already ran it and it FAILED. Longer expiry as
   the carrier is ruled out by CS1 (2 Dec), selling strength below the 200-day by the 26 Nov tests. The push earns about its own round-trip cost; strike, fill and
   expiry do not change that. Next test must bring a bigger move, not a cheaper carrier.
+- **Crypto new-rule wide scan RESULT: FOUND (3 survivors, luck 0), price unproven** (`PREREG_2026-12-07_crypto-newrule-wide-scan_v1.md`): all three need a "late move"
+  (half to all of the head start in the last 10 s): e.g. size 5-8 & late 0.5-1 won 61.0% / 62.3% vs 57.3% break-even. Next: a forward paper watcher with the real ask.

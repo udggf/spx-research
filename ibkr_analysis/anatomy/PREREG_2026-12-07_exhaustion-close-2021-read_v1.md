@@ -68,3 +68,15 @@ once and refuses to run again if that file exists. An independent reviewer reads
 
 Script: `ecr21_train2_v1.py`. train2: `cd ~/mm/ag_work && REHEARSAL=1 nice -n 10 ~/mm/venv/bin/python -I ecr21_train2_v1.py`, then the same
 with `HOLDOUT_READ=1`.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the rehearsal and before the read)
+The reviewer read `ecr21_train2_v1.py` without running it and found two faults that only the real read would have hit. Both are fixed; no number existed yet.
+1. **The tag cells would have crashed the read.** `ecrg_train2_v1.loop` asserts the usual day filter on its trades, and the script built the tag cells after
+   putting the filter back. The cells are now built under the read's filter (`run_with(keep_new, ...)`).
+2. **24 Dec 2020 was a 13:00 close and is not in the loader's half-day list** (it sat inside the dropped stretch, so it never mattered). Read as a full day it
+   would have given a "15:57" entry on a closed market. The read's filter now drops it, as the loader drops every other half day; the session count excludes it.
+   No other half day is missing in 2021 - Oct 2022 (26 Nov 2021 is listed). The loader itself is not edited.
+3. Added check: yesterday's VIX close must exist for every new night (a missing value would silently switch off the VIX > 28 leg).
+4. The result is serialised before the file is created and written with exclusive-create, so a failure cannot leave a half file that blocks the read.
+5. Labels only: the join lists are named `old` / `new`; `per_year` in a block is named `per_252_eligible_nights` (trades per 252 eligible nights).
+Trades entered in the last sessions before 23 Dec 2020 that exit inside the stretch are in no block (V is by signal day); they are listed under the join.

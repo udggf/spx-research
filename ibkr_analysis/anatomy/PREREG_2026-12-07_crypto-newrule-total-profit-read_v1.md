@@ -84,3 +84,12 @@
   1.5 s), and the return of the signals that are still there against those that are not. If fewer than 80% are still there, or the ones that vanish
   return 10 points more than the ones that stay, the forward totals are restated on the still-there signals only and that figure is the one quoted.
 - Expected, written first: 85 - 92% still there; the vanished ones somewhat better than the rest.
+
+## Addition (7 Dec 2026, ~19:21 AEST): order limit = the cap, not ask + 1c (owner: "go all approved"), written before any forward profit is scored
+- First evening, information only: 5 signals in 16 windows; at send time 4 would fill, 1 would miss; of 4 with after-decision books the ask was still
+  inside ask + 1c on 3 about 1 s later and on 2 about 2 s later (asks rose 1 - 2c in 3 of 4).
+- From v1.9 the order's limit is the cap itself (the larger cap of the clearing models: p_side - 1.75c - 3c, rounded down, never above 0.60), as the old
+  pilot did. An order is still sent only if the best ask at decision is at or below the cap. A fill above the decision ask is still at a price that
+  keeps 3c by the model's own chance, but it is NOT a price the backtest scored: the forward reads value every signal at the price the recorded books
+  say it would fill at (send-time book for the dry run, after-decision books beside it), never at the decision ask when that ask was gone.
+- Reported with the reads: share of signals filling at the decision ask, above it but within the cap, and not at all; return of each group.

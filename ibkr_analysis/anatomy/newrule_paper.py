@@ -22,7 +22,8 @@ from newrule_feats import features, FEATS
 from newrule_m2 import M2
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.8"   # v1.8 (7 Dec, owner: "the only key is that it makes more profit"): order if EITHER model clears (S1-base or M2), PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md
+VERSION = "newrule_paper_v1.9"   # v1.9 (7 Dec, owner: "go all approved"): the order limit is the cap itself, not best ask + 1c
+# was "newrule_paper_v1.8"   # v1.8 (7 Dec, owner: "the only key is that it makes more profit"): order if EITHER model clears (S1-base or M2), PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md
 # was "newrule_paper_v1.7"   # v1.7 (7 Dec): the order rule uses the M2 scorecard blend snapshot (PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md, PASS); S1-base stays logged
 # was "newrule_paper_v1.6"   # v1.6 (7 Dec): review fixes - no order later than 2.5 s before the open, lookups retried together,
 # slug checked, ETH no longer needed for SOL / XRP, price ceiling 0.60 (a $3 stake buys the 5-share minimum), preflight covers four orders
@@ -39,7 +40,7 @@ LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for 
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
 LIVE_STRATEGY = "newrule"
-EDGE_KEEP, CAP_MAX, LATEST = 0.03, 0.60, 2.5        # pilot orders: limit = min(best ask + 1c, floor(order model p_side - largest fee 1.75c - 0.03), 0.60); no order later than 2.5 s before the open; no order if the best ask is above that
+EDGE_KEEP, CAP_MAX, LATEST = 0.03, 0.60, 2.5        # pilot orders: cap = min(floor(order model p_side - largest fee 1.75c - 0.03), 0.60); limit = the cap from v1.9 (was min(best ask + 1c, cap)); no order later than 2.5 s before the open; no order if the best ask is above that
 # (PREREG_2026-12-07_crypto-newrule-realask-rule_v1.md, addition of 7 Dec: the order rule is the real-ask rule, not the fitted-price rule)
 
 
@@ -266,7 +267,7 @@ async def main():
                         tok_ok = mk[x].get("outcomes") == ["Up", "Down"] and bool(mk[x].get("market_id"))   # token order and a market to settle against
                         late = time.time() > t0 - LATEST                             # the tested rule decides about 5 s before the open; never send a late order
                         it = None if (oside is None or not tok_ok or late) else live_exec.make_intent(t0, x, oside.upper(), mk[x]["tok_up" if oside == "Up" else "tok_dn"], r["books"][oside]["asks"],
-                                                                                             cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
+                                                                                             cap=cap, market_id=mk[x]["market_id"], slip=None)   # v1.9: limit = the cap (fills if the ask ticks up, still 3c kept)
                         r["order"] = dict(rule="real-ask 3c, either model", side=oside, cap=cap, models=per, sent=it is not None, mode=EX.mode, why=None if it is not None else (
                             why or ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"too late ({time.time() - t0:+.1f} s)" if late else "no intent")))
                         if it is not None:

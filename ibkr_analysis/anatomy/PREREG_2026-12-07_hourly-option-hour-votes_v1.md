@@ -62,3 +62,30 @@ Any PASS 8%; BIGGER EDGE 4%. An option-side tilt in the call's own return by thi
   three periods, before anything is used.
 - Nothing: step 4 is closed for these two families; the hourly card stands as frozen and the forward record judges it. The next angle for a bigger
   edge per trade is then the entry itself (the first minutes after the decision), written first.
+
+## RESULT (7 Dec 2026 ~23:30 AEST = 13:30 UTC, one run, `hoo_result_v1.json`): NO NEW VOTE
+
+Parity held (3-point trades on quote days 143 / 111 / 78 and quote days 412 / 306 / 248, as the filed option run). Values on 91-100% of rows.
+16 tries, **0 PASS, 0 LEAN**.
+- Closest, same sign in all three periods but under the lean bar: put protection getting dearer against calls over the last hour ("skew change is
+  HIGH"): SPY's next hour -14.5 / -7.8 / -9.9 cents against average, score -2.26 ("turns HIGH" -13.0 / -8.0 / -27.2, score -2.34).
+- Largest score, NOT same sign: skew LOW (calls bid against puts) -25.0 / -32.7 / +8.5, score -3.08; the 2017-18 period points the other way.
+- Options getting dearer or cheaper over the last hour, and options dear against the last hour's actual movement: nothing about direction
+  (scores under 1.5, signs differ between periods).
+
+**Why (mechanism).** Option prices over the last hour say how MUCH the market expects to move, not which way: the implied move rising or falling
+has no direction in it (-0.64 / +0.42). The one directional piece is skew: when puts gain on calls over the hour, the next hour is a little weaker
+in all three periods, about 8-15 cents against a typical hourly move several times that. Too small for a vote at this sample.
+
+**Beside the verdict (description, thin: 13-82 trades a cell).** The frozen card's own 3-point trades, in-the-money call return by thirds:
+- Options got dearer over the last hour (upper third): call +3.6% (38) / +2.9% (43) / +3.4% (29); shares +27.6 / +46.9 / +41.9c. Got cheaper
+  (lower third): call -2.5% (62) / +2.1% (36) / -0.8% (29); shares -6.0 / +23.3 / +12.1c. Same order in all three periods.
+- Skew change: puts cheapening against calls (lower third) call +5.0% (46) / +2.8% (36) / +2.5% (34); puts gaining (upper third) -2.3% (46) /
+  +2.2% (45) / +0.6% (31). Same order in all three, small in the middle period.
+- Options dear against the last hour's movement, and the skew level: no repeated order.
+A reading, not a result: the card's trade pays when the option market is pricing more movement into the rest of the day than it was an hour ago and
+is not adding put protection; when options are deflating, the card's up-signal has little move behind it and the call bleeds.
+
+**What follows (as written above).** No vote is added; the frozen record is unchanged. The two repeated orders are a lead for ONE pre-written rule
+test. Testing it again on these three periods would only restate the split, so it is judged on days no option-hour measure and no hourly call
+price has touched: 2 Jan 2024 - 19 Nov 2025 (open years, SPX same-day quotes on file), rule written first.

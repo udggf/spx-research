@@ -3540,3 +3540,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   each; 2008-15 -14 bp on 36 trades. Losses sit in the day-4 / day-5 / time exits in both legs. Advice registered: expect the ordinary leg near +20 bp in
   shares, not +41; judge part 3 on its forward record. Model V1 unchanged.
   Next: the first session after these signals (close to next open, close to next close) by leg and era against a one-day call's cost: what the option gets.
+- **Fable review of the real-ask check + stage 2 + a new option, 7 Dec ~13:45 AEST**: (1) the real-ask result holds on ACTUAL settlements (rule mix is not
+  the cause): 241 trades +10.5% (t 1.7), $100 fill +8.2%; honest range 0 to +10%. (2) Stage 2 on real asks NOT KEPT (+0.8 pt). Dry-run orders now follow the
+  real-ask rule (v1.4). (3) NEW: `PREREG_2026-12-07_crypto-newrule-late-window_v1.md` - under the new rule, last-minute buyers of the leading side at
+  0.85 - 0.95 won 99.7% (old rule 90.9%): +9% per $1 on 68 windows (t 4.1), 2.3 days. Recorder `ct-newrule-late` started; step 2 (1-second check) next.
+  Open cost item: fee formula never checked against a real fill (markets report rate 0.05 BTC / 0.01 ETH).

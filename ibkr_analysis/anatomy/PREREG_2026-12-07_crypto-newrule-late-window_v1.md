@@ -28,3 +28,24 @@ the old way, the leading side is too cheap there. This is the mirror of the head
 2. The same real-ask rule on SOL and XRP 15-minute markets (the old pilot recorded their books; thinner markets may be priced worse).
 3. Resting bids before the open instead of taking the ask (no spread paid): entry C of the forward-entries prereg.
 4. A mid-window model (chance at t0+5 / t0+10 min against the real ask then).
+
+## RESULT of step 1 (7 Dec 2026, ~13:45 AEST): INTERESTING - under the new rule, last-minute buyers of the leading side won far more often than they paid for
+Script `crypto_newrule_latewindow_v1.py`. New rule: 442 windows (4 Dec 16:45 - 6 Dec 23:45 UTC), 37,640 late BUY prints, $1.05M. Old rule: 3,572 windows.
+- Seconds 840 - 870 (the first half of the averaged ending), dollar-weighted:
+  price 0.85 - 0.95: NEW won 99.7% at 0.909 -> +9.1% per $1 (68 windows, per-window mean +7.0%, t 4.1). OLD won 90.9% at 0.908 -> -0.5% (781 windows).
+  price 0.95 - 0.99: NEW won 100% at 0.970 -> +2.9% (81 windows, t 28). OLD 97.2% at 0.971 -> -0.2%.
+  price 0.70 - 0.85: NEW won 86.3% at 0.781 -> +8.9% (45 windows, per-window +15.4%, t 3.5). OLD 77.8% at 0.783 -> -2.1%.
+- Seconds 870 - 885: NEW 0.85 - 0.95 won 100% (19 windows, +9.0%); 0.95 - 0.99 100% (25 windows, +2.9%). OLD 88.2% (-3.7%) and 94.0% (-3.5%).
+- Seconds 780 - 840 (before the averaging starts): NEW 0.85 - 0.95 won 97.3% at 0.902 (+7.3% dollar-weighted; per-window +2.3%, t 1.0). OLD 87.9% (-3.8%).
+- Every half day from 4 Dec pm to 6 Dec pm positive (seconds 840 - 897, price 0.70 - 0.95: +1.7%, +10.2%, +12.5%, +13.0%, +5.4%); BTC +9.8%, ETH +10.0%.
+- Losses: favourite prints at >= 0.70 lost in 8 windows, all at prices 0.70 - 0.92 and nearly all in seconds 840 - 860; none after second 874.
+- Dollars bought per window in these cells: median about $80 - $400. Underdog buyers (0.03 - 0.30) in the last minute: NEW won 10.1% at 0.121,
+  OLD won 19.5% at 0.128 - the other face of the same thing.
+- Against what was written first (+1 to +3%, not significant, 25% chance of an interesting cell): much stronger. The market is still pricing the last
+  minute as if the last price decided it.
+- What this is NOT yet: (1) 2.3 days only, and the market learned to price the head start within weeks; (2) a print is someone else's purchase - how much
+  was on offer at that price for one more buyer is not known; (3) no check yet against the second-by-second prices; (4) the fee formula is assumed;
+  (5) rare full losses: at 0.91 one loss costs ten wins (1 losing window in 68 puts the upper end of the loss rate near 7%, break-even is 8.5%).
+- Next, in order: step 2 - the locked-in chance from 1-second prices against these prints (its own section below, written before it is run);
+  step 3 - `ct-newrule-late` records both books at 780 - 890 s of every window from 7 Dec 03:45 UTC (records only); the forward rule on those
+  real asks is preregistered once step 2 has fixed the chance formula. No pilot straight from this.

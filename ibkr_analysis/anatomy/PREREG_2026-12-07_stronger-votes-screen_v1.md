@@ -254,3 +254,22 @@ collect and pays the cost once. More trades do not make it up: money a year is b
 As a bought option the hourly form is worse again: the spread is paid up to five times a day and an hour of a same-day option's time value is
 spent each time (not costed here). Where hourly did best: the high bars (3-4 points), few trades, mostly the push vote and the NEW0 turn together.
 **Caution:** the hourly weights and bars are again chosen on the same days. **Prediction (HOLD-TO-CLOSE STAYS 70%): held.**
+
+## Addition 8, written before any number: the hourly card as a real SPY call (owner, 8 Dec: "maybe 3 point on hour")
+
+**Why.** The result of addition 7 said the hourly trade "would be worse as an option" without pricing it. At 3 points the hourly card trades
+78 / 94 / 86 times a year and is +14 / +10 / +9 cents a trade in shares, so it is priced here on real quotes.
+**Trades.** The hourly card of addition 7 exactly as filed: decisions 10:35 .. 14:35, hourly weights read from `svs8_result_v1.json`, an up trade
+when the net reaches the bar. Bars 2.5, 3 and 4, with and without the day filter. Days with a SPY same-day option file (2022-23, 2019-20,
+2017-18 as in addition 4), half days out.
+**Option.** One SPY same-day call per trade, the strike 2 in the money (ITM, the main figure) and at the money (ATM, shown): bought at the first
+valid ask in the minutes t+1 .. t+3, sold at the bid of the first quote in t+61 .. t+64 (a bid of zero or less = $0), $1.30 a contract round trip.
+A missing exit quote is left out of the main figure and costed at $0 beside it. Return = % of the price paid. Trades of one day are not
+independent: scores use the day as the unit.
+**Reading (judged rung: 3 points, no day filter, ITM call).** HOURLY CALL PAYS if the mean return per trade is above zero in each of the three
+periods (at least 20 priced trades each); else DOES NOT PAY. Shown beside it: the sum of returns a year (per 252 quote days) against the
+hold-to-close card's call at 2.5 points (21 / 24 / 7 trades at +19.5% / +12.5% / +8.2%), by entry hour and by year.
+**Caution:** weights and bars come from the same days; the pricing function is new and not reviewed (it is the reviewed fill rule with the exit
+moved from 15:55 to t+61). **Expected:** PAYS in all three 35%. Arithmetic: a 14-23 cent edge per $680 is about 9-15 cents of SPY at $450 and
+5-9 cents at $260; times a delta near 0.75 that is $4-11 a contract before a $1-3 spread and $1.30 commission, on a call costing $250-350.
+Script `svs9_train2_v1.py`, result `svs9_result_v1.json`.

@@ -1,0 +1,47 @@
+{
+ "windows": 70272,
+ "days": 366.0,
+ "logloss": 0.6883,
+ "CANDIDATE v1 margin 0.05, decision-time price": {
+  "n": 2319,
+  "per_day": 6.34,
+  "win": 0.6123,
+  "price": 0.5572,
+  "mean": 0.0654,
+  "t": 3.71,
+  "BTC": 0.0612,
+  "ETH": 0.0691,
+  "H1": 0.075,
+  "H2": 0.0561,
+  "months_pos": "11/12"
+ },
+ "same trades at the Amendment-1 price (shown, not deciding)": {
+  "n": 2319,
+  "per_day": 6.34,
+  "win": 0.6123,
+  "price": 0.5851,
+  "mean": 0.0165,
+  "t": 0.98,
+  "BTC": 0.0132,
+  "ETH": 0.0195,
+  "H1": 0.0262,
+  "H2": 0.0072,
+  "months_pos": "8/12"
+ },
+ "H60>=3 alone, decision-time bin price": {
+  "n": 15814,
+  "win": 0.5507,
+  "mean": 0.025
+ },
+ "checks": {
+  "mean_ge_8pct": false,
+  "per_day_ge_3": true,
+  "t_ge_2": true,
+  "BTC_pos": true,
+  "ETH_pos": true,
+  "H1_pos": true,
+  "H2_pos": true,
+  "beats_H_alone": true
+ },
+ "READING": "BELOW THE BAR"
+}

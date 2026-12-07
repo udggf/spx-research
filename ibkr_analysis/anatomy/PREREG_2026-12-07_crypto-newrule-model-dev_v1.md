@@ -82,3 +82,20 @@ Written and committed before any model is trained. Research only: Binance public
 - 2024 read (once): the bar as written (>= +8% a trade at the decision-time price, >= 3 a day, t >= 2, BTC > 0, ETH > 0, both halves > 0) and it must beat
   "H60 >= 3 alone" priced by the mean decision-time print of its H60 bin. Shown beside it, not deciding: the same trades at the Amendment-1 price.
 - Expected, written first: below the bar; about +4 to +7% a trade (development +7.1%, and a year 2 years older than training may be weaker).
+
+## RESULT (7 Dec 2026, the single 2024 read): BELOW THE BAR - +6.5% a trade on 2024, all checks but the +8% one pass; the price is still unproven
+Frozen candidate `frozen_newrule_v1/` (commit bc44c45: v1 trained on 1 Jan 2025 - 6 Dec 2026, margin 0.05, decision-time price). 2024 panel: 70,272 windows,
+none dropped. Output `frozen_newrule_v1/read2024_v1.json`. (The freeze commit held the settings and the model sha256 but not the model file, which .gitignore skipped; the file, matching that sha256, is added with this RESULT.) The first read crashed while writing its file (a numpy true/false in the checks) before anything was
+printed or looked at; only the writing was fixed and the same frozen computation was run again.
+- Candidate: 2,319 trades, 6.3 a day, 61.2% won at an average 0.557, +6.5% a trade (t 3.7). BTC +6.1%, ETH +6.9%; Jan - Jun +7.5%, Jul - Dec +5.6%;
+  11 of 12 months positive. Logloss 0.6883 (development 0.6888): the model reads 2024, two years older than its training, as well as its own walk-forward.
+- Checks: +8% a trade NO; >= 3 a day yes; t >= 2 yes; BTC, ETH, both halves yes; beats "H60 >= 3 alone" yes (+2.5% at the same decision-time bin prices,
+  55.1% of 15,814).
+- Same trades at the Amendment-1 price (prints to t0+10): 0.585, +1.7% (t 1.0). The whole gap between +1.7% and +6.5% is the price assumption, which 2024
+  cannot test; the pre-open prints are partly stale (the with-H side cost 0.51 - 0.55 before the open against 0.55 - 0.63 at it).
+- Against what was written first ("+4 to +7%, below the bar"): +6.5%, below the bar, as expected.
+- What this means: the model's skill is real and stable (61% on a year it never saw); whether it pays depends on the price we actually get. The old pilot's
+  live fills averaged 0.544, under both price lines here.
+- Next test: the price, forward, with no new process. From 7 Dec 00:00 UTC, score the frozen candidate after the fact on public prints (data-api v2) for
+  three entries: taker at the decision-time print, taker at the open print, and a resting bid at the decision-time price filled only if a later SELL print
+  reaches it (no taker fee). Prereg before scoring; read at 150 candidate trades (about 3.5 weeks at 6 a day) or earlier with margin 0.03 as a shown line.

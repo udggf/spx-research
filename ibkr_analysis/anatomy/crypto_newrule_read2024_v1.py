@@ -52,7 +52,7 @@ def read():
     res["H60>=3 alone, decision-time bin price"] = H = dict(n=int(hk.sum()), win=round(hw[hk].mean(), 4), mean=round(float(np.nanmean(hr)), 4))
     ok = dict(mean_ge_8pct=C["mean"] >= 0.08, per_day_ge_3=C["per_day"] >= 3, t_ge_2=C["t"] >= 2, BTC_pos=C["BTC"] > 0, ETH_pos=C["ETH"] > 0,
               H1_pos=C["H1"] > 0, H2_pos=C["H2"] > 0, beats_H_alone=C["mean"] > H["mean"])
-    res["checks"] = ok; res["READING"] = "REACHES THE BAR" if all(ok.values()) else "BELOW THE BAR"
+    ok = {k: bool(v) for k, v in ok.items()}; res["checks"] = ok; res["READING"] = "REACHES THE BAR" if all(ok.values()) else "BELOW THE BAR"
     json.dump(res, open(OUT, "w"), indent=1); print(json.dumps(res, indent=1))
 
 

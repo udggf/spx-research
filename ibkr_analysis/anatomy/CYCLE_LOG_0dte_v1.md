@@ -3451,3 +3451,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   other funds add nights without edge, a looser close has no edge.
   Next: depth inside the frozen rule as a SIZE rule, one split fixed before the run (close position at or under 0.075 against 0.075-0.15) on SPY's 79 trades,
   QQQ's 64 and the 37 priced SPX next-day calls; a pass is a lead for the forward record, not a change to part 3. And Carbon round 2 when the owner pastes it.
+- **New-rule crypto model (BTC / ETH 15-min, built today, 2024 reserved) RESULT: BELOW THE BAR on the 2024 read** (`PREREG_2026-12-07_crypto-newrule-model-dev_v1.md`,
+  `frozen_newrule_v1/`): 2,319 trades in 2024, 6.3 a day, 61.2% won, +6.5% a trade at the decision-time price (t 3.7, 11/12 months, BTC / ETH / both halves
+  positive, beats head start alone +2.5%); bar +8%. At the open-print price the same trades make +1.7%. Model skill holds on a year it never saw; the price is
+  the open question. Next: forward score from 7 Dec on public prints, taker vs resting bid, prereg first.

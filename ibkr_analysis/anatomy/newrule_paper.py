@@ -16,7 +16,7 @@ import xgboost as xgb
 
 from newrule_feats import features, FEATS
 
-VERSION = "newrule_paper_v1"
+VERSION = "newrule_paper_v1.1"   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
 COINS = ("BTC", "ETH")
 BN = ("https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/api/v3/klines")
 GAMMA, CLOB = "https://gamma-api.polymarket.com", "https://clob.polymarket.com"
@@ -160,6 +160,8 @@ async def main():
             if t0 - time.time() < 100: t0 += 900
             await at(t0 - 95); mk = dict(zip(COINS, await asyncio.gather(*(find_market(c, x, t0) for x in COINS))))
             await at(t0 - 55); m1 = dict(zip(COINS, await asyncio.gather(*(m1_candles(c, x, t0) for x in COINS))))
+            toks20 = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
+            await at(t0 - 20); books20 = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks20))
             for x in COINS:
                 if not mk[x]: mk[x] = await find_market(c, x, t0)
             want = t0 - LAST_BAR
@@ -178,6 +180,7 @@ async def main():
             toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
             books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
             for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk
+            for (x, s, _), bk in zip(toks20, books20): rows[x].setdefault("books_t20", {})[s] = bk
             for x in COINS:
                 r = rows[x]; r["market"] = mk[x]
                 if mk[x] and not mk[x]["new_wording"]: r["skip"] = "rule wording is not the new rule"

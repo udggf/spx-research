@@ -51,3 +51,21 @@ VPS changed. The frozen v1 and its dry-run book (ct-newrule) stay as they are.
   margin2 0: 69 a day +3.8%; 0.02: 45 a day +4.9%; 0.04: 18 a day 59.6% +6.2%. Stage 2 does not beat stage 1 alone (needs +1 point): NOT kept. Its most
   confident group (> 0.06 over the hurdle) wins 62.3%, the same as stage 1's own confident trades - with the same inputs it relearns stage 1.
 - Dry-run book, first 6 decisions (7 Dec 02:15 - 02:45 UTC): real best ask minus fitted price +0.004 on average (from -0.06 to +0.07); no trade yet.
+
+## Amendment 1 (7 Dec 2026, after the Carbon review `fable_tools/carbon_newrule_review_answer_v1.md`, before any of these is built or run)
+Owner: "Go". Three more stage-1 designs join the choice (the chosen-by rule above is unchanged: highest development mean at margin 0.05, >= 3 a day, at the
+decision-time price refit per design; ties within 0.5 point to lower logloss). Same training (2023 - 24 + development months before m, half-life 12 months),
+same inputs as S1-base (plus the flow block if S1-flow beats S1-base).
+- Mechanics: d0 = (55/60) x H60 (the part of the start TWAP already known at t0-5 s leads by this), s_rem = rv60 x sqrt(14 + 1/3) (bp; 14 minutes to the last
+  minute plus its 60 s average), z0 = d0 / s_rem. p_mech = 1 - F(-z0), F = the empirical distribution of z_fut = (end 60 s mean - mid at t0-6) / s_rem in the
+  training fold.
+- M1 "mechanics + lean": (a) XGBoost classifier, house settings, inputs + z0, base_margin = logit(p_mech); (b) XGBoost pseudo-Huber regression (same
+  settings) of z_fut on the inputs. Trade if p_side >= price + fee + margin AND the predicted z_fut leans the trade's way.
+- M2 "learned scorecard blend": a depth-1 XGBoost (eta 0.05, 300 rounds, min_child_weight 500) with base_margin = logit(p_mech) gives p_sc; p = the 50 / 50
+  blend of logit(M1a) and logit(p_sc). Trade if p_side clears price + fee + margin AND the scorecard's own points (logit p_sc - logit p_mech) lean the trade's
+  way (the learned "lean gate").
+- M3 "calibrated": the better of M1 / M2, Platt-scaled each month on the three previous out-of-sample months (logit p_cal = a + b logit p).
+- Diagnostic (development only, does not choose): the decision-time price refit with |H60| / rv60 added; and every design's result by volatility tercile
+  (the review's warning that quiet years may be under-priced).
+- The panels get two outcome-side columns for this (mid at t0-6 and the end 60 s mean); inputs do not change. 2021 - 22 rows are rebuilt the same way but
+  never scored before the single read.

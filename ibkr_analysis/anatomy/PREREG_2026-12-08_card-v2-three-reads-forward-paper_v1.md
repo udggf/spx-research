@@ -24,3 +24,14 @@ net2 >= 1; the middle slots 11:35-13:35 only; and the rows where v2 and v1 diffe
   after cost than zero; otherwise the three votes are dropped and v1 stands alone.
 - Coding check before the first session: `cv3_parity_train2_v1.py` must reproduce the tested states exactly (R20, R2b from `cv2`, the dip
   from `tt2`) on both screening periods, from one shared function that the recorder also uses.
+
+## Set up (8 Dec 2026 ~09:56 AEST; no forward session stored yet)
+- Coding check `cv3_parity_train2_v1.py`: PARITY true. The shared function reproduces the tested states on every row of both screening
+  periods (2,495 and 2,480 rows; 0 differences for the gap, the tail and the dip).
+- FITTED, not evidence: on the screening years card v2 has 75 / 103 busy 2-point buys against v1's 55 / 80; it adds 20 / 24 (mean +117.7c /
+  +48.9c before cost) and removes 0 / 1.
+- Recorder `hv2_fwd_record_train2_v1.py`, frozen in `hv2_frozen_v1.json`; one file, one atomic write a run; its nightly summary holds
+  counts only, and figures are read with mode `look`, which refuses before 15 v2 trades (audit finding 5). Cron on train2
+  `55 22,23 * * 1-5`, after the busy-hour record. Files `hv2_fwd/`.
+- Not yet proven end to end: the store step runs for the first time on the New York session of 8 Dec 2026 (the reads were smoke-tested on
+  the live bars: 438 rows, counts only). I check the first stored session by hand. The recorder has had no independent read.

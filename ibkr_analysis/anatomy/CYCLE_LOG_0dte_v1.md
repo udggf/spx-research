@@ -3512,3 +3512,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Price stand-in vs 3,416 real t0-5 asks (16 Nov - 4 Dec) RESULT** (`PREREG_2026-12-07_crypto-price-proxy-check_v1.md`): fair on average (-0.7c), but on the
   windows the retrained model picks the real ask is 2.8 - 3.6 cents above the fitted price -> paper results too high by ~5 - 6 points a trade (S1-base +8.2% ->
   roughly +2 to +3%). New-rule dry run (ct-newrule v1.2) now sends the frozen rule's buys to the pilot order path in DRY RUN with a cap of p_side - fee - 2c.
+- **Carbon round 3 (owner pasted it, 7 Dec): 0 ideas meet the bar; nothing to test** (`NOTE_2026-12-07_carbon-round3_v1.md`). Carbon's reason is arithmetic
+  (checked): +0.40% on 60% of days needs an average move near +0.67% on those days, and no public date carries that. Its one borderline candidate, the day into
+  an evening of large-company earnings (+0.18% to +0.21% published, about 11 clean days a year, 2024-25 cold), is NOT RUN: under a call's break-even, and cycle 43
+  already found the earnings premium gone since 2022. The dated-event route is closed; what holds is conditions on price with a large mean (part 3).
+  Owner's "Go" for the part 3 read of 23 Dec 2020 - 7 Jan 2022: plan committed (7ba3f3e), script under independent review, rehearsal on seen days first.
+  Owner, same message: "try not to modify finalised v1 parts": the four evidence lines I had added to `TRADING_MODEL_V1.md` are taken out again (file as at f4ec194).

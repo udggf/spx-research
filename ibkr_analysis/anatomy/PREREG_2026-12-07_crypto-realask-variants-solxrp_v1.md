@@ -46,3 +46,11 @@ recorded asks, fee 0.07 p (1 - p); "published fee" = 0.05 BTC, 0.01 other coins.
   - Still old-rule windows (16 Nov - 4 Dec) with the new-rule outcome equal to the actual settlement on about 99%; the forward windows decide.
 - **Next:** M2 forward snapshot (trained 2023 - 6 Dec 2026, as the S1-base snapshot) into the dry-run order rule after a parity check of the live
   inputs and chance; the forward real-ask read scores M2 and S1-base side by side from the recorded rows (both chances and both books are on every row).
+
+## Addition (7 Dec 2026, ~14:50 AEST): M2's tested trades at larger fills, the exact order rule, and the snapshot checks (descriptive, no new decision)
+- `crypto_realask_m2_fills_v1.py`, four coins, margin 0.03, 277 trades, median $11 on offer at the best ask:
+  - best ask +18.2% (t 3.21); $10 fill +17.4%; $50 fill +14.2% (t 2.59); $100 fill +11.4% (t 2.12). Published fee: +21.2% / +20.3% / +16.9% / +13.9%.
+  - Exact order-path rule (cap from the largest fee, rounded down, ceiling 0.60): 269 trades (14.8 a day), 61.0% won at 0.499, +17.9% (t 3.09),
+    each window once +12.0% (t 1.91). By coin: BTC +17.2% (71), ETH +24.5% (36), SOL +15.5% (76), XRP +18.0% (86).
+- Forward snapshot (`crypto_newrule_m2_snapshot_v1.py`, 275,698 training rows to 6 Dec): the live module `newrule_m2.py` gives the research formula's
+  chance exactly (20,000 rows, difference 0.0); live inputs against the tested inputs on 476 windows of 1 - 4 Dec, four coins: difference 0.0.

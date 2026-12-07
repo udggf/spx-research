@@ -19,9 +19,11 @@ import websockets
 import xgboost as xgb
 
 from newrule_feats import features, FEATS
+from newrule_m2 import M2
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.6"   # v1.6 (7 Dec): review fixes - no order later than 2.5 s before the open, lookups retried together,
+VERSION = "newrule_paper_v1.7"   # v1.7 (7 Dec): the order rule uses the M2 scorecard blend snapshot (PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md, PASS); S1-base stays logged
+# was "newrule_paper_v1.6"   # v1.6 (7 Dec): review fixes - no order later than 2.5 s before the open, lookups retried together,
 # slug checked, ETH no longer needed for SOL / XRP, price ceiling 0.60 (a $3 stake buys the 5-share minimum), preflight covers four orders
 # was "newrule_paper_v1.5"   # v1.5 (7 Dec): SOL and XRP added (PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md, REPLICATES)
 # was "newrule_paper_v1.4"   # v1.4 (owner 7 Dec "do those now"): orders by the REAL-ASK rule (S1-base forward snapshot, 3c over ask + fee)
@@ -36,7 +38,7 @@ LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for 
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
 LIVE_STRATEGY = "newrule"
-EDGE_KEEP, CAP_MAX, LATEST = 0.03, 0.60, 2.5        # pilot orders: limit = min(best ask + 1c, floor(S1-base p_side - largest fee 1.75c - 0.03), 0.60); no order later than 2.5 s before the open; no order if the best ask is above that
+EDGE_KEEP, CAP_MAX, LATEST = 0.03, 0.60, 2.5        # pilot orders: limit = min(best ask + 1c, floor(order model p_side - largest fee 1.75c - 0.03), 0.60); no order later than 2.5 s before the open; no order if the best ask is above that
 # (PREREG_2026-12-07_crypto-newrule-realask-rule_v1.md, addition of 7 Dec: the order rule is the real-ask rule, not the fitted-price rule)
 
 
@@ -124,16 +126,18 @@ class Model:
         self.F2 = json.load(open(d / "frozen_newrule_s1base_fwd_v1.json")); assert self.F2["feats"] == FEATS    # S1-base forward snapshot (order rule)
         self.b2 = xgb.Booster(); self.b2.load_model(str(d / "frozen_newrule_s1base_fwd_v1.xgb"))
         assert hashlib.sha256(open(d / "frozen_newrule_s1base_fwd_v1.xgb", "rb").read()).hexdigest() == self.F2["model_sha256"]
+        self.m2 = M2(d, FEATS)    # M2 scorecard blend forward snapshot: the order rule from v1.7 (files and sha256 checked in newrule_m2.M2)
 
     def decide(self, f: dict) -> dict:
-        X = xgb.DMatrix(pd.DataFrame([{k: f[k] for k in FEATS}])); p = float(self.b.predict(X)[0]); p2 = float(self.b2.predict(X)[0])
+        df = pd.DataFrame([{k: f[k] for k in FEATS}]); X = xgb.DMatrix(df); p = float(self.b.predict(X)[0]); p2 = float(self.b2.predict(X)[0]); p3 = float(self.m2.p(df)[0])
         side = 1 if p >= 0.5 else -1; ps = max(p, 1 - p); al = f["H60"] * side
         lab = self.labels[int(np.clip(np.searchsorted(self.edges, al, side="right") - 1, 0, len(self.labels) - 1))]
         tab = self.T["table"][lab]["price"]; a, b, c = (self.F["price_fit_decision_time"][k] for k in "abc")
         fitp = a + b * tab + c * (ps - 0.5); hurdle = fitp + fee(fitp)
         return dict(p=p, side="Up" if side > 0 else "Down", p_side=ps, bin=lab, table_price=tab, fitted_price=fitp,
                     take_m05=ps >= hurdle + 0.05, take_m03=ps >= hurdle + 0.03,
-                    p2=p2, side2="Up" if p2 >= 0.5 else "Down", p2_side=max(p2, 1 - p2))
+                    p2=p2, side2="Up" if p2 >= 0.5 else "Down", p2_side=max(p2, 1 - p2),
+                    p3=p3, side3="Up" if p3 >= 0.5 else "Down", p3_side=max(p3, 1 - p3))
 
 
 async def market_outcome(c, market_id: str):
@@ -197,7 +201,7 @@ async def main():
         for line in open(out / "outcomes.jsonl"):
             try: r = json.loads(line); done.add((r["coin"], r["t0"]))
             except ValueError: pass
-    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}", flush=True)
+    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}, order model M2 sha {M.m2.J['sha256']['m1'][:12]}", flush=True)
     bars = Bars(); asyncio.create_task(bars.run()); keep = set()
     async def at(ts):
         while time.time() < ts: await asyncio.sleep(min(0.02 if ts - time.time() < 2 else 0.5, max(ts - time.time(), 0)))
@@ -242,20 +246,21 @@ async def main():
                         asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
                         r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,
                                  take_ask_m05=bool(asks) and r["p_side"] >= asks[0][0] + fee(asks[0][0]) + 0.05)
-                    if "side2" in r and "skip" not in r and "books" in r:              # real-ask rule (S1-base): buy if the ask leaves 3c after the fee
-                        asks = r["books"][r["side2"]]["asks"]; r["best_ask2"] = asks[0][0] if asks else None
-                        cap = min(math.floor((r["p2_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 3c kept
+                    if "side3" in r and "skip" not in r and "books" in r:              # real-ask rule (M2 scorecard blend from v1.7; S1-base logged): buy if the ask leaves 3c after the fee
+                        a2 = r["books"][r["side2"]]["asks"]; r["best_ask2"] = a2[0][0] if a2 else None
+                        asks = r["books"][r["side3"]]["asks"]; r["best_ask3"] = asks[0][0] if asks else None
+                        cap = min(math.floor((r["p3_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 3c kept
                         tok_ok = mk[x].get("outcomes") == ["Up", "Down"] and bool(mk[x].get("market_id"))   # token order and a market to settle against
                         late = time.time() > t0 - LATEST                             # the tested rule decides about 5 s before the open; never send a late order
-                        it = None if (not tok_ok or late) else live_exec.make_intent(t0, x, r["side2"].upper(), mk[x]["tok_up" if r["side2"] == "Up" else "tok_dn"], asks,
+                        it = None if (not tok_ok or late) else live_exec.make_intent(t0, x, r["side3"].upper(), mk[x]["tok_up" if r["side3"] == "Up" else "tok_dn"], asks,
                                                                            cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
-                        r["order"] = dict(rule="real-ask 3c, S1-base", side=r["side2"], cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else
+                        r["order"] = dict(rule="real-ask 3c, M2", side=r["side3"], cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else
                                                                     f"too late ({time.time() - t0:+.1f} s)" if late else f"best ask above cap {cap}"))
                         if it is not None:
                             task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done)
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
                 msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
-                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"
+                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} | M2 {r.get('side3', '-')} p {r.get('p3_side', 0):.3f} ask {r.get('best_ask3')} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"
                                  f"{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
                 print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
                 await settle(c, out, done)

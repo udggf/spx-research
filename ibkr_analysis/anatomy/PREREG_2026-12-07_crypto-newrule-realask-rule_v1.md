@@ -48,3 +48,12 @@ Owner, 7 Dec: "Do those now and fable review opus. Trading on realistic edge is 
   DOWN to the cent, never above 0.65; no order if the best ask is above the cap. This is the rule above with the largest fee and a rounded-down cap,
   so it sends a little less often than the paper rule. The orders are a dry run (ledger `data/newrule_live_dryrun`); the paper read above is unchanged
   and stays the test. Real orders only by the owner's switch.
+
+## Addition (7 Dec 2026, ~14:50 AEST, before any forward window is scored with M2): the M2 scorecard blend is read forward beside model A
+- `PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md` RESULT: M2 passed on the independent SOL / XRP sample and takes the dry run's order rule
+  (v1.7). Forward snapshot `frozen_newrule_m2_fwd_v1` (trained 2023 - 6 Dec 2026, m1 sha 431673feaadc, scorecard sha 0d16dfbeebfe).
+- Model C = M2. Same rule (side's best ask, fee, margin 0.03, actual settlement), same dates, and the same PASS / FAIL / extend lines as model A, on all
+  four coins. Its chance is a fixed function of the inputs recorded on every row, so every recorded forward row counts for it, including rows before v1.7.
+- If both A and C pass: the one with the higher by-window t runs the order rule. If one passes: that one. Both are reported whatever happens.
+- Expected for C, written first: fewer trades (about 5 - 8 a day on four coins), +4 to +8% a trade; chance of PASS on 21 Dec about 30% (fewer trades
+  make the 100-trade line harder), extend about 45%.

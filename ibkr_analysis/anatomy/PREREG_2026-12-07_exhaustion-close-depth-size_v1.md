@@ -22,3 +22,13 @@ Record check: the depth of the close inside the frozen rule has not been split b
 
 ## Amendment 1 (independent review of `ecrd_train2_v1.py`, before any number)
 - No defect found. Added: the whole-set figures beside each split; the SPY check is on the trade dates, not only the count; QQQ's count is pinned at 64.
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `ecrd_result_v1.json`): NO SIZE RULE
+- Self-checks passed (SPY's 79 trade dates, QQQ's 64 trades, the 37 priced calls and their stored mean).
+- **SPY shares: DEEP +55.5 bp (47 trades, 77% winners), SHALLOW +48.8 bp (32, 78%): difference +6.7 bp, t 0.23 (bar +30 with t >= 2: FAILS).**
+  By period the sign flips: 2016-20 DEEP +28.9 (23) against SHALLOW +75.1 (19); 2023-25 DEEP +81.0 (24) against SHALLOW +10.4 (13), t 1.8.
+- QQQ shares: DEEP +94.5 bp (34), SHALLOW +52.2 (30): +42.3 bp, t 0.99 (meets its +15 bar, not significant).
+- SPX next-day call sold 15:55: DEEP +75.4% (24, 58% winners), SHALLOW +26.7% (13, 54%): +48.7 points, t 1.0. Sold 09:36 (information): DEEP +19.7%, SHALLOW +29.2%.
+- Against the expectation written first (a little better, under +20 bp, mixed elsewhere): as expected on SPY; QQQ and the call lean the same way since 2022 but none
+  of it is significant and SPY's early years point the other way.
+- Closed: both halves of the rule's range pay; depth does not sort them. Flat size stays. Nothing is added to the forward record.

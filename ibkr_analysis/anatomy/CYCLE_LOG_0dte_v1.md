@@ -3467,3 +3467,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Frozen new-rule crypto model on older years RESULT** (`PREREG_2026-12-07_crypto-newrule-model-older-years_v1.md`): positive every year at the decision-time
   price but significant only in 2023 - 24. 2021 58.8%, +2.0% (t 1.1); 2022 59.5%, +3.3% (t 1.85); 2023 61.5%, +7.2% (t 3.6); 2024 61.2%, +6.5% (t 3.7). At the
   open price 2021 - 22 lose. Dry-run book (ct-newrule, started 7 Dec 02:05 UTC) first window: real asks 2.5 - 4 cents above the fitted price.
+- **Carbon round 2, idea 1 (S&P 500 additions, forced selling of the rest into the close of T-1) RESULT: NOT FOUND** (`PREREG_2026-12-07_carbon-r2-index-change-flow_v1.md`;
+  change list from the public page, values from Yahoo): 13 checkable dates of +$30B in 9 years (Carbon: 5-6 a year); short SPY 15:45-15:59: -9.6 bp (SPY rose; t -1.4),
+  T-2 and T look the same, size buckets not rising; 30 dates on known values +0.2 bp. Closed; the cash-deal buying side is not built. Carbon round 2 is fully dealt with
+  (idea 1 NOT FOUND, idea 2 parked: cannot fire forward, intraday HYG NOT FOUND).
+- **Depth of the exhaustion close as a size rule RESULT: NO SIZE RULE** (`PREREG_2026-12-07_exhaustion-close-depth-size_v1.md`): SPY close position <= 0.075: +55.5 bp
+  (47) against 0.075-0.15: +48.8 (32), t 0.23, and the sign flips between 2016-20 and 2023-25; QQQ +42 bp (t 1.0), SPX call +49 points (t 1.0). Flat size stays.
+  The exhaustion family is mapped: other funds, a looser close and depth add nothing; about 11 nights a year, 5.5 of them new to Model V1.
+  Next: the two kinds of night the playbook itself removes, each one cell fixed before the run, SPY shares, free: (a) below the 200-day average with VIX at or
+  under 28; (b) the night before a Fed decision / CPI / jobs report. Then a round-3 prompt to Carbon with today's five results, if the owner wants one.

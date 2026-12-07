@@ -19,3 +19,6 @@ Record check: the depth of the close inside the frozen rule has not been split b
 
 ## Expected, written first
 - DEEP a little better than SHALLOW on SPY (under +20 bp), mixed on the other two. SIZE LEAD about one in five.
+
+## Amendment 1 (independent review of `ecrd_train2_v1.py`, before any number)
+- No defect found. Added: the whole-set figures beside each split; the SPY check is on the trade dates, not only the count; QQQ's count is pinned at 64.

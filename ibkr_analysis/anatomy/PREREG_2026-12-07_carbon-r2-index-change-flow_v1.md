@@ -46,3 +46,12 @@ committed before any SPY number on these days is read. The change list was parse
 - T-1 / T-2, the short's sign, the clock columns and the thresholds were found correct.
 - Added during the data step (no SPY number read): Yahoo answers HTTP 400 "Data doesn't exist" for 15 tickers it no longer carries (delisted since); that answer
   is now stored as "not carried" like a 404, so those companies have no value and their dates are incomplete, as the plan says.
+
+## Amendment 2 (after the data step, before any SPY number)
+- Coverage: 222 change rows on 159 T-1 dates in the window; only 43 dates are complete, because Yahoo no longer carries most removed companies (124 of 206).
+  Dates with a known gap of +$30B or more: 38; complete and outside the reserved rows: 13 (the verdict cell, just over the 12 needed).
+- Three of those 13 are spin-offs (DOW 2019, OTIS + CARR 2020, GE Vernova 2024): the new company is handed to holders and nothing has to be bought, so they do
+  not fit the thesis. The verdict cell stays as written (13 dates); the cell without spin-offs (10 dates) and the wider cell on known values (incomplete dates
+  included, spin-offs out) are shown as information.
+- On incomplete dates the missing removed company may have been bought for cash (funds then receive cash, which offsets the purchase) or for shares of another
+  member (no offset). That is not sorted here, so those dates are information only. The names of the large additions were checked by eye against Yahoo's names.

@@ -46,3 +46,16 @@ be checked on 2019-20: SPY options settle in shares (a small account cannot take
 - Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfx_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found nothing that changes a conclusion: the entry columns of the three trade files mean what the plan says (the call's ask at the ATM
+strike; the ask of the 0.65% in-the-money call, not the 0.5% one of the first run; debits in price units for the right strikes), the payoffs, costs,
+paired difference and reading rule match the plan, and the reserved-data guard runs before any file is read.
+Changes before any number:
+1. An official close that is present but empty stops the run (it would otherwise drop a trade from the settlement figures only).
+2. **The close check can now stop the run before any figure:** a trade day with no stamp-960 level, any gap over $15 between that level and the
+   official close, or more than 10 days with a gap over $3 (a wrong-day close file would show as many large gaps). Gaps within those limits are shown.
+3. The close file's first date is checked (after 7 Jan 2022), so no calendar-2021 row is ever loaded.
+4. The strike of the in-the-money call is cross-checked between the two runs that filed it (its depth in % of the level must agree).
+5. The checks on the filed entries run before the quote files are opened.
+Said here: the money figure (total profit / total price paid) is shown beside the mean of %, as in the call-spread run; no rule reads it.

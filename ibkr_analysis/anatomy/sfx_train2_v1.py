@@ -22,18 +22,21 @@ def bucket(t0): return "09:45-10:00" if t0 <= 600 else ("10:05-10:30" if t0 <= 6
 if __name__ == "__main__":
     assert not os.path.exists(RES), "one read: the result file exists"
     S = pd.read_csv(os.path.join(HERE, "sfs_trades_v1.csv")); S = S[(S.side == "UP") & (S.period == "SPX")]
-    Fi = pd.read_csv(os.path.join(HERE, "sfi_trades_v1.csv")); Fi = Fi[Fi.period == "SPX"][["date", "ITM_ask", "ITM", "ITM_usd", "ATM"]]
+    Fi = pd.read_csv(os.path.join(HERE, "sfi_trades_v1.csv")); Fi = Fi[Fi.period == "SPX"][["date", "ITM_ask", "ITM", "ITM_usd", "ATM", "itm_depth_pct"]]
     Fo = pd.read_csv(os.path.join(HERE, "sfo_trades_v1.csv")); Fo = Fo[Fo.frozen & (Fo.s > 0) & Fo.ATM_X1555.notna()][["date", "ATM_ask", "ATM_X1555", "ATM_usd"]]
     D = S.merge(Fi, on="date", validate="one_to_one").merge(Fo, on="date", validate="one_to_one"); assert len(D) == 203 and len(S) == 203, "card-UP SPX count differs from the reviewed runs"
     assert (abs(D.ATM - D.ATM_X1555) < 1e-6).all() and (abs(D.ATM1 - D.ATM_X1555) < 1e-6).all() and (abs(D.ITM1 - D.ITM) < 1e-6).all(), "filed 15:55 figures disagree between the trade files"
     dd = np.array([O.di(x) for x in D.date]); HO.refuse(dd, "sfx trades"); assert HO.keep(dd).all() and D.date.max() <= O.LASTDAY
-    cl = pd.read_csv(CLOSE); assert cl.date.is_unique and cl.date.max() <= O.LASTDAY; cl = dict(zip(cl.date, cl.close.astype(float)))
+    cl = pd.read_csv(CLOSE); assert cl.date.is_unique and cl.date.max() <= O.LASTDAY and cl.date.min() > "2022-01-07"; cl = dict(zip(cl.date, cl.close.astype(float)))
     miss = [x for x in D.date if x not in cl]; assert not miss, "no official close for %s" % miss[:5]
-    D["C"] = [cl[x] for x in D.date]
-    with Pool(4) as p: L = dict(p.map(lvl960, list(D.date), chunksize=8))
-    D["lvl960"] = [np.nan if L[x] is None else L[x] for x in D.date]; gap = (D.C - D.lvl960).abs()
+    D["C"] = [cl[x] for x in D.date]; assert D.C.notna().all() and (D.C > 0).all(), "empty official close"          # amendment 1 (review 1)
     for c in ("ATM_ask", "ITM_ask", "A_debit", "B_debit", "K", "K_in", "K_out"): assert D[c].notna().all() and (D[c] > 0).all(), c
     assert (D.K_in < D.K).all() and (D.K < D.K_out).all()
+    assert (abs((D.level - D.K_in) / D.level * 100 - D.itm_depth_pct) < 1e-9).all(), "in-the-money strike of sfs is not the strike behind ITM_ask of sfi"   # amendment 1 (review 4)
+    with Pool(4) as p: L = dict(p.map(lvl960, list(D.date), chunksize=8))
+    D["lvl960"] = [np.nan if L[x] is None else L[x] for x in D.date]; gap = (D.C - D.lvl960).abs()
+    if D.lvl960.isna().any() or gap.max() > 15 or int((gap > 3).sum()) > 10:                                # amendment 1 (review 2): stop before any figure
+        raise SystemExit("close check failed: no level on %d days, largest gap %.2f, gaps over 3: %d" % (int(D.lvl960.isna().sum()), float(gap.max()), int((gap > 3).sum())))
     pay = lambda lo, hi: np.minimum(np.maximum(D.C - lo, 0.0), hi - lo)          # noqa: E731
     val = dict(ATM=np.maximum(D.C - D.K, 0.0), ITM=np.maximum(D.C - D.K_in, 0.0), A=pay(D.K_in, D.K), B=pay(D.K_in, D.K_out))
     cost = dict(ATM=(D.ATM_ask, COMM), ITM=(D.ITM_ask, COMM), A=(D.A_debit, 2 * COMM), B=(D.B_debit, 2 * COMM))

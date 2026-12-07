@@ -49,7 +49,7 @@ if __name__ == "__main__":
     T["ds"] = T.d.astype(str).str[:4] + "-" + T.d.astype(str).str[4:6] + "-" + T.d.astype(str).str[6:8]
     HO.refuse(T.d.to_numpy(), "sfe trades"); assert HO.keep(T.d.to_numpy()).all() and (T.ds <= O.LASTDAY).all()
     J = T[T.ds.isin(O.FILES) & ~T.ds.isin(O.HALF)].reset_index(drop=True)
-    bars = S.G["load_bars"]("2022-01", "2025-11", 20220103, 20251119); px = bars.set_index(["di", "m"])["close"]
+    bars = S.G["load_bars"]("2022-01", "2025-11", 20220103, 20251119); px = bars.set_index(["di", "m"])["close"]; assert px.index.is_unique      # amendment 1 (review 2)
     vx = pd.read_csv(os.path.join(H, "mm", "oos", "VIX_yahoo_daily.csv")); vx["date"] = vx.date.astype(str).str[:10]; vx = vx[(vx.date >= "2022-01-01") & (vx.date <= O.LASTDAY)].dropna(subset=["close"]).sort_values("date")
     vd = vx.date.to_numpy(); vc = vx.close.to_numpy(float)
     FED = {e["date"] for e in json.load(open(os.path.join(H, "mm", "gex", "cal", "macro_2021_2026.json"))) if e["kind"] == "FOMC" and e["date"] <= O.LASTDAY}
@@ -64,18 +64,20 @@ if __name__ == "__main__":
         if hb is None: cnt("no_1555_row"); continue
         t0 = int(r_.t0); s = int(r_.s); k = int(np.searchsorted(vd, r_.ds))
         row = dict(date=r_.ds, yr=int(r_.ds[:4]), t0=t0, s=s, vix=float(vc[k - 1]) if k > 0 else np.nan, fed_day=bool(r_.ds in FED), HOLD=ret(hb))
-        e_px = float(px.get((r_.d, t0 + 1), np.nan))
+        e_px = float(px.get((r_.d, t0 + 1), np.nan)); assert np.isfinite(e_px), "SPY entry bar missing"     # amendment 1 (review 1)
         for n in (30, 60):                                                      # E: conditional on SPY; X: every trade (control)
             m = t0 + 1 + n; row[f"E{n}"] = row["HOLD"]; row[f"X{n}"] = row["HOLD"]; row[f"E{n}_sold"] = False
-            if m + 3 >= 955: continue                                           # too late in the day for this arm: HOLD
+            if m + 3 >= 955: cnt(f"E{n}_too_late_hold"); continue                                           # too late in the day for this arm: HOLD
             b = first_bid(q, m + 1, 2); p_n = float(px.get((r_.d, m), np.nan))
-            if b is None or not np.isfinite(p_n) or not np.isfinite(e_px): cnt(f"E{n}_fallback_hold"); continue
-            row[f"X{n}"] = ret(b)
+            if b is None: cnt(f"E{n}_no_quote_row_hold"); continue
+            row[f"X{n}"] = ret(b)                                               # amendment 1 (review 6): the clock control needs no SPY bar
+            if not np.isfinite(p_n): cnt(f"E{n}_no_spy_bar_hold"); continue
             if (p_n - e_px) * s <= 0: row[f"E{n}"] = ret(b); row[f"E{n}_sold"] = True
         row["STOP50"] = row["HOLD"]; row["STOP50_sold"] = False
         for q_, b in zip(q["qm"], q["bid"]):
             if q_ >= 952: break
             if b <= 0.5 * ask:
+                if b <= 0: cnt("STOP50_trigger_zero_bid")                   # amendment 1 (review 3)
                 b2 = first_bid(q, q_ + 1, 2)
                 if b2 is None: cnt("STOP50_fallback_hold")
                 else: row["STOP50"] = ret(b2); row["STOP50_sold"] = True

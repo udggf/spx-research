@@ -50,3 +50,17 @@ whether a CONDITION can tell the trade that is not working, early enough to sell
 - Calendar 2021 stays closed on the owner's word. Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfe_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found no look-ahead under either reading of the quote stamp, HOLD equivalent to the option-quote test, and the KEPT rule as written.
+Changes before any number:
+1. Guards: the SPY entry bar must exist and the bar index must be unique (otherwise every conditional arm would silently fall back to HOLD and read as
+   "no difference").
+2. Counters added: a trade too late in the day for an arm; a missing quote row and a missing SPY bar apart; a stop triggered by a missing (zero) bid.
+3. The clock control (X30 / X60) no longer depends on the SPY bar.
+Said here, not changed: the clock controls sell in the 3 stamps AFTER the mark, one stamp later than the 60-minute exit of the option-quote test, so X60
+here need not equal the +2.0% quoted above; E60 against this X60 is the like-for-like comparison. A missing bid counts as 0 for the stop trigger (the
+plan's words); the sale is at the next row's bid.
+Owner, 7 Dec 2026, after this plan was written: "We will have 2021 and this year to backtest. I don't really care about looking at those years." The
+2019-2020 option read named under "What follows" is therefore optional, not a required step; the judges are calendar 2021 and the reserved year, each on
+his word.

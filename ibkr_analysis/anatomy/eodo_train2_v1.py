@@ -82,7 +82,14 @@ if __name__ == "__main__":
     CE = np.r_[np.arange(34), np.arange(34)]; CI = np.r_[np.zeros(34, int), np.ones(34, int)]; NC = 68      # cell -> event, instrument (0 call, 1 put)
     F = EVI[:, CE]; KFC = KF[:, CE]; traded = mi >= WIN
     T_ex = pd.concat([R.run_daily(D, DIV, set(), 19930101, R.READ_HI)[0], R.run_daily(D, DIV, set(), X.LO, X.HI)[0]]); assert len(T_ex) == 415
-    exh = np.isin(days[I], T_ex.d.to_numpy(dtype=np.int64))
+    # amendment 1.1: every night the daily-form rule signals (run_daily's conditions without its one-trade-at-a-time skip), not only the 415 trade entries
+    Hh, L_, C_ = (D[k].to_numpy(dtype=float) for k in ("high", "low", "close")); segv = D.seg.to_numpy(); sma = pd.Series(C_).groupby(segv).transform(lambda s: s.rolling(200).mean()).to_numpy(); raw = np.zeros(n, bool)
+    for d in range(7, n - 1):
+        if not (np.isfinite(sma[d - 1]) and segv[d - 7] == segv[d] and segv[d + 1] == segv[d] and Hh[d] > L_[d]): continue
+        sa = C_[d] < L_[d - 1] and C_[d] / C_[d - 1] - 1 <= -0.0075; sb = C_[d] < C_[d - 6:d].min()
+        raw[d] = bool((C_[d] > sma[d - 1] or pv[d] > 28) and (C_[d] - L_[d]) / (Hh[d] - L_[d]) <= 0.15 and (sa or sb))
+    ent = np.isin(days, T_ex.d.to_numpy(dtype=np.int64)); assert raw[ent].all() and ent.sum() == 415, "the 415 trade entries must all be raw signal nights"
+    exh = raw[I]; exh_entries = ent[I]
     grp = yr * 10 + np.digitize(vix[I], [16, 22]) * 2 + B.tr.to_numpy()[I]
     msum = lambda A: np.vstack([np.zeros((1,) + A.shape[1:]), np.cumsum(np.array([A[mi == k].sum(0) for k in range(NM)]), axis=0)])   # noqa: E731
 
@@ -97,7 +104,7 @@ if __name__ == "__main__":
         Lm = np.zeros((NM, NC), bool); Lm[WIN:] = (TN >= MIN_N) & (t >= THR); LN = F & Lm[mi]
         cbar = CT[traded].mean(0); s = ((P - cbar[CI]) * LN).sum(1); c = LN.sum(1); lb_m, lb_t = ct(s, c)
         nc, npu = LN[:, :34].sum(1), LN[:, 34:].sum(1); dirn = np.sign(nc - npu)
-        kc = np.where(LN[:, :34], KFC[:, :34], 0).max(1); kp = np.where(LN[:, 34:], KFC[:, 34:], 0).max(1)
+        kc = np.where(LN[:, :34], KFC[:, :34], 0).max(1); kp = np.where(LN[:, 34:], KFC[:, 34:], 0).max(1); kc = kp = np.maximum(kc, kp)   # amendment 1.3: dearest k of every lead that fires, either side
         with np.errstate(divide="ignore", invalid="ignore"): pnl = np.where(dirn > 0, (zz[:, 0] / kc - 1) * 100, np.where(dirn < 0, (zz[:, 1] / kp - 1) * 100, np.nan))
         new = (dirn != 0) & ~exh; o = dict(lead_book_excess=lb_m, lead_book_t=lb_t, lead_rows=int(c.sum()), new_mean=float(np.nanmean(pnl[new])) if new.any() else float("nan"))
         if not full: return o
@@ -107,10 +114,13 @@ if __name__ == "__main__":
             x = pnl[mk]; e = dict(st(x), per_year=round(float(mk.sum() / yrs_traded), 1), call_share=round(float((dirn[mk] > 0).mean() * 100), 0) if mk.any() else None,
                                   calls=st(pnl[mk & (dirn > 0)]), puts=st(pnl[mk & (dirn < 0)]), mean_unrounded=float(np.mean(x)) if len(x) else float("nan"),
                                   t_unrounded=float(np.mean(x) / (np.std(x, ddof=1) / np.sqrt(len(x)))) if len(x) > 2 else float("nan"))
-            e["by_period"] = {f"{a}_{b}": st(pnl[mk & (yr >= a) & (yr <= b)]) for a, b in PERIODS}; return e
+            e["by_period"] = {f"{a}_{b}": st(pnl[mk & (yr >= a) & (yr <= b)]) for a, b in PERIODS}
+            e["per_year_unrounded"] = float(mk.sum() / yrs_traded); e["by_period_mean_unrounded"] = [float(np.mean(pnl[mk & (yr >= a) & (yr <= b)])) if (mk & (yr >= a) & (yr <= b)).any() else float("nan") for a, b in PERIODS]; return e
         o.update(control_every_traded_night=dict(call=st(CT[traded, 0]), put=st(CT[traded, 1]), nights=int(traded.sum())),
                  lead_cells_a_month=[int(v) for v in (Lm[WIN:].sum(1).min(), np.median(Lm[WIN:].sum(1)), Lm[WIN:].sum(1).max())],
                  put_share_of_lead_rows=round(float(LN[:, 34:].sum() / max(LN.sum(), 1) * 100), 1),
+                 lead_rows_from_events_leading_both_ways_pct=round(float((LN & np.tile(Lm[mi][:, :34] & Lm[mi][:, 34:], 2)).sum() / max(LN.sum(), 1) * 100), 1),
+                 tradeable_not_a_trade_entry_info=cellstats((dirn != 0) & ~exh_entries),
                  lead_book_by_period={f"{a}_{b}": [round(v, 2) for v in ct(s[(yr >= a) & (yr <= b)], c[(yr >= a) & (yr <= b)])] for a, b in PERIODS},
                  leads_by_cell={f"{NAMES[CE[j]]}:{'call' if CI[j] == 0 else 'put'}": [int(LN[:, j].sum()), round(float(P[LN[:, j], j].mean()), 1), round(float(P[LN[:, j], j].mean() - cbar[CI[j]]), 1)] for j in range(NC) if LN[:, j].sum() >= 20},
                  tradeable_all=cellstats(dirn != 0), tradeable_new_nights=cellstats(new), tradeable_exhaustion_nights=cellstats((dirn != 0) & exh),
@@ -131,9 +141,9 @@ if __name__ == "__main__":
         b = book(z); sh_t.append(b["lead_book_t"]); sh_m.append(b["lead_book_excess"]); sh_new.append(b["new_mean"])
     p95 = float(np.percentile(sh_t, 95)); tn = real["tradeable_new_nights"]
     persist = bool(real["lead_book_excess"] > 0 and real["lead_book_t"] >= 2.5 and real["lead_book_t"] > p95)
-    money = bool(tn["n"] >= 3 and tn["mean_unrounded"] >= 15 and tn["t_unrounded"] >= 2 and all(v.get("mean", -1) > 0 for v in tn["by_period"].values()) and tn["per_year"] >= 20)
+    money = bool(tn["n"] >= 3 and tn["mean_unrounded"] >= 15 and tn["t_unrounded"] >= 2 and all(v > 0 for v in tn["by_period_mean_unrounded"]) and tn["per_year_unrounded"] >= 20)   # amendment 1.2: unrounded (NaN > 0 is False)
     out = dict(sources=chk, setup=dict(window_months=WIN, lead_t=THR, min_nights=MIN_N, shuffles=NSH, eligible_nights=int(m_), first=int(days[I][0]), last=int(days[I][-1]), traded_nights=int(traded.sum()),
-                                       first_traded=int(days[I][traded][0]), exhaustion_nights_among_eligible=int(exh.sum()), events=NAMES),
+                                       first_traded=int(days[I][traded][0]), exhaustion_signal_nights_among_eligible=int(exh.sum()), exhaustion_trade_entries_among_eligible=int(exh_entries.sum()), events=NAMES),
                cost_model=dict(k_all_sessions=round(k_all, 3), k_after_vix_above_28=round(k_hi, 3), real_quote_sessions=int(len(Q)), events_with_own_scale=int(np.isfinite(k_ev).sum()), events_dearer_than_all=int((np.nan_to_num(k_ev, nan=0) > k_all).sum())),
                result=real, shuffles=dict(lead_book_t_p95=round(p95, 2), lead_book_t_max=round(float(np.max(sh_t)), 2), lead_book_excess_p95=round(float(np.percentile(sh_m, 95)), 2),
                                           real_t_rank_among_101=int(1 + sum(v >= real["lead_book_t"] for v in sh_t)), new_nights_mean_p95=round(float(np.nanpercentile(sh_new, 95)), 2), new_nights_mean_median=round(float(np.nanmedian(sh_new)), 2)),

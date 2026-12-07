@@ -57,3 +57,17 @@ Written and committed before any number. Free. Own files only; no finalised Mode
 - Model V1 does not change on this file. The next test is named in the result either way.
 
 Script: `eodo_train2_v1.py`, reviewed by an independent agent before the run. train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I eodo_train2_v1.py`.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer read the script without running it: no look-ahead, no reserved-day leak, the 34 events are exact copies, no blocker. Changes before any number:
+1. **"New nights" made stricter.** The verdict cell now leaves out every night the daily-form exhaustion rule signals, including the signals its
+   one-trade-at-a-time rule skips (part 3 buys a one-day call on every signal). The looser definition (the 415 trade entries only) is shown as information.
+2. The MONEY test uses unrounded values for nights a year and for each period's mean, as the plan says.
+3. The one-trade-a-night book is priced at the dearest cost scale of every lead that fires that night, either side (was: the chosen side only).
+4. Information added: the share of lead rows that come from events whose call AND put both lead in the same month.
+**How a pass must be read (the reviewer's point, accepted):** the pay-off is one-sided, so an event can beat the control simply because the day after it is
+larger relative to a 30-day VIX than a real one-day option would allow for; real one-day prices reprice more than VIX does, the event's own cost scale is one
+number from 2022-2025, and the shuffles do not remove this. An event leading on both the call and the put is the sign of it. MONEY is an absolute bar with
+no control of its own; the shuffles' 95th percentile for the new-nights mean is quoted beside it. A pass therefore only opens stage 2 (real quotes), nothing more.
+Nights a year are per 252 eligible traded nights (hidden stretch and warm-up are not counted as time). For months traded in 2022-2025 the 60 calendar months
+before hold about 38 months of data.

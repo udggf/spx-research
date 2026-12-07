@@ -3625,3 +3625,16 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   +75.2 (575; $50 fill +54.6). The trades M2 drops made +26.0 units; the trades only M2 takes +19.4. My swap rule judged profit per trade: withdrawn.
   Dry run v1.8 orders when either model clears (rule made after seeing the sample). Next: forward total-profit read of the three rules and the two
   "only" groups, 14 Dec interim, 21 Dec decision (`PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md`).
+- **Follow-through trade, 2024 losses against the hourly trend (owner, 7 Dec: "is it the cases where the hourly trend was already severely down and the
+  algorithm betted against that it will reverse but it didn't?")** (`sft_diag2_train2_v1.py`, `sft_diag2_result_v1.json`). DESCRIPTION ONLY, allowed years,
+  not reviewed, definitions written in the script before the run: hourly trend = SPY at the decision minute against the same minute 1 (and 2) sessions
+  earlier, in units of the day's expected move from the VIX; severe = 1 or more. SPY cents after 9.
+  2024: 53 winners +238 each (+12,611), 66 losers -294 each (-19,405); net -6,794. Bets against a SEVERE 1-day trend: 6 trades, -307 each, -1,844 in all
+  (about a quarter of the net loss); the same bets in the other years made +173 each (28 trades). Against a mild trend: 55 trades, -22. WITH the trend:
+  58 trades, -3,750 (over half the net loss). Two-day trend: against severe 10 trades -46; against mild 54 trades -85; with 55 trades -31.
+  Losses of 300 cents or more in 2024: 21 trades, -12,457. 2 against a severe trend, 8 against a mild one, 11 with the trend; 9 calls, 12 puts; 16 carried
+  the hourly-turn vote; only 5 were ever 100 cents up first (median best point +64): they went wrong almost at once. Two days are half the year's net
+  loss: 18 Dec 2024 (Fed decision day, call, -1,763) and 7 Aug 2024 (call, -1,604); both WITH the 1-day trend, not reversal bets.
+  Reading: the owner's case exists (for example 5 Aug 2024, a call into the fall, -598) but it is the smaller part. The larger part is a morning trade with
+  the trend that the afternoon reversed, and trades that never worked from the first minutes. Next on this problem (plan first, seen data): an early-out
+  for a trade that has not gone its way after a set time, and no hold through a scheduled Fed decision.

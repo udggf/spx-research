@@ -47,3 +47,15 @@ same-day quotes on file for those years outside the reserved period).
 - Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfy_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found nothing that changes a conclusion: only the 2022-01-10..2023-12-29 quote files can be opened (in the parent and in every worker;
+no 2019-2020 or 2021 file); the trade list is the reviewed SPX run's call with the same frozen rule; strikes, range guard, fills, labels and the
+KEEPS rule match the plan; no decision minute is late enough for the entry stamps to reach the exit stamps (the last is 15:40).
+Changes before any number:
+1. The result in SPY cents is after the 9-cent cost, as in the earlier runs (it was before cost), and is taken on the trades that have an ATM figure.
+2. The reviewed SPX run's reproduction check (frozen trade count and mean against the filed share result) is repeated here. Said here: the
+   self-check against the SPX run means that every 2022-2023 card-UP trade of that run is a frozen trade here with the same decision minute; such a
+   trade is priced only if its day also has an SPY same-day file (before mid-November 2022 SPY had no Tuesday or Thursday expiry).
+3. The gap to SPX is also computed on the figure that costs a missing exit at $0; KEEPS uses the lower of the two gaps. Both labels are stored.
+4. The depth of the SPX in-the-money call on the common trades is shown beside SPY's.

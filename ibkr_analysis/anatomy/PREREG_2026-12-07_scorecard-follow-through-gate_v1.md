@@ -39,3 +39,15 @@ back-and-forth days, +6 a trade overall. The problem to solve: **tell at the mom
 - The check on 2019-2020: +5 to +15 cents, t under 1.5. **HOLDS: about 1 chance in 4.**
 
 Script: `sft_train2_v1.py`, reviewed by an independent agent before the run. train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sft_train2_v1.py`.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer read the script without running it: no look-ahead in the gates or the entry, no reserved row can reach a statistic, the contraction-day code is
+an exact copy, no blocker. Changes before any number:
+1. **HOLDS now also needs at least 60 gated trades on 2019-2020** (a rare gate could otherwise pass on a handful). Harder, not easier.
+2. A day without its 09:31 bar is skipped and counted (gate A needs the real open); QQQ / IWM likewise.
+3. Minimum sizes used by the build rule, written down: Welch t needs 10 trades on each side; a year counts only with 5 trades on each side.
+4. Shown as information: calls and puts apart; on the check, the Welch t of gated against rejected trades.
+**How a HOLDS must be read (the reviewer's point, accepted):** t >= 1.5 is passed by chance about 1 time in 15; the votes were chosen in S2 on rows that
+include 2019-2020, so the ungated card may be positive there for in-sample reasons, and "better than ungated" alone proves little. The gated-against-
+rejected t and the 2019 / 2020 / call / put splits are to be quoted beside any HOLDS. The clean judge is calendar 2021 and new days, nothing here.
+Notes: the build effectively starts in Feb 2022 (the contraction history needs 24 sessions); half days are dropped (no 15:55 bar).

@@ -21,3 +21,11 @@ on file are the trades below the 200-day average WITH VIX over 28 (4 trades, +33
 
 ## Expected, written first
 - (a) 1 to 2 trades a year, mean between -20 and +20 bp. (b) about 1 a year, mean +20 to +50 bp but too few for t 2. PASS for either about one in five.
+
+## Amendment 1 (independent review of `ecrg_train2_v1.py`, before any number)
+- No blocking defect; the loop reproduces the frozen rule, the blocked nights are as planned and use nothing after the close of D.
+- Year bar, made exact: it is read on the years with 3 or more trades; if a cell has no such year, it becomes "mean positive in both 2016-20 and 2022-25".
+  The number of such years is printed.
+- Added: the kind of event for cell (b) (Fed / CPI / jobs); the trades that the "Model V1 day on D" block alone removes (it is fixed at 16:00, three minutes
+  after this entry), as information for both cells; three sanity checks (cell (b) nights are frozen-rule signals, cell (a) nights are not, neither is a
+  frozen-rule trade).

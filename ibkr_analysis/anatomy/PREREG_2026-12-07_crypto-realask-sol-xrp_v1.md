@@ -54,3 +54,14 @@ and a book (1,741 each). The rebuilt models give the walk-forward's own BTC / ET
   By coin: BTC +8.1% (162), ETH +21.0% (79), SOL +24.2% (126), XRP +6.4% (133). Margin 0.02: +8.7% (847, t 2.6); 0.05: +23.0% (145, t 2.8).
 - The rule is NOT changed after this: the order cap still takes off 1.75c + 3c, so it keeps a little more than 3c on BTC and about 4.5c on the others.
   The forward PASS bar stays on the assumed-fee return; the published-fee return is shown beside it.
+
+## Addition (7 Dec 2026, ~04:17 AEST): second independent review of the order path, and the exact order rule scored
+- Review of v1.5 (four coins): no path to a real order around the owner's switch, no wrong side / wrong token / stale-ask bug, no way to pay above the
+  cap (10.4 million price combinations tried). Fixed in v1.6: no order later than 2.5 s before the open; failed market lookups retried together;
+  the market's slug must be the one asked for; SOL / XRP no longer wait on ETH candles; order-task errors are logged; preflight needs money for four
+  orders; price ceiling 0.60 instead of 0.65 so the settings file's $3 stake buys the 5-share minimum (no tested trade had an ask above 0.60).
+  `go_live_newrule.sh` now shows stake and stops and asks the owner to type GO.
+- Not testable before real orders (watch on the first live day): four orders reaching the signer vault in the same second (3 s timeout; a late reply
+  is counted as money at risk until a person checks it), and whether the vault accepts the SOL / XRP labels (a refusal costs nothing: no order).
+- The order path's rule exactly (cap = p_side - 1.75c - 3c rounded down, ceiling 0.60) on the 18 days, four coins, actual settlements: 494 trades
+  (27 a day), 58.9% at ask 0.509, +11.9% a trade at the assumed fee (t 2.80).

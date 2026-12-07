@@ -21,7 +21,9 @@ import xgboost as xgb
 from newrule_feats import features, FEATS
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.5"   # v1.5 (7 Dec): SOL and XRP added (PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md, REPLICATES)
+VERSION = "newrule_paper_v1.6"   # v1.6 (7 Dec): review fixes - no order later than 2.5 s before the open, lookups retried together,
+# slug checked, ETH no longer needed for SOL / XRP, price ceiling 0.60 (a $3 stake buys the 5-share minimum), preflight covers four orders
+# was "newrule_paper_v1.5"   # v1.5 (7 Dec): SOL and XRP added (PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md, REPLICATES)
 # was "newrule_paper_v1.4"   # v1.4 (owner 7 Dec "do those now"): orders by the REAL-ASK rule (S1-base forward snapshot, 3c over ask + fee)
 # was "newrule_paper_v1.3"   # v1.2: order path (dry run by default; owner's switch for real); v1.3: review fixes (window guard, cap rounded down, outcome order check)
 # v1.1   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
@@ -34,7 +36,7 @@ LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for 
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
 LIVE_STRATEGY = "newrule"
-EDGE_KEEP, CAP_MAX = 0.03, 0.65        # pilot orders: limit = min(best ask + 1c, floor(S1-base p_side - largest fee 1.75c - 0.03), 0.65); no order if the best ask is above that
+EDGE_KEEP, CAP_MAX, LATEST = 0.03, 0.60, 2.5        # pilot orders: limit = min(best ask + 1c, floor(S1-base p_side - largest fee 1.75c - 0.03), 0.60); no order later than 2.5 s before the open; no order if the best ask is above that
 # (PREREG_2026-12-07_crypto-newrule-realask-rule_v1.md, addition of 7 Dec: the order rule is the real-ask rule, not the fitted-price rule)
 
 
@@ -82,7 +84,7 @@ async def find_market(c, coin, t0):
     try:
         ev = (await c.get(f"{GAMMA}/events", params={"slug": f"{coin.lower()}-updown-15m-{t0}"}, timeout=6.0)).json()
         m = ev[0]["markets"][0] if ev else None
-        if not m: return None
+        if not m or m.get("slug") != f"{coin.lower()}-updown-15m-{t0}": return None      # only the market that was asked for
         tok = json.loads(m["clobTokenIds"]); d = " ".join((m.get("description") or "").split())
         return dict(tok_up=tok[0], tok_dn=tok[1], new_wording=NEW_WORDING in d, outcomes=json.loads(m.get("outcomes") or "[]"), slug=m.get("slug"),
                     market_id=str(m.get("id") or ""))
@@ -154,7 +156,7 @@ def build_executor(out: Path, rb):
     if live_exec.PILOT_STAKE + 1e-9 < live_exec.MIN_SHARES * CAP_MAX: return dry, f"dry run (stake ${live_exec.PILOT_STAKE:.2f} below 5 shares at {CAP_MAX})"
     try:
         vc = live_exec.VaultClient(token=os.getenv("SAFE_PASSAGE_IPC_TOKEN", ""))
-        ok, detail = live_exec.check_live_preflight(vc, min_usdc=max(live_exec.PILOT_STAKE, live_exec.MIN_SHARES * CAP_MAX))
+        ok, detail = live_exec.check_live_preflight(vc, min_usdc=len(COINS) * max(live_exec.PILOT_STAKE, live_exec.MIN_SHARES * CAP_MAX))
         if not ok: return dry, f"dry run (preflight: {detail})"
         ex = live_exec.SignerExecutor(out.parent / "newrule_live", rb, client=vc, strategy=LIVE_STRATEGY)
         return ex, (f"LIVE: stake ${live_exec.PILOT_STAKE:.2f} (ceiling ${live_exec.PILOT_MAX_STAKE:.0f}), daily stop ${live_exec.DAILY_LOSS_STOP:.0f}, "
@@ -204,6 +206,9 @@ async def main():
             b = await read_book(c, tok, t0_); return {"asks": b["asks"], "bids": b["bids"]}, b.get("err", ""), b["at"]
         EX, how = await asyncio.to_thread(build_executor, out, rb); print(f"order path: {how}", flush=True)
         if isinstance(EX, live_exec.SignerExecutor): keep.add(asyncio.create_task(EX.recover_when_stale()))
+        def submit_done(task):                                                       # an order task that failed must show in the log
+            keep.discard(task)
+            if not task.cancelled() and task.exception() is not None: print(f"order task error: {task.exception()!r}", flush=True)
         while time.time() < until:
             try:
                 t0 = (int(time.time()) // 900 + 1) * 900
@@ -212,13 +217,13 @@ async def main():
                 await at(t0 - 55); m1 = dict(zip(COINS, await asyncio.gather(*(m1_candles(c, x, t0) for x in COINS))))
                 toks20 = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
                 await at(t0 - 20); books20 = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks20))
-                for x in COINS:
-                    if not mk[x]: mk[x] = await find_market(c, x, t0)
+                miss = [x for x in COINS if not mk[x]]                               # retried together: a slow lookup cannot push the decision late
+                for x, m_ in zip(miss, await asyncio.gather(*(find_market(c, x, t0) for x in miss))): mk[x] = m_
                 want = t0 - LAST_BAR
                 while any(want not in bars.b[x] for x in COINS) and time.time() < t0 - H_WAIT: await asyncio.sleep(0.02)
                 t_feat = round(time.time() - t0, 2); rows = {}
                 have = [x for x in COINS if m1[x] is not None]; rows = {x: dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, skip="1-minute candles missing") for x in COINS}
-                if "BTC" in have and "ETH" in have:                                  # BTC and ETH are needed (cross inputs); SOL / XRP are each optional
+                if "BTC" in have:                                                    # BTC is needed (other-coin inputs of ETH / SOL / XRP); the rest are each optional
                     sec = {x: {s: v for s, v in bars.b[x].items() if s <= want} for x in have}
                     F = features(sec, {x: m1[x] for x in have}, t0)
                     for x in have:
@@ -241,14 +246,16 @@ async def main():
                         asks = r["books"][r["side2"]]["asks"]; r["best_ask2"] = asks[0][0] if asks else None
                         cap = min(math.floor((r["p2_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 3c kept
                         tok_ok = mk[x].get("outcomes") == ["Up", "Down"] and bool(mk[x].get("market_id"))   # token order and a market to settle against
-                        it = None if not tok_ok else live_exec.make_intent(t0, x, r["side2"].upper(), mk[x]["tok_up" if r["side2"] == "Up" else "tok_dn"], asks,
+                        late = time.time() > t0 - LATEST                             # the tested rule decides about 5 s before the open; never send a late order
+                        it = None if (not tok_ok or late) else live_exec.make_intent(t0, x, r["side2"].upper(), mk[x]["tok_up" if r["side2"] == "Up" else "tok_dn"], asks,
                                                                            cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
-                        r["order"] = dict(rule="real-ask 3c, S1-base", side=r["side2"], cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"best ask above cap {cap}"))
+                        r["order"] = dict(rule="real-ask 3c, S1-base", side=r["side2"], cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else
+                                                                    f"too late ({time.time() - t0:+.1f} s)" if late else f"best ask above cap {cap}"))
                         if it is not None:
-                            task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(keep.discard)
+                            task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done)
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
                 msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
-                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} {'ORDER' if (r.get('order') or {}).get('sent') else 'pass'}"
+                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"
                                  f"{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
                 print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
                 await settle(c, out, done)

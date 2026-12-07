@@ -43,11 +43,12 @@ def one_coin(sec: dict, m1: pd.DataFrame, t0: int) -> dict:
 
 
 def features(sec: dict, m1: dict, t0: int) -> dict:
-    """{coin: feature dict} for every coin in sec (BTC and ETH required), with the cross inputs, hour, weekday and coin flag.
+    """{coin: feature dict} for every coin in sec (BTC required), with the cross inputs, hour, weekday and coin flag.
     Other coin: ETH for BTC, BTC for every other coin; coin flag 1 for every coin but BTC (SOL / XRP as
     PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md). BTC / ETH outputs are unchanged."""
     F = {c: one_coin(sec[c], m1[c], t0) for c in sec}
     dt = pd.Timestamp(t0, unit="s", tz="UTC")
-    x = {c: (F["ETH" if c == "BTC" else "BTC"]["H60"], F["ETH" if c == "BTC" else "BTC"]["r5m"]) for c in F}
+    o = lambda c: F.get("ETH" if c == "BTC" else "BTC", {})  # noqa: E731  the other coin; missing -> NaN cross inputs (as rows in the panel)
+    x = {c: (o(c).get("H60", np.nan), o(c).get("r5m", np.nan)) for c in F}
     for c in F: F[c].update(x_H60=x[c][0], x_r5m=x[c][1], hour=dt.hour, wday=dt.weekday(), is_eth=int(c != "BTC"))
     return F

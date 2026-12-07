@@ -74,3 +74,22 @@ is a lead toward the goal, not the goal.
 - Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfs_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found nothing that changes a conclusion: every strike is chosen at stamp t0; the fills, signs and commissions ($5.20 / $2.60 a spread) are
+as written; the bought leg is always the in-the-money one for calls, puts and the mirror; the labels implement the reading, on the main figure and on
+the missing-exit-as-total-loss figure, and the harsher is the verdict; the reserved-data guard runs before any quote file is read.
+Changes before any number:
+1. **SPY range guard made explicit.** K - 2 and K + 2 are inside the range-limited 2019-20 files only when the ATM strike is one of the two $1 strikes
+   either side of the level. A trade whose ATM strike is $1 or more from the level is now counted and left out (it could otherwise get a spread only
+   on days that later moved the right way). The earlier run reported a largest gap of $0.50, so none is expected.
+2. **A thin debit can make one trade enormous in % terms** (a stale bid on the sold leg). No filter is added (the plan had none). Shown beside the mean
+   of %: the money figure (total profit / total debit paid), the smallest and largest single result, and the spread of debit / width (smallest, 5th,
+   95th percentile, largest). If the mean of % and the money figure disagree in sign, the result says so and the money figure is the one I believe.
+3. The single in-the-money and ATM calls are summarised on the trades where arm A has a result. Arm A and the mirror are also shown on the trades where
+   both exist, so their difference can be read on the same trades.
+4. Said here: a calendar year with fewer than 5 results counts as not positive in the "4 of 6 years" rule (the harsh direction). The "where the day
+   closed" split uses the first stamp of 955..958 that has a put-call parity level. The depth of the bought strike (median, smallest, largest) is shown,
+   because on SPX a shallower strike is taken when the 0.65% one has no valid quote at t0. On the down side only the level is checked against the
+   earlier run (the SPX file of that run holds no strike column).
+5. The trade file is written before the result file is locked.

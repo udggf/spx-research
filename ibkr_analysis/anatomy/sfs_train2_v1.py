@@ -48,6 +48,7 @@ def one(job):
         ks = np.array(sorted(g.K.unique())); return float(ks[int(np.argmin(np.abs(ks - x)))])
     K = near(cp, lv)
     if K is None: out["why"] = "no_atm"; return out
+    if period == "SPY" and abs(K - lv) >= 1.0: out["why"] = "atm_strike_not_next_to_level"; return out   # amendment 1 (review 1): K +- 2 is inside the range-limited file only then
     if period == "SPY": Kin, Kout, Kmin = K - 2.0 * u, K + 2.0 * u, K + 2.0 * u                       # mirror: the opposite type, 2 inside K on ITS in-the-money side
     else: Kin, Kout, Kmin = near(cp, lv * (1 - DEPTH * u)), near(cp, lv * (1 + DEPTH * u)), near(mp, lv * (1 + DEPTH * u))
     out.update(level=lv, K=K, K_in=Kin, K_out=Kout, K_min=Kmin); cm = COMM[period]
@@ -86,6 +87,7 @@ if __name__ == "__main__":
     nn = lambda v: np.nan if v is None else v                                   # noqa: E731
     for r in R:
         per, side = r["period"], ("UP" if r["sgn"] > 0 else "DOWN"); tag = side + "_" + per
+        if r["why"] == "atm_strike_not_next_to_level": cnt(tag + "_atm_strike_not_next_to_level"); continue      # amendment 1 (review 1): counted, no trade
         if r["why"]: raise SystemExit("a trade of the reviewed runs could not be rebuilt: %s %s %s" % (tag, r["date"], r["why"]))
         if side == "UP":
             rf = ref[(per, r["date"])]; assert abs(r["level"] - rf[0]) < 1e-6 and abs(r["K"] - rf[1]) < 1e-9, "level / ATM strike of %s %s not reproduced" % (per, r["date"])
@@ -98,12 +100,18 @@ if __name__ == "__main__":
             if x["miss"]: cnt("%s_%s_no_%s" % (tag, a, x["miss"]))
             row.update({a: nn(x.get("ret")), a + "_at0": nn(x.get("at0")), a + "_mid": nn(x.get("mid")), a + "_usd": nn(x.get("usd")), a + "_debit": nn(x.get("debit")), a + "_width": nn(x.get("width"))})
         rows.append(row)
-    D = pd.DataFrame(rows); D["DIR"] = D.A - D.M; D["PREM"] = (D.A + D.M) / 2
+    D = pd.DataFrame(rows); D["DIR"] = D.A - D.M; D["PREM"] = (D.A + D.M) / 2; D["in_depth_pct"] = (D.K_in - D.level).abs() / D.level * 100
+    D["A_dw"] = D.A_debit / D.A_width
 
     def cell(X):
         med = lambda s: float(s.median()) if s.notna().any() else None           # noqa: E731
+        ha = X[X.A.notna()]; hm = X[X.A.notna() & X.M.notna()]; money = lambda u_, d_: float(u_.sum() / (d_[u_.notna()].sum() * 100) * 100) if u_.notna().any() else None   # noqa: E731
+        q = lambda s, p: float(s.quantile(p)) if s.notna().any() else None   # noqa: E731
         return dict(A=O.st(X.A), A_at0=O.st(X.A_at0), A_mid=O.st(X.A_mid), A_usd=O.st(X.A_usd), B=O.st(X.B), B_at0=O.st(X.B_at0), B_mid=O.st(X.B_mid), B_usd=O.st(X.B_usd), MIRROR=O.st(X.M), MIRROR_at0=O.st(X.M_at0),
-                    DIR=O.st(X.DIR), PREM=O.st(X.PREM), ATM1=O.st(X.ATM1), ITM1=O.st(X.ITM1), ITM1_usd=O.st(X.ITM1_usd), A_debit_usd=None if med(X.A_debit) is None else med(X.A_debit) * 100,
+                    DIR=O.st(X.DIR), PREM=O.st(X.PREM), ATM1=O.st(ha.ATM1), ITM1=O.st(ha.ITM1), ITM1_usd=O.st(ha.ITM1_usd), A_where_mirror=O.st(hm.A), MIRROR_where_A=O.st(hm.M),
+                    A_money_pct=money(X.A_usd, X.A_debit), B_money_pct=money(X.B_usd, X.B_debit), MIRROR_money_pct=money(X.M_usd, X.M_debit), A_min=q(X.A, 0.0), A_max=q(X.A, 1.0),
+                    A_dw_min=q(X.A_dw, 0.0), A_dw_p05=q(X.A_dw, 0.05), A_dw_p95=q(X.A_dw, 0.95), A_dw_max=q(X.A_dw, 1.0), in_depth_med=q(X.in_depth_pct, 0.5), in_depth_min=q(X.in_depth_pct, 0.0), in_depth_max=q(X.in_depth_pct, 1.0),
+                    A_debit_usd=None if med(X.A_debit) is None else med(X.A_debit) * 100,
                     A_width=med(X.A_width), A_debit_over_width=med(X.A_debit / X.A_width), B_debit_usd=None if med(X.B_debit) is None else med(X.B_debit) * 100, B_debit_over_width=med(X.B_debit / X.B_width))
     res = dict(drops=drops, sides={})
     for side in ("UP", "DOWN"):
@@ -114,4 +122,4 @@ if __name__ == "__main__":
                                            by_zone={k: cell(g) | {"share_pct": float(len(g) / len(X) * 100)} for k, g in X.groupby("zone")}, no_zone=int(X.zone.isna().sum()))
     UP = D[D.side == "UP"]; la, lb = label(UP, "A"), label(UP, "A_at0"); order = ["PAYS", "SAME SIGN", "DOES NOT PAY"]
     res["reading"] = dict(main=la, missing_exit_as_total_loss=lb, VERDICT=max(la["label"], lb["label"], key=order.index))
-    json.dump(res, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); D.to_csv(os.path.join(HERE, "sfs_trades_v1.csv"), index=False); print(json.dumps(res, default=float))
+    D.to_csv(os.path.join(HERE, "sfs_trades_v1.csv"), index=False); json.dump(res, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); print(json.dumps(res, default=float))

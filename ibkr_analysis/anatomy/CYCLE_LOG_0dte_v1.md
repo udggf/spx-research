@@ -3743,3 +3743,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   average day: 1 point +34c (score 1.1), 2 points +134 / +112 / +90c (38 / 38 / 19 trades, score 3.5), 3 points +76c (2.7), 4 points +15c. Call at 2
   points +26.6% / +11.9% / +2.0% (20 / 23 / 9 trades): first form above zero in all three periods, and the most fitted figure of the day (weights and
   rung chosen on the same days). Higher points = later, more stretched entry.
+- **2.5-point rung, 8 Dec ~01:25 AEST: about the same as 2 points** (owner: "2.5?"; addition 6, `svs7_train2_v1.py`, not reviewed). Gated up trades
+  over the average day +105 / +112 / +92c (40 / 38 / 18 trades); call +19.5% / +12.5% / +8.2% (21 / 24 / 7). Owner took 2.5 as the working bar.
+- **The card traded EVERY HOUR, 8 Dec ~01:45 AEST: HOLD-TO-CLOSE STAYS** (owner: "so why not do hourly"; addition 7, `svs8_train2_v1.py`, not
+  reviewed). Five decisions a day (10:35..14:35), 60-minute hold, votes re-scored hourly: NEW0 1h turns high +3.30, RSI 1h turns low (down) +3.27,
+  push +2.98 (65 trades), quiet-day breakout +2.57. Hourly screen of the 58 measures: 197 tried, 0 PASS, 0 LEAN. Hourly card at 2.5 points with the
+  day filter, after the 9c cost: +7.1 / +3.1 / +3.2c a trade, 881 / 464 / 326 cents a share a year against the hold-to-close card's 1,097 / 2,286 /
+  646. Mechanism: direction is right 60-70% of hours, but an hour moves 57-95c so the edge is 3-25c against a 9c cost; to the close the signal
+  collects 300+ minutes and pays once. As an option the spread would be paid up to five times a day. Next: paper recorder of the hold-to-close
+  card (v1, v2, weighted 2.5) on new days when the owner says; votes from outside SPY's chart.

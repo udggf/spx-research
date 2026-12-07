@@ -222,3 +222,35 @@ card's (2.5 points, gates: 1,097 / 2,286 / 646 in 2022-25 / 2019-20 / 2017-18) i
 shown either way. **Caution:** weights and bars again come from the same days. **Expected:** HOLD-TO-CLOSE STAYS 70% (the filed one-hour hold of
 the old card made +16 / +43 cents against +46 / +63 to the close; an hour's typical move is small against a 9-cent cost). As an option the hourly
 trade also pays the spread up to five times a day; not costed here. Script `svs8_train2_v1.py` (not reviewed), result `svs8_result_v1.json`.
+
+### RESULT of addition 7 (8 Dec ~01:45 AEST; one run, `svs8_result_v1.json`, script not reviewed): HOLD-TO-CLOSE STAYS
+
+Hourly rows 4,850 / 2,495 / 2,506 (2022-25 / 2019-20 / 2017-18). Typical one-hour move 95 / 85 / 57 cents per $680.
+
+**Step 1, the nine votes on a one-hour hold (score, day as the unit; mean over the slot's average, cents; trades).**
+- NEW0 1-hour turns high (up): **+3.30**; +22 / +20 / +9; 248 / 173 / 149.
+- RSI 1-hour turns low (down): **+3.27**; +22 / +56 / -4; 630 / 290 / 329 (wrong sign in 2017-18).
+- Short stretch, daily far side (up): +2.98; +84 / +130 / +68; only 40 / 13 / 12 trades.
+- Contraction-day breakout: up +2.57 (+9 / +18 / +15; 501 / 280 / 192); down +1.81.
+- Daily Bollinger turns low (down): +1.95; +28 / +43 / +12. Bigger chart turns stretched low (down): +1.47.
+- Solid candle through mid: up +1.37, down -0.22. Hourly candle turn: up +1.15, down +0.71. Heavy-volume candle: up +0.46, down -0.81.
+- Hourly weights = these scores (negative = 0).
+
+**Step 2, the 58 measures as hourly states and hourly turns:** 197 tried, 0 PASS, 0 LEAN. Closest: 30-minute slope turns HIGH +2.08
+(+19 / +13 / +11 cents). Nothing new clears the bar at the hourly hold either.
+
+**Step 3, the hourly card, up trades, after the 9-cent cost (per trade; trades a year; money a year in cents a share).**
+- Bar 2.5 with the day filter (the judged rung): 2022-25 +7.1c, 125 a year, right 62%, **881** a year; 2019-20 +3.1c, 152 a year, right 50%,
+  **464**; 2017-18 +3.2c, 103 a year, right 60%, **326**. Hold-to-close card: **1,097 / 2,286 / 646**. Below it in all three periods.
+- Bar 2.5 without the filter: 882 / 2,110 / 757 (still below in two of three).
+- Bar 3, no filter: +14.1c (78 a year, right 67%, 1,096) / +9.6c (903) / +9.1c (785).
+- Bar 4, no filter: +24.1c (22 a year, right 71%, 536) / +43.2c (1,514) / +16.7c (520).
+- Bar 1, no filter: 1,321 / 4,722 / **-1,501** (2017-18 loses: the cost eats a 5-cent edge on 297 trades a year).
+- The day filter (above the open and above VWAP) helps in 2022-25 only; it cuts 2019-20 from 2,110 to 464.
+
+**Why (mechanism).** The direction shows on the hour as well: the card is right 60-70% of hours in 2022-25 and 2017-18. But an hour's typical move
+is 57-95 cents, so the edge per trade is 3-25 cents before it meets a 9-cent cost; to the close the same signal has 300+ minutes of drift to
+collect and pays the cost once. More trades do not make it up: money a year is below the hold-to-close card at the judged rung in every period.
+As a bought option the hourly form is worse again: the spread is paid up to five times a day and an hour of a same-day option's time value is
+spent each time (not costed here). Where hourly did best: the high bars (3-4 points), few trades, mostly the push vote and the NEW0 turn together.
+**Caution:** the hourly weights and bars are again chosen on the same days. **Prediction (HOLD-TO-CLOSE STAYS 70%): held.**

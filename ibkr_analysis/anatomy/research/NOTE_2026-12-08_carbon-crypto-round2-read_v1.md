@@ -24,3 +24,16 @@ detail and Polymarket maker-fee details are stated as fact but not checked - tre
   with the never-ahead result.
 - Q3: maker orders before the open - no published fill rates; only a live trial can tell (owner's call, live order path).
 - Q5: Chainlink does not publish venue weights; our Binance proxy agreeing 933 / 936 is the practical answer.
+
+## Fact-check of Carbon's unchecked claims (8 Dec, ~10:20 AEST; official pages read by a sub-agent, URLs in this session's record)
+- Polymarket fee: formula right, rate wrong. docs.polymarket.com/trading/fees: 0.05 for BTC 5- and 15-minute up/down, 0.01 for other crypto markets;
+  makers are never charged. Maker rebates (docs.polymarket.com/programs/maker-rebates) start only above $200k of 30-day maker volume. The liquidity
+  rewards allocation that covered the TWAP-settled 15-minute crypto markets has ended.
+- **Checked against our own wallet:** replaying every live fill from the first live balance ($65.70) to the 08:32 restart balance gives $68.86 to
+  the cent with the published fee (0.05 BTC, 0.01 ETH / SOL / XRP), and $68.02 with the ledger's assumed 0.07 on all coins. The exchange charges
+  the published fee. The ledger and Discord overstate fees by about 7c a trade; the pilot's true net is about $0.84 better than the ledger
+  through 08:32. Every backtest here assumed 0.07 (re-costed at the published fee on 7 Dec: +11.2% -> +13.7% a trade).
+- Chainlink Data Streams: several data providers, DON median price (docs.chain.link/data-streams); TWAP streams are a rolling window on ~1 s
+  reports; venue weights not published. Binance funding 00 / 08 / 16 UTC: true. Hyperliquid hourly: true. Coinbase International: its API perps
+  ended 1 Oct 2026, schedule not confirmed. Deribit 08:00 UTC expiry on a 07:30 - 08:00 TWAP: true. BRR / BRRNY 15:00 - 16:00 London / New York,
+  12 five-minute partitions: true.

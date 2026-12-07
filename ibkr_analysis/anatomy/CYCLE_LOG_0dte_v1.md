@@ -3445,3 +3445,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (bar 2) and +10.3 bp since late 2022 (an ordinary hold). QQQ's own rule holds (64 trades, +74.7 bp, t 3.38) but its edge is on SPY's nights (+95 bp on 42) not its
   own (+35.5 on 22). SPY shares on the new nights +15 bp, 54%. Closed for the three funds; no option stage; Model V1 unchanged.
   Next: SPY's own near-miss nights, one cell fixed before the run (close in the lowest 15-30% of the day's range, the rest of the rule unchanged), shares, free.
+- **SPY near-miss exhaustion closes (close position 0.15-0.30, rest of the rule unchanged, non-Model-V1 nights) RESULT: FAIL**
+  (`PREREG_2026-12-07_exhaustion-close-near-miss-spy_v1.md`, `ecrn_train2_v1.py`): 33 trades in 7.2 years, -5.8 bp (t -0.29), 70% winners; the next ring (0.30-0.50)
+  -42 bp on 26; the frozen rule +52.8 on 79. The edge stops at the 0.15 limit. With the fund test above, both ways to get more exhaustion nights are closed:
+  other funds add nights without edge, a looser close has no edge.
+  Next: depth inside the frozen rule as a SIZE rule, one split fixed before the run (close position at or under 0.075 against 0.075-0.15) on SPY's 79 trades,
+  QQQ's 64 and the 37 priced SPX next-day calls; a pass is a lead for the forward record, not a change to part 3. And Carbon round 2 when the owner pastes it.

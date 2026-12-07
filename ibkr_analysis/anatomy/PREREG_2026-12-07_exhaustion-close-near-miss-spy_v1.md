@@ -28,3 +28,15 @@ and never varied).
 - Added before the run: the copied loop must reproduce the frozen rule's 79 trades (second self-check); an import-path fix; information on trades whose hold runs
   into a later frozen-rule entry or Model V1 day (the block applies on the entry night only, so "a night Model V1 does not trade" is true of the entry night).
 - The 4-a-year bar is the average over the window, as in today's fund test.
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `ecrn_result_v1.json`): FAIL
+- Both self-checks passed (the frozen rule and the copied loop each reproduce the 79 trades). Window 18 Oct 2016 - 11 Nov 2025 less the reserved gap, 7.21 years.
+- **Near ring (close position 0.15 to 0.30): 33 trades, 4.6 a year (bar 4: met), mean -5.8 bp (bar +20: FAILS), t -0.29, winners 70% (bar 65%: met), median +16.**
+  Years with 3 or more: 2018 -86 (4), 2020 +7 (10), 2023 -9 (7), 2024 +54 (3), 2025 +49 (5): 3 of 5 positive. Ordinary hold of that length: +12.5 bp.
+  By exit: next-morning gap up 8 (+76), strong close on day 1 or 2: 16 (+4), day 3 or 4: 9 (-96). 22 near-ring nights were blocked as Model V1 nights.
+- Far ring (0.30 to 0.50, information): 26 trades, -42 bp, 62% winners (one trade -1,224 bp).
+- The frozen rule in the same code: 79 trades, +52.8 bp, 77% winners.
+- Information: the 5 extra trades if a Model V1 day on D did not block: +38 bp; holds that run into a later Model V1 entry 14 at -46 bp, holds clear of it 19 at +24 bp (t 1.3).
+- Against the expectation written first (6 to 10 a year, +10 to +25 bp, 60-65% winners): fewer trades and a lower mean than expected.
+- Reading: the edge stops at the playbook's limit. A close in the lowest 15% of the range bounces (+53 bp); the next step up does not (-6), and further up is
+  worse (-42). The 0.15 limit carries signal and stays. Closed: the rule cannot be loosened for more nights.

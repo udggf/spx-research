@@ -33,3 +33,15 @@ forecast (as an option-choice tool). 4, 6, 7, 8 after those. Screening years as 
   as filled only when a later bar trades BELOW the bid price (not at it), skipped trades stay in the money-a-year figure as zero, and the winners
   missed are reported beside the losers kept.
 - Not for us now: sizing rules for $1M+ and futures against SPY (we buy single options on a small account).
+
+## Third reply (owner pasted 8 Dec 2026 ~00:03 AEST): five predictors that need no option data - claims and our status
+Claim of the reply: dealer gamma leaves its footprint in 1-minute bars and the free VIX indices, so option chains are not needed. NOT verified.
+| # | Claim | Our status | Data on train2 |
+|---|---|---|---|
+| A | Price outside its usual time-of-day range from the open (14-day average |move|, gap-adjusted) AND beyond session VWAP -> the move continues (Zarattini, Aziz, Barbon 2024) | Related, not the same: the card's day filter (push from the open, price against VWAP) and playbook H intraday momentum (24 Nov; read its result before testing). This exact form at the hourly slots NOT tested | SPY 1m: yes |
+| B | VIX / VIX3M slope + implied minus realised vol as a switch: high = last hour continues and moves are bigger; low = last hour reverses | NOT tested as a switch. Intraday VIX3M not on file: prior-day closes only (no look-ahead) | VIX, VIX3M, VIX9D daily: yes |
+| C | Signed jump measure over the last 120 min (up-move variance minus down-move variance, with the plain return taken out): positive = next hour up | NOT tested | SPY 1m: yes |
+| D | Overnight gap that the first 15-30 min rejects -> gap fades over the next hour (09:45 / 10:00 slot) | NOT tested; our first slot is 10:35, so this is a new slot | SPY 1m: yes |
+| E | Last 3 days of the month, afternoon: stocks far ahead of bonds month-to-date -> stocks sold into the close (and the reverse) | NOT tested; about 36 days a year, fewer with a big gap; TLT stands in for AGG | SPY, TLT 1m: yes |
+Test order: A, C, B (as a switch on the last hour's move) in one prereg; D and E separately (different slots, few cases). Same screening years as the
+wide screen (2019-20, 2022-23), same held-out years.

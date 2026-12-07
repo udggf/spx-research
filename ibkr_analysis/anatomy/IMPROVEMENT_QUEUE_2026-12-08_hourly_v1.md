@@ -25,3 +25,8 @@ Run only after the first pass through the night's queue; each is a NEW pre-writt
   on about 535 rows, a score near 2); the only honest test is the held-out years, which need the owner's word.
 - Item 3a (size against option price): RUN, OPTIONS PRICE IT (pair loses in every bucket; busy least bad). Follow-up: the frozen card's own
   trades by quiet / mid / busy hour (description).
+
+## 4. LEAD (8 Dec ~01:17 AEST): the card's trades by hour type
+Busy hours (top third of last-hour movement): +108c (25 trades, 2019-20) and +45c (46 trades, 2022-23); mid about zero in both; quiet -7.5c /
++24c. Second look "busy hours only" on 2017-18 and 2024 - 19 Nov 2025: NEEDS THE OWNER'S WORD (held-out years). Not run.
+- Still queued, not run: 2a rare events pooled by family; 2b card trades after a 15-minute doji.

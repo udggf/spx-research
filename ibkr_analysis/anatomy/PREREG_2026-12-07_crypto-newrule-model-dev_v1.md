@@ -37,3 +37,21 @@ Written and committed before any model is trained. Research only: Binance public
 
 ## Development log
 (each walk-forward run: date, variant, margin, trades a day, win rate, mean per $1; filled in as it runs)
+- 7 Dec, data: Binance 1 s (bulk daily files + the VPS copy + API for 6 Dec), 1 min candles to 6 Dec 23:59 UTC (cut there: 7 Dec on is forward-reserved).
+  Panel `crypto_newrule_panel_v1.py dev`: 135,360 BTC + ETH windows, none dropped; outcome and H60 equal the earlier rebuild on all 50,874 shared windows.
+  Price table `price_table_newrule_v1.json` (real prints 4 Dec 16:45 - 6 Dec): against-H side 0.47 - 0.49, flat (-3..3) 0.519, with-H 0.546 - 0.627; every bin >= 20.
+- 7 Dec, run v1 (`crypto_newrule_wf_v1.py v1`, all inputs v1, house settings), Apr 2025 - 6 Dec 2026, 118,080 windows, 615 days, logloss 0.6888 (flip 0.6931).
+  At TABLE prices: margin 0: 91 a day, 55.6%, +2.9% a trade; 0.01: 70, +4.1%; 0.02: 51, +5.0%; 0.03: 36, 57.6%, +6.6%; 0.05: 16.5, 58.5%, +8.4% (t 9.3,
+  20/21 months, BTC +8.5%, ETH +8.4%). H60 >= 3 alone: 56.1%, -1.6%. Most picks are flat windows (|H60| < 3) at 0.519.
+- 7 Dec, price check (`crypto_newrule_pricecheck_v1.py`, real 4 - 6 Dec windows, development): the real open price of the model's pick is 3 - 4 cents
+  ABOVE the table (margin 0.05: table 0.531, real 0.573, n 44). The table, binned by H60 only, misses what the market sees beside H60.
+
+## Amendment 1 (7 Dec 2026, before any 2024 read): price = fitted real price, not the H60 table
+- Fitted on the 792 real side-prices of 4 - 6 Dec (`crypto_newrule_pricefit_v1.py`): real = 0.271 + 0.479 x table + 0.414 x (p_side - 0.5)
+  (se 0.03 / 0.06 / 0.03; residual sd 0.042). The market already prices about 41% of the model's lean.
+- From now on every development score and the 2024 read use the fitted price for the candidate's own p (refit on the same 4 - 6 Dec windows for each
+  variant), buy only if p_side >= fitted price + fee + margin. The bar is unchanged (+8% a trade at that price, >= 3 a day, t >= 2, BTC, ETH, both halves).
+- v1 at the fitted price: margin 0: 41 a day, -0.3%; 0.01: 22, +0.4%; 0.02: 10, +0.6%; 0.03: 4.3 a day, 61.7%, +4.0% (t 2.5, 17/21 months, BTC +5.9%,
+  ETH +2.2%, 2025 +1.5%, 2026 +5.3%); 0.05: 0.4 a day. Below the bar.
+- Next on development: variant v2 (more 1 s inputs the market may not watch: H300, H900, 60 s 1 s-return vol, position in the last 15 min range; larger model:
+  depth 6, min_child_weight 200, eta 0.03, 600 rounds).

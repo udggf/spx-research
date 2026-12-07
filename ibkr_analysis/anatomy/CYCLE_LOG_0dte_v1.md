@@ -3424,3 +3424,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   (half to all of the head start in the last 10 s): e.g. size 5-8 & late 0.5-1 won 61.0% / 62.3% vs 57.3% break-even. Next: a forward paper watcher with the real ask.
 - **Crypto late-move + early-model agreement RESULT: FAIL** (`PREREG_2026-12-07_crypto-late-plus-model_v1.md`, 16 Nov - 7 Dec, new rule rebuilt): 58.2% of 189 vs
   58.3% break-even. The late-move filter gave nothing on these fresh weeks (57.0% of 395 vs 56.9% unfiltered); model agreement alone 60.5% of 598 (p 0.14). Next: score that line on windows from 7 Dec from existing logs.
+- **Carbon's seven second-edge ideas (owner pasted, 7 Dec; `research/CARBON_2026-12-07_second-edge-ideas.md`):** record check: idea 6 (FOMC presser fade) already
+  FAILED 6 Dec; idea 4 (turn of month) and idea 2 (short-gamma afternoon run) are close variants of closed tests; idea 7 needs intraday VIX (not held).
+  **Ideas 1 and 3, share stage, RESULT: both FAIL** (`PREREG_2026-12-07_carbon-ideas-1-and-3-share-stage_v1.md`, `cid_train2_v1.py`):
+  idea 3 (13:00 Treasury auction shock): 47 signals in 5.6 years, +5.0 bp (t 0.62), no different from non-auction days (+2.2). Closed.
+  idea 1 (2% day leaving the 10 / 20-day vol window on a calm day): 154 signals in 30.6 years (5 a year, bar 18), +29.45 bp (t 3.15; bar 30), but the lag
+  profile shows lag 10 is one high lag among several (+31 at 10, +26 at 14 and 30, -19 at 9 and 16; lag 20 no better than its neighbours): not window-tied. Closed.
+  Next: Carbon's idea 5 (10:00 releases), share stage; tonight the booked exhaustion close on QQQ / DIA / IWM.

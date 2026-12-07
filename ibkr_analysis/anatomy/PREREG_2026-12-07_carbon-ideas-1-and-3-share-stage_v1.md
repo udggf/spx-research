@@ -80,3 +80,15 @@ No look-ahead, no reserved-gap bridge and no off-by-one was found by the reviewe
 - Reading: "window-tied" if lag 10 beats the mean of lags 8, 9, 11, 12 by at least 15 bp AND lag 20 beats the mean of lags 18, 19, 21, 22 by at least 15 bp.
   Otherwise "generic": a calm day after turmoil, and the mechanism claim is dropped. The diagnostic script reuses the reviewed loader; it is itself not
   separately reviewed (information only).
+
+## RESULT of the lag profile (7 Dec 2026; train2 `cid/cid_lagprofile_v1.json`): NOT window-tied. Part A is closed
+- Calm days by the lag of a 2% day, next-day mean in bp (count about 165-245 a lag): lag 8 +23.3, lag 9 -18.9, **lag 10 +30.7**, lag 11 +19.9, lag 12 +11.9,
+  lag 14 +26.3, lag 16 -18.7, lag 18 +14.8, lag 19 +14.8, **lag 20 +17.9**, lag 21 +12.7, lag 22 +14.4, lag 23 +17.4, lag 30 +26.0, lag 6 -22.2.
+- Lag 10 minus its neighbours +21.6 (bar 15: met); lag 20 minus its neighbours +3.7 (bar 15: missed). By the written reading: not window-tied.
+- The scatter from one lag to the next is about as large as the effect (+31 at lag 10, +26 at lags 14 and 30, -19 at lags 9 and 16), and with previous VIX at
+  28 or under lag 10 is +12.6 and lag 20 +8.7. Calm days with any 2% day in the last 30 sessions: +2.3 bp (2,061); with none: +3.0 (2,184): no general drift.
+- Carbon's placebo lags were 16 and 23; lag 16 happens to be the second-worst lag of the thirty (-18.7), which is what made "signal minus placebo" look like
+  p 0.001. Against the whole lag profile the signal is one high lag among several.
+- Verdict: the vol-window mechanism is not supported; part A stays FAIL and is closed. No option stage, no forward record.
+- Next, as written in the Reading section: Carbon's idea 5 (10:00 releases; JOLTS dates held, ISM dates by rule), share stage. Tonight: the booked
+  exhaustion-close test on QQQ / DIA / IWM.

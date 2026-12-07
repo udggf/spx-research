@@ -3638,3 +3638,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Reading: the owner's case exists (for example 5 Aug 2024, a call into the fall, -598) but it is the smaller part. The larger part is a morning trade with
   the trend that the afternoon reversed, and trades that never worked from the first minutes. Next on this problem (plan first, seen data): an early-out
   for a trade that has not gone its way after a set time, and no hold through a scheduled Fed decision.
+- **Follow-through trade on real same-day SPX option quotes RESULT: DOES NOT PAY as a whole; calls +20%, puts -10%**
+  (`PREREG_2026-12-07_follow-through-option-quotes_v1.md`, `sfo_train2_v1.py`, reviewed first, one run; seen days May 2022 - 19 Nov 2025; % of price paid).
+  FROZEN ATM, ask in, 15:55 bid out, $2.60: 452 trades +3.3% (t 0.47), 37% winners, median -74%; mid to mid +7.4%; opposite side -22.1% (direction is
+  real, 25 points); pair -8.1%; ITM +3.1% (47% winners, median -8%); clock exits 60 / 120 / 180 min +2.0 / +1.3 / +1.6. Years +14.2 / +21.1 / -14.2 / -5.0.
+  VIX under 15 -8.0 ("the cheap option does not help in quiet markets"), 15-20 +13.5, 20-28 -1.5, over 28 +8.7. 2024: opposite side +12.0, so the card had
+  no direction that year. Calls +20.1% (203, t 2.06, +$258 a contract on $1,130; ITM calls +12.6%, t 2.18); puts -10.4% (249). A call on a card-DOWN day
+  -21.7%. Entry 09:45-10:00 +23.2%; 10:05-10:30 -24.7%; 10:35-12:00 +18.7%; later -23.0%. Ungated -0.8%; rejected -5.3%. Expectations written first all
+  held. Next on the same lead: a conditional early-out and no hold through a Fed decision, in option terms, calls and puts apart (plan first); forward
+  tally in option terms. 2021 stays closed.

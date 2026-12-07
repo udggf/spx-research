@@ -3788,3 +3788,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   52 (reviewer: 233 of 233 on Jun 2022 - Dec 2023). Cron on train2 `45 22,23 * * 1-5` UTC, counted from 8 Dec 2026, first look 30 trades, verdict 90.
   Owner: option book approved, US$0.10 for the life of the record, friend2 Databento account only. Next: the option pricing script (stored trades,
   after the fact, own ledger, own review), then hourly votes from outside SPY's chart.
+- 7 Dec 2026 ~23:05 AEST. Hourly card, option book LIVE (paper, after-the-fact quotes). `hc_fwd_options_train2_v1.py` reviewed by a third reviewer:
+  pricing identical on 267 filed trades; 8 findings fixed before scheduling (file lock so the US$0.10 cap cannot be passed by two copies; failures
+  that are not the trade's fault no longer drop it; summary shows misses / given-up / pending / last error). Paid parity 3 of 3; ledger US$0.00054.
+  Cron `35 12,14 * * *` UTC. Also filed: trading days a year (description, `svs12`): Model V1 ~26, hourly card adds ~41 new days (V1 + hourly ~66),
+  weighted daily card adds ~10 alone but ~2 on top of V1 + hourly. Next: hourly votes from outside SPY's chart (rule written first).

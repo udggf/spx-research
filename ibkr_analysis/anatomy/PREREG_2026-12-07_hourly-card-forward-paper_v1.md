@@ -87,3 +87,33 @@ trades after the fact, so every trade from 8 Dec 2026 is covered whenever the pr
   `~/fwdQ/crontab_before_hc.txt`. To stop it: remove that one line.
 - Open, by the reviewer: the fetch script's early-close list ends 26 Nov 2027 (extend it before 2028); votes on real Yahoo-fed days are checked
   only for structure until the first sessions are stored; the option pricing script is not written yet (its own review first).
+
+## Option book: script, review, schedule (7 Dec 2026, ~23:05 AEST = 13:05 UTC, before the first counted session)
+
+- **Script** `hc_fwd_options_train2_v1.py` (sha256 `53e5f639db78862bff16ce044542abfa43fdd2ac0188658b5e991705d44fab82`). It prices each stored trade of
+  `hc_fwd/hc_trades.csv` after the fact as in addition 8, through the second friend's Databento account only, with its own ledger `hc_fwd/spend.json`:
+  US$0.10 for the life of the record, US$0.05 a run, US$0.001 a request (tightened from US$0.01 after the review; a real request costs about
+  US$0.0001), every request cost-checked free first, the cost written to the ledger before the request is sent. Never places an order.
+- **Independent review** (a third reviewer; the author did not audit their own code). Pricing: the script's own `price()` run offline against all
+  267 filed trades of 1 Feb 2022 - 29 Dec 2023, 0 rows differ. No key leak found. Findings, all fixed before scheduling:
+  1. two copies at once could both spend against the same total and write duplicate rows -> a file lock in every mode;
+  2. a network / account failure counted towards giving a trade up (5 tries, two runs a day, silently) -> a failed day is counted only when money
+     was reserved for that trade, once a UTC day, never in a dry run; a given-up trade is logged each run and listed in the summary;
+  3. the summary hid what was left out -> it now carries entry misses, exit misses, rows with no strike, given-up trades, pending trades and the
+     last error; a failed run exits 1;
+  4. a write failure after a paid request was not counted -> inside the counted step;
+  5. the strike 2 below could fall outside the requested chain after a sharp minute and be stored as a miss -> two more strikes requested below,
+     and if still outside it is a failed day, not a stored miss;
+  6. ledger written with flush + fsync; `init` refuses when any option record exists;
+  7. rows that are not SPY option symbols are dropped before parsing, as in the reviewed loader;
+  8. a failed dataset-range call is caught and recorded.
+  Not changed (noted): the entry chain is bought again when only the exit request fails (about US$0.0001 a retry); 13:00-close days are priced
+  (addition 8 left half days out; `hc_days.csv` marks them); whole-dollar strikes only are requested.
+- **Checks after the fixes:** fake-client test in a temp folder (no network, key or real ledger): dry run sends and writes nothing; run prices 3 of
+  3; re-run sends nothing and adds no row; a second copy exits 2 with nothing sent; a failed free step counts nothing; a failed paid step counts
+  once a day; a given-up trade is listed and later trades are still priced. Paid parity check through the real request path: the three filed
+  Oct 2023 trades match to the last digit (ITM %, ATM %, ask). Ledger total US$0.00054 of US$0.10.
+- **Could not be checked before real days:** how the API answers when some requested strikes are not listed; whether SPY lists half-dollar
+  same-day strikes near the money now (the script requests whole strikes; a difference would show as `why` rows).
+- **Schedule:** train2 cron `35 12,14 * * *` UTC, log `hc_fwd/options_cron.log`; crontab before it `~/fwdQ/crontab_before_hc_options.txt`.
+  Outputs `hc_fwd/hc_options.csv`, `hc_fwd/hc_options_summary.json`. A trade is priced once its quotes are published (usually the next day).

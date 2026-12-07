@@ -18,3 +18,8 @@ Run only after the first pass through the night's queue; each is a NEW pre-writt
 - 3a. Size against option price: last hour's movement top third -> is a single at-the-money call / put on the card's direction cheap against the
   next hour's move? SPY option days to 29 Dec 2023. Mispricing question (owner, 6 Dec).
 - 3b. Continuation (outside usual range + VWAP) at 13:35 and 14:35 only, as a vote; second look after the slot breakdown; bar 3.3.
+
+## Status 8 Dec ~01:14 AEST
+- Item 1 (bid then buy anyway): RUN, FAIL (-2.8 / -6.9 / -0.2c against buying at once). Entry closed.
+- Item 3b (continuation at 13:35 / 14:35 only): NOT run. Its numbers on the screening years are already in the slot breakdown (about +17 to +33c
+  on about 535 rows, a score near 2); the only honest test is the held-out years, which need the owner's word.

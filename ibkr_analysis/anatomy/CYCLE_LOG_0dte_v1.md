@@ -3562,3 +3562,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Next: the put and the call + put pair on the same nights (direction, or size of move?).
 - **Fee, 7 Dec ~04:07 AEST**: Polymarket publishes taker fee = shares x rate x p(1-p), rate 0.05 BTC 15-min, 0.01 other crypto (docs page + market data);
   all results assumed 0.07. Same four-coin trades at the published fee: 500 trades +13.7% (t 3.2), by window +10.2% (t 2.1), $50 fill +10.0%. Rule unchanged.
+- **Exhaustion close nights: put and call + put pair, modelled 1993-2025 RESULT: THE CALL IS THE INSTRUMENT** (`PREREG_2026-12-07_exhaustion-close-put-and-pair_v1.md`,
+  `ecrpp_train2_v1.py`, one run): ordinary leg 2008-25 (175): call +17.6% (LEAN), put -6.8% (control -16.7; Welch 0.73), pair +5.4% (control -10.4; Welch 2.39) =
+  about zero after the model's 5-8 points; real-put read (bar: pair >= +10%) NOT opened. VIX > 28 leg (74): call +49.8% (PAYS), put -7.3% (Welch 0.44), pair +21.2%
+  (t 2.46) = half the call. By era ordinary: direction only before 2016; 2016-25 pair +11.9% but put alone +1.9%. Note: 1993-99 best share era (+42 bp), call +0.4%:
+  shares and one-day calls rank nights differently. Model V1 unchanged.
+  Next: cycle 32's end-of-day events scored on the modelled one-day call / put (1993-2025), real quotes 2022-25 as the confirming read.

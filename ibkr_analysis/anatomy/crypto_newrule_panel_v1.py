@@ -65,6 +65,7 @@ def one_coin(coin):
     del L
     s0 = nmean(G(M, -60, 0), 50); e = nmean(G(M, 840, 900), 50)
     f["up"] = np.where(np.isfinite(s0) & np.isfinite(e), (e >= s0).astype(float), np.nan)
+    f["move_end"] = (e - nw) * 1e4  # outcome side (v2 Amendment 1): end 60 s mean minus the mid at t0-6, bp
     f["ok1s"] = np.isfinite(nw) & np.isfinite(f.H60)
 
     m = pd.read_parquet(f"{D}/m1/klines_{coin}USDT_1m_{M1TAG}.parquet")

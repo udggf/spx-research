@@ -69,3 +69,16 @@ same inputs as S1-base (plus the flow block if S1-flow beats S1-base).
   (the review's warning that quiet years may be under-priced).
 - The panels get two outcome-side columns for this (mid at t0-6 and the end 60 s mean); inputs do not change. 2021 - 22 rows are rebuilt the same way but
   never scored before the single read.
+- 7 Dec, Amendment 1 designs (`crypto_newrule_mech_v1.py base`, Apr 2025 - Dec 2026, decision-time price refit per design):
+  - Check of the mechanics: Up = (end move + 55/60 x H60 > 0) on 99.94% of development windows.
+  - p_mech alone: logloss 0.69072; margin 0.05 4.2 a day, 59.6%, -1.0% (t -0.7). The market prices the mechanics; all edge is in the lean.
+  - M1a (classifier on base_margin logit p_mech): logloss 0.68782 (= S1-base). Margin 0.05: 3.0 a day, 63.3%, +3.8% (t 2.1); 0.03: 12.4 a day, +5.2%.
+    Price refit charges more for its lean (0.434 x (p_side - 0.5) vs 0.354 for S1-base).
+  - M1 with the end-move gate: margin 0.05 2.1 a day, +4.2% (t 1.9); 0.03 10.6 a day, +5.1%. No better.
+  - M2 learned scorecard blend + lean-points gate: logloss 0.68766 (best of all designs), but margin 0.05 0.5 a day, -1.6%; 0.03 2.8 a day, +4.2%. The price
+    refit tracks its lean even more (0.536).
+  - Diagnostic, |H| / vol added to the price fit (M1): coefficient +0.014 per unit; margin 0.05 1.5 a day, +2.6%.
+  - By volatility tercile at margin 0.05: M1 low -0.0% / mid +7.6% / high +7.6%; M2 low -8.7% / high +13%; p_mech low -3.0% / high +2.6%.
+    S1-base (same split): low +10.6% / mid +9.5% / high +4.7% (0.03: +7.1 / +8.0 / +3.0). The designs disagree on quiet periods: S1-base's quiet-period
+    profit may be the price fit under-charging there (the review's warning). Only real asks can settle it; the dry-run book records rv60 with every window.
+  - None of M1 / M2 beats S1-base under the choosing rule, so M3 (calibration of the better of M1 / M2) is not run. S1-base leads; S1-flow pending.

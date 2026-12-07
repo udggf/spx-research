@@ -33,3 +33,14 @@ committed before any SPY number on these days is read. The change list was parse
 
 ## Expected, written first
 - 15 to 30 complete dates of +$30B or more in 9 years (about 2 to 3 a year, fewer than Carbon's 5 to 6), mean inside +/-3 bp. NOT FOUND about six in seven.
+
+## Amendment 1 (independent review of `spchg_caps_v1.py` and `spchg_test_v1.py`, before any SPY number)
+- Values: Yahoo's closes and share counts are both on today's split basis (checked on one name), so value = close x count with no conversion.
+- A share count is used only if its period ended 90 days or more before T-2 (a period-end count is published later); otherwise the earliest count, flagged.
+- A failed download is no longer stored as "not carried": the data step stops and is run again. The "last close in the week before T-2" lookup had a date
+  arithmetic bug across month ends (it could only lose a value, not give a wrong one): fixed.
+- Two share classes of one company on the same date count once (same Yahoo company name). Yahoo's name is written beside the list's name so a reused ticker
+  can be seen; the large additions are printed for a check by eye before the test step.
+- The neighbour and bucket comparisons in FOUND use unrounded means; a cell with fewer than 3 dates cannot be beaten (so FOUND fails). Coverage counts are of
+  dates SPY holds. Incomplete dates of +$30B are listed in the result file.
+- T-1 / T-2, the short's sign, the clock columns and the thresholds were found correct.

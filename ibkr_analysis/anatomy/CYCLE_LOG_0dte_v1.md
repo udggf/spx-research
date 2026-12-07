@@ -3700,3 +3700,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   20-28 +14.3, over 28 +31.9; SPY 2019-20 -1.6 / -3.5 / +6.3 / +4.4. Lead: instrument question answered (one SPY ITM call = the SPX call); it paid in
   the two volatile years, little in calm ones. Next: 2017-2018 as an untouched open check with the VIX prediction written first (votes rebuilt from
   the 2016-2023 minute file and verified on the overlap; plan first); then a forward recorder.
+- **Loss categories and factor analysis, 7 Dec ~20:40 AEST: losses are not predictable from the inputs** (owner's request; total-profit PREREG, addition). 233 losses:
+  never ahead 55%, led then reversed 18%, back and forth 13%, late flip 8%. 23 factors: none passes the many-tests line; all together AUC 0.516 on unseen days.
+  One hint (chasing 5-minute momentum loses more, p 0.01 - 0.06) goes to the forward read as a split, not a rule. Confidence filters and exits already NO GAIN.

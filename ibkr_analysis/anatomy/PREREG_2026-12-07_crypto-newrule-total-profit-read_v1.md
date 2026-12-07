@@ -113,3 +113,21 @@
 - The pilot's stops on this history (a new order is blocked once the loss so far + 3 would pass 10):
   - daily $10 stop: hit on 10 of the 19 days; 6 of those days would have ended up without it; total +$163.58 with the stop against +$228.69.
   - total $10 stop: starting on each of the 19 days, the budget ran out from 11 of them, as soon as 3 trades (1 hour) and typically within 3 - 15 hours.
+
+## Addition (7 Dec 2026, ~20:33 AEST): the 233 losses by category, and a factor analysis (owner's request; descriptive, same 18 days, no decision)
+`crypto_realask_loss_factors_v1.py` (categories fixed in the script before the run; token price by minute from Polymarket).
+- **How they lost:** never ahead 127 (55%, median miss 23.7 bp); led then reversed 43 (18%, 14.7 bp); back and forth 30 (13%); late flip (favoured with
+  three minutes left) 19 (8%, 4.7 bp); no minute history 14 (6%). Size of the miss: under 2 bp 17 (7%), 2 - 10 bp 61, 10 - 30 bp 78, over 30 bp 77.
+  The mirror: 43 of the 341 winners were behind at minute 12, and 22 won by under 2 bp. Late luck ran in our favour, not against.
+- **Each of 23 factors alone** (turned to the side bought): none passes the many-tests line (p < 0.0022). Smallest p: the other coin's 5-minute return
+  toward the side (p 0.010: loss rate 33% / 32% / 40% / 54% / 43% by fifths), M2's chance (p 0.019), own 1-minute return toward the side (p 0.022:
+  28% / 44% / 38% / 50% / 43%), own 5-minute return (p 0.053). Coin, side, which model cleared, hour of day, weekend: no difference (p 0.18 - 1.00).
+- **All factors together**, fitted on some days and tried on the others: AUC 0.516; loss rate 39% / 40% / 41% / 42% by predicted-risk quarter, return
+  +0.13 in every quarter. The losses cannot be told from the wins in advance with these inputs.
+- **Factor analysis (5 factors, varimax):** (1) confidence and price together (both chances, ask, head start / vol): loss 45% / 40% / 37% by third,
+  return flat (+0.14 / +0.14 / +0.11); (2) disagreement between the models: nothing; (3) hour-scale trend toward the side: nothing; (4) 5-minute
+  momentum toward the side (own and the other coin's): chasing it loses more (46% / 41% / 35%, return +0.04 / +0.14 / +0.22, p 0.058);
+  (5) volatility and range: nothing.
+- Reading: one hint only - trades that chase the last 1 - 5 minutes do worse than trades that go against them. p 0.01 - 0.06 among 23 looks is what luck
+  gives; it is NOT acted on. The forward reads report signals split by the sign of the own 5-minute return toward the side; a rule is considered only
+  if the forward gap is at least 10 points of loss rate on at least 100 trades.

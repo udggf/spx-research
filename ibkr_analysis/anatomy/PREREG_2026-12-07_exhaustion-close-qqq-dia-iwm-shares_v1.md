@@ -36,3 +36,14 @@ Booked by the owner on 7 Dec 2026 ("book that for tonight"). Free: data held, no
 ## Expected, written first
 - The rule holds on the funds' shares about as on SPY (mean +30 to +60 bp, winners 65-75%). Most signal nights are SPY's nights. Pooled new nights 4 to 8 a year,
   mean +10 to +30 bp. NEW NIGHTS PASS about one in four.
+
+## Amendment 1 (independent review of `ecrx_train2_v1.py`, before any number)
+- **The verdict label changes.** A night is NEW on what is known at the close of D only: no SPY raw signal on D-1 or D (raw = the rule true, before the veto and
+  the one-trade-at-a-time skip), no SPY exhaustion trade open over the night of D, no Trading Model V1 day on D-1 or D. The first wording also looked at D+1; that
+  drops nights whose next day was weak and flatters the kept nights. The D+1 version is reported as information, with the nights it alone removes.
+- Years = exchange sessions between each segment's first and last eligible day, over 252 (not eligible days over 252, which loses the early closes and
+  overstates the per-year count by about 9%). The >= 5 a year bar uses this.
+- Setup 1 days are known from Nov 2022 only, so in 2019-2020 a new night is judged against SPY's rule and F1 alone; the pooled result is shown per segment.
+- Added: a t on clusters of nights within 5 sessions of each other (information; holds of different funds overlap); a check that each fund's dividend file was
+  read; a guard for a fund with no trade.
+- The rule loop was found identical to the frozen SPY script; the pass bars match this file on unrounded values.

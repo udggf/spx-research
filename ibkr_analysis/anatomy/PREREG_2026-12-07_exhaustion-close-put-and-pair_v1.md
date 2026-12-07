@@ -36,3 +36,7 @@ The run checks this night by night and adds the t-values the arithmetic cannot g
 - Model V1 does not change on this file. The next test is named in the result.
 
 Script: `ecrpp_train2_v1.py`, reviewed by an independent agent before the run. train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I ecrpp_train2_v1.py`.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+No fault found. Small changes before any number: "above its control" and the +10% bar are tested on unrounded means; the cost model must also come out
+identical to the first-session result (asserted); the put-price assumption is written into the result file.

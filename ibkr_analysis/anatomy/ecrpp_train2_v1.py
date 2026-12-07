@@ -60,17 +60,19 @@ if __name__ == "__main__":
         for nm, sel in (("ordinary_leg", T.above.to_numpy(dtype=bool)), ("vix28_leg", ~T.above.to_numpy(dtype=bool))):
             j = si[sel & (yr[si] >= a) & (yr[si] <= b)]; e[nm] = dict(n=int(len(j)))
             for ins, v in INS.items():
-                p, ctl = v[j], v[cm]; e[nm][ins] = X.st(p) | dict(label=label(p, ctl))
+                p, ctl = v[j], v[cm]; e[nm][ins] = X.st(p) | dict(label=label(p, ctl), above_control=bool(len(p) > 0 and p.mean() > ctl.mean()), mean_unrounded=float(p.mean()) if len(p) else None)
                 if len(j) >= 3: e[nm][ins]["vs_control"] = dict(diff=round(float(p.mean() - ctl.mean()), 1), welch_t=round(float(stats.ttest_ind(p, ctl, equal_var=False).statistic), 2))
             assert e[nm]["call"].get("mean") == ref[f"era_{a}_{b}"][nm]["call"].get("mean") and e[nm]["n"] == ref[f"era_{a}_{b}"][nm]["n"], "the call figures of the first-session test are not reproduced"
-            c_, p_, s_ = (e[nm][k_] for k_ in ("call", "put", "pair")); up = lambda z: z.get("vs_control", {}).get("diff", -1e9) > 0      # noqa: E731
+            c_, p_, s_ = (e[nm][k_] for k_ in ("call", "put", "pair")); up = lambda z: z["above_control"]     # noqa: E731
             e[nm]["reading"] = ("too few" if len(j) < 10 else "SIZE OF MOVE" if (s_["label"] in ("LEAN", "PAYS") and up(p_)) else "DIRECTION" if (up(c_) and not up(p_)) else "UNCLEAR")
         e["control_every_night"] = dict(n=int(cm.sum()), **{ins: X.st(v[cm]) for ins, v in INS.items()})
         out[f"era_{a}_{b}"] = e
     for k_ in ("real_quotes_on_signal_nights_info",): out.pop(k_, None)
     o1, o2 = out["era_2008_2025"]["ordinary_leg"], out["era_1993_2025"]["vix28_leg"]
     out["VERDICT"] = dict(ordinary_leg_2008_2025=o1["reading"], vix28_leg_all_years=o2["reading"],
-                          real_put_quotes_read_opens=bool(o1["reading"] == "SIZE OF MOVE" and o1["pair"].get("mean", -1e9) >= 10))
+                          real_put_quotes_read_opens=bool(o1["reading"] == "SIZE OF MOVE" and (o1["pair"]["mean_unrounded"] or -1e9) >= 10))
+    assert out["cost_model"] == ref["cost_model"], "the cost model of the first-session test is not reproduced"
+    out["assumption"] = "put priced like the call (same forward strike, mid); pair = twice one option; real put asks are not in the calibration file"
     s = json.dumps(out, indent=1, default=float)
     with open(os.path.join(HERE, "ecrpp_result_v1.json"), "x") as fh: fh.write(s)
     print(s)

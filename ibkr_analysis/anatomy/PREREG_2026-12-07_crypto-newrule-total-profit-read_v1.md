@@ -33,3 +33,17 @@
 ## Expected, written first
 - Forward returns smaller than the old sample: E +3 to +7% a trade. Chance that a group is dropped by 21 Dec: S1-base only about 20%, M2 only about 15%.
   Chance E passes the real-ask lines on 21 Dec: about 35%.
+
+## Addition (7 Dec 2026, ~15:47 AEST): win rate, profit and worst drop on the same 18 days (owner's question; descriptive, after the fact, no decision)
+`crypto_realask_either_drawdown_v1.py`. Units of stake, flat stake, trades of one window summed, worst drop = largest fall from a peak of the running total.
+- Either model, margin 0.03: 574 trades, 59.4% won, +13.3% a trade, total +76.2, worst drop 18.5, worst day -13.4, 16 of 19 days up, longest losing run 6.
+  (One trade and one unit different from the review's 575 / +75.2: handling of a single window.)
+  - SOL + XRP alone: 306 trades, 59.5%, +14.0%, total +42.8, worst drop 11.7. BTC + ETH: 268, 59.3%, +12.5%, +33.5, drop 11.0.
+  - By coin: BTC +8.0% (180), ETH +21.6% (88), SOL +18.8% (148), XRP +9.5% (158).
+- Stricter margin does not buy win rate, it costs profit: 0.04 314 trades 58.6% total +40.6 drop 9.0; 0.05 163 trades 62.6% +35.0 drop 7.0;
+  0.06 88 trades 60.2% +15.6. Looser: 0.02 957 trades 55.7% +52.6 drop 25.6. Margin 0.03 sits on the peak of this sample (a selection warning).
+- Win rate follows the price paid, not the profit: asks 0.45-0.50 win 57.6% and make +17.5% a trade; asks 0.55-0.61 win 64.4% and make +10.9%.
+- Ways to cut the drop: M2 alone +50.5 total, drop 9.0 (total / drop 5.6 against 4.1 for either); both models clear +30.9, drop 7.2; S1-base alone
+  +55.9, drop 17.6; no XRP +61.2, drop 12.5 (a coin picked after the fact); at most 1 / 2 orders a window +35.3 / +57.4 with drop 15.6 / 19.4 (worse);
+  stake in proportion to edge +81.4, drop 18.7 (no help on the drop).
+- The forward reads report total, worst drop and worst day for: either, S1-base alone, M2 alone, both clear. Reported only; the decision lines above stand.

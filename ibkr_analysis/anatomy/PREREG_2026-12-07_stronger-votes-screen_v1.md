@@ -320,3 +320,17 @@ Model V1 buys a call at 16:01 on its signal day and sells in the next session; t
 - Hourly card traded in the next session, while Model V1's call is held: 7 / 5 / 3 days (7 / 9 / 3 trades; +18 / +21 / +52 cents).
 - Hourly trades on days Model V1 is not involved at all: 259 of 274 (95%) / 176 of 186 (95%) / 168 of 171 (98%).
 - They are different trades on different days: Model V1 buys dips overnight, the hourly card buys rising hours.
+
+## Addition 9, written before any number: the hourly card's FIRST signal of the day, held to the close (owner, 8 Dec: "Back to hourly scorecard")
+
+**Why.** Addition 8: the hourly call is right 60-67% of hours but a wrong hour costs twice a right one, and an hour is short against the spread.
+The hindsight split after addition 8 says the money is on days the move carries on. So: one entry, more room.
+**Trade.** The hourly card exactly as filed (weights of `svs8_result_v1.json`, decisions 10:35 .. 14:35). The first decision of the day whose net
+reaches the bar is the day's only trade: SPY same-day call bought at the first valid ask in t+1 .. t+3, sold at the 15:55-15:58 bid (the reviewed
+`sfy_train2_v1.one`: ITM = strike 2 in the money, the main figure; ATM shown), $1.30 round trip. Bars 2.5, 3, 4. Half days out. Shares shown
+beside it (in at the next minute's close, out 15:55, 9 cents).
+**Reading (3 points, ITM call).** FIRST-SIGNAL-TO-CLOSE IS BETTER if the mean return per trade is above zero in each of the three periods (at
+least 20 priced trades each) AND the sum of returns a year is above the 60-minute form's (128 / 122 / 117 % of one stake) in each. Else NOT
+BETTER. Shown: by entry hour, by year, against the hold-to-close card at 2.5 points (250 / 247 / 58).
+**Caution:** same days as the weights. **Expected:** BETTER in all three 30%; about half the trades of the 60-minute form (one a day), so it needs
+about +3% a trade to match it. Script `svs10_train2_v1.py` (not reviewed; the pricing function is the reviewed one), result `svs10_result_v1.json`.

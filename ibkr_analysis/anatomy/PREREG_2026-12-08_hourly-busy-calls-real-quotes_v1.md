@@ -26,7 +26,7 @@ Beside it: each year, each slot, percent winners, median, price paid, spread, ex
 - PASS: a frozen forward paper record for that form in its own files (the card's frozen recorder is not edited), and the size question.
 - LEAN / FAIL: where it won and lost (by slot, year, move size), then the next design from that.
 
-## RESULT (8 Dec 2026 ~07:50 AEST, one run, `hbc_result_v1.json`, trades in train2 `hbc_trades_v1.csv`): U2 PASS, U1 LEAN
+## RESULT (8 Dec 2026 ~07:48 AEST, one run, `hbc_result_v1.json`, trades in train2 `hbc_trades_v1.csv`): U2 PASS, U1 LEAN
 In-the-money SPY call held one hour, real ask in / real bid out, commission included, % of price paid:
 - U2 (busy hour, net >= 2): 111 calls on 62 days, +7.14% a trade, 66% winners, median +11.4%, score 2.25. About $251 a contract, +$18.5 a
   contract a trade, spread 2.2%. Periods: 2017-18 +4.67% (18), 2019-20 +15.71% (27), 2022-23 +4.30% (66).

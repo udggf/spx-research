@@ -80,3 +80,45 @@ Highs and lows differ by more than 3 cents on about 1 day in 10 in 2014 (the two
 ## Amendment 4 (7 Dec 2026, third stop on a data check, still before any number)
 The dividend check stopped the run: 2004 has five SPY ex-dates, not four. The fifth (15 Nov 2004, $0.351) is real: the fund passed on Microsoft's one-off
 $3 payout. The check now expects five in 2004 and four in every other year 1993-2025. Nothing else changed.
+
+## RESULT (7 Dec 2026): gate PASS; ordinary leg CONFIRMS on 1993-2015 but is about half as large since 2008; VIX > 28 leg IN LINE with a crash tail
+Script at the amendment 4 commit, run once to a result (`ecrd93_result_v1.json`, read-only on train2). Three earlier starts stopped on data checks before any
+number (amendments 2-4). Source check 2013-2014: closes within 1 cent on 98.4% of days; highs and lows within 3 cents on 88%, within 10 cents on 93%.
+Three sessions have no VIX close on file (31 Jan 1997, 26 Nov 1997, 31 Dec 1999).
+
+**Step 1, the gate (2016 - Nov 2025, nights the minute form could trade): PASS.**
+- 76% of the minute form's entry days are daily-form entry days; 73% the other way (bar 60%). Mean 54.1 bp against 64.0 (9.9 apart, bar 20); winners
+  75.9% against 78.9% (3 points, bar 8).
+- A caution the gate itself shows: the 58 shared trades do the same in both forms (+62 / +73 bp). The 18 trades only the minute form takes made +71 bp;
+  the 21 only the daily form takes made +2 bp. The 15:56 reading is the better one, so the daily form's level on old history is probably a little low.
+  The trend across eras is the part to use.
+
+**Step 2, the read (signal days 12 Nov 1993 - 31 Dec 2015, daily form, no event veto): 319 trades, 74.6% winners, +29.1 bp, t 2.82.** Holding for the
+same number of sessions made +6.7 bp. 14.4 trades per 252 nights.
+- **Ordinary leg (above the 200-day average): CONFIRMS.** 255 trades, 73.3% winners, +30.8 bp, t 4.42; the rule's four bars together also hold.
+  - 1993-1999: 80 trades, 75% winners, +42.0 bp (t 3.65).
+  - 2000-2007: 86 trades, 76% winners, +34.7 bp (t 2.92).
+  - 2008-2015: 89 trades, 70% winners, **+17.1 bp** (t 1.35; 2010-2012 negative).
+  - Same daily form on 2016-2025 (seen): 86 trades, 73% winners, +22.1 bp (t 1.74). The minute form there: 71 trades, +40.9 bp.
+  - So: winners share steady near 70-75% for 32 years; the size about halved after 2007 and has stayed there.
+- **VIX > 28 leg: IN LINE.** 64 trades, 79.7% winners, +22.4 bp, t 0.51; median trade +83 bp.
+  - 2000-2007: 25 trades, 84% winners, +60 bp. 2008-2015: 36 trades, 78% winners, **-14 bp**. 2016-2025 daily form: 10 trades, 9 won, +303 bp.
+  - The mean is dragged by four 5-session time exits that lost 10% on average (the 2008-09 crash). Without a view on which crisis one is in, this leg
+    wins four times in five and now and then loses ten times its usual win. "11 for 11" on 2016-2025 was the kind tail of that distribution.
+- **Losses sit in the long holds, in both legs:** exits on day 4, day 5 and the 5-session time exit average -94, -50 and -346 bp; exits at the next
+  open or the first close average +89 and +86 bp.
+
+**Against what was written first:** gate pass and 76% shared days as expected. Ordinary leg: more trades than expected (255), size at the low end, CONFIRMS,
+smaller in 2008-2015 as expected. VIX leg: trade count and winners as expected; the mean is far lower than the +60 to +150 bp written, because of the
+2008-09 time exits, which I had not allowed for.
+
+**What follows, by the branches fixed above:**
+- "Ordinary leg weaker era by era" applies. My registered advice: expect part 3's ordinary leg nearer +20 bp a trade in shares than the +41 bp of the
+  seen years (the 23 new trades gave -5 on that leg; the daily form gives +17 to +22 since 2008), and judge it on its forward record before any real money.
+- The VIX leg did not confirm on 30 or more trades, so the "price that leg as options next" branch does not open as written.
+- Model V1 is not changed by this file. Any change to part 3 is the owner's decision.
+
+**Next test, named now:** what a next-day call actually gets from these signals. The share rule holds up to five sessions and its losses are in the long
+holds; a next-day call holds one session and cannot lose more than its price. So: on the same daily-form signals 1993 - Nov 2025 (no new selection), the move
+from the signal close to the next open and to the next close, by leg and era, set against the cost of a one-day at-the-money call implied by that night's
+VIX (a modelled cost for the old years, labelled as such; real quotes exist only from May 2022 and already sit in the part 3 option figures). Free, own files.

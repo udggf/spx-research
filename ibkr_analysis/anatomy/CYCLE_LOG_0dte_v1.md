@@ -3532,3 +3532,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   By leg: above the 200-day average 17 new trades -5.0 bp (seen: 71 trades +40.9); VIX > 28 6 of 6 won +125 bp (seen 5 of 5, +391). Calm-downtrend tag nights
   in 2022: 12 trades, -45.5 bp (the gate was right). Model V1 unchanged; forward record continues.
   Next: the frozen rule on SPY daily bars 1993 - 2015 by leg, after the daily form is checked against the minute form on 2016-2025.
+- **Part 3's rule in a daily form on SPY 1993-2015, by leg RESULT** (`PREREG_2026-12-07_exhaustion-close-daily-1993-2015_v1.md`, `ecrd93_train2_v1.py`,
+  reviewed before the run; four amendments, three of them data checks that stopped the run before any number). Gate against the minute form on 2016-2025:
+  PASS (76% / 73% shared days, means 9.9 bp apart); the 15:56 reading is the better one (minute-only trades +71 bp, daily-only +2). 1993-2015: 319 trades,
+  74.6% winners, +29.1 bp, t 2.82. Ordinary leg CONFIRMS (255 trades, 73%, +30.8 bp, t 4.42) but halves after 2007: +42.0 (1993-99), +34.7 (2000-07), +17.1
+  (2008-15), +22.1 (daily form 2016-25). VIX > 28 leg IN LINE: 64 trades, 80% winners, +22.4 bp, median +83; four 5-session time exits in 2008-09 lost 10%
+  each; 2008-15 -14 bp on 36 trades. Losses sit in the day-4 / day-5 / time exits in both legs. Advice registered: expect the ordinary leg near +20 bp in
+  shares, not +41; judge part 3 on its forward record. Model V1 unchanged.
+  Next: the first session after these signals (close to next open, close to next close) by leg and era against a one-day call's cost: what the option gets.

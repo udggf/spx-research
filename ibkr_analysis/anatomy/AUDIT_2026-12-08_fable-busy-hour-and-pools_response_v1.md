@@ -1,4 +1,4 @@
-# Fable audit of the busy-hour buy and the five pools: what it found and what I checked (8 Dec 2026 ~09:36 AEST)
+# Fable audit of the busy-hour buy and the five pools: what it found and what I checked (8 Dec 2026 ~09:34 AEST)
 
 Audit text: `fable_out/audit_busy_hour_1208_01.md` (owner: "Audit it ask fable api"; brief `audit_brief_2026-12-08_v1.txt`; US$5.00, total
 US$77.10 of the US$199 cap). No look-ahead and no minute off-by-one found; every PASS / LEAN / FAIL word matches its written rule.

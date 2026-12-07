@@ -49,3 +49,18 @@ Script `crypto_newrule_latewindow_v1.py`. New rule: 442 windows (4 Dec 16:45 - 6
 - Next, in order: step 2 - the locked-in chance from 1-second prices against these prints (its own section below, written before it is run);
   step 3 - `ct-newrule-late` records both books at 780 - 890 s of every window from 7 Dec 03:45 UTC (records only); the forward rule on those
   real asks is preregistered once step 2 has fixed the chance formula. No pilot straight from this.
+
+## Step 2 (7 Dec 2026, ~13:50 AEST, written before it is run): the locked-in chance from 1-second prices, against the same prints
+- Chance, known one second before the purchase (1 s Binance mids up to the bar that opened 2 s before the print's second s):
+  S = mean mid over [t0-60, t0). Before second 840: lead = last mid - S. From 840: k seconds of the ending average are known with mean A, r = 60 - k
+  remain; lead = (k A + r last mid) / 60 - S. Remaining noise: per-second variance v from the last 300 s of 1 s changes; variance of what is still open
+  = v * (seconds to 840 + 20.5) before 840, and v * r (r + 1)(2 r + 1) / 21600 from 840. z = lead / sd, signed for the token bought.
+- z is turned into a chance by counting, not by a bell curve: all BTC / ETH windows 1 Jan 2025 - 4 Dec 2026 16:30 UTC (before the first print scored),
+  seconds 780, 810, 840, 850, 860, 870, 880, 890, outcome rebuilt by the new rule; 60 equal-count z bins -> share won, made monotone. One map for all
+  seconds (shown by second as a check).
+- Scored on the new-rule prints of step 1 (actual settlements): BUY prints at 0.50 - 0.99 in seconds [780, 897) where chance >= price + fee + margin,
+  margins 0.02 / 0.03 / 0.05; split 780 - 840 and 840 - 897. Per-window mean and t, dollar-weighted return, dollars. Also the prints the rule rejects,
+  and chance against actual win share in five chance bands (is the chance honest on real markets).
+- CONFIRMED if, in seconds 840 - 897 at margin 0.03: >= 60 windows, per-window mean >= +3% with t >= 2, and the chance bands are within 3 points of the
+  actual win share. Then the forward rule on `ct-newrule-late` books is: buy the leading side at the recorded ask when chance >= ask + fee + 0.03.
+- Expected, written first: confirmed for 840 - 897 (about +5 to +8% a trade on the accepted prints); before 840 weaker (+1 to +3%).

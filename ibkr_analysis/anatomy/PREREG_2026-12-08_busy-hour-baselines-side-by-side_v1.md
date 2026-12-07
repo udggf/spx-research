@@ -30,3 +30,24 @@ as an edge.
 A STEADY rule other than the card's becomes the base of the next design (single calls for buys, single puts for sells, priced at real
 quotes on the option days on file, rule first) and gets its own forward paper record. If only the card is steady, the card stays the base.
 If none is steady, the busy hour marks size, not direction, and the next design is a volatility one (a single option bought for the move).
+
+## RESULT (8 Dec 2026 ~09:42 AEST; one run; `hbb_result_v1.json`; 9,851 decision rows, 2,451 busy)
+
+**The plain busy-hour rules earn nothing. The card's direction carries the whole effect.** (before cost, busy hours)
+- 1 EVERY: -1.7c on 2,451 (periods -10.8 / -10.5 / +4.8 / +4.6). NOT STEADY.
+- 2 FADE: -2.2c (-11.5 / +5.6 / -1.9 / -6.7). NOT STEADY.   3 DIP: -3.6c.   4 RIP: +0.5c. NOT STEADY.
+- 5 CARD 2 (buy at net >= 2): +75.7c on 193 trades, 117 days, right 65% (+77.8 / +131.3 / +52.7 / +34.1), score 3.77. STEADY. Positive in all
+  four regimes (+65.6 to +150.7c). Outside busy hours +5.1c.
+- 6 CARD ANY (the card's side at |net| >= 1, buys and sells): +56.6c on 1,379 trades, 648 days, right 58% (+43.0 / +74.7 / +51.6 / +49.7),
+  score 5.39. STEADY. Regimes +35.9 to +68.1c. Outside busy hours +1.1c. In units of the hour's own volatility it is the same in every
+  period (0.16 - 0.18), so it is not an artefact of bigger moves in some years.
+- All-hours mean -1.0 / -0.8 / +2.8 / +1.5c: no market drift to subtract.
+
+**Mechanism.** A busy hour by itself says nothing about the next hour's direction: buying it, fading it, buying its dip or its rise all
+come out near zero in every period and regime. The 2021 first quarter (+27c for every busy hour, +50c for fading) was that quarter's
+rising market, not a rule. What separates is the card: when it has a side in a busy hour that side is right 58-65% of the time and the
+hour is large, so the cents are large; in quiet hours the same side is right about 51% and earns nothing.
+
+**The limit on this (Fable audit, finding 1).** The card's weights were fitted on these same periods, in cents, so they lean on busy
+hours. STEADY here is a screen. The one clean quarter (2021 Q1) had 1 + 13 buys and they lost. The next run refits the weights without
+the period being tested.

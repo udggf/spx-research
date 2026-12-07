@@ -1,0 +1,64 @@
+# PREREG 7 Dec 2026: the card's up signal as a single SPY call on 2017-2018, an open period never used for this trade
+
+Owner, 7 Dec 2026: "do not open the years up ... maybe we'll open 2018 or 2017 up"; later "go" to this check; "no call spread just single options".
+Written and committed before any 2017-2018 number. Free. Own files only; no Model V1 part and no reviewed script is edited.
+**No reserved year is a step of this plan or of what follows it.** Calendar 2021 is never read: every read of the 2016-2023 minute file is filtered
+to days up to 22 Dec 2020, and only the 2017-2018 option files are opened.
+(Said for the record: on 7 Dec I opened that minute file once whole to see its layout and printed its first three rows, of January 2016. No 2021
+value was shown or used.)
+
+Why: the up signal's single in-the-money call made +10% a trade on SPX 2022-25 (+17% on SPY 2022-23), and about nothing on SPY 2019-20. In both seen
+periods it made nothing when the VIX closed under 15 the day before and paid when it was over 20. That pattern was found after looking. 2017 was the
+calmest year on record; 2018 had two volatile stretches. Neither year has been used for this trade.
+
+## Step 1: rebuild the votes, and prove the rebuild on years where the answer is known
+- The scorecard's inputs come from a feature file that starts on 20 Dec 2018 (built from moomoo SPY minute bars, which start in November 2018).
+  For 2017-2018 the same feature code (`ag_a12_prep_train2_v1.py`, unchanged: read, four replacements for the bar folder, the months, the target days
+  and the output file, as the forward and sealed preps did) is run on the 2016-2023 SPY minute file, relabelled to the end of each minute.
+- Measured before this plan (bars only, no outcome): on November 2018 - 22 Dec 2020 the two bar sources agree to the cent on 99.7% of bars and the
+  volumes match (median ratio 1.000); 0.014% of highs differ by more than 5 basis points (the known bad wicks).
+- **Gate E (QQQ and IWM agree) cannot be built before November 2018** (no minute bars on file for them). The 2017-2018 trade is therefore the frozen
+  trade that qualifies WITHOUT gate E: at least 2 of gates A, C, D. This is a subset of the frozen trade, not a new rule. On the seen years it is 68%
+  / 65% of the up trades and its in-the-money call made the same as all of them on SPX (+10.6% against +10.4%) and +6.1% against +1.9% on SPY 2019-20.
+- **Overlap check, fixed now:** the whole chain (bars, features, votes, trade of the day, gates A, C, D) is rebuilt from the 2016-2023 file for
+  2 Jan 2019 - 22 Dec 2020 and compared with the reviewed chain on the same days. **PASS: at least 95% of the reviewed frozen-without-E trades are
+  reproduced exactly (same day, same decision minute, same side, still frozen without E) and the rebuilt list has at most 5% extra trades.**
+  If it fails, the 2017-2018 read is not run and the result says why.
+
+## Step 2: the read (`sfz_train2_v1.py read`, one run, reviewed by an independent agent first; refuses to run unless step 1 passed)
+- **Trades:** the first 2+ signal of each day, 3 Jan 2017 - 31 Dec 2018, frozen without gate E, on days with an SPY same-day quote file (Monday,
+  Wednesday, Friday expiries; about 250 days), half days left out. Card UP = calls (the verdict). Card DOWN = puts (shown only).
+- **Options and fills: as the 2019-20 and 2022-23 runs.** ATM = the strike of the card's type nearest the put-call parity level with a valid quote at
+  the decision minute; in-the-money = 2 strikes inside it; range guard (ATM strike within $1 of the level). Buy at the first valid ask in stamps
+  t0+1..t0+3; sell at the 15:55-15:58 bid (<= 0 or missing = $0); $1.30 round trip; % of the price paid and dollars a contract; a missing exit is
+  costed at $0 in a second figure and the harsher label is the verdict.
+- **VIX band:** the VIX close of the day before the trade (Yahoo daily): under 15; 15 to 20; 20 and over.
+- Shown: n, mean, t, winners %, median, dollars a contract, price paid, entry spread; by year; by VIX band; the put at the same strike (direction);
+  the result in SPY cents after the 9-cent cost.
+- No "without the best N" figure.
+
+## Reading, fixed now (card UP, in-the-money call; the ATM call beside it)
+- **The prediction: under VIX 15 the call makes about nothing.** It is CONTRADICTED if the under-15 trades have mean > 0 with t >= 1.5 (calm markets
+  pay after all). Otherwise it STANDS.
+- The whole period: HOLDS (mean > 0, t >= 1.5) / SAME SIGN (mean > 0) / DOES NOT HOLD (mean <= 0).
+- The 20-and-over group is shown and NOT judged (see power).
+- Power, said first, from counts that need no outcome: 226 quote days to October 2018 (171 with the VIX under 15, 36 at 15-20, 19 at 20 or over)
+  plus about 25 in November-December 2018 (volatile). At the seen rate (an up trade frozen without E on about 15% of days): about 38 up trades:
+  about 26 under 15, 6 at 15-20, 6 at 20 or over. One call's result has a standard deviation near 70 points, so the under-15 mean has a standard
+  error near 14 points and the over-20 mean near 30. **This run can contradict "calm markets pay nothing" only if they paid a lot; it cannot show that
+  volatile markets pay.**
+
+## Expected, written first
+- Step 1 passes (the bars are nearly identical): 90%.
+- Under 15: in-the-money call between -10% and +5% (2017-18 quotes are wider than today's and the days are quiet). STANDS: 80%.
+- Whole period: about -5% to +5%: DOES NOT HOLD 50%, SAME SIGN 40%, HOLDS 10%.
+- Direction (call minus put on the same days) above 0: 75%. Shares after cost: above 0 (60%).
+
+## What follows (no reserved year anywhere; single options only)
+- STANDS: the form for new days is the SPY in-the-money call on an up signal ONLY when the VIX closed at 15 or more the day before (the level is
+  taken from the seen bands, not tuned), recorded forward in real prices; the unfiltered call is recorded beside it.
+- CONTRADICTED: the VIX filter is dropped; the unfiltered call goes forward and the weak years (2019-20, 2024-25) need another explanation, named in
+  the result.
+- Model V1 does not change on this file.
+
+train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfz_train2_v1.py bars | prep overlap | prep early | check | read`

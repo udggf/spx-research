@@ -22,3 +22,9 @@ held from Nov 2018. Written and committed before any number.
 
 ## Expected, written first
 - Far fewer than 20 trades a year outside March 2020 (a 0.20% HYG bar is rare). NOT FOUND about five in six.
+
+## Amendment 1 (independent review of `hygs_train2_v1.py`, before any number)
+- Unit error fixed: 1 bp of SPY at $680 is 6.8 cents (the script had 0.068, which would have made FOUND unreachable and every cent figure 100 times too small).
+- The "30 minutes before the shock" figure at the 10:05 bar wrapped to the day's last bar; it now starts at the 09:30 open. It is information only.
+- t in the FOUND bar is per trade; the t on day means is printed beside it. "Without March 2020" leaves out 24 Feb - 30 Apr 2020.
+- Bar arithmetic, the trigger, the speed gate (previous 60 sessions, no bridge) and one-trade-at-a-time were found correct.

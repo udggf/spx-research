@@ -1,4 +1,4 @@
-# PREREG: pool 1 (wide-screen survivors) on 2017-18 (written 8 Dec 2026 ~08:50 AEST, before any 2017-18 number for these inputs)
+# PREREG: pool 1 (wide-screen survivors) on 2017-18 (written 8 Dec 2026 ~08:45 AEST, before any 2017-18 number for these inputs)
 
 Plan: `PLAN_2026-12-08_candidate-votes-two-step_v1.md`. Owner's word for the kept-back years: 8 Dec 2026 ("I gave u approval", "Go").
 
@@ -26,3 +26,18 @@ Expected false passes by luck among 10: about 0.2.
 
 ## What follows
 A PASS / LEAN is listed as a candidate vote for card v2 (not added to the frozen card). Then pool 2 (the owner's rules), own prereg.
+
+## RESULT (8 Dec 2026 ~08:45 AEST, one run, `cv1_result_v1.json`): 0 PASS, 0 LEAN, 10 FAIL
+Parity 100% on 2,500 rows (2017-18, 502 days). Mean in the stated direction, cents, and score:
+- 15-minute doji just printed (UP): -0.9c on 280, score -0.13. 2017 +5.4, 2018 -7.8.
+- Far above the 4-hour swing (DOWN): -13.2c on 44, -0.63.
+- One-sided volume (DOWN): +12.5c on 53, +0.35.
+- 1-minute SL_B just printed (UP): -8.2c on 384, -1.02.
+- Long since a narrow hourly bar (DOWN): -28.5c on 169, -2.61: the OPPOSITE direction, in both years.
+- Long since a wide hourly bar (UP): +3.0c on 871, +0.58.
+- 30-minute profile imbalance (UP): +10.5c on 325, +1.02; both years positive (+9.4, +11.4). The nearest to a lean; under 1.5.
+- 15-minute trend stage (UP): +1.9c on 147, +0.13.
+- Failed-test top on 15m (DOWN): -1.9c on 752, -0.30.
+- Fresh 15-minute pivot (DOWN): -10.3c on 392, -1.67: opposite direction.
+Reading: the ten best of 1,776 tries were what luck produces; none carries to 2017-18, and two reverse. This confirms the wide screen's
+"scores spread like chance". 2017-18 is now read for these ten inputs only. Pool 1 is closed. Next: pool 2, the owner's rules.

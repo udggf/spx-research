@@ -1,4 +1,4 @@
-# PLAN: candidate votes for the hourly card, two steps (8 Dec 2026 ~08:50 AEST)
+# PLAN: candidate votes for the hourly card, two steps (8 Dec 2026 ~08:45 AEST)
 
 Owner, 8 Dec 2026: "Well we cutdoen input reserved years?" / "Go also test my rules were thry valid and useful? Evrything we workrd
 previously thay was close but not 100% clear could be a score".

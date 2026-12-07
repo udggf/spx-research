@@ -48,7 +48,7 @@ Part A holds 50% (the daily card's call lost in 2024, "no direction that year"; 
 - Both failing: the hourly card stands as frozen with no option-side filter; next angle for edge per trade = the entry itself (the first minutes
   after the decision), written first.
 
-## RESULT (7 Dec 2026 ~23:40 AEST = 13:40 UTC, `hox_result_v1.json`): Part A HOLDS; Part B RULE DOES NOT HOLD
+## RESULT (7 Dec 2026 ~23:30 AEST = 13:30 UTC, `hox_result_v1.json`): Part A HOLDS; Part B RULE DOES NOT HOLD
 
 Two starts stopped on my own script errors before any 2024-25 row was read (a parity line that wrongly required every SPX bridge trade to be in the
 SPY file, though SPX has files on days SPY had no same-day expiry; then a stray comment that cut a line). No number had been printed either time;

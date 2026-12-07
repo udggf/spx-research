@@ -8,3 +8,8 @@ Run only after the first pass through the night's queue; each is a NEW pre-writt
    trades at a slightly worse price. Risk said now: the runaway trades are bought 5 minutes later, after part of the move. Data: on file
    (`hen_trades_*_v1.csv` has the fill minutes). Years: the three periods of the entry test (shares) and its quote days (call). Variants of the
    entry idea tried so far: 3 (A, B, C); this is the 4th.
+
+## 2. Wide screen (8 Dec ~01:20 AEST): NOTHING NEW, scores spread like chance
+- 2a. Rare events pooled by family (about 20 families, 40 tries, bar 3.5), same screening years (2019-20, 10 Jan 2022 - 29 Dec 2023). Second look;
+  the first look was 1,776 single-input tries.
+- 2b. Description only: the frozen card's trades split by "a 15-minute doji just printed" (largest single score, 3.48, under the bar).

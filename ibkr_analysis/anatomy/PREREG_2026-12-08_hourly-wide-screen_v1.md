@@ -52,3 +52,35 @@ pass or lean.
 
 ## Expected (before the run)
 At least one PASS 15%; at least one LEAN 35%. The 58 inputs of the first hourly screen were the pick of these families and found nothing new.
+
+---
+# RESULT (8 Dec 2026 ~01:20 AEST = 7 Dec 15:20 UTC; one run, `hws_result_v1.json`)
+
+**NOTHING NEW. 0 PASS, 0 LEAN.**
+
+- Rows: 2,495 (499 days, 2019-20) and 2,480 (496 days, 10 Jan 2022 - 29 Dec 2023). Last day read 29 Dec 2023. Timing parity 99.12% (bar: 99%).
+- All ten sets had year files. 926 columns tried, 168 not tried (price levels, outcome-like names, non-numeric, constants; list in the result file).
+- 1,776 tries scored; 1,130 more had fewer than 40 rows in a period (mostly "turns" of rare event flags).
+- Largest score 3.48 (bar 4.5 / 4.0): "a doji has just printed on the 15-minute chart" (age turns LOW), next hour +15.4c (2019-20, 277 rows) and +45.9c
+  (2022-23, 243 rows). It appears twice (L3b and L4s are the same column), so it is one finding. Next: 4-hour swing-high distance turns HIGH -2.97;
+  order-flow imbalance proxy HIGH -2.76 (-88c / -20c); everything else under 2.7.
+
+## Why (mechanism, from the spread of all scores)
+The scores are spread like chance, in fact a little tighter: standard deviation 0.84; 34 of 1,776 tries (1.9%) above 2 in size where chance alone
+gives about 4.5%; 2 above 3 where chance gives about 5. So this is not "a few real things hidden under a strict bar": the whole table of
+indicator states, ages, levels and candle flags carries no more than chance about the next 60 minutes. By set, the largest score was: trend / state
+(L1) 2.51, levels (L2) 2.97, candles (L3b) 3.48, indicator events (L3c) 2.64, VIX context (L4) 1.36, the Nison / Grimes set (L4s) 3.48, wave tables
+2.76 and 2.04. What the card already uses (hourly NEW0 / RSI turns, stretch against the daily chart, contraction-day breakout) was found on 58
+hand-picked inputs; the other ~900 are mostly 1-minute and 15-minute states whose effect is over within minutes, not an hour.
+
+## What this does and does not say
+- It says: no single input, as a HIGH / LOW / ON state at the decision minute, is a new hourly vote. More single-input screens of these tables are
+  not worth running.
+- It does not say: combinations (two states together) or rare events pooled by family carry nothing; 1,130 tries were too rare to score alone.
+- The held-out years (2017-18, 2 Jan 2024 - 19 Nov 2025) were not read and stay clean.
+
+## Queued (improvement queue, second looks, not run tonight before the first pass of the other tests)
+1. Rare events pooled by family (for example "any bullish reversal candle just printed on the 15-minute or 1-hour chart"), so the 1,130 too-rare
+   tries are scored as about 20 families. Same years, bar 3.5 for about 40 tries.
+2. The 15-minute doji lead as a description on the frozen card's own trades (does the card's trade do better right after a 15-minute doji), not
+   as a new vote.

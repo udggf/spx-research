@@ -3811,3 +3811,4 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   the signal price / 0.03% under (5 min) / 0.06% under (10 min): all FAIL. The bid buys 9-25c better when filled but fills only 22-50% and the
   missed trades paid +5 to +32c each; money a year lower in most periods; call result does not repeat. One improvement queued (bid, then buy
   anyway at t+6). Next: wide screen of the earlier input sets (2019-20, 2022-23 only).
+- 8 Dec 2026 ~01:20 AEST. Hourly card WIDE SCREEN (`PREREG_2026-12-08_hourly-wide-screen_v1.md`, `hws_train2_v1.py`): 926 columns of the per-minute layer tables, 1,776 tries, 2019-20 and 10 Jan 2022 - 29 Dec 2023 only (2017-18 and 2024-Nov 2025 unread). 0 PASS, 0 LEAN, largest 3.48 (15-minute doji just printed). Scores spread like chance (sd 0.84). NOTHING NEW. Next: research reply 1 ideas 3, 5, 1, 2.

@@ -3518,3 +3518,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   already found the earnings premium gone since 2022. The dated-event route is closed; what holds is conditions on price with a large mean (part 3).
   Owner's "Go" for the part 3 read of 23 Dec 2020 - 7 Jan 2022: plan committed (7ba3f3e), script under independent review, rehearsal on seen days first.
   Owner, same message: "try not to modify finalised v1 parts": the four evidence lines I had added to `TRADING_MODEL_V1.md` are taken out again (file as at f4ec194).
+- **Crypto v2 at recorded asks (Amendment 2) RESULT, 7 Dec ~14:50 AEST**: flow inputs (perp premium, funding, Coinbase gap) NOT KEPT (+6.8% vs base +8.2%, same
+  logloss). Base model priced at the fit of 6,832 real t0-5 asks: no trades at margin 0.05, -4.9% at 0.03 -> BELOW the freeze bar, 2021 - 22 unread. But at
+  the recorded ask itself (3,416 windows): model 3c+ above ask+fee -> 236 trades, 59.3% at 0.511, +12.1% (t 2.0); 5c+ -> 58 trades, 63.8%, +24.2% (t 1.9).
+  The edge is against the ask of the moment, not the average price. Next: prereg + dry-run read of the real-ask rule; stage 2 on real asks.
+  Order path reviewed: no route to a real order without the owner's switch; fixes in v1.3 (window guard, cap rounded down, outcome-order check, safer switch script).

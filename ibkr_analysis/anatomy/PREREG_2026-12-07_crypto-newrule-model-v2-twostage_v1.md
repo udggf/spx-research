@@ -100,3 +100,25 @@ stand-in price. That prereg's rule: rescore before any freeze. This amendment is
   margin 0.05 gives mean >= +4% a trade with t >= 2 and >= 2 trades a day. Below that: no freeze, 2021 - 22 stay unread, and the next model work is named
   in the log (volatility forecast for the remaining 15 minutes; second-by-second order flow; stage 2 on the dry-run book's real asks).
 - Expected, written first: about +2 to +3% at margin 0.05 with fewer trades (roughly 2 - 3 a day); direct check positive but not significant. Below the bar.
+
+## Development log, continued (7 Dec 2026, ~14:50 AEST)
+- S1-flow (22 inputs + perp premium now / 15-min mean / 15-min change, funding, Coinbase minus Binance gap; `crypto_newrule_wf2_v1.py s1flow`):
+  logloss 0.68783 (S1-base 0.68781); margin 0.05 at the decision-time price: 4.1 a day, 62.2%, +6.8% a trade (t 4.1), 15 of 21 months
+  (S1-base 4.8 a day, 62.4%, +8.2%, t 5.3, 20 of 21). NOT KEPT: no gain in logloss, lower mean. Stage 1 stays S1-base.
+- Amendment 2 RESULT (`crypto_newrule_askfit_v1.py s1base`): BELOW THE FREEZE BAR. No freeze; 2021 - 22 stay unread.
+  - Real-ask fit on 6,832 side-asks: ask = 0.179 + 0.635 * table + 0.641 * (p_side - 0.5), resid sd 0.028. The real ask moves 0.64 for each point of the
+    model's lean (the print stand-in said 0.33): on average the market already prices about two thirds of what the model sees.
+  - S1-base at that price: margin 0.05 - no trades at all; margin 0.03 - 115 trades in 20 months, 58.3%, -4.9% a trade (t -0.6).
+    Expected (+2 to +3%, 2 - 3 a day) was wrong: against the AVERAGE real ask there is no edge left to trade.
+  - Direct check at the RECORDED ask (3,416 windows, 17.8 days, new-rule outcome): margin 0: 1,083 trades, 54.3%, +0.5% (t 0.2);
+    margin 0.03: 236 (13 a day), 59.3% at ask 0.511, +12.1% (t 1.98); margin 0.05: 58 (3.3 a day), 63.8% at 0.493, +24.2% (t 1.94).
+    By model-minus-ask bucket the return rises in order: <= -3c -9.0%, -3..0 -5.9%, 0..2c -1.4%, 2..4c +2.1%, > 4c +7.1%.
+    Margin 0.03 by week: +12.5% / +15.2% / +7.2%; with H +11.5% (164), against H +13.5% (72); BTC +8.5%, ETH +19.7%.
+    Frozen v1 on the same windows: margin 0.03 +6.1% (t 1.0), margin 0.05 +11.0% (t 1.0, 80 trades); last week -8.3%.
+  - Reading: the edge is not "model against the usual price" (that is priced) but "model against the ask at that moment": about 7% of windows have an
+    ask 3+ cents under the model's chance, and those won 59% at about 0.51. One-sided t about 2 on 18 days, mixed rule (old-rule asks, new-rule
+    outcome), so NOT proven. History before 16 Nov has no asks, so no back-test can settle it; the dry-run book can (192 real books a day; its
+    column take_ask_m05 is this rule at margin 0.05, and every book is kept so margin 0.03 can be scored too).
+- Next, named: (1) dry-run read of "buy when p_side >= real ask + fee + margin" on new-rule windows - prereg before the first read;
+  (2) stage 2 on real asks (inputs: p_side minus ask, spread, Up/Down depth, ask change t0-20 -> t0-5), first fit on the 3,416 old-rule books;
+  (3) volatility forecast for the remaining 15 minutes as a stage-1 input; (4) Antigravity's second-by-second order-flow inputs.

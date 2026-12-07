@@ -47,3 +47,14 @@
   +55.9, drop 17.6; no XRP +61.2, drop 12.5 (a coin picked after the fact); at most 1 / 2 orders a window +35.3 / +57.4 with drop 15.6 / 19.4 (worse);
   stake in proportion to edge +81.4, drop 18.7 (no help on the drop).
 - The forward reads report total, worst drop and worst day for: either, S1-base alone, M2 alone, both clear. Reported only; the decision lines above stand.
+
+## Addition (7 Dec 2026, ~15:49 AEST): the owner's criterion is the highest Sharpe ratio - written before the Sharpe ratios are computed
+**Owner, 7 Dec:** "The highest Sharpe ratio, like I always say." (asked: either model for most profit, or the blend alone for half the drop)
+- Candidates, fixed before computing: the four rules already named at the tested margin 0.03 - either model, S1-base alone, M2 alone, both models clear.
+  The margin is NOT chosen by Sharpe (0.03 already sits on this sample's peak; choosing it again would be a second selection). Other margins shown only.
+- Sharpe ratio = mean of the daily profit / its standard deviation, flat stake, fee 0.07 p (1 - p), best ask, 19 calendar days, x sqrt(365). Also shown:
+  the same on 15-minute windows (windows without a trade count 0), at the $10 fill, and with the published fee.
+- The rule with the highest daily Sharpe takes the dry run's order rule. A tie within 0.1 of annualised Sharpe goes to the rule with more total profit.
+- Known before computing: the review gave t of daily totals 2.17 for S1-base alone and 2.74 for M2 alone; either and both-clear are not known.
+- The forward reads rank the same four rules by Sharpe. The group lines above (dropped / confirmed) stay as written. With 19 days the ratios will not be
+  statistically separable; the choice is the owner's criterion applied to the evidence there is.

@@ -83,7 +83,7 @@ same inputs as S1-base (plus the flow block if S1-flow beats S1-base).
     profit may be the price fit under-charging there (the review's warning). Only real asks can settle it; the dry-run book records rv60 with every window.
   - None of M1 / M2 beats S1-base under the choosing rule, so M3 (calibration of the better of M1 / M2) is not run. S1-base leads; S1-flow pending.
 
-## Amendment 2 (7 Dec 2026, ~14:40 AEST, written before the rescoring is run): price the development trades at RECORDED asks, not at the print stand-in
+## Amendment 2 (7 Dec 2026, ~13:29 AEST, written before the rescoring is run): price the development trades at RECORDED asks, not at the print stand-in
 Why: `PREREG_2026-12-07_crypto-price-proxy-check_v1.md` RESULT - on the windows S1-base picks, the real t0-5 s ask is 2.8 - 3.6 cents above the fitted
 stand-in price. That prereg's rule: rescore before any freeze. This amendment is that rescoring. Nothing here reads 2021 - 22.
 - S1-flow (perp premium, funding, Coinbase gap) is logged below first; the variant choice was made at the old price as the rule above says.
@@ -101,7 +101,7 @@ stand-in price. That prereg's rule: rescore before any freeze. This amendment is
   in the log (volatility forecast for the remaining 15 minutes; second-by-second order flow; stage 2 on the dry-run book's real asks).
 - Expected, written first: about +2 to +3% at margin 0.05 with fewer trades (roughly 2 - 3 a day); direct check positive but not significant. Below the bar.
 
-## Development log, continued (7 Dec 2026, ~14:50 AEST)
+## Development log, continued (7 Dec 2026, ~13:31 AEST)
 - S1-flow (22 inputs + perp premium now / 15-min mean / 15-min change, funding, Coinbase minus Binance gap; `crypto_newrule_wf2_v1.py s1flow`):
   logloss 0.68783 (S1-base 0.68781); margin 0.05 at the decision-time price: 4.1 a day, 62.2%, +6.8% a trade (t 4.1), 15 of 21 months
   (S1-base 4.8 a day, 62.4%, +8.2%, t 5.3, 20 of 21). NOT KEPT: no gain in logloss, lower mean. Stage 1 stays S1-base.

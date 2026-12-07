@@ -1,4 +1,4 @@
-# PREREG: the real-ask rule on new-rule windows, forward (7 Dec 2026, ~15:00 AEST, Claude) - written before any forward window is scored
+# PREREG: the real-ask rule on new-rule windows, forward (7 Dec 2026, ~13:32 AEST, Claude) - written before any forward window is scored
 
 **Owner, 7 Dec:** "I know bid ask getting higher hurt us so is new rule impacted and can we put on pilot starting now". Goal unchanged: $5k to $50k a year.
 

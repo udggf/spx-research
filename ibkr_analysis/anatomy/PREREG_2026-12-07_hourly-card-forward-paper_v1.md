@@ -62,3 +62,10 @@ Paper only. No order is placed. Not financial advice: a rule measured on past da
   quotes with the reviewer's own code, differences 0.0; the added votes rebuilt by an independent loop, 0 differing rows.
 - Recorder `hc_fwd_record_train2_v1.py`: parity on Oct - Dec 2023 against the filed rows (52 of 52, same net, same move; the 24 Nov 2023 early
   close detected); independent review: see the section added below before the first counted session.
+
+## Option book: owner's word (7 Dec 2026, evening AEST)
+"10 cap approved as long as databento from friend 2 has it." So: US$0.10 for the life of this record, on the second friend's Databento account
+only (key loader `~/mm/gex/friend2_db_key_v1.py`; the key is never printed). That account's ledger (`~/mm/gex/friend2_spend.json`) shows US$23.99
+spent of the about US$120 the owner reported on 27 Nov 2026; the live balance cannot be read through the data API. The book has its own ledger
+(`hc_fwd/spend.json`: US$0.10 life, US$0.05 a run, US$0.01 a request, cost checked free and written before each request). It prices the stored
+trades after the fact, so every trade from 8 Dec 2026 is covered whenever the pricing script starts; that script gets its own review first.

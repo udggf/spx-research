@@ -48,3 +48,12 @@ and 96 with signal days 2016 - Nov 2025 (usual reserved-day filter, no event vet
 - The next test is named in the result.
 
 Script: `ecrfs_train2_v1.py`, reviewed by an independent agent before the run. train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I ecrfs_train2_v1.py`.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found no fault that would give a wrong result. Changes made before any number:
+1. The real-quote rows are used only where the option's own exit session is the next session in the price file (a missing option day could otherwise
+   pair a two-session option with a one-session move). Rows from 20 Nov 2025 are no longer even parsed.
+2. **High-VIX nights pay a dearer cost.** One-day options may cost more against VIX when VIX is high, which would have flattered the VIX > 28 leg.
+   A second k is taken from the real-quote sessions that follow a VIX close above 28 (if there are 15 or more); on every night after a VIX close above
+   28, signal or control, the cost uses the dearer of the two k. Both k are reported.
+3. The 0.8 bar on the model check is tested on the unrounded correlation. Signal nights dropped for a missing VIX close are counted in the result.

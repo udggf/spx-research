@@ -64,3 +64,46 @@ day's eventual low or high; the chosen strike is the true nearest $1 strike), ti
 One change before any number: the "puts in the crash" line is reported even with fewer than 5 trades, with its count. Said here: half days are dropped
 by list as well (the builder already skips them); a $0 exit still pays both commission sides and the first row in 15:55-15:58 is taken even with a zero
 bid (both a little harsh, as the plan's words). After the run `k_gap` is checked: every chosen strike should be within $0.50 of the level.
+
+## RESULT (7 Dec 2026): DOES NOT HOLD, both forms. The card's up side still picked direction; same-day options were too dear in 2019-2020 to pay for it.
+Script at the amendment 1 commit (`197c5af`, md5 3acdc79f...), run once (`sfc_result_v1.json`, md5 b70a6e58..., read-only on train2; `sfc_trades_v1.csv`).
+Frozen SPY figures of the check block reproduced (asserted). 495 trade days, 265 frozen; 109 frozen days had no same-day expiry file, 1 a half day;
+155 frozen trades costed (71 calls, 84 puts), none without an entry or exit row (both verdict figures identical). Every chosen strike within $0.50 of
+the level (no range leak). % of the price paid; median price paid $82 a SPY contract; entry spread 2.5%.
+
+**ALL: -16.2% a trade (t -1.86), 34% winners. DOES NOT HOLD. CALLS: -5.4% (t -0.46), 45% winners. DOES NOT HOLD.** Puts -25.4% (t -2.0).
+- Mid to mid: ALL -7.7%, calls +2.7%, puts -16.4%. Spread and commission cost 8 points here (4 on SPX): SPY same-day options of 2019-20 were thin.
+- The same trades in SPY cents (at $680): ALL +50.5, calls +76.6 (t 1.59), puts +28.5.
+- By year, ALL: 2019 -26.9% (t -2.5), 2020 -5.7%. Calls: 2019 -8.2%, 2020 -2.3%. Puts: 2019 -44.2%, 2020 -8.4%.
+- COVID window (20 Feb - 30 Apr 2020), 17 trades: ALL -18.6%; calls -6.0% (8); **puts -29.8% (9): "puts did not pay in the crash".** In SPY cents the
+  same 9 puts averaged +181 with a median of -167: one or two huge days, and options priced for them (median price paid $215).
+- By VIX, ALL: under 15 -25.4%; 15-20 -33.5%; 20-28 -11.5%; over 28 +4.7%. Calls: -17.1 / -15.2 / -2.7 / +14.6.
+- UNGATED -18.2% (303); REJECTED -20.3%.
+
+**Why, from the split (this is the finding):**
+- **The up signal's direction is the same in both periods.** On card-UP days the call beat the put at the same strike by 45 points here (-5.4% against
+  -50.0%); on the SPX days of 2022-25 it was 43 points (+20.1% against -22.7%). In SPY cents the call side made +77 here and +80 there.
+- **What differs is the price of owning any option that day.** The PAIR (call + put) lost 23.5% here (t -5.5; 2019 alone -29.9%); on SPX 2022-25 it
+  lost 8.1%, and about zero on card-UP days (-0.5%; here -25.7%). A call's result is roughly the pair's result plus half the gap between the sides:
+  -26 + 22 = about -5 here; 0 + 21 = about +20 there. The whole difference between the periods is the pair.
+- **The down signal has no direction in option terms here** (put -25.4%, call on the same days -25.7%), and little on SPX (11 points). The put side is
+  not a trade in either period.
+- My reading, not tested: same-day options became much cheaper relative to the move that follows once every weekday had an expiry (2022 on) and the
+  market for them deepened. In 2019-20 SPY had three expiries a week and a wide premium.
+
+**Against what was written first:** wrong on the level everywhere. ALL +5% to +20%: came -16.2%. CALLS +5% to +25%: came -5.4%. PAIR near -5%: came
+-23.5%. "Puts paid in the crash", 2 in 3: did not. Right on: 2019 weaker than 2020; OTHER side clearly negative. I priced these years as if options
+cost what they cost in 2022-25; they cost far more.
+
+**What follows (the CALLS DOES NOT HOLD branch: read by where it won and lost; nothing closed):**
+- The +20% a call of 2022-25 is NOT supported outside its own years as an ATM option. What IS supported on both periods: the card's up signal has
+  direction (45 points between the sides; +77 / +80 SPY cents a trade, about 58 to 70 trades a year).
+- So the open question on this lead is the instrument, and when same-day options are cheap enough to carry a 0.11% average move.
+- This also changes what the judge years mean: calendar 2021 is the old regime (three expiries a week, dear options); the reserved year is the present
+  one. Said to the owner.
+- **Next test, named now:** the up signal carried by an instrument that pays little for the day's volatility, on both periods, calls only:
+  (a) a call two strikes in the money (always inside the 2019-20 files, so no range leak; 0.5% in the money on SPX), and (b) a measure, known at the
+  moment of entry, of whether the option is cheap or dear (the price of the at-the-money pair against the usual move from that minute over the last 20
+  days), to see whether the ATM call pays when it is cheap in BOTH periods. Plan and review first. Honest label: the ATM outcomes of both periods
+  are now seen, so this is design on seen days; its judge is a reserved year or the forward tally.
+- Model V1 does not change on this file. 2021 and the reserved year stay closed until the owner says.

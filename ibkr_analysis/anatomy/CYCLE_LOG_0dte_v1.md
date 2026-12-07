@@ -3654,3 +3654,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   paid in the first 30-60 minutes; a call ahead at 30 minutes makes a further +16% (t 1.5), a put ahead gives back 15% (70% of them fall). Calls held, by
   year: +29.9 / +41.3 / +7.6 (2024) / +1.4; puts -3.0 / +3.8 / -25.3 / -11.2. Calls under VIX 15: -0.6%. Owner (7 Dec): the judges are calendar 2021 and the
   reserved year, on his word; the 2019-20 option read is optional. Next: the put side (card-DOWN days): is the buy-back after the first half hour a trade.
+- **Follow-through trade as a real same-day SPY option, 2019-2020 RESULT: DOES NOT HOLD (ALL and CALLS)**
+  (`PREREG_2026-12-07_follow-through-options-2019-2020_v1.md`, `sfc_train2_v1.py`, reviewed first, one read; owner: "2019, 2020 could be a good assessment
+  still because that's when COVID started"). 155 frozen trades with a same-day expiry file: ALL -16.2% (t -1.86), calls -5.4% (71, t -0.46), puts -25.4%
+  (84). 2019 -26.9%, 2020 -5.7%. COVID window: puts -29.8% (9): did not pay in the crash. Same trades in SPY cents: +50.5 (calls +76.6, puts +28.5).
+  The finding: on card-UP days the call beat the put by 45 points here and 43 points on SPX 2022-25; in SPY cents calls +77 / +80. What differs is the
+  price of owning any option: the pair lost 23.5% here (2019: 29.9%) against 8.1% on SPX (about 0 on card-UP days). The down signal has no direction in
+  option terms. My expectations were wrong on the level (ALL +5 to +20 written, -16.2 came; pair -5 written, -23.5 came). Reading: the up signal's
+  direction holds on both periods; the ATM same-day call pays only when same-day options are cheap (2022 on). 2021 = the old dear regime; the reserved
+  year = the present one. Next: the up signal carried by an in-the-money call, and a cheap / dear measure known at entry, on both periods (plan first).

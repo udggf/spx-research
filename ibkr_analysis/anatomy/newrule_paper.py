@@ -8,7 +8,7 @@ It records, for every BTC / ETH 15-minute window:
 the model's inputs and p at t0-5 s, the frozen rule's decision, and the REAL order books of both tokens read right after the decision.
 Outcomes are added from the settled market. Report: newrule_paper_report.py.
   ../venv/bin/python -u newrule_paper.py --model-dir ~/crypto_lab/model_newrule --out ~/crypto_lab/data/newrule_paper --until 2027-03-01T00:00:00"""
-import argparse, asyncio, json, math, os, time
+import argparse, asyncio, hashlib, json, math, os, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,7 +21,8 @@ import xgboost as xgb
 from newrule_feats import features, FEATS
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.3"   # v1.2: order path (dry run by default; owner's switch for real); v1.3: review fixes (window guard, cap rounded down, outcome order check)
+VERSION = "newrule_paper_v1.4"   # v1.4 (owner 7 Dec "do those now"): orders by the REAL-ASK rule (S1-base forward snapshot, 3c over ask + fee)
+# was "newrule_paper_v1.3"   # v1.2: order path (dry run by default; owner's switch for real); v1.3: review fixes (window guard, cap rounded down, outcome order check)
 # v1.1   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
 COINS = ("BTC", "ETH")
 BN = ("https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/api/v3/klines")
@@ -32,7 +33,8 @@ LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for 
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
 LIVE_STRATEGY = "newrule"
-EDGE_KEEP, CAP_MAX = 0.02, 0.65        # pilot orders: limit = min(best ask + 1c, floor(p_side - largest fee 1.75c - 0.02), 0.65); no order if the best ask is above that
+EDGE_KEEP, CAP_MAX = 0.03, 0.65        # pilot orders: limit = min(best ask + 1c, floor(S1-base p_side - largest fee 1.75c - 0.03), 0.65); no order if the best ask is above that
+# (PREREG_2026-12-07_crypto-newrule-realask-rule_v1.md, addition of 7 Dec: the order rule is the real-ask rule, not the fitted-price rule)
 
 
 class Bars:
@@ -116,15 +118,19 @@ class Model:
         self.F = json.load(open(d / "frozen_newrule_v1.json")); self.T = json.load(open(d / "price_table_newrule_v1.json"))
         self.b = xgb.Booster(); self.b.load_model(str(d / "frozen_newrule_v1.xgb")); assert self.F["feats"] == FEATS
         self.edges = np.array(self.T["edges"]); self.labels = self.T["labels"]
+        self.F2 = json.load(open(d / "frozen_newrule_s1base_fwd_v1.json")); assert self.F2["feats"] == FEATS    # S1-base forward snapshot (order rule)
+        self.b2 = xgb.Booster(); self.b2.load_model(str(d / "frozen_newrule_s1base_fwd_v1.xgb"))
+        assert hashlib.sha256(open(d / "frozen_newrule_s1base_fwd_v1.xgb", "rb").read()).hexdigest() == self.F2["model_sha256"]
 
     def decide(self, f: dict) -> dict:
-        p = float(self.b.predict(xgb.DMatrix(pd.DataFrame([{k: f[k] for k in FEATS}])))[0])
+        X = xgb.DMatrix(pd.DataFrame([{k: f[k] for k in FEATS}])); p = float(self.b.predict(X)[0]); p2 = float(self.b2.predict(X)[0])
         side = 1 if p >= 0.5 else -1; ps = max(p, 1 - p); al = f["H60"] * side
         lab = self.labels[int(np.clip(np.searchsorted(self.edges, al, side="right") - 1, 0, len(self.labels) - 1))]
         tab = self.T["table"][lab]["price"]; a, b, c = (self.F["price_fit_decision_time"][k] for k in "abc")
         fitp = a + b * tab + c * (ps - 0.5); hurdle = fitp + fee(fitp)
         return dict(p=p, side="Up" if side > 0 else "Down", p_side=ps, bin=lab, table_price=tab, fitted_price=fitp,
-                    take_m05=ps >= hurdle + 0.05, take_m03=ps >= hurdle + 0.03)
+                    take_m05=ps >= hurdle + 0.05, take_m03=ps >= hurdle + 0.03,
+                    p2=p2, side2="Up" if p2 >= 0.5 else "Down", p2_side=max(p2, 1 - p2))
 
 
 async def market_outcome(c, market_id: str):
@@ -231,17 +237,19 @@ async def main():
                         asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
                         r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,
                                  take_ask_m05=bool(asks) and r["p_side"] >= asks[0][0] + fee(asks[0][0]) + 0.05)
-                    if r.get("take_m05") and "skip" not in r and "books" in r:          # the frozen rule's buy -> the order path
-                        cap = min(math.floor((r["p_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 2c kept
+                    if "side2" in r and "skip" not in r and "books" in r:              # real-ask rule (S1-base): buy if the ask leaves 3c after the fee
+                        asks = r["books"][r["side2"]]["asks"]; r["best_ask2"] = asks[0][0] if asks else None
+                        cap = min(math.floor((r["p2_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 3c kept
                         tok_ok = mk[x].get("outcomes") == ["Up", "Down"] and bool(mk[x].get("market_id"))   # token order and a market to settle against
-                        it = None if not tok_ok else live_exec.make_intent(t0, x, r["side"].upper(), mk[x]["tok_up" if r["side"] == "Up" else "tok_dn"], asks,
+                        it = None if not tok_ok else live_exec.make_intent(t0, x, r["side2"].upper(), mk[x]["tok_up" if r["side2"] == "Up" else "tok_dn"], asks,
                                                                            cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
-                        r["order"] = dict(cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"best ask above cap {cap}"))
+                        r["order"] = dict(rule="real-ask 3c, S1-base", side=r["side2"], cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"best ask above cap {cap}"))
                         if it is not None:
                             task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(keep.discard)
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
                 msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
-                                 f"{'TAKE' if r.get('take_m05') else 'pass'}{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
+                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} {'ORDER' if (r.get('order') or {}).get('sent') else 'pass'}"
+                                 f"{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
                 print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
                 await settle(c, out, done)
                 if isinstance(EX, live_exec.SignerExecutor):

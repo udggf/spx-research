@@ -34,3 +34,17 @@ proven. Only real new-rule books can settle it. The dry-run book `ct-newrule` re
 ## Not in this test
 - Real money. The pilot switch is the owner's command only (`go_live_newrule.sh`); the order path stays a dry run.
 - Stage 2 on real asks (spread, depth, ask change t0-20 -> t0-5): separate prereg once this book has about 7 days.
+
+## Addition (7 Dec 2026, ~14:05 AEST, before any forward window is scored): review of the old-rule evidence, and the dry-run order path now follows this rule
+Owner, 7 Dec: "Do those now and fable review opus. Trading on realistic edge is what i need not fake ones."
+- Review (script `crypto_newrule_realask_review_v1.py`, books with depth and ACTUAL settlements from `crypto_oldrule_books_rich_v1.py`, 3,482 windows):
+  the rebuilt new-rule outcome equals the market's actual settlement on 99.1% of windows, so the rule mix is not what made the result. On the actual
+  settlement, S1-base at margin 0.03: 241 trades, 58.5% at ask 0.511, +10.5% a trade (t 1.74); filling $100 through the book +8.2% (t 1.38; average
+  fill 0.523; size at the best ask: median $28). Margin 0.02 +3.2% (t 0.7), 0.04 +6.2% (t 0.7), 0.05 +20.1% (t 1.6): positive at every margin but
+  not in order and none past t 2. Frozen v1 at 0.03: +6.0% (t 1.0), last week -8.3%. Honest size of it: somewhere between 0 and +10% a trade.
+- Open cost item: the fee is assumed 0.07 * p * (1 - p) for both coins; the markets report fee rate 0.05 (BTC) and 0.01 (ETH) under two fee types and
+  no real fill has been checked against the charge. Until checked, results carry the assumed fee.
+- Dry-run order path from v1.4 (`newrule_paper.py`): the S1-base snapshot's side; limit = min(best ask + 1c, cap), cap = (p_side - 1.75c - 3c) rounded
+  DOWN to the cent, never above 0.65; no order if the best ask is above the cap. This is the rule above with the largest fee and a rounded-down cap,
+  so it sends a little less often than the paper rule. The orders are a dry run (ledger `data/newrule_live_dryrun`); the paper read above is unchanged
+  and stays the test. Real orders only by the owner's switch.

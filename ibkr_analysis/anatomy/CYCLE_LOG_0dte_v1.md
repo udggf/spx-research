@@ -3724,3 +3724,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   51%; under VIX 15 right 45%, 15 and over right 64% / +61 cents); days small (median move after entry 0.24%). All years, ITM call: 2017 -0, 2018 -7,
   2019 +3, 2020 +1, 2022 +22, 2023 +19, 2024 -6, 2025 +5. Stands in three periods: nothing under VIX 15. Next named: paper recorder of the up signal
   with prior-day VIX 15 and over (SPY ITM call, votes from its own feed), unfiltered beside it; needs the owner's go (goal case stated to him).
+- **Stronger votes screen, 7 Dec ~23:30 AEST: none found** (owner: "look for stronger votes ... we tested so many ta trend, time to use them";
+  `PREREG_2026-12-07_stronger-votes-screen_v1.md`, `svs_train2_v1.py`, `svs2_train2_v1.py`, `svs3_train2_v1.py`; screens, not reviewed). The 58 built
+  TA / trend measures, one trade a day held to 15:55, excess over the time-matched average move, three periods (2017-18, 2019-20, 2022-25), pass =
+  one sign in all three + pooled t 3.3: as states 0 of 122 (max |t| 1.9), ten confluence states and mirrors 0 of 20 (pullback in an uptrend t -2.1;
+  card signal on a trend day +17 / +12 / +27 cents, t 1.1), as events 0 of 109 (NEW0 1-hour turns high +47 / +53 / +19, t 2.4; three hourly
+  "turns weak" events t -2.0). Thread: hourly momentum carries on. The card's own up signal is +24 / +30 / -8 cents over the average day. Next: votes
+  from outside SPY's chart (other markets at the same minute; the option market), and the free paper recorder (card + the hourly-turn event).

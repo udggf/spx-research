@@ -73,3 +73,20 @@ The first screen asked "is the measure high / low". TA is normally used at the t
 day at the first event; same in / out, same excess measure, same three periods, same cut-offs, same pass rule as the first screen (one sign in all
 three periods, at least 40 trades in each, pooled t 3.3 or more; LEAN 2.5 to 3.3). Script `svs3_train2_v1.py`, result `svs3_result_v1.json`.
 Expected: 0 to 2 passes.
+
+## RESULT of the event screen (7 Dec 2026, `svs3_result_v1.json`): 109 events, 0 PASS, 0 LEAN
+
+- Closest: **NEW0 1-hour turns high** (rises into its top third): +47 / +53 / +19 cents over the average day, one sign in all three periods, pooled
+  t +2.42 on 109 / 65 / 65 trades. LEAN starts at 2.5, PASS at 3.3; with 109 events tried, one t of 2.4 is what chance alone gives.
+- Three "turns weak" events also keep one sign in all three periods, as DOWN leans: daily Bollinger position falls into its low third (-61 / -90 / -48,
+  t -2.0), RSI 1-hour turns low (-41 / -103 / -6, t -2.0), a bigger chart becomes stretched low (-26 / -39 / -10, t -2.0).
+- Common thread of the four: a turn on the HOURLY scale tends to carry on for the rest of the day (momentum, not reversal). It is the same family as
+  the card's own hourly-turn vote. None is strong enough to add as a vote.
+
+## Whole screen: 251 states / combinations / events of the built TA and trend measures; none passes; the largest pooled t is 2.4
+
+What this says: on SPY's own chart, at a 5-minute decision held to 15:55, none of the built measures tells the rest of the day's direction better than
+the present card does (its first up signal: +24 / +30 / -8 cents over the average day). Trend-following states do slightly worse than an average day
+in 2019-2025; dip-buying inside an uptrend does worse (t -2.1); the only repeated lean is hourly momentum carrying on. Part of the card's "right 56-62%
+of the time" is the market's own upward drift: measured against the average move from the same minute its edge is about +25 cents, not +80.
+Not reviewed (a screen). Every period used is a seen period.

@@ -34,7 +34,7 @@ intraday ideas on 5-minute or 10-minute bars. Carbon was NOT told about Model V1
   a failed intraday signal is on the do-not-propose list. This differs as a rare-event version (one large HYG bar against SPY), so it is a close variant, not a repeat.
 - Claim status: asserted. The frequency is not counted ("4-sigma bars at a 5% rate" does not add up). Carbon's own expected gain is +8 to +13 cents after cost,
   about +2% of premium a trade: even as hoped it adds about +5% a year at 10% size, far from the goal.
-- Status: TESTED 7 Dec on shares (see `PREREG_2026-12-07_carbon-r2-hyg-shock_v1.md`).
+- Status: TESTED 7 Dec on shares: NOT FOUND (`PREREG_2026-12-07_carbon-r2-hyg-shock_v1.md`): 15 trades in 5.45 years (2.8 a year), -154 cents, 47% right; SPY had already moved before the HYG bar.
 
 ## Carbon's closing advice
 - "If this fails, stop looking for a 5m / 10m long-option rule; trade micro futures." Not taken as a verdict: futures are outside the owner's rules, and the

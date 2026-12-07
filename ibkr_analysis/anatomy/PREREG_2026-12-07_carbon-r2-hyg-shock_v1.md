@@ -28,3 +28,14 @@ held from Nov 2018. Written and committed before any number.
 - The "30 minutes before the shock" figure at the 10:05 bar wrapped to the day's last bar; it now starts at the 09:30 open. It is information only.
 - t in the FOUND bar is per trade; the t on day means is printed beside it. "Without March 2020" leaves out 24 Feb - 30 Apr 2020.
 - Bar arithmetic, the trigger, the speed gate (previous 60 sessions, no bridge) and one-trade-at-a-time were found correct.
+
+## RESULT (7 Dec 2026, after Amendment 1; train2 `cid/hygs_result_v1.json`): NOT FOUND
+- Window 25 Feb 2019 - 19 Nov 2025 less the reserved gap, 5.45 years. HYG 5-minute bars of 0.20% or more between 10:05 and 14:45: 569 in all.
+- **The rule: 15 trades, 2.8 a year (bar 15: FAILS; Carbon claimed 20-25), mean -154 cents (bar +20: FAILS), t -0.59, right 47% (bar 53.5%: FAILS).**
+  11 of the 15 are in 2020 (-561 cents, 27% right); 2022: 2; 2025: 2. Buys -631 cents (7), sells +263 (8). Outside 24 Feb - 30 Apr 2020: 5 trades, all right
+  (+821 cents), too few to read.
+- Carbon's falsifier: SPY had already moved +174 cents in HYG's direction over the 30 minutes before the shock (73% of cases): HYG was catching up, not leading.
+- Profile (information): no threshold or hold stands out. 0.10%: 39 trades at 60 minutes, +54 cents (t 0.4), 49% right; 0.15%: 22, -35; 0.25%: 8, -270. The shock
+  with any SPY bar: 134 trades, -50 cents, 52%. No speed gate, 0.10%: 130 trades, +31 cents (t 0.6), 50% right. Slow markets, 0.10%: 36, +57 (t 1.2).
+- Against the expectation written first (far fewer than 20 a year; NOT FOUND five in six): as expected.
+- Closed. With cycle 21, HYG leading SPY at 5 minutes is closed in both the plain and the rare-event form.

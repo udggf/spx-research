@@ -3458,3 +3458,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **New-rule crypto model, forward entries (prereg only, 7 Dec; `PREREG_2026-12-07_crypto-newrule-forward-entries_v1.md`):** the frozen model is scored after
   the fact on real prints for 7 - 20 Dec, read on or after 21 Dec. Primary: margin 0.05, buy just before the open (taker). Development check 4 - 6 Dec: a resting
   bid fills mostly when wrong (unfilled ones won 70 - 100%), so it is no better than a taker; buying at the open costs 2 - 4 cents more than just before it.
+- **Carbon round 2 (owner paste, 7 Dec)** (`research/CARBON_2026-12-07_round2-ideas.md`): headline "no edge for an option buyer; sell premium or use futures" is an
+  opinion written without knowledge of Model V1 and its ways out are outside the owner's rules. Idea 1 (S&P 500 additions / deletions, closing flow in the other 499):
+  new, evidence asserted not measured, to test on shares. Idea 2 (Fed reverse repo drop): parked, the balance is near zero so it cannot fire forward.
+  **Intraday idea (HYG 0.20% 5-minute bar against SPY in the fastest tenth) RESULT: NOT FOUND** (`PREREG_2026-12-07_carbon-r2-hyg-shock_v1.md`): 15 trades in 5.45
+  years (2.8 a year; Carbon claimed 20-25), -154 cents, 47% right, 11 of 15 in 2020; SPY had already moved before the HYG bar (HYG catches up). Closed with cycle 21.
+  Next: Idea 1 on shares (change list from free sources first), then the depth-as-size split inside the exhaustion close rule.

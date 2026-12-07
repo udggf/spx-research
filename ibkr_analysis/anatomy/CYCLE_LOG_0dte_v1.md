@@ -3692,3 +3692,11 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   losing trades have been saved). 574 trades, Polymarket minute prices, exit 2c under + fee: HOLD +76.2 (Sharpe 12.0); take-profit 0.80 - 0.95 +24 to +55
   (Sharpe 4.9 - 9.7); stops 0.30 / 0.20 +21 / +40 (4.7 / 7.5). TP90 sold 288 eventual winners to save 7 losers. Pilot LIVE since 20:04 AEST (owner's switch,
   either model, limit = cap, stake 3). Next: stake by which model cleared, weights written before the forward read.
+- **Up signal as a single SPY same-day call, 2022-2023 RESULT: the in-the-money call KEEPS the SPX result (+16.9%, t 1.95, +$39 on $261)**
+  (`PREREG_2026-12-07_up-signal-spy-single-options-2022-2023_v1.md`, `sfy_train2_v1.py`, reviewed first, one run, seen days; owner 7 Dec: "no call
+  spread just single options i thought that was what we do": spreads are not carried forward). 99 up trades. ITM call (2 strikes in): +16.9%, 55%
+  winners; same 91 trades SPY +18.6 vs SPX +17.9. ATM call +23.7% (t 1.75), 7.1 points under SPX (t -3.67). Put on the same days -37.5%. 2022 +10.8,
+  2023 +21.7. Down side (shown): ITM put +9.6% (t 1.07), 2022 only. Description (not reviewed): ITM call by VIX band: SPX under 15 -2.7, 15-20 +8.2,
+  20-28 +14.3, over 28 +31.9; SPY 2019-20 -1.6 / -3.5 / +6.3 / +4.4. Lead: instrument question answered (one SPY ITM call = the SPX call); it paid in
+  the two volatile years, little in calm ones. Next: 2017-2018 as an untouched open check with the VIX prediction written first (votes rebuilt from
+  the 2016-2023 minute file and verified on the overlap; plan first); then a forward recorder.

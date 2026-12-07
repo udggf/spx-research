@@ -59,3 +59,51 @@ Changes before any number:
    trade is priced only if its day also has an SPY same-day file (before mid-November 2022 SPY had no Tuesday or Thursday expiry).
 3. The gap to SPX is also computed on the figure that costs a missing exit at $0; KEEPS uses the lower of the two gaps. Both labels are stored.
 4. The depth of the SPX in-the-money call on the common trades is shown beside SPY's.
+
+## RESULT (7 Dec 2026): the SPY in-the-money call KEEPS the SPX result: +16.9% a trade (t 1.95), +$39 a contract on about $261. The SPY ATM call HOLDS (+23.7%) but runs 7 points under SPX.
+Script at the amendment 1 commit (`f018d99`, md5 ea751b78...), run once (`sfy_result_v1.json`, md5 41eef2ca..., read-only on train2; `sfy_trades_v1.csv`).
+Frozen trades 10 Jan 2022 - 29 Dec 2023: 116 up, 124 down; 17 of each had no SPY same-day file (Tuesdays / Thursdays before mid-November 2022);
+no half day; no trade left out by the range guard. 99 up trades priced (one in-the-money call had no entry quote), 107 down. No missing exit, so the
+second figure equals the main one. Seen days, the two best years: an instrument check. % of price paid.
+
+**Card UP, single calls bought and sold at 15:55 (the verdict):**
+- **In-the-money call (2 strikes in, about 0.47% in the money): +16.9% a trade (t 1.95)**, 55% winners, median +18%, **+$39 a contract** on a median
+  price of $261; entry spread 1.4%. HOLDS. 2022 +10.8% (43 trades), 2023 +21.7% (55).
+- **Against SPX on the same 91 trades: SPY +18.6%, SPX +17.9% (0.65% in the money): +0.7 points (t 0.52). KEEPS THE SPX RESULT.**
+- **ATM call: +23.7% (t 1.75)**, 46% winners, median -11%, +$25 a contract on $133; entry spread 1.1%. HOLDS. 2022 +10.6%, 2023 +34.1%.
+- Against SPX on the same 92 trades: SPY +25.1%, SPX +32.2%: **-7.1 points (t -3.67)**: more than 5 under, so by the written rule it does NOT keep the
+  SPX result. About $9 a contract; the $1.30 commission is 1% of a $133 option and the 15:55 bid on a cheap option gives up more.
+- Direction: the put at the same strike on the same days lost 37.5%; call minus put +61 points (t 2.84). Shares +110 cents (t 2.04).
+- Entry time (in-the-money / ATM): 09:45-10:00 +38.0% (t 2.45, 33 trades) / +55.1%; 10:05-10:30 -0.1% / -7.0%; 10:35-12:00 +22.1% / +30.2%; later
+  -17.3% / -14.4% (11 trades). Same shape as SPX on these days; not the shape of 2019-20.
+
+**Card DOWN, single puts (shown only):** ATM put +8.8% (t 0.59), in-the-money put +9.6% (t 1.07), +$19 a contract; 2022 +19.9% / +17.5%, 2023 +1.6% /
++4.5%. The call on the same days lost 37.1%. These 107 days include January-April 2022 (a falling market), which the SPX files did not hold. Not a
+trade on this evidence: positive in one falling year, and the down signal lost in 2019-20 and in 2024-25.
+
+**Against what was written first:** in-the-money "+13% to +20%, HOLDS 65%": came +16.9, HOLDS. ATM "+22% to +38%, HOLDS 60%": came +23.7, HOLDS.
+SPY minus SPX for the ATM call "between -4 and +2": came -7.1 (worse). KEEPS "60%": yes for the in-the-money call, no for the ATM call. Puts on
+down days "-10% to 0": came +9 (better; 2022).
+
+**Description on seen days, not reviewed: the up signal's in-the-money call by the VIX close of the day before, all six open years.**
+- SPX 2022-25: VIX under 15 -2.7% (41 trades); 15-20 +8.2% (72); 20-28 +14.3% (70); over 28 +31.9% (20).
+- SPY 2019-20: under 15 -1.6% (19); 15-20 -3.5% (14); 20-28 +6.3% (23); over 28 +4.4% (15).
+- Same lean in both periods: nothing when the VIX is under 15, paid when it is over 20. It is not clean year by year (2023: 15-20 +40.6%, 20-28
+  +0.4%; 2025: 15-20 -5.6%, 20-28 +37.0%). 2024, the losing year, had 16 of its 40 up trades under 15 (-11.9%). It matches the share-level note of
+  this morning ("VIX under 15 is flat in every year"). Chosen after seeing both periods: a prediction to test, not a rule.
+
+**Where the lead stands, plainly:**
+- The instrument question is answered: the scorecard's up signal as ONE SPY in-the-money call, bought at the signal and sold at 15:55, gives what
+  the SPX call gives (within a point), at about $260 a contract.
+- What it gave by year (SPX figures; SPY tracks them): 2022 +22%, 2023 +19%, 2024 -6%, 2025 +5%; 2019 +3%, 2020 +1% (SPY, older costs).
+- The weak point is not the instrument. It is that the call paid in the two high-volatility years and little in the calm ones.
+
+**What follows (no reserved year; single options only):**
+- **Next test, named now: an untouched open period, 2017-2018, with the prediction written first.** 2017 was the calmest year on record (VIX about
+  11) and 2018 had two volatile stretches. Prediction: the up signal's in-the-money SPY call makes about nothing while the VIX is under 15 and is
+  positive when it is over 20. The five votes must first be rebuilt from the 2016-2023 SPY minute file (known bad wicks; QQQ / IWM minutes for gate E
+  are not on file before November 2018), checked on the months where both sources exist, and only then costed on the 2017-2018 SPY same-day quotes.
+  Own plan and review first. If the rebuild cannot reproduce the votes on the overlap, it is not run and the result says so.
+- A forward recorder for the SPY in-the-money call on new days is the piece after that; whether it trades every up signal or only above a VIX level
+  is what the 2017-2018 check decides.
+- Model V1 does not change on this file.

@@ -1,0 +1,43 @@
+{
+ "feats": [
+  "H30",
+  "H60",
+  "H90",
+  "late_share",
+  "last5",
+  "range60",
+  "r1m",
+  "r3m",
+  "r5m",
+  "r15m",
+  "r60m",
+  "r240m",
+  "rsi14",
+  "rv60",
+  "vratio",
+  "taker5",
+  "taker15",
+  "x_H60",
+  "x_r5m",
+  "hour",
+  "wday",
+  "is_eth"
+ ],
+ "params": {
+  "objective": "binary:logistic",
+  "eta": 0.05,
+  "max_depth": 4,
+  "min_child_weight": 500,
+  "subsample": 0.7,
+  "colsample_bytree": 0.7,
+  "nthread": 8,
+  "seed": 0,
+  "eval_metric": "logloss"
+ },
+ "rounds": 300,
+ "n_train": 275698,
+ "t0_min": 1672531200,
+ "t0_max": 1796600700,
+ "weight": "0.5^(age months/12) at 2026-12-07",
+ "model_sha256": "e6abb7bddc3914504f638351fc641b2edd3d79f9e4b9fdc54883bf7b385f3175"
+}

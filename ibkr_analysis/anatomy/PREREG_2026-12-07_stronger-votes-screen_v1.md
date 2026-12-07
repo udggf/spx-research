@@ -390,3 +390,20 @@ and 22:05 AEST, each rule committed before its run. Nothing else changes.
   2.57 (down 1.91 to 1.81) and two rows at 2.5 points; the 3-point rung is identical either way.
 - Notes: the quote files' strike range follows the day's final high and low (no code uses it; no trade was lost to it); the three best days of
   each period sum to 206 / 211 / 153 points against period totals of 210 / 148 / 115; before spread and fee the call is +4.6 / +4.1 / +5.3%.
+
+## Description (7 Dec 2026, after the freeze): trading days a year, Model V1 and the two cards
+
+Owner's question: how many trading days a year do the daily and hourly cards add to Trading Model V1, and what is the total. Description only, no verdict,
+nothing chosen from it. Script `svs12_days_diag_train2_v1.py`, result `svs12_days_diag_v1.json`. A trading day = a day a new trade is opened. Model V1 =
+union of F1 (`~/dipq/plan.json`, SPY), setup 1 (`setup1_call_result_v1.json`, list covers Nov 2022 - Sep 2025 only) and the exhaustion close
+(`ecr_result_v1.json`). Periods: 2 May 2022 - 18 Nov 2025 / 2019-20 / 2017-18. Days a year:
+
+- Model V1 alone: 25.7 / 20.7 / 16.6 (the two earlier periods lack the setup 1 list, so they are low).
+- Daily card, weighted 2.5 points, hold to close: 10.2 / 19.2 / 9.0 days, all new (0 on a V1 signal day). V1 + daily = 35.9 / 39.9 / 25.6.
+- Daily card, five equal votes (v1): 39.0 / 41.4 / 35.6 days, new 36.7 / 39.9 / 34.1. V1 + daily = 62.4 / 60.6 / 50.7.
+- Hourly card, 3 points: 42.9 / 44.4 / 40.7 days (77.4 / 93.9 / 85.8 trades), new 40.7 / 43.4 / 40.7. V1 + hourly = 66.4 / 64.1 / 57.2.
+- V1 + weighted daily + hourly: 68.1 / 66.7 / 57.2. V1 + five-vote daily + hourly: 85.6 / 82.3 / 75.8.
+- Daily and hourly card on the same day: weighted 8.5 / 16.7 / 9.0 a year (most of the weighted card's days); five-vote 18.9 / 21.7 / 15.6.
+
+Reading: the hourly card is what adds days (about 41 a year beyond Model V1). The weighted daily card adds about 10-19 on its own but nearly all of
+those are days the hourly card trades too, so on top of V1 + hourly it adds about 2. Days counted are not money: see additions 7-8 for what the trades paid.

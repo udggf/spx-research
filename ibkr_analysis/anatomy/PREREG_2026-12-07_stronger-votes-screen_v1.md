@@ -150,3 +150,23 @@ were losers in all three periods (-14.5% / -8.2% / -14.6% on 10 / 3 / 7 trades);
 **Where the card stands after today.** In shares the card as traded beats the average day in all three periods (+88 / +89 / +41 cents, v2
 +95 / +82 / +55): the direction is real and small, about 0.12% of the index a trade. The call turns that into money only when days are large
 (2022-2023). Extra votes from SPY's own chart do not change that: the nine-vote card trades nine in ten of the same trades.
+
+## Addition 5, written before any number: score-weighted card and a higher bar (owner, 7 Dec: "i think this is good practice maybe we try for 6
+points to clear for a trade to be initiated")
+
+**Weights = each vote's own filed score, one decimal** (state screen for the five original votes, event screen for the four added ones).
+Up points: hourly turn 0.3, solid candle 0.0, push from the far side of the daily band 1.4, quiet-day breakout 1.1, heavy-volume candle 0.4, NEW0
+1-hour turns high 2.4. Down points: hourly turn 0.2, solid candle 0.1, push 0.4, quiet-day breakout 1.3, heavy-volume candle 0.4, RSI 1-hour turns
+low 2.0, a bigger chart turns stretched low 2.0, daily Bollinger turns low 2.0. Net = up points minus down points at each 5-minute decision.
+
+**The bar.** With these votes the up side can reach 5.6 points at most (every up vote on at once), so 6 cannot be reached on the side we trade. The
+owner's idea is therefore tested as a ladder: an up trade at the first decision of the day with net of at least 1, 2, 3, 4 and 5 points. If asking
+for more points is good practice, the result per trade should rise up the ladder.
+
+**Measured** as before in the three periods: (1) first signal, no gates, cents over the average day; (2) as traded with gates A, C, D (reviewed
+chain, votes scaled in memory), shares over the average day and after the 9-cent cost; (3) the gated up trades as the SPY in-the-money call on the
+quote days (reviewed fills). **Reading:** A HIGHER BAR HELPS if the excess of measure 2 rises from 2 to 3 to 4 points in each of the three periods;
+HELPS IN PART if it rises from 2 to 3 in each; else NO STEADY GAIN. Rungs with fewer than 15 trades in a period are shown and not judged.
+**Caution written first:** the weights come from these same days, so every rung looks better here than it will on new days; the ladder shows the
+shape, not the size. Expected: trades fall fast up the ladder (few at 4+); HELPS IN PART 40%, NO STEADY GAIN 45%. Script `svs6_train2_v1.py`
+(not reviewed), result `svs6_result_v1.json`.

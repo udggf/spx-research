@@ -4,7 +4,8 @@ Points the bot's REAL-MONEY part at the new-rule pilot (data/newrule_live, logs/
 (data/live_pilot) out of it. Paper head-start posts are untouched. The old ledger file itself is NOT deleted. Each replacement must match exactly once."""
 import shutil, sys
 
-f = sys.argv[1]; s = open(f, encoding="utf-8").read(); shutil.copy2(f, f.replace("discord_notify.py", "discord_notify.before_20261207_newrule.py"))
+f = sys.argv[1]; s = open(f, encoding="utf-8").read(); shutil.copy2(f, f[:-3] + ".before_20261207_newrule.py")
+crlf = b"\r\n" in open(f, "rb").read()      # the bot's file has Windows line endings: keep them, so the diff is only the change
 R = [
  ('LIVE_DIR = "data/live_pilot"               # the real-money head-start pilot\'s ledger folder (live_exec.SignerExecutor)',
   'LIVE_DIR = "data/newrule_live"             # 7 Dec 2026 (owner: old ledger no longer needed): the NEW-RULE pilot\'s ledger; was data/live_pilot (head start)\n'
@@ -16,11 +17,17 @@ R = [
  ('    L = [f"💵 **LIVE pilot (`hs50f`, real money)** — {head}"', '    L = [f"💵 **LIVE pilot (new rule, real money)** — {head}"'),
  ('            out.append(f"💵 **LIVE · Crypto Head Start pilot is ON (`hs50f`, real money)** — up to',
   '            out.append(f"💵 **LIVE · Crypto new-rule pilot is ON (real money, BTC / ETH / SOL / XRP)** — up to'),
+ # the two lines below are used by nothing once live_state reads the new log; the header note is brought up to date
+ ('HS_LOG = "logs/headstart_paper.log"        # the recorder\'s log: its start lines say whether the pilot is on\n', ''),
+ ('_LIVE_ON_RE = re.compile(r"at up to \\$([\\d.]+).*?daily loss stop \\$([\\d.]+), budget \\$([\\d.]+)")\n', ''),
+ ("one when it is stopped (live_events). These read the pilot's own ledger (data/live_pilot/intents.csv) and the recorder's\n",
+  "one when it is stopped (live_events). Since 7 Dec 2026 these read the NEW-RULE pilot's ledger (data/newrule_live/intents.csv)\n"
+  "and the new-rule recorder's log (the head-start pilot's ledger, data/live_pilot, is no longer read); the recorder's\n"),
 ]
 for a, b in R:
     assert s.count(a) == 1, (s.count(a), a[:70]); s = s.replace(a, b)
 a0 = s.index("    f = root / HS_LOG\n"); a1 = s.index("def live_text(root: Path, n: int = 12) -> str:")
-new = '''    f = root / LIVE_LOG                      # 7 Dec 2026: the new-rule recorder prints "order path: LIVE: stake $3.00 (ceiling $25), daily stop $10, budget $10, ..."
+new = r'''    f = root / LIVE_LOG                      # 7 Dec 2026: the new-rule recorder prints "order path: LIVE: stake $3.00 (ceiling $25), daily stop $10, budget $10, ..."
     if not f.exists():                       # or "order path: dry run (reason)" at every start
         return None
     with open(f, "rb") as fh:
@@ -36,4 +43,4 @@ new = '''    f = root / LIVE_LOG                      # 7 Dec 2026: the new-rule
 
 
 '''
-s = s[:a0] + new + s[a1:]; open(f, "w", encoding="utf-8").write(s); print("patched", f)
+s = s[:a0] + new + s[a1:]; open(f, "w", encoding="utf-8", newline="\r\n" if crlf else "\n").write(s); print("patched", f)

@@ -1,0 +1,23 @@
+# PREREG 7 Dec 2026: SPY's near-miss exhaustion closes, share stage (one cell)
+
+Follows the QQQ / DIA / IWM result of today (other funds add nights but not edge; more nights must come from SPY's own signal). Free: data held. Written and
+committed before any number. Record check: no test of this cell is on file (the frozen rule's close-position limit of 0.15 was taken from the playbook as written
+and never varied).
+
+## Rule (one cell, fixed now)
+- The frozen exhaustion close rule on SPY (`ecr_train2_v1.py`) with ONE change: the close position in the day's range (IBS at 15:56) is above 0.15 and at most
+  0.30, instead of at most 0.15. Regime, stretch A or B, the FOMC / CPI / jobs veto, entry at the 15:57 close and the exit are unchanged.
+- A near-miss night is taken only when, on what is known at the close of D: no frozen-rule trade is open over the night of D, the frozen rule did not signal on
+  D-1, and no Trading Model V1 day (F1, setup 1 from Nov 2022) falls on D-1 or D. One near-miss trade at a time. So every trade here is a night Model V1 does not trade.
+- Data: SPY 4 Jan 2016 - 19 Nov 2025, same loader, same reserved rows dropped. Self-check: the frozen rule is reproduced exactly first.
+
+## Reading (fixed now; no "without the best N" bar)
+- **PASS:** winners >= 65%, mean >= +20 bp, t >= 2, positive in >= 60% of the years with >= 3 trades, and at least 4 trades a year.
+  A pass is a LEAD on seen years: it gets its own forward paper record and does not change part 3 of Trading Model V1 (that is the owner's decision).
+- FAIL: closed; the 0.15 limit stays as the playbook wrote it.
+- Information: the next ring (0.30 to 0.50) under the same conditions. If the far ring is as good as the near ring, the close position carries no signal and a
+  near-ring pass is read as drift, not as the rule.
+- Also shown: by year, by exit, stretch A / B, the ordinary hold of the same length.
+
+## Expected, written first
+- 6 to 10 trades a year, mean +10 to +25 bp, winners 60-65%. PASS about one in four.

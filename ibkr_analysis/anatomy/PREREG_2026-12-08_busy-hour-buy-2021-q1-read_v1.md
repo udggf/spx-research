@@ -28,3 +28,25 @@ net >= 2 outside busy hours; counts by month and slot. Shares only: no option qu
 HOLDS: the rule keeps its forward record and card v2 is built beside it. FAILS or NOT SEPARATED: "the card's direction in a busy hour" is
 not shown to add to "busy hours move", and the next design starts from the baseline that did best here, tested on other years. TOO FEW:
 nothing changes, the forward record decides. Either way this quarter is spent for this rule and is logged in the reads ledger.
+
+## RESULT (8 Dec 2026 ~09:39 AEST; one run; `hb21_result_v1.json`)
+
+**TOO FEW by the written rule: ONE trade. It decides nothing. The description beside it is against the rule.**
+- 61 sessions, 305 decision rows, 80 busy hours on 29 days.
+- MAIN (2 points, busy): 1 trade, 6 Jan 2021 at 14:35 (net 2.6), -297c before cost. Expected about 6; the card almost never reached
+  2 points in a busy hour this quarter.
+- 1 point, busy: 13 trades on 9 days, -81.0c before cost, right 31%.
+- Every busy hour bought: 80 trades, +27.3c before cost (+18.3c after), right 56%. Busy hours with the card under 2 points: +31.4c.
+- Busy hours, following the last hour's direction: -50.1c (right 41%). So fading the last hour made about +50c.
+- 2 points outside busy hours: 47 rows, -8.9c. All hours: +11.8c.
+- By month, every busy hour: January +2.6c (25), February +42.5c (19), March +36.4c (36).
+
+**Mechanism.** In this quarter a busy hour was mostly a sell-off inside a rising market, and the next hour bounced: buying every busy hour
+made money and following the last hour lost it. The card's up votes are continuation votes (an hourly turn up, a push, a breakout), so in
+busy hours it was mostly silent or pointed down, and where it did say up (1 point) it was late: 31% right. The card's direction took
+value away from "busy hours bounce" here; it did not add to it.
+
+**What this does to the claim.** Formally nothing (one trade). In substance it matches the audit: the busy-hour edge may be "busy hours
+move, and in a rising market they bounce", not the card's direction. That is the next test.
+
+**Spent:** 4 Jan - 31 Mar 2021 for the busy-hour buy and these baselines. April - December 2021 and 20 Nov 2025 on stay closed.

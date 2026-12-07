@@ -3663,3 +3663,12 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   option terms. My expectations were wrong on the level (ALL +5 to +20 written, -16.2 came; pair -5 written, -23.5 came). Reading: the up signal's
   direction holds on both periods; the ATM same-day call pays only when same-day options are cheap (2022 on). 2021 = the old dear regime; the reserved
   year = the present one. Next: the up signal carried by an in-the-money call, and a cheap / dear measure known at entry, on both periods (plan first).
+- **Up signal: cheap / dear measure at entry and an in-the-money call RESULT: measure NOT SUPPORTED; ITM +10.4% on SPX, +1.9% (nothing) on SPY 2019-20**
+  (`PREREG_2026-12-07_up-signal-cheap-dear-and-itm_v1.md`, `sfi_train2_v1.py`, reviewed first, one run, seen days; no reserved year in the plan: owner
+  7 Dec "do not open the years up ... never test on the 2021 unless we're 100% certain"; "maybe even consider only opening one month").
+  Q = implied move / usual move from that minute (20 sessions): rank correlation with the call's result +0.01 on SPX, -0.10 on SPY; thirds +39.6 / -8.1 /
+  +28.4 (SPX), +18.4 / -17.4 / -17.7 (SPY). Q is the same in both periods (median 0.98 / 1.06), yet the pair lost 22-29% in every Q group in 2019-20: the
+  days after an up signal were quiet then (slow climbs), not the options dear; my earlier words corrected. ITM call 0.65% in: SPX +10.4% (t 2.04, 56%
+  winners, +$360 on $3,580; years +21.8 / +18.8 / -6.1 / +5.0); SPY +1.9% (t 0.28, -$5 a contract). Lead: direction holds on both periods (call beats put
+  by 43-45 points; shares +77 / +80 cents); an option that needs size paid in 2022-23 only. Next: a call spread (paid for direction, not size) on both
+  open periods, real quotes on both legs, plan first; forward tally of the ATM and ITM call beside it.

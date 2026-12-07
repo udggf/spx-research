@@ -20,3 +20,13 @@ Written and committed before the join is run. Research only; nothing on the VPS 
 
 ## Expected, written first
 - About 60% (as the 16 Nov - 7 Dec line, 60.5% of 598): UNCLEAR or a narrow PASS.
+
+## RESULT (7 Dec 2026): FAIL, narrowly - the old pilot's setup wins 57.8% under the new rule, just under break-even
+Run inline on the VPS (output `~/headstart_history_v1/pilot_setup_walkforward_v1.json`); 31,870 BTC + ETH windows joined, 4,950 with |H60| >= 3 bp.
+- Model agrees (the pilot's setup): 57.8% of 2,273 against 58.3% break-even (p 0.69). FAIL. BTC 57.9% (884), ETH 57.7% (1,389); Jun - Aug 57.4%,
+  Sep - Nov 58.3%; months 56.2% - 59.8%.
+- Model against: 54.8% of 2,677. Head start alone: 56.1% of 4,950. So the model adds about 3 points, as before; it does not lift the setup over the price.
+- The 60.5% of 598 in 16 Nov - 7 Dec was on the lucky side of a ~58% rate.
+- Price decides it: 57.8% breaks even at about 0.561 a share. The live pilot's fills averaged 0.544 (+2-3% a trade at that price); the new-rule open prints
+  average about 0.565 (-1%). About zero either way.
+- Against what was written first ("about 60%, UNCLEAR or narrow PASS"): a narrow FAIL.

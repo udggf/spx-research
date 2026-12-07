@@ -3431,3 +3431,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   idea 1 (2% day leaving the 10 / 20-day vol window on a calm day): 154 signals in 30.6 years (5 a year, bar 18), +29.45 bp (t 3.15; bar 30), but the lag
   profile shows lag 10 is one high lag among several (+31 at 10, +26 at 14 and 30, -19 at 9 and 16; lag 20 no better than its neighbours): not window-tied. Closed.
   Next: Carbon's idea 5 (10:00 releases), share stage; tonight the booked exhaustion close on QQQ / DIA / IWM.
+- **Old crypto pilot setup (head start + model agrees) under the new rule, model walk-forward Jun - Nov 2026 RESULT: FAIL, narrowly**
+  (`PREREG_2026-12-07_crypto-pilot-setup-walkforward_v1.md`): 57.8% of 2,273 vs 58.3% break-even; model against 54.8%, head start alone 56.1%. Break-even price ~0.561.

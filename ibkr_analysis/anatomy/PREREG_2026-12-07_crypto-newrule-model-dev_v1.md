@@ -55,3 +55,12 @@ Written and committed before any model is trained. Research only: Binance public
   ETH +2.2%, 2025 +1.5%, 2026 +5.3%); 0.05: 0.4 a day. Below the bar.
 - Next on development: variant v2 (more 1 s inputs the market may not watch: H300, H900, 60 s 1 s-return vol, position in the last 15 min range; larger model:
   depth 6, min_child_weight 200, eta 0.03, 600 rounds).
+- 7 Dec, run v2 (v1 + H300, H900, 60 s 1 s-return vol, place in 15-min range; depth 6, min_child_weight 200, eta 0.03, 600 rounds): logloss 0.6899 (worse
+  than v1). Fitted price (refit: real = 0.199 + 0.619 x table + 0.307 x (p_side - 0.5)): best margin 0.05, 7.3 a day, +1.0% (t 0.8). Worse than v1: dropped.
+
+## Amendment 2 (7 Dec 2026, before any 2024 read): variant v3 = v1 with 2023 added as TRAINING-ONLY history
+- v1 scored +1.5% a trade in 2025 months (3 - 11 months of training) and +5.3% in 2026 months (12 - 23 months), so more history may help.
+- v3: v1 inputs and house settings; each predicted month m (Apr 2025 - Dec 2026, unchanged) is trained on 1 Jan - 31 Dec 2023 plus every development
+  month before m. 2023 windows are never predicted or scored. The 2023 panel loads no 2024 file (no padding past 31 Dec 2023 23:59:59).
+- 2024 stays sealed. This is the third and last variant; after it, one candidate (the better of v1 / v3 and its margin, chosen on development at the fitted
+  price) is frozen and read on 2024 once, or none if neither reaches +4% a trade at >= 3 a day on development.

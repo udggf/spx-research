@@ -34,3 +34,26 @@ By year; for D also the gaps NOT rejected (does the gap direction continue), for
 
 ## Expected
 A PASS 4%, a LEAN 12%. Few cases (D about 50-60 per side and period; E about 60-70).
+
+---
+# RESULT (8 Dec 2026 ~01:13 AEST = 7 Dec 15:13 UTC; one run, `hde_result_v1.json`)
+
+**NOTHING. 0 PASS, 0 LEAN in 4 tries.** 499 + 496 days, last day read 29 Dec 2023. Gap cut 0.39%; 264 month-end rows.
+
+- D gap up rejected -> down: +22.6c (2019-20 +14.1 on 76 days, 2022-23 +34.2 on 56), score 0.62.
+- D gap down rejected -> up: +28.3c (+47.6 on 45, +13.3 on 58), score 0.77.
+- E stocks ahead of bonds -> down: -18.0c (wrong way: -28.4 / -7.1), score -1.23.
+- E stocks behind bonds -> up: -8.5c (-49.9 / +29.5), score -0.27.
+
+## Why
+- **D has the right sign on both sides and both periods but cannot be told from noise.** The hour after 10:00 on a big-gap day moves about 300
+  cents either way, so +25c on about 120 days scores under 1. By year it also flips: gap-up fade +91c in 2022, -23c in 2023; gap-down fade -21c in
+  2022, +69c in 2023. And the opposite case pays as much: a gap up that is NOT rejected goes on up +29.8c (score 1.44). So "rejected" is not what
+  matters; after a big gap the 10:00 direction, whichever it is, tends to carry a little. That is the day-continuation effect again, in its
+  weakest hour. About 60 cases a year in all: too few to ever reach the bar on four years.
+- **E is the wrong way round on our years.** With stocks ahead of bonds month-to-date, stocks kept rising in the last three afternoons (2020:
+  +64c against the claim, 40 rows); with stocks behind they kept falling in 2020 (-96c) and rose in 2022 (+49c). The claimed pension selling is
+  not visible at 13:35-15:35; if it exists it sits in the closing auction, which a 60-minute hold from 14:35 does not reach.
+
+## Queued
+Nothing from these two. D's "10:00 direction carries after a big gap" is the same continuation effect as ideas 1 and A (see queue item 3b).

@@ -3545,3 +3545,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   real-ask rule (v1.4). (3) NEW: `PREREG_2026-12-07_crypto-newrule-late-window_v1.md` - under the new rule, last-minute buyers of the leading side at
   0.85 - 0.95 won 99.7% (old rule 90.9%): +9% per $1 on 68 windows (t 4.1), 2.3 days. Recorder `ct-newrule-late` started; step 2 (1-second check) next.
   Open cost item: fee formula never checked against a real fill (markets report rate 0.05 BTC / 0.01 ETH).
+- **Late-window step 2 RESULT, 7 Dec ~13:52 AEST: NOT CONFIRMED.** The chance from 1-second prices is honest on two years (1.08M window-seconds), but
+  buyers on 4 - 6 Dec paid more than that chance and won anyway because leaders held unusually often for 2.3 days (26% of such stretches are all-won).
+  Long run: those states win 93.1%, buyers paid ~0.95 -> about -2 to -3% a trade. Step 1's +9% is not an edge. Recorder kept; one read >= 14 Dec.
+  Next: real-ask rule on SOL / XRP from the old pilot's books (independent sample).

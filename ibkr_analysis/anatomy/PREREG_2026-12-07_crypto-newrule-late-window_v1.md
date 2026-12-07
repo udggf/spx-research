@@ -64,3 +64,23 @@ Script `crypto_newrule_latewindow_v1.py`. New rule: 442 windows (4 Dec 16:45 - 6
 - CONFIRMED if, in seconds 840 - 897 at margin 0.03: >= 60 windows, per-window mean >= +3% with t >= 2, and the chance bands are within 3 points of the
   actual win share. Then the forward rule on `ct-newrule-late` books is: buy the leading side at the recorded ask when chance >= ask + fee + 0.03.
 - Expected, written first: confirmed for 840 - 897 (about +5 to +8% a trade on the accepted prints); before 840 weaker (+1 to +3%).
+
+## RESULT of step 2 (7 Dec 2026, ~13:52 AEST): NOT CONFIRMED - step 1 was mostly a lucky 2.3 days, not a mispriced last minute
+Scripts `crypto_newrule_lock_v1.py`, `crypto_newrule_lock_check_v1.py`, `crypto_newrule_lock_check2_v1.py` (the two checks were added after seeing the
+first output, to explain it; they read no forward window).
+- The chance map is honest on two years: 1,079,344 window-seconds (Jan 2025 - 4 Dec 2026); mean chance against actual by second within 0.6 point
+  (840 s: 0.962 / 0.961; 870 s: 0.987 / 0.988). Stable by quarter (chance 0.85 - 0.97 at 840 - 870 s: 92.2% - 94.1% every quarter) and on weekends.
+- By the rule written first (seconds 840 - 897, chance >= price + fee + 0.03): 361 prints, 30 windows, per-window mean -3.4% (t -0.3). Needed >= 60
+  windows, >= +3%, t >= 2: NOT CONFIRMED. Before 840: +4.0% (t 0.55). Expected ("confirmed, +5 to +8%") was wrong.
+- Why step 1 looked so good: buyers paid MORE than the two-year chance, not less (840 - 897 s, the rejected prints: price 0.904 against chance 0.844)
+  and still won 94.4%. On all 442 new-rule windows, with no buyer selection, leaders in the chance band 0.8 - 0.9 held 94.5% and 0.9 - 0.97 held 97.3%:
+  in those 2.3 days leaders simply held more often than usual. That is ordinary: in two years, 26% of 2.3-day stretches have EVERY such BTC window
+  won at second 850 (median stretch 93.8%).
+- The long-run picture for the price cell that looked best: states with chance 0.85 - 0.97 at 840 - 870 s win 93.1% over two years (42,545 rows), and
+  buyers in those states paid about 0.95 on 4 - 6 Dec. Paying 0.95 + fee for 93% loses about 2 - 3% a trade unless the market knows more than this
+  chance. So on the evidence the last minute is priced about right or a little dear, and step 1's +9% is not an edge to trade.
+- Kept: `ct-newrule-late` goes on recording real asks at 780 - 890 s (records only). One read once it has 7 days (on or after 14 Dec 11:00 AEST):
+  recorded ask against the two-year chance and against actual settlements, every window, no buyer selection. Rule for that read, written now:
+  an edge is claimed only if windows with chance >= ask + fee + 0.03 number >= 100 and return >= +3% a trade with t >= 2. Expected: no edge.
+- Next option to test (named in the list above, number 2): the real-ask rule on SOL and XRP 15-minute markets from the old pilot's recorded books -
+  an independent sample for the one result that survived review today.

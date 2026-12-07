@@ -18,7 +18,7 @@ def daily():
     a = pd.read_csv(os.path.join(H, "mm", "in", "long_hist", "spy_daily_1993_2014_yahoo.csv")); a["d"] = di(pd.to_datetime(a["date"]))
     m = pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", "SPY_none.parquet"), columns=["time_key", "open", "high", "low", "close"]); m["d"] = di(pd.to_datetime(m["time_key"]))
     m = m[HO.keep(m["d"].to_numpy())]; assert HO.keep is E.KEEP0 and int(m["d"].max()) < HO.Y2_PURGE_FIRST and not ((m["d"] >= HO.PURGE_FIRST) & (m["d"] <= HO.PURGE_LAST)).any()
-    j = a.merge(m, on="d", suffixes=("_y", "_m")); j = j[(j.d >= 20100101) & (j.d <= 20141231)]; assert len(j) >= 1250, len(j)
+    j = a.merge(m, on="d", suffixes=("_y", "_m")); j = j[(j.d >= 20100101) & (j.d <= 20141231)]; assert len(j) >= 1200 and int((m.d // 10000 == 2015).sum()) == 252, len(j)   # amendment 2: moomoo daily has holes in 2010-2012 (used here from 2015 only)
     chk = dict(shared_days_2010_2014=int(len(j)), close_within_1c=round(float(((j.close_y - j.close_m).abs() <= 0.011).mean()), 4),
                open_within_3c=round(float(((j.open_y - j.open_m).abs() <= 0.031).mean()), 4),
                high_low_within_3c=round(float((((j.high_y - j.high_m).abs() <= 0.031) & ((j.low_y - j.low_m).abs() <= 0.031)).mean()), 4))

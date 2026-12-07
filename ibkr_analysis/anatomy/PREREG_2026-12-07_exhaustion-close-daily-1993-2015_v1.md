@@ -59,3 +59,9 @@ The reviewer read the script without running it. No fault in the rule, no reserv
 2. Dividend rows must be unique and four a year from 1993 (was checked from 1994); prices must have no blank and no zero.
 3. The result file is written with exclusive-create (one read). The key holding the rule's four bars together is named `rules_own_bars_all_four`;
    the year bar on its own is read from the by-year figures.
+
+## Amendment 2 (7 Dec 2026, after the first start stopped on a data check, before any number)
+The run stopped at the source comparison: the two daily files share 1,234 days in 2010-2014, and I had required 1,250. Cause, checked: the moomoo daily
+file has holes in 2010-2012 (24 sessions missing, three rows dated on market holidays). The Yahoo file is complete there (1,258 sessions, the right count
+each year 1993-2014). The moomoo file is used here only from 2015, where its session counts are right (252 in 2015). The floor is set to 1,200 shared days;
+the closes on the shared days must still agree within 1 cent on 98% of them. No trade and no gate figure had been computed.

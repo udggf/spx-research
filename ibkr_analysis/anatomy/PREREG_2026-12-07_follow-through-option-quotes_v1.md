@@ -57,3 +57,16 @@ loses less because its options were cheaper. This is step 1 of "what follows" in
 - Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfo_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found no look-ahead and no fault in the verdict rule, side mapping, strike rules, commission or reserved-data guards. Changes before any number:
+1. **A missing exit row.** A trade whose option has no quote row at 15:55-15:58 was left out of the mean, which could be kind (a worthless option is the
+   likeliest to have no row). Now a second figure counts such a trade as sold for $0. **The verdict is the harsher of the two labels.** Drops are counted
+   for FROZEN apart.
+2. OTHER and PAIR are computed only when both sides are at the same strike; the ITM arm has no OTHER / PAIR.
+3. The SPY-cents figure beside each option figure is on exactly the same trades.
+4. VIX file: rows before 2022 and after 19 Nov 2025 are not kept; sorted, no missing close.
+5. Half days are left out by list as well (the builder already skips them).
+6. The trades file is written after the one-read result file.
+Kept as written, and said here: a missing bid counts as 0 in the validity rule (the plan's words), which can make an entry a little harsher; an exit
+bid is taken as quoted. Outputs not in the plan and shown as extras only: dollars a contract, entry spread %, median premium, 2024 by VIX band.

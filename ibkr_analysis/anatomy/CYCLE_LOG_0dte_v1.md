@@ -3525,3 +3525,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Order path reviewed: no route to a real order without the owner's switch; fixes in v1.3 (window guard, cap rounded down, outcome-order check, safer switch script).
 - **Forward real-ask rule preregistered, 7 Dec ~13:33 AEST** (`PREREG_2026-12-07_crypto-newrule-realask-rule_v1.md`): buy at the recorded t0-5 ask when the
   model's chance is 3+ cents above ask + fee; S1-base forward snapshot (sha e6abb7bddc39) and frozen v1; interim read >= 14 Dec 11:00 AEST, decision >= 21 Dec.
+- **Part 3 on the stretch it had never seen RESULT: IN LINE by the pre-set label, only just** (`PREREG_2026-12-07_exhaustion-close-2021-read_v1.md`,
+  `ecr21_train2_v1.py`, reviewed before the run: two faults that only the real read would have hit were fixed first; rehearsal on seen days; one read).
+  23 Dec 2020 - 7 Jan 2022: 13 trades, 69% winners, +22.5 bp, t 1.17 (bars 65% / +20 bp met; holding SPY for the same sessions made +18 bp in that stretch).
+  Jan - Oct 2022 (never traded before because the 200-day average restarted): 10 trades, 80% winners, +37.5 bp. Together 23 trades, 74%, +29.0 bp, t 1.27.
+  By leg: above the 200-day average 17 new trades -5.0 bp (seen: 71 trades +40.9); VIX > 28 6 of 6 won +125 bp (seen 5 of 5, +391). Calm-downtrend tag nights
+  in 2022: 12 trades, -45.5 bp (the gate was right). Model V1 unchanged; forward record continues.
+  Next: the frozen rule on SPY daily bars 1993 - 2015 by leg, after the daily form is checked against the minute form on 2016-2025.

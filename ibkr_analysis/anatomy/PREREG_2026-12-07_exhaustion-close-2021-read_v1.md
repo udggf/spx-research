@@ -80,3 +80,31 @@ The reviewer read `ecr21_train2_v1.py` without running it and found two faults t
 4. The result is serialised before the file is created and written with exclusive-create, so a failure cannot leave a half file that blocks the read.
 5. Labels only: the join lists are named `old` / `new`; `per_year` in a block is named `per_252_eligible_nights` (trades per 252 eligible nights).
 Trades entered in the last sessions before 23 Dec 2020 that exit inside the stretch are in no block (V is by signal day); they are listed under the join.
+
+## RESULT (7 Dec 2026): IN LINE by the label fixed above, and only just
+Script at commit `1dd8ba9`; rehearsal on seen days passed every check (it rebuilt the 76 known trades and the 11 / 7 tag cells). The read ran once;
+`ecr21_result_v1.json` (md5 `59cf4cbd1adfbb8558b6b8f6fd1abda5`, read-only on train2). All five self-checks passed; 261 of 261 sessions loaded; nothing differed
+at the joins (first shared trade 30 Jan 2023).
+
+- **V, the verdict block (23 Dec 2020 - 7 Jan 2022): 13 trades, 9 won (69%), +22.5 bp a trade, t 1.17. Label: IN LINE** (bars 65% and +20 bp met; t under 2).
+  - It clears both bars by little, and it is 41 bp under the seen mean of +64 (Welch t -1.64).
+  - Simply holding SPY for the same number of sessions made +18.0 bp on an average eligible night of this block (2021 rose nearly every week). The rule's
+    edge over that was about +4 bp. In the seen years holding made about +11 bp against the rule's +64.
+  - 2021: 12 trades, +31.7 bp, 75% winners. The one Jan 2022 trade: -88.6 bp.
+  - Every trade was on the "above the 200-day average" leg. Trades: 13 per 252 eligible nights (seen: 11).
+- **W, information (10 Jan - 25 Oct 2022): 10 trades, 8 won, +37.5 bp, t 0.78. Label: IN LINE.** Holding lost 15.6 bp over the same holds.
+  - Above the 200-day average (Jan - Apr 2022, as the market topped): 4 trades, 2 won, -94 bp (one 5-day time exit at -275 bp).
+  - VIX > 28 leg: 6 trades, 6 won, +125 bp (t 4.8).
+- **V + W: 23 trades, 17 won (74%), +29.0 bp, t 1.27. Label: IN LINE.** Holding: +1.7 bp.
+- **By leg, new nights against seen nights (information):**
+  - Above the 200-day average: new 17 trades, 65% winners, **-5.0 bp**; seen 71 trades, 77.5% winners, +40.9 bp (2016-20 +44.4, 2023-25 +37.6).
+  - VIX > 28: new 6 of 6 won, +125 bp; seen 5 of 5 won, +391 bp. Eleven for eleven over all the data, about one a year.
+- **Tags on the new nights (information):** calm downtrend (the nights the rule's gate removes): 12 trades, all in 2022, 6 won, -45.5 bp. The gate was right
+  to remove them. Event eve: 1 trade (+11 bp). 8 of the 23 new trades were also F1 days.
+- **What it says, plainly:** the rule did not fail on data it had never seen, and it did not prove itself there either. Its winners share held (74% against
+  79%). Its size did not: the ordinary leg made nothing over 17 new trades, and the new trades' profit came from six high-VIX nights of 2022. 23 trades cannot
+  tell "the ordinary leg is weaker than +41 bp" from "two bad trades at a market top".
+- **Nothing changes in Model V1** (owner's rule: finalised parts are not modified; any change is his decision). The forward paper record continues.
+- **Next test, named now:** the same frozen rule on SPY daily bars 1993 - 2015, read by leg, to see whether the ordinary leg's +41 bp is a 2016-2025 figure or
+  a long-run one. Daily bars cannot see 15:56, so the daily form is first checked against the minute form on 2016-2025, and the pre-2016 read is made only
+  if the two agree. Free; own files; no finalised part touched. `PREREG_2026-12-07_exhaustion-close-daily-1993-2015_v1.md`.

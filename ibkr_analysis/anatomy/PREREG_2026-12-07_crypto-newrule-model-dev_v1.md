@@ -64,3 +64,21 @@ Written and committed before any model is trained. Research only: Binance public
   month before m. 2023 windows are never predicted or scored. The 2023 panel loads no 2024 file (no padding past 31 Dec 2023 23:59:59).
 - 2024 stays sealed. This is the third and last variant; after it, one candidate (the better of v1 / v3 and its margin, chosen on development at the fitted
   price) is frozen and read on 2024 once, or none if neither reaches +4% a trade at >= 3 a day on development.
+- 7 Dec, run v3 (v1 + 2023 training-only history): logloss 0.6884 (best). Table price: margin 0.03 +7.2% (21/21 months), 0.05 +9.1%. Amendment-1 price (refit
+  0.276 + 0.470 x table + 0.428 x (p_side - 0.5)): margin 0.03 4.4 a day +2.3% (t 1.5); 0.05 0.4 a day. v1 at margin 0.03 was +3.95%: by Amendment 2 neither
+  reached +4%, so under Amendment 1 pricing nothing is read on 2024.
+- 7 Dec, pricing check: the Amendment-1 price uses prints up to t0+10, i.e. after the decision (t0-5); if the model is right about the next seconds, those prints
+  already carry its edge. Real prints just before the open: a BUY print in [t0-60, t0-3) for 91% of side-windows, in [t0-30, t0-3) for 68%.
+  Refit on the highest BUY print in [t0-30, t0-3) (589 side-prices, 4 - 6 Dec): v1 real = 0.434 + 0.145 x table + 0.332 x (p_side - 0.5) (resid sd 0.037).
+  v1 at this price: margin 0.03 21.9 a day 58.9% +4.3% (t 5.8, 15/21); 0.05 5.5 a day 61.3% +7.1% (t 4.8, 18/21, BTC +7.6%, ETH +6.7%, 2025 +5.1%,
+  2026 +8.2%). v3: margin 0.03 21.9 a day +4.9% (t 6.6, 19/21); 0.05 5.7 a day +6.1%.
+
+## Amendment 3 (7 Dec 2026, written after the pricing check above and before any 2024 read)
+- Chosen AFTER seeing that it helps, so it is weaker evidence: the price is the decision-time fit (highest BUY print in [t0-30, t0-3), 4 - 6 Dec), frozen
+  with the v1 coefficients above. 2024 can test the model's win rate only; it cannot test the price (no new-rule market existed). The price is tested only
+  forward, on real asks from 7 Dec on.
+- ONE candidate (highest development mean with >= 3 a day): v1, margin 0.05, decision-time price. Final model = v1 inputs and settings trained on all
+  development windows (1 Jan 2025 - 6 Dec 2026); model file, price fit and script committed before the 2024 panel is built.
+- 2024 read (once): the bar as written (>= +8% a trade at the decision-time price, >= 3 a day, t >= 2, BTC > 0, ETH > 0, both halves > 0) and it must beat
+  "H60 >= 3 alone" priced by the mean decision-time print of its H60 bin. Shown beside it, not deciding: the same trades at the Amendment-1 price.
+- Expected, written first: below the bar; about +4 to +7% a trade (development +7.1%, and a year 2 years older than training may be weaker).

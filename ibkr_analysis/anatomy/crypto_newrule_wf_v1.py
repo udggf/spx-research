@@ -11,7 +11,9 @@ BASE = ["H30", "H60", "H90", "late_share", "last5", "range60", "r1m", "r3m", "r5
         "taker5", "taker15", "x_H60", "x_r5m", "hour", "wday", "is_eth"]
 PARAMS = dict(objective="binary:logistic", eta=0.05, max_depth=4, min_child_weight=500, subsample=0.7, colsample_bytree=0.7, nthread=8, seed=0,
               eval_metric="logloss")
-VARIANTS = {"v1": dict(feats=BASE, rounds=300)}
+VARIANTS = {"v1": dict(feats=BASE, rounds=300),
+            "v3": dict(feats=BASE, rounds=300, pre="panel_2023_train_v1.parquet"),  # Amendment 2
+            "v2": dict(feats=BASE + ["H300", "H900", "rv1s60", "pos15"], rounds=600, params=dict(eta=0.03, max_depth=6, min_child_weight=200))}
 MARGINS = (0, 0.01, 0.02, 0.03, 0.05)
 fee = lambda p: 0.07 * p * (1 - p)  # noqa: E731
 
@@ -46,9 +48,11 @@ def main():
     P = pd.read_parquet(f"{D}/panel_dev_v1.parquet")
     assert P.t0.min() >= 1735689600, "2024 must never be in development"
     months = sorted(P.month.unique()); out = []
+    PRE = pd.read_parquet(f"{D}/{V['pre']}") if "pre" in V else P.iloc[:0]
+    assert PRE.empty or PRE.t0.max() < 1704067200, "training-only history must end before 2024"
     for m in months[3:]:
-        tr, te = P[P.month < m], P[P.month == m]
-        bst = xgb.train(PARAMS, xgb.DMatrix(tr[V["feats"]], label=tr.up), V["rounds"])
+        tr, te = pd.concat([PRE, P[P.month < m]]), P[P.month == m]
+        bst = xgb.train({**PARAMS, **V.get("params", {})},xgb.DMatrix(tr[V["feats"]], label=tr.up), V["rounds"])
         out.append(te.assign(p=bst.predict(xgb.DMatrix(te[V["feats"]]))))
         print(m, len(tr), len(te), flush=True)
     W = pd.concat(out, ignore_index=True); W.to_parquet(f"{D}/wf_{v}_preds.parquet")

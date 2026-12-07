@@ -11,8 +11,9 @@ import pandas as pd
 D = os.path.expanduser("~/mm/crypto1s")
 ts_ = lambda y, m, d: int(datetime(y, m, d, tzinfo=timezone.utc).timestamp())  # noqa: E731
 PART = sys.argv[1]
-A, B = {"dev": (ts_(2025, 1, 1), ts_(2026, 12, 7)), "sealed": (ts_(2024, 1, 1), ts_(2025, 1, 1))}[PART]
-OUTF = {"dev": "panel_dev_v1.parquet", "sealed": "panel_2024_SEALED_v1.parquet"}[PART]
+A, B = {"dev": (ts_(2025, 1, 1), ts_(2026, 12, 7)), "sealed": (ts_(2024, 1, 1), ts_(2025, 1, 1)), "pre": (ts_(2023, 1, 1), ts_(2024, 1, 1))}[PART]
+OUTF = {"dev": "panel_dev_v1.parquet", "sealed": "panel_2024_SEALED_v1.parquet", "pre": "panel_2023_train_v1.parquet"}[PART]
+CUT = B if PART == "pre" else B + 3 * 3600  # "pre" (2023, training-only history, Amendment 2) loads no 2024 file
 PAD = 3 * 3600
 
 
@@ -24,7 +25,7 @@ def load_1s(coin):
     for f in files:
         day = os.path.basename(f).replace(".parquet", "")[-10:]
         t = ts_(*map(int, day.split("-")))
-        if t + 86400 <= A - PAD or t >= B + PAD: continue
+        if t + 86400 <= A - PAD or t >= CUT: continue
         d = pd.read_parquet(f, columns=["ts", "high", "low"])
         i = d.ts.values - (A - PAD); k = (i >= 0) & (i < n); i = i[k]
         h, l = d.high.values[k], d.low.values[k]
@@ -51,6 +52,14 @@ def one_coin(coin):
     f["late_share"] = np.clip(np.where(np.abs(f.H60) > 0.5, f.late10 / f.H60, 0.0), -3, 3)
     f["last5"] = (nw - M[i0 - 11]) * 1e4
     f["range60"] = (np.nanmax(G(Hh, -65, -5), 1) - np.nanmin(G(Ll, -65, -5), 1)) * 1e4
+    # v2 inputs (Amendment 1): longer look-backs, 1 s return vol, place in the last-15-min range
+    L = G(M, -905, -5)
+    f["H300"] = (nw - nmean(L[:, -300:], 250)) * 1e4
+    f["H900"] = (nw - nmean(L, 750)) * 1e4
+    f["rv1s60"] = np.nanstd(np.diff(L[:, -61:], axis=1), 1) * 1e4
+    hi, lo = np.nanmax(G(Hh, -905, -5), 1), np.nanmin(G(Ll, -905, -5), 1)
+    f["pos15"] = np.where(hi > lo, (nw - lo) / np.maximum(hi - lo, 1e-12), 0.5)
+    del L
     s0 = nmean(G(M, -60, 0), 50); e = nmean(G(M, 840, 900), 50)
     f["up"] = np.where(np.isfinite(s0) & np.isfinite(e), (e >= s0).astype(float), np.nan)
     f["ok1s"] = np.isfinite(nw) & np.isfinite(f.H60)

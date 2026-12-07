@@ -37,3 +37,14 @@ variants, named in advance.
 Never read calendar 2021 (23 Dec 2020 - 7 Jan 2022) or anything from 20 Nov 2025 on, and never plan a read of them. Single bought options only.
 Paper only. No paid pulls without the owner's yes to an amount. Never print or open key files. Do not touch Model V1 files, reviewed scripts, the
 recorders, the crontab or the weather bot. No "without the best N trades" bars. Short plain replies, bullets, no tables.
+
+## Paid data: owner's approval (7 Dec 2026 ~23:58 AEST)
+Owner: "If data no tezort daya bento limit 50 approved", confirmed as **US$50**. This replaces "no paid pulls" above for tonight's hourly tests only:
+- Only when a test needs data that is NOT on train2 (check first; say in the prereg what is missing and why it is needed).
+- Friend 2's Databento account only (`~/mm/gex/friend2_db_key_v1.py`; the key is never printed or opened). Total across all of these tests: US$50,
+  tracked in a new ledger `~/mm/ag_work/hourly_pull_spend.json` (cost checked free with `metadata.get_cost` first, written to the ledger BEFORE the
+  request is sent, one copy at a time with a file lock, as `hc_fwd_options_train2_v1.py` does). Also add each pull to `~/mm/gex/friend2_spend.json`.
+- State the quoted cost of every pull in the prereg before sending it; no single pull over US$15 without a line saying what it buys.
+- Never pull calendar 2021 or anything from 20 Nov 2025 on. Pulls for the held-out years (2017-18, 2024 - 19 Nov 2025) may be downloaded but not read
+  by a screen.
+- The hourly record's own option book keeps its separate US$0.10 cap; do not touch `hc_fwd/spend.json`.

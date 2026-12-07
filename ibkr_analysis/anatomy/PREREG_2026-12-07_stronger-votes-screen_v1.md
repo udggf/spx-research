@@ -204,3 +204,21 @@ Up trades, 2022-25 / 2019-20 / 2017-18:
 - Call: 2.5 points +19.5% / +12.5% / +8.2% (21 / 24 / 7 trades). 2 points was +26.6% / +11.9% / +2.0% (20 / 23 / 9).
 - No gates: 2.5 points +78 / +77 / +31 (105 / 67 / 62 trades); 2 points +61 / +58 / +18 (147 / 84 / 86). The higher bar is cleaner before the gates.
 The two rungs differ by less than their noise; most trades are the same trade. Anything from 2 to 2.5 is one card.
+
+## Addition 7, written before any number: the card traded EVERY HOUR (owner, 8 Dec: "so why not do hourly")
+
+**Trade.** Five decisions a day, five minutes after each full hour of the session: 10:35, 11:35, 12:35, 13:35, 14:35. In at the close of the next
+minute, out 60 minutes later. Holds do not overlap; up to five trades a day. SPY shares, cents per $680, cost 9 cents a trade.
+**Measure.** The move over the 60 minutes minus the average 60-minute move from that same decision time in that period. Trades of one day are not
+independent, so every score is computed with the day as the unit.
+**Step 1, scores.** Each of the nine votes, up side and down side, scored on the hourly trade (the vote is on at the decision). Hourly weights =
+these scores, one decimal, negative scores = 0.
+**Step 2, a new screen at the hourly hold.** The 58 measures as states (HIGH / LOW, cut-offs from the 2022-25 hourly rows) and as hourly turns (on
+now, off at the decision an hour earlier). Pass as before: one sign in all three periods, 40 trades in each, pooled score 3.3; LEAN from 2.5.
+**Step 3, the hourly card.** Net hourly points at each decision; an up trade when the net reaches the bar. Ladder 1, 1.5, 2, 2.5, 3, 4, shown with
+and without a day filter known at the decision (price above the open and above VWAP).
+**Reading.** HOURLY WINS if, at the 2.5-point bar with the day filter, the money a year after cost (cents a share a year) is above the hold-to-close
+card's (2.5 points, gates: 1,097 / 2,286 / 646 in 2022-25 / 2019-20 / 2017-18) in each of the three periods. Else HOLD-TO-CLOSE STAYS; the ladder is
+shown either way. **Caution:** weights and bars again come from the same days. **Expected:** HOLD-TO-CLOSE STAYS 70% (the filed one-hour hold of
+the old card made +16 / +43 cents against +46 / +63 to the close; an hour's typical move is small against a 9-cent cost). As an option the hourly
+trade also pays the spread up to five times a day; not costed here. Script `svs8_train2_v1.py` (not reviewed), result `svs8_result_v1.json`.

@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""PREREG_2026-12-07_exhaustion-close-first-session-call_v1.md: the first session after the daily-form exhaustion close signals (1993 - Nov 2025): share moves
+to the next open and next close, and a modelled one-day at-the-money call held to the next close, cost = k x 0.3989 x VIX / sqrt(252), k from real SPX asks
+(cycle38_sessions_v1.csv, 2 May 2022 - 19 Nov 2025). Control: the same call on every eligible night. Writes ecrfs_result_v1.json.
+train2:  cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I ecrfs_train2_v1.py"""
+import os, sys, json
+import numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import ecrd93_train2_v1 as R                                   # sets ecr21's import guard; daily() applies the usual reserved-day filter
+from scipy import stats
+E, X, HO = R.E, R.X, R.HO
+ERAS = [(1993, 1999), (2000, 2007), (2008, 2015), (2016, 2025), (1993, 2007), (2008, 2025), (1993, 2025)]
+
+
+def label(a, ctl):
+    a = np.asarray(a, float); ctl = np.asarray(ctl, float)
+    if len(a) < 10: return "too few"
+    m = a.mean(); t = m / (a.std(ddof=1) / np.sqrt(len(a))); w = stats.ttest_ind(a, ctl, equal_var=False).statistic
+    if m >= 10 and t >= 2 and m > ctl.mean() and w >= 2: return "PAYS"
+    if m > 0 and m > ctl.mean(): return "LEAN"
+    return "DOES NOT PAY"
+
+
+if __name__ == "__main__":
+    D, DIV, chk = R.daily(); days = D.d.to_numpy(dtype=np.int64); O, C = D.open.to_numpy(dtype=float), D.close.to_numpy(dtype=float); n = len(days); ix = {int(v): i for i, v in enumerate(days)}
+    assert days.max() < HO.Y2_PURGE_FIRST and not ((days >= HO.PURGE_FIRST) & (days <= HO.PURGE_LAST)).any()
+    Tp, _ = R.run_daily(D, DIV, set(), 19930101, R.READ_HI); T0, _ = R.run_daily(D, DIV, set(), X.LO, X.HI); assert len(Tp) == 319 and len(T0) == 96, (len(Tp), len(T0))
+    T = pd.concat([Tp, T0], ignore_index=True); assert T.d.is_unique
+    seg = np.r_[0, np.cumsum(np.diff(pd.to_datetime(pd.Series(days).astype(str)).to_numpy()).astype("timedelta64[D]").astype(int) > 10)]
+    sma = pd.Series(C).groupby(seg).transform(lambda s: s.rolling(200).mean()).to_numpy()
+    vix = np.array([X.VIX.get(int(v), np.nan) for v in days], float); dv = np.array([DIV.get(int(v), 0.0) for v in days], float)
+    ok = np.zeros(n, bool); ok[7:n - 6] = [bool(np.isfinite(sma[d - 1]) and seg[d - 7] == seg[d] and seg[d + 1] == seg[d] and np.isfinite(vix[d])) for d in range(7, n - 6)]   # run_daily's eligible nights with a next session
+    r_on = np.full(n, np.nan); r_cl = np.full(n, np.nan); r_on[:-1] = (O[1:] + dv[1:]) / C[:-1] - 1; r_cl[:-1] = (C[1:] + dv[1:]) / C[:-1] - 1
+    plain = 0.3989 * vix / 100 / np.sqrt(252)                                                           # the formula's cost as a fraction of price, before k
+    # k from real asks: ask / forward = E1_X1555_idx / E1_X1555 (both are (bid - ask - fee) over F and over the ask)
+    Q = pd.read_csv(os.path.join(X.H, "mm", "conf_v1", "cycle38_sessions_v1.csv"), usecols=["date", "E1_X0936", "E1_X1555", "E1_X1555_idx"]); Q["d"] = Q.date.str.replace("-", "").astype(np.int64)
+    Q = Q[HO.keep(Q.d.to_numpy()) & (Q.d >= 20220502)].dropna(subset=["E1_X1555", "E1_X1555_idx"]); Q = Q[(Q.E1_X1555.abs() > 1e-9) & Q.d.isin(list(ix))].copy(); assert len(Q) >= 700 and Q.d.max() < HO.Y2_PURGE_FIRST
+    qi = np.array([ix[int(v)] for v in Q.d]); Q["real_cost"] = (Q.E1_X1555_idx / Q.E1_X1555).to_numpy(); Q = Q[(Q.real_cost > 0) & np.isfinite(plain[qi]) & np.isfinite(r_cl[qi])].copy(); qi = np.array([ix[int(v)] for v in Q.d])
+    Q["ratio"] = Q.real_cost / plain[qi]; sigq = Q.d.isin(T.d); k_all = float(Q.ratio.median()); k_sig = float(Q.ratio[sigq].median()) if int(sigq.sum()) >= 15 else float("nan")
+    k = max(k_all, k_sig) if np.isfinite(k_sig) else k_all
+    cost = k * plain; pnl = (np.maximum(r_cl, 0) / cost - 1) * 100                                    # modelled call held to the next close, % of the price paid
+    Q["model"] = pnl[qi]; Qs = Q[sigq]
+    out = dict(sources=chk, signals=dict(n_1993_2015=len(Tp), n_2016_2025=len(T0)),
+               cost_model=dict(real_quote_sessions=int(len(Q)), signal_nights_with_quotes=int(sigq.sum()), k_all_sessions=round(k_all, 3), k_signal_nights=None if not np.isfinite(k_sig) else round(k_sig, 3), k_used=round(k, 3),
+                               ratio_quartiles_all=[round(float(v), 3) for v in Q.ratio.quantile([0.25, 0.5, 0.75])], real_cost_pct_of_price_median=round(float(Q.real_cost.median()) * 100, 3)),
+               model_check_on_real_sessions=dict(real_1555_mean=round(float(Q.E1_X1555.mean()), 2), model_mean=round(float(Q.model.mean()), 2), correlation=round(float(np.corrcoef(Q.E1_X1555, Q.model)[0, 1]), 3)),
+               real_quotes_on_signal_nights_info=dict(exit_0936=X.st(Qs.E1_X0936.dropna()), exit_1555=X.st(Qs.E1_X1555), model_same_nights=X.st(Qs.model), every_session_exit_1555=X.st(Q.E1_X1555),
+                                                      every_session_exit_0936=X.st(Q.E1_X0936.dropna())))
+    out["model_check_on_real_sessions"]["model_reliable"] = bool(out["model_check_on_real_sessions"]["correlation"] >= 0.8)
+    si = np.array([ix[int(v)] for v in T.d]); assert ok[si].sum() >= len(T) - 3, "signal nights not eligible"; T = T[ok[si]].copy(); si = np.array([ix[int(v)] for v in T.d]); yr = days // 10000
+    for a, b in ERAS:
+        e = {}; cm = ok & (yr >= a) & (yr <= b); ctl = pnl[cm]
+        for nm, sel in (("ordinary_leg", T.above.to_numpy(dtype=bool)), ("vix28_leg", ~T.above.to_numpy(dtype=bool))):
+            j = si[sel & (yr[si] >= a) & (yr[si] <= b)]; p = pnl[j]
+            e[nm] = dict(n=int(len(j)), label=label(p, ctl), call=X.st(p), to_next_open_bp=X.st(r_on[j] * 1e4), to_next_close_bp=X.st(r_cl[j] * 1e4))
+            if len(j) >= 3: e[nm].update(cost_pct_of_price=round(float(cost[j].mean()) * 100, 3), vix_mean=round(float(vix[j].mean()), 1), vs_control=dict(diff=round(float(p.mean() - ctl.mean()), 1), welch_t=round(float(stats.ttest_ind(p, ctl, equal_var=False).statistic), 2)))
+        e["control_every_night"] = dict(n=int(cm.sum()), call=X.st(ctl), to_next_close_bp=X.st(r_cl[cm] * 1e4), cost_pct_of_price=round(float(cost[cm].mean()) * 100, 3))
+        out[f"era_{a}_{b}"] = e
+    out["VERDICT"] = dict(ordinary_leg_2008_2025=out["era_2008_2025"]["ordinary_leg"]["label"], vix28_leg_all_years=out["era_1993_2025"]["vix28_leg"]["label"])
+    s = json.dumps(out, indent=1, default=float)
+    with open(os.path.join(HERE, "ecrfs_result_v1.json"), "x") as fh: fh.write(s)
+    print(s)

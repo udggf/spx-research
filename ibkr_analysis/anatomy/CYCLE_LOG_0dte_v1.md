@@ -3703,6 +3703,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
 - **Loss categories and factor analysis, 7 Dec ~20:40 AEST: losses are not predictable from the inputs** (owner's request; total-profit PREREG, addition). 233 losses:
   never ahead 55%, led then reversed 18%, back and forth 13%, late flip 8%. 23 factors: none passes the many-tests line; all together AUC 0.516 on unseen days.
   One hint (chasing 5-minute momentum loses more, p 0.01 - 0.06) goes to the forward read as a split, not a rule. Confidence filters and exits already NO GAIN.
+- **Never-ahead losses, 7 Dec ~22:55 AEST: NO GAIN - none of 12 rules qualifies** (`PREREG_2026-12-07_crypto-never-ahead_v1.md`, `crypto_never_ahead_v1.py`).
+  HOLD +76.2, Sharpe 12.0. Early cut at one minute (6 rules): +35 to +63, Sharpe 6.2 - 10.2 (cuts up to 102 of 127 never-ahead losses but 26 - 59 winners).
+  Skip predicted never-ahead: AUC 0.531, +31 / +54. Confirm then enter: avoids 113 - 117 of 127 but skips 152 - 294 winners, +8 to +17. Next: momentum
+  split forward; stake by which model cleared.
 - **2017-2018 open check, 7 Dec ~21:30 AEST: the rebuild check FAILED, the read was not run** (`PREREG_2026-12-07_up-signal-2017-2018-open-check_v1.md`,
   `sfz_train2_v1.py`, reviewed; amendment 1). Votes rebuilt from the 2016-2023 minute file reproduce 90.4% of the reviewed 2019-2020 trades (rule 95%),
   7.9% extra (rule 5%); up trades 91.5% / 3.7%. Cause: two price vendors (open / close differ by a cent on 6% of minutes, volume on a third), and the

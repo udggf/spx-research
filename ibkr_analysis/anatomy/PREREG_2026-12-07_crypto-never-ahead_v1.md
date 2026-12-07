@@ -40,3 +40,19 @@
 - C: removes a large share of the never-ahead losses but pays more for the trades it keeps and skips the ones that start behind and win; total most
   likely below 90% of HOLD. Chance a C rule qualifies ~20%.
 - Chance that at least one of the twelve qualifies: ~30%.
+
+## RESULT (7 Dec 2026, ~22:55 AEST): NONE OF THE TWELVE QUALIFIES - every rule lowers both the total and the Sharpe ratio; holding is still best
+`crypto_never_ahead_v1.py` (train2). Check: 127 never-ahead losses reproduced. HOLD: total +76.2, Sharpe 12.0, worst drop 18.5, worst day -13.4.
+- A, early cut: A1 (min 2, <= 0.40) +49.1, Sharpe 9.2; A2 (min 2, <= 0.30) +54.3, 9.8; A3 (min 3, <= 0.40) +44.0, 9.5; A4 (min 3, <= 0.30) +62.8, 10.2;
+  A5 (min 5, <= 0.40) +35.1, 6.2; A6 (min 5, <= 0.30) +51.2, 8.7. They do cut never-ahead losses (A3: 102 of 127) but also 26 - 59 winners, and every
+  sale is at a roughly fair price less spread and fee. Worst day improves (-13.4 to -6.8 / -10.3); better than HOLD in at most 1 of 3 weeks.
+- B, skip predicted never-ahead: the inputs cannot see it coming (AUC 0.531 on unseen days). B1 skips 144 trades, of which 35 never-ahead losses and
+  83 winners: +53.7, Sharpe 9.6. B2 +31.2, 7.3.
+- C, confirm then enter: avoids almost all never-ahead losses (113 - 117 of 127) but skips 152 - 294 winners and pays more for the rest:
+  C1 +16.7, Sharpe 7.9 (worst day -1.3); C2 +13.2, 4.3; C3 +8.7, 6.4; C4 +8.1, 5.0.
+- Descriptive (after the rules): behind the entry price at minute 2 - 5: never-ahead losses 91 - 92%, winners 29 - 36%. Being behind early is common
+  for winners too, and the market's price already says how likely a comeback is.
+- Against what was written first: A and B as expected; C failed harder than expected (total 11 - 22% of HOLD). Chance written ~30%; none qualified.
+- Reading: the never-ahead losses are the cost of the 40% the rule expects to lose. They are not visible before entry, and getting out early or waiting
+  to confirm gives up more from winners than it saves. **Next:** the lever left is what is bought and how much, not when to leave: (1) the 5-minute
+  momentum split on the forward rows (already written as a forward read); (2) stake by which model cleared, weights written before the 14 Dec read.

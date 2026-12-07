@@ -33,3 +33,17 @@
 ## Expected, written first
 - Side: Up and Down differ by less than chance can tell apart; no S rule qualifies. Chance one qualifies ~15%.
 - Phase: no clear :00 effect after costs; no P rule qualifies. Chance ~10%.
+
+## RESULT (8 Dec 2026, ~08:15 AEST): NONE OF THE FIVE QUALIFIES - one near miss (P1, skip :00 opens)
+`crypto_side_phase_v1.py` (train2). HOLD +76.2, Sharpe 12.0, weeks [19.3, 42.8, 14.2]. (9 of 574 trades: neither recomputed cap clears the
+recorded ask, a small mismatch in the stored chances; they are kept as traded.)
+- By side: Up 374 trades, won 61.0%, +0.165 a trade, +61.5; Down 200, won 56.5%, +0.074 a trade, +14.7. The research's "Down is cheaper" is not
+  seen here; Up did better. S1 (Down only) +14.7, Sharpe 3.5; S2 (Up only) +61.5, 10.6; S3 (Up needs 2c more room) +38.9, 7.9. None qualifies.
+- By open minute: :00 133 trades, won 48.1%, -0.064 a trade, -8.5; :15 won 58.4%, +16.1; :30 won 63.0%, +31.4; :45 won 67.4%, +37.2.
+- P1 (skip :00 opens): +84.7 (111% of HOLD), Sharpe 13.8, weeks [32.4, 26.1, 26.2], better in 2/3, but beats only 91% of random skips of the same
+  size (bar 95%): NOT qualified. P2 (only :00) -8.5, Sharpe -2.9.
+- Against what was written first: side as expected (no rule); phase failed narrowly, with a larger :00 gap than expected.
+- Reading: windows opening on the hour lost money in this sample while the other three phases won, and the order :00 < :15 < :30 < :45 is a
+  steady slope, which a quarter-hour effect alone does not predict. Three weeks are too few to tell it from chance at the written bar.
+  **Next:** read the :00 split on the forward rows (5 Dec on) at the 14 Dec read, rule P1 unchanged and written here first: P1 counts as
+  confirmed only if :00 windows again earn less a trade than the other three together AND P1's Sharpe beats HOLD's on those rows.

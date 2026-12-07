@@ -1,0 +1,41 @@
+# PREREG 7 Dec 2026: new-rule model v2 - retrain on more history, new inputs, and a second stage (owner: "retrain the model ... two stage models ...
+# candle patterns ... Try now")
+
+Written and committed before any new input is built or any model trained. Research only (public Binance spot / futures and Coinbase data); nothing on the
+VPS changed. The frozen v1 and its dry-run book (ct-newrule) stay as they are.
+
+## Data roles
+- TRAINING HISTORY: 1 Jan 2023 - 31 Dec 2024 (training only, never scored; 2024 was read once by v1 and is now history).
+- DEVELOPMENT (choose and tune): 1 Jan 2025 - 6 Dec 2026, monthly walk-forward as v1: month m (Apr 2025 - Dec 2026) is predicted by a model trained on
+  2023 - 2024 plus every development month before m. Recency weight: each training window weighs 0.5 ^ (age in months at m / 12) (half-life 12 months).
+- RESERVED BACKTEST: 2021 and 2022 (BTC, ETH). Never used to fit or choose. The single frozen v2 candidate is read on them once. (Frozen v1 read them
+  today: 2021 58.8% / +2.0% t 1.1; 2022 59.5% / +3.3% t 1.85 - the numbers to beat.)
+- Forward: from 7 Dec 2026, the dry-run book's real asks.
+
+## Stage 1 variants (at most three; inputs known at t0-5 s as v1)
+- S1-base: v1 inputs and house settings, with the new history and weights.
+- S1-candle: base + candle shape on the last closed 1, 5 and 15 minutes (body / range, upper wick / range, lower wick / range, range in bp), 5-minute
+  engulfing (+1 / -1 / 0: the last 5-min body reverses and covers the one before), doji (|body| < 10% of range) on 1 and 5 minutes.
+- S1-flow: base + Binance USDT perpetual premium index (last closed minute, mean of last 15, change over 15) + last funding rate + Coinbase minus Binance
+  (log close gap at the last closed minute, and its change over 5 minutes; Coinbase 5-min return minus Binance's).
+- Chosen by development walk-forward: the highest mean per $1 at margin 0.05 (>= 3 a day) at the decision-time price (Amendment 3 of the v1 prereg: fit of
+  the highest BUY print in [t0-30, t0-3), 4 - 6 Dec, refit for each variant); ties (within 0.5 point) go to the lower logloss. Logloss, the Amendment-1
+  price and margins 0 / 0.03 are shown.
+
+## Stage 2 (on the chosen stage 1)
+- Meta-label: for each development month m from Oct 2025, a small model (XGBoost depth 2, min_child_weight 200, eta 0.05, 200 rounds) trained on the
+  stage-1 candidate trades (p_side >= fitted price + fee, margin 0) of the out-of-sample stage-1 months before m, label = the trade won. Inputs: p_side,
+  fitted price, H60 x side, r15m x side, rsi14 - 50 x side, rv60, range60, vratio, hour, is_eth.
+- Trade if stage-2 P(win) >= fitted price + fee + margin2 (0, 0.02, 0.04, chosen on development). Compared with stage 1 alone at margin 0.05 on the same
+  months (Oct 2025 - Dec 2026). Stage 2 is kept only if it beats stage 1 alone there by >= 1 point a trade at >= 3 a day.
+- Stage 2b (a price model from real asks) waits for >= 7 days of the dry-run book; not part of this prereg.
+
+## Freeze and read
+- The chosen stage 1 (+ stage 2 if kept) and its margin are trained on 2023 - 6 Dec 2026 (same weights at 7 Dec 2026), committed, then read on 2021 and on
+  2022, once.
+- Bar (each of 2021 and 2022): mean per $1 > 0 with t >= 2 at the decision-time price, >= 3 a day, AND better than frozen v1 in that year. The old pilot's
+  +8% is shown beside it.
+
+## Expected, written first
+- More history and weighting: small gain (logloss -0.0005 to -0.001). Candle shapes: about nothing. Flow inputs: the best chance of a real gain.
+  Stage 2: at most 1 - 2 points. On 2021 - 22: better than v1 by 1 - 2 points, t >= 2 in one of the two years at most.

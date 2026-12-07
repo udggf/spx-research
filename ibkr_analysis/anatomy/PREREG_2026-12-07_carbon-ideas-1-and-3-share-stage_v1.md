@@ -41,98 +41,42 @@ Thresholds are Carbon's, frozen as written; nothing is tuned. Options are priced
 - A part that fails only the count bar but shows mean and t above the bars is reported as "real but too rare", not a pass.
 - A part that fails: closed; Carbon's idea 5 (10:00 releases) is the next test.
 
-## Amendment 1 (implementation choices, before any read)
+## Amendment 1 (review of `cid_train2_v1.py`, before any number)
+1. Part B window: TLT 1-minute bars are held from November 2018 only, so part B covers Nov 2018 - 19 Nov 2025 (less the reserved days), about 6 years, not from
+   2016. The result records the first and last day used and the number of sessions.
+2. Part A price series: moomoo's adjusted daily file starts in 2010, so part A uses the Yahoo unadjusted SPY closes with the dividend added back on each
+   ex-date (dividend files 1993-2014 and 2015 on), as cycle 32 did.
+3. Part A signals a year: vetoed sessions stay in the denominator.
+4. Pass bars are tested on unrounded values. Part A also gets the "real but too rare" flag of the Reading section.
+5. The auction file's full hash is stored in the part B result; the minute closes are checked against the daily file's scale before the minute-true secondary.
+No look-ahead, no reserved-gap bridge and no off-by-one was found by the reviewer.
+- Filing note: commit df63994 (before the run) carried the fixed script, but its copy of this amendment text was wrong: a stale scratch file from another session
+  was appended by mistake. The text above is what the script's "amendment 1.x" comments implement; the file was restored and corrected after part A had run.
 
-Written 30 Nov 2026 06:47 AEST (29 Nov 20:47 UTC), before the scorer is frozen, before any perp zip of the confirmation
-period is downloaded, and before any 1m price inside a CTA trade window is read (spot or perp, any period). Until the
-freeze only the D backtest (seen), synthetic data and one format probe outside every period (BTCUSDT perp 1m, Dec 2020,
-before D's first live bar; header, units and row count only) are used. It changes no rule, number, period or PASS item;
-where the file's text is exact it is followed as written.
+## RESULT, part B (7 Dec 2026; train2 `cid/cid_B_result_v1.json`): FAIL, closed
+- 26 Dec 2018 - 19 Nov 2025, 1,401 sessions, 189 auction days, 122 through the correlation and SPY gates, 47 signals (8.5 a year; bar 18).
+- Signal +5.0 bp (t 0.62), 45% winners, median -2.6, without the best 3 -4.5. Non-auction days with the same TLT jump: +2.2 bp (69). Difference +2.8 (t 0.27).
+  2022-2025: +0.7 bp (24). By year: 2019 -0.9, 2020 +23.0, 2022 -34.8, 2023 +29.8, 2024 -25.5, 2025 +7.8.
+- Every bar missed. An auction-time TLT jump says nothing about SPY for the rest of the day. As expected (written first: -5 to +10 bp).
 
-1. **Trade list.** Every (t, j) with `upd` true. The copy is night.py's function text with one line added after
-   `turn[t] = ...` that records (t, upd, TGT[t], cur); Delta w = TGT[t, j] - cur_j, cur_j the drifted weight before the
-   update (non-zero, asserted; sum |Delta w| on each bar = the loop's turn[t] exactly, asserted). The 1e-12 assertion is
-   made against night.py's unchanged function (daily series, every column, pos / R / F) and against audit_run1.py's own
-   function text. No minimum order size (the backtest has none). t0 = bar open + 4 h in integer seconds. P4 (the drift
-   row) = load_D()'s close of the signal bar.
-2. **Shown apart in the design rows** (counted, their S printed alone, not in the design S): each coin's trades on its
-   first live bar (its 481st own 4H bar, `np.arange(len(h)) >= 480`), and the SOL and XRP trades with t0 = 26 Feb, 1 Mar,
-   1 Apr or 3 Apr 2022 04:00 UTC. BTC and ETH trades at those four t0 (the divisor changes when SOL and XRP drop out)
-   stay in the design S as the file says; they are counted and printed. None of either kind is in the confirmation
-   period (asserted).
-3. **Candles.** Candle k = the 1m candle opening at t0 + 60k s, k = 0-124 (the cut [t0, t0 + 125 min)). Primary: P_ref =
-   close of k = 1; fill window k = 2-31; chase = close of k = 31. Item 8: window k = 3-31. T = 10: window k = 2-11, chase
-   k = 11. T = 60: window k = 2-61, chase k = 61. One minute later: P_ref k = 2, window k = 3-32, chase k = 32. (a): the
-   close of k = m - 1.
-4. **Fill test** as written, inclusive (<= / >=), in float64. A fill in the chase candle is a fill. "No fill in that
-   minute" also covers a candle whose volume is 0 (no trade printed: its prices are carried, not traded); counted.
-5. **Prices and costs.** Chase fill: buy (C + h)(1 + 0.0001), sell (C - h)(1 - 0.0001), C = the chase candle's close.
-   Every cost is side x (fill / P_ref - 1) + fee (side +1 buy, -1 sell), which is the file's buy / sell formulas. The
-   h = 0 row sets h = 0 everywhere (baseline, L, chase); tick_s and b stay. The BNB row and the fee re-read row change
-   all three fees (baseline taker, maker, chase taker).
-6. **Missing data in the other rows.** A row that needs a candle the primary does not (the T = 10 / 60 chase, the
-   one-minute-later P_ref and chase, the (a) close) drops a trade from that row only when that candle is missing
-   (counted per row); every row is computed on the primary's kept trades less its own drops. Item 6 and the cross-check
-   use the primary's kept trades less those whose spot P_ref or chase candle is missing (counted, listed).
-7. **Statistics.** S = sum |Delta w| x saving / sum |Delta w|. $ a year = sum |Delta w| x $2,000 x saving / (period days
-   / 365): confirmation 1,035 days; design from the UTC day of the first live bar to 31 Dec 2023. Day bootstrap: the
-   distinct UTC days (t0 // 86,400) of the kept trades, `np.random.default_rng(7).integers(0, n, (10000, n))`, S* = sum of
-   the drawn days' sum |Delta w| x saving / sum of their sum |Delta w|; P = share of S* <= 0. 7-day block bootstrap:
-   every calendar day of the period (zero where no trade), 10,000 resamples of ceil(n / 7) circular blocks whose starts
-   come from `default_rng(7)`, trimmed to n days. Weighted median: the smallest saving whose cumulative |Delta w| reaches
-   half the total. Without the 2 best / worst days: drop the two UTC days with the largest / smallest sum |Delta w| x
-   saving and recompute S.
-8. **Per group** (all; each half; each coin; each calendar year of t0; t0 at 00 UTC against 04-20 UTC): trades, sum
-   |Delta w|, S, $ a year, filled share (count), unfilled share by |Delta w| (item 5 reads the "all" group), mean wait =
-   minutes from the order (t0 + 2 min) to the end of the fill candle over filled orders (count mean; 1-30), chase cost =
-   |Delta w|-weighted mean of (maker-first cost - baseline cost) over unfilled orders. The same table is printed for
-   items 7 and 8.
-9. **Impact:** |Delta w| x 2 x $10,000 / the quote volume of the fill candle (filled orders) or of the chase candle
-   (unfilled); perp: the kline's quote_volume; spot: volume x close; median, 90th and 99th percentiles, max, share above
-   1% and 10%, by coin; a zero-volume minute is reported as infinite (counted).
-10. **Drift and (a).** Drift = side x ((P_ref + side x h) / P4 - 1), |Delta w|-weighted, by coin and overall (positive =
-    the t0 + 2 min taker is dearer than the backtest's fill), with the h / P_ref part shown. (a): saving = side x (P_ref
-    - C_m) / P_ref (h and the fee cancel), |Delta w|-weighted, all / 00 UTC / 04-20 UTC.
-11. **Secondary.** The backtest's net is decomposed as (pos x R) - (pos x F) - sum |Delta w| x 0.0005 (asserted equal to
-    the function's net to 1e-15). The re-runs replace 0.0005 by each kept trade's measured cost (baseline arm: its
-    baseline cost; maker-first arm: its maker-first cost); every other trade keeps 0.0005 in both arms (positions do
-    not depend on costs in this backtest). Days are the backtest's own (bar open + 8 h, as `daily()`, checked to 1e-12);
-    the period's days only; Sharpe = mean / sd x sqrt(365); paired difference = maker-first - baseline; day bootstrap
-    over the period's days (10,000, seed 7).
-12. **(b).** Binance: sum pos x F by coin and calendar year of the backtest's day, % of equity. Hyperliquid: the panel
-    (`hl_bn_panel_v1.pkl`) is daily (F_hl = a UTC day's hourly funding summed), holds BTC and XRP only (no ETH or SOL
-    column), and has F_hl on 21 BTC days and 564 XRP days; (b) on Hyperliquid is reported for those coin-days only, as
-    F_hl[d] x (the sum of the six 4H positions held over day d) / 6, beside the Binance drag of the same bars. ETH and
-    SOL are not measurable from the panel. No funding is downloaded.
-13. **Perp files.** The `.CHECKSUM` must read "<sha256>  <name>"; the zip must hold the one member `<name>.csv`, read in
-    memory with zipfile (never extracted to disk). A first line that does not start with a digit is a header and must
-    equal Binance's 12 names (`open_time,open,high,low,close,volume,close_time,quote_volume,count,taker_buy_volume,
-    taker_buy_quote_volume,ignore`); every row must have 12 fields; open_time must be strictly increasing, the first
-    must be the month start in ms (if it is the month start in microseconds every time is divided by 1,000 first and the
-    file is listed), every one a multiple of 60,000 and inside the month. A failed download is retried 3 times and a
-    CHECKSUM mismatch once; any other fault stops the fetch (no month is dropped silently; a fix is then a coding-error
-    fix under the Periods rule). Kept: open_time (s), open, high, low, close, volume, quote_volume of the candles
-    opening in [t0, t0 + 125 min) of that coin's confirmation t0s, as text exactly as published (gzip, mtime 0), with its
-    sha256.
-14. **Spot.** `~/ctouch/data/klines_<SYM>_1m.parquet` (ts = open, s; volume = base volume). ts must be strictly
-    increasing and % 60 == 0 (the structural check reads ts only); the four files' sha256 are recorded at the fetch and
-    checked by the design and read runs.
-15. **Ticks and fees re-read.** The fetch reads `fapi/v1/exchangeInfo` and `api/v3/exchangeInfo` PRICE_FILTER tickSize
-    for the four symbols and prints them beside the written ticks (a failed read is reported, not a refusal). The fee
-    re-read is made on train2 just before the read: the Polymarket Perps fee table
-    (`docs.polymarket.com/perps/learn-about-trading/fees.md`) and the Binance USD-M VIP0 fee page; the base-tier maker and
-    taker found (or null with a note) go to `fee_reread.json`; the read prints one reported row per venue with both fees.
-16. **Order and refusals** (train2 `~/ctouch/improve_20261129/cta-maker-first-execution/`; scorer
-    `cta_maker_first_execution_v1.py`, modes canary / selftest / fetch / design / read). canary: synthetic data only.
-    selftest: writes `trades.csv` and `SELFTEST_OK` (scorer sha256, trade-list sha256, 1h parquet sha256); no fill is
-    simulated. fetch: refuses without SELFTEST_OK of this scorer or with a non-empty `raw/`; writes `FETCH_OK`. design:
-    refuses without both, refuses if its output exists or two design outputs exist (the first run and the one re-run
-    after a fix), writes `out/DESIGN_<sha8>.*`. read: refuses without a design output of the same scorer sha256, without
-    `fee_reread.json`, or if `out/READ.started` exists (a second start refuses, even after a crash), and writes its
-    results only when every number is computed. Every mode after selftest re-runs the backtest and checks the trade list
-    against `trades.csv` byte for byte.
-17. **Design rows:** every statistic and row of the read on design trades, spot bars and spot ticks (no halves: years
-    are shown; no cross-check, since the spot bars are the design source; no fee re-read row); the eight PASS items are
-    printed as values, not judged (items 3 and 6 n/a).
-18. **Verdict:** PASS if items 1-8 all hold as written (item 1: S >= 0.00015; a coin or half with no kept trade fails
-    its item). The file's FAIL note (S below +0.01% or more than 5% unfilled) is printed when it applies.
+## RESULT, part A (7 Dec 2026; train2 `cid/cid_A_result_v1.json`): FAIL by the written bars; a share-level lead, rare
+- 1994 - 19 Nov 2025 (30.6 years): 154 signals, 5.0 a year (bar 18: missed by far). Mean +29.45 bp (bar 30: missed by half a point), t 3.15 (bar 2.6: met),
+  59% winners, median +19.1, without the best 3 +23.4.
+- Controls: placebo lags 16 / 23: -9.7 bp (313 days); other calm days +2.5 (3,786); all days +4.6. Signal minus placebo +39.2 bp (p 0.0012; bar 20 and 0.05: met).
+- 2020-2025: 17 signals, +56.8 bp, t 1.34, and -0.4 without the best 3 (bar "above 0": met on the mean only).
+- Decades: 1994-99 +11.4 (36), 2000-09 +40.2 (52), 2010-19 +21.8 (49), 2020-25 +56.8 (17). Above the 200-day +25.0 (96), below +43.7 (47).
+- By previous VIX close: under 20 +8.4 (66, t 0.9); 20-28 +28.7 (67); over 28 +98.1 (21, 81% winners). The 10-day window alone +34.7 (102, t 2.82); the 20-day
+  alone +17.7 (51, t 1.28).
+- Minute-true, 2016 on (15:50 reading, buy 15:58, sell 15:55 next day): 32 trades, +50.2 bp (t 2.31), 59% winners, +24.5 without the best 3; years 2016 +20.2
+  (6), 2018 -11.8 (2), 2019 +3.0 (7), 2020 +204.9 (3), 2022 +27.5 (8), 2024 +30.3 (2), 2025 +148.1 (4).
+- Verdict by the written rule: FAIL (count 5 a year against 18; mean 29.45 against 30), and not "real but too rare" by the letter. Carbon's 24 a year and +38 to
+  +48 bp are not there. What is there: about 5 days a year, about +30 bp, clearly above the placebo lags, weak when VIX is under 20.
+- No option is priced (the rule: only for a part that passes).
+
+## Information added after the part A result (rule written before it is run; not a rescue, no bar is changed)
+- Question: is the effect tied to the 10- and 20-day windows (Carbon's mechanism), or is it any calm day some days after a shock?
+- Lag profile: for each lag k = 1..30, calm days (|r| <= 0.65%, the t+1 veto, 31 lags inside the segment) with |r_{t-k}| >= 2%: count and mean next-day return.
+  No step-down condition. Shown for all days and for previous VIX close <= 28.
+- Reading: "window-tied" if lag 10 beats the mean of lags 8, 9, 11, 12 by at least 15 bp AND lag 20 beats the mean of lags 18, 19, 21, 22 by at least 15 bp.
+  Otherwise "generic": a calm day after turmoil, and the mechanism claim is dropped. The diagnostic script reuses the reviewed loader; it is itself not
+  separately reviewed (information only).

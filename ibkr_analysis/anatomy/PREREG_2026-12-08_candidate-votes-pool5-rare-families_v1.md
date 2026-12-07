@@ -26,3 +26,20 @@ PASS = right direction, score >= 2.0, at least 30 rows. LEAN = score >= 1.5. 202
 ## What follows
 A PASS goes on the card v2 candidate list. All fail: the candidate-vote pools are finished and the next tests are the lift tests on the
 busy-hour buy itself (drop the 14:35 slot; at-the-money strike), each with its own rule.
+
+## RESULT (8 Dec 2026 ~09:12 AEST; one run per mode; `cv5_result_screen_v1.json`, `cv5_result_early_v1.json`)
+
+**NO VOTE.**
+- Step 1: 15 families, 6 too few even pooled (swing touches, pending TV / SOTph, EE directions). Of the 9 tried, 6 changed sign between
+  the two periods (named-level touch +1: +8.2c then -79.3c; pending SV -13.6 then +79.5; ST +17.0 then -7.2; DT -32.8 then +16.1).
+  One went on: a pending SOTpl on any timeframe -> DOWN, -68.2c (83 rows) / -57.4c (132), score -2.96.
+- Step 2 on 2017-18: 82 rows, price went UP 12.0c after it (2017 +6.5c, 2018 +15.3c), score -0.61 in the fixed direction: FAIL.
+- Mechanism: these flags mark a level touch or an unfinished pattern. Pooled they still fire on 40-130 rows a period, clustered on a few
+  days (several timeframes pending at once on the same afternoon), so one or two large days set the sign: that is why six of nine flip
+  between periods and the one survivor flipped on the next unseen years. Rare chart events do not carry an hour.
+- 2024 - 19 Nov 2025 not read. Frozen card untouched.
+
+## The five pools together
+Pool 1 (ten best of the wide screen), pool 2 (the owner's reads), pool 3 (near misses, nothing runnable), pool 4 (A100 features, 360 tries),
+pool 5 (rare flags): no new vote. What stands is the frozen card and, inside it, the busy-hour buy at 2 points (PASS on kept-back years in
+shares, PASS at real quotes as an in-the-money call on 2022-23). The next tests work on that trade, not on more votes.

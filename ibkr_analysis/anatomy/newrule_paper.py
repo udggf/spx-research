@@ -22,7 +22,8 @@ from newrule_feats import features, FEATS
 from newrule_m2 import M2
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.11"   # v1.11 (7 Dec, owner: "yes do the faster one"): the official result is also read from the order-book service, which named the winner 29-65 s after the close against 61-321 s for the listing service (one window measured); results are due 20 s after the close, not 120 s
+VERSION = "newrule_paper_v1.12"   # v1.12 (8 Dec, owner: "sounds good" to a stricter rules check): a market is traded only if its whole rules text, resolution source and outcomes equal the copy saved on 8 Dec in data/health/rules_ref.json (missing file = no trade); the order rule is unchanged
+# was "newrule_paper_v1.11"   # v1.11 (7 Dec, owner: "yes do the faster one"): the official result is also read from the order-book service, which named the winner 29-65 s after the close against 61-321 s for the listing service (one window measured); results are due 20 s after the close, not 120 s
 # was "newrule_paper_v1.10"   # v1.10 (7 Dec, owner: "the ledger should update the second it resolves"): results are booked every 5 s between windows (settle_soon), not once per 15-minute pass; the order rule is unchanged
 # was "newrule_paper_v1.9"   # v1.9 (7 Dec, owner: "go all approved"): the order limit is the cap itself, not best ask + 1c
 # was "newrule_paper_v1.8"   # v1.8 (7 Dec, owner: "the only key is that it makes more profit"): order if EITHER model clears (S1-base or M2), PREREG_2026-12-07_crypto-newrule-total-profit-read_v1.md
@@ -38,6 +39,17 @@ BN = ("https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/
 GAMMA, CLOB = "https://gamma-api.polymarket.com", "https://clob.polymarket.com"
 WS = "wss://stream.binance.com:9443/stream?streams=btcusdt@kline_1s/ethusdt@kline_1s/solusdt@kline_1s/xrpusdt@kline_1s"
 NEW_WORDING = "60-second TWAP at the beginning"
+RULES_REF = Path(__file__).resolve().parent.parent / "data" / "health" / "rules_ref.json"   # v1.12: the rules text each coin's market must match word for word
+
+
+def rules_text(m):
+    """The market's rules text, resolution source and outcomes, as check_pilot_hourly.py saves and compares them."""
+    return " ".join((m.get("description") or "").split()) + " | " + str(m.get("resolutionSource")) + " | " + str(m.get("outcomes"))
+
+
+def rules_match(coin, m):
+    try: return json.load(open(RULES_REF)).get(coin) == rules_text(m)
+    except Exception: return False   # noqa: BLE001  (no saved copy, or unreadable: do not trade)
 LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for it until 4.65 s before the open (as the head-start pilot)
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
@@ -92,7 +104,7 @@ async def find_market(c, coin, t0):
         m = ev[0]["markets"][0] if ev else None
         if not m or m.get("slug") != f"{coin.lower()}-updown-15m-{t0}": return None      # only the market that was asked for
         tok = json.loads(m["clobTokenIds"]); d = " ".join((m.get("description") or "").split())
-        return dict(tok_up=tok[0], tok_dn=tok[1], new_wording=NEW_WORDING in d, outcomes=json.loads(m.get("outcomes") or "[]"), slug=m.get("slug"),
+        return dict(tok_up=tok[0], tok_dn=tok[1], new_wording=NEW_WORDING in d and rules_match(coin, m), outcomes=json.loads(m.get("outcomes") or "[]"), slug=m.get("slug"),
                     market_id=str(m.get("id") or ""))
     except Exception:  # noqa: BLE001
         return None
@@ -275,7 +287,7 @@ async def main():
                 for (x, s, _), bk in zip(toks20, books20): rows[x].setdefault("books_t20", {})[s] = bk
                 for x in COINS:
                     r = rows[x]; r["market"] = mk[x]
-                    if mk[x] and not mk[x]["new_wording"]: r["skip"] = "rule wording is not the new rule"
+                    if mk[x] and not mk[x]["new_wording"]: r["skip"] = "rule wording is not the new rule (or differs from the copy saved 8 Dec)"
                     if "side" in r and "books" in r:
                         asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
                         r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,

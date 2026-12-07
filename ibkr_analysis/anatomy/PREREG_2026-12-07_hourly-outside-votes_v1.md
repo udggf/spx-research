@@ -1,4 +1,4 @@
-# Hourly card, step 4: votes from outside SPY's own chart (written 7 Dec 2026 ~23:30 AEST, before any number)
+# Hourly card, step 4: votes from outside SPY's own chart (written 7 Dec 2026 ~23:10 AEST = 13:10 UTC, before any number)
 
 Owner, 7 Dec 2026: "APPROVED" (the four steps for the hourly card), then "Do that whej i sleep" (step 4: a bigger edge per trade).
 The frozen forward paper record (`PREREG_2026-12-07_hourly-card-forward-paper_v1.md`) is NOT touched by this test, whatever it shows.
@@ -65,7 +65,7 @@ nothing; the test is cheap and closes the family cleanly either way.
 - No PASS: the next test is the option market's own hour (the change of the same-day at-the-money implied move over the last hour, from the SPY
   same-day quotes on file), rule written first.
 
-## RESULT (7 Dec 2026 ~23:50 AEST, one run, `hov_result_v1.json`): NO NEW VOTE
+## RESULT (7 Dec 2026 ~23:15 AEST, one run, `hov_result_v1.json`): NO NEW VOTE
 
 Parity held (3-point trades 301 build / 186 check, as filed). Every measure had a value on 100% of rows. 36 tries, **0 PASS, 1 LEAN**.
 - The one LEAN: the seven biggest stocks newly outrunning SPY over the last hour ("turns HIGH"): SPY's next hour +18.7 / +26.6 cents above average

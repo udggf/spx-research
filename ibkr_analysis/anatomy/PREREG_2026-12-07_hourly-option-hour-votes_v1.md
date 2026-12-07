@@ -1,4 +1,4 @@
-# Hourly card, step 4b: votes from the option market's own hour (written 8 Dec 2026 ~00:10 AEST, before any number)
+# Hourly card, step 4b: votes from the option market's own hour (written 7 Dec 2026 ~23:20 AEST = 13:20 UTC, before any number)
 
 Owner, 7 Dec 2026: "APPROVED" (the four steps), "Do that whej i sleep" (step 4). Step 4a (other markets, `PREREG_2026-12-07_hourly-outside-votes_v1.md`)
 gave NO NEW VOTE. This is the second half named there. The frozen forward paper record is NOT touched, whatever this shows.

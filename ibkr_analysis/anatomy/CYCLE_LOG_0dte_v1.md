@@ -3793,7 +3793,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   that are not the trade's fault no longer drop it; summary shows misses / given-up / pending / last error). Paid parity 3 of 3; ledger US$0.00054.
   Cron `35 12,14 * * *` UTC. Also filed: trading days a year (description, `svs12`): Model V1 ~26, hourly card adds ~41 new days (V1 + hourly ~66),
   weighted daily card adds ~10 alone but ~2 on top of V1 + hourly. Next: hourly votes from outside SPY's chart (rule written first).
-- 7 Dec 2026 ~23:50 AEST. Hourly card step 4a, votes from outside SPY's chart (`PREREG_2026-12-07_hourly-outside-votes_v1.md`, `hov_train2_v1.py`):
+- 7 Dec 2026 ~23:15 AEST. Hourly card step 4a, votes from outside SPY's chart (`PREREG_2026-12-07_hourly-outside-votes_v1.md`, `hov_train2_v1.py`):
   NO NEW VOTE. 9 measures (QQQ / IWM / biggest 7 / SMH against SPY, HYG, TLT, UVXY surprise), 36 tries, build + check: 0 PASS, 1 LEAN (biggest 7
   stocks newly leading SPY over the last hour: next hour +18.7 / +26.6c, score 2.78). Index-fund lead-lag does not carry into SPY's next hour.
   Frozen record untouched. Next: the option market's own hour.

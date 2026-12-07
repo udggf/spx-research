@@ -1,4 +1,4 @@
-# PREREG: busy-hour buys (U2, U1) as single SPY calls at real quotes (written 8 Dec 2026 ~07:50 AEST, before any number)
+# PREREG: busy-hour buys (U2, U1) as single SPY calls at real quotes (written 8 Dec 2026 ~07:47 AEST, before any number)
 
 Owner, 8 Dec 2026: "Go". Follows the two busy-hour results (U2 PASS and U1 LEAN on the kept-back years, shares).
 
@@ -25,3 +25,19 @@ Beside it: each year, each slot, percent winners, median, price paid, spread, ex
 ## What follows
 - PASS: a frozen forward paper record for that form in its own files (the card's frozen recorder is not edited), and the size question.
 - LEAN / FAIL: where it won and lost (by slot, year, move size), then the next design from that.
+
+## RESULT (8 Dec 2026 ~07:50 AEST, one run, `hbc_result_v1.json`, trades in train2 `hbc_trades_v1.csv`): U2 PASS, U1 LEAN
+In-the-money SPY call held one hour, real ask in / real bid out, commission included, % of price paid:
+- U2 (busy hour, net >= 2): 111 calls on 62 days, +7.14% a trade, 66% winners, median +11.4%, score 2.25. About $251 a contract, +$18.5 a
+  contract a trade, spread 2.2%. Periods: 2017-18 +4.67% (18), 2019-20 +15.71% (27), 2022-23 +4.30% (66).
+  Years: 2018 +4.7, 2019 +14.7, 2020 +16.1, 2022 +2.5, 2023 +11.5%. Slots: 10:35 +3.8, 11:35 +8.9, 12:35 +12.1, 13:35 +10.6, 14:35 -1.3%.
+  SPY up in the hour: +25.0% (79 trades); SPY down: -36.9% (32). Worst -94%, best +79%. No exit quote was missing.
+  At-the-money call beside it: +10.48%.
+- U1 (busy hour, net >= 1): 290 calls on 182 days, +2.65%, 56% winners, median +4.4%, score 1.17. Periods +6.59% (41), +1.42% (79), +2.27% (170).
+  2019 loses (-0.8%, 16); 2022 about flat (+1.0%, 136); 14:35 loses (-3.5%, 68).
+- Where it wins and loses: the win rate (66%) and the size of the hour's move after a busy hour carry it; the loss is the 14:35 slot in both
+  forms (the option has under 90 minutes left and decays fastest) and 2022, the year with most trades and the smallest edge.
+- Size, said plainly: about 28 U2 trades a year on quote days (18 / 22 / 40 by period). At one contract that is about $520 a year. It is a
+  real per-trade edge at real quotes, not yet a $50k business.
+- Next (as written): a forward paper record for U2 in its own files; U1 recorded beside it. Design questions the record cannot answer yet,
+  each needing its own prereg: dropping 14:35, and the at-the-money strike (+10.5% beside, seen).

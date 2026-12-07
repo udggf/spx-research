@@ -108,3 +108,21 @@ cent, so the forward recorder must build its votes from the feed it trades on, a
 **State:** the read stays closed under the written rule. Running 2017-2018 with this rebuild (the same frozen rule on another vendor's bars, 91% of
 up trades identical, same call result on 2019-2020) needs the owner's word, because it replaces a rule that failed. If he says yes it is written as
 Amendment 2 before the run, with nothing else changed (same trade, same fills, same prediction, same reading).
+
+## Amendment 2 (7 Dec 2026, on the owner's word, before any 2017-2018 trade or price is computed)
+
+The owner was told that the overlap check failed (90.4% reproduced against 95%, 7.9% extra against 5%), why (two price vendors; the first signal of the
+day moves when one vote flips), and that the rebuilt trades give the same call result on 2019-2020 (+7.2% against +6.1%, 40 trades shared). He first
+said "no not yet", asked to see the scorecard and whether a magnitude assessment could be added, was shown that the prior day's VIX is the one measure
+that ranks the size of the later move in both seen periods, and then said: **"lets try it then"**.
+
+1. **The 2017-2018 read is run with the rebuilt inputs although the overlap check failed.** It is recorded as: the same frozen rule on another
+   vendor's price bars, about 91% of up trades identical to the reviewed chain where both exist. Nothing else changes: the trade (frozen without gate E),
+   the fills, the prediction and the reading are as written above and in amendment 1.
+2. **Code:** the read's guard accepts the run only with the argument `owner-word-amendment-2`, and the result file records that the check did not pass
+   and on whose word the read ran. No line that computes a trade, a fill or a figure is changed (the diff is two lines: the guard and the record).
+3. **One added reading, the magnitude lead (owner's question):** the up trades whose prior-day VIX close was 15 or over, in-the-money call, computed
+   from `sfz_trades_v1.csv` after the run by this rule: HOLDS if the mean is above 0 with t of 1.5 or more on both fill figures; SAME SIGN if the mean
+   is above 0 on both; DOES NOT HOLD otherwise; fewer than 5 trades: NOT JUDGED. **Expected:** about 12 trades, most of them in 2018; SAME SIGN is the
+   likely word (60%), HOLDS 15%. With that few trades it can contradict the lead or lean with it; it cannot confirm it. The under-15 prediction stays
+   the judged one (expected about 26 trades, STANDS 80%).

@@ -90,7 +90,7 @@ def check():
 
 def read():
     assert not os.path.exists(RES), "one read: the result file exists"
-    assert json.load(open(CHECK))["PASS"], "the overlap check has not passed: no read"
+    ck = json.load(open(CHECK)); assert ck["PASS"] or KIND == "owner-word-amendment-2", "the overlap check has not passed: no read"      # amendment 2
     assert FILES and min(FILES) >= FIRST and max(FILES) <= LAST
     import sft_train2_v1 as S
     T, skipped = chain("early", 20170103, 20181231, "2016-10", "2018-12", 20161003); HO.refuse(T.d.to_numpy(), "sfz trades"); assert HO.keep(T.d.to_numpy()).all()
@@ -121,7 +121,7 @@ def read():
         return dict(ATM=O.st(X.ATM), ATM_at0=O.st(X.ATM_at0), ATM_usd=O.st(X.ATM_usd), ITM=O.st(X.ITM), ITM_at0=O.st(X.ITM_at0), ITM_usd=O.st(X.ITM_usd), OTHER=O.st(X.OTHER), DIR=O.st(X.DIR),
                     spy_c=O.st(X.spy_c[X.ATM.notna()]), ATM_price_usd=None if med(X.ATM_ask) is None else med(X.ATM_ask) * 100, ITM_price_usd=None if med(X.ITM_ask) is None else med(X.ITM_ask) * 100,
                     ATM_spread_pct=med(X.ATM_spread_pct), ITM_spread_pct=med(X.ITM_spread_pct), in_depth_pct=med((X.level - X.K_in).abs() / X.level * 100), vix_median=med(X.vix))
-    res = dict(drops=drops, skipped_by_trades=skipped, files=dict(n=len(FILES), first=min(FILES), last=max(FILES)), sides={})
+    res = dict(overlap_check=dict(PASS=ck["PASS"], reproduced_pct=ck["reproduced_pct"], extra_pct=ck["extra_pct"], run_on="check passed" if ck["PASS"] else "the owner word (amendment 2)"), drops=drops, skipped_by_trades=skipped, files=dict(n=len(FILES), first=min(FILES), last=max(FILES)), sides={})
     for side in ("UP", "DOWN"):
         X = D[D.side == side]
         res["sides"][side] = dict(all=cell(X), by_year={int(y): cell(g) for y, g in X.groupby("yr")}, by_vix={k: cell(g) for k, g in X.groupby("band")}, by_entry={k: cell(g) for k, g in X.groupby("bucket")})

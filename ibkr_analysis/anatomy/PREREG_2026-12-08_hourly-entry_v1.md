@@ -1,4 +1,4 @@
-# Hourly card: the entry test - a resting bid on a dip against buying at once (written 8 Dec 2026 ~00:10 AEST = 7 Dec 14:10 UTC, before any number)
+# Hourly card: the entry test - a resting bid on a dip against buying at once (written 8 Dec 2026 ~00:07 AEST = 7 Dec 14:07 UTC, before any number)
 
 Owner: "Run the entry test after 12am"; "You are in charge approvals granted". Handover: `HANDOVER_2026-12-07_hourly-card-step4_v1.md`.
 The frozen forward record is NOT touched.
@@ -46,7 +46,7 @@ PASS: the passing variant is recorded forward beside the frozen record in its ow
 different entry (e.g. buy at once but skip when the first minute falls hard) is worth one pre-written test; it goes to
 `IMPROVEMENT_QUEUE_2026-12-08_hourly_v1.md`. Next in tonight's queue either way: the wide screen of the earlier input sets.
 
-## RESULT (8 Dec 2026 ~00:15 AEST = 7 Dec 14:15 UTC, one run, `hen_result_v1.json`): BUY AT ONCE STAYS (A, B, C all FAIL)
+## RESULT (8 Dec 2026 ~00:09 AEST = 7 Dec 14:09 UTC, one run, `hen_result_v1.json`): BUY AT ONCE STAYS (A, B, C all FAIL)
 
 Parity held (301 / 186 / 171 share trades; 143 / 111 / 78 call trades). Periods: 2022-25 / 2019-20 / 2017-18.
 - **Frozen (buy at once):** shares +14.1 / +9.6 / +9.1c a trade, 1,096 / 903 / 785 cents a year; call +1.47 / +1.33 / +1.47%, summed 129 / 122 / 117 a year.

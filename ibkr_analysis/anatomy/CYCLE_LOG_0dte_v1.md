@@ -3807,7 +3807,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   in SPY terms by the bridge), 4-point bar +9.0% on 32. Part B (buy only when options got dearer over the last hour) DOES NOT HOLD: +3.0% against
   +1.8%, no order by thirds; the 4b split was thin cells. Step 4 closed: no vote, no option-side filter. 4-point bar positive in all four option
   periods (+2.5 / +8.0 / +4.2 / +9.0%). Next: the entry (resting bid on a dip in the first minutes against buying at once), rule first.
-- 8 Dec 2026 ~00:15 AEST. Hourly card entry test (`PREREG_2026-12-08_hourly-entry_v1.md`, `hen_train2_v1.py`): BUY AT ONCE STAYS. Resting bid at
+- 8 Dec 2026 ~00:09 AEST. Hourly card entry test (`PREREG_2026-12-08_hourly-entry_v1.md`, `hen_train2_v1.py`): BUY AT ONCE STAYS. Resting bid at
   the signal price / 0.03% under (5 min) / 0.06% under (10 min): all FAIL. The bid buys 9-25c better when filled but fills only 22-50% and the
   missed trades paid +5 to +32c each; money a year lower in most periods; call result does not repeat. One improvement queued (bid, then buy
   anyway at t+6). Next: wide screen of the earlier input sets (2019-20, 2022-23 only).

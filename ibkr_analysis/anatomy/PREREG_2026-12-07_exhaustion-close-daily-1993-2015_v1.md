@@ -49,3 +49,13 @@ here is therefore expected and is weaker evidence than a forward pass. What the 
 - The next test is named in the result either way.
 
 Script: `ecrd93_train2_v1.py`, reviewed by an independent agent before the run. train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I ecrd93_train2_v1.py`.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer read the script without running it. No fault in the rule, no reserved-day leak. Fixes made before any number:
+1. **The gate now compares like with like.** The minute form needs 200 days of minute bars, so it cannot trade before about 19 Oct 2016, and it is blind
+   for about 9 sessions around each half day. The daily form can trade on those nights. Left as written, those extra daily trades would have counted
+   against the gate for a reason that has nothing to do with the rule. The gate is therefore computed on the nights the minute form could trade (its
+   eligible nights, from its first one). The daily form's trades on the other nights are reported beside it as information. Thresholds unchanged.
+2. Dividend rows must be unique and four a year from 1993 (was checked from 1994); prices must have no blank and no zero.
+3. The result file is written with exclusive-create (one read). The key holding the rule's four bars together is named `rules_own_bars_all_four`;
+   the year bar on its own is read from the by-year figures.

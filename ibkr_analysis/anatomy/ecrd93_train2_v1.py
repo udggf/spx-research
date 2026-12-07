@@ -23,11 +23,12 @@ def daily():
                open_within_3c=round(float(((j.open_y - j.open_m).abs() <= 0.031).mean()), 4),
                high_low_within_3c=round(float((((j.high_y - j.high_m).abs() <= 0.031) & ((j.low_y - j.low_m).abs() <= 0.031)).mean()), 4))
     assert chk["close_within_1c"] >= 0.98, chk
-    D = pd.concat([a[a.d <= 20141231][COLS], m[m.d >= 20150101][COLS]], ignore_index=True).sort_values("d").reset_index(drop=True); assert D.d.is_unique and (D.high >= D.low).all()
+    D = pd.concat([a[a.d <= 20141231][COLS], m[m.d >= 20150101][COLS]], ignore_index=True).sort_values("d").reset_index(drop=True); assert D.d.is_unique and (D.high >= D.low).all() and D[COLS].notna().all().all() and (D.low > 0).all()
     y = pd.read_csv(os.path.join(H, "mm", "in", "long_hist", "spy_dividends_1993_2014_yahoo.csv")); c = pd.read_csv(X.DIVP["SPY"])
     DIV = {int(k): float(v) for k, v in zip(di(pd.to_datetime(y.ex_date.astype(str))), y.amount)}; n0 = len(DIV)
     DIV.update({int(k): float(v) for k, v in zip(di(pd.to_datetime(c.ex_date.astype(str))), c.amount) if int(k) >= 20150101})
-    assert n0 >= 85 and all(sum(1 for k in DIV if k // 10000 == yr) == 4 for yr in range(1994, 2026)), "dividends: 4 a year expected"
+    assert y.ex_date.is_unique and c.ex_date.is_unique and n0 >= 85, "dividend rows"                     # review 3
+    assert all(sum(1 for k in DIV if k // 10000 == yr) == 4 for yr in range(1993, 2026)), ("dividends: 4 a year expected", {yr: sum(1 for k in DIV if k // 10000 == yr) for yr in range(1993, 2026)})
     return D, DIV, chk
 
 
@@ -65,7 +66,7 @@ def run_daily(D, DIV, veto, lo, hi):
 def leg(T, info):
     r = T.ret.to_numpy(dtype=float); d = T.d.to_numpy(dtype=np.int64); o = dict(trades=X.st(r) | dict(n=int(len(T))), reading=E.reading(r))
     if len(T):
-        o.update(mean_hold=round(float(T.hold.mean()), 2), bench_for_hold_bp=round(info["bench_night_bp"] * float(T.hold.mean()), 1), rules_own_bars_with_year_bar=X.bars(d, r, 0.65),
+        o.update(mean_hold=round(float(T.hold.mean()), 2), bench_for_hold_bp=round(info["bench_night_bp"] * float(T.hold.mean()), 1), rules_own_bars_all_four=X.bars(d, r, 0.65),
                  by_year=X.by_year(d, r), by_exit={k: [int(len(g)), round(float(g.ret.mean()), 1)] for k, g in T.groupby("how")})
     return o
 
@@ -82,11 +83,14 @@ def legs(T, info, eras):
 if __name__ == "__main__":
     D, DIV, chk = daily(); chk["sessions_without_a_vix_close"] = [int(v) for v in D.d if not np.isfinite(X.VIX.get(int(v), np.nan))]; assert len(chk["sessions_without_a_vix_close"]) <= 5, "VIX missing"
     E.set_calendar_K(); c = E.run_with(E.KEEP0); Tm = c["T"]; assert len(Tm) == 76 and HO.keep is E.KEEP0, "the minute form's 76 trades are not reproduced"
-    Td, i1 = run_daily(D, DIV, X.FOMC | X.MACRO, X.LO, X.HI)
+    em = set(c["elig"]); e0 = int(min(em))                                                                # review 1, 2: the minute form needs 200 minute-bar days and is blind around half days
+    Tall, i1 = run_daily(D, DIV, X.FOMC | X.MACRO, max(X.LO, e0), X.HI); Td = Tall[Tall.d.isin(em)]      # the gate compares on nights the minute form could trade
     sm, sd = float(Tm.d.isin(Td.d).mean()), float(Td.d.isin(Tm.d).mean()); dm = float(Td.ret.mean() - Tm.ret.mean()); dw = float((Td.ret > 0).mean() - (Tm.ret > 0).mean())
     gate = bool(sm >= 0.60 and sd >= 0.60 and abs(dm) <= 20 and abs(dw) <= 0.08)
     both = Tm.merge(Td, on="d", suffixes=("_m", "_d"))
-    out = dict(sources_2010_2014=chk, gate=dict(PASS=gate, minute_form=X.st(Tm.ret), daily_form_with_veto=X.st(Td.ret), minute_days_also_daily=round(sm, 3), daily_days_also_minute=round(sd, 3),
+    out = dict(sources_2010_2014=chk, gate=dict(PASS=gate, minute_first_eligible=e0, minute_eligible_nights=len(em), daily_first_eligible=i1["first_eligible"], daily_eligible_nights=i1["eligible_nights"],
+                                                daily_trades_on_nights_the_minute_form_could_not_trade=X.st(Tall[~Tall.d.isin(em)].ret) | dict(n=int((~Tall.d.isin(em)).sum())),
+                                                minute_form=X.st(Tm.ret), daily_form_with_veto=X.st(Td.ret), minute_days_also_daily=round(sm, 3), daily_days_also_minute=round(sd, 3),
                                                 mean_diff_bp=round(dm, 1), winners_diff=round(dw, 3), shared_trades=int(len(both)),
                                                 shared_trades_ret_minute=X.st(both.ret_m), shared_trades_ret_daily=X.st(both.ret_d), minute_only=X.st(Tm[~Tm.d.isin(Td.d)].ret), daily_only=X.st(Td[~Td.d.isin(Tm.d)].ret)))
     if gate:
@@ -97,5 +101,5 @@ if __name__ == "__main__":
     else:
         out["VERDICT"] = "NOT READ: the daily form is not the same rule (gate failed)"
     s = json.dumps(out, indent=1, default=float)
-    with open(os.path.join(HERE, "ecrd93_result_v1.json"), "w") as fh: fh.write(s)
+    with open(os.path.join(HERE, "ecrd93_result_v1.json"), "x") as fh: fh.write(s)                         # review 6: one read
     print(json.dumps({k: v for k, v in out.items() if k != "trade_list_1993_2015"}, indent=1, default=float))

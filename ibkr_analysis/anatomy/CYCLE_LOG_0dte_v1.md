@@ -3752,3 +3752,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   646. Mechanism: direction is right 60-70% of hours, but an hour moves 57-95c so the edge is 3-25c against a 9c cost; to the close the signal
   collects 300+ minutes and pays once. As an option the spread would be paid up to five times a day. Next: paper recorder of the hold-to-close
   card (v1, v2, weighted 2.5) on new days when the owner says; votes from outside SPY's chart.
+- **Hourly card as a real SPY call, 8 Dec ~02:30 AEST: PAYS by the written rule, thin** (owner: "maybe 3 point on hour"; addition 8,
+  `svs9_train2_v1.py`, pricing function not reviewed). ITM call, 60-minute hold, 3 points, no filter: +1.5% / +1.3% / +1.5% a trade (143 / 111 / 78
+  trades, 80-90 a year, scores 0.6-0.8), about $3-4 a contract, $292 / $357 / $304 a contract a year. 2.5 points: -0.6 / +1.6 / -0.1. 4 points: +2.5 / +8.0 /
+  +4.2 (24-34 a year). Sum of returns a year 128 / 122 / 117 vs hold-to-close call 250 / 247 / 58. Mechanism: SPY up hour = call +11 to +16%, down hour
+  = -18 to -35%; right 60-67% leaves 1-2%. 14:35 entry loses in two periods. My uncosted line "worse as an option" was wrong in sign, right in
+  size. Next: first 3-point hourly signal of the day held to the close as a call (same direction, more room to pay); new days judge all of it.

@@ -273,3 +273,29 @@ hold-to-close card's call at 2.5 points (21 / 24 / 7 trades at +19.5% / +12.5% /
 moved from 15:55 to t+61). **Expected:** PAYS in all three 35%. Arithmetic: a 14-23 cent edge per $680 is about 9-15 cents of SPY at $450 and
 5-9 cents at $260; times a delta near 0.75 that is $4-11 a contract before a $1-3 spread and $1.30 commission, on a call costing $250-350.
 Script `svs9_train2_v1.py`, result `svs9_result_v1.json`.
+
+### RESULT of addition 8 (8 Dec ~02:30 AEST; one run, `svs9_result_v1.json`, pricing function not reviewed): HOURLY CALL PAYS by the written rule, and it is thin
+
+Quote days 412 / 306 / 248 (2022-23 / 2019-20 / 2017-18). Every trade found its strike, entry and exit quote (no misses). ITM call costs about
+$210-235, spread about 2% of the price.
+
+**Judged rung, 3 points, no day filter, ITM call, per trade after the spread and $1.30:**
+- 2022-23: **+1.5%** (143 trades, 88 a year, win 61%, median +4.5%, score 0.6), +$3.3 a contract, $292 a contract a year.
+- 2019-20: **+1.3%** (111 trades, 91 a year, win 50%, median -0.5%, score 0.7), +$3.9, $357 a year.
+- 2017-18: **+1.5%** (78 trades, 79 a year, win 56%, median +1.9%, score 0.8), +$3.8, $304 a year.
+- Above zero in each period = PAYS as written. Pooled about +1.4% on 332 trades; no single period has a score near 2, so this is a small plus,
+  not a proven one. Prediction (PAYS 35%) was too low; the size is what the arithmetic said ($3-4 a contract).
+
+**The rest of the ladder (ITM call, % a trade).**
+- 2.5 points: -0.6 / +1.6 / -0.1 (277 / 193 / 121 trades). Not enough edge to pay the spread.
+- 4 points: +2.5 / +8.0 / +4.2 (49 / 41 / 24 trades; 30 / 34 / 24 a year).
+- The day filter does not help the call at any bar (3 points: +1.1 / +1.3 / -0.1). ATM call at 3 points: +0.5 / -3.8 / -2.3 (worse than ITM).
+- Sum of returns a year (% of one stake): hourly 3 points 128 / 122 / 117; hold-to-close call at 2.5 points 250 / 247 / 58.
+
+**Where it wins and loses (3 points).**
+- SPY up over the hour (102 / 66 / 52 trades): call +16% / +16% / +11%. SPY down (41 / 45 / 26): -35% / -20% / -18%. A wrong hour costs
+  about twice what a right hour pays, so being right 60-67% of the time leaves only 1-2%.
+- By entry hour: 14:35 is the worst in two periods (-4.1% and -4.4%; +5.1% in 2019-20): the last hour's time value burns fastest. 10:35-13:35 are
+  positive in 2022-23 and 2017-18, mixed in 2019-20.
+- By year: 2022 -0.5, 2023 +2.8, 2019 -3.2, 2020 +6.0, 2017 +1.2, 2018 +1.7.
+**Caution:** weights and bars were chosen on these same days; a 1.4% edge is inside what that choice alone could produce. New days are the judge.

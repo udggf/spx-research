@@ -29,3 +29,28 @@ new card built from passes is judged only on new days (paper recorder), and its 
 trade. No reserved day is read (`holdout_2021` guards). Expected: 0 to 3 passes; most single measures have failed before in this project.
 
 Script `svs_train2_v1.py` (not reviewed: a screen; a card built from it is reviewed before it is frozen). Result `svs_result_v1.json`.
+
+## RESULT of the single-measure screen (7 Dec 2026, `svs_result_v1.json`): 122 states tried, 0 PASS, 0 LEAN
+
+The largest pooled t is -1.94 (needed 3.3; LEAN from 2.5). Nothing keeps one sign in all three periods with any strength.
+- Trend measures pointing up (daily EMA stack bullish, hourly average rising, 30-min slope, hourly MACD, RSI 15-min high): the rest of the day was
+  slightly WORSE than an average day in 2022-25 and 2019-20 (-8 to -58 cents) and slightly better in 2017-18 (+3 to +18). Chasing strength does not pay.
+- The weak side (daily RSI low, EMA stack bearish) was better than average in 2022-25 and 2019-20 (+41 to +257 cents) and worse in 2017-18.
+- The present card's first up signal, same measure, no gates: +24 / +30 / -8 cents over the average (pooled t 1.3). No single measure beats it.
+
+## Addition, written before any number: ten confluence states (owner's standing view: confluence of trend + several TA + a pattern, not single indicators)
+
+Same trade, same excess measure, same three periods, cut-offs as above (thirds from 2022-25). Building blocks:
+- TREND (6): daily EMA stack, hourly average slope, price against hourly average, 30-min slope, MACD 1-hour, RSI 1-hour. Up = HIGH, down = LOW.
+- BIG TREND (2): daily EMA stack and hourly average slope.
+- DIP (4): 15-min Bollinger position, RSI 15-min, 100-min Bollinger position, price against VWAP, each LOW (for a down trade: HIGH = a rally).
+- TRIGGER (4): 1-min reversal candle, 15-min reversal candle, hourly turn, holds the 1-min mid band, each in the trade's direction.
+
+States (each also mirrored for down):
+K1 trend aligned: 5 or 6 of TREND. K2 = K1 + any TRIGGER. K3 pullback in an uptrend: both BIG TREND + at least 2 DIP. K4 = K3 + any TRIGGER.
+K5 dip with a trigger, no trend asked: at least 3 DIP + any TRIGGER. K6 washed out with a trigger: at least 2 bigger charts stretched low + any
+TRIGGER. K7 trend day so far: at least 4 TREND + price against VWAP HIGH + day push HIGH. K8 = K7 + the card's up signal. K9 both BIG TREND + the
+card's up signal. K10 at least 4 TREND + the card's up signal.
+
+Pass rule: mean excess of one sign in all three periods, at least 30 trades in each, pooled t of 3.0 or more (20 states). LEAN: 2.3 to 3.0, recorded,
+not used. Expected: 0 or 1 pass. Script `svs2_train2_v1.py`, result `svs2_result_v1.json`.

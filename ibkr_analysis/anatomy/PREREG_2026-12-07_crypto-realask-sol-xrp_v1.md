@@ -27,3 +27,20 @@ model: a sample the model, the rule and the margin have never seen.
 ## Expected, written first
 - Weaker than BTC / ETH because the model never trained on these coins: +2 to +6% a trade at margin 0.03, more trades (thinner books, wider asks).
   REPLICATES about 35%, UNCLEAR about 40%, FAILS about 25%.
+
+## RESULT (7 Dec 2026, ~04:03 AEST): REPLICATES - SOL + XRP 259 trades, 58.7% won at ask 0.508, +11.8% a trade (t 2.00)
+Scripts `crypto_fetch_bulk_coin_v1.py`, `crypto_oldrule_books_rich_v1.py OUT SOL XRP`, `crypto_realask_solxrp_v1.py`. 3,482 SOL / XRP windows with inputs
+and a book (1,741 each). The rebuilt models give the walk-forward's own BTC / ETH chances exactly (difference 0.0), so these are the same models.
+- Margin 0.03 (the test): 259 trades (14.3 a day), +11.8% (t 2.00). Bar was >= 100 trades, >= +4%, t >= 1.5: REPLICATES.
+- In order by margin this time: 0.02 +9.6% (410, t 2.1); 0.03 +11.8%; 0.04 +16.7% (155, t 2.2); 0.05 +20.2% (85, t 2.0). By model-minus-ask bucket:
+  <= -3c -9.5%; -3..0 -5.1%; 0..2c -3.9%; 2..4c +5.2%; > 4c +16.7%.
+- Uneven: SOL +20.6% (126, t 2.5), XRP +3.3% (133, t 0.4); weeks +3.4% / +29.0% / +3.1%. Coin flag 0 instead of 1: +13.5% (250), so the flag is not it.
+- THIN: median $6 at the best ask. Filling $50 through the book +6.1% (t 1.1); $100 +2.0% (t 0.4). On SOL / XRP this is a small-stake edge only.
+- Four coins together, margin 0.03: 500 trades (27.6 a day), 58.6% at 0.510, +11.2% a trade (t 2.65). Counting each window once (coins in one window
+  move together): 381 windows, +7.7% (t 1.62). Margins 0.02 / 0.04 / 0.05: +6.3% / +12.1% / +20.2%.
+- Against what was written first (+2 to +6%, replicate chance 35%): better than expected.
+- Honest size of it now: two samples agree; plain t 2.65, by-window t 1.62; 18 days; old-rule windows; fee assumed. Likely real and likely smaller
+  than +11%: a fair working number is +4 to +8% a trade at stakes of $5 - $30, less above that.
+- Done as written: SOL and XRP added to the dry-run book and its order path (v1.5, dry run). Live inputs for all four coins checked against the tested
+  inputs (`newrule_feats_parity_v2.py`: 476 windows, every input within 1e-6, model chance identical).
+- Next: the forward read on new-rule windows now covers four coins (same rule, same dates: interim >= 14 Dec 11:00 AEST, decision >= 21 Dec).

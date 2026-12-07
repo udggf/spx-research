@@ -21,13 +21,14 @@ import xgboost as xgb
 from newrule_feats import features, FEATS
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.4"   # v1.4 (owner 7 Dec "do those now"): orders by the REAL-ASK rule (S1-base forward snapshot, 3c over ask + fee)
+VERSION = "newrule_paper_v1.5"   # v1.5 (7 Dec): SOL and XRP added (PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md, REPLICATES)
+# was "newrule_paper_v1.4"   # v1.4 (owner 7 Dec "do those now"): orders by the REAL-ASK rule (S1-base forward snapshot, 3c over ask + fee)
 # was "newrule_paper_v1.3"   # v1.2: order path (dry run by default; owner's switch for real); v1.3: review fixes (window guard, cap rounded down, outcome order check)
 # v1.1   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
-COINS = ("BTC", "ETH")
+COINS = ("BTC", "ETH", "SOL", "XRP")
 BN = ("https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/api/v3/klines")
 GAMMA, CLOB = "https://gamma-api.polymarket.com", "https://clob.polymarket.com"
-WS = "wss://stream.binance.com:9443/stream?streams=btcusdt@kline_1s/ethusdt@kline_1s"
+WS = "wss://stream.binance.com:9443/stream?streams=btcusdt@kline_1s/ethusdt@kline_1s/solusdt@kline_1s/xrpusdt@kline_1s"
 NEW_WORDING = "60-second TWAP at the beginning"
 LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for it until 4.65 s before the open (as the head-start pilot)
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
@@ -216,16 +217,15 @@ async def main():
                 want = t0 - LAST_BAR
                 while any(want not in bars.b[x] for x in COINS) and time.time() < t0 - H_WAIT: await asyncio.sleep(0.02)
                 t_feat = round(time.time() - t0, 2); rows = {}
-                if all(m1[x] is not None for x in COINS):
-                    sec = {x: {s: v for s, v in bars.b[x].items() if s <= want} for x in COINS}
-                    F = features(sec, m1, t0)
-                    for x in COINS:
+                have = [x for x in COINS if m1[x] is not None]; rows = {x: dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, skip="1-minute candles missing") for x in COINS}
+                if "BTC" in have and "ETH" in have:                                  # BTC and ETH are needed (cross inputs); SOL / XRP are each optional
+                    sec = {x: {s: v for s, v in bars.b[x].items() if s <= want} for x in have}
+                    F = features(sec, {x: m1[x] for x in have}, t0)
+                    for x in have:
                         f = F[x]
                         rows[x] = dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, bar_last=max(sec[x]) - t0 if sec[x] else None,
                                        feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
                                        **(M.decide(f) if np.isfinite(f["H60"]) else dict(skip="no head start (1 s bars missing)")))
-                else:
-                    rows = {x: dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, skip="1-minute candles missing") for x in COINS}
                 toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
                 books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
                 for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk

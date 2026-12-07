@@ -4,6 +4,7 @@ import asyncio, glob, json, sys
 import httpx
 
 GAMMA = "https://gamma-api.polymarket.com"
+COINS = tuple(sys.argv[2:]) or ("BTC", "ETH")   # python crypto_oldrule_books_rich_v1.py OUT.json [COIN ...]
 
 
 def walk(asks, usd):
@@ -21,7 +22,7 @@ async def main():
         for line in open(f):
             try: r = json.loads(line)
             except ValueError: continue
-            if r.get("coin") not in ("BTC", "ETH") or "upD" not in r or "dnD" not in r: continue
+            if r.get("coin") not in COINS or "upD" not in r or "dnD" not in r: continue
             d = dict(coin=r["coin"], t0=r["t0"], market_id=str(r.get("market_id", "")), t_book=r.get("t_book"), rules=r.get("rules"), fee_rate=r.get("fee_rate"), fee_type=r.get("fee_type"))
             for s, k in (("up", "upD"), ("dn", "dnD")):
                 a = sorted(map(tuple, r[k].get("asks") or [])); b = sorted(map(tuple, r[k].get("bids") or []), reverse=True)

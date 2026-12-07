@@ -3549,3 +3549,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   buyers on 4 - 6 Dec paid more than that chance and won anyway because leaders held unusually often for 2.3 days (26% of such stretches are all-won).
   Long run: those states win 93.1%, buyers paid ~0.95 -> about -2 to -3% a trade. Step 1's +9% is not an edge. Recorder kept; one read >= 14 Dec.
   Next: real-ask rule on SOL / XRP from the old pilot's books (independent sample).
+- **Real-ask rule on SOL / XRP RESULT, 7 Dec ~04:03 AEST: REPLICATES** (`PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md`): 259 trades, 58.7% at 0.508,
+  +11.8% (t 2.0); thin books ($6 at best ask; $50 fill +6.1%). Four coins: 500 trades +11.2% (t 2.65; by window +7.7%, t 1.62). Working number +4 to +8% at
+  small stakes. Dry-run book v1.5 now trades four coins by the real-ask rule (dry run); live inputs match the tested ones on 476 windows.

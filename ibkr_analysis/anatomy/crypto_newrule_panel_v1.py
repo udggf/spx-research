@@ -11,8 +11,11 @@ import pandas as pd
 D = os.path.expanduser("~/mm/crypto1s")
 ts_ = lambda y, m, d: int(datetime(y, m, d, tzinfo=timezone.utc).timestamp())  # noqa: E731
 PART = sys.argv[1]
-A, B = {"dev": (ts_(2025, 1, 1), ts_(2026, 12, 7)), "sealed": (ts_(2024, 1, 1), ts_(2025, 1, 1)), "pre": (ts_(2023, 1, 1), ts_(2024, 1, 1))}[PART]
-OUTF = {"dev": "panel_dev_v1.parquet", "sealed": "panel_2024_SEALED_v1.parquet", "pre": "panel_2023_train_v1.parquet"}[PART]
+M1TAG = "to20261206"
+if PART == "range":  # forward scoring (PREREG_2026-12-07_crypto-newrule-forward-entries_v1.md): range START END OUTFILE M1TAG, dates YYYY-MM-DD, END exclusive
+    _a, _b = (ts_(*map(int, x.split("-"))) for x in sys.argv[2:4]); M1TAG = sys.argv[5]
+A, B = (_a, _b) if PART == "range" else {"dev": (ts_(2025, 1, 1), ts_(2026, 12, 7)), "sealed": (ts_(2024, 1, 1), ts_(2025, 1, 1)), "pre": (ts_(2023, 1, 1), ts_(2024, 1, 1))}[PART]
+OUTF = sys.argv[4] if PART == "range" else {"dev": "panel_dev_v1.parquet", "sealed": "panel_2024_SEALED_v1.parquet", "pre": "panel_2023_train_v1.parquet"}[PART]
 CUT = B if PART == "pre" else B + 3 * 3600  # "pre" (2023, training-only history, Amendment 2) loads no 2024 file
 PAD = 3 * 3600
 
@@ -64,7 +67,7 @@ def one_coin(coin):
     f["up"] = np.where(np.isfinite(s0) & np.isfinite(e), (e >= s0).astype(float), np.nan)
     f["ok1s"] = np.isfinite(nw) & np.isfinite(f.H60)
 
-    m = pd.read_parquet(f"{D}/m1/klines_{coin}USDT_1m_to20261206.parquet")
+    m = pd.read_parquet(f"{D}/m1/klines_{coin}USDT_1m_{M1TAG}.parquet")
     g = np.arange(A - PAD - 300 * 60, B + 60, 60)
     m = m.set_index("ts").reindex(g)
     c = np.log(m.close.ffill().values); r1 = np.diff(c, prepend=np.nan)

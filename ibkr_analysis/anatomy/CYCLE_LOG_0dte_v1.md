@@ -3455,3 +3455,6 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   `frozen_newrule_v1/`): 2,319 trades in 2024, 6.3 a day, 61.2% won, +6.5% a trade at the decision-time price (t 3.7, 11/12 months, BTC / ETH / both halves
   positive, beats head start alone +2.5%); bar +8%. At the open-print price the same trades make +1.7%. Model skill holds on a year it never saw; the price is
   the open question. Next: forward score from 7 Dec on public prints, taker vs resting bid, prereg first.
+- **New-rule crypto model, forward entries (prereg only, 7 Dec; `PREREG_2026-12-07_crypto-newrule-forward-entries_v1.md`):** the frozen model is scored after
+  the fact on real prints for 7 - 20 Dec, read on or after 21 Dec. Primary: margin 0.05, buy just before the open (taker). Development check 4 - 6 Dec: a resting
+  bid fills mostly when wrong (unfilled ones won 70 - 100%), so it is no better than a taker; buying at the open costs 2 - 4 cents more than just before it.

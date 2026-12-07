@@ -65,3 +65,14 @@ The run stopped at the source comparison: the two daily files share 1,234 days i
 file has holes in 2010-2012 (24 sessions missing, three rows dated on market holidays). The Yahoo file is complete there (1,258 sessions, the right count
 each year 1993-2014). The moomoo file is used here only from 2015, where its session counts are right (252 in 2015). The floor is set to 1,200 shared days;
 the closes on the shared days must still agree within 1 cent on 98% of them. No trade and no gate figure had been computed.
+
+## Amendment 3 (7 Dec 2026, after the second start stopped on the same data check, still before any number)
+With the floor lowered the check itself stopped the run: closes within 1 cent on 95.1% of the shared 2010-2014 days, under the 98% required. Looked at by
+year (data quality only; no trade or gate figure computed): the moomoo daily file is damaged in 2011 (rows near the July gap off by dollars) and differs by
+about 5 cents on 47 closes in 2012; in 2013-2014, where it is whole, 496 of 504 closes agree within 1 cent (98.4%) and the rest are 2-10 cents apart.
+Highs and lows differ by more than 3 cents on about 1 day in 10 in 2014 (the two vendors do not count the same prints).
+- The source check is therefore made on 2013-2014 (the two years next to the join at 1 Jan 2015), same 98% bar; high / low agreement is reported.
+- I am stating plainly that this window was chosen after seeing the comparison. It is a data check, not a result, and the moomoo years that fail it
+  (2010-2012) are not used anywhere in this test.
+- A caution that follows: the gate certifies the daily form on moomoo bars (2016-2025), while 1993-2014 uses Yahoo bars. A few cents of difference in a
+  day's high or low can move a close-position reading across 0.15 on a borderline day. The pre-2016 read is of the rule on Yahoo's bars.

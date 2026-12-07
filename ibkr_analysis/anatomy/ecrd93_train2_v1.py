@@ -18,8 +18,8 @@ def daily():
     a = pd.read_csv(os.path.join(H, "mm", "in", "long_hist", "spy_daily_1993_2014_yahoo.csv")); a["d"] = di(pd.to_datetime(a["date"]))
     m = pd.read_parquet(os.path.join(H, "mm", "in", "moomoo", "daily", "SPY_none.parquet"), columns=["time_key", "open", "high", "low", "close"]); m["d"] = di(pd.to_datetime(m["time_key"]))
     m = m[HO.keep(m["d"].to_numpy())]; assert HO.keep is E.KEEP0 and int(m["d"].max()) < HO.Y2_PURGE_FIRST and not ((m["d"] >= HO.PURGE_FIRST) & (m["d"] <= HO.PURGE_LAST)).any()
-    j = a.merge(m, on="d", suffixes=("_y", "_m")); j = j[(j.d >= 20100101) & (j.d <= 20141231)]; assert len(j) >= 1200 and int((m.d // 10000 == 2015).sum()) == 252, len(j)   # amendment 2: moomoo daily has holes in 2010-2012 (used here from 2015 only)
-    chk = dict(shared_days_2010_2014=int(len(j)), close_within_1c=round(float(((j.close_y - j.close_m).abs() <= 0.011).mean()), 4),
+    j = a.merge(m, on="d", suffixes=("_y", "_m")); j = j[(j.d >= 20130101) & (j.d <= 20141231)]; assert len(j) == 504 and int((m.d // 10000 == 2015).sum()) == 252, len(j)   # amendment 2: moomoo daily has holes in 2010-2012 (used here from 2015 only)
+    chk = dict(shared_days_2013_2014=int(len(j)), high_low_within_10c=round(float((((j.high_y - j.high_m).abs() <= 0.101) & ((j.low_y - j.low_m).abs() <= 0.101)).mean()), 4), close_within_1c=round(float(((j.close_y - j.close_m).abs() <= 0.011).mean()), 4),
                open_within_3c=round(float(((j.open_y - j.open_m).abs() <= 0.031).mean()), 4),
                high_low_within_3c=round(float((((j.high_y - j.high_m).abs() <= 0.031) & ((j.low_y - j.low_m).abs() <= 0.031)).mean()), 4))
     assert chk["close_within_1c"] >= 0.98, chk
@@ -88,7 +88,7 @@ if __name__ == "__main__":
     sm, sd = float(Tm.d.isin(Td.d).mean()), float(Td.d.isin(Tm.d).mean()); dm = float(Td.ret.mean() - Tm.ret.mean()); dw = float((Td.ret > 0).mean() - (Tm.ret > 0).mean())
     gate = bool(sm >= 0.60 and sd >= 0.60 and abs(dm) <= 20 and abs(dw) <= 0.08)
     both = Tm.merge(Td, on="d", suffixes=("_m", "_d"))
-    out = dict(sources_2010_2014=chk, gate=dict(PASS=gate, minute_first_eligible=e0, minute_eligible_nights=len(em), daily_first_eligible=i1["first_eligible"], daily_eligible_nights=i1["eligible_nights"],
+    out = dict(sources_2013_2014=chk, gate=dict(PASS=gate, minute_first_eligible=e0, minute_eligible_nights=len(em), daily_first_eligible=i1["first_eligible"], daily_eligible_nights=i1["eligible_nights"],
                                                 daily_trades_on_nights_the_minute_form_could_not_trade=X.st(Tall[~Tall.d.isin(em)].ret) | dict(n=int((~Tall.d.isin(em)).sum())),
                                                 minute_form=X.st(Tm.ret), daily_form_with_veto=X.st(Td.ret), minute_days_also_daily=round(sm, 3), daily_days_also_minute=round(sd, 3),
                                                 mean_diff_bp=round(dm, 1), winners_diff=round(dw, 3), shared_trades=int(len(both)),

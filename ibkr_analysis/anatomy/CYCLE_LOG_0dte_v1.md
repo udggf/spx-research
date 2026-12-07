@@ -3595,3 +3595,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Reading: the card did not combine independent evidence; it was one trend-following bet on quiet-day breakouts, paid in years with many one-way days, and the
   test year did not follow through. Whether that year had fewer one-way days cannot be checked without opening it. Open problem: telling a follow-through day
   early (ATR / ADX at 10:30 failed on 3 Dec).
+- **Scorecard lead reopened on the owner's word (7 Dec: "take this lead and keep developing it"): first signal of the day, held to 15:55, with follow-through
+  gates RESULT: HOLDS by the written rule** (`PREREG_2026-12-07_scorecard-follow-through-gate_v1.md`, `sft_train2_v1.py`, one run, reviewed first). SPY cents after 9.
+  Build Feb 2022 - Nov 2025: ungated -1.2 (2024 -39, 2025 -19); gates kept A with the day's move, C VWAP side, D quiet day before, E QQQ + IWM agree; frozen
+  "2 of 4": 484 trades (121 a year) +45.6 (t 2.07; 2022 +121, 2023 +78, 2024 -57, 2025 +40; calls +77, puts +20). Check 2019-2020: gated 265 trades +63.5
+  (t 2.09; 2019 +37, 2020 +93; calls +79, puts +52); ungated +54.8 (t 2.30). Reading: the gate as a whole did not separate on the check (gated vs rejected
+  t 0.38); only D held in both periods (+57 / -18, +92 / +47); the exit (to the close, not 60 minutes) is what changed the size. 2024 loses; calls carry it.
+  Next: the same trades on real same-day SPX option quotes (allowed days from Apr 2023); the one read of calendar 2021 as the judge needs the owner's go.

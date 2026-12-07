@@ -51,3 +51,39 @@ an exact copy, no blocker. Changes before any number:
 include 2019-2020, so the ungated card may be positive there for in-sample reasons, and "better than ungated" alone proves little. The gated-against-
 rejected t and the 2019 / 2020 / call / put splits are to be quoted beside any HOLDS. The clean judge is calendar 2021 and new days, nothing here.
 Notes: the build effectively starts in Feb 2022 (the contraction history needs 24 sessions); half days are dropped (no 15:55 bar).
+
+## RESULT (7 Dec 2026): HOLDS by the written rule. What held is the trade form (first signal, held to 15:55) and the quiet-day sign; the other gates did not.
+Script at the amendment 1 commit (`58ca0c1`), run once (`sft_result_v1.json`, md5 72667c9d..., read-only on train2). Figures: SPY cents at $680, after 9 cents.
+
+**Build, Feb 2022 - 19 Nov 2025 (933 days traded, 19 skipped for contraction history):**
+- Ungated, first signal held to 15:55: **-1.2** a trade (t -0.07); 2022 +43, 2023 +12, 2024 -39, 2025 -19. Sold after 60 minutes: +4.0.
+- Gates (pass / fail, Welch t, years positive): A with the day's move +34 / -39 (1.94; 3 of 4) KEPT. C VWAP side, few crosses +119 / -9 (2.44; 4 of 4; only
+  119 days) KEPT. D quiet day yesterday +57 / -18 (2.20; 3 of 4) KEPT. E QQQ and IWM agree +52 / -24 (2.28; 3 of 4) KEPT. B one-way so far (0.78) and F
+  before noon (0.65) dropped.
+- **Frozen: take the trade when at least 2 of A, C, D, E pass.** In the build years: 484 trades (121 a year), **+45.6** (t 2.07), 52% winners;
+  2022 +121, 2023 +78, **2024 -57** (t -1.6), 2025 +40. Calls +77 (t 2.14, 61% winners); puts +20 (t 0.73). Sold after 60 minutes: +16.4.
+
+**Check, 2019 - 22 Dec 2020 (495 days, none skipped):**
+- **Gated: 265 trades (132 a year), +63.5 a trade (t 2.09), 51% winners.** 2019 +37.5 (t 1.50), 2020 +93.0 (t 1.59). Calls +78.7 (t 2.09, 60% winners);
+  puts +52.0 (t 1.15). Sold after 60 minutes: +43.4 (t 2.25).
+- **Ungated: 495 trades, +54.8 (t 2.30).** 2019 +30.6, 2020 +79.6. Calls +104 (t 2.48); puts +22.
+- By the written rule (gated above 0 after cost with t >= 1.5, above the ungated trade, 60 trades or more): **HOLDS.**
+
+**How to read it (quoted beside the verdict, as the amendment requires):**
+- **The gate as a whole did not separate days on the check:** gated against rejected, Welch t 0.38 (+63 against +55 ungated). Gate by gate there: A no
+  difference (+64 / +64); C reversed (+33 / +70); E reversed (+49 / +76); **D, the quiet day before, held (+92 / +47)**, as in the build (+57 / -18).
+- **What changed the size is the exit.** Held to the close, the first signal's average move is tens of cents; sold after 60 minutes it was 4 to 16 in the
+  build years. The median move from entry to the close is about 200 cents either way, so winners near 51-54% carry a mean of 45-65.
+- **Weak spots:** 2024 loses in both the ungated (-39) and the gated form (-57). Puts are weak in both periods; calls carry it in both (+77 and +79, t 2.1
+  each, about 60% winners). The t-values are near 2 on trades that swing about 480 cents each: this is a lean, not a proof.
+- 2019-2020 is not clean for the votes themselves (they were seen there in S1 / S2), and the ungated trade is positive there. The clean judges are
+  calendar 2021 and new days.
+- **Against what was written first:** the ungated trade to the close in the build years was lower than expected (-1 against +5 to +15); the check was far
+  higher (+63 against +5 to +15, t 2.1 against under 1.5). I gave HOLDS 1 chance in 4. Four gates kept, not two or three.
+
+**What follows (the plan's branch for HOLDS):**
+1. The same trades on real same-day option quotes (SPX quotes held from April 2023; allowed days only). A move of 45-65 cents on average is the size where
+   an at-the-money same-day option may or may not cover its spread: this is the test that decides whether the lead is money.
+2. The one read of calendar 2021 as the judge needs the owner's go. The frozen rule is read as written; the ungated trade and the quiet-day-only form are
+   shown beside it. Recommended after step 1, so the year is spent on a form already known in option terms.
+3. A forward tally on new days (free).

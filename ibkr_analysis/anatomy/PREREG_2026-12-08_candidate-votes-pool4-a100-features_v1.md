@@ -33,3 +33,17 @@ have a step 2: the stock minute files start in November 2018, so 2017-18 does no
 ## What follows
 A PASS goes on the card v2 candidate list (the frozen card is not changed) and is next looked at inside busy hours and as a single option.
 All FAIL: the A100 feature set carries no hourly vote; next is pool 5 (the too-rare tries pooled by family).
+
+## RESULT (8 Dec 2026 ~09:10 AEST; one run per mode; `cv4_result_screen_v1.json`, `cv4_result_early_v1.json`)
+
+**NO VOTE. The A100 feature set says nothing about SPY's next hour.**
+- Step 1: 4,975 decision rows on 995 days, 183 features, 360 tries (6 too few). ONE qualified, where chance alone predicted about four:
+  `cf_ind_macd` HIGH (the MACD histogram is positive on most timeframes at once -> up): +18.6c (2019-20) / +11.7c (2022-23), score 2.61.
+- Step 2 on 2017-18: +2.3c on 423 rows, score 0.44 (2017 +3.5c, 2018 +1.3c): FAIL.
+- Where the screen leaned (all under the bar, none read on 2017-18): quiet short bars lean up (small 15-minute body 1.86, low 5m / 15m / 1h
+  relative volume 1.7-1.8, narrow-range 15-minute bars 1.7) and stretched ones lean down (r10 agreement high -1.87, RSI agreement high
+  -1.74). Sizes 7-13c against an hour that moves 90-120c.
+- Mechanism: these features describe where price sits on each timeframe (trend, stretch, levels). Over one hour that position is worth
+  under 15c in any state, and the largest figure of 360 shrank from 15c to 2c on unseen years: it was the best of many, not an effect.
+  It agrees with the short-frame trend test (single-frame trend ~0) and with pool 1 (the wide screen's ten best all failed).
+- 2024 - 19 Nov 2025 not read. Frozen card untouched.

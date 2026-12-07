@@ -3782,3 +3782,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   `PREREG_2026-12-07_hourly-card-forward-paper_v1.md` (frozen as filed, net stored so the above-3.0 reading is possible; counted from 8 Dec 2026;
   first look 30 trades, verdict 90). Recorder `hc_fwd_record_train2_v1.py`: parity on Oct-Dec 2023 = 52 of 52 filed rows; under a second
   independent review before the freeze file and the cron line. Option book not started: needs the owner's yes to US$0.10 for the life of the record.
+- **Hourly card forward paper record is LIVE (7 Dec 2026, 22:50 AEST).** Second independent review (the recorder): no blocker; fixed before the
+  freeze: Yahoo 13:00 closes end at 13:01 (would have skipped 24 Dec), whole-file writes with a half-written-run stop, recorder + fetch + volume
+  scale checksummed, cut-offs read from the filed result. Frozen `hc_frozen_v1.json` (sha256 03ab129e...2564); parity on the frozen numbers 52 of
+  52 (reviewer: 233 of 233 on Jun 2022 - Dec 2023). Cron on train2 `45 22,23 * * 1-5` UTC, counted from 8 Dec 2026, first look 30 trades, verdict 90.
+  Owner: option book approved, US$0.10 for the life of the record, friend2 Databento account only. Next: the option pricing script (stored trades,
+  after the fact, own ledger, own review), then hourly votes from outside SPY's chart.

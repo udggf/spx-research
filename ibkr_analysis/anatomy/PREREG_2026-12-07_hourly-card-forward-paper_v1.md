@@ -69,3 +69,21 @@ only (key loader `~/mm/gex/friend2_db_key_v1.py`; the key is never printed). Tha
 spent of the about US$120 the owner reported on 27 Nov 2026; the live balance cannot be read through the data API. The book has its own ledger
 (`hc_fwd/spend.json`: US$0.10 life, US$0.05 a run, US$0.01 a request, cost checked free and written before each request). It prices the stored
 trades after the fact, so every trade from 8 Dec 2026 is covered whenever the pricing script starts; that script gets its own review first.
+
+## Recorder review, freeze and schedule (7 Dec 2026, 22:50 AEST = 12:50 UTC, before the first counted session)
+- **Independent review of `hc_fwd_record_train2_v1.py`: no blocking finding.** Confirmed by the reviewer's own runs: bar layout and source
+  precedence equal to the reviewed loader and to the A17 prep; all 1,693 forward decision rows line up with a bar; parity extended to Jun 2022 -
+  Dec 2023 = 233 of 233 filed rows; the early-close detector flags exactly the seven listed 13:00 closes of 2022-25 and 27 Nov 2026, no false
+  flags; no session before 8 Dec 2026 and no unfinished session can be stored.
+- **Fixed before the freeze (reviewer's findings):** (1) a Yahoo 13:00 close ends at 13:01, so `complete()` now accepts 13:00-13:02 (24 Dec 2026
+  would otherwise have been skipped for good); (2) each file is rewritten whole through a temporary file, the day list last, and a session
+  present in the trade or decision file but not in the day list stops the run; (3) the recorder itself, the bar fetch script and the volume scale
+  file are now checksummed, and the cut-offs are read from the filed `svs4_result_v1.json`, not recomputed; (4) the dry run scores nothing before
+  the start date and writes nothing; (5) bar sessions that were not stored are listed in the summary and the log; the summary carries the
+  day-unit score, the trades above 3.0 points, and flags for 30 and 90 trades.
+- **Frozen:** `hc_frozen_v1.json`, sha256 `03ab129e49df7d7bebd51a22da1582bb1189f09983134b4cd84b473ef80c2564` (read-only on train2). Parity rerun
+  on the frozen numbers: 52 of 52. Dry run on the live inputs: 88 sessions of price history, no session from the start date yet.
+- **Scheduled** on train2: `45 22,23 * * 1-5` UTC (after the A17 job at :12 and N6 at :40), log `hc_fwd/cron.log`; the earlier crontab is kept at
+  `~/fwdQ/crontab_before_hc.txt`. To stop it: remove that one line.
+- Open, by the reviewer: the fetch script's early-close list ends 26 Nov 2027 (extend it before 2028); votes on real Yahoo-fed days are checked
+  only for structure until the first sessions are stored; the option pricing script is not written yet (its own review first).

@@ -21,7 +21,7 @@ import xgboost as xgb
 from newrule_feats import features, FEATS
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.2"   # v1.2: order path (dry run by default; owner's switch for real)
+VERSION = "newrule_paper_v1.3"   # v1.2: order path (dry run by default; owner's switch for real); v1.3: review fixes (window guard, cap rounded down, outcome order check)
 # v1.1   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
 COINS = ("BTC", "ETH")
 BN = ("https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/api/v3/klines")
@@ -32,7 +32,7 @@ LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for 
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
 LIVE_STRATEGY = "newrule"
-EDGE_KEEP, CAP_MAX = 0.02, 0.65        # pilot orders: limit = min(best ask + 1c, p_side - fee - 0.02, 0.65); no order if the best ask is above that
+EDGE_KEEP, CAP_MAX = 0.02, 0.65        # pilot orders: limit = min(best ask + 1c, floor(p_side - largest fee 1.75c - 0.02), 0.65); no order if the best ask is above that
 
 
 class Bars:
@@ -198,56 +198,60 @@ async def main():
         EX, how = await asyncio.to_thread(build_executor, out, rb); print(f"order path: {how}", flush=True)
         if isinstance(EX, live_exec.SignerExecutor): keep.add(asyncio.create_task(EX.recover_when_stale()))
         while time.time() < until:
-            t0 = (int(time.time()) // 900 + 1) * 900
-            if t0 - time.time() < 100: t0 += 900
-            await at(t0 - 95); mk = dict(zip(COINS, await asyncio.gather(*(find_market(c, x, t0) for x in COINS))))
-            await at(t0 - 55); m1 = dict(zip(COINS, await asyncio.gather(*(m1_candles(c, x, t0) for x in COINS))))
-            toks20 = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
-            await at(t0 - 20); books20 = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks20))
-            for x in COINS:
-                if not mk[x]: mk[x] = await find_market(c, x, t0)
-            want = t0 - LAST_BAR
-            while any(want not in bars.b[x] for x in COINS) and time.time() < t0 - H_WAIT: await asyncio.sleep(0.02)
-            t_feat = round(time.time() - t0, 2); rows = {}
-            if all(m1[x] is not None for x in COINS):
-                sec = {x: {s: v for s, v in bars.b[x].items() if s <= want} for x in COINS}
-                F = features(sec, m1, t0)
+            try:
+                t0 = (int(time.time()) // 900 + 1) * 900
+                if t0 - time.time() < 100: t0 += 900
+                await at(t0 - 95); mk = dict(zip(COINS, await asyncio.gather(*(find_market(c, x, t0) for x in COINS))))
+                await at(t0 - 55); m1 = dict(zip(COINS, await asyncio.gather(*(m1_candles(c, x, t0) for x in COINS))))
+                toks20 = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
+                await at(t0 - 20); books20 = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks20))
                 for x in COINS:
-                    f = F[x]
-                    rows[x] = dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, bar_last=max(sec[x]) - t0 if sec[x] else None,
-                                   feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
-                                   **(M.decide(f) if np.isfinite(f["H60"]) else dict(skip="no head start (1 s bars missing)")))
-            else:
-                rows = {x: dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, skip="1-minute candles missing") for x in COINS}
-            toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
-            books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
-            for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk
-            for (x, s, _), bk in zip(toks20, books20): rows[x].setdefault("books_t20", {})[s] = bk
-            for x in COINS:
-                r = rows[x]; r["market"] = mk[x]
-                if mk[x] and not mk[x]["new_wording"]: r["skip"] = "rule wording is not the new rule"
-                if "side" in r and "books" in r:
-                    asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
-                    r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,
-                             take_ask_m05=bool(asks) and r["p_side"] >= asks[0][0] + fee(asks[0][0]) + 0.05)
-                if r.get("take_m05") and "skip" not in r and "books" in r:          # the frozen rule's buy -> the order path
-                    cap = min(round(r["p_side"] - fee(r["p_side"]) - EDGE_KEEP, 2), CAP_MAX)
-                    it = live_exec.make_intent(t0, x, r["side"].upper(), mk[x]["tok_up" if r["side"] == "Up" else "tok_dn"], asks,
-                                               cap=cap, market_id=mk[x].get("market_id", ""), slip=SLIP)
-                    r["order"] = dict(cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else f"best ask above cap {cap}")
-                    if it is not None:
-                        task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(keep.discard)
-                append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
-            msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
-                             f"{'TAKE' if r.get('take_m05') else 'pass'}{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
-            print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
-            await settle(c, out, done)
-            if isinstance(EX, live_exec.SignerExecutor):
-                try:
-                    n = await EX.settle(lambda mid: market_outcome(c, mid))
-                    if n: print(f"LIVE settled {n} order(s)", flush=True)
-                except Exception as exc:  # noqa: BLE001
-                    print(f"LIVE settle error: {exc!r}", flush=True)
+                    if not mk[x]: mk[x] = await find_market(c, x, t0)
+                want = t0 - LAST_BAR
+                while any(want not in bars.b[x] for x in COINS) and time.time() < t0 - H_WAIT: await asyncio.sleep(0.02)
+                t_feat = round(time.time() - t0, 2); rows = {}
+                if all(m1[x] is not None for x in COINS):
+                    sec = {x: {s: v for s, v in bars.b[x].items() if s <= want} for x in COINS}
+                    F = features(sec, m1, t0)
+                    for x in COINS:
+                        f = F[x]
+                        rows[x] = dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, bar_last=max(sec[x]) - t0 if sec[x] else None,
+                                       feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
+                                       **(M.decide(f) if np.isfinite(f["H60"]) else dict(skip="no head start (1 s bars missing)")))
+                else:
+                    rows = {x: dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, skip="1-minute candles missing") for x in COINS}
+                toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
+                books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
+                for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk
+                for (x, s, _), bk in zip(toks20, books20): rows[x].setdefault("books_t20", {})[s] = bk
+                for x in COINS:
+                    r = rows[x]; r["market"] = mk[x]
+                    if mk[x] and not mk[x]["new_wording"]: r["skip"] = "rule wording is not the new rule"
+                    if "side" in r and "books" in r:
+                        asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
+                        r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,
+                                 take_ask_m05=bool(asks) and r["p_side"] >= asks[0][0] + fee(asks[0][0]) + 0.05)
+                    if r.get("take_m05") and "skip" not in r and "books" in r:          # the frozen rule's buy -> the order path
+                        cap = min(math.floor((r["p_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)   # rounded down, largest fee: never under 2c kept
+                        tok_ok = mk[x].get("outcomes") == ["Up", "Down"] and bool(mk[x].get("market_id"))   # token order and a market to settle against
+                        it = None if not tok_ok else live_exec.make_intent(t0, x, r["side"].upper(), mk[x]["tok_up" if r["side"] == "Up" else "tok_dn"], asks,
+                                                                           cap=cap, market_id=mk[x]["market_id"], slip=SLIP)
+                        r["order"] = dict(cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"best ask above cap {cap}"))
+                        if it is not None:
+                            task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(keep.discard)
+                    append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
+                msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
+                                 f"{'TAKE' if r.get('take_m05') else 'pass'}{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
+                print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
+                await settle(c, out, done)
+                if isinstance(EX, live_exec.SignerExecutor):
+                    try:
+                        n = await EX.settle(lambda mid: market_outcome(c, mid))
+                        if n: print(f"LIVE settled {n} order(s)", flush=True)
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"LIVE settle error: {exc!r}", flush=True)
+            except Exception as exc:  # noqa: BLE001 - one bad window must not stop the book (Restart=no); in-flight orders finish on their own
+                print(f"window error, skipped: {exc!r}", flush=True); await asyncio.sleep(5)
 
 
 if __name__ == "__main__":

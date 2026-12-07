@@ -82,3 +82,21 @@ same inputs as S1-base (plus the flow block if S1-flow beats S1-base).
     S1-base (same split): low +10.6% / mid +9.5% / high +4.7% (0.03: +7.1 / +8.0 / +3.0). The designs disagree on quiet periods: S1-base's quiet-period
     profit may be the price fit under-charging there (the review's warning). Only real asks can settle it; the dry-run book records rv60 with every window.
   - None of M1 / M2 beats S1-base under the choosing rule, so M3 (calibration of the better of M1 / M2) is not run. S1-base leads; S1-flow pending.
+
+## Amendment 2 (7 Dec 2026, ~14:40 AEST, written before the rescoring is run): price the development trades at RECORDED asks, not at the print stand-in
+Why: `PREREG_2026-12-07_crypto-price-proxy-check_v1.md` RESULT - on the windows S1-base picks, the real t0-5 s ask is 2.8 - 3.6 cents above the fitted
+stand-in price. That prereg's rule: rescore before any freeze. This amendment is that rescoring. Nothing here reads 2021 - 22.
+- S1-flow (perp premium, funding, Coinbase gap) is logged below first; the variant choice was made at the old price as the rule above says.
+- Real-ask fit (script `crypto_newrule_askfit_v1.py`): on the 3,416 old-rule windows with a recorded t0-5 s book (16 Nov - 4 Dec 2026, both sides),
+  ask = a + b * table price + c * (the model's chance for that side - 0.5), least squares, the same three terms as the stand-in fit. The model's chance is
+  the walk-forward one (those windows were never trained on when predicted).
+- Rescore S1-base on all of Apr 2025 - Dec 2026 with that fit as the price: buy the likelier side if p_side >= price + fee + margin, margins 0.03 and 0.05.
+- Direct check, no fit at all: on the 3,416 windows themselves, buy at the RECORDED ask if p_side >= ask + fee + margin (0, 0.03, 0.05); win and
+  return per $1 at that ask, outcome by the new rule (rebuilt). Small sample; reported with its t.
+- Diagnostic only (not a rule): the fit with two more terms (side-aligned H60 / rv60, side-aligned last-5 s move) to see how much of the ask they explain.
+- Known bias: these asks are from old-rule markets, where the head-start side cost about 1 cent more than new-rule prints suggest, so this price is if
+  anything a little dear. The fit is made on 19 days inside development (in-sample for the price, not for the model).
+- Freeze bar at this price (replaces "highest mean at the decision-time price" for the freeze decision): S1-base is frozen and reads 2021 - 22 once only if
+  margin 0.05 gives mean >= +4% a trade with t >= 2 and >= 2 trades a day. Below that: no freeze, 2021 - 22 stay unread, and the next model work is named
+  in the log (volatility forecast for the remaining 15 minutes; second-by-second order flow; stage 2 on the dry-run book's real asks).
+- Expected, written first: about +2 to +3% at margin 0.05 with fewer trades (roughly 2 - 3 a day); direct check positive but not significant. Below the bar.

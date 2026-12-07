@@ -35,5 +35,5 @@ def one_s(d):
 os.makedirs(f"{D}/{coin}", exist_ok=True)
 with ThreadPoolExecutor(6) as ex: res = list(ex.map(one_s, days)); m = list(ex.map(lambda d: get("1m", d), days))
 print(coin, "1 s days:", {str(d): r for d, r in zip(days, res) if not isinstance(r, int) and r != "have"} or "all fetched", "| 1m days missing:", [str(d) for d, x in zip(days, m) if x is None])
-M = pd.concat([x for x in m if x is not None]).rename(columns={4: "close", 5: "volume", 9: "taker_base"})[["ts", "close", "volume", "taker_base"]].sort_values("ts")
+M = pd.concat([x for x in m if x is not None]).rename(columns={1: "open", 2: "high", 3: "low", 4: "close", 5: "volume", 8: "n_trades", 9: "taker_base"})[["ts", "open", "high", "low", "close", "volume", "n_trades", "taker_base"]].sort_values("ts")
 M.to_parquet(f"{D}/m1/klines_{coin}USDT_1m_{tag}.parquet"); print(coin, "1m rows", len(M), "from", M.ts.min(), "to", M.ts.max())

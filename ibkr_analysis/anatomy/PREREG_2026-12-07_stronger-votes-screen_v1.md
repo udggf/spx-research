@@ -371,3 +371,7 @@ Script `svs11_train2_v1.py` (description on trades already priced; not reviewed)
 - The typical hour does move more with VIX (33-54 cents under 15, 98-237 cents at 20 and over), but the card is not more often right there
   (2022-23: SPY up 69% of hours under 15, 72% above), and the call costs more when VIX is high, so the bigger move is already paid for.
 The hourly call is not a high-VIX trade; the band that sorted the hold-to-close card does not sort it. Prediction (HOLDS 55%): wrong.
+
+**Clock correction (7 Dec 2026, 22:25 AEST).** The time labels on additions 5-10 ("8 Dec ~01:15 ... ~03:30 AEST", "owner, 8 Dec") were written
+without checking the clock and are wrong. The git commit times are the record: additions 7-10 were written and run on 7 Dec 2026 between 21:39
+and 22:05 AEST, each rule committed before its run. Nothing else changes.

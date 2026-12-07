@@ -3768,3 +3768,5 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   over +0.6 / +1.9 / +2.6% (2022-23 reversed; no order inside 15+). Hours move more at high VIX but the card is not more often right and the call costs
   more. Next: hourly votes from OUTSIDE SPY's chart (QQQ / IWM against SPY over the last hour, the option market's own hour), same hourly screen;
   all 58 measures on SPY's own chart are used up at both holds.
+- **Clock correction (7 Dec 2026, 22:25 AEST):** the entries above labelled "8 Dec ~01:15 ... ~03:30 AEST" (weighted ladder, 2.5-point rung, hourly
+  card, hourly call, first signal to the close, VIX split) were all on 7 Dec 2026, evening AEST; git commit times are the record.

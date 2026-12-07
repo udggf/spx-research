@@ -26,6 +26,7 @@ def cells(core):
     b_open = {ses[i] for t in Ts.itertuples() for i in range(pos[t.d], pos[t.x])}; b_raw_prev = {nx(x, 1) for x in core["raw"]} - {None}
     b_v1 = ({nx(x, 0) for x in F1 | S1} - {None}) | ({nx(x, 1) for x in F1 | S1} - {None}); blocked = b_open | b_raw_prev | b_v1
     Ta, ia = G.loop(core, blocked, "calm_down", "frozen"); Tb, ib = G.loop(core, blocked, "frozen", "eve"); yrs = X.years_of(core["elig"], pos)
+    assert set(Tb.d) <= core["raw"] and not set(Ta.d) & core["raw"] and not set(Tb.d) & set(Ts.d)          # review 3: ecrg's own check
     return Ta, Tb, G.block(Ta, yrs, core["bench1"], ia), G.block(Tb, yrs, core["bench1"], ib), yrs
 
 
@@ -38,6 +39,9 @@ if __name__ == "__main__":
     cpi, nfp = {ymd(s) for s in CPI.split(",")}, {ymd(s) for s in NFP.split(",")}; assert len(cpi) == 60 and len(nfp) == 60 and len(FED) == 39 and len(set(FED)) == 39
     mac_fed = {int(e["date"].replace("-", "")) for e in X.MAC if e["kind"] == "FOMC"}; assert all(sum(1 for d in mac_fed if d // 10000 == y) == 8 for y in range(2021, 2026))
     assert min(mac_fed) > 20210101 and max(FED) < 20210101
+    assert all(sum(1 for d in s_ if d // 10000 == y) == 12 for s_ in (cpi, nfp) for y in range(2016, 2021)) and [sum(1 for d in FED if d // 10000 == y) for y in range(2016, 2021)] == [8, 8, 8, 8, 7]
+    # review 1: the 2021-2025 Fed days of the macro file must be the old official list less the one notation vote (22 Aug 2025); a count of 8 a year would not prove it
+    assert {d for d in mac_fed if d < 20260101} == {d for d in X.FOMC if d > 20210101} - {20250822}, "macro file Fed days 2021-2025 are not the scheduled list"
     fedK = set(FED) | mac_fed; old_fed = set(X.FOMC); dropped_fed = sorted(d for d in old_fed - fedK if d <= X.HI); new_fed = sorted(d for d in fedK - old_fed if d <= X.HI)
     old_all = old_fed | set(X.MACRO)
     X.FOMC = fedK; X.MACRO = set(X.MACRO) | cpi | nfp; KIND = {}
@@ -47,15 +51,19 @@ if __name__ == "__main__":
     for d in cpi: KIND.setdefault(d, set()).add("CPI")
     for d in nfp: KIND.setdefault(d, set()).add("NFP")
     G.KIND = KIND; assert set(KIND) == X.FOMC | X.MACRO
+    assert dropped_fed == [20191011, 20200323, 20200331, 20200827, 20250822] and new_fed == [], (dropped_fed, new_fed)      # review 1: anything else = stop
     c1 = core_of(); T1 = c1["T"]; Ta, Tb, ba, bb, yrs = cells(c1); d1, r1 = T1.d.to_numpy(dtype=np.int64), T1.ret.to_numpy(dtype=float)
+    Tk, _ = G.loop(c1, set(), "frozen", "frozen"); assert Tk.d.tolist() == T1.d.tolist() and np.allclose(Tk.ret, T1.ret), "run and loop disagree under K"    # review 3
     nxs = lambda d: S.NEXT_SES.get(int(d))                                                               # noqa: E731
     left = T0[~T0.d.isin(T1.d)]; came = T1[~T1.d.isin(T0.d)]
     out = dict(self_check="old calendars: 79 frozen trades, 11 calm-downtrend, 5 event-eve", years=round(yrs, 2), fed_dates_dropped_from_the_old_list=dropped_fed,
                fed_dates_new_to_the_list=new_fed, cpi_jobs_dates_added_2016_2020=len(cpi | nfp),
-               frozen_rule_old=X.st(T0.ret), frozen_rule_K=X.st(T1.ret), frozen_rule_K_by_year=X.by_year(T1.d, T1.ret), frozen_rule_K_per_year=round(len(T1) / yrs, 1),
+               frozen_rule_old=X.st(T0.ret), frozen_rule_K=X.st(T1.ret), frozen_rule_K_by_year=X.by_year(T1.d, T1.ret), frozen_rule_K_per_year=round(len(T1) / yrs, 1), frozen_rule_old_per_year_same_basis=round(len(T0) / yrs, 1),
+               macro_file_cpi_jobs_sep_nov_2025=sorted((e["date"], e["kind"]) for e in X.MAC if e["kind"] in ("CPI", "NFP") and "2025-09-01" <= e["date"] <= "2025-11-20"),
                STANDS=X.bars(d1, r1, 0.65),
-               trades_that_leave=[dict(d=int(t.d), ret=round(float(t.ret), 1), next_session=nxs(t.d), event="+".join(sorted(KIND.get(nxs(t.d), set())))) for t in left.itertuples()],
-               trades_that_enter=[dict(d=int(t.d), ret=round(float(t.ret), 1), next_session=nxs(t.d), next_was_on_old_list=bool(nxs(t.d) in old_all)) for t in came.itertuples()],
+               trades_that_leave=[dict(d=int(t.d), ret=round(float(t.ret), 1), next_session=int(nxs(t.d)), event="+".join(sorted(KIND.get(nxs(t.d), set()))) or "none: displaced by a trade open under K")
+                                  for t in left.itertuples()],
+               trades_that_enter=[dict(d=int(t.d), ret=round(float(t.ret), 1), next_session=int(nxs(t.d)), next_was_on_old_list=bool(nxs(t.d) in old_all)) for t in came.itertuples()],
                leave=X.st(left.ret) | dict(n=int(len(left))), enter=X.st(came.ret) | dict(n=int(len(came))),
                b_event_eve_K=bb, a_calm_downtrend_K_info=ba, b_verdict=("too few" if len(Tb) < 10 else ("PASS" if bb["PASS"] else "FAIL")),
                b_by_event={k: [int(len(g)), round(float(g.ret.mean()), 1)] for k, g in Tb.groupby("ev")} if len(Tb) else {},

@@ -37,3 +37,16 @@ One of the 5 event-eve trades of the removed-nights test (20 Mar 2020, +606 bp) 
 - Frozen rule STANDS: the figures under K replace the old ones in the record as the evidence for part 3 (old ones kept, labelled). Nothing else changes.
 - DOES NOT STAND: reported to the owner at once with both sets of figures; the forward record keeps running; whether part 3 stays in Model V1 is his decision.
 - Event eve: a PASS is a lead for the forward tags already running (no rule change); a FAIL or "too few" changes nothing.
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the first run)
+No blocker. The hard-coded Fed, CPI and jobs dates were checked one by one by the reviewer (all correct). Changes, none to the bars:
+- Proof, not a count, that the 2021-2025 Fed days are scheduled-only: they must equal the old official list less the one notation vote (22 Aug 2025). The run stops
+  unless the dates dropped from the old list are exactly 11 Oct 2019, 23 Mar 2020, 31 Mar 2020, 27 Aug 2020 and 22 Aug 2025, and none is new.
+- **Convention, fixed now: a release on a market holiday does not veto**, because the veto looks at the next SESSION, exactly as the forward recorder does. Two CPI
+  reports fell on Good Friday (14 Apr 2017, 10 Apr 2020). One known trade is touched: 13 Apr 2017 (+70.7 bp) stays in the rule.
+- The loop and the rule are checked against each other under K; the removed-night cells keep the test's own consistency check.
+- Trades a year are shown for old and new on the same basis (session-span years; the first result divided by 8.9 calendar years).
+- A leaving trade with no event the next session is labelled "displaced" (a trade that enters under K was open).
+- Disclosure: while checking, the reviewer read the stored trade list and saw that four old trades sit on 2016-2020 CPI / jobs eves (10 Aug 2017 +119.3, 10 Oct 2018
+  -50.0, 1 Aug 2019 -240.1, 11 Aug 2020 +86.0; together -84.8 bp). So part of the answer was visible before the run, after the rules were fixed; it is fewer leavers
+  than the 5 to 9 expected. The effective window is 18 Oct 2016 - 22 Dec 2020 and Oct 2022 - Nov 2025 (200-day warm-up), so the Jan - Oct 2016 dates do nothing.

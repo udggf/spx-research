@@ -64,3 +64,25 @@ nothing; the test is cheap and closes the family cleanly either way.
   beside the frozen record only on the owner's word.
 - No PASS: the next test is the option market's own hour (the change of the same-day at-the-money implied move over the last hour, from the SPY
   same-day quotes on file), rule written first.
+
+## RESULT (7 Dec 2026 ~23:50 AEST, one run, `hov_result_v1.json`): NO NEW VOTE
+
+Parity held (3-point trades 301 build / 186 check, as filed). Every measure had a value on 100% of rows. 36 tries, **0 PASS, 1 LEAN**.
+- The one LEAN: the seven biggest stocks newly outrunning SPY over the last hour ("turns HIGH"): SPY's next hour +18.7 / +26.6 cents above average
+  (784 / 374 rows), score +2.78, under the 3.3 bar. Its relatives point the same way but weaker: "is HIGH" +2.09 (+11.7 / +8.1), "is LOW" -1.69
+  (-9.0 / -8.2). About 0.4 LEAN was expected by chance from 36 tries, so this is a lead, not a vote.
+- Next strongest, none at the bar: QQQ newly lagging SPY -2.39 (-14.0 / -18.9); credit (HYG) up over the last hour +2.21 (+11.4 / +8.4).
+- Nothing at all: small caps (IWM) either way, chips (SMH), long bonds (TLT), the volatility surprise (UVXY): scores under 1.6, most with
+  opposite signs in the two periods.
+
+**Why (mechanism).** The one-hour lead of one index fund over another is not carried into SPY's next hour: QQQ ahead of SPY is worth +9.8 / +5.3
+cents, IWM ahead is slightly negative, and the two periods often disagree in sign. What repeats is narrower: leadership by the handful of biggest
+stocks (and credit not falling) goes with a better next hour, by 10-25 cents against a typical one-hour move of several times that, so it is a tilt,
+too small to be a vote at this sample. The frozen card's own 3-point trades show the same tilt (description, thin): biggest stocks leading +20.3
+(107 trades) / +34.2 (64) after cost against lagging +2.4 (55) / -5.9 (41); HYG up +33.0 (128) in the build period but +12.7 (69) against +15.9
+(38) in the check period, so not repeated.
+
+**What it means for the card.** No vote is added; the frozen forward record is unchanged. The biggest-stocks lead stays written here as a lead: it
+cannot be checked on older open years (no minute bars of those stocks before Nov 2018), so only new days could confirm it.
+
+**Next (as written above):** the option market's own hour, rule written first.

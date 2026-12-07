@@ -170,3 +170,22 @@ HELPS IN PART if it rises from 2 to 3 in each; else NO STEADY GAIN. Rungs with f
 **Caution written first:** the weights come from these same days, so every rung looks better here than it will on new days; the ladder shows the
 shape, not the size. Expected: trades fall fast up the ladder (few at 4+); HELPS IN PART 40%, NO STEADY GAIN 45%. Script `svs6_train2_v1.py`
 (not reviewed), result `svs6_result_v1.json`.
+
+## RESULT of addition 5 (7 Dec 2026, `svs6_result_v1.json`): NO STEADY GAIN from a higher bar; the 2-point rung is the best
+
+The most points ever reached on the up side is 5.3 in each period: a 6-point bar would never trade. The ladder, up trades with gates A, C, D,
+cents a share over the average day, 2022-25 / 2019-20 / 2017-18 (trades in brackets):
+- **1 point:** -0 / +78 / +66 (139 / 73 / 48). Pooled +34, score 1.1. Call +7.2% / +5.8% / +2.5%.
+- **2 points:** **+134 / +112 / +90 (38 / 38 / 19), right 76 / 58 / 74%. Pooled +116, score 3.5.** Call +26.6% / +11.9% / +2.0% (20 / 23 / 9 trades).
+- **3 points:** +68 / +67 / +101 (23 / 27 / 16). Pooled +76, score 2.7. Call -1.3% / +14.3% / +9.0% (13 / 17 / 6).
+- **4 points:** -46 / +1 / +102 (9 / 11 / 8; too few to judge). Pooled +15. Call -38.8% / -12.8% / none.
+- **5 points:** 3 trades in all.
+
+**Why more points is not better.** To get past 3 points the NEW0 hourly turn has to coincide with the push to the top of the short bands and a
+breakout: by then the move has already been made. The extra points mark a later, more stretched entry, not a surer one.
+
+**The 2-point weighted card against the equal-point card v2 (same gates):** shares +134 / +112 / +90 against +95 / +82 / +55; call +26.6% / +11.9% /
++2.0% against +17.5% / +4.5% / +0.3%; on a third of the trades (95 against 276). It is the first form today whose call is above zero in all three
+periods. **Caution, as written before the run:** the weights are these same days' scores and 2 points is the best of five rungs, so this is the most
+fitted figure of the day; 9 to 23 priced calls a period cannot carry it. In effect the 2-point weighted card is "the NEW0 hourly turn, or the push +
+the breakout, with the gates".

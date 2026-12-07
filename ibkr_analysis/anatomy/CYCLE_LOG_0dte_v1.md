@@ -3738,3 +3738,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   with gates: v1 +88 / +89 / +41, v2 +95 / +82 / +55 (both 2.8). SPY ITM call: 2022-23 +15.5 -> +17.5%, 2019-20 +6.1 -> +4.5%, 2017-18 -4.4 -> +0.3%.
   Correction: the gated card beats the average day by ~+77 cents (not +25: that was the ungated signal). Next: votes from outside SPY's chart
   (other markets at the same minute, the option market), same method; recorder records v1 and v2.
+- **Score-weighted card and a ladder of bars, 8 Dec ~01:15 AEST: a higher bar does NOT help; 2 points is the best rung** (owner: weights from the
+  scores, "maybe 6 points"; addition 5, `svs6_train2_v1.py`, not reviewed). Up side tops out at 5.3 points: 6 never trades. Gated up trades over the
+  average day: 1 point +34c (score 1.1), 2 points +134 / +112 / +90c (38 / 38 / 19 trades, score 3.5), 3 points +76c (2.7), 4 points +15c. Call at 2
+  points +26.6% / +11.9% / +2.0% (20 / 23 / 9 trades): first form above zero in all three periods, and the most fitted figure of the day (weights and
+  rung chosen on the same days). Higher points = later, more stretched entry.

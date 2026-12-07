@@ -45,7 +45,7 @@ on the owner's word.
 A PASS 12%; a LEAN 35%. Most likely place: idea 1 at 14:35 or idea A, both forms of same-day continuation, which our own record shows mildly.
 
 ---
-# RESULT (8 Dec 2026 ~01:14 AEST = 7 Dec 15:14 UTC; one run, `hri_result_v1.json`)
+# RESULT (8 Dec 2026 ~01:11 AEST = 7 Dec 15:11 UTC; one run, `hri_result_v1.json`)
 
 **NO NEW VOTE. 0 PASS, 0 LEAN in 14 tries.** Rows 2,495 (2019-20) and 2,480 (2022-23); last day read 29 Dec 2023. Largest score 1.48 (bar 3.3 / 2.5).
 

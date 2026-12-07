@@ -1,4 +1,4 @@
-# PREREG: pool 2, the owner's rules as hourly states, step 1 (written 8 Dec 2026 ~08:55 AEST, before any number)
+# PREREG: pool 2, the owner's rules as hourly states, step 1 (written 8 Dec 2026 ~08:52 AEST, before any number)
 
 Plan: `PLAN_2026-12-08_candidate-votes-two-step_v1.md`. Owner, 8 Dec 2026: "Go also test my rules were thry valid and useful?"
 Source of the reads: `OWNER_NOTES_CATALOGUE_2026-12-02_v1.md` (R1-R26). Years: screening only (2 Jan 2019 - 22 Dec 2020, 10 Jan 2022 -
@@ -52,3 +52,24 @@ Not coded: R4 NEW0 (already the card's largest vote), R25 candle patterns (in th
 
 ## What follows
 Step 2 for the VALID ones on 2017-18 (own prereg). Then pool 3.
+
+## RESULT, step 1 (8 Dec 2026 ~08:53 AEST, one run, `cv2_result_screen_v1.json`, rows in train2 `cv2_rows_screen_v1.csv`)
+Cents in his direction, 2019-20 / 2022-23, cases, pooled score. 30 tries.
+VALID (go to step 2):
+- R20 big gap up holds -> UP: +39.4 / +6.1c (346 / 248), score 2.76. With the card silent +22.2c (score 2.02); in busy hours +67.9c.
+  Years +28 / +45 / +13 / -5c.
+- R2b forming daily candle with a long upper tail -> DOWN: +14.7 / +46.5c (181 / 240), 2.50. Busy +67.8c. 2022 carries it (+86c).
+- R11 middle line held after a dip -> UP: +17.7 / +17.6c (366 / 341), 2.49. Busy +50.0c; card silent +8.6c (0.91): mostly overlaps the card.
+RIGHT SIGN, under the bar: R2a opened higher and now under the open -> DOWN (+3.4 / +16.0, 1.19); R2b long lower tail -> UP (+9.6 / +2.8,
+0.71); R20 small gap up lost -> DOWN (+11.3 / +2.1, 0.74).
+WRONG (against him in both periods):
+- R18 two or three rejections at one level: both sides (-20.9 / -11.5 and -5.1 / -24.7c). After repeated rejections at a high the next
+  hour more often goes THROUGH it. With the card silent, the down side is -38.3c (score -2.38).
+- R19 a dip inside a range -> UP: -41.4 / -11.0c. The dip carried on.
+- R10 middle line reclaimed -> UP: -15.7 / -20.2c. R15 lower lows stopped -> UP: -5.6 / -22.8c. R6 pullback in an uptrend -> UP: -1.4 / -39.5c (59 / 43).
+MIXED (one period each way): R2a UP, R3 both sides, R10 DOWN, R11 DOWN, R15 DOWN, R16 both, R17a both, R17b both, R19 DOWN.
+TOO RARE (under 40 a period): R5 both, R6 DOWN, R13 both, R22 both.
+Reading: as coded, three of his reads say something true about the next hour: a big gap up that holds, a long upper tail on the forming
+daily candle, and the middle line holding after a dip. The reversal-type reads (rejections, dip in a range, lower lows stopped, reclaim
+of the middle line) point the wrong way over the next hour: the move usually continues. That agrees with the card, whose strongest
+votes are continuation votes. Codings are mine; the too-rare reads were not tested, not refuted.

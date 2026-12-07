@@ -3802,3 +3802,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   0 PASS, 0 LEAN. Option prices carry size, not direction; skew rising = slightly weaker next hour (-2.3, under the bar). Description: the card's
   call paid +3.6 / +2.9 / +3.4% when options got dearer over the last hour against -2.5 / +2.1 / -0.8% when they got cheaper; same order for
   skew falling. Next: one pre-written rule on unseen option days, 2024 - 19 Nov 2025 (SPX quotes on file).
+- 7 Dec 2026 ~23:40 AEST. Hourly call on unseen option days + one rule (`PREREG_2026-12-07_hourly-call-2024-25-and-dearer-rule_v1.md`,
+  `hox_train2_v1.py`, SPX quotes 2 Jan 2024 - 19 Nov 2025). Part A HOLDS: 131 trades, ITM call +2.18% (57% win; 2024 +1.4, 2025 +2.9; about +1.4%
+  in SPY terms by the bridge), 4-point bar +9.0% on 32. Part B (buy only when options got dearer over the last hour) DOES NOT HOLD: +3.0% against
+  +1.8%, no order by thirds; the 4b split was thin cells. Step 4 closed: no vote, no option-side filter. 4-point bar positive in all four option
+  periods (+2.5 / +8.0 / +4.2 / +9.0%). Next: the entry (resting bid on a dip in the first minutes against buying at once), rule first.

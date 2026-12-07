@@ -47,3 +47,38 @@ Part A holds 50% (the daily card's call lost in 2024, "no direction that year"; 
   edited), on the owner's word.
 - Both failing: the hourly card stands as frozen with no option-side filter; next angle for edge per trade = the entry itself (the first minutes
   after the decision), written first.
+
+## RESULT (7 Dec 2026 ~23:40 AEST = 13:40 UTC, `hox_result_v1.json`): Part A HOLDS; Part B RULE DOES NOT HOLD
+
+Two starts stopped on my own script errors before any 2024-25 row was read (a parity line that wrongly required every SPX bridge trade to be in the
+SPY file, though SPX has files on days SPY had no same-day expiry; then a stray comment that cut a line). No number had been printed either time;
+the third start is the one run.
+
+**Bridge (seen days, 2 May 2022 - 29 Dec 2023).** The same 121 trades priced both ways: SPX +3.44%, SPY +2.66%, correlation 0.994. So SPX reads
+about 0.8 points a trade higher than the SPY rule (its in-the-money strike is a little deeper and its spread a little tighter). The "dearer" measure
+from the two chains: correlation 0.974, same third on 80% of the card's trades.
+
+**Part A: the hourly call on 2 Jan 2024 - 19 Nov 2025 (470 days, never priced before): HOLDS.**
+- 131 trades, all priced. In-the-money call **+2.18% a trade** after cost, 57% winners, median +3.2%; at-the-money +1.75%. About $66 a trade on
+  one SPX contract (about $3,100 paid), i.e. about $6.6 at one-tenth size; 70 trades a year, about $464 a year at one-tenth size.
+- 2024 +1.39% (63 trades), 2025 +2.91% (68). By hour: 10:35 +12.1% (6), 11:35 +0.6% (20), 12:35 +4.7% (28), 13:35 +2.0% (37), 14:35 -0.1% (40).
+- SPY up over the hour (83 trades) +16.9%; down (48) -23.2%. The card was right 63% of the time; shares +7.7c after cost.
+- 4-point bar: 32 trades, **+8.96%**, 69% winners, at-the-money +15.3%. (Earlier periods at 4 points: +2.5 / +8.0 / +4.2% on 49 / 41 / 24 trades.)
+- Limits, said plainly: day-unit score 0.86 (4 points: 2.17), so this period alone proves nothing; the card's weights were fitted on shares that
+  include these years, so only the option pricing is new; in SPY terms take off about 0.8 points (about +1.4% a trade, the same level as before).
+
+**Part B: "buy only when options got dearer over the last hour": RULE DOES NOT HOLD.**
+- Dearer 39 trades +3.02%; the other 92 trades +1.82%: 1.2 points apart, under the 2 written. By thirds: dearer +3.0% (39), middle -2.8% (23),
+  cheaper +3.4% (69): no order. Skew change (description) came out the other way round from the seen periods: puts gaining +8.5% (23), puts
+  cheapening -0.0% (64).
+- **Why.** The order seen in step 4b sat on cells of 30-60 trades. On the bridge the SAME trades sorted by the SPX chain already gave the opposite
+  order (dearer -0.3% on 29, cheaper +6.3% on 56): moving a fifth of the trades across a cut was enough to flip it. How option prices changed over
+  the last hour does not sort the card's trades; the call's result is the direction of SPY's hour (+17% against -23%) and nothing else we measured.
+
+**What it means.** Step 4 is closed for these two families: no vote and no option-side filter. What did repeat is plainer: the hourly call was
+positive on a fourth option period, and the 4-point bar was positive in all four (+2.5 / +8.0 / +4.2 / +9.0%), on about 17-30 trades a year. The
+frozen record stores the points of every trade, so 4-point trades can be read from it as they come; nothing new is frozen.
+
+**Next (written first when taken up):** the entry itself. The card buys at the close of the minute after the decision. The owner's own habit is to
+buy while the 1-minute chart is still dropping; the test is whether a resting bid a little under the decision price for the first few minutes
+(filled on a dip, skipped otherwise) beats buying at once, in shares and then as the call, three periods.

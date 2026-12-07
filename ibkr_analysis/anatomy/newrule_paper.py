@@ -1,10 +1,14 @@
 """newrule_paper v1 (7 Dec 2026, owner: "straight to pilot if you deem it good enough"): DRY-RUN book for the frozen new-rule model
 (frozen_newrule_v1, PREREG_2026-12-07_crypto-newrule-model-dev_v1.md; forward rule PREREG_2026-12-07_crypto-newrule-forward-entries_v1.md).
-NO ORDER PATH: this file sends nothing to any exchange and imports no executor. It records, for every BTC / ETH 15-minute window:
+v1.2 (owner 7 Dec 2026: "can we put on pilot starting now"): the frozen rule's buys go to live_exec (pkg_nr1 copy), DRY RUN by default (the book is
+re-read at send time and the fill it would get is recorded in data/newrule_live_dryrun/intents.csv). REAL orders only when the OWNER sets
+CRYPTO_LIVE_ENABLED=true AND names "newrule" in CRYPTO_LIVE_STRATEGIES AND the explicit stake / stop settings and the vault preflight pass; then ledger
+data/newrule_live/ with its own daily and total loss stops, code ceiling $25 an order, HALT file. Nothing here turns money on by itself.
+It records, for every BTC / ETH 15-minute window:
 the model's inputs and p at t0-5 s, the frozen rule's decision, and the REAL order books of both tokens read right after the decision.
 Outcomes are added from the settled market. Report: newrule_paper_report.py.
   ../venv/bin/python -u newrule_paper.py --model-dir ~/crypto_lab/model_newrule --out ~/crypto_lab/data/newrule_paper --until 2027-03-01T00:00:00"""
-import argparse, asyncio, json, math, time
+import argparse, asyncio, json, math, os, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,8 +19,10 @@ import websockets
 import xgboost as xgb
 
 from newrule_feats import features, FEATS
+import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.1"   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
+VERSION = "newrule_paper_v1.2"   # v1.2: order path (dry run by default; owner's switch for real)
+# v1.1   # v1.1 (7 Dec 2026): also records both books at t0-20 s (stage-2 price inputs, Carbon review #2)
 COINS = ("BTC", "ETH")
 BN = ("https://api.binance.com/api/v3/klines", "https://data-api.binance.vision/api/v3/klines")
 GAMMA, CLOB = "https://gamma-api.polymarket.com", "https://clob.polymarket.com"
@@ -25,6 +31,8 @@ NEW_WORDING = "60-second TWAP at the beginning"
 LAST_BAR, H_WAIT = 6, 4.65             # newest 1 s bar opens at t0-6; wait for it until 4.65 s before the open (as the head-start pilot)
 STAKE, SLIP, PMAX = 50.0, 0.01, 0.97   # paper stake per trade; walk the asks to best + 1c
 fee = lambda p: 0.07 * p * (1 - p)    # noqa: E731
+LIVE_STRATEGY = "newrule"
+EDGE_KEEP, CAP_MAX = 0.02, 0.65        # pilot orders: limit = min(best ask + 1c, p_side - fee - 0.02, 0.65); no order if the best ask is above that
 
 
 class Bars:
@@ -73,7 +81,8 @@ async def find_market(c, coin, t0):
         m = ev[0]["markets"][0] if ev else None
         if not m: return None
         tok = json.loads(m["clobTokenIds"]); d = " ".join((m.get("description") or "").split())
-        return dict(tok_up=tok[0], tok_dn=tok[1], new_wording=NEW_WORDING in d, outcomes=json.loads(m.get("outcomes") or "[]"), slug=m.get("slug"))
+        return dict(tok_up=tok[0], tok_dn=tok[1], new_wording=NEW_WORDING in d, outcomes=json.loads(m.get("outcomes") or "[]"), slug=m.get("slug"),
+                    market_id=str(m.get("id") or ""))
     except Exception:  # noqa: BLE001
         return None
 
@@ -118,6 +127,35 @@ class Model:
                     take_m05=ps >= hurdle + 0.05, take_m03=ps >= hurdle + 0.03)
 
 
+async def market_outcome(c, market_id: str):
+    """1 if Up won, 0 if Down won, None while unresolved or unreadable (as headstart_paper.market_outcome)."""
+    try:
+        m = (await c.get(f"{GAMMA}/markets/{market_id}", timeout=3.0)).json(); op = json.loads(m.get("outcomePrices") or "[]")
+        if m.get("closed") and len(op) == 2 and op[0] in ("0", "1"): return int(op[0] == "1")
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def build_executor(out: Path, rb):
+    """Dry run unless the owner's switch is fully on (as headstart_paper.maybe_build_live_pilot)."""
+    dry = live_exec.DryRunExecutor(out.parent / "newrule_live_dryrun", rb)
+    if os.getenv("CRYPTO_LIVE_ENABLED", "false").strip().lower() != "true": return dry, "dry run (CRYPTO_LIVE_ENABLED is not true)"
+    if not live_exec.strategy_live(LIVE_STRATEGY): return dry, f"dry run ('{LIVE_STRATEGY}' not named in {live_exec.LIVE_STRATEGIES_ENV})"
+    miss = live_exec.missing_pilot_env()
+    if miss: return dry, f"dry run (missing {', '.join(miss)})"
+    if live_exec.PILOT_STAKE + 1e-9 < live_exec.MIN_SHARES * CAP_MAX: return dry, f"dry run (stake ${live_exec.PILOT_STAKE:.2f} below 5 shares at {CAP_MAX})"
+    try:
+        vc = live_exec.VaultClient(token=os.getenv("SAFE_PASSAGE_IPC_TOKEN", ""))
+        ok, detail = live_exec.check_live_preflight(vc, min_usdc=max(live_exec.PILOT_STAKE, live_exec.MIN_SHARES * CAP_MAX))
+        if not ok: return dry, f"dry run (preflight: {detail})"
+        ex = live_exec.SignerExecutor(out.parent / "newrule_live", rb, client=vc, strategy=LIVE_STRATEGY)
+        return ex, (f"LIVE: stake ${live_exec.PILOT_STAKE:.2f} (ceiling ${live_exec.PILOT_MAX_STAKE:.0f}), daily stop ${live_exec.DAILY_LOSS_STOP:.0f}, "
+                    f"budget ${live_exec.TOTAL_LOSS_STOP:.0f}, ledger {out.parent / 'newrule_live'} [{detail}]")
+    except Exception as exc:  # noqa: BLE001 - never trade blind
+        return dry, f"dry run (live requested but not started: {exc!r})"
+
+
 def append(path: Path, row: dict):
     with open(path, "a") as fh: fh.write(json.dumps(row, default=float) + "\n")
 
@@ -150,11 +188,15 @@ async def main():
         for line in open(out / "outcomes.jsonl"):
             try: r = json.loads(line); done.add((r["coin"], r["t0"]))
             except ValueError: pass
-    print(f"{VERSION} DRY RUN (no order path) started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}", flush=True)
-    bars = Bars(); asyncio.create_task(bars.run())
+    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}", flush=True)
+    bars = Bars(); asyncio.create_task(bars.run()); keep = set()
     async def at(ts):
         while time.time() < ts: await asyncio.sleep(min(0.02 if ts - time.time() < 2 else 0.5, max(ts - time.time(), 0)))
     async with httpx.AsyncClient() as c:
+        async def rb(tok, t0_):
+            b = await read_book(c, tok, t0_); return {"asks": b["asks"], "bids": b["bids"]}, b.get("err", ""), b["at"]
+        EX, how = await asyncio.to_thread(build_executor, out, rb); print(f"order path: {how}", flush=True)
+        if isinstance(EX, live_exec.SignerExecutor): keep.add(asyncio.create_task(EX.recover_when_stale()))
         while time.time() < until:
             t0 = (int(time.time()) // 900 + 1) * 900
             if t0 - time.time() < 100: t0 += 900
@@ -188,11 +230,24 @@ async def main():
                     asks = r["books"][r["side"]]["asks"]; sh, usd, fe = walk(asks)
                     r.update(best_ask=asks[0][0] if asks else None, fill_shares=sh, fill_usd=usd, fill_fee=fe,
                              take_ask_m05=bool(asks) and r["p_side"] >= asks[0][0] + fee(asks[0][0]) + 0.05)
+                if r.get("take_m05") and "skip" not in r and "books" in r:          # the frozen rule's buy -> the order path
+                    cap = min(round(r["p_side"] - fee(r["p_side"]) - EDGE_KEEP, 2), CAP_MAX)
+                    it = live_exec.make_intent(t0, x, r["side"].upper(), mk[x]["tok_up" if r["side"] == "Up" else "tok_dn"], asks,
+                                               cap=cap, market_id=mk[x].get("market_id", ""), slip=SLIP)
+                    r["order"] = dict(cap=cap, sent=it is not None, mode=EX.mode, why=None if it is not None else f"best ask above cap {cap}")
+                    if it is not None:
+                        task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(keep.discard)
                 append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
             msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
                              f"{'TAKE' if r.get('take_m05') else 'pass'}{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
             print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
             await settle(c, out, done)
+            if isinstance(EX, live_exec.SignerExecutor):
+                try:
+                    n = await EX.settle(lambda mid: market_outcome(c, mid))
+                    if n: print(f"LIVE settled {n} order(s)", flush=True)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"LIVE settle error: {exc!r}", flush=True)
 
 
 if __name__ == "__main__":

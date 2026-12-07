@@ -1,4 +1,4 @@
-# PREREG: scorecard blend and candle inputs re-judged under the real-ask rule (7 Dec 2026, ~04:36 AEST, Claude) - written before the run
+# PREREG: scorecard blend and candle inputs re-judged under the real-ask rule (7 Dec 2026, ~14:36 AEST, Claude) - written before the run
 
 **Owner, 7 Dec:** asked whether anything from the SPY work (scorecards, trend prediction) can improve the model; "Go" to this test.
 
@@ -24,7 +24,7 @@ real-ask rule what counts is how good the chance is against the recorded ask. Th
 ## Expected, written first
 - No candidate replaces S1-base: differences within noise on 18 days (about 240 trades). M2 closest.
 
-## RESULT (7 Dec 2026, ~04:37 AEST): NO CANDIDATE REPLACES S1-base by the rule - but both missed on one line each and both forecast better
+## RESULT (7 Dec 2026, ~14:37 AEST): NO CANDIDATE REPLACES S1-base by the rule - but both missed on one line each and both forecast better
 Script `crypto_realask_variants_v1.py`, 3,482 BTC / ETH windows, actual settlements, assumed fee (published fee about 2 points higher on every line).
 - S1-base (reference): logloss 0.68684. Margin 0.02 / 0.03 / 0.04 / 0.05: +3.2% (437) / +10.5% (241, t 1.7) / +6.2% (121) / +20.1% (60). Weeks +12.7 / +10.9 / +7.2.
 - M2 scorecard blend: logloss 0.68595 (better). +5.3% (237) / +19.0% (113, t 2.2) / +25.8% (50) / +35.1% (21). Weeks +21.2 / +19.3 / +16.6.

@@ -3549,7 +3549,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   buyers on 4 - 6 Dec paid more than that chance and won anyway because leaders held unusually often for 2.3 days (26% of such stretches are all-won).
   Long run: those states win 93.1%, buyers paid ~0.95 -> about -2 to -3% a trade. Step 1's +9% is not an edge. Recorder kept; one read >= 14 Dec.
   Next: real-ask rule on SOL / XRP from the old pilot's books (independent sample).
-- **Real-ask rule on SOL / XRP RESULT, 7 Dec ~04:03 AEST: REPLICATES** (`PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md`): 259 trades, 58.7% at 0.508,
+- **Real-ask rule on SOL / XRP RESULT, 7 Dec ~14:03 AEST: REPLICATES** (`PREREG_2026-12-07_crypto-realask-sol-xrp_v1.md`): 259 trades, 58.7% at 0.508,
   +11.8% (t 2.0); thin books ($6 at best ask; $50 fill +6.1%). Four coins: 500 trades +11.2% (t 2.65; by window +7.7%, t 1.62). Working number +4 to +8% at
   small stakes. Dry-run book v1.5 now trades four coins by the real-ask rule (dry run); live inputs match the tested ones on 476 windows.
 - **First session after the exhaustion close signals as a one-day call RESULT** (`PREREG_2026-12-07_exhaustion-close-first-session-call_v1.md`,
@@ -3560,7 +3560,7 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   Real quotes on 38 signal nights 2022-25: +7.8% sold 09:36, +18.9% sold 15:55 (t 0.8); every session -0.2% / -1.7%.
   The ordinary leg's share rise is small (+8 bp vs +5): the call gains from the next day moving more than priced. Model V1 unchanged.
   Next: the put and the call + put pair on the same nights (direction, or size of move?).
-- **Fee, 7 Dec ~04:07 AEST**: Polymarket publishes taker fee = shares x rate x p(1-p), rate 0.05 BTC 15-min, 0.01 other crypto (docs page + market data);
+- **Fee, 7 Dec ~14:07 AEST**: Polymarket publishes taker fee = shares x rate x p(1-p), rate 0.05 BTC 15-min, 0.01 other crypto (docs page + market data);
   all results assumed 0.07. Same four-coin trades at the published fee: 500 trades +13.7% (t 3.2), by window +10.2% (t 2.1), $50 fill +10.0%. Rule unchanged.
 - **Exhaustion close nights: put and call + put pair, modelled 1993-2025 RESULT: THE CALL IS THE INSTRUMENT** (`PREREG_2026-12-07_exhaustion-close-put-and-pair_v1.md`,
   `ecrpp_train2_v1.py`, one run): ordinary leg 2008-25 (175): call +17.6% (LEAN), put -6.8% (control -16.7; Welch 0.73), pair +5.4% (control -10.4; Welch 2.39) =
@@ -3575,6 +3575,10 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   correlation 0.88 (the "shares rank nights wrongly for calls" point does not hold in general). After strong closes both call and put lose 20-30 points. Friday
   calls cost the same against VIX as other nights. End-of-day events on SPY closed in option terms too; Model V1 unchanged.
   Next: turn of the month as a one-day call (the one cell where the two rankings differ; +15.9 points in-sample on 1,080 nights), by period, then real quotes 2022-25.
-- **Scorecard blend and candle inputs under the real-ask rule, 7 Dec ~04:37 AEST: no candidate replaces S1-base by the rule** (`PREREG_2026-12-07_crypto-realask-variants_v1.md`).
+- **Scorecard blend and candle inputs under the real-ask rule, 7 Dec ~14:37 AEST: no candidate replaces S1-base by the rule** (`PREREG_2026-12-07_crypto-realask-variants_v1.md`).
   BTC / ETH, margin 0.03: S1-base +10.5% (241); M2 scorecard blend +19.0% (113, all weeks positive, misses the 150-trade line); S1-candle +13.3% (266,
   last week -4.0%). Both forecast better (logloss 0.68595 / 0.68563 vs 0.68684). Flow inputs about zero. Next: the three models on SOL / XRP.
+- **Scorecard blend and candle model on SOL / XRP RESULT, 7 Dec ~14:50 AEST: M2 SCORECARD BLEND PASSES, candle fails** (`PREREG_2026-12-07_crypto-realask-variants-solxrp_v1.md`).
+  SOL + XRP margin 0.03: M2 164 trades, 60.4% at 0.494, +17.7% (t 2.36), all three weeks positive; S1-base +11.8% (259); candle +8.7% (265, last week -9.3%).
+  Four coins: M2 277 trades (15 a day), +18.2% (t 3.21), each window once +12.2% (t 1.97); S1-base +11.2% (500). Caution: M2 at margin 0.05 is flat
+  (35 trades -2.3% on SOL / XRP). By the rule M2 takes over the dry run's order rule; S1-base stays logged. Next: forward snapshot, parity check, deploy (dry run).

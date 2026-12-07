@@ -1,4 +1,4 @@
-# PREREG: the real-ask rule on SOL and XRP 15-minute markets, an independent sample (7 Dec 2026, ~03:58 AEST, Claude) - written before any SOL / XRP row is scored
+# PREREG: the real-ask rule on SOL and XRP 15-minute markets, an independent sample (7 Dec 2026, ~13:58 AEST, Claude) - written before any SOL / XRP row is scored
 
 **Owner, 7 Dec:** "do it and let me know because we'll aim to deploy it into pilot at the end of the day." Earlier: "Trading on realistic edge is what i need not fake ones."
 
@@ -28,7 +28,7 @@ model: a sample the model, the rule and the margin have never seen.
 - Weaker than BTC / ETH because the model never trained on these coins: +2 to +6% a trade at margin 0.03, more trades (thinner books, wider asks).
   REPLICATES about 35%, UNCLEAR about 40%, FAILS about 25%.
 
-## RESULT (7 Dec 2026, ~04:03 AEST): REPLICATES - SOL + XRP 259 trades, 58.7% won at ask 0.508, +11.8% a trade (t 2.00)
+## RESULT (7 Dec 2026, ~14:03 AEST): REPLICATES - SOL + XRP 259 trades, 58.7% won at ask 0.508, +11.8% a trade (t 2.00)
 Scripts `crypto_fetch_bulk_coin_v1.py`, `crypto_oldrule_books_rich_v1.py OUT SOL XRP`, `crypto_realask_solxrp_v1.py`. 3,482 SOL / XRP windows with inputs
 and a book (1,741 each). The rebuilt models give the walk-forward's own BTC / ETH chances exactly (difference 0.0), so these are the same models.
 - Margin 0.03 (the test): 259 trades (14.3 a day), +11.8% (t 2.00). Bar was >= 100 trades, >= +4%, t >= 1.5: REPLICATES.
@@ -45,7 +45,7 @@ and a book (1,741 each). The rebuilt models give the walk-forward's own BTC / ET
   inputs (`newrule_feats_parity_v2.py`: 476 windows, every input within 1e-6, model chance identical).
 - Next: the forward read on new-rule windows now covers four coins (same rule, same dates: interim >= 14 Dec 11:00 AEST, decision >= 21 Dec).
 
-## Addition (7 Dec 2026, ~04:07 AEST): the fee is published and lower than assumed - same trades re-costed
+## Addition (7 Dec 2026, ~14:07 AEST): the fee is published and lower than assumed - same trades re-costed
 - Polymarket's fee page (docs.polymarket.com/trading/fees, read 7 Dec): taker fee = shares x rate x p x (1 - p); rate 0.05 for "Crypto - BTC 5-minute and
   15-minute up/down", 0.01 for "all other Crypto markets"; makers pay nothing. The four live markets' own data say the same (feeSchedule: exponent 1,
   rate 0.05 BTC / 0.01 ETH, SOL, XRP, takerOnly). Every result so far assumed rate 0.07 for all coins. Not yet checked against a charged fill.
@@ -55,7 +55,7 @@ and a book (1,741 each). The rebuilt models give the walk-forward's own BTC / ET
 - The rule is NOT changed after this: the order cap still takes off 1.75c + 3c, so it keeps a little more than 3c on BTC and about 4.5c on the others.
   The forward PASS bar stays on the assumed-fee return; the published-fee return is shown beside it.
 
-## Addition (7 Dec 2026, ~04:17 AEST): second independent review of the order path, and the exact order rule scored
+## Addition (7 Dec 2026, ~14:17 AEST): second independent review of the order path, and the exact order rule scored
 - Review of v1.5 (four coins): no path to a real order around the owner's switch, no wrong side / wrong token / stale-ask bug, no way to pay above the
   cap (10.4 million price combinations tried). Fixed in v1.6: no order later than 2.5 s before the open; failed market lookups retried together;
   the market's slug must be the one asked for; SOL / XRP no longer wait on ETH candles; order-task errors are logged; preflight needs money for four

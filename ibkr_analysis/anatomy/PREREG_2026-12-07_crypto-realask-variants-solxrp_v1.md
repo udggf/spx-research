@@ -1,4 +1,4 @@
-# PREREG: scorecard blend and candle model on SOL / XRP - the independent sample (7 Dec 2026, ~04:42 AEST, Claude) - written before any SOL / XRP row is scored with them
+# PREREG: scorecard blend and candle model on SOL / XRP - the independent sample (7 Dec 2026, ~14:42 AEST, Claude) - written before any SOL / XRP row is scored with them
 
 **Owner, 7 Dec:** "Go". Follows `PREREG_2026-12-07_crypto-realask-variants_v1.md` (BTC / ETH: both candidates better than S1-base, each missed one line).
 
@@ -22,3 +22,27 @@
 
 ## Expected, written first
 - M2: same direction, fewer trades, about +8 to +15% on SOL / XRP; candle: about equal to S1-base. Chance that one passes both lines: about 35%.
+
+## RESULT (7 Dec 2026, ~14:50 AEST): M2 SCORECARD BLEND PASSES BOTH LINES; the candle model fails
+Both rebuilt models gave the walk-forward's own BTC / ETH chances exactly (largest difference 0.0). 3,482 SOL / XRP windows, actual settlements,
+recorded asks, fee 0.07 p (1 - p); "published fee" = 0.05 BTC, 0.01 other coins.
+- **SOL + XRP, margin 0.03**
+  - S1-base: 259 trades, 58.7% won, +11.8% a trade (t 2.00); weeks +3.4% / +29.0% / +3.1%; logloss 0.68840.
+  - M2 scorecard blend: 164 trades, 60.4% won at ask 0.494, **+17.7% a trade (t 2.36)**; SOL +16.3% (77), XRP +19.0% (87); weeks +11.1% / +27.4% /
+    +19.3%; logloss 0.68828; published fee +21.3%.
+  - S1-candle: 265 trades, 56.6% won, +8.7% (t 1.47); weeks +7.9% / +25.3% / -9.3%; logloss 0.68862 (worse than S1-base here).
+- **Four coins, margin 0.03**
+  - S1-base: 500 trades (27.6 a day), +11.2% (t 2.65); counting each window once +7.7% (t 1.62).
+  - M2: 277 trades (15.3 a day), 61.4% won, **+18.2% (t 3.21); each window once +12.2% (t 1.97)**; published fee +21.2% (t 3.63).
+  - S1-candle: 531 trades, +11.0%; each window once +6.4% (t 1.39).
+- **By the rule:** M2 passes (a) (164 trades >= 80, +17.7% >= +4% and >= +11.8%) and (b) (+18.2% is 7 points above +11.2%; by-window t 1.97 >= 1.5).
+  S1-candle fails (a) and (b). **M2 replaces S1-base in the dry run's order rule; S1-base stays logged on every row.**
+- **Against what was written first:** M2 expected +8 to +15% on SOL / XRP, came in above (+17.7%); candle expected about equal, came in lower.
+- **Cautions, as they are:**
+  - M2's return does not rise with the margin the way S1-base's does. SOL + XRP: margin 0.04 83 trades +7.6% (t 0.69), 0.05 35 trades -2.3%;
+    four coins 0.05: 56 trades +11.7% (t 0.89). Its chances are pulled toward the mechanical chance, so few trades clear 4c and those samples are small;
+    the pass rests on the margin written as deciding (0.03), and margin 0.02 agrees (+13.4%, 272 trades).
+  - About half the trades of S1-base (15 a day against 28), so less money turned over a day at the same stake.
+  - Still old-rule windows (16 Nov - 4 Dec) with the new-rule outcome equal to the actual settlement on about 99%; the forward windows decide.
+- **Next:** M2 forward snapshot (trained 2023 - 6 Dec 2026, as the S1-base snapshot) into the dry-run order rule after a parity check of the live
+  inputs and chance; the forward real-ask read scores M2 and S1-base side by side from the recorded rows (both chances and both books are on every row).

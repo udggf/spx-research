@@ -33,3 +33,19 @@ together, so each should get less than when it trades alone (stake from expected
 ## Expected, written first
 - Most windows have one trade; phi_same clearly positive (0.3 - 0.6), phi_opp negative. Sizing lowers the worst days but moves Sharpe only a little,
   because few windows have several trades. Chance a rule qualifies ~20%.
+
+## RESULT (8 Dec 2026, ~10:10 AEST): NONE QUALIFIES - shrinking shared windows LOWERS Sharpe, because those windows did best
+`crypto_same_window_sizing_v1.py` (train2). Windows by trades: 1: 306, 2: 98, 3: 16, 4: 6. phi_same +0.55 (175 pairs), phi_opp -0.43 (7 pairs).
+- K1 (Carbon's formula) +51.2 (67% of HOLD), Sharpe 8.8, worst day -11.9; K2 (1/k) +49.3, 8.4; K3 (1/sqrt k) +60.3, 10.2. HOLD +76.2, 12.0,
+  worst day -13.4. Every rule better than HOLD in 0 of 3 weeks. None qualifies.
+- Why (descriptive, after the rules): by trades in the window, k = 1: 306 trades, won 55%, +5.4% a trade; k = 2: 196, 55%, +5.6%; k = 3: 48, won 88%,
+  +61.3%; k = 4: 24, won 100%, +80.6%. Windows where three or four coins cleared together carried 48.7 of the 76.2 total. Only 22 such windows,
+  results that move together, one sample: it may be luck.
+- :00 by UTC hour (descriptive; note 16 UTC sits in both of the first two lines): 00 / 08 / 16 UTC 18 trades, won 44%, -17.3% a trade, -3.1;
+  15 / 16 UTC 14, 50%, -5.9%, -0.8; other :00 hours 107, 49%, -4.5%, -4.8. The :00 losses are spread over the hours, not held in the funding /
+  expiry / fixing hours: Carbon's explanation is not supported here.
+- Against what was written first: phi as expected; sizing failed harder than expected, for the opposite reason (shared windows were the best).
+- **Next, written here before the forward rows are read (14 Dec read):** on the forward rows from 5 Dec, (a) do windows where 3 or more coins
+  clear again win more a trade than single-coin windows? (b) K+ rule: stake x2 on every trade in a window with k >= 3, scored by Sharpe against
+  flat stakes at equal average stake. Confirmed only if (a) holds and K+ beats flat on Sharpe. Live note: open orders count at full cost against the
+  daily stop, so after losses the stop can block the 3rd / 4th coin of exactly these windows; to be read from the ledger's BLOCKED rows.

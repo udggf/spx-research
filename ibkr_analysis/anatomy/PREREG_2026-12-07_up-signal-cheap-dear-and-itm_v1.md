@@ -52,3 +52,18 @@ year on SPX. So the lead's open question is the price of the option against the 
 - Model V1 does not change on this file.
 
 train2: `cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I sfi_train2_v1.py`
+
+## Amendment 1 (7 Dec 2026, after the independent review, before the run)
+The reviewer found no fault that changes a conclusion: Q uses only what is known at t0 (the trade day's afternoon cannot reach it); the SPY in-the-money
+strike is always inside the range-limited files; the ATM call of the two earlier runs is rebuilt identically; no reserved row can arrive.
+Changes before any number:
+1. **The implied move is read at the level, not at the strike.** The pair is quoted at the nearest listed strike, up to $0.50 from the level on SPY
+   ($1 strikes) and far closer in relative terms on SPX; a pair off the level costs more, which would have tilted Q upward on SPY (3-12%) and made the
+   fixed cut points 1.00 / 1.25 unequal between the periods. The pair's price is now converted to its at-the-level value with the normal model
+   (price = sigma x g(offset / sigma), g(d) = 2 phi(d) + d (2 Phi(d) - 1); implied move = sigma x g(0)). Q uses this; the uncorrected Q is shown beside it.
+2. An in-the-money leg with no exit row is costed at $0 in a second figure (ITM_at0); missing entry and missing exit are counted apart.
+3. Counted and shown: frozen UP trades left out because they had no ATM result; "no implied move" and "no usual move" apart. The trade counts of the
+   reviewed runs (203 and 71) are asserted.
+4. The yearly share of trades under 1.25 uses trades with a measure only.
+Said here: the measure needs a two-sided quote (bid above 0) on the call and the put at the ATM strike at t0; the PUT is priced at the call's strike,
+so its count can differ from the PAIR's by a few.

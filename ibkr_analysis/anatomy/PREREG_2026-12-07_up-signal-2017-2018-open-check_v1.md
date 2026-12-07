@@ -126,3 +126,39 @@ that ranks the size of the later move in both seen periods, and then said: **"le
    is above 0 on both; DOES NOT HOLD otherwise; fewer than 5 trades: NOT JUDGED. **Expected:** about 12 trades, most of them in 2018; SAME SIGN is the
    likely word (60%), HOLDS 15%. With that few trades it can contradict the lead or lean with it; it cannot confirm it. The under-15 prediction stays
    the judged one (expected about 26 trades, STANDS 80%).
+
+## RESULT (7 Dec 2026, one read on the owner's word, `sfz_result_v1.json` md5 6a9b185a49dc..., locked; `sfz_trades_v1.csv` on the server)
+
+Run as amendment 2 says: the frozen rule without gate E on another vendor's bars (overlap check 90.4% / 7.9%, not passed). 499 days with a signal;
+frozen without E: 71 up, 74 down. SPY same-day options existed on 33 of the 71 up days (Monday / Wednesday / Friday expiries only); 1 half day
+dropped; 32 up trades priced. Call price about $204, $2 in the money = 0.77% of the index, entry spread 2.3% of the price.
+
+**Whole period, up trades, in-the-money call: DOES NOT HOLD.** -4.4% a trade (t -0.42), 41% winners, median -18%, -$12 a contract.
+At-the-money call -4.9% (median -79%). 2017: 12 trades -0.3%. 2018: 20 trades -6.8%. Both fill figures are identical.
+
+**Prediction "under VIX 15 the call makes about nothing": STANDS.** 21 trades, -6.8% (t -0.84), 43% winners.
+
+**Added reading, VIX 15 and over (amendment 2): SAME SIGN by the written rule, and in plain words zero.** 11 trades, +0.2% (t 0.01), 36% winners,
+median -1%; one +177% (14 Feb 2018), one +124% (7 Nov 2018), two total losses (6 Apr, 14 Dec 2018).
+
+**Why (description after the read, all 71 up trades in shares, not reviewed):**
+
+- The direction was barely there: +17 cents a trade after cost (t 0.42), right 51% of the time. On the two earlier periods it was +77 / +80 cents
+  and right 56-62%. The 33 days that happened to have option quotes were the weaker half (-13 cents against +44 on the other 38).
+- Two thirds of the signals (49 of 71) came with VIX under 15: right 45%, -2 cents. With VIX 15 and over (22 trades): right 64%, +61 cents.
+  So in the quiet regime the signal is a coin flip, and when VIX is up the direction is of the usual size.
+- The days were small: the median move after entry was 0.24% of the index, and 17% of the days went 0.5% or more (24% / 23% in the other periods).
+  A call that costs 0.77% in the money plus time value plus 2.3% spread needs more than that.
+- The call beat the put on the same days by 5 points only (43-45 points on the other periods): the options say the same as the shares.
+
+**Down side (shown, not judged):** in-the-money put 0.0% on 36 trades; under 15 -16.4% (t -2.2); VIX 15-20 +70% on 8 trades, all in the 2018
+sell-offs. In shares, down trades with VIX 15 and over: 17 trades, right 76%. Seen once, on one year: not a trade.
+
+**The in-the-money call on the up signal, all years now read:** 2017 -0, 2018 -7, 2019 +3, 2020 +1, 2022 +22, 2023 +19, 2024 -6, 2025 +5 (percent
+a trade; 2017-2020 on SPY, without gate E in 2017-2018; 2022-2025 on SPX). It paid in 2022 and 2023 and nowhere else.
+
+**What stands after three periods:** with the prior day's VIX under 15 the signal makes nothing (-2.7% / -1.6% / -6.8% as a call; -5 / +27 / -2 cents
+in shares). With VIX 15 and over the direction shows in all three (shares), and the call made +14% on SPX 2022-25 (162 trades), +3% on SPY 2019-20
+(52), 0% here (11).
+
+Limits: 32 priced trades (the standard error of the mean is about 10 points); gate E could not be built; the bars are another vendor's.

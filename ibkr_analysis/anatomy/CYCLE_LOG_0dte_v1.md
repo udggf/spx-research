@@ -3718,3 +3718,9 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   -2.7 / -1.6, +8.2 / -3.5, +18.2 / +5.6). Gap size weak (0.10 / 0.19); move so far, range so far, volume, prior-day range, signal time: no common
   order. Next: VIX band as the magnitude read on untouched days (the 2017-2018 read is the low-VIX half, on hold on the owner's word; forward recorder
   records the band).
+- **2017-2018 read, 7 Dec ~22:45 AEST: DOES NOT HOLD** (amendment 2: owner's word "lets try it then" after the failed overlap check; one read,
+  `sfz_result_v1.json`). 32 up trades with SPY quotes: in-the-money call -4.4% (t -0.42), 41% winners; at-the-money -4.9%. Prediction "nothing under
+  VIX 15" STANDS (21 trades -6.8%). VIX 15 and over: 11 trades +0.2% (zero). Why: direction barely there (all 71 up trades in shares +17 cents, right
+  51%; under VIX 15 right 45%, 15 and over right 64% / +61 cents); days small (median move after entry 0.24%). All years, ITM call: 2017 -0, 2018 -7,
+  2019 +3, 2020 +1, 2022 +22, 2023 +19, 2024 -6, 2025 +5. Stands in three periods: nothing under VIX 15. Next named: paper recorder of the up signal
+  with prior-day VIX 15 and over (SPY ITM call, votes from its own feed), unfiltered beside it; needs the owner's go (goal case stated to him).

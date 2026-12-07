@@ -3440,3 +3440,8 @@ The weather and crypto side moved from the old VPS to a new one this evening (we
   inside idea 5's FAIL, JOLTS days alone were +69.5 bp on 14 signals (t 2.07, 79% winners), under 2 a year; seen numbers, so it only counts forward. SPY shares, 10:06 to 15:55,
   control = every non-JOLTS session. Counts from 8 Dec 2026; first JOLTS day 5 Jan 2027; first look after 5 JOLTS signals or 24 months. Not part of Trading Model V1.
   Next: tonight's booked exhaustion close on QQQ / DIA / IWM (shares first; new nights that SPY does not signal); Carbon round 2 when the owner pastes it.
+- **Exhaustion close rule on QQQ / DIA / IWM shares (owner's booking of 7 Dec) RESULT: NEW NIGHTS FAIL** (`PREREG_2026-12-07_exhaustion-close-qqq-dia-iwm-shares_v1.md`,
+  `ecrx_train2_v1.py`; Sep 2019 - Nov 2025, 4.31 years): nights a fund signals and SPY's rule / Model V1 do not: 54 (12.5 a year), +23.0 bp, 72% winners, but t 1.18
+  (bar 2) and +10.3 bp since late 2022 (an ordinary hold). QQQ's own rule holds (64 trades, +74.7 bp, t 3.38) but its edge is on SPY's nights (+95 bp on 42) not its
+  own (+35.5 on 22). SPY shares on the new nights +15 bp, 54%. Closed for the three funds; no option stage; Model V1 unchanged.
+  Next: SPY's own near-miss nights, one cell fixed before the run (close in the lowest 15-30% of the day's range, the rest of the rule unchanged), shares, free.

@@ -1,4 +1,4 @@
-# DESCRIPTION (no verdict): busy-hour sell and buy signals by market regime (written 8 Dec 2026 ~07:56 AEST, before any number)
+# DESCRIPTION (no verdict): busy-hour sell and buy signals by market regime (written 8 Dec 2026 ~08:23 AEST, before any number)
 
 Owner, 8 Dec 2026: "Thats another insigbt the sell ones dont work under certain conditions" (after D3 failed in 2017-18 and the two largest
 sell votes were seen to fail in that rising market).

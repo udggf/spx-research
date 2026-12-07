@@ -52,3 +52,9 @@ Owner: "If data no tezort daya bento limit 50 approved", confirmed as **US$50**.
 ## Entry test: fill rule (from the cost research filed in `RESEARCH_2026-12-07_next-hour-predictors_claims_v1.md`)
 A resting bid is filled only when a later 1-minute bar trades strictly BELOW the bid price; a touch is not a fill. Report the trades missed (and what
 they would have paid) beside the trades filled, and judge on money a year including the missed ones as zero, not on mean per filled trade.
+
+## Owner, 8 Dec 2026 ~00:08 AEST: "You are in charge approvals granted databento dowbload 60 dollar approved"
+- The Databento limit for tonight's hourly tests is now **US$60** in all (was 50), friend 2's account only, same ledger and rules as above.
+- "In charge" for this night means: choose, order and run the queued tests without asking. It does NOT lift the standing rules: calendar 2021 and
+  20 Nov 2025 onward stay closed; the held-out years (2017-18, 2 Jan 2024 - 19 Nov 2025) are not read to check a pass; paper only, no orders;
+  the frozen record, recorders, crontab, Model V1 files and the weather bot are not touched; prereg before every number.

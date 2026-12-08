@@ -41,3 +41,15 @@ read tonight is the open lead.
 
 ## Files
 `pg4_train2_v1.py` (one run; refuses if `pg4_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~10:20 AEST, one run, `pg4_result_v1.json`): SAME on all three; the 54% gate does not help the put
+332 puts with build rows (3 without). Grid: 132,159 rows; trend calls right 50.4% in 2016-19 (filed: 50.2-50.3%); cuts record 0.65,
+efficiency 0.10.
+- G4 DOWN (gate on, state down; 22% on): kept 73 at +2.43% vs 259 at +6.66%, z -0.72. SAME, the wrong way.
+- STATE DOWN (81% on): kept 270 at +5.01% vs 62 at +8.84%, z -0.40. SAME.
+- G4 ON (22% on): kept 74 at +3.23% vs 258 at +6.45%, z -0.56. SAME, the wrong way.
+**Mechanism.** The 15-minute trend state already says "down" at 81% of the puts (the RSI-down signal fires in a falling stretch), so
+"trend says down" adds nothing; and when the trend gate is most trusted (good record, straight day) the puts did WORSE, in 3 of 4 periods.
+A falling stretch that has been running straight and reliably is the one most likely to have spent itself by the busy hour; the put pays
+on the hour that turns down, not on the trend that has been down. With `ptr`, 13 gates today, none separating.
+Next: the owner's hand-judged trend read (tonight). Closed for the put: daily, in-hour, outside-market and trend-gate readings as gates.

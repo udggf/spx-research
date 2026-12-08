@@ -22,3 +22,16 @@
 ## Expected, written first
 - Chainlink is built partly from Binance-led venues; the gap is small; but it is the settlement source itself. AUC 0.50 - 0.56. Chance a rule
   qualifies ~20%.
+
+## RESULT (8 Dec 2026, ~14:05 AEST): NO SKIP RULE QUALIFIES - but the settlement source leans clearly, in order
+`crypto_loss_id_chainlink_gap_v1.py` (train2). 248 trades had a Chainlink second at the decision (16 - 30 Nov). Raw gap median -12.5 bp (the
+USD / USDT basis); signed, demeaned gap 10 - 90% -2.53 / +3.04 bp.
+- AUC for loss 0.561 (Chainlink leaning against our side = more losses). In order:
+  Chainlink against us by > 2 bp: 39 trades, won 51%, +1.6% a trade; within 2 bp: 168, won 65%, +27.0%; our way by > 2 bp: 41, won 73%, +40.7%.
+- K1 (worst quarter, sign from earlier days): +54.9 (88%), 0/3 weeks; K2: +49.8 (80%); K3 (skip > 2 bp against): +62.0 (99%), removed 19 losses and
+  20 wins, 1/3 weeks, 8% of random. Flat on these 248: +62.6. None qualifies: the "against" group breaks even (it does not lose), so skipping it
+  removes as many wins as losses.
+- Against what was written first: AUC 0.561, at the top of what was written. Reading: the gap between the settlement price and Binance at the
+  decision says something real about the result - the strongest single sign today - but it works as a lean towards the winners, not as a way to
+  drop losers. Its use would be to stake MORE when Chainlink leans our way, or to find trades the models miss. Both need (a) a new prereg and
+  (b) a live Chainlink feed: the recorder that wrote data/rtds stopped on 30 Nov.

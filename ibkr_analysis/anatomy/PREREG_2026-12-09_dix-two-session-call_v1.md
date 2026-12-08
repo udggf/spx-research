@@ -61,3 +61,6 @@ Reader's verdict FIX FIRST, all fixed: (1) `price` refuses unless every plan day
 tilt the sample to early years; (2) a group under 20 trades reads FAIL instead of crashing; (3) the expiry look-up needs a non-empty mapping;
 (4) entry misses (strike not pulled / no valid ask) are counted; (5) a paid download that breaks off is kept as `.part` and stops the run.
 Reader's note: "kept" days end 19 Nov 2025 (the guard's own edge), so the last D+1 is 19 Nov, not 28 Nov. Rules otherwise unchanged.
+
+## Owner approval
+9 Dec 2026 (chat): estimate US$0.32 shown, owner: "Yes". Pull run with the hard cap US$0.60.

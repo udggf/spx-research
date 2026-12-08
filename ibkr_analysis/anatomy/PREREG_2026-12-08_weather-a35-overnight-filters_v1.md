@@ -35,3 +35,29 @@
 - Replay fills at the quoted ask; overnight depth was checked on 14 Nov (about $6 at the best level, fine at a35's stakes).
 - Expected: F10 removes few trades (the pre-observation longshot guard already limits cheap overnight buys). R1.5 removes
   many stage-A trades; chance it passes ~30%.
+
+## RESULT, replay part (8 Dec 2026, `weather_a35_filters_v1.py` on train ~/a35x): NO filter passes; 0.35 has the highest Sharpe
+
+| Overnight weight | Trades | Won | Net | Sharpe | Drop | Halves |
+|---|---|---|---|---|---|---|
+| 0.20 | 373 | 42% | +464 | 3.18 | 115 | +392 / +72 |
+| **0.35 (a35)** | 949 | 37% | +1,116 | **5.00** | 88 | +666 / +450 |
+| 0.50 | 1,475 | 35% | +1,330 | 4.48 | 156 | +784 / +546 |
+
+| Filter on a35's 779 overnight trades | Trades left | Won | Net | Sharpe | Removed trades |
+|---|---|---|---|---|---|
+| none | 949 | 37% | +1,116 | 5.00 | |
+| F10 (under 10c) | 948 | 37% | +1,117 | 5.00 | 1 trade, -0.83 |
+| R1.5 (model >= 1.5 x price) | 821 | 34% | +936 | 4.78 | 128 trades, 54% won, +180 |
+| F10 + R1.5 | 820 | 34% | +937 | 4.78 | 129 trades, +179 |
+| R1.25 (shown) | 940 | 36% | +1,079 | 4.88 | 9 trades, 78% won, +38 |
+| R2.0 (shown) | 471 | 31% | +405 | 2.95 | 478 trades, 42% won, +712 |
+
+- F10 does nothing (the longshot guard already blocks cheap overnight buys). R1.5 does the OPPOSITE of what was meant: the
+  overnight bets where the model is only a little above the price are the higher-priced ones, and they win MORE (54%) and earn.
+  Requiring the model to be far above the price keeps the long shots and lowers the win rate.
+- Weight: 0.35 has the highest Sharpe and the smallest drop; it stays. The 0.50 arm earns more but with a larger drop.
+- Seen after the fact (R2.0's removed set: 42% won, +712 on 478 trades), so stated now as a NEW rule and judged only on data it has
+  not seen, a35's paper trades 15 Nov - 7 Dec (today's v2 strict book, not the replay's setup):
+  - **L2: skip an overnight buy when the model's chance is 2 x the price or more** (the long shots).
+  - Confirmed on paper if the skipped overnight trades lost money AND the kept trades' win rate is higher; the total is reported.

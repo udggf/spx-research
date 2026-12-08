@@ -20,3 +20,9 @@ All 15:00 signals; by year; every busy 15:00 sold (baseline); days a year added.
 
 ## Files
 `rdl_train2_v1.py` (one run; refuses if `rdl_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 22:39 AEST, one run): TOO FEW
+New trades (no 14:35 signal): 5 in 7.9 years (2 lost, 3 won). All 15:00 signals: 112, sold after cost +50.4c (+0.074%), score 1.38, but 107 of
+them already have the 14:35 trade open. Baseline every busy 15:00 sold: -3.0c.
+Mechanism: the 1-hour RSI vote only changes when an hourly candle completes, so a 15:00 reading is the 14:35 reading again 25 minutes later.
+A later decision time cannot add put trades; only a different signal or a different day type can.

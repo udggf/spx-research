@@ -1,0 +1,100 @@
+{
+ "WORD": "TOO FEW",
+ "cut_1500": 0.002982991527351059,
+ "new_trades": {
+  "n": 5,
+  "a_year": 0.6,
+  "sold_after": 74.4,
+  "right": 60,
+  "score": null
+ },
+ "new_period": {
+  "early": {
+   "n": 2,
+   "a_year": 0.3,
+   "sold_after": -228.7,
+   "right": 0,
+   "score": null
+  },
+  "check": {
+   "n": 1,
+   "a_year": 0.1,
+   "sold_after": 442.2,
+   "right": 100,
+   "score": null
+  },
+  "build": {
+   "n": 2,
+   "a_year": 0.3,
+   "sold_after": 193.7,
+   "right": 100,
+   "score": null
+  }
+ },
+ "new_year": {
+  "2017": {
+   "n": 1,
+   "a_year": 0.1,
+   "sold_after": -237.4,
+   "right": 0,
+   "score": null
+  },
+  "2018": {
+   "n": 1,
+   "a_year": 0.1,
+   "sold_after": -220.0,
+   "right": 0,
+   "score": null
+  },
+  "2019": {
+   "n": 1,
+   "a_year": 0.1,
+   "sold_after": 442.2,
+   "right": 100,
+   "score": null
+  },
+  "2022": {
+   "n": 1,
+   "a_year": 0.1,
+   "sold_after": 173.9,
+   "right": 100,
+   "score": null
+  },
+  "2023": {
+   "n": 1,
+   "a_year": 0.1,
+   "sold_after": 213.6,
+   "right": 100,
+   "score": null
+  }
+ },
+ "all_1500_signals": {
+  "n": 112,
+  "a_year": 14.2,
+  "sold_after": 50.4,
+  "right": 60,
+  "score": 1.38
+ },
+ "with_1435_signal": {
+  "n": 107,
+  "a_year": 13.6,
+  "sold_after": 49.3,
+  "right": 60,
+  "score": 1.3
+ },
+ "baseline_every_busy_1500": {
+  "n": 500,
+  "a_year": 63.6,
+  "sold_after": -3.0,
+  "right": 51,
+  "score": -0.16
+ },
+ "baseline_every_1500": {
+  "n": 1968,
+  "a_year": 250.4,
+  "sold_after": -7.3,
+  "right": 48,
+  "score": -1.33
+ },
+ "rows_1500": 1968
+}

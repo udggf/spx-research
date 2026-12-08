@@ -1,18 +1,21 @@
 """PREREG_2026-12-09_crypto-5m-three-arm-interaction-test_v1.md, stage 1b: reserved years 2021, 2022, 2024 (BTC + ETH, new TWAP-60 rule by the
 Binance stand-in), read ONCE after the stage-1 freeze. Four frozen arms + the five 15 Dec models; nothing refit. No 2023 window is built or scored; only 31 Dec 2023 is read as lookback for the first windows of 1 Jan 2024.
 train2 ~/mm/crypto1s."""
+import hashlib
 import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(_v, "4")
 import pickle
 import sys
 import numpy as np
 
 sys.path.insert(0, os.path.expanduser("~/mm/crypto1s")); os.chdir(os.path.expanduser("~/mm/crypto1s"))
 exec(open("crypto_5m_three_arm_v1.py").read().split("t_start = time.time()")[0])   # noqa: S102  prep, Ridge, Bag, lists, windows, native_span
+print(f"frozen arms sha256 {hashlib.sha256(open(f'{HOME}/m5_three_arm_frozen_v1.pkl', 'rb').read()).hexdigest()} (must equal the stage-1 FROZEN line)")
 FZ = pickle.load(open(f"{HOME}/m5_three_arm_frozen_v1.pkl", "rb"))
 ARMS, cut = FZ["arms"], FZ["hs_cut"]; verdict = json.load(open(f"{HOME}/m5_three_arm_verdict_v1.json"))
 XM = {}
 for nm, f in (("v2", "m5h_model_5m_v2.json"), ("v3-5m", "m5_m3inputs_v3_v1.json"), ("M3-5m", "m5_m3alone_v1.json"), ("N2", "m5_native_N2_v1.json")):
-    XM[nm] = xgb.XGBClassifier(); XM[nm].load_model(f)
+    XM[nm] = xgb.XGBClassifier(); XM[nm].load_model(f); XM[nm].set_params(n_jobs=4)
 XF = {"v2": FEATS, "v3-5m": FEATS + M3F, "M3-5m": M3F, "N2": NF + FEATS + M3S}
 YEARS = (2021, 2022, 2024)
 assert 2023 not in YEARS
@@ -39,7 +42,7 @@ def preds(D):
 
 ALLY = []
 for Y in YEARS:
-    D = prep(year_rows(Y)); D["year"] = Y; ALLY.append(D)
+    D = prep(year_rows(Y).dropna(subset=["y5", "r240", "rv60", "hs_z"] + M3F)); D["year"] = Y; ALLY.append(D)
     print(f"{Y}: {len(D)} windows ({D.t0.floordiv(86400).nunique()} days), Up {D.y5.mean():.1%}")
 D = pd.concat(ALLY, ignore_index=True)
 assert not pd.to_datetime(D.t0, unit="s").dt.year.eq(2023).any()

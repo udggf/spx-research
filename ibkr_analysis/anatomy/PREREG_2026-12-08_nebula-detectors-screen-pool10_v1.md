@@ -30,3 +30,12 @@ Expectation written first: no PASS that survives step 2; the reversal detectors 
 
 ## Files
 `neb_train2_v1.py` (one run; refuses if `neb_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 22:56 AEST, one run): 1 PASS of 112, 0 LEAN, 111 NO. Run valid (hindsight control PASS, score 64; random times -9c = cost only)
+PASS: "early" SELL on 5-minute bars in busy hours: 387 trades (about 49 a year), sold after cost +51.5c (+0.076%), 55% right, score 2.66;
+periods +66.4 / +65.1 / +39.2c. It is a red high-volume 5-minute candle within three bars of a close below the last swing low: selling
+WITH a break, not a reversal. Same detector: all hours +7.4c (score 1.19), 1-minute bars -2.9c in busy hours.
+Everything else NO. Mechanism: the reversal detectors (9-count, squeeze turn, divergence, wick, engulfing, points total, ultimate, wave) make
+about minus the cost on either side and worse in busy hours (points total 7+ sell on 1-minute -39.7c; divergence sell 5-minute -61.9c):
+in a busy hour the move goes on, so fading it loses. Baseline: every busy 5-minute time sold -7.1c, bought -10.9c.
+One PASS in 112 tries is what chance gives. Step 2 (own file): outside the filed RSI-down hours, years, chance, parameter neighbours.

@@ -41,3 +41,33 @@ frozen cut at the :35 slots.
 
 ## Files
 `ft5_train2_v1.py` (one run; refuses if `ft5_result_v1.json` exists; result read-only).
+
+---
+
+## RESULT (run once, 8 Dec 2026 21:37 AEST / 11:37 UTC; `ft5_result_v1.json`, read-only on train2)
+
+**A1, the grid: ROBUST at 1 point (card v3: MIXED by a hair).** All 11 other hourly grids are positive after cost. 1 point: :35 = +58.2c (380 trades,
+score 3.40); the others run +21.7c (:00) to +60.1c (:20), median +39.3c. Card v3: :35 = +76.1c; others +16.5c to +82.3c (:05), median +36.7c
+(half of 76.1 is 38.1, missed by 1.4c). The sign does not depend on the grid. The SIZE does: :35 is second best of 12 on both forms, so its figure
+flatters; a typical grid pays about +37 to +39c. That matches the no-hindsight size found earlier tonight (+41 to +49c).
+
+**A2, more trades from other times: NO.** Hourly first, 450 extra trades (57 a year) at -35.5c (2017-18 -58.9c, 2019-20 -76.7c, 2022-25 -6.7c);
+card v3 430 at -3.0c. Extra trades on new days: 292 at -7.6c.
+"Earliest first" beside: 876 trades at +24.1c, US$2,681 a year per share-unit against US$2,814 for the filed 380 trades: twice the trades, the same money.
+
+**B, before 10:30 with pre-market bars: LEANS (both forms), carried by 2019-20.** First signal of the day 09:45-10:25, 1 point: 206 trades (35 a
+year), +37.6c, score 1.17; 2019-20 +74.5c (97), 2022-25 +4.8c (109). Card v3: 178, +53.1c, score 1.58; +143.4c / +11.6c. By year (1 point):
+2019 +135c, 2020 +56c, 2022 +1c (70 trades), 2023 -110c (9), 2024 +172c (9), 2025 -5c (21). Pre-market coverage complete (13,221 of 13,221 rows).
+
+**Why (mechanism).**
+- A signal read at another time that sits within an hour of a :35 signal pays the same as the :35 trade (+68.3c on 2,614 readings): it is the same
+  move. A signal that shows at another time with NO :35 signal within an hour loses (-30.5c on 1,003). The card pays when its reading LASTS long
+  enough to be seen on any grid; a reading that flickers on and off between grid times does not pay. Same finding as the half-hour test, now on 54 times.
+- B splits the same way: early signals on days when 10:35 also signals +211.3c (61); on days when it does not, -35.5c (145). The early window
+  pays only as the first leg of a move part 4 already trades, and at 09:45 one cannot know which kind it is. In 2022-25 the split nets to about zero.
+- Baselines: every busy slot without the card -9.9c (26,574); every busy early slot +6.4c (3,580).
+- Recipe cut = frozen cut at all five :35 slots (exact), so the busy measure is the same object at every time.
+
+**Status.** The :35 times were not chosen on results, and the rule's sign holds on every grid; quote part 4 at about +39c a trade, not +58c.
+Other times add no paying trades. The early window is a LEAN on used data that fades in 2022-25: by the filed rule it is due a forward record
+beside part 4, not a rule change. New lead: a persistence condition (a reading already on at the previous 5-minute reads) as a filter on part 4.

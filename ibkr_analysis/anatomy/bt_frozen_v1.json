@@ -1,0 +1,39 @@
+{
+ "first": 20261208,
+ "slots": [
+  635,
+  695,
+  755,
+  815,
+  875
+ ],
+ "big": [
+  "AAPL",
+  "AMZN",
+  "GOOGL",
+  "META",
+  "MSFT",
+  "NVDA",
+  "TSLA"
+ ],
+ "cuts": {
+  "big7": [
+   -0.0009856294466311433,
+   0.0011138958677764056
+  ],
+  "qqq": [
+   -0.0004532757285808931,
+   0.0005453536836076041
+  ]
+ },
+ "weights": {
+  "big7_leading": 0.5,
+  "big7_lagging": -0.25,
+  "qqq_lagging": -0.25
+ },
+ "md5": {
+  "bt_fwd_record_train2_v1.py": "2f1b078cb9889b27242bd010774c913d",
+  "bt_fetch_bars_train2_v1.py": "c9a12148bf7a0a5fa2d4431cde01ada9",
+  "hov_result_v1.json": "e3c1750bb9e5b7c81543f12e5ce3996b"
+ }
+}

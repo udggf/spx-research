@@ -1,0 +1,15 @@
+{
+ "rows": 315,
+ "days": 63,
+ "max_abs_big7": 0.0,
+ "max_abs_qqq": 0.0,
+ "nan_mismatch": 0,
+ "small_diff": 0,
+ "small_counts": {
+  "0.5": 101,
+  "0.0": 98,
+  "-0.5": 80,
+  "-0.25": 36
+ },
+ "PARITY": true
+}

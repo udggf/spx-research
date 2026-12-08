@@ -21,3 +21,11 @@ Model V1 is not changed; the hourly-card, busy-hour, v2 and DIA recorders are re
 ## Checks before the first session counts
 1. Coding parity: the forward measure function, fed the history files for Oct-Dec 2023, must reproduce `hov_train2_v1.measures` on every card row (big7, qqq, small) exactly.
 2. Feed check (OPEN): Yahoo against moomoo for the eight symbols needs a moomoo pull covering days Yahoo still has; none exists tonight. Until it is done the reading is labelled "feed unchecked".
+
+## BUILT (8 Dec 2026, 20:34 AEST; 0 forward sessions stored, no forward figure exists)
+- Coding parity PASS (`bt_parity_v1.json`): 315 card rows on 63 days of Oct-Dec 2023, big7 and qqq identical to `hov_train2_v1.measures` (largest difference 0.0), small identical on every row.
+- First fetch: the eight symbols, 27 Nov - 7 Dec 2026 stored (bars only; no session before 8 Dec is ever recorded).
+- Frozen: `bt_frozen_v1.json` (cuts, slots, weights, script hashes; read-only). The recorder refuses to run if its own file differs from the frozen hash.
+- Record step run once: "nothing new" (correct: the first session is tonight's). Look script: "no stored forward rows yet".
+- Schedule: one new line, 22:59 and 23:59 UTC on weekdays, after the hourly-card (22:45) and busy-hour (22:50) jobs; 52 lines before, 53 after, none changed.
+- Feed check still OPEN: the moomoo stock files end 26 Nov and Yahoo's window starts 27 Nov, so there is no day both have. Needs a moomoo quote pull of the eight symbols for days from 27 Nov.

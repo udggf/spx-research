@@ -22,3 +22,13 @@ Expectation written first: round and control both near zero before cost, no diff
 
 ## Files
 `rst_train2_v1.py` (one run; refuses if `rst_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 00:15 AEST, one run): 0 PASS, 0 LEAN of 18 (9 tries, each also read as the fade)
+945 first crosses of a US$5 strike, 1,014 of the shifted control levels. With the cross, after cost, both directions together: 30 minutes
+-19.1c (-0.028%) against control -19.5c; 60 minutes -3.2c against -11.0c; to 15:55 -9.4c against +7.8c. Round minus control is within
+1.2 standard errors everywhere (largest: down-cross to the close, z -1.2). US$10 strikes alone: -12c / +1c / +22c, scores under 0.6.
+The fade is the same picture mirrored and also negative after cost. Right 48-55%.
+Mechanism: crossing a big strike is followed by exactly what follows crossing any other price: nothing beyond cost. Whatever hedging sits
+on those strikes does not show in the next 30 minutes to the close on SPY shares, in the daily-expiry years (2022-25) or before.
+Shown only, not a finding: in 2022-25 an up-cross held to the close made +77c, but 2017-20 lost -47c / -130c and the control differs by 0.4 se.
+Closed: round-strike crossing as a signal, with the move or against it.

@@ -41,3 +41,21 @@
 - Caveats: the 0.35 weight was chosen on this replay; the replay's model setup is the 13 Nov one; queue position is ignored
   (strict fills need a real trade THROUGH our price, which limits that).
 - Next, per the rules: forward check on real recorded books and real trades from 14 Nov, then a paper book (owner's decision).
+
+## RESULT, forward check on real books and real trades (8 Dec 2026, `weather_orb_forward_v1.py` on the VPS): CONSISTENT, small
+- a35's paper overnight trades (local before 09:00, our 9 cities, 15 Nov - 2 Dec; the recorder stopped at the 2 Dec reboot):
+  137; priced on a recorded book 105 (22 bucket labels not matched, 10 without a book).
+- Bid = the bot's maker price on the recorder's book at the decision minute; filled only by real trades (data-api v2) strictly
+  below it within 45 min; graded on Polymarket's results.
+
+| | Trades | Won | Staked | P&L |
+|---|---|---|---|---|
+| a35 as traded (paying the ask), the 105 | 105 | 30% | | +29.71 |
+| resting bid, filled | 32 (30%) | 31% | 144.51 | **+63.42 (+44%)** |
+| the same 32 paying the ask | 32 | | | +3.52 |
+| the 73 the bid would have missed, paying the ask | 73 | | | +26.19 |
+
+- Same direction as the replay (+43% on stake there): fewer trades, better price, about twice a35's overnight P&L here.
+- Small: 32 fills in 18 days; part of the gap to the ask is different share counts (fills capped by real print size), not price.
+- No bar was set for this check (the rules named it a step before a paper book). Next: the paper book itself, a weather bot
+  change and restart, the owner's decision.

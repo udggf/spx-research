@@ -46,14 +46,17 @@ print("books found:", len(book), file=sys.stderr)
 trades_cache = {}
 def prints(cond):
     if cond in trades_cache: return trades_cache[cond]
-    out, off = [], 0
-    while off < 4000:
-        resp = requests.get("https://data-api.polymarket.com/trades", params={"market": cond, "limit": 500, "offset": off}, timeout=30)
-        if resp.status_code != 200: break
-        x = resp.json()
-        if not x: break
-        out += x; off += 500; time.sleep(0.3)
-        if len(x) < 500: break
+    out, cur = [], None                      # data-api v2 (v1 was retired), paged by cursor; a failure stops the run
+    for _ in range(20):
+        prm = {"conditionId": cond, "limit": 500}
+        if cur: prm["cursor"] = cur
+        resp = requests.get("https://data-api.polymarket.com/v2/trades", params=prm, timeout=30)
+        if resp.status_code != 200: raise RuntimeError(f"trades API {resp.status_code}: {resp.text[:120]}")
+        d = resp.json(); time.sleep(0.3)
+        out += [dict(asset=x["token_id"], price=x["price"], size=x["size"], timestamp=x["timestamp"], side=x.get("side")) for x in d["data"]]
+        pg = d.get("pagination") or {}
+        if not pg.get("has_more") or not pg.get("next_cursor"): break
+        cur = pg["next_cursor"]
     trades_cache[cond] = out; return out
 
 rows = []

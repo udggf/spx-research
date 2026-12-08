@@ -155,6 +155,6 @@ if not any(verdict.values()):
     print(f"   NO INTERACTION CONFIRMED; the better control by check log loss is {best}")
 
 frz = f"{HOME}/m5_three_arm_frozen_v1.pkl"
-pickle.dump({"arms": ARMS, "M": M, "C": C, "S": S, "PAIRS": PAIRS, "sel": sel, "hs_cut": cut}, open(frz, "wb"))
+pickle.dump({"arms": ARMS, "M": M, "C": C, "S": S, "PAIRS": PAIRS, "sel": sel, "hs_cut": cut, "verdict": verdict}, open(frz, "wb"))
 print(f"== FROZEN {frz} sha256 {hashlib.sha256(open(frz, 'rb').read()).hexdigest()} at {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())} "
       f"({time.time() - t_start:.0f}s)")

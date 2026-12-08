@@ -62,4 +62,4 @@ Two weeks can only separate a gap of about 7 points a trade; the information tes
 - Interactions HOLD on the reserved years only if, for a stage-1-CONFIRMED arm, both stage-1 conditions hold on the pooled three years (day-block
   bootstrap, p <= 0.025, right >= 55%) AND its log-loss gain over its control is positive in each of the three years.
 - For the 15 Dec models this is descriptive only; the 15 Dec FINAL RULES do not change. Reported beside them for the owner.
-- Script `crypto_5m_reserved_read_v1.py`, audited before it runs.
+- Script `crypto_5m_reserved_read_v1.py`, audited before it runs. 2023: no window built or scored; only its last day is read as lookback for 1 Jan 2024.

@@ -19,3 +19,12 @@ order when any clears and none oppose): A = S1-base + M2; B = A + M3; C = M3 alo
 
 ## Expected, written first
 - About 40 - 80 trades for A on 442 windows; B about twice as many. Mean a trade positive for A; B lower a trade, higher total. Chance B holds up ~50%.
+
+## RESULT (8 Dec 2026, ~19:10 AEST): B HOLDS UP on the new-rule windows - same quality a trade, about a third more profit
+`crypto_m3_newrule_dec4_6_v1.py` (train2). 442 windows; a pre-open BUY print existed for the Up side in 333, the Down side in 299.
+- A now: 88 trades, won 59.1% at 0.503, +15.9% a trade (fee 0.07: +14.1%), total +14.03, t 1.35; BTC 57 +22.1%, ETH 31 +4.6%.
+- B + M3: 115 trades, won 58.3% at 0.496, +16.1% a trade (+14.1%), total +18.48 (132% of A), t 1.55; BTC 71 +23.3%, ETH 44 +4.4%.
+- C M3 alone: 50 trades, won 56.0% at 0.473, +16.8% a trade, total +8.40, t 1.01; BTC 28 +30.2%, ETH 22 -0.3%.
+- Sharpe over 3 days (A 21.4, B 16.5) is not meaningful on 3 days. By the written line (B's mean not more than 5 points below A's, total higher): HOLDS UP.
+- Against what was written first: as expected. Reading: on new-rule markets M3's extra trades are as good as the current ones, unlike on the
+  old-rule backtest (+9.5% a trade there). The 14 Dec read (about 2,700 new-rule decisions, four coins, recorded asks) decides by Sharpe.

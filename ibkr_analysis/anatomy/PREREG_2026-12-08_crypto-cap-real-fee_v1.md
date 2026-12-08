@@ -22,3 +22,16 @@
 ## Expected, written first
 - R1 adds trades on ETH / SOL / XRP with 3 - 4.5c of edge; they earn less a trade. Total up, Sharpe about the same. Chance R1 qualifies ~40%;
   R2 ~25%.
+
+## RESULT (8 Dec 2026, ~11:45 AEST): NEITHER QUALIFIES - keep the live rule (R0); the extra trades lose money
+`crypto_cap_real_fee_v1.py` (train2). Check: the fee-0.07 rule reproduces 574 trades and +76.2. All scored at the published fee:
+- R0 (live rule): 574 trades, won 59.4%, +16.0% a trade, total +91.6, Sharpe 13.7, worst day -12.9, drop 17.7, weeks [25.1, 48.2, 18.2].
+  By coin: BTC +9.0% (180), ETH +25.2% (88), SOL +22.3% (148), XRP +12.7% (158).
+- R1 (real fee in the rule, 3c): 1,062 trades, won 54.6%, +5.8%, total +61.6, Sharpe 6.3, worst day -19.3, drop 29.6. BTC -1.2%.
+- R2 (real fee, 2c): 1,666 trades, won 54.4%, +4.4%, total +73.5, Sharpe 7.0, drop 32.1.
+- The 488 trades R1 adds: won 49.0%, -6.1% a trade, total -29.9.
+- Against what was written first: worse than expected (total DOWN, not up). Reading: the trades that sit between 3c and 4.5c of model edge lose
+  money; the models' chances are too high there, and the over-stated fee in the rule works as a needed extra margin. The 1c near misses are
+  trades the rule is right to skip. At the real fee the live rule earns +16.0% a trade in this backtest (Sharpe 13.7).
+  **Next:** resting a cheaper buy order before the open (books at -20 s and -3.5 / -2.5 / -1.5 s are recorded): how often it would fill, and what it
+  does to the result, with the rule written before the books are read.

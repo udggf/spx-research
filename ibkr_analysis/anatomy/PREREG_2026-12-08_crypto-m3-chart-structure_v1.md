@@ -48,3 +48,13 @@ name clash: the backtest loader redefined a path variable); fixed and rerun; ste
 - Against what was written first: M3's own reading is stronger than expected (AUC 0.560 at the top of the range); as a third vote it adds profit,
   not Sharpe. These markets settled on the OLD rule while M3 learned the new one. Written now for the 14 Dec forward read (new-rule rows, model
   frozen): A, B and C side by side by Sharpe and total; B is put to the owner only if its Sharpe is not below A's there.
+
+## INTERIM LOOK ON THE LIVE PILOT'S DECISIONS (8 Dec 2026, ~20:45 AEST; owner "check how well it would be"); the 14 Dec read still decides
+`crypto_m3_live_interim_v1.py` (train2; Binance 1-second bars 7 - 8 Dec from the public API in `live1s/`, apart from the daily files). 423 live-rule
+coin-windows with a result, 7 Dec 05:30 - 8 Dec 07:45 UTC, recorded asks, published fee:
+- A live rule: 31 trades, won 54.8%, +10.7% a trade, total +3.31, t 0.51.
+- B + M3 third vote: 71 trades, won 56.3%, +16.8% a trade, total +11.90, t 1.16.
+- C M3 alone: 51 trades, won 58.8%, +24.4% a trade, total +12.43, t 1.38.
+- D1 blended: 15 trades, won 66.7%, +39.9% a trade, total +5.98, t 1.39.
+- Reading: on the second new-rule sample (live asks) M3 again adds trades of at least the same quality, as on 4 - 6 Dec (BTC / ETH prints). The 19-day
+  old-rule-priced backtest is the one that disagrees. Small: about 1.4 days. Interim only; the rule and the model are unchanged.

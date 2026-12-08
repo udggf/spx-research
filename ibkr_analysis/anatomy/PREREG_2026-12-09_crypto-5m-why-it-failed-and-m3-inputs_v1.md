@@ -39,6 +39,22 @@ as last night's noise and stays in.
 - No resting / maker bids in any of this (owner, 9 Dec).
 - Script: `crypto_5m_m3_alone_blend_v1.py`, using the window cache from Part 2.
 
+## RESULT Part 2b (9 Dec 2026, ~09:25 AEST): M3-5m alone and BLEND-5m both HELP on the unseen months; M3-5m alone is the only one positive at the asks on both sets
+`crypto_5m_m3_alone_blend_v1.py` (train2; early5m/m3_alone_blend_v1.out; model m5_m3alone_v1.json, frozen now).
+- Check Mar - Oct 2026 (141,120 windows): v2-5m AUC 0.5775 (log loss 0.68370) | **M3-5m 0.5916 (0.67992), >= 0.55 on 55.4% right 59.9%** |
+  **BLEND-5m 0.5897 (0.68066), >= 0.55 on 46.5% right 60.4%, >= 0.58 right 63.2%**. Both HELP by the bar. M3's inputs alone carry v3's gain (v3 0.5917).
+- At the real asks (shown, not pass / fail):
+
+  | model | BTC hs5m 20 Nov - 6 Dec | last night, four coins | both |
+  |---|---|---|---|
+  | v2-5m | 185, +10.7%, t 1.21 | 223, -2.0%, t -0.29 | 408, ~+3.8% |
+  | v3-5m | 118, +8.4%, t 0.88 | 129, -0.1% | 247, ~+4.0% |
+  | M3-5m | 117, +12.1%, t 1.25 | 124, +8.7%, t 0.95 | 241, ~+10.4% |
+  | BLEND-5m | 104, +17.7%, t 1.62 | 110, -8.2%, t -0.84 | 214, ~+4.4% |
+
+- All of v3-5m, M3-5m and BLEND-5m go to the 15 Dec read beside v2, on windows from 9 Dec 08:00 AEST on only, same rule and bar; four models on the
+  same days, so the winner's figure is read with that in mind (a pilot candidate must clear the bar on its own, not just beat the others).
+
 ## RESULT Part 2 (9 Dec 2026, ~09:10 AEST): v3-5m HELPS on the unseen months; at the real asks it is mixed
 `crypto_5m_m3inputs_v1.py` (train2; early5m/m3inputs_v1.out; model m5_m3inputs_v3_v1.json, frozen now).
 - Check Mar - Oct 2026, 141,120 BTC + ETH windows on 245 days (Up 49.7%; base log loss 0.69313):

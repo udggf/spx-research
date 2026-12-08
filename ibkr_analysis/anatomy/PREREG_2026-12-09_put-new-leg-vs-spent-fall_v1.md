@@ -33,3 +33,18 @@ these 335 puts are closed for now, and the open lead is the owner's hand-judged 
 
 ## Files
 `pnl_train2_v1.py` (one run; refuses if `pnl_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~10:40 AEST, one run, `pnl_result_v1.json`): SAME on all three by the letter; TURN is the steadiest reading of the day
+335 puts, all with bars and history; TURN has no t-120 bar for the 37 puts at 10:35.
+- FRESH (day's high recent; median ~3 hours): kept +5.56% vs +6.18%, z -0.11. SAME; periods flip (2019-20 for, 2022-23 against).
+- ROOM (little of a usual day's fall used): kept +6.32% vs +5.43%, z 0.16. SAME; periods flip the same way.
+- TURN (the hour before was not falling; 22% of puts): kept 65 at **+13.04%** vs 233 at +4.81%, z 1.01. SAME (bar 1.5 for LEAN).
+  Per period kept vs dropped: 2017-18 +13.5 vs -1.0 (8 puts), 2019-20 +15.9 vs +0.1 (14), 2022-23 +11.9 vs +1.5 (22),
+  2024-25 +12.1 vs +17.5 (21). Kept positive in every period at +12 to +16%; ahead in 3 of 4. Years: 2023 -3.4 vs -5.1, 2024 -19.1 (7).
+**Mechanism (reading, not proof).** When the hour before the signal was flat or rising and the RSI then turns down in a busy hour, the
+signal marks a fresh turn, and those puts paid about +12-16% in every period; when the hour before was already falling (78% of puts),
+the put made +4.8%, carried by 2024-25. That fits the G4 result (a trend already running is the weaker put). But the gap is z 1.01 on 65
+puts, and it is the 16th gate tried on these puts today: one reading this size among 16 is what chance gives. It is not a candidate.
+Next: (a) the owner's hand-judged read tonight, with this shape (flat or rising hour, then a busy down-turn) as the thing to look for;
+(b) TURN needs more puts than these 335 to be judged: it can only be built up forward (the put book stores t-120 / t-60 closes already in
+its bars), not proven on these rows. No more gates on these 335 puts today.

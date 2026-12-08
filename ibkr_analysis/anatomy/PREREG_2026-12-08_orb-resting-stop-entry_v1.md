@@ -29,3 +29,14 @@ Expect 0 PASS, 0-2 LEAN.
 
 ## Files
 `orbstop_train2_v1.py` (one run; refuses if `orbstop_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026, one run): 0 PASS, 0 LEAN, 16 NO - the resting-stop entry does not help
+- Checks: driftless -4.0c (se 3.7): unbiased; look-ahead cut identical.
+- Best cell again 15-minute range, range-low stop, 2R, long: 1,666 trades, +13.3c before / +4.3c after cost (+0.006%), score 0.52; 2017-18
+  -4.7c. On closes it was +4.5c after: no gain.
+- The default (midpoint stop, 2R, long) is WORSE than on closes: -9.8c after vs -3.2c. The resting stop fills on every touch of the edge,
+  including the touches that fail at once (1,623 trades vs 1,517); with the stop at the midpoint those are stopped out (32% right).
+- Shorts lose in every setting (-3c to -23c after cost).
+- So tonight's "fill at the level" explanation is wrong for the opening range: the entry is not where the fractal break's +0.03% came
+  from. What is left is its exit (a trailing stop that lets winners run past a fixed target). Next test: this opening range, entered by the
+  resting stop, with the fractal system's trailing exit in place of the R target, rules first.

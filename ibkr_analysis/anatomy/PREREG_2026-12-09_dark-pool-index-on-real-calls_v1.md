@@ -23,3 +23,16 @@ time value and spread, so the HIGH days should lose less than other days but sti
 
 ## Files
 `dxo_train2_v1.py` (one run; refuses if `dxo_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 00:20 AEST, one run): FAIL on all 4 tries, as expected; the signal shows, the money does not
+971 option days, 380 HIGH. % of the price paid, after spread and commission, call held to 15:55:
+- 12:30, US$2 in the money (main): HIGH -1.2% (379 trades, 45% winners, t -0.39, about -US$5 a contract); other days -7.9% (t -3.19,
+  -US$18); HIGH above other days by 1.66 standard errors. Spans -2.6 / +1.6 / -3.2%.
+- 12:30, at the money: HIGH -5.5%; other days -19.6% (t -4.47); z 1.96.
+- 09:35, US$2 in the money: HIGH -1.5%; other -7.5%; z 1.2. 09:35 at the money: HIGH -5.5%; other -11.4%; z 0.76.
+Years (main): 2018 -4%, 2019 -8%, 2020 +11%, 2022 -7%, 2023 +1%.
+Mechanism: the share lean carries over to the options in the right direction: on HIGH days a call bought and held loses almost nothing,
+on other days it loses 8-20% of its price. But +0.064% on SPY is about the size of the call's time value plus spread, so HIGH days come out
+at break-even, not at a profit. DIX works as a DAY LABEL (which days not to hold a call all afternoon), not as an entry.
+Closed: "buy a call because DIX is high" as a trade by itself. Open, next: DIX HIGH / other as a regime label on the signals we already
+hold (busy-hour buy, RSI-down sell), on shares, rules first.

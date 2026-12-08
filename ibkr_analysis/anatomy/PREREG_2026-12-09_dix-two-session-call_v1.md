@@ -70,3 +70,6 @@ The pull stopped twice on a Databento 502 for one request (2017-02-01 entry; 542
 twice (20 s, 60 s); if it still fails, that request is skipped and logged in `~/mm/in/dxn_spy/server_failed.json`, and the day is left out
 of pricing and listed in the result. Server failures do not depend on prices, so this cannot tilt the sample; the reserved cost of a
 failed request stays in the ledger (counted, never refunded). Reviewed by an independent reader before `price`.
+
+## Free source checked (9 Dec ~11:55 AEST, owner: "Spy quote always try free moomoo opend first")
+moomoo OpenD, read-only: expired SPY option codes (2017-02-03, 2024-01-05, 2025-11-21 expiries) return "Unknown stock". No free source for these past quotes; the paid pull continues as approved.

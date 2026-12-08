@@ -16,7 +16,7 @@ import sfc_train2_v1 as C                                                  # rev
 import hss_train2_v1 as S                                                  # EARLY (half days)
 import fwd_realquotes_v1 as base                                           # DATASET, SCHEMA, load_key
 import fwd_v20_tracker_v1 as trk                                           # yahoo_close (unadjusted for dividends)
-H = os.path.expanduser("~"); NY = "America/New_York"; QD = os.path.join(H, "mm", "in", "dxn_spy"); PLAN = os.path.join(QD, "plan.json")
+H = os.path.expanduser("~"); NY = "America/New_York"; QD = os.path.join(H, "mm", "in", "dxn_spy"); PLAN = os.path.join(QD, "plan.json"); SFP = os.path.join(QD, "server_failed.json")
 RES = os.path.join(HERE, "dxn_result_v1.json"); CAP = 0.60; PER_REQ = 0.002; WIDTH = 8; T0 = 575; ENTRY = (576, 577, 578); EXIT = (955, 956, 957, 958)
 SPAN = {"2016-18": ("2016-01-04", "2018-12-31"), "2019-20": ("2019-01-02", "2020-12-31"), "2022-23": ("2022-01-03", "2023-12-29"), "2024-25": ("2024-01-02", "2025-11-28")}
 ts = lambda day, hm: pd.Timestamp(f"{day} {hm}", tz=NY).tz_convert("UTC").isoformat()
@@ -91,7 +91,16 @@ def pull():
             if L["total_usd"] + cost > CAP: raise SystemExit(f"STOP: cap ${CAP} would be passed (spent ${L['total_usd']:.6f}); nothing sent")
             L["total_usd"] += cost; L["requests"].append(dict(at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), usd=cost, what=f"{t['d']} {tag}"))
             json.dump(L, open(lp + ".tmp", "w")); os.replace(lp + ".tmp", lp)  # reserved BEFORE the paid call; never refunded
-            cl.timeseries.get_range(**kw, path=raw + ".part"); os.replace(raw + ".part", raw); save()   # review 5: only a complete file is converted
+            for k in range(3):                                                  # amendment 2: a server error (5xx) is retried twice, then the request is skipped and logged
+                try:
+                    cl.timeseries.get_range(**kw, path=raw + ".part"); break
+                except db.BentoServerError as ex:
+                    if os.path.exists(raw + ".part"): os.remove(raw + ".part")    # nothing was delivered
+                    if k == 2:
+                        SF = json.load(open(SFP)) if os.path.exists(SFP) else []; SF.append(dict(d=t["d"], tag=tag, err=repr(ex)[:80])); json.dump(SF, open(SFP, "w")); break
+                    time.sleep(20 if k == 0 else 60)
+            if not os.path.exists(raw + ".part"): continue
+            os.replace(raw + ".part", raw); save()   # review 5: only a complete file is converted
     print(json.dumps(dict(spent_usd=round(L["total_usd"], 6), requests=len(L["requests"]))))
 
 
@@ -130,6 +139,7 @@ def price():
     assert not os.path.exists(RES), "run already"
     plan = json.load(open(PLAN)); P = [t for t in plan.values() if t["expiry"]]
     HO.refuse(np.array([di(t["d"]) for t in P] + [di(t["n"]) for t in P]), "dxn price")
+    SF = {x["d"] for x in json.load(open(SFP))} if os.path.exists(SFP) else set(); P = [t for t in P if t["d"] not in SF]   # amendment 2
     gone = [t["d"] for t in P if not all(os.path.exists(os.path.join(QD, f"{t['d']}_{g}.parquet")) for g in ("entry", "exit"))]
     assert not gone, f"pull not complete: {len(gone)} plan days without files (review 1); nothing priced"
     R = pd.DataFrame([one(t) for t in sorted(P, key=lambda x: x["d"])]); R["high"] = R["rank"] >= 2 / 3; R["y"] = R.d.str[:4]
@@ -145,7 +155,7 @@ def price():
                        usd_per_contract_high=round(float(np.nanmean(Hh[sn + "|usd"])), 1), usd_per_contract_other=round(float(np.nanmean(Ot[sn + "|usd"])), 1),
                        no_exit_row=int(np.nansum(R[sn + "|noexit"].astype(float))), entry_miss=R[sn + "|miss"].value_counts().to_dict() if sn + "|miss" in R else {})
     res = dict(main="ITM2", days_in_plan=len(plan), priced_days=int(R[["ATM", "ITM2"]].notna().any(axis=1).sum()), high_days=int(R.high.sum()),
-               drops=R["drop"].value_counts().to_dict() if "drop" in R else {}, no_expiry_in_plan=len(plan) - len(P), cells=out)
+               drops=R["drop"].value_counts().to_dict() if "drop" in R else {}, no_expiry_in_plan=len(plan) - len(P) - len(SF), server_failed_days=sorted(SF), cells=out)
     json.dump(res, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); print(json.dumps(res, indent=1, default=float))
 
 

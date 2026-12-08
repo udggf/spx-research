@@ -64,3 +64,9 @@ Reader's note: "kept" days end 19 Nov 2025 (the guard's own edge), so the last D
 
 ## Owner approval
 9 Dec 2026 (chat): estimate US$0.32 shown, owner: "Yes". Pull run with the hard cap US$0.60.
+
+## Amendment 2 (9 Dec ~11:45 AEST, before any number): Databento server errors
+The pull stopped twice on a Databento 502 for one request (2017-02-01 entry; 542 of 4,402 done, US$0.040). A server error is retried
+twice (20 s, 60 s); if it still fails, that request is skipped and logged in `~/mm/in/dxn_spy/server_failed.json`, and the day is left out
+of pricing and listed in the result. Server failures do not depend on prices, so this cannot tilt the sample; the reserved cost of a
+failed request stays in the ledger (counted, never refunded). Reviewed by an independent reader before `price`.

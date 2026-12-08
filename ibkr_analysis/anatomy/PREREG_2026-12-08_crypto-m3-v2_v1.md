@@ -71,3 +71,15 @@ WRONG or weak in what Claude filed:
 **Verdict recorded:** v2 replaces v1 as the RECORDED-ONLY model (frozen m3_v2_v1.json, sha256 fd63ddbb0b311569...). No vote. Forward test, stated now:
 (i) the mean of v2's ADDED trades at the t0 - 5 s asks and official results, with a by-day t; (ii) the daily correlation of added against A.
 At about 16 added trades a day, t >= 2 at +5% a trade needs about 1,700 added trades (about 15 weeks): the 14 Dec read is an early look only.
+
+## THE SAME TEST S1-BASE AND M2 PASSED, EACH MODEL ALONE (8 Dec 2026, 19:50 AEST by the VPS clock; owner: "Why can't we pass it? Just like ... M2 and S1")
+`crypto_m3_same_test_as_s1_v1.py` (train2). The 7 Dec bar, unchanged (buy the model's side at the recorded ask when side chance >= ask + 0.07 p (1 - p)
++ 0.03; actual settlement; at least 100 trades, mean at least +4% a trade, t at least 1.5), 16 Nov - 4 Dec, four coins:
+- S1-base: 500 trades, won 58.6%, +11.2% a trade, t 2.65 (by window 2.34); SOL + XRP 259 trades +11.8%. PASSES (as filed on 7 Dec).
+- M2: 277 trades, won 61.4%, +18.2%, t 3.21 (2.92); SOL + XRP 164 trades +17.7%; every week positive. PASSES.
+- M3 v1: 986 trades, won 51.2%, +3.5%, t 1.07 (0.86). Does not pass.
+- **M3 v2: 544 trades, won 53.5%, +7.3% a trade (published fee +9.9%), t 1.68 (by window 1.40); SOL + XRP (never fitted) 270 trades +9.3%;
+  weeks -2.0% / +7.2% / +18.8%; BTC +8.5%, ETH -0.2%, SOL +6.8%, XRP +11.8%. PASSES the 7 Dec bar, narrowly.**
+- Reading: by the test that put S1-base and M2 into the pilot, M3 v2 passes too, with about half of S1-base's edge a trade and 40% of M2's, and a
+  weaker t (1.68 against 2.65 and 3.21). What M3 was failing today is a HARDER question that S1-base and M2 were never asked: whether the trades
+  it adds on top of the other two earn, and two adversarial reviews. Same sample as every test today; v2's design came after looks at it.

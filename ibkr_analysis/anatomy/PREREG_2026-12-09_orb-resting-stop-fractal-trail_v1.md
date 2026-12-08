@@ -26,3 +26,12 @@ shown no follow-through tonight, so expect about +0.01% after cost at best, 0 PA
 
 ## Files
 `orbtrail_train2_v1.py` (one run; refuses if `orbtrail_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026, one run): 0 PASS, 0 LEAN, 8 NO - the trailing exit does not rescue the opening range
+- Checks: look-ahead cut identical. Driftless check +19.4c (se 10.2): inside the registered 3-se bound, but 1.9 se high; if it is a real
+  engine bias it flatters the results below, so they are, if anything, better than reality.
+- Best: 15-minute range, range-low initial stop, trailing, long: 1,595 trades, +15.8c before / +6.8c after cost (+0.010%), 38% right,
+  periods +10.3 / +12.5 / +2.1c, score 0.75 (bar 1.5). Against the fixed 2R target (+4.3c): +2.5c better, nowhere near the bar.
+- Midpoint stop long about zero after cost; shorts -15c to +2c.
+- Reading: on SPY the opening-range break has no follow-through worth the cost whichever way it is entered or exited (close entry,
+  resting stop, fixed target, trailing stop). The fractal break's small edge is not reproduced by the opening range. Closed.

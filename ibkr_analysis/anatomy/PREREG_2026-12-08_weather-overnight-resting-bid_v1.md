@@ -26,3 +26,18 @@
 ## Expected, written first
 - Strict fills are few overnight (thin trading), so ORB has far fewer trades than the taker book. The stage-A edge is in the
   replay already; chance ORB at 0.35 passes all three bars ~35% (the Sharpe bar is the hard one).
+
+## RESULT, replay (8 Dec 2026, `weather_orb_replay_v1.py` on train ~/a35x): ORB at 0.35 PASSES all three bars
+
+| ORB, strict fills | Trades | Won | Staked | Net | Sharpe | Drop | Halves |
+|---|---|---|---|---|---|---|---|
+| weight 0.20 | 82 | 43% | 316 | +128 (+40%) | 1.96 | 58 | +89 / +39 |
+| **weight 0.35** | 602 | 38% | 2,486 | **+1,062 (+43%)** | **5.12** | 98 | **+539 / +523** |
+| weight 0.50 | 1,007 | 35% | 4,434 | +977 (+22%) | 3.66 | 178 | +511 / +466 |
+
+- 0.35 minus 0.20: +934 [+476, +1,399]: above zero. 0.50 minus 0.35: -85 [-552, +386]: 0.35 stays.
+- Sharpe 5.12 vs 4.06 for a35 as it trades now on tape-backed fills: higher.
+- Optimistic fills (shown): same picture (0.35: +1,051, Sharpe 5.01).
+- Caveats: the 0.35 weight was chosen on this replay; the replay's model setup is the 13 Nov one; queue position is ignored
+  (strict fills need a real trade THROUGH our price, which limits that).
+- Next, per the rules: forward check on real recorded books and real trades from 14 Nov, then a paper book (owner's decision).

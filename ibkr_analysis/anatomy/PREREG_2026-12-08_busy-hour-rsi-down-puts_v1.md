@@ -52,3 +52,7 @@ A PASS would be a candidate for a forward paper reading from the stored rows (ow
 
 Next: an independent read of `rdp_train2_v1.py`; a forward paper reading of the same rule on shares from the stored forward rows (no new recorder, no cost);
 forward put quotes would need the owner's yes (his US$10 was for calls on part 4 and DIA hours).
+
+**Label after the independent review and its checks (15:18 AEST).** Seen-data candidate, not more. PASS by the letter of a bar that was easy to meet (the share move was already seen; 204 of 246 SPY puts already priced; the 42 new SPY puts lost about 10%).
+SPY leg alone: weak lean (+3.4%, score 1.1). The profit sits in sell-off stretches (2020, January - April 2022, April 2025); the 90 puts of May 2022 - Dec 2023 lost about 1%.
+The lines "the RSI vote carries it by itself", "one bad year in seven", "puts never priced before +5.4%" and "only 2017-18 is kept back" are withdrawn. Details: `REVIEW_RESPONSE_2026-12-08_rsi-down-puts-and-option-book_v1.md`, `PREREG_2026-12-08_rsi-down-puts-review-checks_v1.md`.

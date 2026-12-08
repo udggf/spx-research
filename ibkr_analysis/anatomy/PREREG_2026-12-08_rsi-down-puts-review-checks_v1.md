@@ -28,3 +28,29 @@ Source: `fable_out/review_rsi_puts_1208_01.md` (item 1, findings 3, 4, 5 and "th
 ## What happens after
 Whatever the tags, the label stays at most "seen-data candidate" and the forward readings R1 / R3 decide. If FRAGILE, DOES NOT ADD or PRICING-DEPENDENT, that word is added to the label
 in `PREREG_2026-12-08_busy-hour-rsi-down-puts_v1.md`, the review answer and the memory note, and the next test named is the one the failure points to.
+
+## RESULT (15:18 AEST, `rdpc_result_v1.json`): tags ADDS / STURDY ENOUGH / SURVIVES. The label stays "seen-data candidate", with one new caution: it pays only in sell-off stretches.
+Parity: my re-pricing reproduced all 335 filed puts exactly.
+
+**Check 1, ADDS (shares).** Vote hours fell 72c more than busy hours without the vote in the same period, trend x VIX cell and slot (438 hours, score 4.04).
+By period: 2017-18 -6c (nothing), 2019-20 +121c, 2022-23 +60c, 2024-25 +68c. Busy hours without the vote did not fall at all (-28c to +8c). So the vote is not just a label for a falling regime, except in 2017-18.
+
+**Check 2, STURDY ENOUGH by the written tag, but thin.** 152 days. Lowest score with one day left out 1.88 (2 Nov 2022). Without April 2025: +5.02%, score 1.84. Without 2025: +3.46%, score 1.19.
+SPY puts only +3.42%, score 1.10; SPX puts only +12.65%, score 2.20. Bootstrap over days: 1.6% chance the mean is zero or less; range +1.4% to +10.4%.
+Per $100 of index held: +5.2 bp a trade, score 2.65 (2017-18 +2.0, 2019-20 +6.8, 2022-23 +2.2, 2024-25 +8.4 bp).
+
+**Check 3, SURVIVES.** 
+- Exit quotes: not one of the 335 exits used a crossed or empty quote. The reviewer's worry (finding 3) does not apply to these trades.
+- Entry at t+2 only: SPY +2.37% (from +3.42%), SPX +12.93% (from +12.65%), pooled +5.18%, score 2.00.
+- Alignment: the option-implied level at stamp t matches the bar close at t to about 1c on SPY in all three sources (11-23c one bar either side) and 0.45 bp on SPX. The stamps line up.
+- SPY against SPX on the same 90 signals (May 2022 - Dec 2023): SPY 2 strikes in -1.24%, SPY 0.5% in -1.29%, SPX 0.5% in -0.83%, correlation 0.998. The two instruments are the same trade (finding 4 answered).
+- Coverage (finding 5, confirmed): in 2017-18 the 38 priced hours fell 67c and the 20 hours on days with no same-day expiry ROSE 44c; in 2019-20 priced fell 122c, unpriced 75c; 2022-23 about equal.
+  The quote days are the expiry calendar (Wed / Fri in 2017, Mon / Wed / Fri 2018-20, every day by 2023), so not outcome-picked, but the 2017-18 put figure sits on the lucky two-thirds.
+
+**Where it wins and loses (the mechanism, new).** Those same 90 signals of May 2022 - Dec 2023 LOST about 1% a put on either instrument, although shares fell. The 2022-23 total of +2.85% therefore came from the 20 puts of January - April 2022.
+So the put money is made in three sell-off stretches: 2020, early 2022, April 2025 (downtrend or VIX above 20). In ordinary months the hour does fall on average, but not by enough to pay for the put.
+That is why two regime cells carry about 89% of the result. It is a put that pays when the fall is large, and roughly a coin toss after cost otherwise.
+
+**Label.** Seen-data candidate; passes its bar and the three checks on data already seen; SPY leg alone a weak lean; pays in sell-off stretches only; no held-out evidence. Forward readings R1 / R3 decide.
+**Next test (written before any forward trade exists):** forward readings R1 / R3 are also read split by the prior session's VIX close (above 20 / 20 or below), filed as addition 2 in `PREREG_2026-12-08_card-v3-simple-and-forward-reads_v1.md`.
+Still owed to the reviewer: the feature builder behind the 1-hour RSI, the bar writers, the years behind the busy cut (finding 7).

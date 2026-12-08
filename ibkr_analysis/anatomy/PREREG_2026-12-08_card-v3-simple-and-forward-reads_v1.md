@@ -56,3 +56,8 @@ This says whether dropping the weaker third helps the option result as it helped
   The share result improved more (+76c against +58c) than the option result. SPY rose in 64% of the hours in both groups; the difference is noise at this size.
 - Reading: on the buy side the simpler card is cleaner but not a better option trade. The buy side stays a lean of about +4% a call whichever card is used.
   The new thing today is the sell side (RSI vote down), not a better buy.
+
+**Addition 2 (15:18 AEST, before the first forward session; 0 forward trades exist).** From the review checks (`PREREG_2026-12-08_rsi-down-puts-review-checks_v1.md`): on seen data the RSI-down put paid in sell-off stretches and about broke even elsewhere.
+- Readings R1 (RSI-down sell) and R3 (v3 SELL) are also read split in two: prior session's VIX close above 20, and 20 or below (CBOE's published daily close, looked up at the first look; known before the trading day, so no hindsight).
+- Expectation written first: the above-20 half carries the result; the 20-or-below half is near zero after cost on shares. If the split shows the opposite at the verdict count, the sell-off explanation is wrong and is withdrawn.
+- No new verdict is attached to the halves; they are description beside R1 / R3. First look and verdict counts are unchanged (15 / 45 on the whole reading).

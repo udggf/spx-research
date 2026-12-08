@@ -61,3 +61,18 @@
   not seen, a35's paper trades 15 Nov - 7 Dec (today's v2 strict book, not the replay's setup):
   - **L2: skip an overnight buy when the model's chance is 2 x the price or more** (the long shots).
   - Confirmed on paper if the skipped overnight trades lost money AND the kept trades' win rate is higher; the total is reported.
+
+## RESULT, paper check (8 Dec 2026, a35 paper 15 Nov - 7 Dec, bot's own scoring on a snapshot copy): L2 NOT confirmed
+
+| | Trades | Won | P&L |
+|---|---|---|---|
+| a35 as it is | 177 | 29% | +284 |
+| L2 removes (overnight, model >= 2 x price) | 42 | 19% | **+150** |
+| L2 keeps | 135 | 32% | +135 |
+| R1.5 removes (shown; overnight, model < 1.5 x price) | 35 | 34% | -73 |
+| R1.5 keeps | 142 | 27% | +358 |
+
+- L2 raises the win rate (29% -> 32%) but the long shots it skips made +$150 on paper, so it would have halved the profit.
+- Replay and paper point in OPPOSITE directions for both filters (replay: near-price overnight bets earn, long shots earn less;
+  paper: the reverse). So neither filter is a stable edge; a35 stays unchanged at weight 0.35.
+- The win rate of 29-37% is what buying 10-35c brackets gives; raising it means giving up the cheaper winners.

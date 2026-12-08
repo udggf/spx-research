@@ -49,6 +49,11 @@ because F1 signals can come several days in a row.
 - About 13 trade days a year (about 24 trades); 4 days in 2019, 21 in 2022. Days shared with parts 1-3 not yet counted.
 - Forward record: train2 `hb_fwd_record_train2_v1.py` (shares; counts from the New York session of 8 Dec 2026; first look at 15 trades, verdict at 45).
   Forward option quotes are not recorded yet: no budget has been approved for them.
+- **Status, 8 Dec 2026 (added on the owner's word, "yes"; no rule changed):** on its only unseen option read, SPX same-day calls on 2 Jan 2024 - 19 Nov 2025 with
+  points fitted on 2017-20, the 2-point rule LOST: 23 calls, -3.2% a trade, 39% winners (SPY rose in 52% of the hours). The 1-point reading on the same days made
+  +9.0% a trade on 44 calls (`PREREG_2026-12-08_busy-hour-buy-spx-calls-2024-25_v1.md`). Small samples. The owner keeps part 4 at 2 points; 1 point stays recorded beside it.
+- **Forward option book (8 Dec 2026, owner: "Yes 10 dollar approved"):** each forward trade hour (2 points and 1 point) is priced after the fact as the SPY call above,
+  `ob_fwd_options_train2_v1.py`, own cap US$1.00; first look at 15 part-4 calls, verdict at 45. This replaces the line above about no quote budget.
 
 ## How the parts fit
 - Same day for both: 6 of setup 1's 17 days (2023-2025) were also F1 days (5 of 6 won at 10:30, +64% average); setup 1's own 11 days: 8 won, +40% average.

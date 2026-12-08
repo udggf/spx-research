@@ -26,3 +26,17 @@ All half-hour signals before the one-position rule; new trade days a year (days 
 
 ## Files
 `hh_train2_v1.py` (one run; refuses if `hh_result_v1.json` exists; result read-only), `hh_trades_v1.csv`.
+
+---
+
+## RESULT (run once, 8 Dec 2026 12:12 AEST / 02:12 UTC; `hh_result_v1.json`, read-only on train2)
+
+**2 points: TOO FEW (26 taken trades, 3.3 a year), and they lose: -158.4c after cost** (early +15.9c on 10, check -416.5c on 9, build -75.6c on 7). New days: 18 in 7.9 years (2.3 a year), -155.5c.
+**1 point: NO.** 84 taken trades (10.7 a year), -58.9c (early -111.4c, check -304.8c, build +125.1c).
+
+**Why (mechanism).**
+- Before the one-position rule the half-hour signals look like the hourly ones: 123 signals at 2 points, +49.6c (hourly: 153, +40.1c). But 97 of those 123 sit within an hour of an hourly trade: they are the same move read 30 minutes off, not new trades.
+- The 26 that stand alone, with no hourly signal within 60 minutes either side, lose. A card reading that shows on the half hour but not on the hour before or after is a reading that did not last, and readings that do not last do not pay. The same shows at 1 point (84 stand-alone trades, -58.9c against +57.8c for all 275).
+- Baseline: every busy half hour without the card, -9.6c (1,962).
+
+Status: half-hour slots closed. They add about 3 trades a year at 2 points, losing ones. What it teaches: persistence of the card reading matters (a lead for a filter, not for more days).

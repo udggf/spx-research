@@ -29,3 +29,16 @@ added, did you try my rules? new0?"
 ## Expected, written first
 - NEW0 is a stretched / turning measure, close to RSI and position-in-range, which S1 has or structure had: gain within noise. Chance any variant
   is a better S1 ~12%.
+
+## RESULT (8 Dec 2026, 20:52 AEST by the VPS clock): NOT A BETTER S1 - NEW0 and structure nudge accuracy up within noise and make the trades WORSE at the real asks
+`crypto_s1_plus_owner_rules_v1.py` (train2; output `research/s1plus_test_v1.out`). S reproduces the filed S1-base exactly (largest difference 0.0).
+NEW0 present on 99.9% of development rows and 100% of 2023 - 2024; leak check before the run: deleting every second from t0 - 5 s changes nothing.
+1. Mar - Oct 2026 (47,040 windows): S AUC 0.5575 | S+N (NEW0) 0.5589, +0.0014 [-0.0009, +0.0037] | S+T (structure) 0.5590, +0.0015 [-0.0011, +0.0041] |
+   S+N+T 0.5596, +0.0021 [-0.0005, +0.0049]. Every interval includes 0.
+2. Alone at the recorded asks (7 Dec test): S 500 trades, won 58.6%, +11.2%, t 2.66 (SOL + XRP 259, 58.7%, +11.8%) | S+N 541, won 55.3%, +5.1%, t 1.25
+   (SOL + XRP 58.6%, +11.6%) | S+T 545, 53.9%, +2.9% (SOL + XRP 54.4%, +3.7%) | S+N+T 592, 52.7%, +0.7% (SOL + XRP 53.7%, +3.0%).
+- By the rule: none is a better S1. Against what was written first: as expected.
+- Reading: the extra inputs lift the direction score a hair (not distinguishable from 0) and at the same time make the model disagree with the market
+  in more places where the market is right: more trades, fewer wins. NEW0 alone does the least harm (SOL + XRP unchanged) and the least good. The
+  owner's NEW0 and the 1 / 5 / 15 / 60-minute structure are now tested on the exact live recipe with 2023 - 2024 in the fit: S1-base stays as it is.
+  **Next:** the 15 Dec reads (new coins, the 5-minute model); and the settlement-side idea (how the start average forms in the last 60 s), rules first.

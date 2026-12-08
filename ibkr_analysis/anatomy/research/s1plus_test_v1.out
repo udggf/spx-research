@@ -1,0 +1,26 @@
+NEW0 present on 99.9% of development rows, 100.0% of 2023 - 2024 rows; structure 99.0% / 100.0%
+2026-03 221746
+2026-04 227698
+2026-05 233458
+2026-06 239410
+2026-07 245170
+2026-08 251122
+2026-09 257074
+2026-10 262834
+2026-11 268786
+2026-12 274546
+== 1. Mar - Oct 2026: 47040 windows; S against the filed S1-base: largest difference 0.00e+00, filed AUC 0.5575
+  S: log loss 0.68811, AUC 0.5575
+  S+N: log loss 0.68785, AUC 0.5589, AUC - S +0.0014 [-0.0009, +0.0037]
+  S+T: log loss 0.68777, AUC 0.5590, AUC - S +0.0015 [-0.0011, +0.0041]
+  S+N+T: log loss 0.68775, AUC 0.5596, AUC - S +0.0021 [-0.0005, +0.0049]
+== 2. alone at the recorded asks, 16 Nov - 4 Dec, 6964 coin-windows
+  p1: trades 500, won 58.6%, +11.2% a trade, t 2.66 | SOL + XRP: 259 trades, won 58.7%, +11.8%
+  S: trades 500, won 58.6%, +11.2% a trade, t 2.66 | SOL + XRP: 259 trades, won 58.7%, +11.8%
+  S+N: trades 541, won 55.3%, +5.1% a trade, t 1.25 | SOL + XRP: 263 trades, won 58.6%, +11.6%
+  S+T: trades 545, won 53.9%, +2.9% a trade, t 0.70 | SOL + XRP: 287 trades, won 54.4%, +3.7%
+  S+N+T: trades 592, won 52.7%, +0.7% a trade, t 0.18 | SOL + XRP: 272 trades, won 53.7%, +3.0%
+  S+N: not a better S1
+  S+T: not a better S1
+  S+N+T: not a better S1
+  (inputs' weight is not printed for the walk-forward fits; see the prereg for what was added)

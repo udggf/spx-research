@@ -35,3 +35,22 @@ The other coin (BTC for every other coin, ETH for BTC, as the live models): its 
 ## Expected, written first
 - The mirror removes the lean at little cost. Volume, wicks and the bigger frame add a little (AUC +0.002 to +0.008). Chance bar 1 holds for v2 ~45%;
   bars 1 and 2 together ~20%.
+
+## RESULT (8 Dec 2026, ~20:30 AEST): v2 MEETS BOTH BARS - a vote candidate (forward read, then the owner); not yet independently reviewed
+`crypto_m3_v2_v1.py` (train2; output `research/m3_v2_v1.out`; models m3_v2_v1.json and m3_v1s_v1.json frozen as saved). Smoke test before the run:
+v1's inputs from the new builder equal the original (difference 0.0); the mirror applied twice returns the original.
+1. Unseen months Mar - Oct 2026 (47,040 BTC + ETH windows, 245 days; Up settled 49.8%; base log loss 0.69314):
+   - v1 (frozen): log loss 0.69008, AUC 0.5468, right 56.1% where >= 0.55 (32.1% of windows), says Up 54.8%.
+   - v1s (v1 inputs + mirror): 0.68976, 0.5484, right 56.4% (28.8%), says Up 50.7%: the mirror removes the lean and costs nothing; AUC gain 0.0016 (< 0.003): not "better" by the bar.
+   - v2 (all inputs + mirror): 0.68902, AUC 0.5529 (+0.0061), right 56.7% (33.2%), says Up 50.2%; better than v1 in 7 of 8 months. BAR 1 MET.
+   - v2's strongest inputs: 1-minute body, 5- and 15-minute position, 1-minute move and trend, 15-minute lower lows, 60-minute position, 15-minute higher
+     highs, 5-minute trend, the other coin's 5-minute position. Volume and wicks are not among the top ten.
+2. Recorded asks 16 Nov - 4 Dec, four coins, new-rule results (A now: 566 trades, +17.5%, total +99.0, Sharpe 14.5, drop 17.7):
+   - + v1: 1,247 trades, total +136.3, Sharpe 13.2, drop 26.9; ADDED 685 trades, won 50.4%, +5.7% a trade, t 1.14.
+   - + v1s: 993 trades, total +127.5, Sharpe 18.1, drop 13.3; ADDED 430, +6.8%, t 1.12.
+   - + v2: 874 trades, total +119.0, Sharpe 21.9, drop 16.1; ADDED 311, won 51.4%, +7.2% a trade, t 1.02. BAR 2 MET (>= +5% and above v1's +5.7%).
+- Against what was written first: better than expected (both bars; chance written ~20%).
+- Cautions, written with the result: the added trades' t is about 1 (not distinguishable from zero on its own); the Sharpe gain comes partly from A
+  trades that the third vote blocks when it clears the other side; this 19-day sample has been used for many tests today. So: an independent
+  review of v2 first; then v2 recorded-only in the pilot (live code: volume, 4 hours of minute candles, the other coin); then the forward read;
+  then the owner.

@@ -22,3 +22,12 @@
 
 ## Expected, written first
 - If the lean is real it shows in order again; chance it HOLDS here ~50%.
+
+## RESULT (8 Dec 2026, ~14:40 AEST): HOLDS on the unseen slice - the lean repeats, in order, and the "against" group loses
+`crypto_chainlink_lean_unseen_v1.py` (train2). 110 live-rule trades, 1 Dec 22:30 - 4 Dec 15:15 UTC (24-hour median needs 40 earlier decision times).
+- Chainlink against us > 2 bp: 15 trades, won 40%, -20.3% a trade; within 2 bp: 67, won 54%, +3.8%; our way > 2 bp: 28, won 71%, +35.6%.
+- S (1.5 / 1 / 0.5): total +15.08 at equal average stake against flat +9.47.
+- With 16 - 30 Nov (seen): against 54 trades (51% / 40%), our way 69 trades (73% / 71%). Two separate slices, same order.
+- Against what was written first: holds (chance written ~50%). Small: 110 trades, 15 in the "against" group. The 14 Dec forward read (new-rule rows
+  from 7 Dec, Chainlink from the AG-1 ticks) is the judge, with S and with K3 (skip when Chainlink leans against us by more than 2 bp), both unchanged.
+  Using it live needs a Chainlink price on the VPS at the decision (the feed's credentials are on train2): the owner's call.

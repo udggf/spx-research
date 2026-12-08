@@ -38,3 +38,18 @@ The owner will look at hand-judged trend tonight (aim 55-60% right); anything he
 
 ## Files
 `ptr_train2_v1.py` (one run; refuses if `ptr_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~09:25 AEST, one run, `ptr_result_v1.json`): SAME on all three
+335 open-year puts; record too short for 8. Frames: RSI-down hours (busy or not) fell 42.9% (2017-18), 53.4% (2019-20), 49.5% (2022-25):
+the vote alone is a coin; the busy gate is what makes the put. Efficiency cut (top third) about 0.10.
+- TRENDING DOWN DAY (47% on): kept 157 at +4.65% vs 178 at +6.96%, z -0.42. SAME.
+- RECORD (11+ of the last 20 settled RSI-down hours fell; 53% on): kept 173 at +5.88% vs 154 at +7.63%, z -0.31. SAME.
+- BOTH (23% on): kept 75 at +8.45% vs 252 at +6.18%, z 0.43. SAME.
+By period the gates swing the same way each time: 2022-23 kept far better (trend day +10.8 vs -2.8; record +10.0 vs -3.5; both +19.8
+vs -1.2; 2022 alone +26.5 vs +4.6), 2024-25 kept far worse (trend day +1.5 vs +21.7; record +3.4 vs +18.4; both +1.3 vs +14.9).
+**Mechanism.** "Trend when it is working" helps the put in a falling market (2022: sell-offs kept going) and hurts it in a rising one
+(2024-25: the puts that paid came on days that were not trending down and when recent down signals had failed: sudden drops inside an
+uptrend, e.g. the April 2025 tariff fall and August 2024). The put earns in two different ways in different regimes, and a gate that picks
+one way drops the other. That is why no single gate has separated the puts in 10 tries today (pig 4, psv 3, ptr 3).
+Next: the market around the hour (QQQ / IWM / bonds with SPY at t), rules first, after checking the filed R5 / QQQ / cross-asset work;
+and the owner's hand-judged trend read when he brings it (tested on open years by the same terms).

@@ -53,3 +53,22 @@ Its inputs were built for the 15-minute market (they include 15-minute and 60-mi
   only model positive at the asks on both sets. Same lesson as the crypto ledger (A28, E14).
 - Against what was written first: N1 0.5942 and N2 0.5972 inside the 0.58 - 0.60 expected; the risk written (the market prices it) is what happened.
 - Per the rule, N2 joins the 15 Dec read (five models on the same days now: v2, v3, M3-5m, BLEND, N2); a pilot candidate must clear the bar on its own.
+
+## INDEPENDENT REVIEW (9 Dec 2026, 08:52 AEST; Fable reviewer, read-only) - what it changes
+Owner asked whether tonight used the interaction-test design of SPEC_2026-12-03_non-hardcoded-interaction-map_v1.md (N6: additive control vs mapped
+surfaces vs randomized trees). It did NOT. Findings checked by Claude where marked:
+1. CHECKED: the BTC hs5m set is mostly the OLD single-price rule and only windows the old recorder picked. M3-5m's 117 BTC trades: 110 old rule
+   (+13.6%), 7 TWAP rule (-10.9%). So tonight's real-ask evidence on the CURRENT rule is one night (8 Dec): M3-5m 124 trades +8.7%, t 0.95.
+   "Positive on both sets" and "M3-5m is the front-runner" are withdrawn: it is one of five unproven candidates.
+2. The claim "M3-5m reads candle shape, not the head start" is wrong: the last 1-minute candle (t0-65..t0-5) is a coarse reading of the head start.
+   Tonight's gaps at the ask between models (about +-9 to 10% a trade on ~100 trades) are within noise.
+3. No interaction is shown either way: no additive control, greedy trees, whole-sample AUC only. The AUC order between input sets is real (gaps
+   0.006-0.014 against ~0.0015 noise), but the check months have now been read six times.
+4. CHECKED: contraction_break (a v2 vote) was dead on 8 Dec in tonight's scripts (built from 8 Dec only: 0 fires; built from 7 Dec: 15). It hit v2,
+   v3, BLEND and N2, not M3-5m. Small, but the 15 Dec build must start at least one day before the first scored window.
+5. Every t tonight treated trades as independent; four coins in one window move together, so t is overstated.
+Proposed for the 15 Dec read (owner to decide, before any forward book is opened): clustered t (per-window sum, hour-block bootstrap); one primary
+model named now, others need t >= 2.0; an information test on all book windows (result on market price as offset + model log-odds); forward windows
+from the last freeze (08:37 AEST); stake covered by recorded size at the best ask; per-coin report; a pass = a second forward week, not a pilot figure.
+Proposed next test: the three-arm interaction design at 5 minutes, cheap first step = M3-5m inputs at depth 1 / 2 / 3 inside 2025 and its AUC inside
+head-start tenths.

@@ -20,3 +20,12 @@
 ## Expected, written first
 - The models are over-confident at the top (5-minute check showed it; 15-minute calibration not re-read here), so edge is a noisy guide.
   Chance one qualifies ~25%.
+
+## RESULT (8 Dec 2026, ~12:25 AEST): NONE QUALIFIES - all three help a little, none by the bar
+`crypto_stake_by_edge_v1.py` (train2). Edge buckets: <= 4c 260 trades, won 60%, +16.3%; 4 - 5c 151, 54%, +6.3%; 5 - 7c 131, 63%, +23.5%; > 7c 32,
+62%, +27.5%. Not in order: the 4 - 5c group is the weakest.
+- W1 (by edge): +96.5 (105%), Sharpe 14.1, 1/3 weeks. W2 (0.5 / 1 / 1.5 buckets): +98.5 (108%), Sharpe 14.2, worst day -11.5, drop 16.1, 1/3 weeks.
+  W3 (mean-variance): +96.3, 14.0. Flat: +91.6, 13.7. Gains of +0.3 to +0.5 Sharpe, under the +1.0 bar; each better in only 1 of 3 weeks.
+- Against what was written first: as expected. Reading: the size of the edge says little about the result beyond the 3c floor; the models'
+  chances are not reliable enough at that grain. **Next:** recalibrate the models' chances (fitted on windows before 16 Nov, applied unchanged to
+  the 574-trade period) and buy on the calibrated edge.

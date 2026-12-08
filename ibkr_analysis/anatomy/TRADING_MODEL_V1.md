@@ -35,6 +35,21 @@ because F1 signals can come several days in a row.
   on days parts 1 and 2 do not trade (+50 bp, 80% winners).
 - Forward record: train2 `~/fwdQ/fwd_ecr_recorder_v1.py`, counts from 7 Dec 2026; first look at 10 signals.
 
+## Part 4: Busy-hour buy (rule frozen 8 Dec 2026 in `hb_frozen_v1.json`; joined Model V1 on the owner's word, 8 Dec 2026: "Freeze this as part of v1")
+- Unlike parts 1-3 this is an intraday trade: bought and sold the same session.
+- Signal, at 10:35, 11:35, 12:35, 13:35 or 14:35 ET: the hour is "busy" (SPY's last-60-minute volatility above the frozen cut for that slot) AND the hourly card
+  (`hc_frozen_v1.json`) reads 2 points or more up. The 1-point reading is recorded beside it, not traded.
+- Trade: SPY same-day call, strike 2 below the nearest, bought at the first ask in the next 1-3 minutes, held 60 minutes, sold at the bid. No stop.
+  $1.30 a contract both ways. About $256 a contract.
+- Evidence (past data, out-of-period points, 2017-18, 2019-20, 2022-23; 2021 not read): shares +40c a trade (153 trades, positive in each period); as calls
+  +4.1% a trade (91 calls, 63% winners, about $11 a contract; +2.4 / +16.1 / +0.8% by period). This is a LEAN, not a pass: a losing hour costs about 37%
+  against about 22% for a winning one. Tested and closed on 8 Dec: next-expiry call (no gain), four exit stops (all worse than holding).
+  The 10:35 and 14:35 slots lost as calls and the middle slots carried it; that split was seen after the fact, so all five slots stay in the frozen rule
+  and the middle-slot reading is recorded beside it.
+- About 13 trade days a year (about 24 trades); 4 days in 2019, 21 in 2022. Days shared with parts 1-3 not yet counted.
+- Forward record: train2 `hb_fwd_record_train2_v1.py` (shares; counts from the New York session of 8 Dec 2026; first look at 15 trades, verdict at 45).
+  Forward option quotes are not recorded yet: no budget has been approved for them.
+
 ## How the parts fit
 - Same day for both: 6 of setup 1's 17 days (2023-2025) were also F1 days (5 of 6 won at 10:30, +64% average); setup 1's own 11 days: 8 won, +40% average.
 - On a shared day the model takes one trade, not two, unless a later written rule says otherwise (6 shared cases are too few to set a size rule).
@@ -51,3 +66,5 @@ because F1 signals can come several days in a row.
 - Goal check on days already seen (`INFO_2026-12-07_goal-case-v1-plus-ecr_v1.md`, information only): $5,000 at 10% a trade, May 2022 - Nov 2025 -> about $107k
   with part 3 (about $45k without), worst drop -33% (SPX percentages). In the SPY contract with whole contracts: about $100k (about $40k
   without), worst drop -28%.
+- 8 Dec 2026: part 4 (busy-hour buy) added on the owner's word. It is an intraday part with its own forward record; with it the model has about 22 + 13 trade
+  days a year at most (shared days not yet counted). The goal check above does not include part 4.

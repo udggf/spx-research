@@ -177,7 +177,10 @@ try:
     WM = W.merge(V[["coin", "t0", "pm3"]], on=["coin", "t0"], how="left")
     def sel3(use):  # noqa: E301
         cl, s, a = {}, {}, {}
-        chances = {"2": (WM.side2 == "Up", WM.p2.astype(float)), "3": (WM.side3 == "Up", WM.p3.astype(float)), "m3": (WM.pm3 >= .5, np.maximum(WM.pm3, 1 - WM.pm3))}
+        _lg = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / (1 - np.clip(p, 1e-4, 1 - 1e-4)))
+        u2 = np.where(WM.side2 == "Up", WM.p2.astype(float), 1 - WM.p2.astype(float)); u3 = np.where(WM.side3 == "Up", WM.p3.astype(float), 1 - WM.p3.astype(float))
+        pb = pd.Series(1 / (1 + np.exp(-(_lg(u2) + _lg(u3) + _lg(WM.pm3.values)) / 3)), index=WM.index)
+        chances = {"2": (WM.side2 == "Up", WM.p2.astype(float)), "3": (WM.side3 == "Up", WM.p3.astype(float)), "m3": (WM.pm3 >= .5, np.maximum(WM.pm3, 1 - WM.pm3)), "pb": (pb >= .5, np.maximum(pb, 1 - pb))}
         for k in use:
             up_, ps = chances[k]; s[k] = up_.values; a[k] = np.where(s[k], WM.ask_up, WM.ask_dn).astype(float)
             cap = np.minimum(np.floor((ps.values - 0.0175 - 0.03) * 100 + 1e-9) / 100, 0.60); cl[k] = (np.nan_to_num(a[k], nan=9) <= cap + 1e-9) & np.isfinite(ps.values)
@@ -187,6 +190,6 @@ try:
         ok = anyc & ~opp & (ask > 0); r, _ = ret_of(side, ask, WM.coin.values, WM.up.values)
         return stats(WM.t0[ok], r[ok])
     print(f"M3 on {WM.pm3.notna().sum()} coin-windows:")
-    for nm, use in (("A now", ["2", "3"]), ("B + M3", ["2", "3", "m3"]), ("C M3 alone", ["m3"])): show(nm, sel3(use))
+    for nm, use in (("A now", ["2", "3"]), ("B + M3", ["2", "3", "m3"]), ("C M3 alone", ["m3"]), ("D1 blended (shown beside)", ["pb"])): show(nm, sel3(use))
 except Exception as e:  # noqa: BLE001
     print(f"M3: not run ({type(e).__name__}: {str(e)[:80]})")

@@ -1,0 +1,51 @@
+# PREREG: three-arm interaction test for the 5-minute crypto market (9 Dec 2026, 08:59 AEST, Claude) - before any number
+
+**Owner, 9 Dec:** "Sure" (run the full three-arm test after step 1). Design from SPEC_2026-12-03_non-hardcoded-interaction-map_v1.md (N6) as adapted by
+the independent review of 9 Dec; step 1 (PREREG_2026-12-09_crypto-5m-interaction-step1-depth-and-headstart_v1.md) fixed M3's candle inputs as the
+C block. Code `crypto_5m_three_arm_v1.py` is checked by an independent reviewer BEFORE it runs.
+
+**Question:** do combinations of candle shape and momentum add anything beyond an additive model that already has the head start, and does that
+addition survive the real ask?
+
+## Inputs (continuous only; no votes, counts or flags except the session and 15-minute-open modulators; last second used t0-6)
+- **M (momentum / stretch, signed):** hs_z (head start over 1-s volatility), s_r30, s_slope60, z5, z15 (5- and 15-minute returns over volatility),
+  s_pos300, m60_pos centred (place in the 60-minute range - 0.5), s_prevw, sx_hs_z (other coin's head start).
+- **C (candle geometry, signed):** m1_body, m1 wick balance (lower - upper wick), m1 wick balance over the last 3 one-minute candles
+  (max lower - max upper), c30_0_body, c30_0_wbal, c10_0_body, c10_0_wbal, m5_body, m5 wick balance.
+- **S (modulators, unsigned):** u_rv1, u_rvratio, u_vol60, u_vol10, m1_stall, m1_vol_rel, session (UTC hours 0-5 / 6-11 / 12-17 / 18-23, one-hot),
+  15-minute-open flag. S never enters the additive arm on its own.
+- Mirror training everywhere: signed inputs flipped, unsigned kept, label flipped; knots and scalers from the mirrored fit data.
+
+## Arms
+- **Arm 0 (additive control):** logistic ridge on each C and M input with 3 hinge knots (fit 20 / 50 / 80% quantiles): x and (x - k)+ for each knot.
+  Penalty C in {0.01, 0.1, 1} chosen by 2025 quarter folds (one day removed each side).
+- **Arm A (mapped surfaces):** Arm 0's columns + 4 x 4 hinge-basis tensors for 12 fixed pairs + for each pair (|c| x m, c x |m|) times each S column.
+  Pairs: {m1_body, m1 wick balance, c30_0_wbal} x {hs_z, s_pos300}; {c30_0_body, m5_body, m1 wick balance 3} x {s_slope60}; hs_z x sx_hs_z;
+  hs_z x s_prevw; m1_body x z15. Two penalties: C in {0.01, 0.1, 1} x interaction-column scale in {0.3, 1} (smaller scale = heavier penalty), chosen by
+  the same quarter folds.
+- **Arm B (randomized trees):** LightGBM extra_trees, depth 4, 15 leaves, learning rate 0.03, columns 0.8, reg_lambda 10, min_child_samples 2000,
+  up to 3,000 trees, 10 bags of 70% of fit days (early stopping 100 on that bag's other 30% of days); prediction = mean of bags. On C + M + S.
+- **Arm B0 (its matched control):** the same at depth 1 (2 leaves) = additive stumps.
+
+## Data
+- Fit BTC + ETH 2025. Check Mar - Oct 2026 BTC + ETH (already read in aggregate by six earlier models tonight; stated).
+- Forward (stage 2): all four coins, every window from the freeze (time written in the RESULT) for 14 days, read once.
+
+## Stage 1 verdict (check months, no prices) - is there an interaction at all?
+Arm A against Arm 0; Arm B against Arm B0. Arm X is CONFIRMED only if both:
+1. its log loss is below its control's, day-block bootstrap of the per-day mean difference (10,000 draws), one-sided p <= 0.025; AND
+2. in windows with |hs_z| in the lowest third (fit-block cut), its strongest 10% of picks (by side chance, cut from its own check predictions) beat its
+   control's strongest 10% in hit rate (same day bootstrap, p <= 0.025) and are right at least 55%.
+If neither arm is confirmed, interactions do not count; the better control by check log loss is the candidate.
+
+## Stage 2 verdict (forward real asks, read once after 14 days) - do interactions help profit?
+All four arms frozen with hashes at the end of stage 1, before any forward book is opened. Every rule of "15 Dec read - FINAL RULES" in
+PREREG_2026-12-08_crypto-5m-1h-models_v1.md applies (book time, size, rule, fee, clustered t). "Interactions help profit" for a confirmed Arm X only if:
+1. information: official result on the market's log-odds (offset) + control's log-odds + (Arm X - control) log-odds; coefficient on the last > 0,
+   window-clustered one-sided p <= 0.025; AND
+2. money: per-window profit of Arm X's rule trades minus the control's > 0, hour-block bootstrap p <= 0.05; AND
+3. Arm X alone clears 50+ trades, +4% a trade, clustered t >= 1.5.
+Two weeks can only separate a gap of about 7 points a trade; the information test is the sensitive one.
+
+## Expected, written first
+- Step 1 showed +0.0005 from depth at most. Chance Arm A CONFIRMED ~25%, Arm B ~20%. Chance a confirmed arm then helps profit at the ask ~25%.

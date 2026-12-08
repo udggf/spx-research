@@ -30,3 +30,9 @@ that it keeps going, separately for the two kinds, is the blend.
 Direction models here have scored AUC 0.51-0.53 before (26 Nov lean list, 6 Dec learned order flow, 7 Dec ML v2). This target is
 narrower (only the moment after a down-turn, and two kinds kept apart), which is why it is worth one try; the bar is 0.58 because an
 option needs about 58-62% to pay.
+
+## Addition (owner, 9 Dec ~11:10 AEST: "do it for every hour that's on the downtrend"; chose "keep the sheet, add hours")
+The 80-chart sheet stays as sent. Added after step 4: the model (frozen) also scores EVERY hourly moment in a downtrend, defined now as
+the card clock times 10:35, 11:35, 12:35, 13:35, 14:35 where SPY's close at t is below its close at t-60 (a falling hour), same years and
+the same train / judge split; labels for these hours come from the same copied rule. Read and judged with the same bar (AUC 0.58 in each
+judged year), reported beside the 5-minute down-turns, and these hours are the ones the put can trade.

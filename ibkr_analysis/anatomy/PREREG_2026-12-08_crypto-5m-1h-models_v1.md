@@ -62,6 +62,16 @@ m5h_model_1h_v2.json). The v1 result above stands as the record of the wrong-lab
 - Purpose: an early sign only (~250 windows a coin). Whatever it shows, nothing changes in the rule, the bar or the 15 Dec read date, and nothing goes
   live on it.
 
+### EARLY LOOK RESULT (9 Dec 2026, ~08:15 AEST): NO PROFIT on the first night (not counted)
+`crypto_5m_early_look_v1.py` (train2; output early5m/early_look_v1.out). 1,016 book windows, 1,004 with an official result.
+- Model right on all windows 53.6%; where side chance >= 0.55, 54.8% (438) - below the 59.1% of the Jan - Feb check.
+- Rule trades, all four coins: 224, won 47.8%, mean ask 0.484, **-1.4% a trade**, total -3.2 stakes, t -0.20 (Up 127 / Down 97).
+  BTC 52: +5.1%; ETH 52: -0.9%; SOL 53: +1.7%; XRP 67: -9.4%. BTC + ETH: 104, +2.1%, t 0.21.
+- By AEST hours: 00-06 -18.5% (61); 06-12 +46.1% (33); 12-18 -4.9% (69); 18-24 -6.2% (61).
+- Reading: at asks near 0.48 the trade needs about 49% wins after fees; it won 47.8%. Where the model and the book disagree by 3c+, the book has been
+  right slightly more often. One night is noise (t -0.20); the 15 Dec read on 7 days stands unchanged.
+- Two script fixes before the result line printed (httpx -> urllib; D.take -> D["take"]); no rule touched.
+
 ## ERRATUM 2 (8 Dec 2026, ~19:15 AEST, from the independent review of M3): the "check months Jan - Oct 2026" were 1 Jan - 26 Feb 2026 only
 No 1-second files exist on train2 for Mar - Oct 2026 and the builder skipped missing months silently, so every "check" figure in this file comes from
 about 53 days (Jan - Feb 2026), with a 9-month gap to the trading period. The figures stand for those days; they are a smaller check than stated.

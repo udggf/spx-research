@@ -79,7 +79,7 @@ def line(x, nm):
           f"total {x.ret.sum():+.1f} stakes, t {t:.2f}; Up {int((x.side == 'Up').sum())} / Down {int((x.side == 'Down').sum())}")
 
 
-T = D[D.take]
+T = D[D["take"]]
 line(T, "ALL FOUR")
 for c in COINS: line(T[T.coin == c], f"   {c}")
 line(T[T.coin.isin(["BTC", "ETH"])], "BTC + ETH (fitted coins)")

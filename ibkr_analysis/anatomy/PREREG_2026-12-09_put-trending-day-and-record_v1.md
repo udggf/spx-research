@@ -49,7 +49,7 @@ By period the gates swing the same way each time: 2022-23 kept far better (trend
 vs -1.2; 2022 alone +26.5 vs +4.6), 2024-25 kept far worse (trend day +1.5 vs +21.7; record +3.4 vs +18.4; both +1.3 vs +14.9).
 **Mechanism.** "Trend when it is working" helps the put in a falling market (2022: sell-offs kept going) and hurts it in a rising one
 (2024-25: the puts that paid came on days that were not trending down and when recent down signals had failed: sudden drops inside an
-uptrend, e.g. the April 2025 tariff fall and August 2024). The put earns in two different ways in different regimes, and a gate that picks
+uptrend; which days those were was not looked up). The put earns in two different ways in different regimes, and a gate that picks
 one way drops the other. That is why no single gate has separated the puts in 10 tries today (pig 4, psv 3, ptr 3).
 Next: the market around the hour (QQQ / IWM / bonds with SPY at t), rules first, after checking the filed R5 / QQQ / cross-asset work;
 and the owner's hand-judged trend read when he brings it (tested on open years by the same terms).

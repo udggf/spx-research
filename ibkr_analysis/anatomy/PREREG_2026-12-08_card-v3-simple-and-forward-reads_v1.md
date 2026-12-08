@@ -48,3 +48,11 @@ The forward look script (`fwd_reads_look_train2_v1.py`) is in place; no forward 
 The 1-point busy-hour buys were priced as calls this morning (SPY 2017-23, `hbq_trades_v1.csv`) and this afternoon (SPX 2024-25, `hbs_trades_v1.csv`). Split those same
 priced calls into "also a v3 BUY" and "dropped by v3" (`c3c_train2_v1.py`, no new pricing): mean, winners, score, by period. The 27 hours v3 adds are not priced.
 This says whether dropping the weaker third helps the option result as it helped the shares; it cannot be a test, since v3 was built on these hours.
+
+**Addition 1, result (15:08 AEST, `c3c_result_v1.json`; description, fitted).** The 244 priced 1-point calls: +3.92% a trade (57% winners, score 1.65).
+- Also a v3 BUY: 169 calls, +4.61%, 57% winners, score 1.62; periods -0.9% (22) / +12.2% (32) / +0.9% (72) / +8.0% (43).
+- Dropped by v3: 75 calls, +2.35%, score 0.53; 2017-18 +13.6% (26), 2019-20 -8.3% (45).
+- So as CALLS v3 is only a little better than the plain 1-point buy (+4.6% against +3.9%) and no steadier: it is negative on 2017-18 where the dropped hours were good.
+  The share result improved more (+76c against +58c) than the option result. SPY rose in 64% of the hours in both groups; the difference is noise at this size.
+- Reading: on the buy side the simpler card is cleaner but not a better option trade. The buy side stays a lean of about +4% a call whichever card is used.
+  The new thing today is the sell side (RSI vote down), not a better buy.

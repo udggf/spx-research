@@ -36,3 +36,11 @@ The 80-chart sheet stays as sent. Added after step 4: the model (frozen) also sc
 the card clock times 10:35, 11:35, 12:35, 13:35, 14:35 where SPY's close at t is below its close at t-60 (a falling hour), same years and
 the same train / judge split; labels for these hours come from the same copied rule. Read and judged with the same bar (AUC 0.58 in each
 judged year), reported beside the 5-minute down-turns, and these hours are the ones the put can trade.
+
+## Change (owner, 9 Dec ~11:20 AEST: "Cant you label it and i do a quick screen")
+Claude labels the 80 by a written rule; the owner screens and changes what he disagrees with; his changes are the agreement check
+(aim: he changes 16 or fewer of 80 = 80%+). Rule v1, written before labelling, from the closes only (minutes as card bars):
+- D = close t-15 minus close t (the 15-minute drop that made the down-turn).
+- Falling before = close t-15 minus close max(571, t-75) is -0.5 x D or lower (the hour before the drop fell at least half as much).
+- Kept falling = within t+1..t+60 the lowest close is at least D below close t, AND close t+60 is below close t.
+- Label: kept falling and falling before = CONTINUATION; kept falling and not falling before = REVERSAL; otherwise FAILED.

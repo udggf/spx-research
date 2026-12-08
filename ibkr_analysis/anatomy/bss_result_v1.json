@@ -1,0 +1,120 @@
+{
+ "BUY": {
+  "n": 230,
+  "with_vote": 152,
+  "against": 78,
+  "mean_with": 123.8,
+  "mean_against": 30.9,
+  "G": 92.9,
+  "1_chance": {
+   "p": 0.0228,
+   "one_look": true,
+   "beyond_search": false
+  },
+  "2_dose": {
+   "most_lagging": 42.7,
+   "middle": 89.2,
+   "most_leading": 145.1,
+   "passes": true
+  },
+  "3_one_stock": {
+   "gaps": {
+    "AAPL": 85.5,
+    "AMZN": 88.4,
+    "GOOGL": 70.7,
+    "META": 79.6,
+    "MSFT": 91.8,
+    "NVDA": 77.5,
+    "TSLA": 84.9
+   },
+   "passes": true
+  },
+  "4_years": {
+   "years": {
+    "2020": [
+     33,
+     16,
+     156.7
+    ],
+    "2022": [
+     58,
+     33,
+     115.8
+    ],
+    "2024": [
+     10,
+     9,
+     19.0
+    ],
+    "2025": [
+     21,
+     10,
+     -31.6
+    ]
+   },
+   "positive": 3,
+   "counted": 4,
+   "passes": true
+  },
+  "reading": "SURVIVES"
+ },
+ "SELL": {
+  "n": 348,
+  "with_vote": 267,
+  "against": 81,
+  "mean_with": 84.7,
+  "mean_against": 56.8,
+  "G": 27.9,
+  "1_chance": {
+   "p": 0.2812,
+   "one_look": false,
+   "beyond_search": false
+  },
+  "2_dose": {
+   "most_lagging": 89.7,
+   "middle": 88.8,
+   "most_leading": 56.0,
+   "passes": true
+  },
+  "3_one_stock": {
+   "gaps": {
+    "AAPL": 6.6,
+    "AMZN": -9.6,
+    "GOOGL": 26.4,
+    "META": 59.8,
+    "MSFT": 33.6,
+    "NVDA": 4.8,
+    "TSLA": 7.4
+   },
+   "passes": false
+  },
+  "4_years": {
+   "years": {
+    "2020": [
+     68,
+     25,
+     -61.1
+    ],
+    "2022": [
+     72,
+     19,
+     39.3
+    ],
+    "2023": [
+     28,
+     14,
+     66.8
+    ],
+    "2025": [
+     44,
+     12,
+     113.2
+    ]
+   },
+   "positive": 3,
+   "counted": 4,
+   "passes": true
+  },
+  "reading": "FAILED: 1_chance, 3_one_stock"
+ }
+}

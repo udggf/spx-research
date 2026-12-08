@@ -1,4 +1,4 @@
-# PREREG: the busy-hour buy as a NEXT-EXPIRY call instead of a same-day call (written 8 Dec 2026 ~10:02 AEST, before any quote is bought or read)
+# PREREG: the busy-hour buy as a NEXT-EXPIRY call instead of a same-day call (written 8 Dec 2026 ~09:59 AEST, before any quote is bought or read)
 
 Owner, 8 Dec 2026: "Approved 50 dollars" (for the next-day-expiry quote pull I priced at about US$0.40). Ceiling US$50; the script's
 own cap is US$5 and it stops before a request that would cross it.

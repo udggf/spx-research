@@ -33,3 +33,5 @@ signal may come after the trade.)
 Mechanism: going with a 15-minute fractal break is real against random timing, but it pays only in the trending, volatile stretches (2018,
 2022) and on the same days the RSI-down signal marks; elsewhere it earns about the cost. As a stand-alone strategy +0.027% a trade is too thin.
 Not HOLDS, so by the owner's word the four readings go to the score test.
+
+## SUPERSEDED on the short side (8 Dec 23:24 AEST): see ERRATUM_2026-12-08_williams-engine-dimension-count_v2.md. Long-side numbers stand.

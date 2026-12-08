@@ -20,3 +20,5 @@ Expectation written first: A and D valid on one side at most; none ADDS.
 
 ## Files
 `wv11_train2_v1.py` (one run; refuses if `wv11_result_v1.json` exists; result read-only).
+
+## RESULT v1 (8 Dec 23:24 AEST): VOID by its own letter (control mis-set) and "D five up" never fired (code fault). See ERRATUM_2026-12-08_williams-engine-dimension-count_v2.md for v2.

@@ -43,3 +43,5 @@ its short side loses 75c: held across days it is SPY's own rise, mostly overnigh
 same days by about 190c a unit, but it holds 25 days, its units overlap (up to 6 on one move), and it is not a same-day or next-day trade.
 What is new: on 15-minute bars closed the same day, going with a fractal break is positive after cost on BOTH sides (+0.031%), where
 every fade tested today lost. It is under the bar and flat in 2019-20, and its units overlap.
+
+## SUPERSEDED on the short side (8 Dec 23:24 AEST): see ERRATUM_2026-12-08_williams-engine-dimension-count_v2.md. Long-side numbers stand.

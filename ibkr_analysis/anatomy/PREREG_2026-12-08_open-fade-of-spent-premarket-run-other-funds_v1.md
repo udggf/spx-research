@@ -24,3 +24,18 @@ Each fund by period and year; days shared with SPY's signal; every day sold (bas
 
 ## Files
 `pmf_train2_v1.py` (one run; refuses if `pmf_result_v1.json` exists; result read-only).
+
+---
+
+## RESULT (run once, 8 Dec 2026 22:07 AEST; `pmf_result_v1.json`, read-only on train2): NO
+
+- **Fund-days where SPY gave no signal (the figure that counts): 125 trades, sold -29.6c, score -0.88.** QQQ -86.3c (33), IWM -2.8c (40), DIA -14.2c (52).
+- Fund-days shared with SPY's 53 days: 43 trades, sold +233.4c. That is SPY's own 53 days traded again in another fund, not new evidence.
+- Per fund, all signals: QQQ +42.6c (51), IWM +64.1c (53), DIA +12.0c (64); each one negative in 2019-20 (-93c, -93c, -12c) and positive in 2022-25.
+- Years, all funds: 2019 -57c, 2020 -73c, 2022 +241c, 2023 +146c, 2024 +47c, 2025 -34c. Selling every day: QQQ -22.7c, IWM -7.0c, DIA -14.3c.
+
+**Why (mechanism).** The fade lived in 2022-23 on SPY's own signal days and nowhere else: not in 2019-20, not on the days another fund signals
+alone. In the 2022 bear market a pre-market run was often sold at the bell; that is a property of that market, not of the NEW0 reading.
+
+**Status.** The first-hour fade after a spent pre-market run: closed. With it, the 09:30 line built on pre-market hourly candles is closed on both
+sides (buy: noise; sell on RSI: wrong sign; fade: 2022-23 only). The card stays a 10:35-onward rule.

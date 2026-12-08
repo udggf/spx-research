@@ -1,0 +1,11 @@
+{
+ "days": 2201,
+ "with_expiry": 2201,
+ "no_expiry": 0,
+ "high": 804,
+ "later_expiry": 696,
+ "sampled": 221,
+ "sample_usd": 0.032456,
+ "est_total_usd": 0.3232,
+ "cap_usd": 0.6
+}

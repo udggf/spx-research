@@ -23,3 +23,11 @@ mid ((ask + bid) / 2); the other side's spread; size at our ask against size at 
 
 ## Expected, written first
 - The book is thin and similar from window to window; AUC 0.50 - 0.55. Chance a rule qualifies ~15%.
+
+## RESULT (8 Dec 2026, ~13:10 AEST): NONE QUALIFIES - the book at entry says nothing about losses (AUC 0.495)
+`crypto_loss_id_book_v1.py` (train2). 51 trades lacked book fields (medians used). Losers and winners have the same medians: spread 2c / 2c,
+overround 2c / 2c, slope 1.9c / 1.9c, mid 0.490 / 0.500. Out-of-day AUC 0.495.
+- L1 +61.7 (67%), Sharpe 11.5; L2 +32.9, 6.9; L3 (skip spread >= 2c) +34.0, 10.3, worst day -4.3; L4 (skip overround >= 3c) +58.8, 12.9, drop 10.6;
+  L5 (skip < $10 at the ask) +33.2, 8.9. All better than flat in 0 of 3 weeks.
+- Against what was written first: as expected. The books before the open look alike for winners and losers. **Next:** whether the two models
+  leaning opposite ways (one clears, the other points the other side) marks the losers.

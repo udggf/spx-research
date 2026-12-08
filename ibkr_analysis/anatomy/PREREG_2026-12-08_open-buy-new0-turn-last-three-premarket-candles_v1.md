@@ -22,3 +22,19 @@ By which candle the turn fell on (last / second last / third last); by year; wit
 
 ## Files
 `pmo2_train2_v1.py` (one run; refuses if `pmo2_result_v1.json` exists; result read-only).
+
+---
+
+## RESULT (run once, 8 Dec 2026 22:06 AEST; `pmo2_result_v1.json`, read-only on train2): NO
+
+- All 77 trades (13 a year): -51.7c after cost, 47% right, score -1.59. 2019-20 +1.9c (28); 2022-25 -82.3c (49).
+- **The 53 new trades: -132.5c, 40% right, score -3.65** (p = 0.9996 for "better than random days"). 2019-20 -64.7c (17); 2022-25 -164.6c (36).
+- By the candle the turn fell on: last +126.8c (24, the old lead); second last -143.2c (24); third last -123.7c (29).
+- Years: 2019 -87c, 2020 +91c, 2022 -241c, 2023 +25c, 2024 -93c, 2025 -36c. Busy pre-market: 19 at -147.1c. Entry 5 minutes later: -16.7c.
+
+**Why (mechanism).** The lead was noise: moving the turn by one candle flips the sign, which a real effect would not do. What the wider form
+shows instead is the opposite: when NEW0 has been high for an hour or two before the bell, the pre-market run is already spent and the first
+regular-session hour gives some of it back. The 24 "last candle" trades are too few to separate from that.
+
+**Status.** Buying the open on a pre-market NEW0 turn: closed. Seen in passing, hindsight only (53 trades, chosen after the fact, sign found
+not predicted): an established pre-market NEW0 high followed by a weak first hour. It is a lead for a put-side test, nothing more.

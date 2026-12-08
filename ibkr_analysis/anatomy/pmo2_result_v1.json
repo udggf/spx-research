@@ -1,0 +1,146 @@
+{
+ "WORD": "NO",
+ "cut": 76.4501953125,
+ "all": {
+  "n": 77,
+  "a_year": 13.2,
+  "after": -51.7,
+  "right": 47,
+  "score": -1.59
+ },
+ "period": {
+  "check": {
+   "n": 28,
+   "a_year": 4.8,
+   "after": 1.9,
+   "right": 57,
+   "score": 0.04
+  },
+  "build": {
+   "n": 49,
+   "a_year": 8.4,
+   "after": -82.3,
+   "right": 41,
+   "score": -1.87
+  }
+ },
+ "new_trades": {
+  "n": 53,
+  "a_year": 9.1,
+  "after": -132.5,
+  "right": 40,
+  "score": -3.65
+ },
+ "new_trades_p": 0.9996,
+ "new_period": {
+  "check": {
+   "n": 17,
+   "a_year": 2.9,
+   "after": -64.7,
+   "right": 53,
+   "score": null
+  },
+  "build": {
+   "n": 36,
+   "a_year": 6.2,
+   "after": -164.6,
+   "right": 33,
+   "score": -3.45
+  }
+ },
+ "old_24": {
+  "n": 24,
+  "a_year": 4.1,
+  "after": 126.8,
+  "right": 62,
+  "score": 2.52
+ },
+ "by_candle": {
+  "last": {
+   "n": 24,
+   "a_year": 4.1,
+   "after": 126.8,
+   "right": 62,
+   "score": 2.52
+  },
+  "second last": {
+   "n": 24,
+   "a_year": 4.1,
+   "after": -143.2,
+   "right": 33,
+   "score": -2.64
+  },
+  "third last": {
+   "n": 29,
+   "a_year": 5.0,
+   "after": -123.7,
+   "right": 45,
+   "score": -2.53
+  }
+ },
+ "year": {
+  "2019": {
+   "n": 14,
+   "a_year": 2.4,
+   "after": -87.2,
+   "right": 36,
+   "score": null
+  },
+  "2020": {
+   "n": 14,
+   "a_year": 2.4,
+   "after": 90.9,
+   "right": 79,
+   "score": null
+  },
+  "2022": {
+   "n": 10,
+   "a_year": 1.7,
+   "after": -240.5,
+   "right": 30,
+   "score": null
+  },
+  "2023": {
+   "n": 13,
+   "a_year": 2.2,
+   "after": 25.0,
+   "right": 38,
+   "score": null
+  },
+  "2024": {
+   "n": 18,
+   "a_year": 3.1,
+   "after": -92.6,
+   "right": 50,
+   "score": null
+  },
+  "2025": {
+   "n": 8,
+   "a_year": 1.4,
+   "after": -35.7,
+   "right": 38,
+   "score": null
+  }
+ },
+ "busy_premarket": {
+  "n": 19,
+  "a_year": 3.3,
+  "after": -147.1,
+  "right": 42,
+  "score": null
+ },
+ "entry_5_min_later": {
+  "n": 77,
+  "a_year": 13.2,
+  "after": -16.7,
+  "right": 51,
+  "score": -0.59
+ },
+ "every_day": {
+  "n": 1469,
+  "a_year": 252.0,
+  "after": -0.8,
+  "right": 54,
+  "score": -0.11
+ }
+}

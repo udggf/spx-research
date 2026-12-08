@@ -25,3 +25,16 @@
 ## Expected, written first
 - The models were fitted on Binance inputs; Chainlink lags Binance by about a second and is smoother, so second-level inputs (H30 / H60 / last5)
   shift. Expect slightly WORSE log loss (inputs off the training distribution) and a similar or lower Sharpe. Chance it is worth the read ~15%.
+
+## RESULT (8 Dec 2026, ~15:30 AEST): NOT WORTH THE FORWARD READ - Chainlink prices make the same models worse
+`crypto_chainlink_fed_model_v1.py` (train2; frozen models and `newrule_feats.py` copied from the VPS; one fix after the first run: the fee array
+had the wrong length; the model figures printed before it did not change). 4,757 coin-windows with both feeds, asks and a result.
+- Check: Binance-fed S1-base against the walk-forward file (BTC / ETH): correlation 0.974.
+- S1-base: log loss 0.68158 Binance-fed, 0.68295 Chainlink-fed; AUC 0.588 / 0.581. M2: 0.68322 / 0.68433; AUC 0.580 / 0.575.
+- Live rule: Binance-fed 413 trades, won 66.1%, +29.1% a trade, total +120.2, Sharpe 29.9; Chainlink-fed 420, won 61.4%, +20.3%, +85.1, Sharpe 20.4.
+- CAUTION on the levels: these are the FORWARD SNAPSHOT models, fitted on data that may include these weeks (in-sample), so both feeds' levels
+  are flattered (the walk-forward 574-trade set earns +16.0% a trade). The comparison between feeds uses the same models and windows.
+- Against what was written first: as expected (worse). Reading: the models learned Binance's second-by-second shape; Chainlink's smoother,
+  slightly late price throws the short-horizon inputs off. Switching the feed hurts. What may still help is Chainlink as an EXTRA input beside
+  Binance (the gap, tested above, held on 1 - 4 Dec), which needs a model refit with Chainlink history - too short now (about three weeks);
+  written for later: refit with the gap as an input once six weeks of Chainlink seconds exist (mid-January), judged walk-forward.

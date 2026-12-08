@@ -52,7 +52,7 @@ changes), not as statements about the live model.
 - Same two readings and the same rule: a variant is PROPOSED only if its AUC difference from M12 has a 95% day-block interval above 0 AND its mean a
   trade at the asks is not below M12's. Expected: W12 +0.001 (chance its interval clears 0: 40%); half-life variants within noise.
 
-## ADDENDUM RESULT (8 Dec 2026, 20:55 AEST by the VPS clock): on the live recipe nothing is PROPOSED - the recipe is already near its best
+## ADDENDUM RESULT (8 Dec 2026, 20:39 AEST by the VPS clock): on the live recipe nothing is PROPOSED - the recipe is already near its best
 `crypto_fit_age_v2.py` (train2; output `research/fit_age_v2.out`). M12 reproduces the filed S1-base exactly (correlation 1.0000; the same 500 trades).
 1. Mar - Oct 2026: M12 AUC 0.5575 | W12 (weekly refit) 0.5582, +0.0007 [-0.0004, +0.0017] | M6 -0.0001 [-0.0015, +0.0013] | M24 0.0000 | M0 (no age
    weights) 0.0000 [-0.0018, +0.0018].

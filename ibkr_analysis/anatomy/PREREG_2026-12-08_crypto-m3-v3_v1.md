@@ -27,3 +27,19 @@
 
 ## Expected, written first
 - Structure overlaps S1-base's inputs (v1 correlated 0.69 with S1-base). AUC gain over S1m +0.001 to +0.004. Chance bar 1 holds ~30%; both ~12%.
+
+## RESULT (8 Dec 2026, 20:30 AEST by the VPS clock): v3 is NOT a better core model - chart structure adds nothing to the settlement-side inputs
+`crypto_m3_v3_v1.py` (train2; output `research/m3_v3_v1.out`).
+1. Unseen Mar - Oct 2026 (47,040 windows): S1-base walk-forward log loss 0.68811, AUC 0.5575 (right 57.2% where >= 0.55, 61.4% where >= 0.60);
+   M2 walk-forward 0.68805 / 0.5582; M3 v2 0.68902 / 0.5529; S1m (S1-base's inputs, mirror, fit 2025 only) 0.68866 / 0.5543;
+   **M3 v3 (structure + S1-base's inputs) 0.68861 / 0.5544**: +0.0001 over S1m, -0.0031 under S1-base walk-forward. BAR 1 NOT MET.
+   v3 puts 70% of its importance on structure inputs and still gains nothing: they repeat what the head start and RSI already say.
+2. Alone at the recorded asks (7 Dec test): S1-base 500 trades, won 58.6%, +11.2%, t 2.65; M2 277, 61.4%, +18.2%, t 3.21; S1m 419, 55.1%, +7.5%, t 1.57;
+   M3 v3 420, won 53.8%, +4.8%, t 1.01. BAR 2 NOT MET.
+- Against what was written first: at the low end of expected (gain +0.0001 against +0.001 to +0.004).
+- **The structure line is closed** as written: v1, v2 and v3 show candle structure carries no information beyond what S1-base and M2 already use.
+  M3 v2 stays recorded-only (cheap), nothing more is built on it.
+- **A lead from the comparison rows:** the same S1-base inputs fitted once on 2025 (S1m) score AUC 0.5543 and +7.5% a trade; the walk-forward S1-base
+  (refitted as time moves) scores 0.5575 and +11.2%. How recently the model was fitted is worth about a third of the edge.
+  **Next test (rules first):** fit age - S1-base and M2 refitted with data ending 1 week / 1 month / 3 months / 11 months before each test week,
+  scored on the unseen months and at the recorded asks; if fresher is better, the live snapshots get a refit schedule (owner's call).

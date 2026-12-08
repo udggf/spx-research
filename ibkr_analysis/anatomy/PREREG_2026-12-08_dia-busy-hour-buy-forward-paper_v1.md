@@ -55,3 +55,30 @@ The review found no look-ahead and no arithmetic error in the new files, and sai
 **S4 price history.** The moomoo DIA bars are unadjusted (pulled with no adjustment, 26 Nov 2026), the same series the research used. The Aug-Nov 2026 moomoo DIA files are checksummed in the frozen file.
 
 **Notes taken.** Docstring corrected; the one missing row (3 Dec 13:45, not a decision slot) is noted; a daily sha256 of the three record files is appended to a log outside the folder; DIA's cost is SPY's 9c and cannot be tested here; a HOLDS for DIA and for SPY's part 4 are not two confirmations; re-freeze rule: if a checksummed file must change, the record stops, a new frozen file with a new name starts a new record, and the old rows are kept.
+
+## Amendment 1 checks: results (8 Dec 2026, 13:03 AEST, before the freeze)
+
+Code: `dia_checks_train2_v1.py` (match | feed | hindsight), `dia_fwd_record_train2_v1.py` (rewritten for M1, S1, S2, S4 and the notes), `dia_fetch_bars_train2_v1.py`,
+`dia_forward_prep_train2_v1.py`, `dia_daily_train2_v1.sh` (S3). Nothing below reads an outcome of a forward session.
+
+- **match (M2): PASS.** The recorder's path with the test's leave-one-period-out points and vote cuts gives the filed rows exactly: 278 of 278, none extra, none missing,
+  largest difference in net 0, in the move 0c, in rv60 0. +82.1c, score 2.96 (check 158 trades +86.3c, build 120 trades +76.5c). The busy cuts round to the plan's values (asserted at the freeze).
+- **What the frozen points give on the same days (disclosed, not a claim; the points were fitted on SPY data of these dates):** 437 trades, +57.0c, score 2.93
+  (check 160 trades +92.2c; build 277 trades +36.7c). So the frozen card fires about 1.6 times as often as the tested one (about 75 trades a year against about 48), and the extra
+  trades sit in 2022-2023 at a lower average. The forward record is a test of the frozen card; the honest expectation for it is nearer the build-period +37c than the +82c.
+- **hindsight (M3): PASS, 3 of 3.** (7 Dec, 12:35), (2 Dec, 10:35), (30 Nov, 14:35): with later days dropped, later bars flattened in the prep input and in the card bars,
+  and the VIX file cut at the prior session, every vote, the net, rv60 and the busy flag are identical (2 to 3 non-zero votes on each row, so the test is not empty).
+- **feed (M3): PASS by the written rule, with two things recorded.** 33 decision rows, 27 Nov - 7 Dec: no busy flag differs (3 busy rows), no 1-point and no 2-point decision
+  differs; rv60 differs by 0.0006% at the median and 0.6% at most.
+  (a) The script's own flag printed False because it also asked for equal row counts: the moomoo pull carries after-hours bars past the 13:00 close of the half day 27 Nov
+  (179 bars, 50,012 shares), which made two rows (13:35, 14:35) that are not session rows. The recorder's feed has the half-day rule; the moomoo history used for the test is
+  cut by the same card code. Not a feed disagreement.
+  (b) Two of the 33 rows have ONE vote that reads differently by feed, both in quiet hours so no decision changed: 2 Dec 13:35 (hourly candle turn: Yahoo down, moomoo none;
+  net +1.9 against +2.6) and 4 Dec 13:35 (1-hour RSI turns low: Yahoo none, moomoo down; net -1.0 against -4.3). Votes that sit on a cut can flip on a cent of difference.
+  Had those hours been busy, the first would have changed the 2-point (beside) decision and neither the 1-point (main) one. The forward record is therefore a record of the
+  card as read from the Yahoo feed; a vote differing on about 1 row in 16 is the known feed noise and is the same for the SPY records.
+  Bars more than 10c apart on the close: 2 of 2,534 (27 Nov 13:01, a closing print Yahoo has with no volume; 4 Dec 16:00, 17c).
+- **parity (plumbing), rerun with the rewritten recorder: PASS**, 315 of 315 rows Oct-Dec 2023, 8 trades each side.
+
+All three checks asked for by the review pass by the rules written in Amendment 1. The rule is frozen next; the first counted session is the first New York session that
+opens after the freeze time stored in `dia_frozen_v1.json`.

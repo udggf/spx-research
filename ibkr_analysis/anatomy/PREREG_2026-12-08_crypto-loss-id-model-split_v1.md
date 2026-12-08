@@ -17,3 +17,11 @@
 
 ## Expected, written first
 - The two models share most inputs, so splits are few (under 20% of trades) and not much worse. Chance one qualifies ~15%.
+
+## RESULT (8 Dec 2026, ~13:20 AEST): NONE QUALIFIES - a split between the models does not mark losers
+`crypto_loss_id_model_split_v1.py` (train2). Both lean our way: 511 trades, won 59.9%, +15.1%; split: 63, won 55.6%, +22.6% (split trades earned MORE).
+- D1 (skip splits): +77.3 (84%), Sharpe 13.4, 0/3 weeks. D2 (skip firm opposite leans): +90.3 (99%), 13.2, 2/3 weeks, 31% of random. D3 (stake
+  1.5 / 0.5): +88.6, 13.6. Flat +91.6, 13.7.
+- Against what was written first: as expected. **Next:** a source the models have never seen - the gap between Coinbase and Binance just
+  before the open. The markets settle on Chainlink's multi-exchange price while every input here is Binance; a gap could show where the settlement
+  price will lean.

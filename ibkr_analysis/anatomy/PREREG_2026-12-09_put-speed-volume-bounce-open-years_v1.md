@@ -32,3 +32,15 @@ the owner's word. Nothing: the put's in-hour readings are closed for these famil
 
 ## Files
 `psv_train2_v1.py` (one run; refuses if `psv_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~09:00 AEST, one run, `psv_result_v1.json`): SAME on all three
+335 open-year puts, all with bars and 20 previous sessions; each split at its period median (167 / 168).
+- SPEED (sharp fall in): kept +4.82% vs +6.93%, z -0.39. SAME.
+- VOLUME (heavy hour): kept +4.23% vs +7.51%, z -0.59. SAME; sign flips by period (2017-20 light hours better, 2022-23 heavy better).
+- BOUNCE (no lift off the low yet): kept +5.97% vs +5.78%, z 0.04. SAME; 2022-23 kept +8.6 vs -2.9 (2023 +7.2 vs -18.8) but 2024-25
+  reversed (+3.8 vs +21.3).
+**Mechanism.** How the fall arrived (speed, volume, a lift off the low) does not say whether the next hour keeps falling; the periods
+disagree in sign, which is what noise looks like at 40-55 puts a side. This matches the 8 Dec research note: the SIZE of the next hour
+is predictable from the last one, its DIRECTION is not. In-hour readings of SPY alone are closed for the put (7 tries, 0 separating).
+Next, as written: the market around the hour (QQQ / IWM / bonds moving with SPY at t: broad sell-off vs a SPY-only dip), rules first,
+after a check of what was already filed (big-tech vote R5, QQQ carrier, cross-asset tests of 6 Dec).

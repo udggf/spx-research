@@ -23,3 +23,13 @@ days in step 2, about a third of the money). Expect VALID, DOES NOT ADD.
 
 ## Files
 `lensvote_train2_v1.py` (one run; refuses if `lensvote_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026, one run): NOT VOID; VALID, DOES NOT ADD (as expected)
+- Controls as in wv11 v2 (RSI 1-hour turns low VALID 4.18; NEW0 up all hours 3.3): run stands. Vote on 141 days.
+- **Lens short open, busy hours: 262 votes, +61.5c (+0.09%), score 2.57, right in 4 of 4 counted years: VALID.**
+- **Where the card does not already point down: 55 votes, +30.7c, score 0.78: does NOT add.** The card already points down on 207 of
+  the 262 (its own readings, not only RSI-down).
+- Split against the RSI-down reading at the decision itself: with it 131 votes +60.9c (2.19); without it 131 votes +62.1c (1.74):
+  at the hour level the Lens short is not just RSI-down, but the card's other down readings cover those hours too.
+- Shown: "short setup fired on that very bar" +109.5c, score 3.32 in busy hours, but only 19 votes where the card does not agree.
+- Closed: the Lens short as a card vote. The repository is fully closed.

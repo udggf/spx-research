@@ -28,3 +28,30 @@ On past data with SPY's points and nothing refitted, the card at 1 point in DIA'
 
 ## Files
 `dia_fetch_bars_train2_v1.py`, `dia_feed_check_train2_v1.py`, `dia_forward_prep_train2_v1.py`, `dia_fwd_record_train2_v1.py`, `dia_frozen_v1.json`, folder `dia_fwd/`.
+
+---
+
+## AMENDMENT 1 (8 Dec 2026 12:55 AEST / 02:55 UTC, after the independent review `fable_out/review_dia_forward_1208b_01.md`; written BEFORE the new checks are run and before anything is frozen)
+
+The review found no look-ahead and no arithmetic error in the new files, and said: do not freeze yet. Its findings and what is done about each:
+
+**M1 start date.** The freeze writes its own time into the frozen file. The record counts from the first New York session that opens after the freeze (the freeze day itself only if the freeze is before 09:30 New York time); `record` refuses any earlier session.
+
+**M2 the frozen rule against the tested rule.** Disclosed: the +82c result used SPY's leave-one-period-out points; the forward rule uses the frozen card's points (`hc_frozen_v1.json`, fitted on all SPY periods). On new days no SPY point has seen the outcome, so the frozen points are the right ones forward, but they are not the same numbers. Check `match`:
+- the recorder's own path (`HC.card`, `HB.flag`, 1 point, 9c) with the leave-one-period-out points and the test's vote cuts must reproduce the filed DIA rows of `xf_trades_v1.csv` row for row: 278 trades, +82.1c, score 2.96. PASS only if the row sets are identical and every net, move and rv60 agrees.
+- the five busy cuts of the freeze step must round to 0.00417, 0.00322, 0.00276, 0.00253, 0.00265 (asserted in the freeze).
+- reported beside it, not a claim: what the frozen points give on the same days (fitted on SPY data of those dates).
+
+**M3 the two missing tests.**
+- `feed`: 27 Nov - 7 Dec 2026 through prep, card and flag from both feeds (moomoo bars in place of the Yahoo store). No outcomes printed. PASS rule, set now: no slot row's busy flag differs and no row's 1-point or 2-point decision differs. Net and rv60 differences are reported; bars more than 10c apart are listed with their neighbours to say which feed is off.
+- `hindsight`: for (7 Dec, 12:35), (2 Dec, 10:35) and (30 Nov, 14:35): later days dropped, every bar after that minute flattened in the prep input AND in the bars the card reads, and the VIX file cut to end at the prior session. PASS rule: the row at that day and minute is identical (every vote, net to 1e-9, rv60 to 1e-12, busy).
+
+**S1 looks pinned.** The daily summary shows counts only, always. The first look is written once, at 15 main trades (count and plain mean), to a read-only file. The interim reading is computed once on the first 45 main trades in day-and-time order and written read-only. "Days SPY's part 4 did not trade" = days with no 2-point trade in `hb_fwd/hb_trades.csv`.
+
+**S2 the verdict size.** The reviewer is right that 45 trades cannot decide: with the past score an honest edge would clear a 1.5 bar only about 4 times in 10. Changed now, before the record starts: 45 trades is an INTERIM reading (AHEAD / BEHIND the bar, no decision). The FINAL verdict is at 175 main trades or on 31 Dec 2029, whichever comes first: HOLDS if after-cost mean > 0 and day-unit score >= 1.5, else FAILS. Computed once on the first 175 trades and written read-only.
+
+**S3 lost days.** A day refused for the VIX file exits with its own code and message. A day is stored only if every session the SPY store has since DIA's last stored day is also in the DIA delivery (no hole); a hole stops the run with a message. A half day is stored only with a last bar at 13:00-13:02. The DIA job runs 45 minutes after the SPY job (22:58 / 23:58 UTC against 22:12 / 23:12), and the VIX-date gate covers a late SPY job; the SPY cron line is not edited.
+
+**S4 price history.** The moomoo DIA bars are unadjusted (pulled with no adjustment, 26 Nov 2026), the same series the research used. The Aug-Nov 2026 moomoo DIA files are checksummed in the frozen file.
+
+**Notes taken.** Docstring corrected; the one missing row (3 Dec 13:45, not a decision slot) is noted; a daily sha256 of the three record files is appended to a log outside the folder; DIA's cost is SPY's 9c and cannot be tested here; a HOLDS for DIA and for SPY's part 4 are not two confirmations; re-freeze rule: if a checksummed file must change, the record stops, a new frozen file with a new name starts a new record, and the old rows are kept.

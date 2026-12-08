@@ -67,6 +67,22 @@ m5h_model_1h_v2.json). The v1 result above stands as the record of the wrong-lab
 the other coin). See PREREG_2026-12-09_crypto-5m-why-it-failed-and-m3-inputs_v1.md. Also N2 (m5_native_N2_v1.json; inputs from
 crypto_5m_native_v1.py native_span() + windows()), see PREREG_2026-12-09_crypto-5m-native-inputs-bigger-trees_v1.md.
 
+**15 Dec read - FINAL RULES (owner 9 Dec ~08:55 AEST: "Adopt all", main model N2; after the independent review). These replace the lines above where
+they differ. Written before any forward book is opened.**
+1. Windows: every four-coin 5-minute window opening from 9 Dec 08:40 AEST (first open after the last freeze, N2 at 08:37) to the read time.
+2. Inputs: build from at least one day before the first scored window (8 Dec start), so no rolling input is empty on the first day.
+3. Books: the first row per window / coin with its book time between t0 - 5 s and t0; skip the window if the recorded size at the best ask on the
+   model's side does not cover a $3 stake.
+4. Rule unchanged: side chance >= ask + fee + 0.03, ask <= 0.60, fee 0.05 BTC / 0.01 others, hold to the official result.
+5. t: per-window sum of returns across coins, then 10,000 draws of hour blocks; t = mean a trade / bootstrap standard error.
+6. MAIN MODEL N2 (m5_native_N2_v1.json). PASS: 50+ trades, mean >= +4% a trade, t >= 1.5. The others (v2, v3-5m, M3-5m, BLEND-5m) count only with
+   t >= 2.0 and the same 50+ / +4%; otherwise "candidate only".
+7. Information test, every model, every book window from rule 1 (no price rule): logistic regression of the official result on the model's log-odds,
+   with the market's log-odds (mid of the Up ask and 1 - Down ask) as a fixed offset; window-clustered standard errors. "Knows more than the price"
+   only if the coefficient is positive at one-sided p <= 0.025.
+8. Report each coin, and BTC + ETH against SOL + XRP.
+9. A PASS is not a pilot: it earns ONE second forward week (16 - 22 Dec) for that single model under the same rules; the pilot is decided after it.
+
 ### EARLY LOOK RESULT (9 Dec 2026, ~08:05 AEST): NO PROFIT on the first night (not counted)
 `crypto_5m_early_look_v1.py` (train2; output early5m/early_look_v1.out). 1,016 book windows, 1,004 with an official result.
 - Model right on all windows 53.6%; where side chance >= 0.55, 54.8% (438) - below the 59.1% of the Jan - Feb check.

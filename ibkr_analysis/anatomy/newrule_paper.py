@@ -22,7 +22,8 @@ from newrule_feats import features, FEATS
 from newrule_m2 import M2
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 
-VERSION = "newrule_paper_v1.12"   # v1.12 (8 Dec, owner: "sounds good" to a stricter rules check): a market is traded only if its whole rules text, resolution source and outcomes equal the copy saved on 8 Dec in data/health/rules_ref.json (missing file = no trade); the order rule is unchanged
+VERSION = "newrule_paper_v1.13"   # v1.13 (8 Dec, owner: "I agree switch to alarm"): live_exec blocks orders by the edge-loss alarm (CUSUM 2.0, latches HALT) instead of the daily stop; the order rule is unchanged
+# was "newrule_paper_v1.12"   # v1.12 (8 Dec, owner: "sounds good" to a stricter rules check): a market is traded only if its whole rules text, resolution source and outcomes equal the copy saved on 8 Dec in data/health/rules_ref.json (missing file = no trade); the order rule is unchanged
 # was "newrule_paper_v1.11"   # v1.11 (7 Dec, owner: "yes do the faster one"): the official result is also read from the order-book service, which named the winner 29-65 s after the close against 61-321 s for the listing service (one window measured); results are due 20 s after the close, not 120 s
 # was "newrule_paper_v1.10"   # v1.10 (7 Dec, owner: "the ledger should update the second it resolves"): results are booked every 5 s between windows (settle_soon), not once per 15-minute pass; the order rule is unchanged
 # was "newrule_paper_v1.9"   # v1.9 (7 Dec, owner: "go all approved"): the order limit is the cap itself, not best ask + 1c
@@ -199,8 +200,9 @@ def build_executor(out: Path, rb):
         ok, detail = live_exec.check_live_preflight(vc, min_usdc=len(COINS) * max(live_exec.PILOT_STAKE, live_exec.MIN_SHARES * CAP_MAX))
         if not ok: return dry, f"dry run (preflight: {detail})"
         ex = live_exec.SignerExecutor(out.parent / "newrule_live", rb, client=vc, strategy=LIVE_STRATEGY)
-        return ex, (f"LIVE: stake ${live_exec.PILOT_STAKE:.2f} (ceiling ${live_exec.PILOT_MAX_STAKE:.0f}), daily stop ${live_exec.DAILY_LOSS_STOP:.0f}, "
-                    f"budget ${live_exec.TOTAL_LOSS_STOP:.0f}, ledger {out.parent / 'newrule_live'} [{detail}]")
+        return ex, (f"LIVE: stake ${live_exec.PILOT_STAKE:.2f} (ceiling ${live_exec.PILOT_MAX_STAKE:.0f}), daily stop $0, "   # v1.13: no daily stop
+                    f"budget ${live_exec.TOTAL_LOSS_STOP:.0f}, edge-loss alarm at CUSUM {live_exec.EDGE_ALARM_AT:.1f} in place of the daily stop, "
+                    f"ledger {out.parent / 'newrule_live'} [{detail}]")
     except Exception as exc:  # noqa: BLE001 - never trade blind
         return dry, f"dry run (live requested but not started: {exc!r})"
 

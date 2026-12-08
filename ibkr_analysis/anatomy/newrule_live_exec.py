@@ -31,6 +31,22 @@ DAILY_LOSS_STOP = min(float(os.getenv("CRYPTO_PILOT_DAILY_STOP_USDC", "40")), 4 
 # owner 20 Nov 2026 ("I can't lose 20"): both stops count money still in OPEN bets as already lost, so the day's loss can
 # never pass the daily stop and the pilot's loss can never pass its budget. The budget latches (HALT file) until a person clears it.
 TOTAL_LOSS_STOP = float(os.getenv("CRYPTO_PILOT_TOTAL_STOP_USDC", "50"))
+# owner 8 Dec 2026 ("I agree switch to alarm"): the DAILY stop no longer blocks orders; in its place Page's CUSUM on settled results (58% working edge
+# against 50% dead) latches HALT at 2.0 (about one false alarm a month at 25 bets a day; a dead edge is found in about 110 - 140 bets).
+# research/NOTE_2026-12-08_carbon-loss-minimisation-read_v1.md. The total stop (budget) stays as the hard floor. After the owner removes HALT the
+# alarm counts again from the first result after the one that set it (EDGE_ALARM_FROM file holds that window start).
+EDGE_ALARM_AT, EDGE_P_WORK, EDGE_P_DEAD = 2.0, 0.58, 0.50
+
+
+def edge_cusum(rows: list, after_t0: int = 0) -> float:
+    """Page's Bernoulli CUSUM over settled live results in window order, counting only windows after after_t0."""
+    s = 0.0
+    done = sorted((r for r in rows if r.get("mode") == "live" and r.get("pnl") not in ("", None) and int(r["t0"]) > after_t0),
+                  key=lambda r: (int(r["t0"]), r.get("coin", "")))
+    for r in done:
+        win = float(r["pnl"]) > 0
+        s = max(0.0, s + (math.log(EDGE_P_DEAD / EDGE_P_WORK) if win else math.log((1 - EDGE_P_DEAD) / (1 - EDGE_P_WORK))))
+    return s
 VAULT_URL = os.getenv("SAFE_PASSAGE_VAULT_URL", "http://127.0.0.1:8788")
 SLIP, CAP = 0.01, 0.56
 MIN_SHARES = 5.0                            # the 15-minute markets' orderMinSize (read 20 Nov 2026)
@@ -561,8 +577,16 @@ class SignerExecutor(DryRunExecutor):
         matched size is read back (get_order). Network calls run in a worker thread: the head-start loop never waits on them."""
         row = dict(asdict(it)); row.update(mode=self.mode)
         why = self.blocked(it)
-        if not why and self.day_loss() + it.stake > DAILY_LOSS_STOP + 1e-9:
-            why = f"daily loss stop: ${self.day_loss():.2f} lost or at risk today + ${it.stake:.2f} would pass ${DAILY_LOSS_STOP:.2f}"
+        if not why:                                                    # owner 8 Dec 2026: the edge-loss alarm in place of the daily stop
+            fp = self.ledger.out / "EDGE_ALARM_FROM"
+            after = int(fp.read_text().strip() or 0) if fp.exists() else 0
+            rows = self.ledger.rows(); ea = edge_cusum(rows, after)
+            if ea >= EDGE_ALARM_AT - 1e-9:
+                why = f"edge-loss alarm: CUSUM {ea:.2f} >= {EDGE_ALARM_AT:.1f} (results look like no edge)"
+                last = max(int(r["t0"]) for r in rows if r.get("mode") == "live" and r.get("pnl") not in ("", None))
+                fp.write_text(f"{last}\n")                             # after the owner clears HALT, counting restarts after this window
+                (self.ledger.out / "HALT").write_text(f"edge-loss alarm: CUSUM {ea:.2f} >= {EDGE_ALARM_AT:.1f} at "
+                                                      f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n")
         if not why and self.total_loss() + it.stake > TOTAL_LOSS_STOP + 1e-9:
             why = f"pilot budget: ${self.total_loss():.2f} lost or at risk + ${it.stake:.2f} would pass ${TOTAL_LOSS_STOP:.2f}"
             settled = -sum(float(r["pnl"]) for r in self.ledger.rows() if r.get("mode") == "live" and r.get("pnl") not in ("", None))

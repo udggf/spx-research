@@ -110,8 +110,8 @@ if os.path.exists(f"{R}/data/newrule_live/HALT"): bad.append("HALT: " + open(f"{
 
 # 6. edge-loss alarm (Page's Bernoulli CUSUM, 58% working edge against 50% dead; alarm at 2.0, about one false alarm a month at 25 bets a day;
 #    research/NOTE_2026-12-08_carbon-loss-minimisation-read_v1.md). Monitoring only: it changes nothing in the pilot.
-cs = 0.0
-for x in sorted((x for x in L if x["pnl"] not in ("", None)), key=lambda x: (int(x["t0"]), x["coin"])):
+cs = 0.0; ef = f"{R}/data/newrule_live/EDGE_ALARM_FROM"; ea_from = int(open(ef).read().strip() or 0) if os.path.exists(ef) else 0   # as live_exec v1.13
+for x in sorted((x for x in L if x["pnl"] not in ("", None) and int(x["t0"]) > ea_from), key=lambda x: (int(x["t0"]), x["coin"])):
     cs = max(0.0, cs + (math.log(0.50 / 0.58) if float(x["pnl"]) > 0 else math.log(0.50 / 0.42)))
 if cs >= 2.0: bad.append(f"edge-loss alarm: CUSUM {cs:.2f} >= 2.0 (results look like no edge; owner's call)")
 print(f"CHECK last {H:g} h: {len(wins)} windows, {n_dec} coin decisions, {n_ord} orders by the rule; edge alarm {cs:.2f} / 2.0; {'ALL OK' if not bad else str(len(bad)) + ' PROBLEM(S)'}")

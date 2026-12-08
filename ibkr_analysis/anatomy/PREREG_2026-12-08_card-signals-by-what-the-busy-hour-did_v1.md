@@ -10,3 +10,13 @@ IDEA, seen years (2017-2020, 2022 - 19 Nov 2025), shares, 9c. Nothing frozen is 
 - Per signal side: trades, mean, right %, by shape; and for each shape the gap to the other two pooled, with 10,000 shuffles of shape within calendar year (p) and the gap by year (8 or more trades each side to count).
 - Written reading, tonight's lesson built in: a shape MATTERS only if its gap is 30c or more in size, p is at or under 0.017 (0.05 over three shapes), and the gap has the same sign in all counted years but at most one, with 4 or more counted.
   Otherwise NO SHAPE MATTERS for that side: the card's signal is the same trade whatever the hour did.
+
+## RESULT (8 Dec 2026, 21:00 AEST, one run, `bhd_result_v1.json`): NO SHAPE MATTERS, on either side.
+
+- **BUY (268, +76.1c after cost).** After an hour that rose +66.9c (110, 62% right) | fell +54.1c (65, 66%) | both ways +102.3c (93, 67%). Largest gap 40c (both ways), p = 0.33, and its sign
+  flips by year (2018 -79c, 2020 +109c, 2025 -4c).
+- **SELL (398, +64.7c).** Rose +80.2c (70) | fell +56.8c (184) | both ways +67.4c (144). Gaps under 19c, p 0.66 to 0.90.
+  One small regularity: a sell after an hour that already fell is weaker in all seven years (-1 to -72c), about 15c pooled: too small to act on.
+- Reading: the card's signal is the same trade whatever the busy hour did. It is positive after cost in all three shapes on both sides. That is a robustness finding, not a new edge:
+  the votes carry the information and the hour's direction adds none.
+- What tonight adds up to: no filter, weight, outside market, option-size vote, upkeep window or hour shape improves the yes / no card beyond noise, except one candidate veto (big tech lagging, shares).

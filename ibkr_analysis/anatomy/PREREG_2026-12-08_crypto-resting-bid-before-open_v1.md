@@ -26,3 +26,13 @@
 ## Expected, written first
 - Asks rarely drop 1c within 1 - 2 s: E1 fill rate 5 - 15%, gain under 1 point. E2 fills more (20 - 35%) but with adverse selection.
   Chance E1 meets the bar ~15%.
+
+## RESULT (8 Dec 2026, ~12:05 AEST): E1 DOES NOT MEET THE BAR - resting before the open costs more than it saves
+`crypto_resting_bid_v1.py` (VPS, read-only). 23 settled order decisions (22 with after-books): far too few to be sure of anything.
+- E0 (now): mean ask 0.505, won 61%, +21.6% a trade, total +4.96.
+- E1 (rest at ask - 1c from the decision, cross at -2.5 s): filled 3 of 23 (13%), crossed 15, NO TRADE 5 (the ask had moved above the limit by
+  -2.5 s); +22.5% a trade on 18 traded against E0's +22.7% on the same orders; total +4.06 against +4.96. Filled won 1 of 3; not filled 65%.
+- E2 (upper bound, rest from -20 s): filled 13 of 23 (57%), +16.4% a trade against E0's +20.8% on the same orders; filled won 54%, not filled 70%.
+- Against what was written first: as expected (fill 13%, no gain). Reading: waiting costs more than the fee saved - in 5 of 23 orders the ask moved
+  away within two seconds, and the orders that do fill at a lower price are the ones where the price was turning against us (adverse selection,
+  plain in E2). Taking the ask at the decision, as the pilot does, is the better form. **Next:** stake by coin (option 3), rule written first.

@@ -27,3 +27,19 @@ Also reported: before cost, right %, bars held, long + short together, and for f
 
 ## Files
 `bwf_train2_v1.py` (one run; refuses if `bwf_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 23:09 AEST, one run): 2 PASS and 2 LEAN by the letter, all four on the LONG side; read as below
+Simulator check before the run (no market data): on 40 driftless paths built from fine steps the system averages -0.005% a trade (se 0.006):
+no built-in bias. (My first made-up bars, with wicks drawn too small, gave +0.05%: a fault of those bars, not of the code.)
+PASS default long daily, held across days: 114 unit trades, +1,367c after cost (+2.0%), 54% right, 25 days held, score 4.24, periods
++374 / +1,840 / +1,791c. SPY itself over the same held days: +1,190c. Short side daily: 53 trades, -908c.
+PASS default long 15-minute, held across days: 2,768 trades, +54.5c (+0.080%), score 2.73, periods +57 / +77 / +40c, 21 bars held.
+SPY itself over the same bars: +63.9c against the system's +63.5c before cost. Short side: -75.5c.
+LEAN all-five-agree long 15-minute: across days +61.0c (score 2.47); same-day +31.9c (score 2.28, periods +20 / +2 / +54c).
+Same-day, default, 15-minute: long +27.1c (+0.040%, 2,560 trades, score 2.48, 2019-20 -3.5c: NO by one period); short +13.2c (score 0.84);
+both sides +20.9c (+0.031%, 4,612 trades, score 2.28, periods +30 / -2 / +27c). 5-minute same-day both sides +4.1c; 60-minute -5.0c.
+Reading, by the filed line "a long system must beat simply being long for the same time": the 15-minute pass does not (63.5 vs 63.9c), and
+its short side loses 75c: held across days it is SPY's own rise, mostly overnight, with a trend label on it. The daily pass beats holding the
+same days by about 190c a unit, but it holds 25 days, its units overlap (up to 6 on one move), and it is not a same-day or next-day trade.
+What is new: on 15-minute bars closed the same day, going with a fractal break is positive after cost on BOTH sides (+0.031%), where
+every fade tested today lost. It is under the bar and flat in 2019-20, and its units overlap.

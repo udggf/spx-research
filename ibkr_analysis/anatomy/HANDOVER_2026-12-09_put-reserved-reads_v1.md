@@ -35,3 +35,6 @@ For every candidate first write down whether 2021 and the kept-back year are sti
 - `sft_train2_v1.py` refuses to import with HOLDOUT_READ=1 set: pop it from the environment before the imports (as p5s / p5t do).
 - `ag_a12_dataset.npz` holds input rows for 2021 and to 30 Apr 2026, so the frozen card can be run on reserved days without a new prep.
 - gcq_spy files are named by signal day; their close / morning parts hold next-day quotes.
+
+## Owner, 9 Dec 2026 (0DTE session)
+"I dont think its best to do that now? Improve first": the 2021 read is ON HOLD. Not run; no 2021 number exists. The independent read of p5t was started and stopped unfinished (the rule may change).

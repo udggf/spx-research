@@ -1,6 +1,6 @@
 # PREREG: DIA busy-hour buy at 1 point, forward paper record (v1)
 
-Written 8 Dec 2026 12:27 AEST (02:27 UTC). Owner, 8 Dec: "Continue the other dia path". Paper only, shares only; no order is ever placed. Not part of Model V1.
+Written 8 Dec 2026 12:22 AEST (02:22 UTC). Owner, 8 Dec: "Continue the other dia path". Paper only, shares only; no order is ever placed. Not part of Model V1.
 
 ## Why
 On past data with SPY's points and nothing refitted, the card at 1 point in DIA's busy hours earned +82c a trade after cost (278 trades, score 2.96, both periods positive), with about 26 trade days a year that SPY's part 4 does not trade (`PREREG_2026-12-08_busy-hour-buy-other-funds_v1.md`). That was a beside-reading among 12, so it is judged on new days only.

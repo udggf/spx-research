@@ -29,3 +29,15 @@ Expectation written first: 15-minute breakout a little above zero before cost, a
 
 ## Files
 `don_train2_v1.py` (one run; refuses if `don_result_v1.json` exists; result read-only; look-ahead check by cutting the data short).
+
+## RESULT (8 Dec 23:30 AEST, one run): 0 PASS, 0 LEAN. 54 NO, 6 TOO FEW, 10 under 20 trades
+Count note: the script also printed a "both sides" row per look-back, so 70 rows were read, not the 56 written above; none passes either way.
+15-minute, same day, both sides together: breakout -1.9c / -1.5c / -0.4c after cost (T 10 / 20 / 55), i.e. about +7c = +0.01% before cost;
+reversal -16c to -18c (-0.025%). Volume surge changes nothing (best row: up-break T55 with surge, 96 trades, +50.8c, 2019-20 -59c, score 1.19).
+Daily, next-day exit: buying a close above the T-day high +5c to +15c after cost against +20 / +52 / +27c for simply holding the next day:
+worse than holding. Buying a close below the T-day low (book version A) +90c to +185c (+0.13% to +0.27%), but all of it is 2019-20
+(+336c to +904c, the March 2020 rebounds); 2022-25 is -18c to -114c. Score about 1.0. Shorting either edge loses.
+Mechanism: a bar that closes beyond the channel has already made the move; from that close to the day's end SPY is a coin flip (50-51% right)
+and the average is under the 9c cost. The fractal break earlier tonight showed +0.03% because it filled AT the level by a resting stop and
+ran with a trailing stop; waiting for the close gives that part away. Fading the edge loses for the same reason every fade lost today.
+Closed: Donchian channel as a signal, both versions, with or without volume. Row 4.2 of MANUAL_REVIEW_LIST.md is now answered (list not edited).

@@ -8,6 +8,7 @@ import svs_train2_v1 as V
 import svs4_train2_v1 as W
 import svs8_train2_v1 as H
 import hov_train2_v1 as O
+import holdout_2021 as HO
 import vbs_train2_v1 as S2
 RES = os.path.join(HERE, "pqc_result_v1.json"); PER = ("check", "build"); SLOTS = S2.HOUR
 
@@ -24,7 +25,7 @@ if __name__ == "__main__":
     rows = []; ks = {}
     for p in PER:
         P = S2.period(p); F = S2.filed(p); days = P["days"]; kind, lo, hi, m0, m1, blo = V.PERIODS[p]
-        qc = O.other("QQQ", m0, m1, set(int(x) for x in days))[0].unstack("m").reindex(index=days, columns=range(571, 961)).to_numpy(float); sc = P["Cc"]
+        qc = O.other("QQQ", m0, m1, set(int(x) for x in days[HO.keep(days)]))[0].unstack("m").reindex(index=days, columns=range(571, 961)).to_numpy(float); sc = P["Cc"]
         mv = lambda C, k: C[:, k + 61] / C[:, k + 1] - 1.0   # noqa: E731
         a = np.concatenate([np.c_[mv(sc, int(t) - 571), mv(qc, int(t) - 571)] for t in SLOTS if int(t) - 571 + 61 < 390]); a = a[np.isfinite(a).all(1)]; k = float(np.abs(a[:, 1]).mean() / np.abs(a[:, 0]).mean()); ks[p] = round(k, 3)
         for d_, t_ in zip(F.d.to_numpy(), F.t.to_numpy()):

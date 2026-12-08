@@ -20,3 +20,8 @@ Only on CARRIES MORE do I return to the owner with a dollar figure for QQQ put q
 
 ## Files
 `pqc_train2_v1.py` (one run; refuses if `pqc_result_v1.json` exists; result read-only).
+
+## Note before the run (23:45 AEST, no number seen)
+The first start stopped on the holdout guard inside the QQQ loader: the SPY day list of a period includes margin days next to the kept-back
+years, which the guard will not load for another symbol. Fix: QQQ is loaded only for days the guard keeps; margin days have no QQQ price and
+drop out of both the pairs and k. Nothing else changed.

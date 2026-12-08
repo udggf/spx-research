@@ -1,0 +1,24 @@
+2026-03 221746
+2026-04 227698
+2026-05 233458
+2026-06 239410
+2026-07 245170
+2026-08 251122
+2026-09 257074
+2026-10 262834
+2026-11 268786
+2026-12 274546
+== 1. Mar - Oct 2026: 47040 windows; M12 against the filed S1-base: correlation 1.0000, filed AUC 0.5575
+  M12: log loss 0.68811, AUC 0.5575
+  M6: log loss 0.68812, AUC 0.5574, AUC - M12 -0.0001 [-0.0015, +0.0013]
+  M24: log loss 0.68809, AUC 0.5575, AUC - M12 -0.0000 [-0.0012, +0.0011]
+  M0: log loss 0.68812, AUC 0.5575, AUC - M12 -0.0000 [-0.0018, +0.0018]
+  W12: log loss 0.68800, AUC 0.5582, AUC - M12 +0.0007 [-0.0004, +0.0017]
+== 2. alone at the recorded asks, 16 Nov - 4 Dec, 6964 coin-windows (p1 = the filed S1-base)
+  p1: trades 500, won 58.6%, +11.2% a trade, t 2.66
+  M12: trades 500, won 58.6%, +11.2% a trade, t 2.66
+  M6: trades 639, won 54.5%, +2.7% a trade, t 0.73
+  M24: trades 504, won 57.3%, +9.1% a trade, t 2.16
+  M0: trades 513, won 57.3%, +10.6% a trade, t 2.50
+  W12: trades 497, won 59.2%, +12.1% a trade, t 2.87
+PROPOSED: none

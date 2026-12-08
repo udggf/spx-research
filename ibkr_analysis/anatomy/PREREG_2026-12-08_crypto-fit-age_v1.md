@@ -51,3 +51,15 @@ changes), not as statements about the live model.
   age weights).
 - Same two readings and the same rule: a variant is PROPOSED only if its AUC difference from M12 has a 95% day-block interval above 0 AND its mean a
   trade at the asks is not below M12's. Expected: W12 +0.001 (chance its interval clears 0: 40%); half-life variants within noise.
+
+## ADDENDUM RESULT (8 Dec 2026, 20:55 AEST by the VPS clock): on the live recipe nothing is PROPOSED - the recipe is already near its best
+`crypto_fit_age_v2.py` (train2; output `research/fit_age_v2.out`). M12 reproduces the filed S1-base exactly (correlation 1.0000; the same 500 trades).
+1. Mar - Oct 2026: M12 AUC 0.5575 | W12 (weekly refit) 0.5582, +0.0007 [-0.0004, +0.0017] | M6 -0.0001 [-0.0015, +0.0013] | M24 0.0000 | M0 (no age
+   weights) 0.0000 [-0.0018, +0.0018].
+2. At the asks: M12 500 trades, won 58.6%, +11.2%, t 2.66 | W12 497, 59.2%, +12.1%, t 2.87 | M24 504, 57.3%, +9.1% | M0 513, 57.3%, +10.6% |
+   M6 639, 54.5%, +2.7%, t 0.73.
+- By the rule: none proposed (W12's interval includes 0). Against what was written first: as expected.
+- Reading: with three years of history in the fit, weekly against monthly refitting cannot be told apart, and the 12-month half-life is as good as
+  any (a 6-month half-life over-trades and is clearly worse at the asks). From the first run (simpler recipe): a model 3 - 6 months stale is
+  measurably worse. So the recipe stays; the practical rule is a MAXIMUM AGE for the live snapshots: refit monthly (first due early January 2027),
+  each new snapshot checked (parity, dry run) before the owner restarts on it. The owner's call. M2 is not re-run for this (no effect to chase).

@@ -29,3 +29,16 @@ New York session of 8 Dec 2026. Figures are printed only for a reading that has 
 - **R2, v3 BUY** and **R3, v3 SELL**: first look at 15 trades each, verdict at 45.
 - Verdict bar for each: HOLDS if the after-cost mean is above zero and the day-unit score is 1.5 or more; otherwise FAILS. One verdict each, on the first 45 trades.
 Forward put quotes are not bought: the owner's US$10 covers calls on part 4 and DIA hours only.
+
+## Past description (8 Dec 2026, 15:07 AEST, one run, `c3_result_v1.json`). FITTED: votes chosen on these years. Shares after 9c; periods 2017-18 / 2019-20 / 2022-23 / 2024-25.
+
+- **v3 BUY:** 268 trades (34 a year, 20 days a year), +76.1c, 65% up-hours, score 4.03; periods +32 / +122 / +66 / +66c; every slot and every year positive.
+  Frozen-form 1-point buy beside it: 380 trades, +58.2c, score 3.40.
+  v3 keeps 241 of those (+73.9c) and **drops 139 (+31.1c, score 0.95; almost all in 2017-20)**; it adds 27 (+95.8c, thin).
+  So v3 is the 1-point buy without its weaker third, not a different signal. Two or more up votes at once: 9 trades in eight years, no use as a bar.
+- **v3 SELL:** 398 trades (51 a year, 24 days a year), +64.7c, 58% down-hours, score 3.63; periods +34 / +98 / +45 / +63c; **2023 -21c (42)**, 2017 -215c (3).
+  N2 down alone (R1): 441, +60.6c. The 43 hours where an up vote also showed: +21.9c, mixed by period.
+  Any kept down vote with no up vote: 710 trades (91 a year), +47.0c, all four periods positive (+44 / +64 / +42 / +33c): wider and weaker than N2 alone.
+- Buy and sell fall on different days: 158 buy days, 191 sell days, 1 day with both. Together about 44 trade days a year.
+
+The forward look script (`fwd_reads_look_train2_v1.py`) is in place; no forward rows exist yet. Nothing here changes Model V1 or any frozen file.

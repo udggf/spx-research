@@ -91,3 +91,27 @@ compared with its own day: 100% the same at the same minute, 3-20% one minute of
 Wording: "nothing after 19 Feb 2026 is loaded" means no later bar or input can reach a vote or a price. The February bar file is read whole
 and cut at 19 Feb; the input file is loaded and masked to the slice.
 **Rehearsal after these changes: all five checks PASS** (R1 31 of 31 hours, R2 14 of 14 returns exact, R3 3 of 3, R4 100%, R5 61 sessions).
+
+## RESULT (9 Dec 2026, 08:45 AEST; the one read; `p5s_result_v1.json`, `p5s_trades_v1.csv`, both read-only)
+**CONTRADICTS.** 61 sessions, 18 puts on 8 days, every one with an entry and an exit quote.
+- Mean **-23.65% of the price paid** (floor for CONTRADICTS at n = 18: -17.9%). Winners 28%, median -25.6%, best +67%, worst -84%,
+  about -US$64 a contract. At-the-money put -31.4%.
+- Same hours in shares (sold for the hour, 9c cost): -69c per US$680 share; SPY fell in 39% of the hours (7 of 18).
+- By month (puts, mean): Nov 3, +2.7%; Dec 3, -64.4%; Jan 6, -27.7%; Feb 6, -12.4%.
+- By clock time: 10:35 1, -8.6%; 11:35 4, -35.2%; 12:35 5, +7.0%; 13:35 5, -32.3%; 14:35 3, -50.0%.
+
+**Where it lost (mechanism).** The option did what it should: when SPY fell in the hour the put made +24.5% (7 hours); when SPY rose it
+lost 54.3% (11 hours). The loss is the direction. In these months a busy hour with the hourly RSI turning low was a dip that was bought:
+SPY rose after 61% of the signals. The past record says the same thing in its own split, filed before this read (`rdp_result_v1.json`,
+regime): above the 200-day average the 122 past puts made about -1.5% (+1.7% calm, -8.9% with VIX above 20); below it with VIX above 20
+the 121 puts made +8.7%; 2023, a steady rise, lost 6.9%. The past +5.9% came from falling markets.
+
+**Limits.** 18 puts on 8 days: hours of one day move together (three days hold 9 of the puts), so the noise is wider than the 11.9 points
+the floor assumed. With the day as the unit the reading is weaker than the word suggests, but the mean is negative in 3 of 4 months and
+the direction count (7 of 18) points the same way.
+
+**What follows (as fixed above).** No rule is changed. The candidate stays a candidate and keeps recording forward; the kept-back months
+speak against it as an all-weather rule. The slice 20 Nov 2025 - 19 Feb 2026 is spent for this rule and for anything designed from its
+trade list. **Next down-side test, named now:** the same put only on days when SPY closed below its 200-day average the day before
+(a label known at the decision; the split above was filed on 8 Dec, before this read). Rules first; first check on the 86 open puts of
+2024 - 13 Nov 2025, whose trend was never labelled. No reserved month is part of that test.

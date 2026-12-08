@@ -16,3 +16,7 @@ Owner, 8 Dec 2026, on the reserved year: "save ubtil an established egfect bo le
 **Still open:** the reviewer's line-by-line verdict on the A12 builder and the forward card recorder; Yahoo against moomoo on the hour's movement, on new days.
 
 **What "established effect" would need on top:** a forward reading reaching its written verdict count (part 4 at 1 point: 45 trades; R1 / R3: 45 each). None has a single trade yet.
+
+**Added 15:52 AEST: the A12 and A16 feature files are the same on the card's columns.** On the 114,984 decision rows the two stored files share (2021 left out), the first 46 context columns, the 1-hour RSI column included, differ by exactly 0.0 on every row.
+So the frozen-future test that ran on the A16 builder (item 1) covers the features the tests used. Disclosure: that comparison was an identity check of input columns only (largest difference per column); it read no outcome and no price,
+but its row range runs to April 2026, so input rows of reserved days were inside the aggregate. No result of any reserved day was computed or seen. The 12 one-minute columns were not compared.

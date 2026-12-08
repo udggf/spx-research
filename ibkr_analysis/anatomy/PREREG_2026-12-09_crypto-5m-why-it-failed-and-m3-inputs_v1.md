@@ -30,7 +30,7 @@ as last night's noise and stays in.
 - If v3 helps, it is added to the 15 Dec real-ask read beside v2, judged only on windows from 9 Dec 08:00 AEST on (after this file), same rule and
   bar (50+ trades, +4% a trade, t 1.5). Frozen before that data is read.
 
-## Part 2b (owner 9 Dec, "M3 model on itself, M3 model by blend"; added 08:50 AEST, while Part 2 runs and before any Part 2 number is read)
+## Part 2b (owner 9 Dec, "M3 model on itself, M3 model by blend"; added ~08:20 AEST (commit 71bf3c8), while Part 2 runs and before any Part 2 number is read)
 - M3-5m = M3 v2's inputs only (no v2 inputs), mirror training, same settings, fit BTC + ETH 2025.
 - BLEND-5m = v2-5m and M3-5m averaged in log-odds, equal weights (as D1 in PREREG_2026-12-08_crypto-m3-blend_v1.md).
 - Judged on the same Mar - Oct 2026 check and by the same bar as v3 (log loss below v2's AND AUC >= v2's + 0.003 AND Up share within 2 points);
@@ -39,7 +39,7 @@ as last night's noise and stays in.
 - No resting / maker bids in any of this (owner, 9 Dec).
 - Script: `crypto_5m_m3_alone_blend_v1.py`, using the window cache from Part 2.
 
-## RESULT Part 2b (9 Dec 2026, ~09:25 AEST): M3-5m alone and BLEND-5m both HELP on the unseen months; M3-5m alone is the only one positive at the asks on both sets
+## RESULT Part 2b (9 Dec 2026, ~08:23 AEST): M3-5m alone and BLEND-5m both HELP on the unseen months; M3-5m alone is the only one positive at the asks on both sets
 `crypto_5m_m3_alone_blend_v1.py` (train2; early5m/m3_alone_blend_v1.out; model m5_m3alone_v1.json, frozen now).
 - Check Mar - Oct 2026 (141,120 windows): v2-5m AUC 0.5775 (log loss 0.68370) | **M3-5m 0.5916 (0.67992), >= 0.55 on 55.4% right 59.9%** |
   **BLEND-5m 0.5897 (0.68066), >= 0.55 on 46.5% right 60.4%, >= 0.58 right 63.2%**. Both HELP by the bar. M3's inputs alone carry v3's gain (v3 0.5917).
@@ -55,7 +55,7 @@ as last night's noise and stays in.
 - All of v3-5m, M3-5m and BLEND-5m go to the 15 Dec read beside v2, on windows from 9 Dec 08:00 AEST on only, same rule and bar; four models on the
   same days, so the winner's figure is read with that in mind (a pilot candidate must clear the bar on its own, not just beat the others).
 
-## RESULT Part 2 (9 Dec 2026, ~09:10 AEST): v3-5m HELPS on the unseen months; at the real asks it is mixed
+## RESULT Part 2 (9 Dec 2026, ~08:22 AEST): v3-5m HELPS on the unseen months; at the real asks it is mixed
 `crypto_5m_m3inputs_v1.py` (train2; early5m/m3inputs_v1.out; model m5_m3inputs_v3_v1.json, frozen now).
 - Check Mar - Oct 2026, 141,120 BTC + ETH windows on 245 days (Up 49.7%; base log loss 0.69313):
   v2-5m log loss 0.68370, AUC 0.5775, >= 0.55 on 42.9% right 59.3%, says Up 50.1% |
@@ -70,7 +70,7 @@ as last night's noise and stays in.
   was right 58.6% at 0.582 and lost -1.8% per $ on 6,235 trades; candle / pattern input blocks lowered the 15m v4.2 Sharpe. Same lesson here so far:
   better reading, not yet better profit at the ask.
 
-## RESULT Part 1 (9 Dec 2026, ~08:35 AEST): a bad night, not a broken model; XRP is NOT a lasting weak spot
+## RESULT Part 1 (9 Dec 2026, ~08:20 AEST): a bad night, not a broken model; XRP is NOT a lasting weak spot
 `crypto_5m_why_failed_v1.py` (train2; early5m/why_failed_v1.out).
 - 1a. Stand-in vs official result last night: BTC 99.2%, ETH 99.6%, SOL 99.2%, XRP 98.4% (all >= 97%): the label is not the problem.
 - 1c. History, stand-in results: where side chance >= 0.55 the model was right BTC 59.3%, ETH 59.0%, SOL 59.9%, XRP 59.7% (14 Nov - 7 Dec, ~3,000
@@ -86,3 +86,4 @@ as last night's noise and stays in.
 - 1a: agreement 97 - 99% on BTC / ETH, a little lower on XRP (thinner Chainlink / Binance match).
 - 1c: v2 hit rate where >= 0.55 about 56 - 58% on Mar - Oct BTC / ETH; XRP a little lower. Chance XRP meets "lasting weak spot" ~30%.
 - 2: M3's inputs added +0.006 AUC at 15 minutes; at 5 minutes the start average dominates, so expect +0.001 to +0.005. Chance v3 HELPS ~35%.
+- Times in this file corrected 9 Dec 08:33 AEST: three result times and the Part 2b time were written from a wrong guess of the clock; the commit times (08:18 - 08:23) are the true ones.

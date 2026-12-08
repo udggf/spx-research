@@ -8,3 +8,8 @@ My reading, stated so he can correct it: the recorder I proposed (about 1 cent a
 - Days: New York sessions from 3 Dec 2026 on (new days; nothing kept back is pulled). One file per day and root in `~/mm/in/chain_0dte_rec/`, written once, never overwritten; a sha256 line per file in `hashes.log`.
 - Money: free cost check before every request; a request above US$0.05 is not sent; at most US$0.10 a run; US$5.00 for the recorder's life; own ledger `spend.json`. The friend2 key is loaded by the existing helper and never printed.
 - It stores quotes only. It computes no result, places no order, and has no trade path. Script `chain_rec_train2_v1.py` (init | dry | run), train2, once a day.
+
+## First pull, 16:32 AEST 8 Dec
+- 3 and 4 Dec stored: SPY 60 / 66 contracts (24,229 / 26,648 rows), SPX 134 / 146 contracts (52,290 / 57,021 rows). Spent US$0.0239 of US$5.00.
+- Runs daily at 22:10 AEST (12:10 UTC) on train2, new cron line (no existing line changed); a day is pulled once its quotes are published, up to 6 days of catch-up a run.
+- Not checked yet: a stored day against another quote source; half days. A day whose SPY minute bars are missing is skipped and logged, not guessed.

@@ -19,3 +19,6 @@ Mean % a trade, score in brackets:
 - What it means for the owner's ask: out of the money does not improve either signal. If a cheaper option is wanted, at the money is the furthest step that kept its score; one step out keeps the mean with a third less score.
 - Limits: seen signals; SPX and SPY cover different years, so "SPX better" cannot be told from "2022-25 better"; SPX steps are 0.25%, SPY steps $1 (0.2-0.4%).
 - Next test: split the same table by year within 2022-23 where both SPY and SPX signals exist, to tell instrument from period (description, same file, no new pricing), then the power screen for "at the money instead of in the money" as a forward reading.
+
+## Addition 1, 17:24 AEST 8 Dec, written before the split (owner: "Yeah, do it. All approved.")
+Instrument or period? From `bho_trades_v1.csv` only, no new pricing: (a) per instrument and year, mean % per strike step; (b) where the same signal hour (day, minute) was priced on both SPY and SPX, the paired difference SPX minus SPY per step with its day-unit score. Reading: if the paired difference is within +/-5 points and its score under 1.5 at every step, the gap is the PERIOD; if SPX is ahead by more with score 1.5+, the INSTRUMENT; fewer than 20 pairs = CANNOT TELL. Puts have SPX signals only in 2024-25, so (b) can only exist for calls.

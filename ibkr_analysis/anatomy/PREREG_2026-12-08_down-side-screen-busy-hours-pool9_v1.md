@@ -26,3 +26,22 @@ Expectation written first: no new signal more likely than not; the known RSI mea
 
 ## Files
 `ds9_train2_v1.py` (one run; refuses if `ds9_result_v1.json` exists; result read-only).
+
+---
+
+## RESULT (run once, 8 Dec 2026 22:37 AEST; `ds9_result_v1.json`, read-only on train2): NO NEW DOWN SIGNAL
+
+194 candidates tried on 2,451 busy hours. Control passed: the filed RSI vote scores 4.18 (sold excess +70.7c on 441 hours), so the run is valid.
+- **One PASS, and it is the vote we already have:** RSI 1-hour turned LOW, score 4.10 (+27.5 / +107.3 / +60.1c by period). 440 of its 441 hours are the filed vote's.
+- **One LEAN:** RSI 15-min turned LOW, score 3.18 (+78.0 / +56.4 / +18.9c; 814 hours). On its 491 hours where the 1-hour vote is NOT down it makes
+  +11.9c sold after cost, score 0.79 (2022 -18c, 2025 -66c). Nothing of its own.
+- Next on the list, all under the bar: NEW0 1-hour turned LOW 2.69 (+65 / +76 / +56c, 186 hours), 1-hour Bollinger turned LOW 2.30, daily
+  Bollinger turned LOW 2.29, bigger charts stretched low 2.26, price under VWAP 2.16, hourly average slope turned LOW 2.12.
+- No "is" state comes near (best 2.13): as on the buy side, the turn matters, not the level.
+
+**Why (mechanism).** Every name at the top of the list is the same event read on a different gauge: momentum rolling over inside a busy hour.
+The 1-hour RSI is its sharpest marker; the 15-minute RSI, NEW0, the Bollinger positions and VWAP mark it earlier or later and less cleanly,
+and outside the 1-hour vote's hours they carry about nothing. The down side has one signal, not several.
+
+**Status.** Down-side screen of the 58 measures in busy hours: closed, nothing to add. More put trades cannot come from another gauge on the
+same hours.

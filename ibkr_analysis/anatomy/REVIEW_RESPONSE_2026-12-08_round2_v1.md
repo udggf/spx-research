@@ -26,3 +26,9 @@ The forward VIX split is on shares, so it tests the direction claim only, not th
 ## Owed in the next bundle
 `ag_a12_prep_train2_v1.py`, `sft_train2_v1.py`, `sfz_check_v1.json`, `hct_train2_v1.py` and its prereg, `hbz_cuts_v1.json`, `hc_fwd_record_train2_v1.py`, `fwd_reads_look_train2_v1.py` and `fwd_reads_look2_train2_v1.py`,
 `PREREG_2026-12-07_stronger-votes-screen_v1.md`, `PREREG_2026-12-08_part4-and-dia-forward-option-book_v1.md`, `hb_u1_look_train2_v1.py`. To be sent after the first forward session is stored, with its hand check.
+
+## Owner's decisions, 15:39 AEST (his words: "Yes fix recover reserved year save ubtil an established egfect bo leagkage etc confirmed")
+- **Recorder figures: fixed without touching the recorder.** `hb_fwd_record_train2_v1.py` is pinned by fingerprint in three frozen records (busy-hour buy, card v2, DIA). Editing it would have meant re-freezing all three.
+  Instead a new file, `hb_summary_scrub_train2_v1.py`, removes the running figures from `hb_fwd/hb_summary.json` one and three minutes after each recorder run (new cron line 22:51 / 22:53 / 23:51 / 23:53 UTC Mon-Fri; no existing line changed).
+  Trades, counts and frozen records are untouched. Figures are read only through `hb_u1_look_train2_v1.py` at 15 / 45 trades. Gap left: the figures sit in the file for about a minute after each run.
+- **Reserved year: not read.** It stays closed until an effect is established and no leakage is confirmed by independent review. No read was run.

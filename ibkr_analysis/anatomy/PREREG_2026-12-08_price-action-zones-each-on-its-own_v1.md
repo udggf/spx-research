@@ -27,3 +27,14 @@ flipped must not also pass). Expectation written first: win rates near 25%, no P
 
 ## Files
 `paz_train2_v1.py` (one run; refuses if `paz_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 23:03 AEST, one run): 0 PASS, 0 LEAN, 64 NO, 8 TOO FEW (of 72). No flipped idea passes either.
+All zones pooled, as coded: 5-minute bars -18.2c a trade as designed (10,580 trades, target 34% / stop 66%) and -11.1c same-day;
+15-minute bars -45.5c as designed (3,768 trades, target 32% / stop 68%) and -18.5c same-day. Every period negative in all four.
+Best single ideas are noise-sized: BUY QML 5-minute same-day +11.7c (362 trades, score 0.79, 2022-25 -4.6c); D-CHOCH QML sell 5-minute
++17.6c (125, score 0.68, 2019-20 -43c). Worst: SELL TJL1 5-minute -38.2c (1,311, score -4.69), DT sell 15-minute -69.1c, DB buy 15-minute -91.5c.
+Mechanism: the stop sits one ATR beyond the tap bar, the target three ATR from entry, so a zone must hold clearly more than a third of the
+time to pay; zones hold 28-36% of the time, which is what a random entry with that target and stop gives. On 15-minute bars the same
+entries FLIPPED make +11.8c same-day (score 1.54; RBS flipped +58.9c, DB flipped +67.1c, DT flipped +39.5c): price goes through these zones a
+little more often than it turns at them. That is not a pass (2017-18 -1.8c, and it is a control row), but it is the same direction as every
+other result today: on SPY inside the day, going with the move beats fading it.

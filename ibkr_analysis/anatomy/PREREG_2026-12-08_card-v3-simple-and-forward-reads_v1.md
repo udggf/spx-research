@@ -66,3 +66,5 @@ This says whether dropping the weaker third helps the option result as it helped
 - Reading R1c, shares, description beside R1: the first RSI-down busy signal of each day, sold at the close of t+1, bought back (i) at t+61 and (ii) at the 15:55 close, less 9c; each split by prior-day VIX above 20 / 20 or below.
 - Hypothesis written first: above 20, (ii) beats (i) and both are positive; at 20 or below, both are near zero and (ii) is no better than (i). If the forward halves show no such difference at 45 signals, the sell-off explanation is withdrawn.
 - No verdict of its own and no change to R1 / R3 counts. The look script gets this reading in a new file before the first look; no forward figure is read before the written counts.
+
+**Look script for additions 2 and 3 (15:25 AEST, 0 forward rows stored):** `fwd_reads_look2_train2_v1.py` (new file; the first look script is unchanged). Prior-day VIX from `a17_fwd/VIX_History_fwd.csv` (the nightly CBOE file), 15:55 close from the stored Yahoo minute bars, early-close days left out of R1c. Self-test on made-up rows: PASS. It writes nothing and shows no figure before a reading has 15 trades.

@@ -24,3 +24,17 @@ whether minute t is itself a busy 1-point buy (then the DIA paper record already
 My expectation, written first: a lean at best; the SPY effect sat in two afternoon slots on 47 rows.
 
 If DIA CARRIES: the rule is added as a reading of the DIA paper record's stored rows (no new recorder; own prereg). If not, it is closed with where it lost.
+
+## RESULT (8 Dec 2026, 14:30 AEST, one run, `re_result_v1.json`)
+
+- **DIA NO:** 41 new rows, +4.3c a trade after cost, 66% right, score 0.16; 2019-20 +12.5c (23), 2022-25 -6.2c (18). On the 35 rows it shares with SPY: +52.8c.
+- **QQQ TOO FEW:** 39 new rows, -144.1c (38% right). **IWM NO:** 70 new rows, -53.6c, score -1.49 (2019-20 -100c, 2022-25 -10c).
+- SPY reference (seen rows): 78, +52.3c, score 1.35.
+
+**Where it lost, and why.** The bounce after a failed buy exists only on SPY's own rows; the funds show it only on the rows they share with SPY.
+- On rows SPY did not show, DIA is flat in both halves of the day (morning -6c, afternoon +17c on 18) and negative in 2022 (-20c on 15).
+- On QQQ and IWM a failed buy is followed by more falling, in every slot for QQQ and in 2019, 2020, 2024 and 2025 for IWM.
+- So the SPY figure was those 78 hours (mostly 2020 and 2022 afternoons), not a general "second try pays" effect. Closed; the reverse on QQQ (sell after a failed buy,
+  39 rows) is too few and now seen, and is not taken.
+- One counter in the output is empty by construction ("days new to the 1-point record": a re-entry day always has the earlier buy on it) and is not used.
+- Stand-alone re-entries would have added about 5 trades a year on DIA at -1c.

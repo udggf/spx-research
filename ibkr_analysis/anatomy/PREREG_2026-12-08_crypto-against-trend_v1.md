@@ -25,3 +25,15 @@ weeks, 95% of random skips); (c) stake 0.5 on against trades and 1.5 on with-tre
 
 ## Expected, written first
 - The models' edge is mostly bought against short moves; against the bigger trend may be weaker. Chance one rule passes ~25%.
+
+## RESULT (8 Dec 2026, ~20:00 AEST): NO AGAINST-TREND RULE PASSES - against-trend trades earn the same as with-trend trades
+`crypto_against_trend_v1.py` (train2). Actual settlement (new-rule results in brackets):
+- T1 against 60 min: 375 trades won 60%, +15.7% (+16.3%) | with / no trend 199 won 58%, +16.4% (+17.3%).
+- T2 against 4 hours: 334, 60%, +16.5% (+16.6%) | 240, 58%, +15.1% (+16.8%).
+- T3 against the 15-min candles: 291, 60%, +16.8% (+17.5%) | 283, 58%, +15.1% (+15.8%).
+- T4 against both 60 min and 4 hours: 264, 59%, +14.6% (+14.6%) | 310, 59%, +17.1% (+18.4%).
+- Skipping against-trend trades keeps 36 - 60% of the profit, Sharpe 8.4 - 11.6 against 13.7 (13.9); stake 0.5 / 1.5 Sharpe 11.2 - 13.5. None passes.
+- Against what was written first: worse for the idea than expected. Reading: in this backtest, the trend at 60 minutes, 4 hours or the 15-minute
+  candles does not separate winners from losers; the against-trend trades are about two thirds of all trades and earn about the same. The live
+  losses against the trend are the losing side of trades that win about 6 in 10. T4 (against both) is the only one a little weaker (14.6% vs
+  17-18%); it goes into the 14 Dec read as a description, not a rule.

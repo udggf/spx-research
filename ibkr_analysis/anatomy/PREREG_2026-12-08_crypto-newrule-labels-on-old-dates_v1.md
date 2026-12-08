@@ -17,3 +17,13 @@
 ## Expected, written first
 - The models were built for the new rule, so A does at least as well as on the old-rule results; SOL near its old-rule figure. M3 adds more under the
   new-rule results than under the old.
+
+## RESULT (8 Dec 2026, ~19:35 AEST)
+`crypto_newrule_labels_old_dates_v1.py` (train2). 6,964 coin-windows. **The new-rule result differs from the old-rule settlement in only 0.9% of
+windows**, so the "old rule" caveat used on several backtests today matters far less than stated: the backtest results are close to new-rule results.
+- A now: 566 trades, won 60.1%, +17.5% a trade, total +99.0, Sharpe 14.5. BTC +11.8% (176), ETH +27.7% (88), SOL +24.1% (146), XRP +12.0% (156).
+- B + M3: 1,247 trades, won 54.7%, +10.9%, total +136.3 (138% of A), Sharpe 13.2, drop 26.9. BTC +6.2%, ETH +15.9%, SOL +9.8%, XRP +13.6%.
+- C M3 alone: 831 trades, won 51.5%, +7.6%, total +63.1, Sharpe 7.4. SOL +1.5% (195), XRP +14.0% (193).
+- Reading: (1) SOL under the new-rule results is one of the best coins for the live rule (+24.1% a trade on 146 trades); the live SOL run (4 of 10) is
+  most likely bad luck so far. (2) M3 adds 38% to the total at a lower Sharpe (13.2 vs 14.5) and a larger worst drop - on these dates the extra M3
+  trades are weaker a trade (unlike 4 - 6 Dec BTC / ETH). By the owner's highest-Sharpe rule, A stays until the 14 Dec read; M3 gains least on SOL.

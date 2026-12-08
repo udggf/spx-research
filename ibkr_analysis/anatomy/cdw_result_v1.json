@@ -1,0 +1,1283 @@
+{
+ "weights": {
+  "early": {
+   "frozen_up": {
+    "F1 hourly candle turn": [
+     1.3,
+     1376
+    ],
+    "F3 solid candle through mid": [
+     1.3,
+     185
+    ],
+    "F4 short stretch, daily far side": [
+     2.6,
+     53
+    ],
+    "G2 contraction-day breakout": [
+     2.1,
+     781
+    ],
+    "G3 with a heavy-volume candle": [
+     1.1,
+     681
+    ],
+    "N1 NEW0 1-hour turns high": [
+     3.1,
+     421
+    ],
+    "N2 RSI 1-hour turns low": [
+     0.0,
+     0
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.0,
+     0
+    ],
+    "N4 daily Bollinger turns low": [
+     0.0,
+     0
+    ]
+   },
+   "frozen_down": {
+    "F1 hourly candle turn": [
+     0.3,
+     1248
+    ],
+    "F3 solid candle through mid": [
+     0.0,
+     315
+    ],
+    "F4 short stretch, daily far side": [
+     0.0,
+     142
+    ],
+    "G2 contraction-day breakout": [
+     1.4,
+     854
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     741
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.0,
+     0
+    ],
+    "N2 RSI 1-hour turns low": [
+     3.7,
+     920
+    ],
+    "N3 bigger chart turns stretched low": [
+     1.8,
+     935
+    ],
+    "N4 daily Bollinger turns low": [
+     1.8,
+     237
+    ]
+   },
+   "busy_up": {
+    "F1 hourly candle turn": [
+     1.1,
+     437
+    ],
+    "F3 solid candle through mid": [
+     0.9,
+     100
+    ],
+    "F4 short stretch, daily far side": [
+     2.3,
+     27
+    ],
+    "G2 contraction-day breakout": [
+     3.2,
+     117
+    ],
+    "G3 with a heavy-volume candle": [
+     0.6,
+     181
+    ],
+    "N1 NEW0 1-hour turns high": [
+     2.2,
+     62
+    ],
+    "N2 RSI 1-hour turns low": [
+     0.0,
+     0
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.0,
+     0
+    ],
+    "N4 daily Bollinger turns low": [
+     0.0,
+     0
+    ]
+   },
+   "busy_down": {
+    "F1 hourly candle turn": [
+     0.0,
+     346
+    ],
+    "F3 solid candle through mid": [
+     0.0,
+     36
+    ],
+    "F4 short stretch, daily far side": [
+     0.0,
+     18
+    ],
+    "G2 contraction-day breakout": [
+     1.0,
+     210
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     209
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.0,
+     0
+    ],
+    "N2 RSI 1-hour turns low": [
+     4.3,
+     383
+    ],
+    "N3 bigger chart turns stretched low": [
+     2.3,
+     399
+    ],
+    "N4 daily Bollinger turns low": [
+     2.2,
+     130
+    ]
+   }
+  },
+  "check": {
+   "frozen_up": {
+    "F1 hourly candle turn": [
+     1.0,
+     1375
+    ],
+    "F3 solid candle through mid": [
+     1.1,
+     209
+    ],
+    "F4 short stretch, daily far side": [
+     2.8,
+     52
+    ],
+    "G2 contraction-day breakout": [
+     1.8,
+     693
+    ],
+    "G3 with a heavy-volume candle": [
+     0.6,
+     702
+    ],
+    "N1 NEW0 1-hour turns high": [
+     2.7,
+     397
+    ],
+    "N2 RSI 1-hour turns low": [
+     0.0,
+     0
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.0,
+     0
+    ],
+    "N4 daily Bollinger turns low": [
+     0.0,
+     0
+    ]
+   },
+   "frozen_down": {
+    "F1 hourly candle turn": [
+     0.0,
+     1252
+    ],
+    "F3 solid candle through mid": [
+     0.0,
+     315
+    ],
+    "F4 short stretch, daily far side": [
+     0.2,
+     128
+    ],
+    "G2 contraction-day breakout": [
+     2.1,
+     729
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     739
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.0,
+     0
+    ],
+    "N2 RSI 1-hour turns low": [
+     1.9,
+     959
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.9,
+     995
+    ],
+    "N4 daily Bollinger turns low": [
+     1.6,
+     283
+    ]
+   },
+   "busy_up": {
+    "F1 hourly candle turn": [
+     0.7,
+     372
+    ],
+    "F3 solid candle through mid": [
+     1.0,
+     100
+    ],
+    "F4 short stretch, daily far side": [
+     2.2,
+     24
+    ],
+    "G2 contraction-day breakout": [
+     3.0,
+     93
+    ],
+    "G3 with a heavy-volume candle": [
+     0.3,
+     169
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.8,
+     54
+    ],
+    "N2 RSI 1-hour turns low": [
+     0.0,
+     0
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.0,
+     0
+    ],
+    "N4 daily Bollinger turns low": [
+     0.0,
+     0
+    ]
+   },
+   "busy_down": {
+    "F1 hourly candle turn": [
+     0.0,
+     309
+    ],
+    "F3 solid candle through mid": [
+     0.0,
+     27
+    ],
+    "F4 short stretch, daily far side": [
+     0.0,
+     12
+    ],
+    "G2 contraction-day breakout": [
+     1.9,
+     169
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     170
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.0,
+     0
+    ],
+    "N2 RSI 1-hour turns low": [
+     2.8,
+     301
+    ],
+    "N3 bigger chart turns stretched low": [
+     1.9,
+     371
+    ],
+    "N4 daily Bollinger turns low": [
+     2.2,
+     109
+    ]
+   }
+  },
+  "build": {
+   "frozen_up": {
+    "F1 hourly candle turn": [
+     0.4,
+     933
+    ],
+    "F3 solid candle through mid": [
+     1.0,
+     112
+    ],
+    "F4 short stretch, daily far side": [
+     1.8,
+     25
+    ],
+    "G2 contraction-day breakout": [
+     2.7,
+     472
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     559
+    ],
+    "N1 NEW0 1-hour turns high": [
+     2.2,
+     322
+    ],
+    "N2 RSI 1-hour turns low": [
+     0.0,
+     0
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.0,
+     0
+    ],
+    "N4 daily Bollinger turns low": [
+     0.0,
+     0
+    ]
+   },
+   "frozen_down": {
+    "F1 hourly candle turn": [
+     2.0,
+     820
+    ],
+    "F3 solid candle through mid": [
+     0.0,
+     258
+    ],
+    "F4 short stretch, daily far side": [
+     0.0,
+     102
+    ],
+    "G2 contraction-day breakout": [
+     0.8,
+     509
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     618
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.0,
+     0
+    ],
+    "N2 RSI 1-hour turns low": [
+     2.3,
+     619
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.8,
+     590
+    ],
+    "N4 daily Bollinger turns low": [
+     1.5,
+     188
+    ]
+   },
+   "busy_up": {
+    "F1 hourly candle turn": [
+     0.1,
+     215
+    ],
+    "F3 solid candle through mid": [
+     0.6,
+     50
+    ],
+    "F4 short stretch, daily far side": [
+     0.0,
+     11
+    ],
+    "G2 contraction-day breakout": [
+     2.8,
+     52
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     92
+    ],
+    "N1 NEW0 1-hour turns high": [
+     2.6,
+     32
+    ],
+    "N2 RSI 1-hour turns low": [
+     0.0,
+     0
+    ],
+    "N3 bigger chart turns stretched low": [
+     0.0,
+     0
+    ],
+    "N4 daily Bollinger turns low": [
+     0.0,
+     0
+    ]
+   },
+   "busy_down": {
+    "F1 hourly candle turn": [
+     2.4,
+     167
+    ],
+    "F3 solid candle through mid": [
+     0.3,
+     21
+    ],
+    "F4 short stretch, daily far side": [
+     0.0,
+     6
+    ],
+    "G2 contraction-day breakout": [
+     0.3,
+     125
+    ],
+    "G3 with a heavy-volume candle": [
+     0.0,
+     129
+    ],
+    "N1 NEW0 1-hour turns high": [
+     0.0,
+     0
+    ],
+    "N2 RSI 1-hour turns low": [
+     3.2,
+     198
+    ],
+    "N3 bigger chart turns stretched low": [
+     1.2,
+     210
+    ],
+    "N4 daily Bollinger turns low": [
+     0.9,
+     75
+    ]
+   }
+  }
+ },
+ "bars": {
+  "early": {
+   "share": 0.2602,
+   "bar": 0.6,
+   "train_median_selected": 1.1
+  },
+  "check": {
+   "share": 0.2294,
+   "bar": 0.55,
+   "train_median_selected": 0.8
+  },
+  "build": {
+   "share": 0.0918,
+   "bar": 0.3,
+   "train_median_selected": 2.6
+  }
+ },
+ "busy_rows": {
+  "all": {
+   "n": 2451,
+   "after": -10.7,
+   "up": 51,
+   "score": -1.41
+  },
+  "2017-18": {
+   "n": 376,
+   "after": -19.8,
+   "up": 52,
+   "score": -1.0
+  },
+  "2019-20": {
+   "n": 659,
+   "after": -19.5,
+   "up": 53,
+   "score": -1.23
+  },
+  "2022-23": {
+   "n": 1001,
+   "after": -4.2,
+   "up": 50,
+   "score": -0.4
+  },
+  "2024-25": {
+   "n": 415,
+   "after": -4.4,
+   "up": 51,
+   "score": -0.21
+  },
+  "fold_early": {
+   "n": 376,
+   "after": -19.8,
+   "up": 52,
+   "score": -1.0
+  },
+  "fold_check": {
+   "n": 659,
+   "after": -19.5,
+   "up": 53,
+   "score": -1.23
+  },
+  "fold_build": {
+   "n": 1416,
+   "after": -4.3,
+   "up": 50,
+   "score": -0.45
+  }
+ },
+ "frozen": {
+  "all": {
+   "n": 380,
+   "after": 58.2,
+   "up": 63,
+   "score": 3.4
+  },
+  "2017-18": {
+   "n": 91,
+   "after": 24.4,
+   "up": 60,
+   "score": 0.84
+  },
+  "2019-20": {
+   "n": 146,
+   "after": 72.7,
+   "up": 63,
+   "score": 2.19
+  },
+  "2022-23": {
+   "n": 99,
+   "after": 62.4,
+   "up": 64,
+   "score": 2.03
+  },
+  "2024-25": {
+   "n": 44,
+   "after": 70.4,
+   "up": 64,
+   "score": 2.09
+  },
+  "fold_early": {
+   "n": 91,
+   "after": 24.4,
+   "up": 60,
+   "score": 0.84
+  },
+  "fold_check": {
+   "n": 146,
+   "after": 72.7,
+   "up": 63,
+   "score": 2.19
+  },
+  "fold_build": {
+   "n": 143,
+   "after": 64.9,
+   "up": 64,
+   "score": 2.74
+  }
+ },
+ "busy": {
+  "all": {
+   "n": 378,
+   "after": 60.5,
+   "up": 62,
+   "score": 3.53
+  },
+  "2017-18": {
+   "n": 92,
+   "after": 22.4,
+   "up": 60,
+   "score": 0.77
+  },
+  "2019-20": {
+   "n": 146,
+   "after": 73.8,
+   "up": 63,
+   "score": 2.23
+  },
+  "2022-23": {
+   "n": 94,
+   "after": 70.6,
+   "up": 63,
+   "score": 2.2
+  },
+  "2024-25": {
+   "n": 46,
+   "after": 74.2,
+   "up": 65,
+   "score": 2.29
+  },
+  "fold_early": {
+   "n": 92,
+   "after": 22.4,
+   "up": 60,
+   "score": 0.77
+  },
+  "fold_check": {
+   "n": 146,
+   "after": 73.8,
+   "up": 63,
+   "score": 2.23
+  },
+  "fold_build": {
+   "n": 140,
+   "after": 71.8,
+   "up": 64,
+   "score": 2.99
+  }
+ },
+ "busy_low_half": {
+  "all": {
+   "n": 150,
+   "after": 71.8,
+   "up": 61,
+   "score": 2.0
+  },
+  "2017-18": {
+   "n": 20,
+   "after": 16.0,
+   "up": 55,
+   "score": 0.19
+  },
+  "2019-20": {
+   "n": 64,
+   "after": 11.8,
+   "up": 58,
+   "score": 0.19
+  },
+  "2022-23": {
+   "n": 42,
+   "after": 152.6,
+   "up": 60,
+   "score": 2.32
+  },
+  "2024-25": {
+   "n": 24,
+   "after": 136.9,
+   "up": 79,
+   "score": 2.73
+  },
+  "fold_early": {
+   "n": 20,
+   "after": 16.0,
+   "up": 55,
+   "score": 0.19
+  },
+  "fold_check": {
+   "n": 64,
+   "after": 11.8,
+   "up": 58,
+   "score": 0.19
+  },
+  "fold_build": {
+   "n": 66,
+   "after": 146.9,
+   "up": 67,
+   "score": 3.22
+  }
+ },
+ "busy_high_half": {
+  "all": {
+   "n": 228,
+   "after": 53.1,
+   "up": 63,
+   "score": 2.8
+  },
+  "2017-18": {
+   "n": 72,
+   "after": 24.2,
+   "up": 61,
+   "score": 0.84
+  },
+  "2019-20": {
+   "n": 82,
+   "after": 122.1,
+   "up": 67,
+   "score": 3.38
+  },
+  "2022-23": {
+   "n": 52,
+   "after": 4.3,
+   "up": 65,
+   "score": 0.11
+  },
+  "2024-25": {
+   "n": 22,
+   "after": 5.9,
+   "up": 50,
+   "score": 0.24
+  },
+  "fold_early": {
+   "n": 72,
+   "after": 24.2,
+   "up": 61,
+   "score": 0.84
+  },
+  "fold_check": {
+   "n": 82,
+   "after": 122.1,
+   "up": 67,
+   "score": 3.38
+  },
+  "fold_build": {
+   "n": 74,
+   "after": 4.8,
+   "up": 61,
+   "score": 0.17
+  }
+ },
+ "both": {
+  "all": {
+   "n": 361,
+   "after": 55.9,
+   "up": 62,
+   "score": 3.16
+  },
+  "2017-18": {
+   "n": 90,
+   "after": 24.6,
+   "up": 60,
+   "score": 0.83
+  },
+  "2019-20": {
+   "n": 145,
+   "after": 70.9,
+   "up": 63,
+   "score": 2.12
+  },
+  "2022-23": {
+   "n": 84,
+   "after": 55.8,
+   "up": 62,
+   "score": 1.66
+  },
+  "2024-25": {
+   "n": 42,
+   "after": 71.0,
+   "up": 64,
+   "score": 2.04
+  },
+  "fold_early": {
+   "n": 90,
+   "after": 24.6,
+   "up": 60,
+   "score": 0.83
+  },
+  "fold_check": {
+   "n": 145,
+   "after": 70.9,
+   "up": 63,
+   "score": 2.12
+  },
+  "fold_build": {
+   "n": 126,
+   "after": 60.9,
+   "up": 63,
+   "score": 2.41
+  }
+ },
+ "frozen_only": {
+  "all": {
+   "n": 19,
+   "after": 102.1,
+   "up": 74,
+   "score": null
+  },
+  "2017-18": {
+   "n": 1,
+   "after": 6.3,
+   "up": 100,
+   "score": null
+  },
+  "2019-20": {
+   "n": 1,
+   "after": 329.7,
+   "up": 100,
+   "score": null
+  },
+  "2022-23": {
+   "n": 15,
+   "after": 99.3,
+   "up": 73,
+   "score": null
+  },
+  "2024-25": {
+   "n": 2,
+   "after": 58.0,
+   "up": 50,
+   "score": null
+  },
+  "fold_early": {
+   "n": 1,
+   "after": 6.3,
+   "up": 100,
+   "score": null
+  },
+  "fold_check": {
+   "n": 1,
+   "after": 329.7,
+   "up": 100,
+   "score": null
+  },
+  "fold_build": {
+   "n": 17,
+   "after": 94.4,
+   "up": 71,
+   "score": null
+  }
+ },
+ "busy_only": {
+  "all": {
+   "n": 17,
+   "after": 158.8,
+   "up": 71,
+   "score": null
+  },
+  "2017-18": {
+   "n": 2,
+   "after": -78.7,
+   "up": 50,
+   "score": null
+  },
+  "2019-20": {
+   "n": 1,
+   "after": 479.9,
+   "up": 100,
+   "score": null
+  },
+  "2022-23": {
+   "n": 10,
+   "after": 194.5,
+   "up": 70,
+   "score": null
+  },
+  "2024-25": {
+   "n": 4,
+   "after": 108.2,
+   "up": 75,
+   "score": null
+  },
+  "fold_early": {
+   "n": 2,
+   "after": -78.7,
+   "up": 50,
+   "score": null
+  },
+  "fold_check": {
+   "n": 1,
+   "after": 479.9,
+   "up": 100,
+   "score": null
+  },
+  "fold_build": {
+   "n": 14,
+   "after": 169.8,
+   "up": 71,
+   "score": null
+  }
+ },
+ "mismatch": {
+  "F1 hourly candle turn_up": {
+   "frozen": [
+    1.3,
+    1.0,
+    0.4
+   ],
+   "busy": [
+    1.1,
+    0.7,
+    0.1
+   ],
+   "busy_hits": [
+    437,
+    372,
+    215
+   ],
+   "tag": ""
+  },
+  "F1 hourly candle turn_down": {
+   "frozen": [
+    0.3,
+    0.0,
+    2.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    2.4
+   ],
+   "busy_hits": [
+    346,
+    309,
+    167
+   ],
+   "tag": ""
+  },
+  "F3 solid candle through mid_up": {
+   "frozen": [
+    1.3,
+    1.1,
+    1.0
+   ],
+   "busy": [
+    0.9,
+    1.0,
+    0.6
+   ],
+   "busy_hits": [
+    100,
+    100,
+    50
+   ],
+   "tag": ""
+  },
+  "F3 solid candle through mid_down": {
+   "frozen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.3
+   ],
+   "busy_hits": [
+    36,
+    27,
+    21
+   ],
+   "tag": ""
+  },
+  "F4 short stretch, daily far side_up": {
+   "frozen": [
+    2.6,
+    2.8,
+    1.8
+   ],
+   "busy": [
+    2.3,
+    2.2,
+    0.0
+   ],
+   "busy_hits": [
+    27,
+    24,
+    11
+   ],
+   "tag": ""
+  },
+  "F4 short stretch, daily far side_down": {
+   "frozen": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy_hits": [
+    18,
+    12,
+    6
+   ],
+   "tag": ""
+  },
+  "G2 contraction-day breakout_up": {
+   "frozen": [
+    2.1,
+    1.8,
+    2.7
+   ],
+   "busy": [
+    3.2,
+    3.0,
+    2.8
+   ],
+   "busy_hits": [
+    117,
+    93,
+    52
+   ],
+   "tag": ""
+  },
+  "G2 contraction-day breakout_down": {
+   "frozen": [
+    1.4,
+    2.1,
+    0.8
+   ],
+   "busy": [
+    1.0,
+    1.9,
+    0.3
+   ],
+   "busy_hits": [
+    210,
+    169,
+    125
+   ],
+   "tag": ""
+  },
+  "G3 with a heavy-volume candle_up": {
+   "frozen": [
+    1.1,
+    0.6,
+    0.0
+   ],
+   "busy": [
+    0.6,
+    0.3,
+    0.0
+   ],
+   "busy_hits": [
+    181,
+    169,
+    92
+   ],
+   "tag": ""
+  },
+  "G3 with a heavy-volume candle_down": {
+   "frozen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy_hits": [
+    209,
+    170,
+    129
+   ],
+   "tag": ""
+  },
+  "N1 NEW0 1-hour turns high_up": {
+   "frozen": [
+    3.1,
+    2.7,
+    2.2
+   ],
+   "busy": [
+    2.2,
+    0.8,
+    2.6
+   ],
+   "busy_hits": [
+    62,
+    54,
+    32
+   ],
+   "tag": ""
+  },
+  "N1 NEW0 1-hour turns high_down": {
+   "frozen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy_hits": [
+    0,
+    0,
+    0
+   ],
+   "tag": ""
+  },
+  "N2 RSI 1-hour turns low_up": {
+   "frozen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy_hits": [
+    0,
+    0,
+    0
+   ],
+   "tag": ""
+  },
+  "N2 RSI 1-hour turns low_down": {
+   "frozen": [
+    3.7,
+    1.9,
+    2.3
+   ],
+   "busy": [
+    4.3,
+    2.8,
+    3.2
+   ],
+   "busy_hits": [
+    383,
+    301,
+    198
+   ],
+   "tag": ""
+  },
+  "N3 bigger chart turns stretched low_up": {
+   "frozen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy_hits": [
+    0,
+    0,
+    0
+   ],
+   "tag": ""
+  },
+  "N3 bigger chart turns stretched low_down": {
+   "frozen": [
+    1.8,
+    0.9,
+    0.8
+   ],
+   "busy": [
+    2.3,
+    1.9,
+    1.2
+   ],
+   "busy_hits": [
+    399,
+    371,
+    210
+   ],
+   "tag": ""
+  },
+  "N4 daily Bollinger turns low_up": {
+   "frozen": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "busy_hits": [
+    0,
+    0,
+    0
+   ],
+   "tag": ""
+  },
+  "N4 daily Bollinger turns low_down": {
+   "frozen": [
+    1.8,
+    1.6,
+    1.5
+   ],
+   "busy": [
+    2.2,
+    2.2,
+    0.9
+   ],
+   "busy_hits": [
+    130,
+    109,
+    75
+   ],
+   "tag": ""
+  }
+ },
+ "verdict_A": {
+  "diff": 2.3,
+  "folds_higher": 2,
+  "all_positive": true,
+  "verdict": "NOT BETTER"
+ },
+ "B": {
+  "rows": 1660,
+  "matched": 1150,
+  "level high": {
+   "n": 382,
+   "next_hour_c": -5.4,
+   "score": -0.32,
+   "per": {
+    "2019-20": [
+     125,
+     -3.6
+    ],
+    "2022-23": [
+     257,
+     -6.3
+    ]
+   },
+   "goes_on": false
+  },
+  "level low": {
+   "n": 400,
+   "next_hour_c": -2.0,
+   "score": -0.13,
+   "per": {
+    "2019-20": [
+     118,
+     2.1
+    ],
+    "2022-23": [
+     282,
+     -3.7
+    ]
+   },
+   "goes_on": false
+  },
+  "change high": {
+   "n": 357,
+   "next_hour_c": -14.5,
+   "score": -0.83,
+   "per": {
+    "2019-20": [
+     149,
+     -47.6
+    ],
+    "2022-23": [
+     208,
+     9.1
+    ]
+   },
+   "goes_on": false
+  },
+  "change low": {
+   "n": 391,
+   "next_hour_c": 8.1,
+   "score": 0.46,
+   "per": {
+    "2019-20": [
+     116,
+     -9.0
+    ],
+    "2022-23": [
+     275,
+     15.3
+    ]
+   },
+   "goes_on": false
+  }
+ }
+}

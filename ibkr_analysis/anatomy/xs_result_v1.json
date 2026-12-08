@@ -1,0 +1,130 @@
+{
+ "units": {
+  "rows": 7345,
+  "ratio_rem_to_own": 3.1338,
+  "corr": 0.9602,
+  "median_price": 202.7
+ },
+ "count": {
+  "spy": 31.2,
+  "dia_new": 12.8,
+  "smh_new": 12.6,
+  "total": 56.7
+ },
+ "smh_all": {
+  "n": 253,
+  "days": 173,
+  "after": 70.0,
+  "pct_of_price": 0.539,
+  "right": 60,
+  "score": 2.05,
+  "per": {
+   "check": [
+    113,
+    60.9
+   ],
+   "build": [
+    140,
+    77.3
+   ]
+  }
+ },
+ "smh_only": {
+  "n": 92,
+  "days": 74,
+  "after": 30.9,
+  "pct_of_price": 0.142,
+  "right": 55,
+  "score": 0.66,
+  "per": {
+   "check": [
+    22,
+    -45.4
+   ],
+   "build": [
+    70,
+    54.8
+   ]
+  }
+ },
+ "smh_shared": {
+  "n": 161,
+  "days": 99,
+  "after": 92.3,
+  "pct_of_price": 0.767,
+  "right": 62,
+  "score": 1.99,
+  "per": {
+   "check": [
+    91,
+    86.6
+   ],
+   "build": [
+    70,
+    99.7
+   ]
+  }
+ },
+ "smh_only_own_cents": {
+  "n": 92,
+  "days": 74,
+  "after": 7.1,
+  "pct_of_price": 0.059,
+  "right": 55,
+  "score": 0.44,
+  "per": {
+   "check": [
+    22,
+    -16.7
+   ],
+   "build": [
+    70,
+    14.6
+   ]
+  }
+ },
+ "chance": {
+  "all": 0.0033,
+  "smh_only": 0.2174
+ },
+ "years": {
+  "years": {
+   "2019": [
+    9,
+    12.5
+   ],
+   "2020": [
+    13,
+    -85.5
+   ],
+   "2022": [
+    34,
+    134.0
+   ],
+   "2023": [
+    10,
+    -125.9
+   ],
+   "2024": [
+    16,
+    -146.4
+   ],
+   "2025": [
+    10,
+    288.1
+   ]
+  },
+  "positive": 3,
+  "counted": 6,
+  "passes": false
+ },
+ "carry": {
+  "hours": 92,
+  "spy_rows": 92,
+  "spy_mean_c": 23.2,
+  "spy_up_pct": 55,
+  "spy_busy_pct": 66,
+  "spy_net_mean": -0.56
+ },
+ "reading": "LOWERED: re-trades SPY's days"
+}

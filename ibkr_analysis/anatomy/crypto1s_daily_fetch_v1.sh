@@ -3,7 +3,7 @@
 # Binance publishes a day's file with a lag, so a missing day is simply tried again the next run. Read-only to anything live.
 cd ~/mm/crypto1s || exit 1
 y=$(date -u -d yesterday +%F)
-for c in BTC ETH SOL XRP; do
+for c in BTC ETH SOL XRP DOGE BNB HYPE; do   # DOGE / BNB / HYPE added 8 Dec for the 15 Dec new-coin read
   last=$(ls "$c" | tail -1 | sed 's/.parquet//')
   start=$(date -u -d "$last + 1 day" +%F)
   [[ "$start" > "$y" ]] && continue

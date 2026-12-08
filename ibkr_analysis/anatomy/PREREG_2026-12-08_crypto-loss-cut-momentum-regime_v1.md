@@ -28,3 +28,15 @@ results; short-horizon crypto switches between momentum and reversal). Owner ear
 
 ## Expected, written first
 - The models already use r15m and longer moves, so part of this is inside them. Chance a rule qualifies ~15%.
+
+## RESULT (8 Dec 2026, ~11:45 AEST): NONE OF THE THREE QUALIFIES
+`crypto_loss_cut_regime_v1.py` (train2). 20% of our trades go with the coin's last 15 minutes, 80% against it (the models mostly buy reversals).
+Regime (6 h) median 0.48, 10 - 90% 0.33 - 0.60.
+- M1 (6 h, 0.45 / 0.55): +60.8 (80%), Sharpe 11.4, worst day -11.7, drop 13.7; removed 67 losses, 91 wins; 1/3 weeks; 62% of random.
+- M2 (6 h, 0.50): +45.7 (60%), 10.8, worst day -5.7, drop 8.4; removed 102 losses, 148 wins; 0/3.
+- M3 (12 h, 0.45 / 0.55): +71.6 (94%), 12.3, worst day -9.3, drop 13.7; removed 53 losses, 64 wins; 1/3; 75%.
+- By kind and regime (descriptive): with the move, regime >= 0.5: 49 trades, won 63%, +23.1%; with, < 0.5: 65, 54%, +4.8%; against, >= 0.5: 221, 61%,
+  +14.5%; against, < 0.5: 239, 59%, +12.4%. The regime matters little for the reversal trades that make up 80% of the book.
+- Against what was written first: as expected (no rule). Reading: the research's momentum / reversal switching is not where our losses come from;
+  our reversal trades earn in both regimes. 24 loss-cut rules scored on this sample today; the forward read on 14 Dec carries V2 (skip the quiet
+  third), P1 (skip :00), K+ (stake up when 3+ coins clear) and A4 (stake by which model cleared).

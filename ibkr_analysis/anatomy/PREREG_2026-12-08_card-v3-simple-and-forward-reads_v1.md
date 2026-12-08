@@ -1,0 +1,31 @@
+# Card v3 (simple: seven steady votes, weight 1 each) and two forward paper readings from the stored rows (written 8 Dec 2026, 15:06 AEST, before v3 is computed and before any forward session)
+
+Owner, 8 Dec 2026: "Interesting so maybe we need to scale down the score for some"; "Go all approved jeep working under imrpovement after failure analysis until i am abcj".
+A NEW candidate beside the frozen card. Nothing frozen is edited; Model V1 is not changed. FITTED: the votes below were chosen after seeing today's diagnosis
+(`cdx_result_v1.json`), so every past number for v3 is description and will look better than it is. Only forward trades judge it.
+
+## The rule by which votes were kept (applied to the diagnosis, not hand-picked)
+
+A vote side is kept if, in busy hours, the next hour went its way in ALL FOUR periods (2017-18, 2019-20, 2022-23, 2024-25). Each kept side gets weight 1.
+- **Up votes kept (4):** G2 contraction-day breakout; F4 short stretch, daily far side; N1 NEW0 1-hour turns high; F3 solid candle through mid.
+- **Down votes kept (3):** N2 RSI 1-hour turns low; N3 bigger chart turns stretched low; N4 daily Bollinger turns low.
+- **Dropped:** F1 hourly candle turn (both sides; its down side flipped after 2020), G3 heavy-volume candle (both sides), the down sides of G2, F3, F4.
+
+## v3 signals, busy hours only (SPY's filed cut), five slots
+
+- **v3 BUY:** at least one kept up vote and no kept down vote. Bought at the close of t+1, sold at t+61.
+- **v3 SELL:** N2 down and no kept up vote (the form the put test described as +9.0% on 212 puts, seen after its run). Sold at t+1, bought back at t+61.
+
+## Past description (one run, `c3_train2_v1.py`, shares after 9c, four periods; no verdict)
+
+v3 BUY beside the frozen-form 1-point buy (points fitted without the tested period): trades, mean, up-hour %, score, by period; hours v3 adds and hours it drops, each
+with their result; the same for v3 SELL beside "N2 down" alone.
+
+## Forward paper readings (shares, from the stored rows of the frozen recorders; no new recorder, no cost)
+
+Read by `fwd_reads_look_train2_v1.py` from `hc_fwd/hc_decisions.csv` (every vote of every decision row) and `hb_fwd/hb_decisions.csv` (the busy flag), counted from the
+New York session of 8 Dec 2026. Figures are printed only for a reading that has reached its count:
+- **R1, RSI-down sell** (busy hour, N2 down; the rule of `PREREG_2026-12-08_busy-hour-rsi-down-puts_v1.md`): first look at 15 trades, verdict at 45.
+- **R2, v3 BUY** and **R3, v3 SELL**: first look at 15 trades each, verdict at 45.
+- Verdict bar for each: HOLDS if the after-cost mean is above zero and the day-unit score is 1.5 or more; otherwise FAILS. One verdict each, on the first 45 trades.
+Forward put quotes are not bought: the owner's US$10 covers calls on part 4 and DIA hours only.

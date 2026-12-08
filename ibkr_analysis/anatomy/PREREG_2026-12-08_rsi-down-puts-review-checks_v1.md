@@ -54,3 +54,7 @@ That is why two regime cells carry about 89% of the result. It is a put that pay
 **Label.** Seen-data candidate; passes its bar and the three checks on data already seen; SPY leg alone a weak lean; pays in sell-off stretches only; no held-out evidence. Forward readings R1 / R3 decide.
 **Next test (written before any forward trade exists):** forward readings R1 / R3 are also read split by the prior session's VIX close (above 20 / 20 or below), filed as addition 2 in `PREREG_2026-12-08_card-v3-simple-and-forward-reads_v1.md`.
 Still owed to the reviewer: the feature builder behind the 1-hour RSI, the bar writers, the years behind the busy cut (finding 7).
+
+**Addition 1 (15:29 AEST, written before the numbers; asked by the second review, item 2 finding 3 and 7).** Description from the filed `rdp_trades_v1.csv`, script `rdpf_train2_v1.py`, one run:
+the 14:35 slot split by Fed-decision days (the calendar in `s3_scorecard_train2_v1.py`; years it does not cover are said) and other days; and the filed puts by stretch
+(2019, 2020, Jan-Apr 2022, May-Dec 2022, 2023, 2024, 2025 to April, 2025 after April) and by prior-day VIX above / at-or-below 20, so the "sell-off" sentence is replaced by figures.

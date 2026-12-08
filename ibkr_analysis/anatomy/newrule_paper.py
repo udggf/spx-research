@@ -20,9 +20,12 @@ import xgboost as xgb
 
 from newrule_feats import features, FEATS
 from newrule_m2 import M2
+from newrule_m3 import M3 as M3Model, features as m3_features   # v1.14: chart-structure model (PREREG_2026-12-08_crypto-m3-chart-structure_v1.md)
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
+M3_MODE = os.getenv("CRYPTO_NEWRULE_M3", "log").strip().lower()      # owner's switch: "vote" = M3 is a third vote; anything else = recorded only
 
-VERSION = "newrule_paper_v1.13"   # v1.13 (8 Dec, owner: "I agree switch to alarm"): live_exec blocks orders by the edge-loss alarm (CUSUM 2.0, latches HALT) instead of the daily stop; the order rule is unchanged
+VERSION = "newrule_paper_v1.14"   # v1.14 (8 Dec, owner: "recommend building it now as a third vote"): M3 (chart structure) is computed every window from minute candles of the live 1-second mids (back-filled from the public 1-second klines at start and every 20 min) and recorded; it is a third vote only when the owner sets CRYPTO_NEWRULE_M3=vote
+# was "newrule_paper_v1.13"   # v1.13 (8 Dec, owner: "I agree switch to alarm"): live_exec blocks orders by the edge-loss alarm (CUSUM 2.0, latches HALT) instead of the daily stop; the order rule is unchanged
 # was "newrule_paper_v1.12"   # v1.12 (8 Dec, owner: "sounds good" to a stricter rules check): a market is traded only if its whole rules text, resolution source and outcomes equal the copy saved on 8 Dec in data/health/rules_ref.json (missing file = no trade); the order rule is unchanged
 # was "newrule_paper_v1.11"   # v1.11 (7 Dec, owner: "yes do the faster one"): the official result is also read from the order-book service, which named the winner 29-65 s after the close against 61-321 s for the listing service (one window measured); results are due 20 s after the close, not 120 s
 # was "newrule_paper_v1.10"   # v1.10 (7 Dec, owner: "the ledger should update the second it resolves"): results are booked every 5 s between windows (settle_soon), not once per 15-minute pass; the order rule is unchanged
@@ -63,6 +66,14 @@ class Bars:
     """Closed 1-second Binance bars from the public websocket: {coin: {open second: (log mid, log high, log low)}}."""
     def __init__(self):
         self.b = {c: {} for c in COINS}; self.t_msg = 0.0
+        self.agg = {c: {} for c in COINS}   # v1.14: {minute id = (second + 5) // 60: [open, high, low, close]} of 1-second MIDS, for M3
+
+    def add_mid(self, coin: str, sec: int, mid: float):
+        a = self.agg[coin]; i = (sec + 5) // 60; v = a.get(i)
+        if v is None: a[i] = [mid, mid, mid, mid]
+        else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid
+        if len(a) > 300:
+            for old in sorted(a)[:-240]: del a[old]
 
     async def run(self):
         while True:
@@ -74,6 +85,7 @@ class Bars:
                             if not k["x"]: continue
                             h, l = float(k["h"]), float(k["l"]); d = self.b[k["s"][:-4]]
                             d[int(k["t"]) // 1000] = (math.log((h + l) / 2), math.log(h), math.log(l)); self.t_msg = time.time()
+                            self.add_mid(k["s"][:-4], int(k["t"]) // 1000, (h + l) / 2)
                         except (KeyError, ValueError, TypeError):
                             continue
                         if len(d) > 900:
@@ -81,6 +93,32 @@ class Bars:
             except Exception as exc:  # noqa: BLE001
                 print(f"price stream: {exc!r}; reconnecting", flush=True)
             await asyncio.sleep(1.0)
+
+
+async def backfill_agg(c, bars: "Bars", minutes: int = 150):
+    """v1.14: fill bars.agg with minutes the stream has not (fully) seen, from the public 1-second klines (mid = (high + low) / 2, as in development).
+    Minutes the stream is still building (the last two) are left to the stream."""
+    now = int(time.time()); start = now - minutes * 60; live_from = (now + 5) // 60 - 1
+    for coin in COINS:
+        t = start; got = {}
+        while t < now - 60:
+            js = None
+            for url in BN:
+                try:
+                    js = (await c.get(url, params={"symbol": f"{coin}USDT", "interval": "1s", "startTime": t * 1000, "limit": 1000}, timeout=8.0)).json()
+                    if isinstance(js, list): break
+                except Exception:  # noqa: BLE001
+                    js = None
+            if not js: break
+            for k in js:
+                s = int(k[0]) // 1000; mid = (float(k[2]) + float(k[3])) / 2; i = (s + 5) // 60
+                if i >= live_from: continue
+                v = got.get(i)
+                if v is None: got[i] = [mid, mid, mid, mid]
+                else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid
+            t = int(js[-1][0]) // 1000 + 1
+        for i, v in got.items(): bars.agg[coin][i] = v                  # the klines are complete for closed minutes: they replace partial stream minutes
+    return sum(len(v) for v in bars.agg.values())
 
 
 async def m1_candles(c, coin, t0):
@@ -162,10 +200,11 @@ def pick_order(r: dict):
     (cap rounded down with the largest fee: never under 3c kept). Order if at least one clears; no order if the two clear opposite sides.
     Returns (side or None, cap or None, per-model detail, reason for no order)."""
     c = {}
-    for name, sk, pk in (("S1-base", "side2", "p2_side"), ("M2", "side3", "p3_side")):
+    for name, sk, pk in (("S1-base", "side2", "p2_side"), ("M2", "side3", "p3_side")) + ((("M3", "side4", "p4_side"),) if "side4" in r else ()):
         asks = r["books"][r[sk]]["asks"]; cap = min(math.floor((r[pk] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)
         c[name] = dict(side=r[sk], cap=cap, best=asks[0][0] if asks else None, ok=bool(asks) and asks[0][0] <= cap + 1e-9)
-    ok = [n for n in c if c[n]["ok"]]
+    if "M3" in c: c["M3"]["vote"] = M3_MODE == "vote"                # v1.14: M3 always recorded; it decides only when the owner sets CRYPTO_NEWRULE_M3=vote
+    ok = [n for n in c if c[n]["ok"] and c[n].get("vote", True)]
     if not ok: return None, None, c, "best ask above both caps"
     if len({c[n]["side"] for n in ok}) > 1: return None, None, c, "the two models clear opposite sides"
     return c[ok[0]]["side"], max(c[n]["cap"] for n in ok), c, None
@@ -233,17 +272,25 @@ async def settle(c, out: Path, done: set):
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model-dir", required=True); ap.add_argument("--out", required=True); ap.add_argument("--until", required=True)
     a = ap.parse_args(); out = Path(a.out).expanduser(); out.mkdir(parents=True, exist_ok=True)
-    until = datetime.fromisoformat(a.until).replace(tzinfo=timezone.utc).timestamp(); M = Model(Path(a.model_dir).expanduser())
+    until = datetime.fromisoformat(a.until).replace(tzinfo=timezone.utc).timestamp(); M = Model(Path(a.model_dir).expanduser()); M3m = M3Model(Path(a.model_dir).expanduser())
     done = set()
     if (out / "outcomes.jsonl").exists():
         for line in open(out / "outcomes.jsonl"):
             try: r = json.loads(line); done.add((r["coin"], r["t0"]))
             except ValueError: pass
-    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}, order model M2 sha {M.m2.J['sha256']['m1'][:12]}", flush=True)
+    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}, order model M2 sha {M.m2.J['sha256']['m1'][:12]}, M3 {'VOTES' if M3_MODE == 'vote' else 'recorded only (no vote)'}", flush=True)
     bars = Bars(); asyncio.create_task(bars.run()); keep = set()
     async def at(ts):
         while time.time() < ts: await asyncio.sleep(min(0.02 if ts - time.time() < 2 else 0.5, max(ts - time.time(), 0)))
     async with httpx.AsyncClient() as c:
+        async def keep_agg():                                                        # v1.14: back-fill M3's minute candles at start and every 20 minutes,
+            while True:                                                              # never in the busy seconds around an open
+                if 60 <= time.time() % 900 <= 780:
+                    try: print(f"M3 minute candles back-filled: {await backfill_agg(c, bars)} minutes held", flush=True)
+                    except Exception as exc: print(f"M3 back-fill error: {exc!r}", flush=True)  # noqa: BLE001
+                    await asyncio.sleep(1200)
+                else: await asyncio.sleep(20)
+        keep.add(asyncio.create_task(keep_agg()))
         async def rb(tok, t0_):
             b = await read_book(c, tok, t0_); return {"asks": b["asks"], "bids": b["bids"]}, b.get("err", ""), b["at"]
         EX, how = await asyncio.to_thread(build_executor, out, rb); print(f"order path: {how}", flush=True)
@@ -283,6 +330,13 @@ async def main():
                         rows[x] = dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, bar_last=max(sec[x]) - t0 if sec[x] else None,
                                        feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
                                        **(M.decide(f) if np.isfinite(f["H60"]) and np.isfinite(f["rv60"]) else dict(skip="no head start or no 60-minute volatility (bars missing)")))
+                        if "side3" in rows[x]:                                          # v1.14: M3 (no M3 inputs -> no M3 entry; the two models decide as before)
+                            try:
+                                f3 = m3_features(bars.agg[x], t0)
+                                if f3 is not None:
+                                    p4 = M3m.p(f3); rows[x].update(p4=p4, side4="Up" if p4 >= 0.5 else "Down", p4_side=max(p4, 1 - p4), m3_feats=f3)
+                                else: rows[x]["m3_missing"] = True
+                            except Exception as exc: rows[x]["m3_error"] = repr(exc)[:80]  # noqa: BLE001
                 toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
                 books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
                 for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk
@@ -300,13 +354,13 @@ async def main():
                         late = time.time() > t0 - LATEST                             # the tested rule decides about 5 s before the open; never send a late order
                         it = None if (oside is None or not tok_ok or late) else live_exec.make_intent(t0, x, oside.upper(), mk[x]["tok_up" if oside == "Up" else "tok_dn"], r["books"][oside]["asks"],
                                                                                              cap=cap, market_id=mk[x]["market_id"], slip=None)   # v1.9: limit = the cap (fills if the ask ticks up, still 3c kept)
-                        r["order"] = dict(rule="real-ask 3c, either model", side=oside, cap=cap, models=per, sent=it is not None, mode=EX.mode, why=None if it is not None else (
+                        r["order"] = dict(rule="real-ask 3c, either model" + (" or M3" if M3_MODE == "vote" else ""), side=oside, cap=cap, models=per, sent=it is not None, mode=EX.mode, why=None if it is not None else (
                             why or ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"too late ({time.time() - t0:+.1f} s)" if late else "no intent")))
                         if it is not None:
                             task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done)
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
                 msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
-                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} | M2 {r.get('side3', '-')} p {r.get('p3_side', 0):.3f} ask {r.get('best_ask3')} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"
+                                 f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} | M2 {r.get('side3', '-')} p {r.get('p3_side', 0):.3f} ask {r.get('best_ask3')} | M3 {r.get('side4', '-')} p {r.get('p4_side', 0):.3f} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"
                                  f"{' ' + r['skip'] if 'skip' in r else ''}" for x, r in rows.items())
                 print(f"{datetime.fromtimestamp(t0, timezone.utc):%m-%d %H:%M}Z feat {t_feat}s  {msg}", flush=True)
                 await settle(c, out, done)

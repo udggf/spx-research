@@ -42,7 +42,8 @@ for r in D:
     o = r.get("order")
     if not o or "models" not in o: continue            # decisions of rules before v1.8 (dry run) are not checked
     n_dec += 1; ok = []
-    for name, sk, pk in (("S1-base", "side2", "p2_side"), ("M2", "side3", "p3_side")):
+    voters = (("S1-base", "side2", "p2_side"), ("M2", "side3", "p3_side")) + ((("M3", "side4", "p4_side"),) if o["models"].get("M3", {}).get("vote") else ())   # v1.14
+    for name, sk, pk in voters:
         asks = r["books"][r[sk]]["asks"]; cap = min(math.floor((r[pk] - 0.0175 - 0.03) * 100 + 1e-9) / 100, 0.60)
         m = o["models"][name]
         if abs(m["cap"] - cap) > 1e-9 or m["side"] != r[sk]: bad.append(f"{r['coin']} {hm(r['t0'])} {name}: cap {m['cap']} recorded, {cap} recomputed")

@@ -77,3 +77,17 @@ IN LINE is not a confirmation.
 
 ## Files
 `p5s_train2_v1.py` (modes `rehearse`, `read`); results `p5s_rehearsal_v1.json`, `p5s_result_v1.json` and `p5s_trades_v1.csv` (read-only after the read).
+
+## Amendment 1 (9 Dec 2026, before the read; no number of the slice exists)
+Independent read of `p5s_train2_v1.py` (a separate reviewer, read-only): **FIX FIRST**, two blocking findings, both fixed; no leak found.
+1. `read` could not start: the frozen `sft_train2_v1.py` refuses to load with `HOLDOUT_READ=1` set. The switch is now taken out of the
+   environment before the imports and checked from a variable. Nothing on the read path calls the guard; every other guard stays live.
+2. The one-read lock had a gap (the trade list was written before the lock). Now: a start marker is created just before pricing, the read
+   refuses if a result, a trade list or the marker exists, and results are built in memory before anything is written.
+Also taken up: the word uses the unrounded mean; the rehearsal stores checksums of the pricing, loader, guard and input files and the read
+compares them; a fifth rehearsal check (R5) confirms every session of the slice has a chain file in the manifest (dates only).
+Own correction: check R4 first compared two parts of the independent pull with the wrong day (they hold next-day quotes). Each part is now
+compared with its own day: 100% the same at the same minute, 3-20% one minute off.
+Wording: "nothing after 19 Feb 2026 is loaded" means no later bar or input can reach a vote or a price. The February bar file is read whole
+and cut at 19 Feb; the input file is loaded and masked to the slice.
+**Rehearsal after these changes: all five checks PASS** (R1 31 of 31 hours, R2 14 of 14 returns exact, R3 3 of 3, R4 100%, R5 61 sessions).

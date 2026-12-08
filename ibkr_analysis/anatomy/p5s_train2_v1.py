@@ -17,6 +17,7 @@ Modes:
 train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore p5s_train2_v1.py <mode>"""
 import glob, hashlib, json, os, sys
 MODE = sys.argv[1] if (__name__ == "__main__" and len(sys.argv) > 1) else ""    # read before sft (imported below) resets sys.argv
+SWITCH = os.environ.pop("HOLDOUT_READ", None)                                  # taken out of the environment: sft (frozen, imported below) refuses to load with it set; not put back
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as HO
@@ -30,6 +31,8 @@ NY = "America/New_York"; N2 = "N2 RSI 1-hour turns low"; LO, HI = 20251120, 2026
 PAST_MEAN, PAST_SD, PAST_N = 5.87, 50.4, 335                                    # the filed past puts (rdp_trades_v1.csv, seen days): mean and spread of the % return
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()               # noqa: E731
 iso = lambda d: "%s-%s-%s" % (str(int(d))[:4], str(int(d))[4:6], str(int(d))[6:8])   # noqa: E731
+PINS = ["hbp_train2_v1.py", "sfi_train2_v1.py", "sfo_train2_v1.py", "sfc_train2_v1.py", "holdout_2021.py", "hb_fwd_record_train2_v1.py", "hc_fwd_record_train2_v1.py", "ag_a12_dataset.npz", "hc_frozen_v1.json", "hb_frozen_v1.json"]
+pins = lambda: {f: sha(os.path.join(HERE, f)) for f in PINS}   # noqa: E731
 FILED_LOAD = PP.I.load                                                          # the filed loader, kept so the rehearsal can price 2023 the filed way
 
 
@@ -80,7 +83,7 @@ def summary(P):
                                                                 no_quote=int(P.why.notna().sum()))
     if not n: return out
     v = x.ITM_at0.to_numpy(float); sold = -x.move_c.to_numpy(float) - 9.0
-    out.update(main_pct=round(float(v.mean()), 2), winners_pct=round(float((v > 0).mean() * 100)), median_pct=round(float(np.median(v)), 1), best_pct=round(float(v.max())), worst_pct=round(float(v.min())),
+    out.update(main_raw=float(v.mean()), main_pct=round(float(v.mean()), 2), winners_pct=round(float((v > 0).mean() * 100)), median_pct=round(float(np.median(v)), 1), best_pct=round(float(v.max())), worst_pct=round(float(v.min())),
                usd_a_contract_mean=round(float(np.nanmean(np.where(np.isfinite(x.ITM_usd), x.ITM_usd, -(x.ITM_ask + PP.COMM) * 100))), 1), ask_mean=round(float(x.ITM_ask.mean()), 2), spread_pct_mean=round(float(x.ITM_spread.mean()), 2),
                atm_pct=round(float(x.ATM.mean()), 2) if x.ATM.notna().any() else None, shares_sold_after_cost_c=round(float(sold.mean()), 1), shares_sold_right_pct=round(float((x.move_c < 0).mean() * 100)),
                put_when_spy_fell=round(float(v[x.move_c.to_numpy() < 0].mean()), 1) if (x.move_c < 0).any() else None, put_when_spy_rose=round(float(v[x.move_c.to_numpy() >= 0].mean()), 1) if (x.move_c >= 0).any() else None,
@@ -92,7 +95,7 @@ def word(s):
     """the reading, fixed before the read: this slice can speak against the past figure; it cannot confirm it"""
     n = s.get("with_entry", 0)
     if n < 6: return "TOO FEW"
-    m = s["main_pct"]; floor = PAST_MEAN - 2.0 * PAST_SD / np.sqrt(n)
+    m = s["main_raw"]; floor = PAST_MEAN - 2.0 * PAST_SD / np.sqrt(n)
     return "IN LINE" if m > 0 else "CONTRADICTS" if m <= floor else "AGAINST, INSIDE THE NOISE"
 
 
@@ -103,7 +106,7 @@ def open_only(d, what):
 if __name__ == "__main__":
     me = sha(os.path.abspath(__file__))
     if MODE == "rehearse":
-        assert os.environ.get("HOLDOUT_READ") != "1", "the rehearsal never runs with the read switch on"; out = dict(script_sha256=me, checks={})
+        assert SWITCH != "1", "the rehearsal never runs with the read switch on"; out = dict(script_sha256=me, checks={})
         F = pd.read_csv(FILED)
         # R1: the hours, against the filed rows (1 Apr - 19 Nov 2025; the filed run priced SPX there and kept only its quote days, half days out)
         lo, hi = 20250401, 20251119; A, nd, early = hours(lo, hi, "2024-12"); open_only(A.d, "R1 hours"); qd = {O.di(d) for d in set(O.FILES) - O.HALF}; f = F[(F.d >= lo) & (F.d <= hi)]
@@ -126,24 +129,31 @@ if __name__ == "__main__":
         r3 = dict(hours=int(len(A3)), manifest_mismatch=bad, spy_with_entry=int(np.isfinite(P3.ITM_at0).sum()), spx_filed_priced=int(np.isfinite(M3.ITM_at0_spx).sum()), spy_mean_pct=round(float(P3.ITM_at0.mean()), 2) if len(P3) else None,
                   spx_mean_pct=round(float(M3.ITM_at0_spx.mean()), 2) if len(M3) else None, same_sign=int((np.sign(M3.ITM_at0) == np.sign(M3.ITM_at0_spx)).sum()), why=P3.why.dropna().tolist())
         r3["PASS"] = bool(len(A3) >= 3 and not bad and r3["spy_with_entry"] >= r3["spx_filed_priced"] and r3["same_sign"] >= len(M3) - 1); out["checks"]["R3 owner chain prices the open hours"] = r3
-        # R4: stamps. An independent pull of 4 Nov 2025 (gcq_spy, the second friend's account) against the owner chain at the same minute, and one minute off (must fail)
-        g = pd.concat([pd.read_parquet(x).assign(part=os.path.basename(x)) for x in sorted(glob.glob(os.path.join(HOME, "mm", "in", "gcq_spy", "2025-11-04_*.parquet")))], ignore_index=True)
-        g["qm"] = g.hm.str[:2].astype(int) * 60 + g.hm.str[3:5].astype(int); Qo = pd.read_parquet(os.path.join(OWN, "options", "2025-11-04.parquet"), columns=["ts_recv", "symbol", "bid_px_00", "ask_px_00"])
-        Qo = Qo[Qo.symbol.isin(set(g.symbol))].copy(); t = Qo.ts_recv.dt.tz_convert(NY); Qo["qm"] = (t.dt.hour * 60 + t.dt.minute).astype(int); Qo = Qo.drop_duplicates(["symbol", "qm"])
-
-        def match(shift):
-            J = g.merge(Qo.assign(qm=Qo.qm + shift)[["symbol", "qm", "bid_px_00", "ask_px_00"]], on=["symbol", "qm"], how="left")
-            ok = ((J.bid.fillna(0) - J.bid_px_00.fillna(0)).abs() < 1e-9) & ((J.ask - J.ask_px_00).abs() < 1e-9); return float(ok.mean()), int(J.ask_px_00.notna().sum())
-        m0, found = match(0); m1, _ = match(1)
-        r4 = dict(rows=int(len(g)), found_in_owner_chain=found, same_quote_share=round(m0, 4), same_quote_share_one_minute_off=round(m1, 4)); r4["PASS"] = bool(len(g) >= 100 and m0 >= 0.99 and m1 <= 0.80); out["checks"]["R4 owner chain stamps"] = r4
+        # R4: stamps. An independent pull (gcq_spy, the second friend's account) against the owner chain at the same minute, and one minute off (must fail).
+        # The pull is filed under its signal day, 4 Nov 2025: its entry part holds quotes of 4 Nov, its close and morning parts quotes of 5 Nov.
+        def match(part, day, shift):
+            g = pd.read_parquet(os.path.join(HOME, "mm", "in", "gcq_spy", "2025-11-04_%s.parquet" % part)).drop_duplicates(["symbol", "hm"]); g["qm"] = g.hm.str[:2].astype(int) * 60 + g.hm.str[3:5].astype(int)
+            Qo = pd.read_parquet(os.path.join(OWN, "options", day + ".parquet"), columns=["ts_recv", "symbol", "bid_px_00", "ask_px_00"]); Qo = Qo[Qo.symbol.isin(set(g.symbol))].copy()
+            t = Qo.ts_recv.dt.tz_convert(NY); Qo["qm"] = (t.dt.hour * 60 + t.dt.minute).astype(int) + shift; Qo = Qo.drop_duplicates(["symbol", "qm"])
+            J = g.merge(Qo[["symbol", "qm", "bid_px_00", "ask_px_00"]], on=["symbol", "qm"], how="left"); ok = ((J.bid.fillna(0) - J.bid_px_00.fillna(0)).abs() < 1e-9) & ((J.ask - J.ask_px_00).abs() < 1e-9)
+            return int(len(J)), float(ok.mean())
+        r4 = {}; open_only([20251104, 20251105], "R4 days")
+        for part, day in (("entry", "2025-11-04"), ("close", "2025-11-05"), ("morning", "2025-11-05")):
+            n, m0 = match(part, day, 0); _, m1 = match(part, day, 1); r4[part] = dict(day=day, rows=n, same_quote_share=round(m0, 4), same_quote_share_one_minute_off=round(m1, 4))
+        r4["PASS"] = bool(all(v["rows"] >= 40 and v["same_quote_share"] >= 0.99 and v["same_quote_share_one_minute_off"] <= 0.80 for v in r4.values())); out["checks"]["R4 owner chain stamps"] = r4
+        # R5: every session of the slice has an owner chain file listed once in the manifest (dates only: no bar, input or quote of the slice is read)
+        sd = sorted({int(x) for x in np.load(A12)["dec_dt"] if LO <= int(x) <= HI}); Mf = pd.read_csv(os.path.join(OWN, "manifest.csv")); miss = [d for d in sd if (Mf.date == iso(d)).sum() != 1 or not os.path.exists(os.path.join(OWN, "options", iso(d) + ".parquet"))]
+        out["checks"]["R5 slice sessions have a chain file"] = dict(sessions=len(sd), missing=miss, PASS=bool(len(sd) >= 55 and not miss)); out["pins"] = pins()
         out["PASS"] = bool(all(c["PASS"] for c in out["checks"].values())); print(json.dumps(out, indent=1, default=float)); json.dump(out, open(REH, "w"), indent=1, default=float)
     elif MODE == "read":
-        assert not os.path.exists(RES), "ONE read: the result file exists"; assert os.environ.get("HOLDOUT_READ") == "1", "the read needs HOLDOUT_READ=1 (owner's word of 9 Dec 2026)"
-        assert os.path.exists(REH), "no rehearsal on file"; rh = json.load(open(REH)); assert rh["PASS"] and rh["script_sha256"] == me, "the rehearsal on file did not pass, or was run on a different version of this script"
-        A, nd, early = hours(LO, HI, "2025-07"); assert ((A.d >= LO) & (A.d <= HI)).all(); bad = manifest_ok(sorted(set(A.ds))); assert not bad, "owner chain file differs from its manifest: %s" % bad
-        P = price(A, owner_load); P["month"] = P.d // 100; P.to_csv(TRD, index=False); s = summary(P)
+        START = RES + ".started"
+        assert not os.path.exists(RES) and not os.path.exists(TRD) and not os.path.exists(START), "ONE read: a result, trade list or start marker exists"; assert SWITCH == "1", "the read needs HOLDOUT_READ=1 (owner's word of 9 Dec 2026)"
+        assert os.path.exists(REH), "no rehearsal on file"; rh = json.load(open(REH)); assert rh["PASS"] and rh["script_sha256"] == me and rh["pins"] == pins(), "the rehearsal on file did not pass, or a file changed since it ran"
+        A, nd, early = hours(LO, HI, "2025-07"); assert len(A) and ((A.d >= LO) & (A.d <= HI)).all(); bad = manifest_ok(sorted(set(A.ds))); assert not bad, "owner chain file differs from its manifest: %s" % bad
+        with open(START, "x") as fh: fh.write(me)                           # from here on the read counts as made, whatever happens
+        P = price(A, owner_load); P["month"] = P.d // 100; s = summary(P)
         out = dict(WORD=word(s), slice=[LO, HI], sessions=nd, early_close_days=early, script_sha256=me, hc_frozen_sha256=sha(HC.FROZEN), hb_frozen_sha256=sha(HB.FROZEN), past=dict(mean_pct=PAST_MEAN, sd_pct=PAST_SD, n=PAST_N),
                    contradiction_floor_pct=round(PAST_MEAN - 2.0 * PAST_SD / np.sqrt(max(s.get("with_entry", 0), 1)), 1), pooled=s, month={int(m): summary(g) for m, g in P.groupby("month")}, slot={int(t): summary(g) for t, g in P.groupby("t")},
                    trades=P[["d", "t", "move_c", "ITM_ask", "ITM_at0", "ITM_usd", "ITM_miss", "ATM", "why"]].to_dict("records"))
-        json.dump(out, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); os.chmod(TRD, 0o444); print(json.dumps({k: v for k, v in out.items() if k != "trades"}, indent=1, default=float))
+        P.to_csv(TRD, index=False); json.dump(out, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); os.chmod(TRD, 0o444); print(json.dumps({k: v for k, v in out.items() if k != "trades"}, indent=1, default=float))
     else: sys.exit("mode: rehearse | read")

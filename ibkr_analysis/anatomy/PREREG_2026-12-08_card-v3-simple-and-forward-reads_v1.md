@@ -42,3 +42,9 @@ Forward put quotes are not bought: the owner's US$10 covers calls on part 4 and 
 - Buy and sell fall on different days: 158 buy days, 191 sell days, 1 day with both. Together about 44 trade days a year.
 
 The forward look script (`fwd_reads_look_train2_v1.py`) is in place; no forward rows exist yet. Nothing here changes Model V1 or any frozen file.
+
+## Addition 1 (written 15:07 AEST, before its run): v3 BUY on the calls already priced. Description, FITTED, no verdict.
+
+The 1-point busy-hour buys were priced as calls this morning (SPY 2017-23, `hbq_trades_v1.csv`) and this afternoon (SPX 2024-25, `hbs_trades_v1.csv`). Split those same
+priced calls into "also a v3 BUY" and "dropped by v3" (`c3c_train2_v1.py`, no new pricing): mean, winners, score, by period. The 27 hours v3 adds are not priced.
+This says whether dropping the weaker third helps the option result as it helped the shares; it cannot be a test, since v3 was built on these hours.

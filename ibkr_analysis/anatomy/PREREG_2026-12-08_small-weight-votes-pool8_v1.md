@@ -24,3 +24,28 @@ small = the sum of the valid candidates' weights, up as plus and down as minus. 
 - Written reading: the small votes EARN A PLACE if v3 BUY with small at or above zero beats v3 BUY with small below zero by 20c or more AND the same holds mirrored on the sell side,
   or if the added hours make 20c or more after 9c on 60 or more trades with the same sign in 2017-20 and 2022-25. Otherwise VALID BUT IDLE (they agree with what the card already says).
 - If any earn a place they go into a new forward reading beside the others, in its own file; card v2's record (three of these at weight 1) is untouched.
+
+## RESULT (8 Dec 2026, 19:44 AEST, one run, `sw8_result_v1.json`): three VALID small votes; by the written reading they EARN A PLACE, as a sorter of the card's signals, not as trades of their own. FITTED, seen years.
+
+**Validity by year (busy hours).**
+- VALID: biggest 7 stocks leading SPY over the last hour -> up, weight 0.5 (690 hits, +29c, score 1.87, right in 5 of 6 years);
+  biggest 7 lagging -> down, 0.25 (849, +17.5c, 1.38, 5 of 6); QQQ lagging -> down, 0.25 (860, +14.9c, 1.29, 5 of 6). All three are one idea: is big tech ahead of or behind the index.
+- NOT VALID: HYG down (4 of 6 years).
+- **NOT VALID, and worth knowing: the three reads in card v2.** Gap up holds, long upper tail and the dip in a rising hour were each right in every year to 2022 and WRONG in each of 2023, 2024 and 2025
+  (gap up holds -40 / -23 / -64c; long upper tail -35 / -35 / -60c; dip -27 / -32 / -104c). Same shape as the candle-turn break: worked, stopped, stayed stopped.
+  Card v2's forward record carries them at weight 1 and is frozen; expectation written now: v2 does no better than v1 forward.
+
+**What the small votes do (small = +0.5 big 7 leading, -0.25 big 7 lagging, -0.25 QQQ lagging).**
+- v3 BUY, 268 trades at +76c: small above zero +138.9c (98; +180c in 2017-20, +116c in 2022-25) | zero +55.0c (92) | below zero +21.9c (78; score 0.63).
+  Buy only when small is zero or above: 190 trades, +98.3c, score 3.90, +99c and +98c in the two blocks.
+- v3 SELL, 398 at +65c: small below zero +95.5c (179; score 4.49, +110c and +87c) | zero +34.7c (138) | above zero +47.8c (81; 2022-25 -0.9c).
+  The sell-side gap by the written measure is 21c against a bar of 20c: it passes narrowly.
+- Alone they are nothing: hours with no card vote, small 0.5 or more +14.8c (440; 2017-20 negative), small -0.5 or less -26.0c as a sell (361).
+- Mechanism: a card vote says SPY's own chart has turned; big tech leading says the heaviest part of the index is already going that way, so the turn is being carried, not resisted.
+  When big tech lags a buy vote, the index is being held up by the rest and the next hour gives it back. It confirms; it does not predict by itself.
+
+**Caveats.** Seven candidates, chosen from earlier near misses on these years; the stock files start Nov 2018 so 2017-18 rows all sit in "small = zero"; the buy-side split is large,
+the sell-side split is thin. By the power screen this cannot be confirmed inside 24 months: it is a LEAD for the forward record.
+
+**Next:** (1) the 244 busy-hour calls already priced, split by small (does the sort carry into option money; no new pricing); (2) a forward reading "card vote confirmed by big tech" in its own
+files: nightly free minute bars of the seven stocks and QQQ, cut parity checked on a past month before the first session counts.

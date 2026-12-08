@@ -23,7 +23,9 @@ if __name__ == "__main__":
     for nm, m, sg in (("R1 RSI-down sell", n2, -1.0), ("R2 v3 BUY", (ups >= 1) & (downs == 0), 1.0), ("R3 v3 SELL", n2 & (ups == 0), -1.0)):
         X = A[m]; n = len(X)
         if n < FIRST: out[nm] = dict(trades=int(n), figures_at=FIRST); continue
-        X = X.head(VERDICT if n >= VERDICT else FIRST); y = sg * X.move_c.to_numpy() - COST; o = dict(trades=int(n), read_on_first=int(len(X)), after_cost_c=round(float(y.mean()), 1), right_pct=round(float((sg * X.move_c > 0).mean() * 100)))
+        N = VERDICT if n >= VERDICT else FIRST; kp = os.path.join(OUT, nm.split()[0] + "_keys_first%d.json" % N)                                   # the trades read are fixed the first time a count is reached (review round 3)
+        if not os.path.exists(kp): json.dump([[int(d), int(t)] for d, t in zip(X.d.head(N), X.t.head(N))], open(kp, "w")); os.chmod(kp, 0o444)
+        keys = set(map(tuple, json.load(open(kp)))); X = X[[(int(d), int(t)) in keys for d, t in zip(X.d, X.t)]]; assert len(X) == N, "a trade of the fixed list is missing from the stored rows"; y = sg * X.move_c.to_numpy() - COST; o = dict(trades=int(n), read_on_first=int(len(X)), after_cost_c=round(float(y.mean()), 1), right_pct=round(float((sg * X.move_c > 0).mean() * 100)))
         if len(X) >= 20: o["score"] = round(score(y, X.d), 2)
         if n >= VERDICT:
             o["WORD"] = "HOLDS" if (y.mean() > 0 and o["score"] >= BAR) else "FAILS"; p = os.path.join(OUT, nm.split()[0] + "_verdict.json")

@@ -2,7 +2,7 @@
 """Forward paper readings, the description lines added on 8 Dec 2026 (additions 2 and 3 of PREREG_2026-12-08_card-v3-simple-and-forward-reads_v1.md). Reads stored rows only; writes nothing.
  - R1 (RSI-down sell) and R3 (v3 SELL) split by the prior session's VIX close: above 20 / 20 or below.
  - R1c: the first RSI-down busy signal of each day, sold at the close of t+1 and bought back (i) at t+61, (ii) at the 15:55 close; each split the same way. Early-close days left out of R1c.
-Shares, 9c. Description only: no verdict is written here; the verdicts of R1-R3 stay in fwd_reads_look_train2_v1.py. Figures appear only once the whole reading has 15 trades.
+Shares, 9c. Description only: no verdict and no hypothesis word is written here (the halves are small; they are read by a person against addition 3); the verdicts of R1-R3 stay in fwd_reads_look_train2_v1.py. Figures appear only once the whole reading has 15 trades.
 train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore fwd_reads_look2_train2_v1.py [selftest]"""
 import json, os, sys
 import numpy as np, pandas as pd
@@ -42,9 +42,6 @@ def build(A, V, B):
         X = F.head(FULL if n >= FULL else FIRST); o["read_on_first"] = int(len(X))
         for lab, g in (("above 20", X[X.hi]), ("20 or below", X[~X.hi & np.isfinite(X.vix)])):
             o[lab] = dict(at_60_min=cell(-g.move_c.to_numpy() - COST, g.d), at_the_close=cell(-g.close_c.to_numpy() - COST, g.d), close_minus_60_c=round(float((g.move_c - g.close_c).mean()), 1) if len(g) else None)
-        if n >= FULL:
-            a, b = o["above 20"], o["20 or below"]; ok = a["at_60_min"]["n"] >= 10 and b["at_60_min"]["n"] >= 10
-            o["HYPOTHESIS"] = "not enough signals in one half" if not ok else "AS WRITTEN" if (a["at_the_close"]["after_cost_c"] > a["at_60_min"]["after_cost_c"] > 0 and b["at_the_close"]["after_cost_c"] <= b["at_60_min"]["after_cost_c"]) else "NOT AS WRITTEN: the sell-off explanation is withdrawn"
     else: o["figures_at"] = FIRST
     out["R1c first signal, 60 min and close"] = o; return out
 
@@ -57,7 +54,7 @@ def selftest():
     assert list(prior_vix([20300102, 20300103], V)) == [30.0, 30.0] and np.isnan(prior_vix([20290101], V)[0])
     o = build(A, V, B); r1, r3, c = o["R1 RSI-down sell"], o["R3 v3 SELL"], o["R1c first signal, 60 min and close"]
     assert r1["trades"] == 100 and r1["read_on_first"] == 45 and r3["trades"] == 50 and c["first_signals"] == 50 and c["read_on_first"] == 45, (r1, r3, c)
-    assert c["above 20"]["at_60_min"]["n"] == 25 and c["20 or below"]["at_60_min"]["n"] == 20 and abs(c["above 20"]["at_the_close"]["after_cost_c"] - (408.0 - 9.0)) < 0.01 and c["HYPOTHESIS"] == "AS WRITTEN", c
+    assert c["above 20"]["at_60_min"]["n"] == 25 and c["20 or below"]["at_60_min"]["n"] == 20 and abs(c["above 20"]["at_the_close"]["after_cost_c"] - (408.0 - 9.0)) < 0.01, c
     o2 = build(A.head(20), V, B); assert "figures_at" in o2["R1c first signal, 60 min and close"] and "above 20" not in o2["R1 RSI-down sell"] or o2["R1 RSI-down sell"]["trades"] >= FIRST
     assert "figures_at" in build(A.head(10), V, B)["R1 RSI-down sell"]; print("SELFTEST PASS")
 
@@ -69,4 +66,5 @@ if __name__ == "__main__":
     C = pd.read_csv(hc); Bz = pd.read_csv(hb)[["d", "t", "busy", "rv60"]]; A = C.merge(Bz, on=["d", "t"], how="inner", validate="1:1"); A = A[(A.d >= START) & (A.busy == 1) & np.isfinite(A.move_c)]; A = A[~((A.early_close == 1) & (A.t + 61 > 780))]
     v = pd.read_csv(os.path.join(HERE, "a17_fwd", "VIX_History_fwd.csv")); k = pd.to_datetime(v["DATE"], format="%m/%d/%Y"); V = pd.DataFrame(dict(di=(k.dt.year * 10000 + k.dt.month * 100 + k.dt.day).astype(int), close=v["CLOSE"].astype(float))).sort_values("di").drop_duplicates("di")
     b = pd.read_parquet(os.path.join(HERE, "a17_fwd", "yahoo_SPY_1m.parquet"), columns=["date", "m", "close"]); B = pd.DataFrame(dict(d=b["date"].str.replace("-", "").astype(int), m=b["m"].astype(int), close=b["close"].astype(float)))
+    last = int(A.d.max()) if len(A) else 0; before = V.di[V.di < last]; assert not len(A) or (len(before) and (pd.Timestamp(str(last)) - pd.Timestamp(str(int(before.max())))).days <= 5), "the VIX file is stale for the latest stored day"
     print(json.dumps(build(A, V, B), indent=1))

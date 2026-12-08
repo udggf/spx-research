@@ -4,11 +4,13 @@ Why a separate file: the recorder hb_fwd_record_train2_v1.py is pinned by finger
 The recorder, its trades file and its counts are untouched. Figures are read only through hb_u1_look_train2_v1.py at the written counts (15 / 45).
 train2: cd ~/mm/ag_work && ~/mm/venv/bin/python -I -B -W ignore hb_summary_scrub_train2_v1.py"""
 import json, os, time
-P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hb_fwd", "hb_summary.json")
+HERE = os.path.dirname(os.path.abspath(__file__)); NOTE = "held back: read with the look scripts at the written counts"
+JOBS = ((os.path.join(HERE, "hb_fwd", "hb_summary.json"), ("U2", "U1")), (os.path.join(HERE, "hc_fwd", "hc_summary.json"), ("after_cost_c", "right_pct", "day_unit_score", "by_hour")))   # the card's summary too (review round 3, item 3 finding 4)
 if __name__ == "__main__":
-    if not os.path.exists(P): print(time.strftime("%FT%TZ", time.gmtime()), "no summary yet"); raise SystemExit(0)
-    s = json.load(open(P)); cut = [k for k in ("U2", "U1") if k in s]
-    if cut:
-        for k in cut: del s[k]
-        s["figures"] = "held back: read with hb_u1_look_train2_v1.py at 15 / 45 trades"; json.dump(s, open(P + ".tmp", "w"), indent=1); os.replace(P + ".tmp", P)
-    print(time.strftime("%FT%TZ", time.gmtime()), "removed" if cut else "nothing to remove", cut)
+    for P, KEYS in JOBS:
+        if not os.path.exists(P): print(time.strftime("%FT%TZ", time.gmtime()), os.path.basename(P), "no summary yet"); continue
+        s = json.load(open(P)); cut = [k for k in KEYS if k in s]
+        if cut:
+            for k in cut: del s[k]
+            s["figures"] = NOTE; json.dump(s, open(P + ".scrub.tmp", "w"), indent=1); os.replace(P + ".scrub.tmp", P)
+        print(time.strftime("%FT%TZ", time.gmtime()), os.path.basename(P), "removed" if cut else "nothing to remove", cut)

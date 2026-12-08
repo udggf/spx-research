@@ -27,3 +27,27 @@ weight) and added mirror training, so it does not show that fit age is "worth a 
 ## Expected, written first
 - Weekly against monthly: within noise (+0.0005). Stale by 3 - 6 months: -0.001 to -0.003. A 12-month window about equal to expanding; 3 months worse
   (too little data). Chance of a proposal ~25%; chance "staleness hurts" is shown ~45%.
+
+## RESULT (8 Dec 2026, evening): staleness hurts; weekly refits are a little better; dropping old history is bad - but this ran on the wrong recipe
+`crypto_fit_age_v1.py` (train2; output `research/fit_age_v1.out`).
+**Error in this prereg, found from the result:** "S1-base exactly as crypto_newrule_wf_v1.py v1" is NOT the live S1-base. The live S1-base
+(`crypto_newrule_wf2_v1.py` s1base) also trains on 2023 - 2024 and weights rows by age (half-life 12 months). So E_m here scores AUC 0.5547 and +7.2% a
+trade at the asks, against the filed S1-base's 0.5575 and +11.2%. The comparisons below are valid among themselves (one recipe, only the fit data
+changes), not as statements about the live model.
+1. Mar - Oct 2026 (47,040 windows), AUC and difference from E_m [95% day-block interval]:
+   E_m 0.5547 | E_w (weekly refit) 0.5561, +0.0014 [+0.0001, +0.0025] | S3 (3 months stale) 0.5517, -0.0030 [-0.0047, -0.0013] |
+   S6 0.5509, -0.0038 [-0.0063, -0.0015] | R12 0.5546, -0.0002 [-0.0017, +0.0015] | R6 0.5538, -0.0010 | R3 0.5527, -0.0020.
+2. Alone at the recorded asks (7 Dec test): filed S1-base 500 trades, won 58.6%, +11.2%, t 2.66 | E_m 521, 56.0%, +7.2%, t 1.72 | E_w 520, 56.2%, +7.5%,
+   t 1.78 | S3 530, 57.7%, +10.5% | S6 627, 54.2%, +3.7% | R12 1,003, 53.3%, -0.9% | R6 1,207, -0.6% | R3 1,071, 50.9%, -2.4%.
+- By the written rule: "staleness hurts" SHOWN (S3 and S6 intervals below 0); E_w PROPOSED (interval above 0, asks not below E_m) - on this recipe.
+- Reading: (a) a model 3 - 6 months stale loses 0.003 - 0.004 AUC: the live snapshots need a maximum age; (b) weekly against monthly is a small,
+  just-detectable gain; (c) short rolling windows over-trade and lose at the asks: old history must stay in; (d) the live recipe's extra history
+  (2023 - 2024) and age weights are worth +0.0028 AUC and 4 points a trade over this recipe.
+- **Next (addendum below, written before it runs): the same questions on the LIVE recipe.**
+
+## ADDENDUM, written before it runs: fit age on the live S1-base recipe
+- Recipe as `crypto_newrule_wf2_v1.py` s1base (2023 - 2024 + development months before the test period; weight 0.5 ^ (age in months / 12); same tree settings).
+- Variants: M12 (filed: monthly refit, half-life 12) | W12 (weekly refit, half-life 12) | M6 / M24 (monthly, half-life 6 / 24 months) | M0 (monthly, no
+  age weights).
+- Same two readings and the same rule: a variant is PROPOSED only if its AUC difference from M12 has a 95% day-block interval above 0 AND its mean a
+  trade at the asks is not below M12's. Expected: W12 +0.001 (chance its interval clears 0: 40%); half-life variants within noise.

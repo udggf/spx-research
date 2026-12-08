@@ -1,0 +1,369 @@
+{
+ "tries": 16,
+ "PASS": [],
+ "LEAN": [],
+ "cells": {
+  "S1 wave|long|1m": {
+   "n": 51100,
+   "before": -1.2,
+   "after": -10.2,
+   "pct": -0.015,
+   "right": 41,
+   "held": 6,
+   "score": -29.5,
+   "per": {
+    "early": -9.4,
+    "check": -11.4,
+    "build": -9.9
+   },
+   "WORD": "NO"
+  },
+  "S1 wave|short|1m": {
+   "n": 51183,
+   "before": -1.4,
+   "after": -10.4,
+   "pct": -0.015,
+   "right": 38,
+   "held": 5,
+   "score": -31.03,
+   "per": {
+    "early": -9.0,
+    "check": -11.9,
+    "build": -10.5
+   },
+   "WORD": "NO"
+  },
+  "S2 strong|long|1m": {
+   "n": 7484,
+   "before": -0.6,
+   "after": -9.6,
+   "pct": -0.014,
+   "right": 41,
+   "held": 6,
+   "score": -9.71,
+   "per": {
+    "early": -9.2,
+    "check": -10.4,
+    "build": -9.4
+   },
+   "WORD": "NO"
+  },
+  "S2 strong|short|1m": {
+   "n": 7195,
+   "before": -1.9,
+   "after": -10.9,
+   "pct": -0.016,
+   "right": 37,
+   "held": 5,
+   "score": -13.01,
+   "per": {
+    "early": -9.7,
+    "check": -11.3,
+    "build": -11.3
+   },
+   "WORD": "NO"
+  },
+  "S3 strong + take-profit|long|1m": {
+   "n": 7484,
+   "before": -0.6,
+   "after": -9.6,
+   "pct": -0.014,
+   "right": 41,
+   "held": 5,
+   "score": -9.34,
+   "per": {
+    "early": -9.3,
+    "check": -10.0,
+    "build": -9.5
+   },
+   "WORD": "NO"
+  },
+  "S3 strong + take-profit|short|1m": {
+   "n": 7195,
+   "before": -1.8,
+   "after": -10.8,
+   "pct": -0.016,
+   "right": 37,
+   "held": 5,
+   "score": -12.89,
+   "per": {
+    "early": -9.8,
+    "check": -11.0,
+    "build": -11.2
+   },
+   "WORD": "NO"
+  },
+  "S4 add|long|1m": {
+   "n": 13028,
+   "before": -2.2,
+   "after": -11.2,
+   "pct": -0.017,
+   "right": 41,
+   "held": 6,
+   "score": -17.37,
+   "per": {
+    "early": -10.3,
+    "check": -14.5,
+    "build": -10.0
+   },
+   "WORD": "NO"
+  },
+  "S4 add|short|1m": {
+   "n": 14293,
+   "before": -3.6,
+   "after": -12.6,
+   "pct": -0.019,
+   "right": 37,
+   "held": 5,
+   "score": -18.47,
+   "per": {
+    "early": -9.6,
+    "check": -15.2,
+    "build": -12.9
+   },
+   "WORD": "NO"
+  },
+  "S1 wave|long|5m": {
+   "n": 10460,
+   "before": -1.8,
+   "after": -10.8,
+   "pct": -0.016,
+   "right": 41,
+   "held": 30,
+   "score": -5.92,
+   "per": {
+    "early": -12.6,
+    "check": -12.9,
+    "build": -8.3
+   },
+   "WORD": "NO"
+  },
+  "S1 wave|short|5m": {
+   "n": 10400,
+   "before": -2.7,
+   "after": -11.7,
+   "pct": -0.017,
+   "right": 37,
+   "held": 25,
+   "score": -6.8,
+   "per": {
+    "early": -10.2,
+    "check": -17.3,
+    "build": -9.4
+   },
+   "WORD": "NO"
+  },
+  "S2 strong|long|5m": {
+   "n": 1334,
+   "before": -1.5,
+   "after": -10.5,
+   "pct": -0.015,
+   "right": 40,
+   "held": 30,
+   "score": -2.06,
+   "per": {
+    "early": -14.7,
+    "check": -0.3,
+    "build": -12.9
+   },
+   "WORD": "NO"
+  },
+  "S2 strong|short|5m": {
+   "n": 1377,
+   "before": -6.4,
+   "after": -15.4,
+   "pct": -0.023,
+   "right": 35,
+   "held": 25,
+   "score": -3.33,
+   "per": {
+    "early": -15.6,
+    "check": -24.7,
+    "build": -10.8
+   },
+   "WORD": "NO"
+  },
+  "S3 strong + take-profit|long|5m": {
+   "n": 1334,
+   "before": -3.6,
+   "after": -12.6,
+   "pct": -0.019,
+   "right": 41,
+   "held": 29,
+   "score": -2.86,
+   "per": {
+    "early": -15.6,
+    "check": -9.6,
+    "build": -12.3
+   },
+   "WORD": "NO"
+  },
+  "S3 strong + take-profit|short|5m": {
+   "n": 1377,
+   "before": -7.4,
+   "after": -16.4,
+   "pct": -0.024,
+   "right": 35,
+   "held": 25,
+   "score": -3.64,
+   "per": {
+    "early": -15.2,
+    "check": -25.3,
+    "build": -12.8
+   },
+   "WORD": "NO"
+  },
+  "S4 add|long|5m": {
+   "n": 2603,
+   "before": 4.0,
+   "after": -5.0,
+   "pct": -0.007,
+   "right": 41,
+   "held": 29,
+   "score": -1.41,
+   "per": {
+    "early": -7.9,
+    "check": -15.7,
+    "build": 2.6
+   },
+   "WORD": "NO"
+  },
+  "S4 add|short|5m": {
+   "n": 2884,
+   "before": -5.6,
+   "after": -14.6,
+   "pct": -0.021,
+   "right": 37,
+   "held": 25,
+   "score": -4.54,
+   "per": {
+    "early": -9.6,
+    "check": -27.4,
+    "build": -10.3
+   },
+   "WORD": "NO"
+  }
+ },
+ "both_sides": {
+  "S1 wave|both|1m": {
+   "n": 102283,
+   "before": -1.3,
+   "after": -10.3,
+   "pct": -0.015,
+   "right": 39,
+   "held": 6,
+   "score": -45.11,
+   "per": {
+    "early": -9.2,
+    "check": -11.7,
+    "build": -10.2
+   },
+   "WORD": "NO"
+  },
+  "S2 strong|both|1m": {
+   "n": 14679,
+   "before": -1.2,
+   "after": -10.2,
+   "pct": -0.015,
+   "right": 39,
+   "held": 5,
+   "score": -15.14,
+   "per": {
+    "early": -9.5,
+    "check": -10.8,
+    "build": -10.4
+   },
+   "WORD": "NO"
+  },
+  "S3 strong + take-profit|both|1m": {
+   "n": 14679,
+   "before": -1.2,
+   "after": -10.2,
+   "pct": -0.015,
+   "right": 39,
+   "held": 5,
+   "score": -14.64,
+   "per": {
+    "early": -9.6,
+    "check": -10.5,
+    "build": -10.3
+   },
+   "WORD": "NO"
+  },
+  "S4 add|both|1m": {
+   "n": 27321,
+   "before": -2.9,
+   "after": -11.9,
+   "pct": -0.018,
+   "right": 39,
+   "held": 5,
+   "score": -26.21,
+   "per": {
+    "early": -9.9,
+    "check": -14.9,
+    "build": -11.5
+   },
+   "WORD": "NO"
+  },
+  "S1 wave|both|5m": {
+   "n": 20860,
+   "before": -2.2,
+   "after": -11.2,
+   "pct": -0.016,
+   "right": 39,
+   "held": 25,
+   "score": -8.89,
+   "per": {
+    "early": -11.4,
+    "check": -15.1,
+    "build": -8.8
+   },
+   "WORD": "NO"
+  },
+  "S2 strong|both|5m": {
+   "n": 2711,
+   "before": -4.0,
+   "after": -13.0,
+   "pct": -0.019,
+   "right": 37,
+   "held": 25,
+   "score": -3.83,
+   "per": {
+    "early": -15.2,
+    "check": -12.9,
+    "build": -11.8
+   },
+   "WORD": "NO"
+  },
+  "S3 strong + take-profit|both|5m": {
+   "n": 2711,
+   "before": -5.6,
+   "after": -14.6,
+   "pct": -0.021,
+   "right": 38,
+   "held": 25,
+   "score": -4.67,
+   "per": {
+    "early": -15.4,
+    "check": -17.8,
+    "build": -12.5
+   },
+   "WORD": "NO"
+  },
+  "S4 add|both|5m": {
+   "n": 5487,
+   "before": -1.1,
+   "after": -10.1,
+   "pct": -0.015,
+   "right": 39,
+   "held": 25,
+   "score": -4.47,
+   "per": {
+    "early": -8.8,
+    "check": -21.9,
+    "build": -4.2
+   },
+   "WORD": "NO"
+  }
+ }
+}

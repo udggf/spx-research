@@ -25,3 +25,12 @@ Only on CARRIES MORE do I return to the owner with a dollar figure for QQQ put q
 The first start stopped on the holdout guard inside the QQQ loader: the SPY day list of a period includes margin days next to the kept-back
 years, which the guard will not load for another symbol. Fix: QQQ is loaded only for days the guard keeps; margin days have no QQQ price and
 drop out of both the pairs and k. Nothing else changed.
+
+## RESULT (8 Dec 23:46 AEST, one run): NO GAIN
+383 paired signal hours (2019-20: 140; 2022-25: 243). Before cost, short for 60 minutes: SPY +0.111% a trade (58% right), QQQ +0.133%
+(58% right). QQQ moves 1.21x (2019-20) and 1.29x (2022-25) as much as SPY in these clock hours on ordinary days, so scaled to its own
+ordinary hour QQQ is +0.106%: 0.005 points BELOW SPY (score -1.04; 2019-20 -0.010, 2022-25 -0.003). The raw gap (+0.021 points, score 3.0)
+is only QQQ's larger size, which a QQQ put pays for in its price. The two moves are 0.97 correlated.
+Mechanism: in a busy hour with the hourly RSI turning down, the fall is a whole-market move; QQQ falls its usual multiple of SPY, no more.
+There is no extra fall in QQQ for a put to collect, and QQQ options carry a wider spread in percent of price than SPY's.
+Closed: QQQ as the carrier for the part 5 candidate. No QQQ quote pull is asked for. SPY stays the carrier.

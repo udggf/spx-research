@@ -47,3 +47,18 @@ negative after; shorts lose. Expect 0 PASS, at most one LEAN (A1 daily).
 
 ## Files
 `rm_train2_v1.py` (one run; refuses if `rm_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 2026, one run): 1 PASS, 2 LEAN, 25 NO, 3 TOO FEW (+ 3 cells under 20 trades)
+- Checks: driftless engines +2.3c (se 6.5): unbiased; look-ahead cut: identical for every signal.
+- **PASS: B "AI Agent Lens" LONG, 60-minute, as designed (held across days): 322 trades, +129c before / +120c after cost (+0.177% a
+  trade), 33% right (3R target, 1.5 ATR stop), score 2.57, periods +19 / +182 / +154c, 16.4 hourly bars held (~2.5 days); +49c a trade
+  over simply holding SPY for the same bars.**
+- LEAN: A3 Donchian 55/20 + ADX, 15-minute, as designed: 332 trades, +76c after (+0.112%), score 1.77, periods +90 / +138 / +37c, 51 bars
+  held, +19.6c over holding.
+- LEAN: B Lens SHORT, 60-minute, same-day: 173 trades, +94c after (+0.138%), 57% right, score 2.05, periods +181 / +159 / +41c.
+- Near: A3 60m as designed +270c, score 1.97 but 2017-18 -4c; Lens long daily +406c but 51 trades and -91c against holding (it is SPY's
+  rise); Lens long 15m as designed +20c, score 1.43.
+- Failed as expected: A1 RSI(2) on 15 / 60 minutes (about zero or below after cost; daily only 53 trades), A2 fair-value fade (shorts
+  -58c to -267c; longs about zero), every Lens 5-minute cell, Lens long same-day.
+- 34 tries: one score of 2.57 is close to what the best of 34 can reach by chance, so step 2 (brief) decides: by year, a chance test
+  (random entries, same year / side / bars held, 2,000 draws, p < 0.01), neighbour settings, and overlap with the RSI-down signal.

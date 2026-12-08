@@ -27,3 +27,15 @@ does not survive. L1 the same. L2 short, same-day: positive in every period, but
 
 ## Files
 `rm2_train2_v1.py` (one run; refuses if `rm2_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026, one run): 1 of 3 survives - L2 Lens SHORT 60m same-day; its money is mostly on RSI-down days
+- **P1 Lens long 60m across days: does NOT survive.** Real +129c before cost; random longs in the same year held the same bars +96c;
+  p 0.30. Neighbours 6/6 positive and 7 of 8 years positive, but that is SPY's rise: a long held ~2.5 days earns most of it anyway.
+- **L1 Donchian 55/20 15m across days: does NOT survive.** Real +85c, random same hold +69c, p 0.38. 2022 -160c, 2025 -92c.
+- **L2 Lens short 60m same-day: SURVIVES** by the bar: 173 trades, +103c before / +94c after cost (+0.138%), random same-day shorts
+  +0.1c, p 0.002; neighbours 6/6 above zero (+53c to +97c); years 2017 +5, 2018 +259, 2019 +203, 2020 +135, 2022 +62, 2023 +67,
+  2024 +111 (9 trades), 2025 -102c (17 trades).
+- **Overlap: 96 of its 173 trades are on days when the card's "RSI 1-hour turns low" fired, +150c after cost there; the other 77
+  trades +25c.** So most of the money is on the same days as the down reading the card already has.
+- Not a new edge by itself; the open question is whether it ADDS where the card does not already point down. Next: the Lens short
+  setup as a down vote on the hourly card (step 2b rules, `wv11` measure, ADDS test), rules first.

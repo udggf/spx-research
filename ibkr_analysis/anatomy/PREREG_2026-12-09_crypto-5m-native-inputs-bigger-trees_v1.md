@@ -39,3 +39,17 @@ Its inputs were built for the 15-minute market (they include 15-minute and 60-mi
 ## Expected, written first
 - N1 AUC 0.58 - 0.60 (the head start carries most of it); N2 0.59 - 0.60. Chance either HELPS ~30%. Chance that a helper also does better at the
   asks than M3-5m ~20% (the market sees the same seconds).
+
+## RESULT (9 Dec 2026, 08:37 AEST): N2 HELPS on the unseen months, N1 just misses; bigger trees did not help; at the real asks both do WORSE than M3-5m
+`crypto_5m_native_v1.py` (train2; early5m/native_v1.out; models m5_native_N1_v1.json, m5_native_N2_v1.json, frozen now).
+- Tree size on held-back Oct - Dec 2025: depth 4 won for both (N1 229 trees, N2 396); depth 6 and 8 were worse. Bigger trees do not help here.
+- Check Mar - Oct 2026 (141,120 windows): M3-5m log loss 0.67992, AUC 0.5916 | N1 native 0.67895, AUC 0.5942 (+0.0026, under +0.003): **no** |
+  **N2 native + v2 + M3 1m/5m 0.67789, AUC 0.5972 (+0.0056), right 60.7% where >= 0.55: HELPS.** Up share 50.3 - 50.4% (settled 49.7%).
+- Strongest inputs: the head start (hs_z, hs_bp), the last 30-s candle body and the 30-s return, in both.
+- At the real asks (shown): BTC hs5m 20 Nov - 6 Dec M3-5m 117, +12.1% | N1 125, +6.3% | N2 143, +5.6%. Last night four coins M3-5m 124, +8.7% |
+  N1 90, won 44.4%, -10.3% | N2 89, won 44.9%, -9.5%.
+- Reading: the second-by-second inputs read direction best, and they read it mostly through the head start, which is exactly what the market prices;
+  so the trades that still clear the ask are the ones where the market knows better. M3-5m, which reads candle structure and not the head start, is the
+  only model positive at the asks on both sets. Same lesson as the crypto ledger (A28, E14).
+- Against what was written first: N1 0.5942 and N2 0.5972 inside the 0.58 - 0.60 expected; the risk written (the market prices it) is what happened.
+- Per the rule, N2 joins the 15 Dec read (five models on the same days now: v2, v3, M3-5m, BLEND, N2); a pilot candidate must clear the bar on its own.

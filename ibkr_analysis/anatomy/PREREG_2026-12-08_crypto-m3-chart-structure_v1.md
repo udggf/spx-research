@@ -77,3 +77,12 @@ WRONG in what Claude filed:
    2 minutes before its result (written-first cannot be shown from the commits).
 **Decision recorded:** Claude's recommendation to switch M3 on as a vote is WITHDRAWN. M3 runs recorded-only (v1.14, once hardened); the 14 Dec read
 judges M3's ADDED trades, by window, at the recorded asks, using the recorded chances. The owner decides after that.
+
+## THE UNSEEN-MONTHS CHECK DONE PROPERLY (8 Dec 2026, ~19:40 AEST): M3 PASSES on Mar - Oct 2026
+`crypto_m3_unseen_mar_oct_v1.py` (train2; 1-second files for 23 Feb - 12 Nov 2026 fetched after the review; model frozen, nothing refitted).
+- 47,040 BTC + ETH windows on 245 days: log loss 0.69008 vs base 0.69314; AUC 0.547; side chance >= 0.55 on 32.1% of windows, right 56.1%;
+  >= 0.58: 5,222 windows, right 58.5%. Every month above 0.53 AUC: Mar 0.559, Apr 0.550, May 0.540, Jun 0.548, Jul 0.543, Aug 0.561, Sep 0.545, Oct 0.531.
+- The Up lean is confirmed: says Up in 54.8% of windows, Up settled in 49.8%.
+- Reading: M3's direction reading is real and steady over eight unseen months (a little weaker than the Jan - Feb figure, 0.547 vs 0.560, and
+  weakest in the latest month). This settles point 1 of the review. It does NOT settle point 3 (do its added trades earn at real asks): that is the
+  14 Dec read on the recorded decisions. M3 stays recorded-only.

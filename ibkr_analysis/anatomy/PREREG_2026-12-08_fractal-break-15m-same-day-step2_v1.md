@@ -20,3 +20,16 @@ Expectation written first: PARTLY or NO.
 
 ## Files
 `fb2_train2_v1.py` (one run; refuses if `fb2_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 23:23 AEST, one run): PARTLY (years, chance, neighbours hold; the one-unit bar does not)
+1. ONE UNIT: 2,181 trades (about 277 a year), +18.4c after cost (+0.027%), 48% right, score 1.97 (bar 2.5); periods +26.7 / +7.4 / +19.6c.
+   Long +25.2c (score 2.23); short +10.0c (score 0.63; 2022-25 -5.9c).
+2. YEARS: 6 of 9 counted years above zero, but only two carry it: 2018 +93.6c and 2022 +67.2c; the rest lie between -17c and +7c.
+3. CHANCE: p 0.000 against random bars of the same year, side and holding time (draws mean -8.5c, 95th +4.0c).
+4. NEIGHBOURS: 10 / 20 / 30-minute bars +10.1 / +14.5 / +14.0c, all positive, scores 1.2-1.4.
+Beside: entries 12:00-13:00 +60.3c (338 trades, all periods positive); after 14:00 nothing. On days with a filed RSI-down signal +126.3c
+(230 trades); on all other days +5.7c (1,951 trades, score 0.63); shorts on other days -39.7c. (The day split is hindsight: the RSI-down
+signal may come after the trade.)
+Mechanism: going with a 15-minute fractal break is real against random timing, but it pays only in the trending, volatile stretches (2018,
+2022) and on the same days the RSI-down signal marks; elsewhere it earns about the cost. As a stand-alone strategy +0.027% a trade is too thin.
+Not HOLDS, so by the owner's word the four readings go to the score test.

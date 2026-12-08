@@ -1,0 +1,329 @@
+{
+ "WORD": "PARTLY",
+ "checks": {
+  "one_unit": false,
+  "years": true,
+  "chance": true,
+  "neighbours": true
+ },
+ "base": {
+  "n": 2181,
+  "after": 18.4,
+  "pct": 0.027,
+  "right": 48,
+  "held": 14,
+  "score": 1.97,
+  "per": {
+   "early": 26.7,
+   "check": 7.4,
+   "build": 19.6
+  }
+ },
+ "long": {
+  "n": 1208,
+  "after": 25.2,
+  "pct": 0.037,
+  "right": 51,
+  "held": 14,
+  "score": 2.23,
+  "per": {
+   "early": 18.0,
+   "check": 3.4,
+   "build": 41.9
+  }
+ },
+ "short": {
+  "n": 973,
+  "after": 10.0,
+  "pct": 0.015,
+  "right": 44,
+  "held": 14,
+  "score": 0.63,
+  "per": {
+   "early": 38.0,
+   "check": 12.9,
+   "build": -5.9
+  }
+ },
+ "years": {
+  "2016": {
+   "n": 62,
+   "after": 1.0,
+   "pct": 0.001,
+   "right": 45,
+   "held": 14,
+   "score": 0.03,
+   "per": {
+    "early": 1.0
+   }
+  },
+  "2017": {
+   "n": 258,
+   "after": -16.4,
+   "pct": -0.024,
+   "right": 44,
+   "held": 14,
+   "score": -1.58,
+   "per": {
+    "early": -16.4
+   }
+  },
+  "2018": {
+   "n": 293,
+   "after": 93.6,
+   "pct": 0.138,
+   "right": 52,
+   "held": 15,
+   "score": 2.81,
+   "per": {
+    "early": 74.3,
+    "check": 292.3
+   }
+  },
+  "2019": {
+   "n": 256,
+   "after": -17.2,
+   "pct": -0.025,
+   "right": 45,
+   "held": 14,
+   "score": -1.06,
+   "per": {
+    "check": -17.2
+   }
+  },
+  "2020": {
+   "n": 266,
+   "after": 3.2,
+   "pct": 0.005,
+   "right": 49,
+   "held": 13,
+   "score": 0.09,
+   "per": {
+    "check": 3.2
+   }
+  },
+  "2022": {
+   "n": 272,
+   "after": 67.2,
+   "pct": 0.099,
+   "right": 56,
+   "held": 14,
+   "score": 2.04,
+   "per": {
+    "build": 67.2
+   }
+  },
+  "2023": {
+   "n": 273,
+   "after": 3.0,
+   "pct": 0.004,
+   "right": 47,
+   "held": 14,
+   "score": 0.14,
+   "per": {
+    "build": 3.0
+   }
+  },
+  "2024": {
+   "n": 268,
+   "after": 7.3,
+   "pct": 0.011,
+   "right": 47,
+   "held": 13,
+   "score": 0.42,
+   "per": {
+    "build": 7.3
+   }
+  },
+  "2025": {
+   "n": 233,
+   "after": -2.5,
+   "pct": -0.004,
+   "right": 47,
+   "held": 14,
+   "score": -0.08,
+   "per": {
+    "build": -2.5
+   }
+  }
+ },
+ "chance": {
+  "p": 0.0,
+  "draws_mean": -8.5,
+  "draws_95": 4.0,
+  "observed": 18.4
+ },
+ "neighbours": {
+  "10m": {
+   "n": 2890,
+   "after": 10.1,
+   "pct": 0.015,
+   "right": 44,
+   "held": 16,
+   "score": 1.35,
+   "per": {
+    "early": 17.4,
+    "check": 9.2,
+    "build": 6.4
+   }
+  },
+  "20m": {
+   "n": 1854,
+   "after": 14.5,
+   "pct": 0.021,
+   "right": 51,
+   "held": 11,
+   "score": 1.44,
+   "per": {
+    "early": 29.6,
+    "check": -14.3,
+    "build": 21.0
+   }
+  },
+  "30m": {
+   "n": 1436,
+   "after": 14.0,
+   "pct": 0.021,
+   "right": 52,
+   "held": 7,
+   "score": 1.2,
+   "per": {
+    "early": 36.8,
+    "check": -24.6,
+    "build": 21.0
+   }
+  }
+ },
+ "by_hour": {
+  "10": {
+   "n": 647,
+   "after": 7.5,
+   "pct": 0.011,
+   "right": 49,
+   "held": 21,
+   "score": 0.4,
+   "per": {
+    "early": 4.7,
+    "check": -18.1,
+    "build": 20.5
+   }
+  },
+  "11": {
+   "n": 479,
+   "after": 20.7,
+   "pct": 0.03,
+   "right": 48,
+   "held": 18,
+   "score": 1.04,
+   "per": {
+    "early": 72.1,
+    "check": -12.5,
+    "build": 6.9
+   }
+  },
+  "12": {
+   "n": 338,
+   "after": 60.3,
+   "pct": 0.089,
+   "right": 48,
+   "held": 14,
+   "score": 2.36,
+   "per": {
+    "early": 80.0,
+    "check": 86.5,
+    "build": 38.3
+   }
+  },
+  "13": {
+   "n": 257,
+   "after": 22.6,
+   "pct": 0.033,
+   "right": 49,
+   "held": 10,
+   "score": 0.77,
+   "per": {
+    "early": 10.8,
+    "check": 3.3,
+    "build": 41.1
+   }
+  },
+  "14": {
+   "n": 270,
+   "after": -4.9,
+   "pct": -0.007,
+   "right": 47,
+   "held": 6,
+   "score": -0.25,
+   "per": {
+    "early": -44.1,
+    "check": 18.5,
+    "build": 4.4
+   }
+  },
+  "15": {
+   "n": 190,
+   "after": 3.0,
+   "pct": 0.004,
+   "right": 48,
+   "held": 3,
+   "score": 0.12,
+   "per": {
+    "early": -1.1,
+    "check": 6.2,
+    "build": 3.5
+   }
+  }
+ },
+ "on_rsi_down_days": {
+  "n": 230,
+  "after": 126.3,
+  "pct": 0.186,
+  "right": 57,
+  "held": 14,
+  "score": 2.86,
+  "per": {
+   "early": 209.8,
+   "check": 227.8,
+   "build": 64.8
+  }
+ },
+ "other_days": {
+  "n": 1951,
+  "after": 5.7,
+  "pct": 0.008,
+  "right": 47,
+  "held": 14,
+  "score": 0.63,
+  "per": {
+   "early": 17.2,
+   "check": -20.2,
+   "build": 12.6
+  }
+ },
+ "short_on_rsi_down_days": {
+  "n": 186,
+  "after": 220.5,
+  "pct": 0.324,
+  "right": 63,
+  "held": 16,
+  "score": 4.79,
+  "per": {
+   "early": 281.4,
+   "check": 301.9,
+   "build": 165.9
+  }
+ },
+ "short_other_days": {
+  "n": 787,
+  "after": -39.7,
+  "pct": -0.058,
+  "right": 40,
+  "held": 13,
+  "score": -2.53,
+  "per": {
+   "early": 15.0,
+   "check": -80.1,
+   "build": -54.7
+  }
+ }
+}

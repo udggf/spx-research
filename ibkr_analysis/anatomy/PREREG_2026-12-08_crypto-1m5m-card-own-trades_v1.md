@@ -40,3 +40,9 @@ per-rule figures were already printed and did not change). 6,964 windows; the ca
   differently under the two. (2) At about 0.51 a share, 51.5% does not cover the price and fee. **Next, written before those rows are read:** on
   the new-rule forward rows (5 Dec on; the pilot records both books for every coin and window), C3 is read again at the 14 Dec read with the
   same frozen card and the same bar. Until then the card is not a trade source.
+
+## RERUN WITH THE CORRECTED CARD (8 Dec 2026, ~17:00 AEST): still FAILS
+`crypto_1m5m_card_own_trades_v2.py` (card v2 points, T = 0.10). Card right 52.9% where it acts (2,068). C3 1,870 trades, won 51.9% at 0.526, -4.2% a
+trade; C3b 1,681, -3.5% (published fee -1.3%), t -1.25; C4 (ask <= 0.50) +0.5%. No line meets the bar. The 14 Dec read uses the v2 card (changed
+before any forward row is read). The busy-hour gate test used the v1 card and is superseded by this; the card line is closed unless the 14 Dec read
+says otherwise.

@@ -114,11 +114,11 @@ for nm, args in (("live rule re-selected", (lambda c: np.full(len(c), 0.0175), 0
 
 # C3 / G1: the frozen card (votes need the 1-second files for these days on train2)
 try:
-    exec(open("crypto_1m5m_scorecard_v1.py").read().split("BUILD = span")[0])   # noqa: S102  span, VOTES
+    exec(open("crypto_1m5m_scorecard_v2.py").read().split("BUILD = span")[0])   # noqa: S102  span, VOTES  (v2 card, label fixed 8 Dec)
     d0, d1 = pd.to_datetime(W.t0.min(), unit="s").date(), pd.to_datetime(W.t0.max(), unit="s").date()
     V = span(["BTC", "ETH", "SOL", "XRP"], d0, d1)[["coin", "t0"] + VOTES]  # noqa: F821
-    X = W.merge(V, on=["coin", "t0"], how="inner"); S_ = X[VOTES].fillna(0).values @ np.array([0.1, 0.1, -0.1, -0.1, 0.0, -0.2, 0.0])
-    act = np.abs(S_) >= 0.2 - 1e-9; sup = S_ > 0; ask = np.where(sup, X.ask_up, X.ask_dn).astype(float); r, won = ret_of(sup, ask, X.coin.values, X.up.values)
+    X = W.merge(V, on=["coin", "t0"], how="inner"); S_ = X[VOTES].fillna(0).values @ np.array([0.0, 0.1, -0.1, 0.0, 0.0, -0.1, 0.1])
+    act = np.abs(S_) >= 0.10 - 1e-9; sup = S_ > 0; ask = np.where(sup, X.ask_up, X.ask_dn).astype(float); r, won = ret_of(sup, ask, X.coin.values, X.up.values)
     ok = act & np.isfinite(r) & (ask <= 0.60)
     print(f"C3 card as its own trades: right {won[act].mean():.1%} where it acts ({act.sum()})"); show("C3", stats(X.t0[ok], r[ok]))
 except Exception as e:  # noqa: BLE001

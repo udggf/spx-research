@@ -58,3 +58,11 @@ votes read from the market's own bars (RSI turn, Bollinger turn, contraction bre
 - Reading: the card says something about direction that holds on unseen months, but on our trades it mostly agrees with what the models already
   buy. **Next (new prereg before any price is read):** the card as its OWN trade source - buy its side at the recorded ask when it acts, on the
   windows where our models do not trade - if recorded asks exist for those windows.
+
+## ERRATUM AND RERUN (8 Dec 2026, ~16:55 AEST): the label was wrong; the corrected card is weaker
+The RESULT above used the 60 s AFTER the open as the start average; Chainlink's twap60 at t0 is the 60 s BEFORE it. Rerun with that fix only:
+`crypto_1m5m_scorecard_v2.py` (output `research/card_1m5m_v2.out`).
+- Points: RSI turn 0.0, Bollinger turn +0.1, contraction breakout -0.1, solid 5m 0.0, hour turn 0.0, heavy volume -0.1, 1-minute run +0.1; T = 0.10.
+- Check months: acts on 30.9% of windows, right 54.4% (3,147). (The wrong-label run's 56.2% on 10% does not stand.)
+- On the 574 trades: agrees 112 (won 57%, +7.4%), disagrees 78 (65%, +27.8%), neither 384 (59%, +12.1%). C1 +54.6 (72%), Sharpe 9.8: no. C2 +67.5
+  (89%), 10.6: no.

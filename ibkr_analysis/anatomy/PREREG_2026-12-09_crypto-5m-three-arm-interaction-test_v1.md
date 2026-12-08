@@ -49,3 +49,17 @@ Two weeks can only separate a gap of about 7 points a trade; the information tes
 
 ## Expected, written first
 - Step 1 showed +0.0005 from depth at most. Chance Arm A CONFIRMED ~25%, Arm B ~20%. Chance a confirmed arm then helps profit at the ask ~25%.
+
+## Stage 1b - RESERVED YEARS, new rule (owner 9 Dec, 09:00 AEST: "I would highly encourage doing backtest on reserved data using new rule"; added 09:01,
+## before stage 1 has run and before any reserved row is opened)
+- Years: **2021, 2022 and 2024**, BTC + ETH, every 5-minute window, label = the new TWAP-60 rule by the Binance stand-in (y5). No 5-minute model has
+  read any of them (PREREG_2026-12-08_crypto-5m-1h-models_v1.md kept 2021 - 22 reserved and 2024 sealed). **2023 stays untouched** as the last reserve.
+- Read ONCE, after the stage-1 freeze, nothing refit or retuned. Models read: the four frozen arms (Arm 0, A, B, B0) and the five 15 Dec models
+  (v2, v3-5m, M3-5m, BLEND-5m, N2), all as frozen today.
+- No Polymarket 5-minute markets existed then, so there are no asks: this reads direction, not profit. Profit stand-in: the lowest third of |hs_z|
+  (fit-block cut), where the price sits near 0.50; each model's strongest 10% of picks there, hit rate (break-even at an ask near 0.51 is about 52%).
+- Per year and pooled: log loss, AUC, and that low-third hit rate, for every model.
+- Interactions HOLD on the reserved years only if, for a stage-1-CONFIRMED arm, both stage-1 conditions hold on the pooled three years (day-block
+  bootstrap, p <= 0.025, right >= 55%) AND its log-loss gain over its control is positive in each of the three years.
+- For the 15 Dec models this is descriptive only; the 15 Dec FINAL RULES do not change. Reported beside them for the owner.
+- Script `crypto_5m_reserved_read_v1.py`, audited before it runs.

@@ -24,3 +24,20 @@ The same split on all signals at the 54 five-minute times (description); by year
 
 ## Files
 `ppf_train2_v1.py` (one run; refuses if `ppf_result_v1.json` exists; result read-only).
+
+---
+
+## RESULT (run once, 8 Dec 2026 21:44 AEST; `ppf_result_v1.json`, read-only on train2): NO FILTER
+
+- Part 4, all 380 trades: +58.2c after cost. LASTING (on at t-5 and t-10): 243 trades, +41.1c, score 2.00. The other 137 (fresh): +88.5c, score 2.81.
+  Gap -47.4c, p = 0.93 for "lasting is better". The fresh trades paid MORE, not less.
+- By period (lasting / other): 2017-18 +52.5c / -14.7c; 2019-20 +38.9c / +168.9c; 2022-25 +36.7c / +102.7c. Lasting is better in one period of three.
+- Money a year: lasting alone US$1,271 against US$2,814 for all trades: the filter would cut the take by more than half.
+- Run length at :35: 0 earlier reads +85.8c (103); 1-2 +71.7c (46); 3-5 -4.6c (56); 6 or more +58.5c (175). No order to it.
+- All 54 times (description): lasting +49.2c (2,417), fresh +32.2c (1,580): a mild gap, nothing like the +68c / -31c split.
+
+**Why (mechanism).** The +68c / -31c split of the 5-minute test was made by what happened AFTER the reading: a stand-alone reading is one that had
+switched off again by the next :35, and a reading that switches off is a move that stopped. That is hindsight. What came before the reading
+(how long it had been on) says nothing useful: a reading that has just turned on is the start of the move and pays at least as well as an old one.
+
+**Status.** Persistence-before as a filter on part 4: closed. Part 4 stays as filed, quoted at about +39c a trade (typical grid).

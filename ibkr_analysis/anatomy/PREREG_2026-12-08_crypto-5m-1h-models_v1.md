@@ -29,3 +29,15 @@
 - 5-minute: the window is short and the two 60-second averages overlap little of it; expect AUC 0.52 - 0.55, check hit rate near 54% where it acts.
 - 1-hour: drift over an hour is still small against noise; AUC 0.51 - 0.53.
 - Chance the 5-minute model is worth the real-ask read ~35%; the 1-hour ~20%.
+
+## RESULT (8 Dec 2026, ~11:20 AEST): 5-MINUTE WORTH THE REAL-ASK READ; 1-HOUR NO
+`crypto_5m_1h_models_v1.py` (train2; output `research/m5h_models_v1.out`; models saved as m5h_model_5m_v1.json / m5h_model_1h_v1.json, frozen now).
+- 5-minute (fit 210,240 windows, check 30,332): check log loss 0.69181 against the base rate's 0.69316; AUC 0.528. Side chance >= 0.55: 1,828
+  windows (6.0%), right 55.7%; >= 0.58: 374, right 59.1%. Calibration close but a little over-confident at the top (said 0.564, got 0.548; said 0.615,
+  got 0.569). **Meets the bar (log loss below base; 55.7% on 1,828 >= 300).**
+- 1-hour (fit 17,520, check 2,524): log loss 0.69936, WORSE than the base rate's 0.69326; AUC 0.501; side chance >= 0.55 right 50.8%. No direction
+  information on unseen months. Not worth the real-ask read; nothing to read the hourly books with.
+- Against what was written first: 5-minute as expected (AUC 0.528 in the 0.52 - 0.55 written); 1-hour at the bottom of what was written (0.501).
+- **Next (fixed above):** the 5-minute model, frozen as saved, is read at the real asks once the new recorder (`ct-book5m1h`, from 8 Dec 10:50 AEST)
+  has 7 days of books: on or after 15 Dec 11:00 AEST. Bar: at least 50 trades, mean at least +4% a trade, t at least 1.5. The over-confidence
+  at the top means the 3c margin matters; the rule is not changed for it.

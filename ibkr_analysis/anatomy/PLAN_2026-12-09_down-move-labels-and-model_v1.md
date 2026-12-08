@@ -48,3 +48,5 @@ Claude labels the 80 by a written rule; the owner screens and changes what he di
 ## Rule v2 (owner, 9 Dec ~12:05 AEST: "if the last ending point was higher than starting then it is not failing no? We not selling in
 middle"): only the end of the hour counts, as the put is held 60 minutes with no stop. Kept falling = close t+60 below close t.
 Falling before (continuation vs reversal) unchanged. Labels v1 withdrawn before the owner screened any.
+
+## Change (owner, 9 Dec ~12:15 AEST: "we dont need that chart you can just compute it"): the hand screen is dropped. Rule v2 is pure arithmetic and labels every down-turn and every falling hour (`lbl_rule_train2_v1.py`). Agreement with the owner is no longer a step.

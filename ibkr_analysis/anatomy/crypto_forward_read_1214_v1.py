@@ -167,3 +167,26 @@ try:
     print("  (B2, 2c more edge in the case, needs both models' chances per trade: reported from the selection section's data at the read)")
 except Exception as e:  # noqa: BLE001
     print(f"B1 / B2: not run ({type(e).__name__}: {str(e)[:80]})")
+
+# M3 chart structure (PREREG_2026-12-08_crypto-m3-chart-structure_v1.md): A (now), B (+ M3 as a third vote), C (M3 alone), frozen m3_structure_v1.json
+try:
+    src = open("crypto_m3_structure_v1.py").read().split("cache = ")[0]; ns = {}; exec(src, ns)   # noqa: S102  build(), span(), FEATS (own namespace)
+    d0, d1 = pd.to_datetime(W.t0.min(), unit="s").date(), pd.to_datetime(W.t0.max(), unit="s").date()
+    V = ns["span"](["BTC", "ETH", "SOL", "XRP"], d0, d1); m3 = __import__("xgboost").XGBClassifier(); m3.load_model("m3_structure_v1.json")
+    V["pm3"] = np.where(V[ns["FEATS"]].notna().all(axis=1), m3.predict_proba(V[ns["FEATS"]].fillna(0))[:, 1], np.nan)
+    WM = W.merge(V[["coin", "t0", "pm3"]], on=["coin", "t0"], how="left")
+    def sel3(use):  # noqa: E301
+        cl, s, a = {}, {}, {}
+        chances = {"2": (WM.side2 == "Up", WM.p2.astype(float)), "3": (WM.side3 == "Up", WM.p3.astype(float)), "m3": (WM.pm3 >= .5, np.maximum(WM.pm3, 1 - WM.pm3))}
+        for k in use:
+            up_, ps = chances[k]; s[k] = up_.values; a[k] = np.where(s[k], WM.ask_up, WM.ask_dn).astype(float)
+            cap = np.minimum(np.floor((ps.values - 0.0175 - 0.03) * 100 + 1e-9) / 100, 0.60); cl[k] = (np.nan_to_num(a[k], nan=9) <= cap + 1e-9) & np.isfinite(ps.values)
+        anyc = np.zeros(len(WM), bool); side = np.zeros(len(WM), bool); ask = np.full(len(WM), np.nan); opp = np.zeros(len(WM), bool)
+        for k in use:
+            new = cl[k] & ~anyc; side = np.where(new, s[k], side); ask = np.where(new, a[k], ask); opp |= cl[k] & anyc & (s[k] != side); anyc |= cl[k]
+        ok = anyc & ~opp & (ask > 0); r, _ = ret_of(side, ask, WM.coin.values, WM.up.values)
+        return stats(WM.t0[ok], r[ok])
+    print(f"M3 on {WM.pm3.notna().sum()} coin-windows:")
+    for nm, use in (("A now", ["2", "3"]), ("B + M3", ["2", "3", "m3"]), ("C M3 alone", ["m3"])): show(nm, sel3(use))
+except Exception as e:  # noqa: BLE001
+    print(f"M3: not run ({type(e).__name__}: {str(e)[:80]})")

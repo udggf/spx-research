@@ -1,0 +1,10 @@
+# Plan: the crypto M2 exit model on the filed busy-hour option trades (v1), written 18:17 AEST 8 Dec 2026 before any number
+
+Owner, 8 Dec: "the crypto bot had a mechanisric model i think we could leverage" ... "The m2 model". The crypto notes hold four things called M2; my question to him went unanswered, so this takes the one that is a model: the in-window EXIT model of 17 Nov (win chance from a table of realised outcomes by the position's state and the time left; sell when the price offered beats the table by a margin). If he meant another, this result stands on its own and that one gets its own plan.
+Not a repeat: the 6 Dec exit module tried fixed rules (hold to close, trailing, band take-profit) on another signal list; holding the put to the close was tried today. A table exit fitted on one period and applied to a later one has not been run.
+
+- Trades: the filed in-the-money option trades of the two busy-hour signals (327 calls, 335 puts; `bho_trades_v1.csv`), entry at the filed ask, planned exit at the bid 60 minutes later. Label: IDEA, seen signals.
+- Table, fitted ONLY on trades up to 31 Dec 2020 (SPY 2017-20): at every minute of the hold, the state is (minutes left: 45+, 30-44, 15-29, under 15) x (gain so far at the bid, % of the entry ask: under -30, -30 to -15, -15 to -5, -5 to 5, 5 to 15, 15 to 30, above 30). Cell value = average further change from that minute's bid to the planned exit bid, in % of the entry ask. Calls and puts share one table (cells need 30+ rows to be used).
+- Rule on trades from 2022 on (SPY 2022-23, SPX 2022-25), never used in the fit: sell at the bid at the first minute whose cell value is -2 or lower; otherwise keep to the planned exit. Commission unchanged.
+- Verdict: paired difference (table exit minus plain 60-minute hold) per trade. BETTER EXIT if the mean difference is above 0 with day-unit score 1.5 or more and at least 50 early sales; calls and puts also shown apart, and both must be non-negative. Otherwise NOT BETTER, with which cells sold and what happened after.
+- One run, `m2x_train2_v1.py`, result `m2x_result_v1.json`.

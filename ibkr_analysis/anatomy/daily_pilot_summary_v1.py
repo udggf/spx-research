@@ -5,8 +5,11 @@ import csv, datetime, subprocess, sys, time
 import httpx
 
 R = "/home/weatherbot/crypto_lab"; now = time.time(); tz = datetime.timezone(datetime.timedelta(hours=10))
-chk = subprocess.run([f"{R}/venv/bin/python", f"{R}/check_pilot_hourly.py", "24"], capture_output=True, text=True, timeout=600)
-lines = [x for x in chk.stdout.strip().splitlines() if x.strip()] or [f"check did not run (exit {chk.returncode}): {chk.stderr.strip()[-200:]}"]
+def check(hours):  # noqa: E302
+    c = subprocess.run([f"{R}/venv/bin/python", f"{R}/check_pilot_hourly.py", str(hours)], capture_output=True, text=True, timeout=600)
+    return c, [x for x in c.stdout.strip().splitlines() if x.strip()] or [f"check did not run (exit {c.returncode}): {c.stderr.strip()[-200:]}"]
+_, lines24 = check(24)                                   # counts for the day
+chk, lines = check(3)                                    # problems: only what is still happening (owner 8 Dec: "if its things in past not present dont show it")
 ok = "ALL OK" in lines[-1] and chk.returncode == 0
 unit = subprocess.run(["systemctl", "--user", "is-active", "ct-newrule"], capture_output=True, text=True).stdout.strip()
 
@@ -18,7 +21,7 @@ def line(rows):  # noqa: E302
     return f"{len(rows)} trades, {won} won ({won / len(rows):.0%}), {pnl:+.2f} USD"
 
 ck = next((x for x in lines if x.startswith("CHECK")), "CHECK line missing")
-head = ck.split(";")[0].replace("CHECK last 24 h: ", "")
+head = next((x for x in lines24 if x.startswith("CHECK")), "CHECK line missing").split(";")[0].replace("CHECK last 24 h: ", "")
 alarm = next((p.strip() for p in ck.split(";") if "edge alarm" in p), "edge alarm not read")
 probs = []
 for p in " ".join(lines).split("PROBLEM:")[1:]:
@@ -30,7 +33,7 @@ msg = "\n".join([
     f"- running: {'yes' if unit == 'active' else 'NO (' + unit + ')'}",
     f"- last 24 h: {head}",
     f"- {alarm} (halts by itself at 2.0)",
-    f"- problems: {'none' if ok else str(len(probs))}", *probs[:6],
+    f"- problems now (last 3 h): {'none' if ok else str(len(probs))}", *probs[:6],
     f"- trades settled, last 24 h: {line(day)}",
     f"- since live start ({start:%d %b}): {line(L)} (ledger fee 0.07; the exchange charges less)",
     "- total stop -30 USD halts the pilot by itself",

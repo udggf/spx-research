@@ -27,3 +27,12 @@ Few votes: bull_flag is rare on SPY (a 10% run in 10 sessions), so likely under 
 
 ## Files
 `dts_votes_train2_v1.py` (one run; refuses if `dts_votes_result_v1.json` exists; result read-only). Truncation check on the daily tags.
+
+## RESULT (8 Dec 2026, one run): NOT VOID; 0 CANDIDATE, 0 VALID of 5
+- Control as in wv11 v2: RSI 1-hour turns low VALID (score 4.18), NEW0 1-hour turns high all hours score 3.3: run stands.
+- Days with a vote (2017-25, three periods): breakout_20d 450, reclaim_ma20 89, oversold 34, oversold_bounce 21, bull_flag 5.
+- oversold (RSI 14 < 30 at yesterday's close): busy hours 150 votes, +70.8c (+0.10%), right in 4 of 4 counted years, score 1.24 (bar 2.5);
+  where the card does not already point up: +14.3c, score 0.18: it is the same dip the card already reads. Closest to useful, still not.
+- breakout_20d +12.8c, score 0.63 (2020 -18c on 70); reclaim_ma20 -25.8c, score -1.25 (wrong side); oversold_bounce +1.2c, score 0.02;
+  bull_flag 14 busy votes (too few; SPY rarely runs 10% in 10 sessions).
+- Closed: the five daily setups as card votes. With the opening-range result, the whole repository is closed.

@@ -60,12 +60,14 @@ def read(groups=GROUPS):
     A = H.merge(P, on=["d", "t"], how="left", indicator=True).reset_index(drop=True); num = lambda c: pd.to_numeric(A[c], errors="coerce")   # noqa: E731
     A["x"] = num("ITM").where(np.isfinite(num("ITM")), num("ITM_at0")); A["usd_x"] = num("ITM_usd").where(np.isfinite(num("ITM_usd")), -(num("ITM_ask") + M.COMM) * 100)
     A["resolved"] = (A["_merge"] == "both").to_numpy() | np.array([int(tries.get("%d|%d" % (d, t), {}).get("n", 0)) >= M.GIVE_UP for d, t in zip(A.d, A.t)], bool); out = {}
-    for nm, f, first, verdict in groups:
+    for gi, (nm, f, first, verdict) in enumerate(groups):
         G = A[f(A)]; r = G.resolved.to_numpy(); k = int(np.argmin(r)) if (len(r) and not r.all()) else len(r); S = G.iloc[:k]; X = S[np.isfinite(S.x)]; n = len(X); o = dict(listed=int(len(G)), settled=int(k), priced=int(n))
         if n < first: o["figures_at"] = first; out[nm] = o; continue
-        X = X.head(verdict if (verdict and n >= verdict) else first); x = X.x.astype(float); o.update(read_on_first=int(len(X)), ITM_pct=round(float(x.mean()), 2), win_pct=round(float((x > 0).mean() * 100)), usd=round(float(X.usd_x.astype(float).mean()), 1), exits_missing=int((~np.isfinite(pd.to_numeric(X.ITM, errors="coerce"))).sum()))
+        N = verdict if (verdict and n >= verdict) else first; kp = os.path.join(OB, "look_keys_group%d_first%d.json" % (gi, N))      # the trades read are fixed at the first look that reaches the count (review 8 Dec round 2)
+        if not os.path.exists(kp): json.dump([[int(d), int(t)] for d, t in zip(X.d.head(N), X.t.head(N))], open(kp, "w")); os.chmod(kp, 0o444)
+        keys = set(map(tuple, json.load(open(kp)))); X = A[[(int(d), int(t)) in keys for d, t in zip(A.d, A.t)]]; X = X[np.isfinite(X.x)]; x = X.x.astype(float); o.update(read_on_first=int(len(X)), ITM_pct=round(float(x.mean()), 2), win_pct=round(float((x > 0).mean() * 100)), usd=round(float(X.usd_x.astype(float).mean()), 1), exits_missing=int((~np.isfinite(pd.to_numeric(X.ITM, errors="coerce"))).sum()))
         if len(X) >= 20: o["score"] = round(score(x, X.d), 2)
-        if verdict and n >= verdict: o["WORD"] = "HOLDS" if (x.mean() > 0 and o["score"] >= 1.0) else "FAILS"
+        if verdict and len(X) >= verdict: o["WORD"] = "HOLDS" if (x.mean() > 0 and o["score"] >= 1.0) else "FAILS"
         out[nm] = o
     return out
 

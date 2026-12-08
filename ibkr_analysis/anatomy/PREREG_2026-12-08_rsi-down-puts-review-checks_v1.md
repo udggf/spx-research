@@ -58,3 +58,16 @@ Still owed to the reviewer: the feature builder behind the 1-hour RSI, the bar w
 **Addition 1 (15:29 AEST, written before the numbers; asked by the second review, item 2 finding 3 and 7).** Description from the filed `rdp_trades_v1.csv`, script `rdpf_train2_v1.py`, one run:
 the 14:35 slot split by Fed-decision days (the calendar in `s3_scorecard_train2_v1.py`; years it does not cover are said) and other days; and the filed puts by stretch
 (2019, 2020, Jan-Apr 2022, May-Dec 2022, 2023, 2024, 2025 to April, 2025 after April) and by prior-day VIX above / at-or-below 20, so the "sell-off" sentence is replaced by figures.
+
+**Addition 1, result (15:31 AEST, `rdpf_result_v1.json`). The "pays only in sell-off stretches" sentence is WITHDRAWN and replaced by these figures.**
+- Fed-decision days (calendar covers 2022-25 only): 5 puts, +74% each, 19% of the whole summed result. Without them: 330 puts, +4.84%, score 1.87, under the 2.0 bar.
+  At 14:35: 4 Fed-day puts +95%; the other 92 puts +9.4%, score 1.60.
+- By stretch: 2017-18 +2.3% (38) | 2019 +5.4% (28) | 2020 +4.2% (70) | Jan-Apr 2022 +21.3% (20) | May-Dec 2022 +5.2% (42) | 2023 -6.9% (48) | 2024 +3.8% (28) | 2025 to April +16.9% (42) | 2025 after April +16.4% (19).
+  So one losing year (2023), several small positive stretches, and three large ones, one of which (2025 after April) was not a sell-off. My "-1% on May 2022 - Dec 2023" averaged a small winner and the losing year.
+- Prior-day VIX above 20: 187 puts, +7.6%, score 1.96, 72% of the sum. 20 or below: 145 puts, +3.3%, score 0.84. A tilt toward high fear, not "only".
+- Median SPY put price US$2.38. The commission in the code (US$1.30 a contract for the round trip, US$0.65 each way) is the rate in `TRADING_MODEL_V1.md`; my review prompt misquoted it as "each way". At US$1.30 each way the SPY leg would lose about 0.5 points more.
+
+**Tags after the second review (`fable_out/review_rsi_puts_1208b_01.md`): each was correct by the letter and too kind.** ADDS rests on the years the vote was chosen on (2017-18: -6c) and on shares.
+STURDY ENOUGH used thresholds set under numbers I already had; against the original 2.0 bar every removal fails (1.88, 1.84, 1.19, 1.10, and 1.87 without Fed days).
+SURVIVES hides that the SPY leg filled one minute later scores 0.86, not even a lean. The put keeps about half of what a short in shares made on the same hours (5 bp against about 10 bp of the index).
+**Label, final for today: seen-data candidate; fails its own 2.0 bar once any one support is removed; 2017-18 shows nothing; higher-fear days and a handful of Fed days carry most of it; no held-out evidence.**

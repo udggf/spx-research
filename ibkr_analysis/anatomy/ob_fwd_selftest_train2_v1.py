@@ -19,6 +19,10 @@ pd.DataFrame([dict(d=D, t=635, why="", ITM=10.0, ITM_at0=10.0, ITM_usd=50.0, ITM
 G = tuple((nm, f, 1, 2) for nm, f, a, b in W.GROUPS); o = W.read(G); k = [g[0] for g in G]
 assert o[k[0]]["listed"] == 2 and o[k[0]]["settled"] == 1 and o[k[0]]["priced"] == 1 and o[k[0]]["ITM_pct"] == 10.0, o[k[0]]
 assert o[k[3]]["priced"] == 1 and o[k[3]]["ITM_pct"] == -100.26 and o[k[3]]["exits_missing"] == 1 and abs(o[k[3]]["usd"] - (-501.3)) < 1e-9, o[k[3]]
+# an earlier hour priced late must not change a group already read: the keys were fixed at the first look
+Hh = pd.read_csv(W.HOURS); Hh = pd.concat([pd.DataFrame([dict(d=D - 1, t=635, spy1=1, spy2=0, dia1=0, dia2=0, entry=499.0)]), Hh], ignore_index=True); Hh.to_csv(W.HOURS, index=False)
+Pp = pd.read_csv(os.path.join(W.OB, "hc_options.csv")); Pp = pd.concat([pd.DataFrame([dict(d=D - 1, t=635, ITM=-50.0, ITM_at0=-50.0, ITM_usd=-250.0, ITM_ask=5.0)]), Pp], ignore_index=True).reindex(columns=W.M.COLS); Pp.to_csv(os.path.join(W.OB, "hc_options.csv"), index=False)
+G5 = tuple((nm, f, 1, 5) for nm, f, a, b in W.GROUPS); o = W.read(G5); assert o[k[0]]["ITM_pct"] == 10.0 and o[k[0]]["priced"] == 2 and o[k[0]]["read_on_first"] == 1, o[k[0]]
 assert all("ITM_pct" not in v for v in W.read().values())                                    # under the real counts nothing is shown
 sp = os.path.join(W.OB, "hc_options_summary.json"); W.M.save(sp, dict(rows=2, ITM_pct=5.0, usd=3.0, win_pct=50, ATM_pct=1.0, ITM_exit_missing_at_zero=-1.0)); assert json.load(open(sp)) == dict(rows=2)
 print("SELFTEST PASS", tmp)

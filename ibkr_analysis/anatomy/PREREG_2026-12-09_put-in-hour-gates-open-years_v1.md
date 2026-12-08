@@ -37,3 +37,17 @@ reserved read only on the owner's word. LEAN: step 2 before anything else. Nothi
 
 ## Files
 `pig_train2_v1.py` (one run; refuses if `pig_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~08:57 AEST, one run, `pig_result_v1.json`): SAME on all four; no reading improves the put
+335 open-year puts, all priced, all with bars; all puts +5.87%, score 2.13 (as filed).
+- DAY (below the open at t): kept 286 at +6.36% vs 49 at +3.03%, z 0.33. SAME.
+- HOUR (below the close 60 minutes earlier): kept 219 at +5.04% vs 116 at +7.46%, z -0.39. SAME (the wrong way, under the bar).
+- RANGE (lower half of the day's range): kept 283 at +6.30% vs 52 at +3.55%, z 0.29. SAME.
+- VWAP (below the day's VWAP): kept 277 at +5.92% vs 58 at +5.63%, z 0.03. SAME.
+2023, the losing year: DAY kept 40 at +0.4% vs 8 at -43.5%; the other three kept sides are negative in 2023 (-1.3 to -2.6%).
+
+**Mechanism.** The RSI-down vote already picks weak hours: 85% of its puts are below the open, 84% in the lower half of the day's range, 83%
+below VWAP. The gates mostly keep what the signal already holds and drop a small, noisy remainder, so they cannot separate the puts. The
+kept-back failure (dips bought in a rising market) happened inside weak hours too, so a "weak day" gate would not have stopped it. A
+separating reading has to tell apart two kinds of weak hour (one that keeps falling and one that gets bought), not weak from strong.
+Next, as written: the speed and volume of the fall into t against their usual size (a sharp, heavy fall vs a slow drift), rules first.

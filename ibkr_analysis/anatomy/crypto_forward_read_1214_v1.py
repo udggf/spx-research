@@ -123,3 +123,35 @@ try:
     print(f"C3 card as its own trades: right {won[act].mean():.1%} where it acts ({act.sum()})"); show("C3", stats(X.t0[ok], r[ok]))
 except Exception as e:  # noqa: BLE001
     print(f"C3 card: not run ({type(e).__name__}: {str(e)[:80]}) - the 1-second files for these days may not be on train2 yet")
+
+# Chainlink lean (PREREG_2026-12-08_crypto-chainlink-lean-unseen_v1.md): S stake 1.5 / 1 / 0.5 and K3 skip when Chainlink leans against us > 2 bp
+try:
+    import glob, gzip, os  # noqa: E401
+    CLp = {c: {} for c in ("BTC", "ETH", "SOL", "XRP")}
+    for f in sorted(glob.glob(os.path.expanduser("~/ctouch/ag1_forward/raw/ticks/ticks_*.csv.gz"))):
+        for line in gzip.open(f, "rt"):
+            p = line.split(",")
+            if len(p) >= 4 and p[1] == "px" and int(p[0]) % 900 == 895: CLp[p[2][:-3].upper()][int(p[0])] = float(p[3])
+    bnc = {}
+    def bn1(coin, ts):  # noqa: E301
+        day = pd.to_datetime(ts, unit="s").strftime("%Y-%m-%d")
+        if (coin, day) not in bnc:
+            f = os.path.expanduser(f"~/mm/crypto1s/{coin}/{day}.parquet"); d = pd.read_parquet(f) if os.path.exists(f) else None
+            bnc[(coin, day)] = dict(zip(d.ts, (d.high + d.low) / 2)) if d is not None else {}
+        return bnc[(coin, day)].get(ts)
+    def g_of(c, t0):  # noqa: E301
+        a, b = CLp[c].get(t0 - 5), bn1(c, t0 - 5); return (a - b) / b * 1e4 if a is not None and b else np.nan
+    t_lo = int(W.t0.min()) - 2 * 86400
+    Gc = pd.DataFrame([(c, t, g_of(c, t)) for c in CLp for t in range(t_lo - t_lo % 900, int(W.t0.max()) + 900, 900)], columns=["coin", "t0", "g"]).sort_values(["coin", "t0"])
+    Gc["med24"] = Gc.groupby("coin").g.transform(lambda s: s.shift(1).rolling(96, min_periods=40).median())
+    TT = T.merge(Gc, on=["coin", "t0"], how="left"); TT["sgap"] = (TT.g - TT.med24) * np.where(TT.side_up, 1, -1); TT = TT[TT.sgap.notna()]
+    print(f"Chainlink lean on {len(TT)} live-rule trades with a gap:")
+    for lab, m in (("against > 2 bp", TT.sgap < -2), ("within 2 bp", TT.sgap.abs() <= 2), ("our way > 2 bp", TT.sgap > 2)):
+        print(f"  {lab}: {m.sum()} trades, won {TT.won[m].mean():.0%}, {TT.ret[m].mean():+.1%} a trade")
+    H2 = stats(TT.t0, TT.ret); show("flat (these trades)", H2)
+    st_ = np.where(TT.sgap > 2, 1.5, np.where(TT.sgap < -2, 0.5, 1.0)); S = stats(TT.t0, TT.ret * st_ / st_.mean()); show("S", S)
+    print("  S CONFIRMED" if TT.ret[TT.sgap > 2].mean() > TT.ret[TT.sgap < -2].mean() and S["sharpe"] > H2["sharpe"] else "  S not confirmed")
+    k3 = ~(TT.sgap < -2); S = stats(TT.t0[k3], TT.ret[k3]); show("K3", S)
+    print("  K3 CONFIRMED" if TT.ret[TT.sgap < -2].mean() < TT.ret[k3].mean() and S["sharpe"] > H2["sharpe"] else "  K3 not confirmed")
+except Exception as e:  # noqa: BLE001
+    print(f"Chainlink lean: not run ({type(e).__name__}: {str(e)[:80]})")

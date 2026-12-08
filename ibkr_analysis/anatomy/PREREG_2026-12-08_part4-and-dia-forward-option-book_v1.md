@@ -27,3 +27,9 @@ Until then the summary holds counts and the ledger total only.
 
 An independent read of the new wrapper (the author does not audit their own code); the reviewed script's own `check` mode is run through the wrapper first (three
 filed 2023 trades must reprice exactly).
+
+## LIVE (8 Dec 2026, 14:47 AEST)
+
+`ob_fwd_options_train2_v1.py`; ledger `ob_fwd/spend.json` created at $0. The reviewed script's own check run through the wrapper: three filed 2023 trades repriced
+exactly (PARITY true), US$0.00029 spent. The hourly card's ledger is unchanged (US$0.00054). A NEW cron line on train2, `40 12,14 * * *` UTC (no existing line
+touched). No forward trade is stored yet, so nothing is priced. Still owed: the independent read of the wrapper.

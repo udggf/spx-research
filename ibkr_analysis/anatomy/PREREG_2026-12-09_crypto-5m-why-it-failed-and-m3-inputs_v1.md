@@ -39,6 +39,21 @@ as last night's noise and stays in.
 - No resting / maker bids in any of this (owner, 9 Dec).
 - Script: `crypto_5m_m3_alone_blend_v1.py`, using the window cache from Part 2.
 
+## RESULT Part 2 (9 Dec 2026, ~09:10 AEST): v3-5m HELPS on the unseen months; at the real asks it is mixed
+`crypto_5m_m3inputs_v1.py` (train2; early5m/m3inputs_v1.out; model m5_m3inputs_v3_v1.json, frozen now).
+- Check Mar - Oct 2026, 141,120 BTC + ETH windows on 245 days (Up 49.7%; base log loss 0.69313):
+  v2-5m log loss 0.68370, AUC 0.5775, >= 0.55 on 42.9% right 59.3%, says Up 50.1% |
+  **v3-5m 0.67991, AUC 0.5917 (+0.0142), >= 0.55 on 55.5% right 59.9%, >= 0.58 on 31.8% right 62.5%, says Up 50.2%. HELPS: YES.**
+  Strongest inputs: the last 1-minute candle's body (0.313), its return, lower / upper wicks and stall.
+- Shown at the real asks (not a pass or fail): BTC hs5m books 20 Nov - 6 Dec v2 185 trades +10.7% (t 1.21), v3 118 trades won 53.4% +8.4% (t 0.88);
+  last night four coins v2 223 trades -2.0%, v3 129 trades won 49.6% -0.1% (BTC 19 -21.8%, ETH 32 +24.5%, SOL 45 +9.2%, XRP 33 -24.0%).
+- Reading: v3 reads direction clearly better, but the extra reading is mostly the last minute's candle, which the market also sees; at the asks it
+  trades less and earns about the same. Against what was written first: AUC gain +0.014, above the +0.001 to +0.005 expected.
+- Per the rule above, v3-5m goes to the 15 Dec read beside v2, judged only on windows from 9 Dec 08:00 AEST on.
+- Note from the crypto session's ledger (side-session-notes/crypto_failed_ideas_2026-12-09.md): a purpose-built BTC 5m model (E3, old single-price rule)
+  was right 58.6% at 0.582 and lost -1.8% per $ on 6,235 trades; candle / pattern input blocks lowered the 15m v4.2 Sharpe. Same lesson here so far:
+  better reading, not yet better profit at the ask.
+
 ## RESULT Part 1 (9 Dec 2026, ~08:35 AEST): a bad night, not a broken model; XRP is NOT a lasting weak spot
 `crypto_5m_why_failed_v1.py` (train2; early5m/why_failed_v1.out).
 - 1a. Stand-in vs official result last night: BTC 99.2%, ETH 99.6%, SOL 99.2%, XRP 98.4% (all >= 97%): the label is not the problem.

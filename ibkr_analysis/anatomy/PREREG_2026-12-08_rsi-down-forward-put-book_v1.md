@@ -25,3 +25,11 @@ Figures only by mode `look`, only for a group at its count, with a missing exit 
 - **Hours with no card up vote (card v3 SELL):** description at 30, no verdict.
 Past figure this checks: 335 puts at about +6% a trade, 6 of 7 years, a seen-data candidate. Expectation written first: positive but small; at about
 50 puts a year the verdict is roughly a year away, and the reviews' power figure (about 800 puts to establish) stands. Nothing joins Model V1 from this book.
+
+---
+
+## INSTALLED (8 Dec 2026, 21:42 AEST)
+- Ledger created at $0. Check: PARITY true on three filed 2023 puts (in-the-money return, at-the-money return and entry ask all exact; `pb_check_v1.json`). Spent US$0.0003 of the US$1.00 cap.
+- Dry run: no stored forward hours yet (the first session is recorded after tonight's close).
+- Schedule: one new cron line on train2 (45 12,14 UTC daily), appended; no existing line changed. Figures stay out of logs and the summary until 15 priced puts.
+- Label until a second reader has checked `pb_fwd_options_train2_v1.py`: unreviewed code.

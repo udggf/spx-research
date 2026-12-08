@@ -33,3 +33,17 @@ Past figure this checks: 335 puts at about +6% a trade, 6 of 7 years, a seen-dat
 - Dry run: no stored forward hours yet (the first session is recorded after tonight's close).
 - Schedule: one new cron line on train2 (45 12,14 UTC daily), appended; no existing line changed. Figures stay out of logs and the summary until 15 priced puts.
 - Label until a second reader has checked `pb_fwd_options_train2_v1.py`: unreviewed code.
+
+## INDEPENDENT READ (8 Dec 2026, 22:32 AEST; a separate reader with no part in writing the code; read only, nothing run)
+**No blocking finding.** Confirmed correct: every paid request passes the free cost check, the per-request limit, the caps and the
+ledger-before-send; the cap changes take effect; `check` uses the same ledger and lock; the calls ledger is never touched; the put pricing
+matches `hbp_train2_v1.day` line for line (level, strike 2 above, entry, exit, commission, missing exit); the hour list uses only decision-time
+and t+1 values and never changes a listed row; the first-15 / first-45 sets are fixed once written; no figure reaches a log or the summary early.
+**Fixed after the read (tested on made-up rows: no qualifying hour, a new hour, a re-run):**
+1. The hour list crashed while no hour qualified yet (an empty Python list used as a row mask). Now a boolean array, as in the calls book.
+2. The hour list was written outside any lock. Now under its own lock file, one copy at a time.
+**Left as they are, noted:** only whole-dollar strikes are requested (the 2023 parity passed; matters only if half-dollar same-day strikes
+appear near the money); a bad t+1 bar far from the true level stores the hour as "no strike" without a retry (as the calls book); a session
+recorded late can still change which puts are the first 15 until the first look writes its key file (ordered by day and time, never by result).
+Label from now on: "independent read 8 Dec 2026, two fixes applied after it". Still owed before the verdict counts: the first stored put
+hand-checked against its quotes.

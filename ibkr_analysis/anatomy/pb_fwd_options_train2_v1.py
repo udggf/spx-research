@@ -4,7 +4,7 @@ Reads quotes after the fact; never places an order. The cost check before every 
 hc_fwd_options_train2_v1 (imported, not edited). This file only: the put pricing (the reviewed call pricing with "P" and the strike 2 ABOVE, as the
 filed hbp_train2_v1.day), the hour list (busy + RSI vote down, from the stored forward decisions), this book's caps (US$1.00 for its life inside the
 owner's "1 yes" to US$5 of 8 Dec 2026; US$0.05 a run), its own folder pb_fwd/, and keeping figures out of logs and the summary until mode look
-says a group has reached its count. UNREVIEWED by anyone but its author.
+says a group has reached its count. Independent read 8 Dec 2026 (no blocking finding; findings 1 and 2 fixed, see the rule file).
 Modes: init | check (three filed 2023 puts through this request path; paid, a fraction of a cent) | dry | run | look.
 train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore pb_fwd_options_train2_v1.py <mode>"""
 import fcntl, json, os, sys, time
@@ -61,7 +61,7 @@ def hours():
         A = pd.read_csv(hc).merge(pd.read_csv(hb)[["d", "t", "busy"]], on=["d", "t"], how="inner", validate="1:1")
         A = A[(A.d >= FIRST_DAY) & (A.busy == 1) & np.isfinite(A.move_c) & (A[N2] == -1) & np.isfinite(A.entry)]; A = A[~((A.early_close == 1) & (A.t + 61 > 780))].copy()
         A["noup"] = (sum((A[k] == 1).astype(int) for k in UP4) == 0).astype(int); have = set(zip(old.d.astype(int), old.t.astype(int)))
-        new = A[[(int(d), int(t)) not in have for d, t in zip(A.d, A.t)]][cols]
+        new = A[np.array([(int(d), int(t)) not in have for d, t in zip(A.d, A.t)], bool)][cols]                      # a boolean array: an empty list would select no columns (review 8 Dec, finding 1)
         if len(new): old = pd.concat([old, new], ignore_index=True).astype(dict(d=int, t=int, noup=int, entry=float)).sort_values(["d", "t"]).reset_index(drop=True); old.to_csv(HOURS + ".tmp", index=False); os.replace(HOURS + ".tmp", HOURS)
     if len(old): old[["d", "t", "entry"]].to_csv(os.path.join(PB, "hc_trades.csv.tmp"), index=False); os.replace(os.path.join(PB, "hc_trades.csv.tmp"), os.path.join(PB, "hc_trades.csv"))
     return old
@@ -81,7 +81,7 @@ def read():
     H = pd.read_csv(HOURS).drop_duplicates(["d", "t"]).sort_values(["d", "t"]); P = pd.read_csv(op).drop_duplicates(["d", "t"]); tries = json.load(open(tp)) if os.path.exists(tp) else {}
     A = H.merge(P, on=["d", "t"], how="left", indicator=True).reset_index(drop=True); num = lambda c: pd.to_numeric(A[c], errors="coerce")   # noqa: E731
     A["x"] = num("ITM").where(np.isfinite(num("ITM")), num("ITM_at0")); A["usd_x"] = num("ITM_usd").where(np.isfinite(num("ITM_usd")), -(num("ITM_ask") + M.COMM) * 100)
-    A["resolved"] = (A["_merge"] == "both").to_numpy() | np.array([int(tries.get("%d|%d" % (d, t), {}).get("n", 0)) >= M.GIVE_UP for d, t in zip(A.d, A.t)], bool); out = dict(label="unreviewed code")
+    A["resolved"] = (A["_merge"] == "both").to_numpy() | np.array([int(tries.get("%d|%d" % (d, t), {}).get("n", 0)) >= M.GIVE_UP for d, t in zip(A.d, A.t)], bool); out = dict(label="independent read 8 Dec 2026, two fixes applied after it")
     for gi, (nm, f, first, verdict) in enumerate(GROUPS):
         G = A[f(A)]; r = G.resolved.to_numpy(); k = int(np.argmin(r)) if (len(r) and not r.all()) else len(r); S = G.iloc[:k]; X = S[np.isfinite(S.x)]; n = len(X); o = dict(listed=int(len(G)), settled=int(k), priced=int(n))
         if n < first: o["figures_at"] = first; out[nm] = o; continue
@@ -117,9 +117,13 @@ def check():
 if __name__ == "__main__":
     if MODE == "look": o = read(); print("nothing priced yet" if o is None else json.dumps(o, indent=1)); sys.exit(0)
     if MODE == "check": sys.exit(check())
-    if MODE in ("dry", "run"): hours()
+    if MODE in ("dry", "run"):
+        os.makedirs(PB, exist_ok=True); hl = open(os.path.join(PB, ".hours.lock"), "w")                                     # the hour list is written by one copy at a time (review 8 Dec, finding 2)
+        try: fcntl.flock(hl, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: _log("another copy is listing hours: nothing done"); sys.exit(2)
+        hours(); fcntl.flock(hl, fcntl.LOCK_UN); hl.close()
     rc = M.main(MODE, fwd=PB); sp = os.path.join(PB, "hc_options_summary.json")
     if MODE == "run" and os.path.exists(sp):
         s = json.load(open(sp)); H = pd.read_csv(HOURS) if os.path.exists(HOURS) else pd.DataFrame(columns=["noup"])
-        s.update(hours=dict(listed=int(len(H)), no_card_up_vote=int((H.noup == 1).sum())), cap_usd=M.CAP_TOTAL, label="unreviewed code"); M.save(sp, s)
+        s.update(hours=dict(listed=int(len(H)), no_card_up_vote=int((H.noup == 1).sum())), cap_usd=M.CAP_TOTAL, label="independent read 8 Dec 2026, two fixes applied after it"); M.save(sp, s)
     sys.exit(rc)

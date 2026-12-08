@@ -1,0 +1,32 @@
+# PLAN: labelled down-turns (continuation / fresh reversal / failed) and a model to tell them apart (v1)
+
+Written 9 Dec 2026 ~10:55 AEST. Owner's idea, 9 Dec: "label ... 2016 till 2023, leave 2024 to 2026 as out of sample ... label them by
+continuation of downtrend or reversal into a down move ... supervised ... train on half of 2016 to 2023 and then predict the other half".
+His choices (same chat): leave 2021 out; label every down-turn (not only put hours); three labels; he labels a sample by eye and a
+written rule copies his labels.
+
+## Why
+Today's 16 gates on the put: it pays from trend sell-offs that keep going (2022) and from fresh turns down (+12 to +16% in every
+period on 65 puts), and a single gate keeps one kind and drops the other. A model that gives, at the moment of a down-turn, the chance
+that it keeps going, separately for the two kinds, is the blend.
+
+## Steps
+1. **Moments (rule, written now).** SPY card bars (closes), 5-minute grid 10:00-15:00, years 2016 (Oct-Dec, the first bars on file),
+   2017-2020, 2022-2023. A down-turn at t: close t below close t-15 by at least the median |15-minute move| at that clock time over the
+   20 previous sessions, AND close t the lowest close of t-30..t, AND no down-turn in the 30 minutes before. 2021 never loaded.
+2. **Labelling sheet.** About 80 down-turns drawn at random from those years: chart from the open to t+90 (or the close), t marked.
+   The owner picks: CONTINUATION (was already falling, kept falling) / REVERSAL (was flat or rising, turned and kept falling) /
+   FAILED (did not keep falling: bought). Hindsight is allowed for the labels; it is never an input.
+3. **Label rule.** A written rule with a few numbers (how far it must fall next, over what time; what "already falling" means) set to
+   agree with the owner's labels (aim 80%+). Then it labels every down-turn of the labelled years. Agreement is reported per class.
+4. **Model.** Inputs known at t only (the chart readings already built: trend states, RSI, bands, wicks, volume, time, VIX, recent
+   record). Train on alternate years 2016, 2018, 2020, 2023; judge on 2017, 2019, 2022 (each side has a falling year). Bars written
+   before the first fit: the "keeps going" chance must rank real down moves above failed ones by AUC 0.58+ on the judged years, in each
+   judged year, for both kinds.
+5. **Test.** Only if step 4 passes: frozen model on 2024 - 19 Nov 2025 (seen often before, but never by this model; said so), then on
+   the put hours as a gate. The reserved year (from 20 Nov 2025) and 2021 stay closed unless the owner says otherwise.
+
+## Honest limits, said now
+Direction models here have scored AUC 0.51-0.53 before (26 Nov lean list, 6 Dec learned order flow, 7 Dec ML v2). This target is
+narrower (only the moment after a down-turn, and two kinds kept apart), which is why it is worth one try; the bar is 0.58 because an
+option needs about 58-62% to pay.

@@ -15,3 +15,17 @@ its p-value is too small. The same fault is in tonight's `btp` call split (the p
 
 ## Addition 1 (written 20:46 AEST, before the rerun): the same rule on one call per signal hour
 `btc2_train2_v1.py`: identical, except each signal hour is counted once: the SPY call where there is one, the SPX call otherwise. Same reading rule. Also printed: how many put rows are doubled.
+
+## RESULT of addition 1 (8 Dec 2026, 20:47 AEST, one run, `btc2_result_v1.json`): SHARES ONLY by the written reading. Right direction and right dose, too few calls to tell.
+
+162 card v3 buys from 2019 priced as calls, one per signal hour (all: +7.9% a trade in the money, score 2.25).
+- Big tech not lagging: 108 calls, +11.5% a trade, 61% winners, score 2.51. Lagging: 54 calls, +0.8%, 52% winners. Gap 10.7 points (at the money 16.1).
+- Chance: p = 0.11 (at the money 0.10). FAILS the 0.05 bar.
+- Dose: in order, lagging third +5.2%, middle +9.2%, leading +9.4% (at the money +7.4 / +10.6 / +13.4).
+- Years: only two years have 8 calls on each side: 2022 +21.0 points, 2024 -11.6. FAILS (three needed).
+- No put row is doubled, so tonight's put results stand. The call split in `PREREG_2026-12-08_big-tech-vote-on-priced-options_v1.md` did count the 67 doubled hours; its call figures are
+  superseded by this file (its conclusion, "calls: no filter", was on the wider 1-point set and is not re-argued here).
+- Mechanism: the veto removes the buys that go nowhere (winners 52% against 61%), which is the share finding again; but with 54 calls on the vetoed side and single calls swinging -60% to +150%,
+  a 10-point gap is inside what shuffling gives one time in nine.
+- **Part 5: nothing qualifies.** What stands is a CANDIDATE veto on part 4's buys, alive in shares (p 0.02, ordered dose), pointing the same way in calls without reaching the bar. No change to Model V1 is proposed.
+**Next:** forward reading R6 (card v3 BUY, big tech not lagging, against lagging) from the rows already stored nightly, own look file; morning hand-check of the first forward session.

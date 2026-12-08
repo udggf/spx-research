@@ -44,3 +44,7 @@ Claude labels the 80 by a written rule; the owner screens and changes what he di
 - Falling before = close t-15 minus close max(571, t-75) is -0.5 x D or lower (the hour before the drop fell at least half as much).
 - Kept falling = within t+1..t+60 the lowest close is at least D below close t, AND close t+60 is below close t.
 - Label: kept falling and falling before = CONTINUATION; kept falling and not falling before = REVERSAL; otherwise FAILED.
+
+## Rule v2 (owner, 9 Dec ~12:05 AEST: "if the last ending point was higher than starting then it is not failing no? We not selling in
+middle"): only the end of the hour counts, as the put is held 60 minutes with no stop. Kept falling = close t+60 below close t.
+Falling before (continuation vs reversal) unchanged. Labels v1 withdrawn before the owner screened any.

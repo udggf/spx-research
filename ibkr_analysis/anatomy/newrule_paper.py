@@ -275,14 +275,25 @@ async def settle(c, out: Path, done: set):
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model-dir", required=True); ap.add_argument("--out", required=True); ap.add_argument("--until", required=True)
     a = ap.parse_args(); out = Path(a.out).expanduser(); out.mkdir(parents=True, exist_ok=True)
-    until = datetime.fromisoformat(a.until).replace(tzinfo=timezone.utc).timestamp(); M = Model(Path(a.model_dir).expanduser()); M3m = M3Model(Path(a.model_dir).expanduser())
+    until = datetime.fromisoformat(a.until).replace(tzinfo=timezone.utc).timestamp(); M = Model(Path(a.model_dir).expanduser())
+    try: M3m = M3Model(Path(a.model_dir).expanduser())
+    except Exception as exc:  # noqa: BLE001  (review, 8 Dec: a missing or changed M3 file must never stop the pilot)
+        M3m = None; print(f"M3 not loaded ({exc!r}): M3 is off, the two models decide as before", flush=True)
     done = set()
     if (out / "outcomes.jsonl").exists():
         for line in open(out / "outcomes.jsonl"):
             try: r = json.loads(line); done.add((r["coin"], r["t0"]))
             except ValueError: pass
-    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}, order model M2 sha {M.m2.J['sha256']['m1'][:12]}, M3 {'VOTES' if M3_MODE == 'vote' else 'recorded only (no vote)'}", flush=True)
+    print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}, order model M2 sha {M.m2.J['sha256']['m1'][:12]}, M3 {'off (file not loaded)' if M3m is None else 'VOTES' if M3_MODE == 'vote' else 'recorded only (no vote)'}", flush=True)
     bars = Bars(); asyncio.create_task(bars.run()); keep = set()
+    def add_m3(r, x, t0_):                                                           # v1.14: M3's chance into the row; anything missing or failing -> no M3 entry
+        if M3m is None or "side3" not in r or "p4" in r: return
+        try:
+            f3 = m3_features({i: v[:4] for i, v in bars.agg[x].items() if v[4] >= 60}, t0_)   # complete minutes only
+            if f3 is not None:
+                p4 = M3m.p(f3); r.update(p4=p4, side4="Up" if p4 >= 0.5 else "Down", p4_side=max(p4, 1 - p4), m3_feats=f3)
+            else: r["m3_missing"] = True
+        except Exception as exc: r["m3_error"] = repr(exc)[:80]  # noqa: BLE001
     async def at(ts):
         while time.time() < ts: await asyncio.sleep(min(0.02 if ts - time.time() < 2 else 0.5, max(ts - time.time(), 0)))
     async with httpx.AsyncClient() as c:
@@ -334,13 +345,7 @@ async def main():
                         rows[x] = dict(coin=x, t0=t0, version=VERSION, t_feat=t_feat, bar_last=max(sec[x]) - t0 if sec[x] else None,
                                        feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
                                        **(M.decide(f) if np.isfinite(f["H60"]) and np.isfinite(f["rv60"]) else dict(skip="no head start or no 60-minute volatility (bars missing)")))
-                        if "side3" in rows[x]:                                          # v1.14: M3 (no M3 inputs -> no M3 entry; the two models decide as before)
-                            try:
-                                f3 = m3_features({i: v[:4] for i, v in bars.agg[x].items() if v[4] >= 60}, t0)   # complete minutes only
-                                if f3 is not None:
-                                    p4 = M3m.p(f3); rows[x].update(p4=p4, side4="Up" if p4 >= 0.5 else "Down", p4_side=max(p4, 1 - p4), m3_feats=f3)
-                                else: rows[x]["m3_missing"] = True
-                            except Exception as exc: rows[x]["m3_error"] = repr(exc)[:80]  # noqa: BLE001
+                        if M3_MODE == "vote": add_m3(rows[x], x, t0)                    # v1.14: when M3 votes it is needed before the order; recorded-only M3 is computed after the orders
                 toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
                 books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
                 for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk
@@ -362,6 +367,13 @@ async def main():
                             why or ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"too late ({time.time() - t0:+.1f} s)" if late else "no intent")))
                         if it is not None:
                             task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done)
+                for x in COINS:                                                      # v1.14 (review, 8 Dec): recorded-only M3 is worked out AFTER the orders are on their way
+                    r = rows[x]
+                    if M3_MODE != "vote":
+                        add_m3(r, x, t0)
+                        if "side4" in r and "books" in r and "order" in r:
+                            asks = r["books"][r["side4"]]["asks"]; cap4 = min(math.floor((r["p4_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)
+                            r["order"]["models"]["M3"] = dict(side=r["side4"], cap=cap4, best=asks[0][0] if asks else None, ok=bool(asks) and asks[0][0] <= cap4 + 1e-9, vote=False)
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
                 msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
                                  f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} | M2 {r.get('side3', '-')} p {r.get('p3_side', 0):.3f} ask {r.get('best_ask3')} | M3 {r.get('side4', '-')} p {r.get('p4_side', 0):.3f} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"

@@ -1,0 +1,31 @@
+# PREREG: direction models for the 5-minute and 1-hour markets on the new rule (8 Dec 2026, ~11:00 AEST, Claude) - written before any data is read
+
+**Owner, 8 Dec:** "Yes" (build a model for each horizon the way the 15-minute one was built; record a book for every 5-minute window).
+
+## Data
+- Binance 1-second files on train2 (price = (high + low) / 2). Decision 5 s before each window opens; every input uses only seconds before it.
+- Label = the new rule by our proxy: average price over the window's last 60 s >= average over its first 60 s (5-minute: seconds 240 - 300 against
+  0 - 60; 1-hour: 3540 - 3600 against 0 - 60). The same proxy agreed with 933 of 936 official 15-minute results.
+- Fit: BTC + ETH, all of 2025. Check (never fitted): BTC + ETH, Jan - Oct 2026. Not used: 2021 - 2022 (reserved), 2024 (sealed), Nov - Dec 2026.
+
+## Inputs (fixed now)
+- Log returns over the last 1, 5, 15, 60 and 240 minutes; 60-minute realised volatility (1-minute returns); last-5-minute against last-60-minute
+  volume; the 60-minute range over the volatility; the seven 1m / 5m card votes; UTC hour; weekday. Returns are also given divided by the 60-minute
+  volatility.
+
+## Model (fixed now)
+- XGBoost, depth 3, 300 trees, learning rate 0.05, subsample 0.8, one model per horizon, BTC and ETH together, no tuning on the check months.
+
+## Reading
+- Check months: log loss against always-the-base-rate, AUC, calibration by tenths, and hit rate where the model's side chance is at least 0.55 / 0.58.
+- WORTH THE REAL-ASK READ only if, on the check months: log loss below the base rate's, AND where side chance >= 0.55 the hit rate is at least 55%
+  on at least 300 windows (5-minute) / 100 windows (1-hour).
+- Real-ask read, if worth it (rule fixed now, the 15-minute one): buy the side when chance >= ask + fee + 0.03 and ask <= 0.60; fee rate 0.05 BTC,
+  0.01 others (published); hold to the actual result. 1-hour: the hourly recorder's decision-time books for every BTC / ETH hour since 25 Nov.
+  5-minute: the new recorder's books (from 8 Dec 10:50), read once at least 7 days have built up. Pass there: at least 50 trades, mean at least
+  +4% a trade, t at least 1.5.
+
+## Expected, written first
+- 5-minute: the window is short and the two 60-second averages overlap little of it; expect AUC 0.52 - 0.55, check hit rate near 54% where it acts.
+- 1-hour: drift over an hour is still small against noise; AUC 0.51 - 0.53.
+- Chance the 5-minute model is worth the real-ask read ~35%; the 1-hour ~20%.

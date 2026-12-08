@@ -27,3 +27,15 @@ calendar 2021 (his word of 9 Dec: "you have permission to use full year 2021") w
 In 2021 SPY was above its 200-day average almost all year, so the gated rule should hardly trade there and the ungated put should not pay:
 that is a prediction which can fail. FAILS: the trend label is dropped for the put and the next down-side test is named in the result.
 Script `pb2_train2_v1.py`, one run, result `pb2_result_v1.json`.
+
+## RESULT (9 Dec 2026, about 09:05 AEST; one run; `pb2_result_v1.json`)
+**HOLDS by the letter, and only just: the label did not separate these puts.** 89 priced rows (the 86 quoted earlier counted puts with an exit).
+- BELOW the 200-day average: 16 puts on 8 days (21 Mar - 6 May 2025), **+16.8%**, 50% winners, median +0.4%, SPY fell in 56% of hours.
+- ABOVE: 73 puts on 38 days, **+11.7%**, 53% winners, median +6.8%, SPY fell in 56% (2024: 28 at +3.8%; 2025: 45 at +16.7%).
+- Difference 5.06 points against a bar of 5, on 16 puts from one seven-week stretch: inside the noise.
+
+**Mechanism, said plainly.** In 2024-25 the put paid above the average as well, so "it only works in falling markets" is not what these
+rows show. Put beside 2017-23 (above -1.5%, below +8.3%) and the kept-back slice (-23.7% in a rising market), the trend label is a weak
+lean at best. The slice loss is not explained by the trend alone: the same market side paid +16.7% in 2025 before 20 Nov.
+Label: the gated put is a **candidate by the letter**, low confidence. It joins the owner's queue of 2021 reads as written above, with the
+ungated put read beside it in the same read.

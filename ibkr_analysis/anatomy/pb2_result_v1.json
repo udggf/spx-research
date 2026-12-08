@@ -1,0 +1,58 @@
+{
+ "WORD": "HOLDS",
+ "rows": 89,
+ "below": {
+  "n": 16,
+  "days": 8,
+  "mean_pct": 16.8,
+  "winners_pct": 50,
+  "median_pct": 0.4,
+  "spy_fell_pct": 56
+ },
+ "above": {
+  "n": 73,
+  "days": 38,
+  "mean_pct": 11.74,
+  "winners_pct": 53,
+  "median_pct": 6.8,
+  "spy_fell_pct": 56
+ },
+ "below_days": [
+  20250321,
+  20250327,
+  20250401,
+  20250403,
+  20250408,
+  20250416,
+  20250430,
+  20250506
+ ],
+ "below_by_year": {
+  "2025": {
+   "n": 16,
+   "days": 8,
+   "mean_pct": 16.8,
+   "winners_pct": 50,
+   "median_pct": 0.4,
+   "spy_fell_pct": 56
+  }
+ },
+ "above_by_year": {
+  "2024": {
+   "n": 28,
+   "days": 17,
+   "mean_pct": 3.81,
+   "winners_pct": 50,
+   "median_pct": -5.7,
+   "spy_fell_pct": 50
+  },
+  "2025": {
+   "n": 45,
+   "days": 21,
+   "mean_pct": 16.67,
+   "winners_pct": 56,
+   "median_pct": 16.0,
+   "spy_fell_pct": 60
+  }
+ }
+}

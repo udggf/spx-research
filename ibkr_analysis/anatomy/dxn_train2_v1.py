@@ -5,6 +5,7 @@
   price    : ONE run; refuses if dxn_result_v1.json exists; result read-only
 train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore dxn_train2_v1.py <mode>"""
 import fcntl, json, math, os, sys, time
+MODE = sys.argv[1] if len(sys.argv) > 1 else None                     # read before imports: sft_train2_v1 rewrites sys.argv on import
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 for p in ("~/fwdQ", "~/fwdV"): sys.path.insert(0, os.path.expanduser(p))
@@ -56,7 +57,7 @@ def estimate():
         cands = [(d0 + pd.Timedelta(days=k)).strftime("%Y-%m-%d") for k in range(1, 8)]; cands = [x for x in cands if x >= t["n"]]
         res = cl.symbology.resolve(dataset=base.DATASET, symbols=[sym(x, "C", K0) for x in cands], stype_in="raw_symbol", stype_out="instrument_id",
                                    start_date=t["d"], end_date=(d0 + pd.Timedelta(days=1)).strftime("%Y-%m-%d"))
-        found = [x for x in cands if sym(x, "C", K0) in (res.get("result") or {})]
+        found = [x for x in cands if (res.get("result") or {}).get(sym(x, "C", K0)) and sym(x, "C", K0) not in (res.get("not_found") or [])]   # review 3: a non-empty mapping
         plan[t["d"]] = dict(t, expiry=found[0] if found else None)
         if len(plan) % 50 == 0: json.dump(plan, open(PLAN + ".tmp", "w")); os.replace(PLAN + ".tmp", PLAN)
     json.dump(plan, open(PLAN + ".tmp", "w")); os.replace(PLAN + ".tmp", PLAN)
@@ -82,6 +83,7 @@ def pull():
             def save():                                                         # convert from the paid file on disk; atomic write
                 q = db.DBNStore.from_file(raw).to_df().reset_index()[["ts_recv", "symbol", "bid_px_00", "ask_px_00"]]; q.to_parquet(fp + ".tmp"); os.replace(fp + ".tmp", fp)
             if os.path.exists(fp): continue
+            if os.path.exists(raw + ".part"): raise SystemExit(f"STOP {raw}.part: a paid download broke off; a person decides (review 5)")
             if os.path.exists(raw): save(); continue                            # paid on an earlier run: never paid twice
             kw = dict(dataset=base.DATASET, schema=base.SCHEMA, symbols=syms, stype_in="raw_symbol", start=ts(day, a), end=ts(day, b))
             cost = float(cl.metadata.get_cost(**kw))
@@ -89,7 +91,7 @@ def pull():
             if L["total_usd"] + cost > CAP: raise SystemExit(f"STOP: cap ${CAP} would be passed (spent ${L['total_usd']:.6f}); nothing sent")
             L["total_usd"] += cost; L["requests"].append(dict(at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), usd=cost, what=f"{t['d']} {tag}"))
             json.dump(L, open(lp + ".tmp", "w")); os.replace(lp + ".tmp", lp)  # reserved BEFORE the paid call; never refunded
-            cl.timeseries.get_range(**kw, path=raw); save()
+            cl.timeseries.get_range(**kw, path=raw + ".part"); os.replace(raw + ".part", raw); save()   # review 5: only a complete file is converted
     print(json.dumps(dict(spent_usd=round(L["total_usd"], 6), requests=len(L["requests"]))))
 
 
@@ -112,7 +114,7 @@ def one(t):
     if abs(K - lv) >= 1.0: return dict(r, drop="level outside strikes")
     for sn, kk in (("ATM", K), ("ITM2", K - 2.0)):
         g = Qe[(Qe.cp == "C") & (Qe.K == kk)]; e = O.valid(g[g.qm.isin(ENTRY)]).sort_values("qm", kind="stable")
-        if not len(e): continue
+        if not len(e): r[sn + "|miss"] = "no strike" if not len(g) else "no valid ask"; continue   # review 4: counted
         a = float(e.ask.iloc[0]); x = Qx[(Qx.cp == "C") & (Qx.K == kk) & Qx.qm.isin(EXIT)].sort_values("qm", kind="stable")
         b = max(float(x.bid.iloc[0]), 0.0) if len(x) else 0.0; r[sn] = (b - a - C.COMM) / a * 100; r[sn + "|usd"] = (b - a - C.COMM) * 100; r[sn + "|noexit"] = not len(x)
     return r
@@ -128,21 +130,24 @@ def price():
     assert not os.path.exists(RES), "run already"
     plan = json.load(open(PLAN)); P = [t for t in plan.values() if t["expiry"]]
     HO.refuse(np.array([di(t["d"]) for t in P] + [di(t["n"]) for t in P]), "dxn price")
+    gone = [t["d"] for t in P if not all(os.path.exists(os.path.join(QD, f"{t['d']}_{g}.parquet")) for g in ("entry", "exit"))]
+    assert not gone, f"pull not complete: {len(gone)} plan days without files (review 1); nothing priced"
     R = pd.DataFrame([one(t) for t in sorted(P, key=lambda x: x["d"])]); R["high"] = R["rank"] >= 2 / 3; R["y"] = R.d.str[:4]
     R["span"] = [next(k for k, (lo, hi) in SPAN.items() if lo <= d <= hi) for d in R.d]; out = {}
     for sn in ("ITM2", "ATM"):
         Hh, Ot = R[R.high], R[~R.high]; h, o = cell(Hh[sn].to_numpy(float)), cell(Ot[sn].to_numpy(float))
         per = {k: cell(Hh[Hh.span == k][sn].to_numpy(float)) for k in SPAN}; pos = [(v.get("mean") or -1) > 0 for v in per.values()]
+        if "se" not in h or "se" not in o: out[sn] = dict(WORD="FAIL (fewer than 20 trades in a group)", high=h, other=o); continue   # review 2
         z = (h["mean"] - o["mean"]) / np.hypot(h["se"], o["se"])
         word = "PASS" if h["n"] >= 60 and all(pos) and h["t"] >= 2.5 and z >= 2 else "LEAN" if h["mean"] > 0 and sum(pos) >= 2 and h["t"] >= 1.5 and z > 0 else "FAIL"
         out[sn] = dict(WORD=word, high=h, other=o, z_high_minus_other=round(float(z), 2), spans=per, years={y: cell(g[sn].to_numpy(float)) for y, g in Hh.groupby("y")},
                        high_expiry_d1=cell(Hh[~Hh.later.astype(bool)][sn].to_numpy(float)), high_expiry_later=cell(Hh[Hh.later.astype(bool)][sn].to_numpy(float)),
                        usd_per_contract_high=round(float(np.nanmean(Hh[sn + "|usd"])), 1), usd_per_contract_other=round(float(np.nanmean(Ot[sn + "|usd"])), 1),
-                       no_exit_row=int(np.nansum(R[sn + "|noexit"].astype(float))))
+                       no_exit_row=int(np.nansum(R[sn + "|noexit"].astype(float))), entry_miss=R[sn + "|miss"].value_counts().to_dict() if sn + "|miss" in R else {})
     res = dict(main="ITM2", days_in_plan=len(plan), priced_days=int(R[["ATM", "ITM2"]].notna().any(axis=1).sum()), high_days=int(R.high.sum()),
                drops=R["drop"].value_counts().to_dict() if "drop" in R else {}, no_expiry_in_plan=len(plan) - len(P), cells=out)
     json.dump(res, open(RES, "w"), indent=1, default=float); os.chmod(RES, 0o444); print(json.dumps(res, indent=1, default=float))
 
 
 if __name__ == "__main__":
-    {"estimate": estimate, "pull": pull, "price": price}[sys.argv[1]]()
+    {"estimate": estimate, "pull": pull, "price": price}[MODE]()

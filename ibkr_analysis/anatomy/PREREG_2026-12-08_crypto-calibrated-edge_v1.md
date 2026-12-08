@@ -20,3 +20,13 @@ models' chances look too high in that range.
 ## Expected, written first
 - Calibration shrinks the chances toward 0.5; at margin 0.03 far fewer trades (higher quality); at 0.01 - 0.02 a similar count to R0. Chance one
   qualifies ~25%.
+
+## RESULT (8 Dec 2026, ~12:40 AEST): NONE QUALIFIES - the models are already well calibrated on the proxy; recalibration does not help
+`crypto_calibrated_edge_v1.py` (train2). Fit windows 62,208 per model: S1-base said 0.515 / 0.544 / 0.577 / 0.616 / 0.661, got 0.510 / 0.544 / 0.571 /
+0.612 / 0.635; M2 the same up to 0.65 (said 0.707, got 0.625 above it). Only the top tail is over-confident.
+- R0 574 trades, +16.0%, total +91.6, Sharpe 13.7. C1 (calibrated, 3c) 537, +14.0%, +75.0, 13.0, worst day -8.5; 0/3 weeks. C2 (2c) 893, +10.6%,
+  +94.8, 11.8; 2/3 weeks. C3 (1c) 1,466, +5.5%, +80.6, 9.4.
+- Against what was written first: calibration shrank chances far less than expected. Reading: on the proxy label the chances are honest, yet
+  trades with 3 - 4.5c of edge lose on the 16 Nov - 4 Dec markets. Those markets settled on the OLD single-price rule while the models learned the
+  new rule's averages: the backtest's thin-edge trades are judged against a different rule. The cleanest fix is time: the forward rows (new rule)
+  judge thin-edge trades at the 14 Dec read; written now: R1 (real fee in the rule) and C2 are read there beside the live rule, by Sharpe.

@@ -26,3 +26,29 @@ low); by slot, year, trend x VIX; SPY-down against SPY-up hours and the size of 
 
 My expectation, written first: a LEAN, +2% to +8% a put. Shares say -70c an hour, about the size of the buy side, and falling hours move further than rising ones.
 A PASS would be a candidate for a forward paper reading from the stored rows (own rule first); nothing joins Model V1 from this run.
+
+## RESULT (8 Dec 2026, 15:04 AEST, one run, `rdp_result_v1.json`, trades in `rdp_trades_v1.csv` on train2)
+
+**PASS by the written bar. A candidate, not a finding (see the cautions).**
+- 335 puts (49 a year): **+5.87% a trade**, 51% winners, median +1.0%, day-unit score 2.13. At-the-money put +8.41%.
+- Periods: 2017-18 +2.25% (38, SPY), 2019-20 +4.52% (98), 2022-23 +2.85% (110), 2024-25 +12.65% (89, SPX). All four positive.
+- Years: 2018 +3.3, 2019 +5.4, 2020 +4.2, 2022 +10.4, **2023 -6.9 (48)**, 2024 +3.8, 2025 +16.7.
+- SPY fell in 59% of the hours; a falling hour paid +37.0%, a rising hour cost -38.0%. Shares sold: +69c a trade after cost.
+
+**Where it won and lost.**
+- Slots: 11:35 +10.6% (42), 12:35 +5.1% (79), 14:35 +13.0% (96); 10:35 flat (37) and 13:35 -1.6% (81).
+- Regime (2017-2023 only): below the 200-day with VIX over 20: +8.7% (121); above the 200-day with VIX at or under 20: +1.7% (85);
+  **above the 200-day with VIX over 20: -8.9% (37)**, the rebound regime. 2024-25: VIX over 20 +24.3% (29), at or under 20 +6.3% (57).
+- With no up vote on the card at the same time: +9.04% (212, score 2.59, 61% down-hours). With an up vote also showing: +0.4% (123): when the card is split, no edge.
+- RSI down together with another steady down vote +6.7% (161); RSI down alone +5.1% (174): the RSI vote carries it by itself.
+- Puts never priced before +5.4% (131); those inside this morning's calm-puts file +6.2% (204).
+
+**Cautions.**
+- The RSI vote was chosen for the card because it worked on 2019-2025, and the busy-hour gate was found on the same years. Only 2017-18 is kept back for this
+  vote: 38 puts, +2.25%. That is the right sign and thin.
+- 51% winners and a median of +1%: the mean is carried by large falls (best +340%). One bad year in seven (2023).
+- One reading, one run; the "no up vote" split was seen after the run and is description.
+- The code has not had an independent read. Until it has, this is not to be called confirmed.
+
+Next: an independent read of `rdp_train2_v1.py`; a forward paper reading of the same rule on shares from the stored forward rows (no new recorder, no cost);
+forward put quotes would need the owner's yes (his US$10 was for calls on part 4 and DIA hours).

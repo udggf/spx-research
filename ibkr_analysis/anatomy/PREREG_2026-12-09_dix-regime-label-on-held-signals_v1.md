@@ -15,3 +15,13 @@ Use if DIFFERENT: a label noted beside the forward records, and a proposal to th
 
 ## Files
 `dxr_train2_v1.py` (one run; refuses if `dxr_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 00:21 AEST, one run): SAME twice
+BUY (busy hour, net 1+): HIGH days +36.2c after cost (+0.053%, 252 trades, score 1.97); OTHER days +55.3c (+0.081%, 304 trades, score 2.76);
+gap -0.7 standard errors, sign differs by period (+78 / -22, +20 / +143, +36 / +42c). No label.
+SELL (busy hour, RSI down): HIGH days +29.9c (+0.044%, 188 trades, score 1.19); OTHER days +83.3c (+0.123%, 253 trades, score 3.64);
+gap -1.57 standard errors, the same sign in all three periods (+10 / +25, +44 / +149, +25 / +65c). Under the 2.0 bar: SAME.
+Mechanism: the busy-hour signals read the hour itself and do not need the day label. The one thing that leans: the RSI-down sell earns
+about a third as much on HIGH-DIX days, which fits the share result (those are the days SPY rises through the afternoon). Not enough to
+act on; worth watching in the forward put book as a noted label only.
+Nothing in Model V1 or the part 5 candidate changes.

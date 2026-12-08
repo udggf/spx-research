@@ -1,0 +1,322 @@
+{
+ "kept": {
+  "2019": {
+   "look_back": [
+    2017,
+    2018
+   ],
+   "up": [
+    "F3 solid candle through mid"
+   ],
+   "down": [
+    "F1 hourly candle turn",
+    "G2 contraction-day breakout",
+    "N2 RSI 1-hour turns low",
+    "N3 bigger chart turns stretched low",
+    "N4 daily Bollinger turns low"
+   ]
+  },
+  "2020": {
+   "look_back": [
+    2017,
+    2018,
+    2019
+   ],
+   "up": [
+    "F3 solid candle through mid",
+    "G2 contraction-day breakout"
+   ],
+   "down": [
+    "F1 hourly candle turn",
+    "G2 contraction-day breakout",
+    "N2 RSI 1-hour turns low",
+    "N3 bigger chart turns stretched low",
+    "N4 daily Bollinger turns low"
+   ]
+  },
+  "2022": {
+   "look_back": [
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "up": [
+    "F1 hourly candle turn",
+    "F3 solid candle through mid",
+    "G2 contraction-day breakout",
+    "N1 NEW0 1-hour turns high"
+   ],
+   "down": [
+    "F1 hourly candle turn",
+    "F3 solid candle through mid",
+    "G2 contraction-day breakout",
+    "N2 RSI 1-hour turns low",
+    "N3 bigger chart turns stretched low",
+    "N4 daily Bollinger turns low"
+   ]
+  },
+  "2023": {
+   "look_back": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2022
+   ],
+   "up": [
+    "F1 hourly candle turn",
+    "F3 solid candle through mid",
+    "F4 short stretch, daily far side",
+    "G2 contraction-day breakout",
+    "N1 NEW0 1-hour turns high"
+   ],
+   "down": [
+    "F1 hourly candle turn",
+    "G2 contraction-day breakout",
+    "N2 RSI 1-hour turns low",
+    "N3 bigger chart turns stretched low",
+    "N4 daily Bollinger turns low"
+   ]
+  },
+  "2024": {
+   "look_back": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023
+   ],
+   "up": [
+    "F1 hourly candle turn",
+    "F3 solid candle through mid",
+    "F4 short stretch, daily far side",
+    "G2 contraction-day breakout",
+    "N1 NEW0 1-hour turns high"
+   ],
+   "down": [
+    "G2 contraction-day breakout",
+    "N2 RSI 1-hour turns low",
+    "N3 bigger chart turns stretched low",
+    "N4 daily Bollinger turns low"
+   ]
+  },
+  "2025": {
+   "look_back": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024
+   ],
+   "up": [
+    "F1 hourly candle turn",
+    "F3 solid candle through mid",
+    "F4 short stretch, daily far side",
+    "G2 contraction-day breakout",
+    "N1 NEW0 1-hour turns high"
+   ],
+   "down": [
+    "G2 contraction-day breakout",
+    "N2 RSI 1-hour turns low",
+    "N3 bigger chart turns stretched low",
+    "N4 daily Bollinger turns low"
+   ]
+  }
+ },
+ "v3_up": [
+  "F3 solid candle through mid",
+  "F4 short stretch, daily far side",
+  "G2 contraction-day breakout",
+  "N1 NEW0 1-hour turns high"
+ ],
+ "v3_down": [
+  "N2 RSI 1-hour turns low",
+  "N3 bigger chart turns stretched low",
+  "N4 daily Bollinger turns low"
+ ],
+ "upkeep_buy": {
+  "all": {
+   "n": 318,
+   "after": 41.0,
+   "right": 59,
+   "score": 2.4
+  },
+  "2019": {
+   "n": 3,
+   "after": 292.1,
+   "right": 100,
+   "score": null
+  },
+  "2020": {
+   "n": 26,
+   "after": 179.0,
+   "right": 73,
+   "score": 2.72
+  },
+  "2022": {
+   "n": 165,
+   "after": 24.1,
+   "right": 58,
+   "score": 0.96
+  },
+  "2023": {
+   "n": 30,
+   "after": 36.2,
+   "right": 60,
+   "score": 0.9
+  },
+  "2024": {
+   "n": 31,
+   "after": 24.0,
+   "right": 58,
+   "score": 0.7
+  },
+  "2025": {
+   "n": 63,
+   "after": 26.7,
+   "right": 54,
+   "score": 0.73
+  }
+ },
+ "frozen_buy": {
+  "all": {
+   "n": 289,
+   "after": 68.8,
+   "right": 63,
+   "score": 3.36
+  },
+  "2019": {
+   "n": 34,
+   "after": 49.8,
+   "right": 62,
+   "score": 1.76
+  },
+  "2020": {
+   "n": 112,
+   "after": 79.7,
+   "right": 63,
+   "score": 1.88
+  },
+  "2022": {
+   "n": 83,
+   "after": 62.8,
+   "right": 65,
+   "score": 1.75
+  },
+  "2023": {
+   "n": 16,
+   "after": 60.5,
+   "right": 56,
+   "score": null
+  },
+  "2024": {
+   "n": 18,
+   "after": 29.2,
+   "right": 61,
+   "score": null
+  },
+  "2025": {
+   "n": 26,
+   "after": 98.9,
+   "right": 65,
+   "score": 1.91
+  }
+ },
+ "v3_buy": {
+  "all": {
+   "n": 230,
+   "after": 83.3,
+   "right": 65,
+   "score": 4.1
+  },
+  "2019": {
+   "n": 23,
+   "after": 75.8,
+   "right": 70,
+   "score": 2.13
+  },
+  "2020": {
+   "n": 49,
+   "after": 143.7,
+   "right": 65,
+   "score": 2.91
+  },
+  "2022": {
+   "n": 91,
+   "after": 57.4,
+   "right": 67,
+   "score": 1.59
+  },
+  "2023": {
+   "n": 17,
+   "after": 109.7,
+   "right": 59,
+   "score": null
+  },
+  "2024": {
+   "n": 19,
+   "after": 38.2,
+   "right": 63,
+   "score": null
+  },
+  "2025": {
+   "n": 31,
+   "after": 82.4,
+   "right": 61,
+   "score": 1.67
+  }
+ },
+ "upkeep_sell": {
+  "all": {
+   "n": 797,
+   "after": 23.8,
+   "right": 53,
+   "score": 1.86
+  },
+  "2019": {
+   "n": 76,
+   "after": 2.1,
+   "right": 49,
+   "score": 0.09
+  },
+  "2020": {
+   "n": 241,
+   "after": 44.3,
+   "right": 52,
+   "score": 1.7
+  },
+  "2022": {
+   "n": 285,
+   "after": 18.1,
+   "right": 56,
+   "score": 0.81
+  },
+  "2023": {
+   "n": 83,
+   "after": -23.7,
+   "right": 53,
+   "score": -0.7
+  },
+  "2024": {
+   "n": 37,
+   "after": 47.3,
+   "right": 51,
+   "score": 1.15
+  },
+  "2025": {
+   "n": 75,
+   "after": 42.6,
+   "right": 55,
+   "score": 1.05
+  }
+ },
+ "verdict": {
+  "years_positive": 6,
+  "diff_vs_two_year": -7.6,
+  "word": "NO BETTER"
+ }
+}

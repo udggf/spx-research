@@ -22,3 +22,17 @@
 
 ## Expected, written first
 - Both recorders run older ideas (head start; a fair-value guess the review rejected). Chance either shows an edge ~15%.
+
+## RESULT (8 Dec 2026, ~12:40 AEST): NO EDGE WITH WHAT WE HAVE on either horizon
+`crypto_5m_1h_first_read_v1.py` (VPS, read-only; one fix after the first run: the hourly book is stored as books["D"]["up" / "dn"], the first run
+found no book and made no trades).
+- R5 (5-minute recorder's own paper ledger, BTC): 99 trades, won 47%, mean ask 0.535, -13.5% a trade, t -1.40. Before 4 Dec 93 trades -16.1%;
+  from 4 Dec 6 trades +26.5% (too few). Weeks: -16.3% / -19.9% / -3.1%.
+- R1h (real-ask rule on the hourly p_hat, decision-time book): 68 trades, won 43%, mean ask 0.463, -8.2% a trade, t -0.63; BTC 49 -11.8%, ETH 19 +1.3%.
+  The hourly p_hat barely leaves 0.50 (median 0.508).
+- Rules now (read from Gamma today): the 5-minute AND the 1-hour markets use the same rule as the 15-minute ones (Chainlink 60-second TWAP at the end
+  >= at the start). The hourly recorder's rules check still looks for the old wording and marks them "lacks", which is out of date, not a block.
+- Against what was written first: as expected (old ideas, no edge). **Next:** build a model for each horizon the way the 15-minute one was built
+  (Binance 1-second proxy of the new rule, points / trees fitted on 2025, checked on unseen 2026 months), then read it at recorded asks: the hourly
+  recorder already keeps a decision-time book for every BTC / ETH hour; the 5-minute recorder keeps books only when its own signal fires, so a
+  book for every 5-minute window would need a recorder change (owner's call).

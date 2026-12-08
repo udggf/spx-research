@@ -27,7 +27,7 @@ for r in R:
     ask = {s: (r["books"].get(s, {}).get("asks") or [[None]])[0][0] for s in ("Up", "Down")}
     o = r.get("order") or {}; models = o.get("models") or {}
     rows.append(dict(coin=r["coin"], t0=r["t0"], up=up, ask_up=ask["Up"], ask_dn=ask["Down"], side2=r.get("side2"), p2=r.get("p2_side"),
-                     side3=r.get("side3"), p3=r.get("p3_side"), rv60=(r.get("feats") or {}).get("rv60"), order_side=o.get("side") if models else None,
+                     side3=r.get("side3"), p3=r.get("p3_side"), rv60=(r.get("feats") or {}).get("rv60"), r15m=(r.get("feats") or {}).get("r15m"), r60m=(r.get("feats") or {}).get("r60m"), order_side=o.get("side") if models else None,
                      by=("both" if all(m.get("ok") for m in models.values()) else "S1" if models.get("S1-base", {}).get("ok") else "M2") if o.get("side") else None))
 W = pd.DataFrame(rows); print(f"{'DRY RUN (coin-flip outcomes)' if DRY else 'READ'}: {len(W)} coin-windows with books and results, {W.t0.nunique()} windows, "
                               f"{pd.to_datetime(W.t0.min(), unit='s')} to {pd.to_datetime(W.t0.max(), unit='s')} UTC")
@@ -155,3 +155,15 @@ try:
     print("  K3 CONFIRMED" if TT.ret[TT.sgap < -2].mean() < TT.ret[k3].mean() and S["sharpe"] > H2["sharpe"] else "  K3 not confirmed")
 except Exception as e:  # noqa: BLE001
     print(f"Chainlink lean: not run ({type(e).__name__}: {str(e)[:80]})")
+
+# B1 / B2 (PREREG_2026-12-08_crypto-bounce-in-steady-fall_v1.md): the bounce inside a steady fall / dip inside a steady rise
+try:
+    sgn = np.where(T.side_up, 1, -1)
+    case = (sgn * np.sign(T.r15m.astype(float)) < 0) & (np.sign(T.r60m.astype(float)) == np.sign(T.r15m.astype(float))) & (T.r15m.astype(float).abs() >= 40)
+    case = case.fillna(False).values.astype(bool)
+    print(f"B1 / B2 the case: {case.sum()} trades {T.ret[case].mean():+.1%} a trade; the rest {(~case).sum()} {T.ret[~case].mean():+.1%}")
+    S = stats(T.t0[~case], T.ret[~case]); show("B1 skip the case", S)
+    print("  B1 CONFIRMED" if T.ret[case].mean() < T.ret[~case].mean() and S["sharpe"] > H["sharpe"] else "  B1 not confirmed")
+    print("  (B2, 2c more edge in the case, needs both models' chances per trade: reported from the selection section's data at the read)")
+except Exception as e:  # noqa: BLE001
+    print(f"B1 / B2: not run ({type(e).__name__}: {str(e)[:80]})")

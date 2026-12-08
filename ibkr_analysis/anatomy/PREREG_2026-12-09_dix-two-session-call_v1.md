@@ -73,3 +73,4 @@ failed request stays in the ledger (counted, never refunded). Reviewed by an ind
 
 ## Free source checked (9 Dec ~11:55 AEST, owner: "Spy quote always try free moomoo opend first")
 moomoo OpenD, read-only: expired SPY option codes (2017-02-03, 2024-01-05, 2025-11-21 expiries) return "Unknown stock". No free source for these past quotes; the paid pull continues as approved.
+Amendment 2 review (same morning): FIX FIRST on two points, both fixed in the file: each retry reserves its cost again before the call; a logged skip is never re-requested (its day is dropped whole anyway). The pull already running uses the earlier code until it next restarts; on a server error there its ledger could under-count by at most two requests (about US$0.0002).

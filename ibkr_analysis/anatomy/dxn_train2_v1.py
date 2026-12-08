@@ -83,6 +83,7 @@ def pull():
             def save():                                                         # convert from the paid file on disk; atomic write
                 q = db.DBNStore.from_file(raw).to_df().reset_index()[["ts_recv", "symbol", "bid_px_00", "ask_px_00"]]; q.to_parquet(fp + ".tmp"); os.replace(fp + ".tmp", fp)
             if os.path.exists(fp): continue
+            if os.path.exists(SFP) and any(x["d"] == t["d"] for x in json.load(open(SFP))): continue   # review of amendment 2, point 2: a logged skip is never re-requested
             if os.path.exists(raw + ".part"): raise SystemExit(f"STOP {raw}.part: a paid download broke off; a person decides (review 5)")
             if os.path.exists(raw): save(); continue                            # paid on an earlier run: never paid twice
             kw = dict(dataset=base.DATASET, schema=base.SCHEMA, symbols=syms, stype_in="raw_symbol", start=ts(day, a), end=ts(day, b))
@@ -92,12 +93,16 @@ def pull():
             L["total_usd"] += cost; L["requests"].append(dict(at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), usd=cost, what=f"{t['d']} {tag}"))
             json.dump(L, open(lp + ".tmp", "w")); os.replace(lp + ".tmp", lp)  # reserved BEFORE the paid call; never refunded
             for k in range(3):                                                  # amendment 2: a server error (5xx) is retried twice, then the request is skipped and logged
+                if k > 0:                                                       # review of amendment 2, point 1: every retry is a paid call, reserved again first
+                    if L["total_usd"] + cost > CAP: raise SystemExit(f"STOP: cap ${CAP} would be passed on a retry (spent ${L['total_usd']:.6f}); nothing sent")
+                    L["total_usd"] += cost; L["requests"].append(dict(at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), usd=cost, what=f"{t['d']} {tag} retry {k}"))
+                    json.dump(L, open(lp + ".tmp", "w")); os.replace(lp + ".tmp", lp)
                 try:
                     cl.timeseries.get_range(**kw, path=raw + ".part"); break
                 except db.BentoServerError as ex:
                     if os.path.exists(raw + ".part"): os.remove(raw + ".part")    # nothing was delivered
                     if k == 2:
-                        SF = json.load(open(SFP)) if os.path.exists(SFP) else []; SF.append(dict(d=t["d"], tag=tag, err=repr(ex)[:80])); json.dump(SF, open(SFP, "w")); break
+                        SF = json.load(open(SFP)) if os.path.exists(SFP) else []; SF.append(dict(d=t["d"], tag=tag, err=repr(ex)[:80])); json.dump(SF, open(SFP + ".tmp", "w")); os.replace(SFP + ".tmp", SFP); break
                     time.sleep(20 if k == 0 else 60)
             if not os.path.exists(raw + ".part"): continue
             os.replace(raw + ".part", raw); save()   # review 5: only a complete file is converted

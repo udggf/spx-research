@@ -43,3 +43,8 @@
   (refitted as time moves) scores 0.5575 and +11.2%. How recently the model was fitted is worth about a third of the edge.
   **Next test (rules first):** fit age - S1-base and M2 refitted with data ending 1 week / 1 month / 3 months / 11 months before each test week,
   scored on the unseen months and at the recorded asks; if fresher is better, the live snapshots get a refit schedule (owner's call).
+
+## CORRECTION to the "lead" above (8 Dec 2026, 20:21 AEST): the S1m / walk-forward gap is NOT clean evidence about fit age
+S1m differs from the walk-forward S1-base in three ways, not one: the fit data (2025 only), the tree settings (depth 3 with no minimum leaf weight
+against depth 4 with min_child_weight 500 and column sampling) and mirror training. "Worth a third of the edge" was overstated. The fit-age test
+(`PREREG_2026-12-08_crypto-fit-age_v1.md`) changes only the fit data.

@@ -27,3 +27,14 @@
 
 ## Expected, written first
 - About 2 weeks of predicted days; the gap carries a few points of AUC. Log loss a little better; trading result uncertain. Chance worth the read ~30%.
+
+## RESULT (8 Dec 2026, ~15:55 AEST): NOT WORTH THE FORWARD READ - as an input on every window the gap adds almost nothing
+`crypto_chainlink_gap_input_v1.py` (train2). 4,917 coin-windows with a gap; 3,189 predicted walk-forward on 10 days.
+- Last fit's weights: logit p1 +0.36, logit p2 +0.61, gap +0.022 a bp (BTC / ETH), gap x SOL / XRP -0.020 (so about 0 on SOL / XRP). A 3 bp gap
+  moves the chance about 1.6 points on BTC / ETH.
+- Log loss: p1 0.68951, p2 0.68903, new chance 0.68989 (worse than both); AUC 0.554 / 0.552 / 0.552.
+- Live rule on the predicted days: A (now) 246 trades, won 61.4%, +19.8%, total +48.6, Sharpe 25.8; B (add the new chance) 429, 57.6%, +9.0%, +38.7, 20.2;
+  C (new chance alone) 359, 56.8%, +5.9%, +21.1, 10.6.
+- Against what was written first: worse than expected (no log-loss gain). Reading: over ALL windows the gap is a small nudge (BTC / ETH only); the
+  large splits seen earlier were on the trades the rule already picks, where the gap sorts among close calls. So the gap belongs as a rule on the
+  chosen trades (S / K3 in the 14 Dec read), not as a model input. Nothing changes; the 14 Dec read decides S / K3.

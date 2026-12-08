@@ -20,3 +20,7 @@ IDEA, seen years (2017-2020, 2022 - 19 Nov 2025), shares, 9c. Nothing frozen is 
 - Reading: the card's signal is the same trade whatever the busy hour did. It is positive after cost in all three shapes on both sides. That is a robustness finding, not a new edge:
   the votes carry the information and the hour's direction adds none.
 - What tonight adds up to: no filter, weight, outside market, option-size vote, upkeep window or hour shape improves the yes / no card beyond noise, except one candidate veto (big tech lagging, shares).
+
+**LABEL (owner asked, 8 Dec 2026, 21:04 AEST): "HOUR SHAPE: CLOSED, NO EFFECT".** Short name for the log and summaries: **hour-shape split**.
+- Status under the draft protocol: not an idea, candidate or lead; a closed question. The busy hour's own direction is not to be re-proposed as a filter or a vote.
+- What it is kept for: a ROBUSTNESS note on the card (signals positive after cost in all three shapes, both sides), seen data.

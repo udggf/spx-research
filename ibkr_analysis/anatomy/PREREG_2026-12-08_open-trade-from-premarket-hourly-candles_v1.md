@@ -33,3 +33,29 @@ The signal without the busy condition; entry five minutes later (09:36 to 10:36)
 
 ## Files
 `pmo_train2_v1.py` (one run; refuses if `pmo_result_v1.json` exists; result read-only).
+
+---
+
+## RESULT (run once, 8 Dec 2026 22:01 AEST; `pmo_result_v1.json`, read-only on train2). 1,469 days, all with a return.
+
+**BUY (NEW0 turns high on the 08:31-09:30 candle, busy pre-market): TOO FEW.** 4 trades in 5.8 years (all four won, +382c). The turn on that one
+candle is rare, and requiring a busy pre-market as well leaves almost nothing.
+**SELL (RSI turns low on that candle, busy pre-market): TOO FEW, and it loses.** 30 trades, -79.7c, 33% right (2019-20 +38c on 5; 2022-25 -103c on 25).
+Five minutes later (09:36): -106.0c.
+
+**Description (no verdict; about a dozen cells were looked at, so a single good one is weak evidence).**
+- BUY without the busy condition: 24 trades (4 a year), +126.8c, 62% right, score 2.52; 2019-20 +104.7c (11), 2022-25 +145.5c (13). The one cell with something in it.
+- SELL without the busy condition: 63 trades, -41.5c.
+- NEW0 merely high at 09:30 (no turn): 500 days, -4.1c. RSI merely low: 462 days, -14.5c as a sell.
+- The 08:31-09:30 candle itself: up then buy +3.0c (728); solid up then buy +23.0c (231, score 1.29); solid down then sell -24.8c (235).
+- Baselines 09:31 -> 10:31: buy every day -0.8c; sell every day -17.2c; buy every busy-pre-market day +8.8c.
+
+**Why (mechanism).**
+- The sell fails because the first regular-session hour buys pre-market weakness back: selling every day loses 17c, and selling after a pre-market
+  RSI roll-over loses more. The RSI-down vote works in the regular session, where a roll-over in a busy hour continues; before the open, it is a dip
+  that the opening hour tends to reverse.
+- The buy has no weight of evidence either way: NEW0 crossing its cut exactly on the last pre-market candle happens about 4 times a year.
+- A level without a turn (NEW0 high, RSI low) carries nothing at the open, as in the regular session: the card's votes are turns.
+
+**Status.** A 09:30 trade from pre-market hourly candles: no rule. Sell side closed (wrong sign). Buy side: a thin lead only (24 trades, +127c,
+without the busy condition), fitted on seen years with a new input.

@@ -14,7 +14,8 @@ COINS = ["BTC", "ETH", "SOL", "XRP"]
 DAY = "2026-12-08"
 
 if sys.argv[1] == "fetch":
-    import httpx
+    import urllib.parse
+    import urllib.request
     t_start = int(dt.datetime(2026, 12, 8, tzinfo=dt.timezone.utc).timestamp())
     t_end = min(t_start + 86400, int(time.time()) // 60 * 60)
     for c in COINS:
@@ -23,9 +24,8 @@ if sys.argv[1] == "fetch":
             if not os.path.exists(f"{E}/{c}/{d}.parquet"): os.symlink(f"{HOME}/{c}/{d}.parquet", f"{E}/{c}/{d}.parquet")
         rows, t = [], t_start
         while t < t_end:
-            r = httpx.get("https://data-api.binance.vision/api/v3/klines",
-                          params={"symbol": f"{c}USDT", "interval": "1s", "startTime": t * 1000, "limit": 1000}, timeout=20)
-            r.raise_for_status(); k = r.json()
+            q = urllib.parse.urlencode({"symbol": f"{c}USDT", "interval": "1s", "startTime": t * 1000, "limit": 1000})
+            with urllib.request.urlopen(f"https://data-api.binance.vision/api/v3/klines?{q}", timeout=20) as r: k = json.load(r)
             if not k: t += 1000; continue
             rows += [(x[0] // 1000, float(x[2]), float(x[3]), float(x[5])) for x in k if x[0] // 1000 < t_end]
             t = k[-1][0] // 1000 + 1; time.sleep(0.15)

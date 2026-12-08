@@ -63,3 +63,11 @@ Two weeks can only separate a gap of about 7 points a trade; the information tes
   bootstrap, p <= 0.025, right >= 55%) AND its log-loss gain over its control is positive in each of the three years.
 - For the 15 Dec models this is descriptive only; the 15 Dec FINAL RULES do not change. Reported beside them for the owner.
 - Script `crypto_5m_reserved_read_v1.py`, audited before it runs. 2023: no window built or scored; only its last day is read as lookback for 1 Jan 2024.
+
+## Amendment 1 (9 Dec 2026, 09:05 AEST, from the pre-run code audit; before any number)
+- Ridge penalty grid widened downward for BOTH ridge arms: C in {1e-4, 1e-3, 0.01, 0.1, 1} (the old grid barely penalised ~420k mirrored rows);
+  Arm A interaction scale still {0.3, 1}. Optimiser max 1,000 iterations, tol 1e-5, iterations printed per fit. At most 4 BLAS / OpenMP threads.
+- The arms are frozen (pickle + sha256 + script hash + library versions) right after fitting and BEFORE the check months are scored; the stage-1
+  verdict is saved separately (m5_three_arm_verdict_v1.json) and read by stage 1b.
+- Logged beside the verdict: trees per bag for Arm B and B0 (flag if any bag reaches the 3,000 cap - an under-fitted B0 would flatter Arm B), and the
+  largest |logit| and number of clipped predictions per arm on the check months.

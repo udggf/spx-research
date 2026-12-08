@@ -3,6 +3,7 @@ Arm B (LightGBM extra_trees depth 4, 10 day bags) and Arm B0 (same at depth 1). 
 train2 ~/mm/crypto1s."""
 import hashlib
 import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(_v, "4")   # at most 4 threads (set before numpy)
 import pickle
 import sys
 import time
@@ -65,7 +66,9 @@ class Ridge:
     def fit(self, D):
         A = aug(D); self.K = {c: np.quantile(A[c], [0.2, 0.5, 0.8]) for c in C + M}
         Z, nm = design(A, self.K, self.arm); self.mu, self.sd = Z.mean(0), Z.std(0) + 1e-9; self.nm = nm
-        self.lr = LogisticRegression(C=self.Cpen, max_iter=300, tol=1e-4).fit(self._z(Z), A.y5.values); return self
+        self.lr = LogisticRegression(C=self.Cpen, max_iter=1000, tol=1e-5).fit(self._z(Z), A.y5.values)
+        print(f"      ridge arm {self.arm} C {self.Cpen} scale {self.scale}: {len(A)} rows, {Z.shape[1]} columns, iterations {int(self.lr.n_iter_[0])}")
+        return self
 
     def _z(self, Z):
         Z = (Z - self.mu) / self.sd
@@ -87,7 +90,8 @@ class Bag:
             tr, va = aug(D[inb]), aug(D[~inb])
             bst = lgb.train({**P, "seed": b}, lgb.Dataset(tr[F], tr.y5), 3000, valid_sets=[lgb.Dataset(va[F], va.y5)],
                             callbacks=[lgb.early_stopping(100, verbose=False)])
-            self.boosters.append(bst.model_to_string(num_iteration=bst.best_iteration))
+            self.boosters.append(bst.model_to_string(num_iteration=bst.best_iteration)); self.iters = getattr(self, "iters", []) + [bst.best_iteration]
+        print(f"      bag depth {self.depth}: best trees per bag {self.iters}" + ("  <- AT THE 3,000 CAP" if max(self.iters) >= 3000 else ""))
         return self
 
     def predict(self, D):
@@ -111,7 +115,8 @@ def qcv(make):
 
 
 sel = {}
-for arm, grid in ((0, [(c, 1.0) for c in (0.01, 0.1, 1.0)]), (1, [(c, s) for c in (0.01, 0.1, 1.0) for s in (0.3, 1.0)])):
+CGRID = (1e-4, 1e-3, 0.01, 0.1, 1.0)   # amendment 1 (pre-run audit): grid extended downward before any number
+for arm, grid in ((0, [(c, 1.0) for c in CGRID]), (1, [(c, s) for c in CGRID for s in (0.3, 1.0)])):
     res = []
     for c, s in grid:
         ll = qcv(lambda: Ridge(arm, c, s)); res.append((ll, c, s)); print(f"   Arm {'0' if arm == 0 else 'A'} C {c} scale {s}: quarter-CV log loss {ll:.5f}  ({time.time() - t_start:.0f}s)")
@@ -120,7 +125,16 @@ for arm, grid in ((0, [(c, 1.0) for c in (0.01, 0.1, 1.0)]), (1, [(c, s) for c i
 ARMS = {"Arm 0 (additive)": Ridge(0, sel[0][1]).fit(FI), "Arm A (surfaces)": Ridge(1, sel[1][1], sel[1][2]).fit(FI),
         "Arm B (extra trees d4)": Bag(4).fit(FI), "Arm B0 (stumps d1)": Bag(1).fit(FI)}
 print(f"   arms fitted ({time.time() - t_start:.0f}s)")
-P = {k: np.clip(a.predict(CH), 1e-6, 1 - 1e-6) for k, a in ARMS.items()}
+cut = np.quantile(np.abs(FI.hs_z), 1 / 3)
+frz = f"{HOME}/m5_three_arm_frozen_v1.pkl"   # amendment 1: frozen BEFORE the check months are scored
+pickle.dump({"arms": ARMS, "M": M, "C": C, "S": S, "PAIRS": PAIRS, "sel": sel, "hs_cut": cut}, open(frz, "wb"))
+print(f"== FROZEN {frz} sha256 {hashlib.sha256(open(frz, 'rb').read()).hexdigest()} at {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}; "
+      f"script sha256 {hashlib.sha256(open('crypto_5m_three_arm_v1.py', 'rb').read()).hexdigest()[:16]}; "
+      f"lightgbm {lgb.__version__}, xgboost {xgb.__version__}, numpy {np.__version__}, pandas {pd.__version__}")
+RAW = {k: a.predict(CH) for k, a in ARMS.items()}
+for k, p in RAW.items():
+    q = np.clip(p, 1e-12, 1 - 1e-12); print(f"   {k}: largest |logit| {np.abs(np.log(q / (1 - q))).max():.2f}, predictions clipped at 1e-6: {int(((p < 1e-6) | (p > 1 - 1e-6)).sum())}")
+P = {k: np.clip(p, 1e-6, 1 - 1e-6) for k, p in RAW.items()}
 y = CH.y5.values; day = CH.t0.floordiv(86400).values; udays = np.unique(day); di = np.searchsorted(udays, day)
 print(f"== check Mar - Oct 2026 (base log loss {log_loss(y, np.full(len(y), y.mean())):.5f})")
 for k, p in P.items(): print(f"   {k}: log loss {log_loss(y, p):.5f}, AUC {roc_auc_score(y, p):.4f}")
@@ -135,7 +149,7 @@ def boot_p(per_window):
     return float(np.mean(s[DRAWS].sum(1) / cnt[DRAWS].sum(1) <= 0))
 
 
-cut = np.quantile(np.abs(prep(Fi).hs_z), 1 / 3); low = np.abs(CH.hs_z.values) <= cut
+low = np.abs(CH.hs_z.values) <= cut
 ll = {k: -(y * np.log(p) + (1 - y) * np.log(1 - p)) for k, p in P.items()}
 verdict = {}
 for X_, C_ in (("Arm A (surfaces)", "Arm 0 (additive)"), ("Arm B (extra trees d4)", "Arm B0 (stumps d1)")):
@@ -154,7 +168,5 @@ if not any(verdict.values()):
     best = min(("Arm 0 (additive)", "Arm B0 (stumps d1)"), key=lambda k: log_loss(y, P[k]))
     print(f"   NO INTERACTION CONFIRMED; the better control by check log loss is {best}")
 
-frz = f"{HOME}/m5_three_arm_frozen_v1.pkl"
-pickle.dump({"arms": ARMS, "M": M, "C": C, "S": S, "PAIRS": PAIRS, "sel": sel, "hs_cut": cut, "verdict": verdict}, open(frz, "wb"))
-print(f"== FROZEN {frz} sha256 {hashlib.sha256(open(frz, 'rb').read()).hexdigest()} at {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())} "
-      f"({time.time() - t_start:.0f}s)")
+json.dump({k: bool(v) for k, v in verdict.items()}, open(f"{HOME}/m5_three_arm_verdict_v1.json", "w"))
+print(f"== stage 1 done ({time.time() - t_start:.0f}s); verdict saved to m5_three_arm_verdict_v1.json")

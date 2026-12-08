@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.expanduser("~/mm/crypto1s")); os.chdir(os.path.expanduser("~/mm/crypto1s"))
 exec(open("crypto_5m_three_arm_v1.py").read().split("t_start = time.time()")[0])   # noqa: S102  prep, Ridge, Bag, lists, windows, native_span
 FZ = pickle.load(open(f"{HOME}/m5_three_arm_frozen_v1.pkl", "rb"))
-ARMS, cut, verdict = FZ["arms"], FZ["hs_cut"], FZ["verdict"]
+ARMS, cut = FZ["arms"], FZ["hs_cut"]; verdict = json.load(open(f"{HOME}/m5_three_arm_verdict_v1.json"))
 XM = {}
 for nm, f in (("v2", "m5h_model_5m_v2.json"), ("v3-5m", "m5_m3inputs_v3_v1.json"), ("M3-5m", "m5_m3alone_v1.json"), ("N2", "m5_native_N2_v1.json")):
     XM[nm] = xgb.XGBClassifier(); XM[nm].load_model(f)

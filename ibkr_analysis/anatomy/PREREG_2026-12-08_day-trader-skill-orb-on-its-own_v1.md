@@ -40,3 +40,15 @@ side about 0 to +0.02% before cost, under the 9c cost after; 0 PASS, at most one
 
 ## Files
 `dts_orb_train2_v1.py` (one run; refuses if `dts_orb_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 2026, one run): 0 PASS, 0 LEAN, 16 NO
+- Checks: driftless fill engine -3.5c (se 4.5): unbiased; look-ahead cut: identical.
+- **As designed (15-minute range, midpoint stop, 2R, long): 1,517 trades, +5.8c before cost, -3.2c after (-0.005% a trade), 37% right,
+  score -0.48**; 2017-18 -15.3c, 2019-20 +2.4c, 2022-25 +0.4c. The worked example's 1R: -8.8c after (-0.013%).
+- Best of 16: 15-minute range, stop at the range LOW, 2R, long: +13.5c before, +4.5c after (+0.007%), positive in all three periods
+  (+6.7 / +5.0 / +3.0c) but score 0.47 (bar 1.5 for LEAN).
+- Every short (mirror) loses, -6c to -24c after cost; 2019-20 is the worst (-32c to -63c).
+- Why: a 5-minute close above the opening range has already made its move; from there SPY to the close is close to a coin flip (50-52% right
+  at 1R). The long side is a little above zero before cost because SPY drifts up; the wider range-low stop keeps more of that drift, the
+  midpoint stop gets shaken out (37% right at 2R). Same mechanism as tonight's Donchian close-beyond-the-edge.
+- Closed: this opening-range breakout, all 8 settings, both sides. The repository's daily setups go to a card-vote test (step 2b).

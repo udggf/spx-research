@@ -1,0 +1,113 @@
+{
+ "2019-20": {
+  "days": 499,
+  "signal_before_cost": {
+   "n": 185,
+   "mean": 7.17,
+   "sd": 401.5,
+   "ratio": 0.018,
+   "right": 49.2,
+   "score": 0.24
+  },
+  "signal_after_cost_mean": -1.83,
+  "every_day_before_cost": {
+   "n": 499,
+   "mean": 22.78,
+   "sd": 320.9,
+   "ratio": 0.071,
+   "right": 54.5,
+   "score": 1.59
+  },
+  "trades_a_year": 94,
+  "up": {
+   "n": 104,
+   "mean": 40.93,
+   "sd": 363.2,
+   "ratio": 0.113,
+   "right": 51.0,
+   "score": 1.15
+  },
+  "down": {
+   "n": 81,
+   "mean": -36.18,
+   "sd": 442.0,
+   "ratio": -0.082,
+   "right": 46.9,
+   "score": -0.74
+  },
+  "by_year": {
+   "2019": [
+    94,
+    -1.8
+   ],
+   "2020": [
+    91,
+    16.4
+   ]
+  },
+  "big_move": {
+   "n": 70,
+   "mean": -24.69,
+   "sd": 492.0,
+   "ratio": -0.05,
+   "right": 48.6,
+   "score": -0.42
+  }
+ },
+ "2022-23": {
+  "days": 480,
+  "signal_before_cost": {
+   "n": 205,
+   "mean": 26.64,
+   "sd": 168.2,
+   "ratio": 0.158,
+   "right": 56.1,
+   "score": 2.27
+  },
+  "signal_after_cost_mean": 17.64,
+  "every_day_before_cost": {
+   "n": 480,
+   "mean": 9.96,
+   "sd": 191.4,
+   "ratio": 0.052,
+   "right": 52.1,
+   "score": 1.14
+  },
+  "trades_a_year": 108,
+  "up": {
+   "n": 112,
+   "mean": 13.49,
+   "sd": 154.6,
+   "ratio": 0.087,
+   "right": 52.7,
+   "score": 0.92
+  },
+  "down": {
+   "n": 93,
+   "mean": 42.49,
+   "sd": 182.1,
+   "ratio": 0.233,
+   "right": 60.2,
+   "score": 2.25
+  },
+  "by_year": {
+   "2022": [
+    97,
+    31.9
+   ],
+   "2023": [
+    108,
+    21.9
+   ]
+  },
+  "big_move": {
+   "n": 65,
+   "mean": 17.99,
+   "sd": 192.7,
+   "ratio": 0.093,
+   "right": 49.2,
+   "score": 0.75
+  }
+ },
+ "WORD": "CLOSED"
+}

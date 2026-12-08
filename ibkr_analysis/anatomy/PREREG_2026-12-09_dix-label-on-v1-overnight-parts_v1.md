@@ -18,3 +18,12 @@ DIFFERENT: gap of 2 standard errors, 30+ days on each side. Otherwise SAME. Expe
 
 ## Files
 `dxv_train2_v1.py` (one run; refuses if `dxv_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 07:39 AEST, one run): SAME (not shown; low power as said first)
+184 signal days in the union (65 HIGH, 119 OTHER). Close to next close, SPY shares, no cost: HIGH +0.488% (58% up), OTHER +0.557%
+(66% up); gap -0.27 standard errors. F1: HIGH +0.40% (38 days) against +0.70% (70 days), z -0.86. Exhaustion close: HIGH +0.67% (31)
+against +0.29% (48), z 1.09. Setup 1: 5 HIGH days, too few. All days for reference: HIGH +0.076%, OTHER +0.032% close to close.
+Mechanism: the overnight signals are already days of heavy selling into the close; their bounce (+0.5%) is seven times the size of the
+DIX effect (+0.04% over other days), and it shows on both kinds of day. DIX adds nothing visible on top, and the parts point opposite ways.
+Nothing in Model V1 changes. The DIX line stands as: a small all-day share lean on HIGH days, break-even on same-day calls, no label value
+on the signals we hold.

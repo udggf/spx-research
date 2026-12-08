@@ -47,7 +47,6 @@ reserved read only on the owner's word. LEAN: step 2 before anything else. Nothi
 2023, the losing year: DAY kept 40 at +0.4% vs 8 at -43.5%; the other three kept sides are negative in 2023 (-1.3 to -2.6%).
 
 **Mechanism.** The RSI-down vote already picks weak hours: 85% of its puts are below the open, 84% in the lower half of the day's range, 83%
-below VWAP. The gates mostly keep what the signal already holds and drop a small, noisy remainder, so they cannot separate the puts. The
-kept-back failure (dips bought in a rising market) happened inside weak hours too, so a "weak day" gate would not have stopped it. A
-separating reading has to tell apart two kinds of weak hour (one that keeps falling and one that gets bought), not weak from strong.
+below VWAP. The gates mostly keep what the signal already holds and drop a small, noisy remainder, so they cannot separate the puts. (Correction, same minute: an earlier draft said the kept-back
+failure happened inside weak hours too; that was not measured and will not be, the slice is not used.) A separating reading has to tell apart two kinds of weak hour (one that keeps falling and one that gets bought), not weak from strong.
 Next, as written: the speed and volume of the fall into t against their usual size (a sharp, heavy fall vs a slow drift), rules first.

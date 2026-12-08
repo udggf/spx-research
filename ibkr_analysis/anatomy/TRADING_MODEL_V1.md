@@ -68,3 +68,6 @@ because F1 signals can come several days in a row.
   without), worst drop -28%.
 - 8 Dec 2026: part 4 (busy-hour buy) added on the owner's word. It is an intraday part with its own forward record; with it the model has about 22 + 13 trade
   days a year at most (shared days not yet counted). The goal check above does not include part 4.
+- 8 Dec 2026, days counted (`v1cov_train2_v1.py`, counts only, 2 May 2022 - 18 Nov 2025): parts 1-3 trade on about 26 days a year, part 4 on about 11,
+  all four on about 36 days a year (129 days in 3.55 years). Shared: 2 of part 4's 40 days are also a parts 1-3 signal day, 1 is the day after one, none while
+  an F1 call is still open. By year, parts 1-3 / part 4 / together: 2022 (from May) 12 / 22 / 33; 2023 32 / 6 / 37; 2024 26 / 5 / 31; 2025 (to 18 Nov) 21 / 7 / 28.

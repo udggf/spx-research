@@ -20,3 +20,5 @@ Shares only, no option prices, no cost to the owner. 2021 and 20 Nov 2025 onward
 
 ## Reported beside
 Per period, per year, per slot, regime (200-day, VIX), signal B, the new rows only, every busy row sold (the base rate), and the SPY reference count (busy N2-down hours on all three periods; the diagnosis found 441 on its own frame; a gap over 5% is stated).
+
+**Note before the run:** the first start stopped on a column-name error (the votes carry their full names) before any row was counted or printed; no result file was written. Only the two names were corrected; the rule is unchanged.

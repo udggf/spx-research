@@ -10,7 +10,7 @@ import svs8_train2_v1 as H
 import hen_train2_v1 as E
 import hbr_train2_v1 as R
 import xf_train2_v1 as X
-G = V.G; RES = os.path.join(HERE, "n2x_result_v1.json"); FUNDS = ("DIA", "QQQ", "IWM"); PER = ("check", "build"); COST = 9.0; SCREEN = X.SCREEN; KEPT_UP = ("G2", "F4", "N1", "F3")
+G = V.G; RES = os.path.join(HERE, "n2x_result_v1.json"); FUNDS = ("DIA", "QQQ", "IWM"); PER = ("check", "build"); COST = 9.0; SCREEN = X.SCREEN; KEPT_UP = ("G2 contraction-day breakout", "F4 short stretch, daily far side", "N1 NEW0 1-hour turns high", "F3 solid candle through mid"); N2 = "N2 RSI 1-hour turns low"
 
 
 def frame(f, p):
@@ -42,7 +42,7 @@ if __name__ == "__main__":
         A = pd.concat([frame(f, p) for p in ((("early",) + PER) if f == "SPY" else PER)], ignore_index=True); scr = np.zeros(len(A), bool)
         for lo, hi in SCREEN: scr |= ((A.d >= lo) & (A.d <= hi)).to_numpy()
         cut = {int(s): (R.CUT[int(s)][1] if f == "SPY" else float(np.quantile(A.rv60[scr & (A.t == s).to_numpy() & np.isfinite(A.rv60).to_numpy()], 2 / 3))) for s in H.SLOTS}; A["busy"] = (A.rv60 > A.t.map(lambda s: cut[int(s)])) & np.isfinite(A.rem)
-        A["sigA"] = A.busy & (A.v_N2 == -1); A["sigB"] = A.sigA & (sum((A["v_" + k] == 1).astype(int) for k in KEPT_UP) == 0); A["y"] = A.d // 10000
+        A["sigA"] = A.busy & (A["v_" + N2] == -1); A["sigB"] = A.sigA & (sum((A["v_" + k] == 1).astype(int) for k in KEPT_UP) == 0); A["y"] = A.d // 10000
         A["rel"] = R.prior_flag(A.d.to_numpy(), sp.di.to_numpy(), sp.rel.to_numpy()); A["vix"] = R.prior_flag(A.d.to_numpy(), vx.di.to_numpy(), vx["close"].to_numpy(float)); A.loc[A.d > int(vx.di.max()) + 5, "vix"] = np.nan
         A["REG"] = np.where(A.d > 20231229, "2024-25 (trend not labelled)", np.where(~np.isfinite(A.rel), "none", np.where(A.rel > 1, "above 200d", "below 200d"))) + np.where(~np.isfinite(A.vix), "", np.where(A.vix > 20, ", VIX > 20", ", VIX <= 20")); S[f] = A
         print(f, "rows", len(A), "busy", int(A.busy.sum()), "signal A", int(A.sigA.sum()), "signal B", int(A.sigB.sum()))

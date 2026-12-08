@@ -64,7 +64,8 @@ m5h_model_1h_v2.json). The v1 result above stands as the record of the wrong-lab
 
 **15 Dec read, added 9 Dec ~08:23 AEST:** besides v2 on every window, read v3-5m (m5_m3inputs_v3_v1.json), M3-5m (m5_m3alone_v1.json) and BLEND-5m
 (log-odds mean of v2 and M3-5m) on windows from 9 Dec 08:00 AEST on, same rule and bar; inputs built as in crypto_5m_m3inputs_v1.py (windows(), with
-the other coin). See PREREG_2026-12-09_crypto-5m-why-it-failed-and-m3-inputs_v1.md.
+the other coin). See PREREG_2026-12-09_crypto-5m-why-it-failed-and-m3-inputs_v1.md. Also N2 (m5_native_N2_v1.json; inputs from
+crypto_5m_native_v1.py native_span() + windows()), see PREREG_2026-12-09_crypto-5m-native-inputs-bigger-trees_v1.md.
 
 ### EARLY LOOK RESULT (9 Dec 2026, ~08:05 AEST): NO PROFIT on the first night (not counted)
 `crypto_5m_early_look_v1.py` (train2; output early5m/early_look_v1.out). 1,016 book windows, 1,004 with an official result.

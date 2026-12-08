@@ -1,0 +1,218 @@
+{
+ "WORD": "HOLDS",
+ "checks": {
+  "earlier_years": true,
+  "not_dip_buy": true,
+  "neighbours": true,
+  "both_halves": true
+ },
+ "earlier": {
+  "first": 20120430,
+  "last": 20161004,
+  "signal": {
+   "n": 391,
+   "mean": 24.8,
+   "pct": 0.036,
+   "right": 53,
+   "score": 0.95,
+   "se": 26.14
+  },
+  "other": {
+   "n": 725,
+   "mean": 2.5,
+   "pct": 0.004,
+   "right": 56,
+   "score": 0.17,
+   "se": 14.24
+  },
+  "z": 0.75,
+  "years_high_after_cost": {
+   "2012": 41.5,
+   "2013": -25.8,
+   "2014": 124.6,
+   "2015": 17.7,
+   "2016": 43.5
+  }
+ },
+ "prev_down": {
+  "signal": {
+   "n": 377,
+   "mean": 69.6,
+   "pct": 0.102,
+   "right": 58,
+   "score": 1.7,
+   "se": 41.0
+  },
+  "other": {
+   "n": 547,
+   "mean": -35.3,
+   "pct": -0.052,
+   "right": 51,
+   "score": -1.16,
+   "se": 30.38
+  },
+  "z": 2.06
+ },
+ "prev_up": {
+  "signal": {
+   "n": 361,
+   "mean": 17.8,
+   "pct": 0.026,
+   "right": 55,
+   "score": 0.54,
+   "se": 33.12
+  },
+  "other": {
+   "n": 768,
+   "mean": -16.6,
+   "pct": -0.024,
+   "right": 53,
+   "score": -0.93,
+   "se": 17.84
+  },
+  "z": 0.91
+ },
+ "prev_down_as_signal": {
+  "signal": {
+   "n": 924,
+   "mean": 7.5,
+   "pct": 0.011,
+   "right": 54,
+   "score": 0.3,
+   "se": 24.66
+  },
+  "other": {
+   "n": 1129,
+   "mean": -5.6,
+   "pct": -0.008,
+   "right": 54,
+   "score": -0.35,
+   "se": 16.12
+  },
+  "z": 0.44
+ },
+ "share_high_after_down": 0.51,
+ "share_down_all": 0.45,
+ "neighbours": {
+  "125|top third": {
+   "signal": {
+    "n": 703,
+    "mean": 55.5,
+    "pct": 0.082,
+    "right": 57,
+    "score": 2.03,
+    "se": 27.36
+   },
+   "other": {
+    "n": 1350,
+    "mean": -28.5,
+    "pct": -0.042,
+    "right": 53,
+    "score": -1.76,
+    "se": 16.15
+   },
+   "z": 2.64
+  },
+  "125|top quarter": {
+   "signal": {
+    "n": 564,
+    "mean": 70.4,
+    "pct": 0.103,
+    "right": 57,
+    "score": 2.19,
+    "se": 32.07
+   },
+   "other": {
+    "n": 1489,
+    "mean": -26.3,
+    "pct": -0.039,
+    "right": 53,
+    "score": -1.72,
+    "se": 15.28
+   },
+   "z": 2.72
+  },
+  "250|top third": {
+   "signal": {
+    "n": 738,
+    "mean": 44.3,
+    "pct": 0.065,
+    "right": 57,
+    "score": 1.67,
+    "se": 26.5
+   },
+   "other": {
+    "n": 1315,
+    "mean": -24.4,
+    "pct": -0.036,
+    "right": 52,
+    "score": -1.49,
+    "se": 16.38
+   },
+   "z": 2.21
+  },
+  "250|top quarter": {
+   "signal": {
+    "n": 553,
+    "mean": 69.0,
+    "pct": 0.101,
+    "right": 57,
+    "score": 2.11,
+    "se": 32.67
+   },
+   "other": {
+    "n": 1500,
+    "mean": -25.0,
+    "pct": -0.037,
+    "right": 53,
+    "score": -1.65,
+    "se": 15.18
+   },
+   "z": 2.61
+  },
+  "500|top third": {
+   "signal": {
+    "n": 790,
+    "mean": 47.2,
+    "pct": 0.069,
+    "right": 56,
+    "score": 1.86,
+    "se": 25.4
+   },
+   "other": {
+    "n": 1263,
+    "mean": -29.1,
+    "pct": -0.043,
+    "right": 53,
+    "score": -1.74,
+    "se": 16.67
+   },
+   "z": 2.51
+  },
+  "500|top quarter": {
+   "signal": {
+    "n": 601,
+    "mean": 64.6,
+    "pct": 0.095,
+    "right": 57,
+    "score": 2.18,
+    "se": 29.66
+   },
+   "other": {
+    "n": 1452,
+    "mean": -26.3,
+    "pct": -0.039,
+    "right": 52,
+    "score": -1.66,
+    "se": 15.83
+   },
+   "z": 2.7
+  }
+ },
+ "halves_before_cost": {
+  "am_high": 13.1,
+  "pm_high": 39.8,
+  "am_other": 2.1,
+  "pm_other": -17.3
+ }
+}

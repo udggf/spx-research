@@ -82,3 +82,9 @@ Code: `dia_checks_train2_v1.py` (match | feed | hindsight), `dia_fwd_record_trai
 
 All three checks asked for by the review pass by the rules written in Amendment 1. The rule is frozen next; the first counted session is the first New York session that
 opens after the freeze time stored in `dia_frozen_v1.json`.
+
+## FROZEN (8 Dec 2026, 13:03 AEST = 03:03:12 UTC)
+
+`dia_frozen_v1.json`, sha256 `4db2f13e4380f09840114971712f69d61461bf54fef2d975a481a454abb6b153` (read-only on train2). First counted session: New York 8 Dec 2026
+(it opens 11.5 hours after the freeze). Daily job: a NEW cron line on train2, `58 22,23 * * 1-5 dia_daily_train2_v1.sh` (no existing line touched). A dry run and one run of
+the daily job after the freeze stored nothing (no session yet), as they should. Still to add beside the record, in its own file: a jobs-day flag.

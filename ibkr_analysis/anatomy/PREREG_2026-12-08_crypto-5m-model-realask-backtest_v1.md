@@ -37,3 +37,13 @@ beside); hold to the settled result.
   already marked down. Two limits stand: the windows are not a random sample, and 90% settled on the old rule the model was not built for.
   **Next:** the 15 Dec read on every 5-minute window (new recorder, TWAP rule, four coins) stays the judge, unchanged. If that also fails, the
   5-minute line is closed for this model, and the reason (the market already prices 1 - 5 minute moves) is written there.
+
+## RERUN WITH THE CORRECTED MODEL (8 Dec 2026, ~16:45 AEST): UNCLEAR (between FAIL and PASS) - the market already prices most of what the model sees
+The FAIL above used the v1 model, fitted with the wrong start window (see the 5m / 1h prereg's erratum). `crypto_5m_model_realask_backtest_v2.py`,
+model v2 (sha256 45df074a...), same windows, rule and bar:
+- On all 1,530 book windows the model is right 62.4% (side chance >= 0.55: 63.9% on 937). But the market priced the model's side at 0.619 on average.
+- Published fee: 185 trades, won 47.0%, mean ask 0.417, +10.7% a trade, total +19.7, t 1.21. Single-rule markets 172 (+9.8%), TWAP markets 13 (+21.9%).
+  Weeks: -33.5% (25) / +27.7% (90) / +4.5% (70). At 0.07: +10.1%, t 1.12.
+- By the written rule (PASS needs t >= 1.5): UNCLEAR. Reading: the model sees the same thing the market sees (where the start average already sits),
+  so the trades that clear are mostly the cheap side at about 0.42; they win 47% and pay. Picked windows, 90% old rule: the 15 Dec read on every
+  TWAP-rule window is the judge.

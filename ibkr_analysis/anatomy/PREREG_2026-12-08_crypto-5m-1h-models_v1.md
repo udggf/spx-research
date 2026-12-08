@@ -41,3 +41,12 @@
 - **Next (fixed above):** the 5-minute model, frozen as saved, is read at the real asks once the new recorder (`ct-book5m1h`, from 8 Dec 10:50 AEST)
   has 7 days of books: on or after 15 Dec 11:00 AEST. Bar: at least 50 trades, mean at least +4% a trade, t at least 1.5. The over-confidence
   at the top means the 3c margin matters; the rule is not changed for it.
+
+## ERRATUM AND RERUN (8 Dec 2026, ~16:40 AEST): the label above was wrong; corrected 5-minute model is much stronger
+The RESULT above built the start average from the 60 s AFTER the open. Chainlink's twap60 at t0 is the mean of the 60 s BEFORE it (checked on 5 Dec:
+0.38 bp against 9.3 bp). Refit with that fix only, everything else unchanged: `crypto_5m_1h_models_v2.py` (models m5h_model_5m_v2.json sha256 45df074a...,
+m5h_model_1h_v2.json). The v1 result above stands as the record of the wrong-label run.
+- 5-minute v2 (check months, never fitted): log loss 0.68445 against base 0.69314; AUC 0.574; side chance >= 0.55 on 41.6% of windows, right 59.1%;
+  >= 0.58 on 20.9%, right 61.3%; calibration close at every tenth (said 0.571 got 0.579; said 0.630 got 0.651). WORTH THE REAL-ASK READ.
+- 1-hour v2: log loss 0.69996 against base 0.69334 (worse); AUC 0.503. No; the 60 s before the open is a small part of an hour.
+- The 15 Dec real-ask read on every 5-minute window uses the v2 model (frozen as saved), same rule and bar.

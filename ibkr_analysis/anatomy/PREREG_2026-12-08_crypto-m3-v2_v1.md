@@ -54,3 +54,20 @@ v1's inputs from the new builder equal the original (difference 0.0); the mirror
   trades that the third vote blocks when it clears the other side; this 19-day sample has been used for many tests today. So: an independent
   review of v2 first; then v2 recorded-only in the pilot (live code: volume, 4 hours of minute candles, the other coin); then the forward read;
   then the owner.
+
+## INDEPENDENT REVIEW OF v2 (8 Dec 2026, evening; separate reviewer, all numbers recomputed) - recorded-only YES, a vote NO
+Confirmed: no look-ahead in any input, new ones included (46 windows rebuilt with every second from t0 - 5 s deleted: 0 differ); the mirror (checked
+against a rebuild from inverted prices; used only in the fit); fit 2025 only, check Mar - Oct 2026 complete (245 days); every filed figure reproduces.
+AUC v2 - v1: +0.0061, day-block 95% interval [+0.0025, +0.0098]: the gain in reading direction is real, though small.
+WRONG or weak in what Claude filed:
+1. **The Sharpe 21.9 is not evidence.** The vote removes only 3 of A's trades (all winners): the caution "partly from blocked trades" was wrong. The jump
+   comes from the added trades' daily result being -0.60 correlated with A's over 19 days; with the added days shuffled the Sharpe is 14.2 (95% 11.9 -
+   19.0). Day-bootstrap of the Sharpe gain: median +7.7, 95% [-5.8, +22.4].
+2. **Bar 2 passes only on proxy labels.** Added-trade mean 95% interval [-6.5%, +20.4%]; on the actual settlements the added trades earn +4.2% (below
+   the +5% bar) and A + v2's Sharpe is 18.9. Added profit: -2.2 in the first 14 days, +24.8 in the last 5; XRP +20.7, BTC +0.3, ETH -1.2, SOL +2.7.
+3. Contamination: the Up lean seen on Mar - Oct (with v1, 19:23) motivated the mirror, so the Up-share condition is met by construction; the
+   60-minute and reversal inputs were chosen after trend / bounce splits had been run on the 16 Nov - 4 Dec sample; Sharpe was not a written bar.
+4. The time labels "~19:50" / "~20:30" in this file were guesses, not clock reads (commits: prereg 19:24:57 AEST, before the script and the run).
+**Verdict recorded:** v2 replaces v1 as the RECORDED-ONLY model (frozen m3_v2_v1.json, sha256 fd63ddbb0b311569...). No vote. Forward test, stated now:
+(i) the mean of v2's ADDED trades at the t0 - 5 s asks and official results, with a by-day t; (ii) the daily correlation of added against A.
+At about 16 added trades a day, t >= 2 at +5% a trade needs about 1,700 added trades (about 15 weeks): the 14 Dec read is an early look only.

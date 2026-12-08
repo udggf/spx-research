@@ -44,7 +44,7 @@ def score(x, d):
 def look():
     if not (os.path.exists(HOURS) and os.path.exists(os.path.join(OB, "hc_options.csv"))): print("nothing priced yet"); return 0
     A = pd.read_csv(HOURS).merge(pd.read_csv(os.path.join(OB, "hc_options.csv")), on=["d", "t"], how="inner"); A = A[np.isfinite(pd.to_numeric(A.ITM, errors="coerce"))].sort_values(["d", "t"]); out = {}
-    for nm, m, first, verdict in (("part 4 (SPY 2 points)", A.spy2 == 1, 15, 45), ("SPY 1 point", A.spy1 == 1, 30, None), ("DIA hours shared with SPY 1 point", (A.dia1 == 1) & (A.spy1 == 1), 30, None), ("DIA-only hours", (A.dia1 == 1) & (A.spy1 == 0), 30, None)):
+    for nm, m, first, verdict in (("part 4 (SPY 1 point, the traded bar since the addendum of 8 Dec 2026)", A.spy1 == 1, 15, 45), ("SPY 2 points (beside, as first written)", A.spy2 == 1, 15, 45), ("DIA hours shared with SPY 1 point", (A.dia1 == 1) & (A.spy1 == 1), 30, None), ("DIA-only hours", (A.dia1 == 1) & (A.spy1 == 0), 30, None)):
         X = A[m]; n = len(X)
         if n < first: out[nm] = dict(priced=int(n), figures_at=first); continue
         X = X.head(verdict if (verdict and n >= verdict) else first); x = X.ITM.astype(float); o = dict(priced=int(n), read_on_first=int(len(X)), ITM_pct=round(float(x.mean()), 2), win_pct=round(float((x > 0).mean() * 100)), usd=round(float(X.ITM_usd.astype(float).mean()), 1))

@@ -51,9 +51,18 @@ because F1 signals can come several days in a row.
   Forward option quotes are not recorded yet: no budget has been approved for them.
 - **Status, 8 Dec 2026 (added on the owner's word, "yes"; no rule changed):** on its only unseen option read, SPX same-day calls on 2 Jan 2024 - 19 Nov 2025 with
   points fitted on 2017-20, the 2-point rule LOST: 23 calls, -3.2% a trade, 39% winners (SPY rose in 52% of the hours). The 1-point reading on the same days made
-  +9.0% a trade on 44 calls (`PREREG_2026-12-08_busy-hour-buy-spx-calls-2024-25_v1.md`). Small samples. The owner keeps part 4 at 2 points; 1 point stays recorded beside it.
+  +9.0% a trade on 44 calls (`PREREG_2026-12-08_busy-hour-buy-spx-calls-2024-25_v1.md`). Small samples.
 - **Forward option book (8 Dec 2026, owner: "Yes 10 dollar approved"):** each forward trade hour (2 points and 1 point) is priced after the fact as the SPY call above,
   `ob_fwd_options_train2_v1.py`, own cap US$1.00; first look at 15 part-4 calls, verdict at 45. This replaces the line above about no quote budget.
+
+- **RULE CHANGE, 8 Dec 2026, 14:57 AEST (owner: "If you deem its best i agree", on the recommendation to move the bar): the traded bar is 1 point or more, not 2.**
+  Everything else in part 4 is unchanged (busy hour, five slots, SPY same-day call 2 strikes in the money, 60 minutes, no stop). The lines above describe the 2-point
+  rule as it was frozen and are left as written; this line governs. The 2-point reading is recorded beside it, with its own first look and verdict as first written.
+  Why: more points did not pick better hours in four of five reads (shares with out-of-period points: 1 point +58c on 380 trades, score 3.40, against 2 points +40c
+  on 153, 2.03; DIA; DIA-only hours as SPY calls; SPX calls 2024-25: +9.0% on 44 against -3.2% on 23). Only the 2017-2023 SPY call read had 2 points ahead
+  (+4.1% on 91 against +2.8% on 200, score 1.10), and that read is where the 2-point bar came from. Still a LEAN, not a pass.
+  About 22 trade days a year (about 49 trades) in place of 13. No recorder is changed: `hb_fwd_record_train2_v1.py` already stores every 1-point trade.
+  Forward readings at 1 point: `ADDENDUM_2026-12-08_part4-bar-1-point_v1.md` (written before the first forward session).
 
 ## How the parts fit
 - Same day for both: 6 of setup 1's 17 days (2023-2025) were also F1 days (5 of 6 won at 10:30, +64% average); setup 1's own 11 days: 8 won, +40% average.

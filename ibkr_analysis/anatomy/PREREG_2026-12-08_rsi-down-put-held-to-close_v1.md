@@ -22,3 +22,21 @@ the share move from t+1 to 15:55 beside the 60-minute move; how often the fall c
 
 ## Expectation, written first
 About the same mean as 60 minutes with wider swings and a lower score: NOT BETTER. Earlier work found hourly moves bounce more often than they run. I would be glad to be wrong.
+
+## RESULT (15:23 AEST, `rdh_result_v1.json`): LEAN, and NOT BETTER than 60 minutes by the paired tag. Holding longer is closed as a general exit for this signal.
+Parity exact on 335. Main (first signal of the day, 152 puts, 152 days):
+- Held to 15:55: +12.77% a put, 51% winners, score 1.75. Periods +10.7% (15) / +16.4% (35) / +5.4% (56) / +19.7% (46): all positive. No missing exits.
+- Same puts at 60 minutes: +7.75%, score 1.67. Paired difference +5.02%, score 0.98: under the 1.5 written, so NOT BETTER. Median put does worse held (-7.7 points); a few big days make the mean.
+- Every signal held to close: +9.77%, score 1.46 (60 minutes: +5.87%, 2.13).
+
+**Where it won and lost (the mechanism).** The answer depends on fear, exactly as the review checks pointed to:
+- Prior-day VIX above 20 (75 puts): the fall carries on. Shares -86c in the hour, -238c by the close. Put +24.9% held (score 2.06) against +9.0% at 60 minutes; difference +15.9, score 1.84.
+- VIX 20 or below (77 puts): the fall fades. Shares -49c in the hour, only -32c by the close. Put +1.0% held against +6.5% at 60 minutes; difference -5.6.
+- By year: 2020 +24.8% held (60 min +1.1%), 2022 +39.7% (+20.4%), 2025 +31.1% (+22.9%); 2023 -28.9% (-16.1%), 2024 +0.2% (+20.0%). The ordinary stretch May 2022 - Dec 2023: -7.1% held, -3.5% at 60 minutes: it loses either way.
+- After a falling hour the fall continued to the close 64% of the time; after a rising hour the rise continued 62%. The hour's direction tends to persist; the size only does in high-fear markets.
+- 10:35 signals are flat either way (-2.0% held, 0.0% at 60 min, 37 puts): the edge is from 11:35 on.
+
+**Reading.** Not a better exit in general, so the candidate's exit stays 60 minutes. But both today's put tests say the same thing from two sides:
+this signal is a sell-off tool. With the prior-day VIX above 20 it pays and is worth holding; at 20 or below it is about nothing after cost.
+That VIX line was looked at on seen data twice now, so it is a hypothesis, not a rule. Only new days can test it.
+**Next (written before any forward trade exists):** addition 3 in `PREREG_2026-12-08_card-v3-simple-and-forward-reads_v1.md`: forward shares reading of the first RSI-down signal of the day, at 60 minutes and at 15:55, split by prior-day VIX 20.

@@ -61,3 +61,8 @@ This says whether dropping the weaker third helps the option result as it helped
 - Readings R1 (RSI-down sell) and R3 (v3 SELL) are also read split in two: prior session's VIX close above 20, and 20 or below (CBOE's published daily close, looked up at the first look; known before the trading day, so no hindsight).
 - Expectation written first: the above-20 half carries the result; the 20-or-below half is near zero after cost on shares. If the split shows the opposite at the verdict count, the sell-off explanation is wrong and is withdrawn.
 - No new verdict is attached to the halves; they are description beside R1 / R3. First look and verdict counts are unchanged (15 / 45 on the whole reading).
+
+**Addition 3 (15:23 AEST, before the first forward session; 0 forward trades exist).** From `PREREG_2026-12-08_rsi-down-put-held-to-close_v1.md` (seen data: holding the put to the close helped only with the prior-day VIX above 20).
+- Reading R1c, shares, description beside R1: the first RSI-down busy signal of each day, sold at the close of t+1, bought back (i) at t+61 and (ii) at the 15:55 close, less 9c; each split by prior-day VIX above 20 / 20 or below.
+- Hypothesis written first: above 20, (ii) beats (i) and both are positive; at 20 or below, both are near zero and (ii) is no better than (i). If the forward halves show no such difference at 45 signals, the sell-off explanation is withdrawn.
+- No verdict of its own and no change to R1 / R3 counts. The look script gets this reading in a new file before the first look; no forward figure is read before the written counts.

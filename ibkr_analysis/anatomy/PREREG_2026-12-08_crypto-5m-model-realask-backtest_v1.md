@@ -23,3 +23,17 @@ beside); hold to the settled result.
 ## Expected, written first
 - Asks near 0.52 - 0.57 on the picked side; the model's 55.7% will clear ask + fee + 3c in few windows. Trades 30 - 120; mean -5% to +8%.
   Chance of PASS ~25%.
+
+## RESULT (8 Dec 2026, ~11:50 AEST): FAIL - at the real asks the 5-minute model loses on these windows
+`crypto_5m_books_outcomes_fetch_v1.py` (VPS: 1,606 results, 1,373 markets settled on the single-price rule, 233 on the 60-second TWAP rule - the
+5-minute markets moved to TWAP only recently) and `crypto_5m_model_realask_backtest_v1.py` (train2). 1,530 windows had model inputs (1-second data to 6 Dec).
+- Model side chance: median 0.518, >= 0.55 in 9.4%. The model's side cost 0.491 on average: these windows were picked by the old recorder's
+  signal after a sizable move just before the open, so one side was usually dear and the other cheap.
+- Published fee: 837 trades, won 37.2%, mean ask 0.369, -2.7% a trade, total -22.3, t -0.60. Single-rule markets: 754, -0.2%; TWAP markets: 83, won
+  28%, -25.0%. Weeks: -17.0% / +5.7% / -7.4%. At 0.07: -3.5%.
+- On all 1,530 windows the model was right 48.8%; where its side chance >= 0.55, 45.1% (144). On the check months it was right 55.7%.
+- Against what was written first: worse than expected (mean -2.7% against -5% to +8%, but hit rate under 50%). FAIL by the written rule.
+- Reading: on windows that follow a big pre-open move, the model's lean does not hold, and it mostly buys the cheap side that the market has
+  already marked down. Two limits stand: the windows are not a random sample, and 90% settled on the old rule the model was not built for.
+  **Next:** the 15 Dec read on every 5-minute window (new recorder, TWAP rule, four coins) stays the judge, unchanged. If that also fails, the
+  5-minute line is closed for this model, and the reason (the market already prices 1 - 5 minute moves) is written there.

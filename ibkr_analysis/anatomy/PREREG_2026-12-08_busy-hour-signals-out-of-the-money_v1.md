@@ -22,3 +22,12 @@ Mean % a trade, score in brackets:
 
 ## Addition 1, 17:24 AEST 8 Dec, written before the split (owner: "Yeah, do it. All approved.")
 Instrument or period? From `bho_trades_v1.csv` only, no new pricing: (a) per instrument and year, mean % per strike step; (b) where the same signal hour (day, minute) was priced on both SPY and SPX, the paired difference SPX minus SPY per step with its day-unit score. Reading: if the paired difference is within +/-5 points and its score under 1.5 at every step, the gap is the PERIOD; if SPX is ahead by more with score 1.5+, the INSTRUMENT; fewer than 20 pairs = CANNOT TELL. Puts have SPX signals only in 2024-25, so (b) can only exist for calls.
+**Result of addition 1, 17:25 AEST (`bho2_result_v1.json`): the gap is the PERIOD, not the instrument (calls; puts CANNOT TELL, 0 pairs).**
+- 67 call signals priced on both, 2022-23. SPX minus SPY: in the money +0.4, at the money +0.2, 1 step +0.2, 2 steps +1.5 (scores under 1.1). On the same signal the two pay the same (SPY +3.2 / +4.5 / +2.6 / -2.4%, SPX +3.5 / +4.7 / +2.8 / -0.9%).
+- 3 steps out: SPX -7.9% against SPY -13.8%, difference +5.9, score 2.40. By the rule that one step is INSTRUMENT: fixed costs weigh less on the dearer SPX option. Both still lose.
+- Where SPX's large numbers came from: 16 call signals on 12 Tuesdays and Thursdays between May and Nov 2022, when SPX had a same-day expiry and SPY did not yet. They made +42% in the money and +166% three steps out (13 Oct 2022 +844%, 8 Nov 2022 +1,498%). Plus 2025 (calls +16%, puts +17 to +48%). 2023 and 2024 lose out of the money on SPX too (calls -17 to -37% and -10% at 2-3 steps).
+- So: out of the money paid in 2022's violent reversal days and in 2025, and lost in every calmer year on either instrument. It is a bet on the size of the hour, not a better way to carry the signal.
+- Next test: power screen for "at the money instead of in the money" as a forward reading (arithmetic on these filed figures), then the reading is added to the look scripts only if it is testable.
+- busy-hour buy, at-the-money call: 327 trades, score 2.20 -> needs 736 trades = 18.4 years at 40 a year
+- RSI-down, at-the-money put: 335 trades, score 1.92 -> needs 991 trades = 23.6 years at 42 a year
+- Power screen: NOT testable in 24 months for either; no forward reading added. At the money stays a description.

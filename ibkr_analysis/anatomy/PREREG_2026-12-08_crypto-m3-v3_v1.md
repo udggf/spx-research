@@ -28,7 +28,7 @@
 ## Expected, written first
 - Structure overlaps S1-base's inputs (v1 correlated 0.69 with S1-base). AUC gain over S1m +0.001 to +0.004. Chance bar 1 holds ~30%; both ~12%.
 
-## RESULT (8 Dec 2026, 20:30 AEST by the VPS clock): v3 is NOT a better core model - chart structure adds nothing to the settlement-side inputs
+## RESULT (8 Dec 2026, 20:18 AEST by the VPS clock): v3 is NOT a better core model - chart structure adds nothing to the settlement-side inputs
 `crypto_m3_v3_v1.py` (train2; output `research/m3_v3_v1.out`).
 1. Unseen Mar - Oct 2026 (47,040 windows): S1-base walk-forward log loss 0.68811, AUC 0.5575 (right 57.2% where >= 0.55, 61.4% where >= 0.60);
    M2 walk-forward 0.68805 / 0.5582; M3 v2 0.68902 / 0.5529; S1m (S1-base's inputs, mirror, fit 2025 only) 0.68866 / 0.5543;

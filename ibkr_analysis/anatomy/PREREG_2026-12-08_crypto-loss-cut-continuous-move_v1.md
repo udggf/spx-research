@@ -29,3 +29,32 @@
 ## Expected, written first
 - Runs of 3 - 4 windows against us are rare (about 1 window in 8 - 16); a 15-minute result says little about the next. C rules remove few trades,
   wins and losses alike. L1 / L2 remove few trades. Chance one is a loss cut by the owner's word ~25%; by the strict bar ~8%.
+
+## RESULT (8 Dec 2026, 21:03 AEST by the VPS clock) - `crypto_loss_cut_continuous_v1.py` on train2. NONE is a loss cut, by either bar.
+- Flat: 574 trades, total +91.6, Sharpe 13.7, worst day -12.9, worst drop 17.7, longest losing run 6 trades.
+- Trades by the run of windows against us at the decision:
+
+| run against us | trades | won | a trade |
+|---|---|---|---|
+| 0 (window now ending is going our way) | 120 | 55% | +9.7% |
+| 1 | 203 | 59% | +15.4% |
+| 2 | 109 | 66% | +29.7% |
+| 3 | 71 | 66% | +25.8% |
+| 4 | 42 | 52% | +0.7% |
+| 5 or more | 29 | 48% | -8.5% |
+
+| rule | trades | losses removed | wins removed | total | Sharpe | worst day | worst drop | longest losing run |
+|---|---|---|---|---|---|---|---|---|
+| C2 (skip run >= 2) | 323 | 96 | 155 | +43.0 (47%) | 8.1 | -7.0 | 14.4 | 6 |
+| C3 (skip run >= 3) | 432 | 59 | 83 | +75.4 (82%) | 12.3 | -11.9 | 15.7 | 6 |
+| C4 (skip run >= 4) | 503 | 35 | 36 | +93.7 (102%) | 13.3 | -13.9 | 19.6 | 7 |
+| L1 (coin-and-side stop after 1 loss) | 527 | 21 | 26 | +88.0 (96%) | 13.1 | -13.0 | 20.2 | 6 |
+| L2 (after 2 losses) | 549 | 12 | 13 | +91.9 (100%) | 13.4 | -14.0 | 19.8 | 5 |
+
+- Why it failed: the first two or three windows against us are where the edge is BEST (66% won) - that is the bounce the models buy. C2 and C3
+  remove more wins than losses. Only from the fourth window on does the bounce stop paying (71 trades, 36 won, about break-even), and removing
+  break-even trades does not make the worst day or the worst drop smaller - the big drops are not made of those trades.
+- The coin-and-side stop removes wins and losses one for one and the drop gets larger (the trades it removes include the recovery).
+- Seen after the fact, NOT a rule: run of 5 or more, 29 trades, 48% won, -8.5%. Too few to act on; it is added to the 14 Dec forward read as a count only.
+- Next test (rules first): the same idea across the whole market instead of one coin - BTC's run against us, and how many of the four coins are
+  falling at once. `PREREG_2026-12-08_crypto-loss-cut-market-wide-move_v1.md`.

@@ -44,3 +44,17 @@ votes read from the market's own bars (RSI turn, Bollinger turn, contraction bre
 ## Expected, written first
 - The 15-minute direction is hard to call; the card's check-month hit rate 50 - 52%. The models already hold most of what the votes say. Chance C1 or
   C2 passes ~10%.
+
+## RESULT (8 Dec 2026, ~11:15 AEST): C1 and C2 do NOT qualify - but the card itself calls direction on unseen months (56% where it acts)
+`crypto_1m5m_scorecard_v1.py` (train2; output `research/card_1m5m_v1.out`). Build 70,080 BTC + ETH windows (2025), check 10,176 (Jan - Oct 2026).
+- Points (rounded to 0.1): RSI turn +0.1, Bollinger turn +0.1, contraction breakout -0.1, solid 5-minute candle -0.1, hour turn 0.0, heavy volume -0.2,
+  1-minute run 0.0. A REVERSAL card: it leans against a heavy or solid last 5 minutes and with RSI / band turns. T = 0.20.
+- **Direction, check months (never fitted): acts on 10.2% of windows, right 56.2% (1,035 windows; about 4 standard errors above 50%).** Build: 9.6%,
+  55.0%. All non-zero scores: 52.6% / 52.7%.
+- On the 574 trades: card strongly agrees 69 (won 67%, +27.3% a trade), strongly disagrees 12 (won 83%, +56.2%), neither 493 (58%, +10.3%).
+- C1 (skip strong disagreement): +69.5 (91%), Sharpe 10.7, drop 19.4, 0/3 weeks, 2% of random: no. The 12 it would skip won 10.
+- C2 (stake 1.5 / 0.5): +78.4 (103%), Sharpe 12.5, worst day -13.1, drop 18.1, better in 3/3 weeks: misses the Sharpe bar (+0.5 against +1.0): no.
+- Against what was written first: C1 / C2 as expected; the card's own hit rate (56%) is above the 50 - 52% written first.
+- Reading: the card says something about direction that holds on unseen months, but on our trades it mostly agrees with what the models already
+  buy. **Next (new prereg before any price is read):** the card as its OWN trade source - buy its side at the recorded ask when it acts, on the
+  windows where our models do not trade - if recorded asks exist for those windows.

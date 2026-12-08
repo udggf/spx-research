@@ -51,6 +51,17 @@ m5h_model_1h_v2.json). The v1 result above stands as the record of the wrong-lab
 - 1-hour v2: log loss 0.69996 against base 0.69334 (worse); AUC 0.503. No; the 60 s before the open is a small part of an hour.
 - The 15 Dec real-ask read on every 5-minute window uses the v2 model (frozen as saved), same rule and bar.
 
+## EARLY LOOK (9 Dec 2026, 08:00 AEST, owner "Start now"; written before any number) - NOT COUNTED, the 15 Dec read is unchanged
+- Data: the new recorder's 5-minute books (VPS data/book5m1h/books_20261208.jsonl, FIRST row per t0 / coin, horizon 5m; book ~3.9 s before the
+  open) for BTC / ETH / SOL / XRP, 8 Dec 10:55 - 9 Dec ~08:00 AEST, settled on the recorded official outcomes (outcomes.jsonl).
+- Inputs: build() from crypto_5m_1h_models_v2.py unchanged, on train2 1-second files to 7 Dec plus 8 Dec 1-second klines fetched from Binance's
+  public klines API into a separate folder (early5m/; the daily-fetch folders are not touched). Model m5h_model_5m_v2.json as frozen.
+- Rule as written above: buy the model's side when side chance >= ask + fee + 0.03 and 0 < ask <= 0.60; fee = rate x ask x (1 - ask), rate 0.05 BTC,
+  0.01 others; hold to the official result; return = won / (ask + fee) - 1. Reported: all four coins together, then each coin, and BTC + ETH (the
+  fitted coins).
+- Purpose: an early sign only (~250 windows a coin). Whatever it shows, nothing changes in the rule, the bar or the 15 Dec read date, and nothing goes
+  live on it.
+
 ## ERRATUM 2 (8 Dec 2026, ~19:15 AEST, from the independent review of M3): the "check months Jan - Oct 2026" were 1 Jan - 26 Feb 2026 only
 No 1-second files exist on train2 for Mar - Oct 2026 and the builder skipped missing months silently, so every "check" figure in this file comes from
 about 53 days (Jan - Feb 2026), with a 9-month gap to the trading period. The figures stand for those days; they are a smaller check than stated.

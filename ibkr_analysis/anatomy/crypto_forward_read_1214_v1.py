@@ -193,3 +193,22 @@ try:
     for nm, use in (("A now", ["2", "3"]), ("B + M3", ["2", "3", "m3"]), ("C M3 alone", ["m3"]), ("D1 blended (shown beside)", ["pb"])): show(nm, sel3(use))
 except Exception as e:  # noqa: BLE001
     print(f"M3: not run ({type(e).__name__}: {str(e)[:80]})")
+
+# CM continuous move (PREREG_2026-12-08_crypto-loss-cut-continuous-move_v1.md and ...-market-wide-move_v1.md): counts by the run of windows against
+# us, and W0 (stated 8 Dec after the backtest, forward only): skip a trade when the coin's window now ending is going OUR way
+try:
+    UPW = {(c, t): u for c, t, u in zip(W.coin, W.t0, W.up)}; R15W = {(c, t): r for c, t, r in zip(W.coin, W.t0, W.r15m)}
+    def _run(coin, t0, side_up):  # noqa: E301
+        r = R15W.get((coin, t0)); r = float(r) if r is not None else np.nan
+        if not (np.isfinite(r) and r != 0 and ((r < 0) == side_up)): return 0
+        n, t = 1, t0 - 1800
+        while UPW.get((coin, t)) is not None and (UPW[(coin, t)] == 1) != side_up: n += 1; t -= 900
+        return n
+    run = np.array([_run(x.coin, x.t0, bool(x.side_up)) for x in T.itertuples()]); brun = np.array([_run("BTC", x.t0, bool(x.side_up)) for x in T.itertuples()])
+    for nm, v in (("coin's run against us", run), ("BTC's run against us", brun)):
+        print(f"CM {nm}: " + "; ".join(f"{lab}: {m.sum()} trades, won {T.won[m].mean():.0%}, {T.ret[m].mean():+.1%}" for lab, m in (("0", v == 0), ("1-3", (v >= 1) & (v <= 3)), ("4+", v >= 4)) if m.sum()))
+    keep = run >= 1; S = stats(T.t0[keep], T.ret[keep]); show("W0 skip when the window now ending is going our way", S)
+    print(f"  W0 removes losses {int((~keep & (T.won == 0)).sum())}, wins {int((~keep & (T.won == 1)).sum())}")
+    print("  W0 CONFIRMED" if T.ret[~keep].mean() < T.ret[keep].mean() and S["sharpe"] > H["sharpe"] and S["drop"] < H["drop"] else "  W0 not confirmed")
+except Exception as e:  # noqa: BLE001
+    print(f"CM: not run ({type(e).__name__}: {str(e)[:80]})")

@@ -32,3 +32,19 @@ For each of 1-minute, 5-minute and 15-minute candles:
 ## Expected, written first
 - Structure says something about the next 15 minutes (AUC 0.52 - 0.56 on the check months), much of it the same as the moves the two models
   already see. As a third vote it adds trades of its own quality; as a filter it removes winners too. Chance M3 assists ~20%.
+
+## RESULT (8 Dec 2026, ~18:40 AEST): M3 reads direction on its own, but by the written bar it does NOT assist the live rule
+`crypto_m3_structure_v1.py` (train2; output `research/m3_structure_v1.out`; model `m3_structure_v1.json`, frozen now). First run stopped at step 2 (a
+name clash: the backtest loader redefined a path variable); fixed and rerun; step 1 printed the same both times.
+1. Check months (never fitted): log loss 0.68772 vs base 0.69320; AUC 0.560; side chance >= 0.55 on 31.0% of windows, right 57.6%. Strongest inputs:
+   15-minute higher highs, 1-minute candle body, 5-minute position in range, 15-minute position, 1-minute move, 5-minute lower lows. MET.
+2. Backtest windows (16 Nov - 4 Dec, old-rule settlements, published fee):
+   - A now: 566 trades, won 59.5%, +16.4%, total +93.0, Sharpe 14.2, worst day -12.9, drop 17.7.
+   - B with M3 as a third vote: 1,247 trades, won 54.0%, +9.5%, total +118.4 (127% of A), Sharpe 12.4, worst day -11.1, drop 26.9.
+   - C M3 alone: 831 trades, won 50.8%, +5.9%, total +49.0, Sharpe 6.2.
+   - F A minus M3's strong objections: 524 trades, +15.0%, +78.6, Sharpe 13.2, drop 15.8.
+3. B (Sharpe below A) and F (Sharpe below A) do not meet the bar: M3 DOES NOT ASSIST by the written rule. B adds 27% more profit at a lower Sharpe
+   and a larger drop; by the owner's rule (highest Sharpe) the live rule stays.
+- Against what was written first: M3's own reading is stronger than expected (AUC 0.560 at the top of the range); as a third vote it adds profit,
+  not Sharpe. These markets settled on the OLD rule while M3 learned the new one. Written now for the 14 Dec forward read (new-rule rows, model
+  frozen): A, B and C side by side by Sharpe and total; B is put to the owner only if its Sharpe is not below A's there.

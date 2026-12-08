@@ -28,3 +28,22 @@ bottom, or say there's no sign yet."
 ## Expected, written first
 - (A): buying the bounce early is how the edge is earned; waiting for the turn skips winners. Chance an A rule qualifies ~15%.
 - (B): mid-window prices follow the coin within a second; a visible bottom is already in the price. Chance B1 is worth a dry run ~15%.
+
+## RESULT (8 Dec 2026, ~18:05 AEST)
+`crypto_wait_for_turn_v1.py` (train2).
+**(A) Waiting for the 1-minute turn before the open is exactly wrong: the trades bought while the last minute still ran against us are the best ones.**
+- Last minute still against us: 321 trades, won 64%, +24.9% a trade. Already turned our way: 253 trades, won 53%, +4.6%.
+- A1 (skip while still against us): +11.6 (13% of the profit), Sharpe 3.6. A2 (only reversal trades): +32.2 (35%), 9.1. A3 (last 30 s): +40.5 (44%), 7.7.
+  None qualifies. Reading: the price is cheapest while the selling is still going on; once the turn shows, the market has already moved the price.
+
+**(B) Buying mid-window after a bottom shows: meets the written bar on the new-rule windows, but the evidence is weak.**
+- New rule (4 - 6 Dec, 442 windows): B1 124 entries, won 26% at a mean price of 0.278 (buying the side that has fallen behind), +5.7% a trade at
+  fee 0.07 (+8.3% published fee), t 0.24. B0 (fallen, no bounce) 403 entries, -6.2%. By check second B1: 180 s -16.7% (33), 300 s +14.3% (50),
+  420 s +13.1% (41).
+- Old rule (16 Nov - 4 Dec, 3,572 windows): B1 413 entries, won 25% at 0.242, +2.3% (t 0.19); B0 2,199 entries, -5.6% (t -1.37).
+- By the written bar: MET (>= 30 entries, >= +4%, above B0; old rule not negative) -> WORTH A FORWARD DRY RUN. Honest size: t 0.24 on 124 entries
+  is indistinguishable from zero; the bounce signal separates B1 from B0 by about 12 points a trade in both samples, which is the part worth
+  checking. These are long-shot buys (won 1 in 4 at about 0.28): wide swings.
+- **Next (written now):** the forward dry run needs no live code - the same rule, unchanged, read on the public taker prints of BTC / ETH windows from
+  7 Dec on (fetched after the fact) with Binance 1-second prices, at the 15 Dec read. Confirmed only if B1 again earns more a trade than B0 and is
+  above +4% on at least 100 entries.

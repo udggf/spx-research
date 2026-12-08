@@ -13,3 +13,7 @@ My reading, stated so he can correct it: the recorder I proposed (about 1 cent a
 - 3 and 4 Dec stored: SPY 60 / 66 contracts (24,229 / 26,648 rows), SPX 134 / 146 contracts (52,290 / 57,021 rows). Spent US$0.0239 of US$5.00.
 - Runs daily at 22:10 AEST (12:10 UTC) on train2, new cron line (no existing line changed); a day is pulled once its quotes are published, up to 6 days of catch-up a run.
 - Not checked yet: a stored day against another quote source; half days. A day whose SPY minute bars are missing is skipped and logged, not guessed.
+
+## Addition 1, 16:33 AEST 8 Dec (owner: "I need out of money as well"), written before the wider pull
+- Outer strikes are stored too, in a second file per day and root (`<day>_otm.parquet`): SPY from 40 below the day's low to 40 above its high (was 10), SPX the same range x 10.03 widened 400 points each side (was 125). Both sides, calls and puts, so every out-of-the-money strike to about 5% away is kept.
+- The first files stay as written; 3 and 4 Dec get their outer file too. Same caps, same ledger, quotes only.

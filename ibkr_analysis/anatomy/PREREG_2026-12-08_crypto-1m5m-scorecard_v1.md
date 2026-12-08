@@ -66,3 +66,7 @@ The RESULT above used the 60 s AFTER the open as the start average; Chainlink's 
 - Check months: acts on 30.9% of windows, right 54.4% (3,147). (The wrong-label run's 56.2% on 10% does not stand.)
 - On the 574 trades: agrees 112 (won 57%, +7.4%), disagrees 78 (65%, +27.8%), neither 384 (59%, +12.1%). C1 +54.6 (72%), Sharpe 9.8: no. C2 +67.5
   (89%), 10.6: no.
+
+## ERRATUM 2 (8 Dec 2026, ~19:15 AEST, from the independent review of M3): the "check months Jan - Oct 2026" were 1 Jan - 26 Feb 2026 only
+No 1-second files exist on train2 for Mar - Oct 2026 and the builder skipped missing months silently, so every "check" figure in this file comes from
+about 53 days (Jan - Feb 2026), with a 9-month gap to the trading period. The figures stand for those days; they are a smaller check than stated.

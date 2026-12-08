@@ -58,3 +58,22 @@ coin-windows with a result, 7 Dec 05:30 - 8 Dec 07:45 UTC, recorded asks, publis
 - D1 blended: 15 trades, won 66.7%, +39.9% a trade, total +5.98, t 1.39.
 - Reading: on the second new-rule sample (live asks) M3 again adds trades of at least the same quality, as on 4 - 6 Dec (BTC / ETH prints). The 19-day
   old-rule-priced backtest is the one that disagrees. Small: about 1.4 days. Interim only; the rule and the model are unchanged.
+
+## INDEPENDENT REVIEW (8 Dec 2026, ~19:10 AEST; a separate reviewer told to find faults; its scripts train2:/tmp/aud_*.py) - M3 is NOT ready as a real-money vote
+Confirmed by the reviewer: no input uses a price at or after t0 - 5 s (all inputs rebuilt from raw seconds, 192 windows, difference 2e-13); the
+label (0 mismatches; equals the real settlement in 99.3% / 99.8% of the 7 - 8 Dec / 4 - 6 Dec windows); the fit reproduces exactly; the backtest
+(566 / 1,247 trades, same rule, no duplicates, fee arithmetic); the live 7 - 8 Dec figures (31 / 71 / 51; rule A matches the pilot's orders 423 / 423);
+the v1.14 pilot code (20,000 random cases per mode; unset, M3 changes 0 orders; after restarts or lost seconds M3 goes silent, never wrong).
+WRONG in what Claude filed:
+1. **The "check months Jan - Oct 2026" are 1 Jan - 26 Feb 2026 only** (53 days, 10,144 windows): no 1-second files exist for Mar - Oct, and the
+   builder skips missing months silently. AUC 0.560 stands for those 53 days (day-block bootstrap 0.547 - 0.575), with a 9-month gap to the trading
+   period. The same holds for the other "Jan - Oct 2026" checks filed today (the 5-minute / 1-hour models, the 1m / 5m card).
+2. **The 4 - 6 Dec result is not at a buyable price**: the last taker BUY print is below the recorded ask in 54% of comparable cases, the real ask on
+   chosen trades was 2 - 3c above it, and 43% of the prints fall after the decision. Its 88 / 115-trade figures are not executable results.
+3. **The evidence that M3's added trades earn is weak**: 16 Nov - 4 Dec, 685 added trades +3.9% a trade (t 0.8; +1.4% at fee 0.07), B beat A on 8 of 19
+   days; 7 - 8 Dec, 40 added trades on 26 windows +21.5% (t 1.08; chance the total is <= 0: 0.13). M3 failed its own written bar (Sharpe 12.4 < 14.2).
+4. M3 leans Up (said Up 58.6% on 16 Nov - 4 Dec against 48.3% settled) and is over-confident at 0.58 - 0.62 (said 0.594, right 0.549).
+5. Code: the pilot would stop at start if the M3 file were missing even with M3 off; M3 adds about 90 ms before the order; the prereg was committed
+   2 minutes before its result (written-first cannot be shown from the commits).
+**Decision recorded:** Claude's recommendation to switch M3 on as a vote is WITHDRAWN. M3 runs recorded-only (v1.14, once hardened); the 14 Dec read
+judges M3's ADDED trades, by window, at the recorded asks, using the recorded chances. The owner decides after that.

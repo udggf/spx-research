@@ -70,8 +70,8 @@ class Bars:
 
     def add_mid(self, coin: str, sec: int, mid: float):
         a = self.agg[coin]; i = (sec + 5) // 60; v = a.get(i)
-        if v is None: a[i] = [mid, mid, mid, mid]
-        else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid
+        if v is None: a[i] = [mid, mid, mid, mid, 1]                 # 5th = seconds seen; M3 uses a minute only when all 60 are in (or it was back-filled)
+        else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid; v[4] += 1
         if len(a) > 300:
             for old in sorted(a)[:-240]: del a[old]
 
@@ -97,11 +97,13 @@ class Bars:
 
 async def backfill_agg(c, bars: "Bars", minutes: int = 150):
     """v1.14: fill bars.agg with minutes the stream has not (fully) seen, from the public 1-second klines (mid = (high + low) / 2, as in development).
-    Minutes the stream is still building (the last two) are left to the stream."""
-    now = int(time.time()); start = now - minutes * 60; live_from = (now + 5) // 60 - 1
+    Only minutes whose 60 seconds are ALL inside the fetched klines are written (minute i = seconds i*60 - 5 .. i*60 + 54); they replace whatever
+    the stream built (a minute the stream joined half-way has a wrong open). The minute still forming is left to the stream. Fixed 8 Dec after
+    the first dry run: the earlier version left the minute before the stream's start empty, which blanked rv60 (and so M3) for an hour."""
+    now = int(time.time()); start = now - minutes * 60
     for coin in COINS:
-        t = start; got = {}
-        while t < now - 60:
+        t = start; got = {}; last = 0
+        while t < now:
             js = None
             for url in BN:
                 try:
@@ -111,13 +113,14 @@ async def backfill_agg(c, bars: "Bars", minutes: int = 150):
                     js = None
             if not js: break
             for k in js:
-                s = int(k[0]) // 1000; mid = (float(k[2]) + float(k[3])) / 2; i = (s + 5) // 60
-                if i >= live_from: continue
+                s = int(k[0]) // 1000; mid = (float(k[2]) + float(k[3])) / 2; i = (s + 5) // 60; last = s
                 v = got.get(i)
                 if v is None: got[i] = [mid, mid, mid, mid]
                 else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid
-            t = int(js[-1][0]) // 1000 + 1
-        for i, v in got.items(): bars.agg[coin][i] = v                  # the klines are complete for closed minutes: they replace partial stream minutes
+            t = last + 1
+            if len(js) < 1000: break
+        for i, v in got.items():
+            if i * 60 - 5 >= start and i * 60 + 54 <= last - 1: bars.agg[coin][i] = v + [60]    # whole minute fetched, and its last second is closed
     return sum(len(v) for v in bars.agg.values())
 
 
@@ -283,12 +286,13 @@ async def main():
     async def at(ts):
         while time.time() < ts: await asyncio.sleep(min(0.02 if ts - time.time() < 2 else 0.5, max(ts - time.time(), 0)))
     async with httpx.AsyncClient() as c:
-        async def keep_agg():                                                        # v1.14: back-fill M3's minute candles at start and every 20 minutes,
+        async def keep_agg():                                                        # v1.14: back-fill M3's minute candles at start, again 90 s later (the minute
+            n = 0                                                                    # the stream joined half-way is closed by then), then every 20 minutes;
             while True:                                                              # never in the busy seconds around an open
                 if 60 <= time.time() % 900 <= 780:
                     try: print(f"M3 minute candles back-filled: {await backfill_agg(c, bars)} minutes held", flush=True)
                     except Exception as exc: print(f"M3 back-fill error: {exc!r}", flush=True)  # noqa: BLE001
-                    await asyncio.sleep(1200)
+                    n += 1; await asyncio.sleep(90 if n == 1 else 1200)
                 else: await asyncio.sleep(20)
         keep.add(asyncio.create_task(keep_agg()))
         async def rb(tok, t0_):
@@ -332,7 +336,7 @@ async def main():
                                        **(M.decide(f) if np.isfinite(f["H60"]) and np.isfinite(f["rv60"]) else dict(skip="no head start or no 60-minute volatility (bars missing)")))
                         if "side3" in rows[x]:                                          # v1.14: M3 (no M3 inputs -> no M3 entry; the two models decide as before)
                             try:
-                                f3 = m3_features(bars.agg[x], t0)
+                                f3 = m3_features({i: v[:4] for i, v in bars.agg[x].items() if v[4] >= 60}, t0)   # complete minutes only
                                 if f3 is not None:
                                     p4 = M3m.p(f3); rows[x].update(p4=p4, side4="Up" if p4 >= 0.5 else "Down", p4_side=max(p4, 1 - p4), m3_feats=f3)
                                 else: rows[x]["m3_missing"] = True

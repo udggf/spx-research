@@ -50,3 +50,7 @@ m5h_model_1h_v2.json). The v1 result above stands as the record of the wrong-lab
   >= 0.58 on 20.9%, right 61.3%; calibration close at every tenth (said 0.571 got 0.579; said 0.630 got 0.651). WORTH THE REAL-ASK READ.
 - 1-hour v2: log loss 0.69996 against base 0.69334 (worse); AUC 0.503. No; the 60 s before the open is a small part of an hour.
 - The 15 Dec real-ask read on every 5-minute window uses the v2 model (frozen as saved), same rule and bar.
+
+## ERRATUM 2 (8 Dec 2026, ~19:15 AEST, from the independent review of M3): the "check months Jan - Oct 2026" were 1 Jan - 26 Feb 2026 only
+No 1-second files exist on train2 for Mar - Oct 2026 and the builder skipped missing months silently, so every "check" figure in this file comes from
+about 53 days (Jan - Feb 2026), with a 9-month gap to the trading period. The figures stand for those days; they are a smaller check than stated.

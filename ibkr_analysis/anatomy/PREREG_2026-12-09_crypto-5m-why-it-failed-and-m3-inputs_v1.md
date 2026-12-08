@@ -30,6 +30,27 @@ as last night's noise and stays in.
 - If v3 helps, it is added to the 15 Dec real-ask read beside v2, judged only on windows from 9 Dec 08:00 AEST on (after this file), same rule and
   bar (50+ trades, +4% a trade, t 1.5). Frozen before that data is read.
 
+## Part 2b (owner 9 Dec, "M3 model on itself, M3 model by blend"; added 08:50 AEST, while Part 2 runs and before any Part 2 number is read)
+- M3-5m = M3 v2's inputs only (no v2 inputs), mirror training, same settings, fit BTC + ETH 2025.
+- BLEND-5m = v2-5m and M3-5m averaged in log-odds, equal weights (as D1 in PREREG_2026-12-08_crypto-m3-blend_v1.md).
+- Judged on the same Mar - Oct 2026 check and by the same bar as v3 (log loss below v2's AND AUC >= v2's + 0.003 AND Up share within 2 points);
+  shown at the real asks the same way. Each that HELPS goes to the 15 Dec read beside v2 on windows from 9 Dec 08:00 AEST on; if more than one helps,
+  the highest Sharpe at the real asks on those 15 Dec windows is the one proposed for a pilot (owner's standing rule), and the bar still applies.
+- No resting / maker bids in any of this (owner, 9 Dec).
+- Script: `crypto_5m_m3_alone_blend_v1.py`, using the window cache from Part 2.
+
+## RESULT Part 1 (9 Dec 2026, ~08:35 AEST): a bad night, not a broken model; XRP is NOT a lasting weak spot
+`crypto_5m_why_failed_v1.py` (train2; early5m/why_failed_v1.out).
+- 1a. Stand-in vs official result last night: BTC 99.2%, ETH 99.6%, SOL 99.2%, XRP 98.4% (all >= 97%): the label is not the problem.
+- 1c. History, stand-in results: where side chance >= 0.55 the model was right BTC 59.3%, ETH 59.0%, SOL 59.9%, XRP 59.7% (14 Nov - 7 Dec, ~3,000
+  windows each; log loss below base on every coin), and 59.3% on 60,598 BTC + ETH windows Mar - Oct 2026 (never used; AUC 0.5775). The model reads
+  direction steadily, on all four coins, including the two it never saw in fitting.
+- XRP LASTING WEAK SPOT: **no** (XRP 59.7% vs BTC + ETH 59.1%). No XRP fix is drawn up; XRP stays in.
+- 1b. Last night was an off night for the reading itself: 54.8% right where >= 0.55 (438) against ~59% normally (about 2 standard errors low); XRP
+  said 0.573 got 0.447 in the 0.55 - 0.60 band (85), ETH said 0.570 got 0.537. By coin the rule trades split by margin and ask band with no steady
+  pattern (e.g. margin 0.03 - 0.06 won on BTC / ETH / SOL, lost on XRP; 0.06 - 0.10 lost on all four, 76 trades) - too few to act on; noted only.
+- Against what was written first: agreement as expected; XRP not weak (chance written 30%); v2's history hit rate at the top of 56 - 58%.
+
 ## Expected, written first
 - 1a: agreement 97 - 99% on BTC / ETH, a little lower on XRP (thinner Chainlink / Binance match).
 - 1c: v2 hit rate where >= 0.55 about 56 - 58% on Mar - Oct BTC / ETH; XRP a little lower. Chance XRP meets "lasting weak spot" ~30%.

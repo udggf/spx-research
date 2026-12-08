@@ -18,3 +18,5 @@ My reading, stated so he can correct it: the recorder I proposed (about 1 cent a
 - Outer strikes are stored too, in a second file per day and root (`<day>_otm.parquet`): SPY from 40 below the day's low to 40 above its high (was 10), SPX the same range x 10.03 widened 400 points each side (was 125). Both sides, calls and puts, so every out-of-the-money strike to about 5% away is kept.
 - The first files stay as written; 3 and 4 Dec get their outer file too. Same caps, same ledger, quotes only.
 - Result, 16:34 AEST: outer files stored for 3 and 4 Dec. 4 Dec: SPY 116 contracts, strikes 685-777; SPX 208 contracts, strikes 6875-7780. Spent in all US$0.0593. A full day now costs about 3.5 cents, so the US$5 cap lasts about 140 trading days, not a year; the recorder stops itself at the cap (the cap is the owner's to raise).
+
+## Addition 2, 17:21 AEST 8 Dec: cap US$5 -> US$9 (owner: "Raise the recorder's cap if you want. I'll reply 9."). Per-request (5c) and per-run (10c) limits unchanged. Strikes stay at about 5% each side (owner: "I don't need a further strike").

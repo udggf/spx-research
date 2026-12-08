@@ -6,7 +6,7 @@ import fcntl, hashlib, json, math, os, sys, time
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import hc_fwd_options_train2_v1 as M
-M.CAP_TOTAL, M.CAP_RUN = 5.00, 0.10; MAX_REQ = 0.05; FIRST = 20261203; MAX_DAYS_RUN = 6
+M.CAP_TOTAL, M.CAP_RUN = 9.00, 0.10; MAX_REQ = 0.05; FIRST = 20261203; MAX_DAYS_RUN = 6
 OUT = os.path.join(os.path.expanduser("~"), "mm", "in", "chain_0dte_rec"); LEDGER = os.path.join(OUT, "spend.json"); BARS = os.path.join(HERE, "a17_fwd", "yahoo_SPY_1m.parquet"); DATASET, SCHEMA = "OPRA.PILLAR", "cbbo-1m"
 
 

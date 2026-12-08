@@ -27,3 +27,17 @@ Expectation written first: none VALID; close position on the 60-minute bar the n
 `lcw12_train2_v1.py` (one run; refuses if `lcw12_result_v1.json` exists; result read-only).
 Detail fixed before the run: only a full bar of the same day votes. For engulfing, the "previous bar" of the day's first 60-minute bar is
 the last bar of the day before (as a chart would show it). Look-ahead check in the script: votes on the first two thirds of the bars equal the full run.
+
+## RESULT (9 Dec 00:10 AEST, one run, controls passed, not void): 0 of 16 VALID
+9,851 decisions, 2,451 in busy hours. Best row: close position <= 20% on the 60-minute bar = down, busy hours: 590 votes, +25.2c
+(+0.037%), score 1.85, right 5 of 7 years; where the card does not already point down it is -6.6c. Long upper wick on the 60-minute bar =
+down: +21.5c, score 1.0, and -29c where the card disagrees. Every 15-minute reading is negative in busy hours (-3c to -49c).
+Hammer / star: 53-87 busy votes each, all negative. Engulfing: -24c to +20c, scores under 0.7.
+Where the card does not agree with the candle, the 15-minute readings are wrong by a clear margin: long lower wick up -58c (score -2.32),
+long upper wick down -64c (-2.73), close near the high up -53c (-2.77, wrong 6 of 7 years), close near the low down -47c.
+Mechanism: in a busy hour the last 15-minute candle mostly shows which way the hour just went, which the card already knows from its hourly
+votes. When the candle disagrees with the card (a lower wick or a close near the high while the card points down), the next hour follows
+the card, not the candle: the wick is a pause inside the move, not a turn. On 60-minute bars the close-position reading is the card's own
+direction again (same hour, same information), so it adds nothing where the card is silent.
+This matches the 4-6 Dec wick results (map, learned inputs, wick x momentum, vetoes: all no). Closed: the Lens per-candle readings as card
+votes, on 15- and 60-minute bars. Not a candidate: "trade against the candle when the card disagrees" is just the card.

@@ -16,3 +16,10 @@ Expectation written first: TOO FEW or LEANS.
 
 ## Files
 `rvb_train2_v1.py` (one run; refuses if `rvb_result_v1.json` exists; result read-only).
+
+## RESULT (8 Dec 22:58 AEST, one run): NO
+With a break in the prior 60 minutes: 128 signals, +67.1c (+0.099%), score 2.57. Without: 313, +57.9c (+0.085%), score 2.86. Gap +9.2c,
+shuffle p 0.39. Periods disagree (2017-18 with +78 vs without -19c; 2019-20 +32 vs +125c; 2022-25 +84 vs +35c). Dose flat (+58 / +66 / +71c).
+First signal of the day: +39.1c with, +43.8c without.
+Mechanism: the step-2 "+134c near a filed signal" came from breaks AFTER the RSI-down decision, which are the down move itself, not a
+warning of it. A break before the decision tells nothing more than the vote already does. No filter, no sizing rule; the put candidate stands as filed.

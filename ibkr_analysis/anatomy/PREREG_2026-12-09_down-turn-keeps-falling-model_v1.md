@@ -38,3 +38,18 @@ are the inputs the layers do not hold (option quotes at t: put / call bid-ask an
 
 ## Files
 `dkm_train2_v1.py` (one run; refuses if `dkm_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~12:45 AEST, one run, `dkm_result_v1.json`): FAIL
+779 inputs (35 price-level dropped), trained on 2,018 down-turns. Train-half AUC 0.999 (it memorised the training years); judged-half
+pooled AUC **0.527** (falling hours 0.520). Top fifth "ends lower" by cell (base in brackets), down-turns:
+- 2017: C-type 42.1% (40.2), R-type 36.4% (40.8)
+- 2019: C-type 51.2% (50.7), R-type 55.4% (48.1)
+- 2022: C-type 51.0% (54.1), R-type 41.9% (48.8)
+0 of 6 cells at 58%; 1 of 6 beats its base by 5 points. Falling hours: best cell 2022 R-type 59.3% (59 hours, base 52.6), others 40-52%.
+Inputs used most: ages of chart patterns (time since a pattern last fired), the hour-before move, distance from the last low, time of day.
+**Mechanism.** The chart layers describe what has happened; they do not hold what decides whether a falling hour is bought. With 779
+inputs and 2,018 turns the model fits the training years perfectly and keeps about 2-3 points of real skill (AUC 0.527, the same as the
+26 Nov lean list on the same layers). The turn type (continuation vs reversal) changes nothing: both end lower 47-48% of the time and the
+model ranks neither. The owner's labelling idea was sound; these inputs are the limit, not the labels.
+Next, as written: inputs the layers do not hold, measured at t: the option market at the turn (put / call ask, volume and how puts are
+being bought on the chain recorder; forward only, the recorder starts 3 Dec 2026), rules first.

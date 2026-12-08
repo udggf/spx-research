@@ -1,0 +1,117 @@
+{
+ "rows": 7510,
+ "inputs": 779,
+ "dropped_price_level": 35,
+ "train_rows": 2018,
+ "train_auc": 0.999,
+ "cells": {
+  "2017 C-type": {
+   "n": 189,
+   "base_pct": 40.2,
+   "auc": 0.515,
+   "top_n": 38,
+   "top_pct": 42.1
+  },
+  "2017 R-type": {
+   "n": 436,
+   "base_pct": 40.8,
+   "auc": 0.541,
+   "top_n": 88,
+   "top_pct": 36.4
+  },
+  "2019 C-type": {
+   "n": 213,
+   "base_pct": 50.7,
+   "auc": 0.551,
+   "top_n": 43,
+   "top_pct": 51.2
+  },
+  "2019 R-type": {
+   "n": 414,
+   "base_pct": 48.1,
+   "auc": 0.564,
+   "top_n": 83,
+   "top_pct": 55.4
+  },
+  "2022 C-type": {
+   "n": 244,
+   "base_pct": 54.1,
+   "auc": 0.496,
+   "top_n": 49,
+   "top_pct": 51.0
+  },
+  "2022 R-type": {
+   "n": 369,
+   "base_pct": 48.8,
+   "auc": 0.485,
+   "top_n": 74,
+   "top_pct": 41.9
+  }
+ },
+ "hours": {
+  "2017 C-type": {
+   "n": 233,
+   "base_pct": 43.3,
+   "auc": 0.517,
+   "top_n": 47,
+   "top_pct": 44.7
+  },
+  "2017 R-type": {
+   "n": 304,
+   "base_pct": 41.4,
+   "auc": 0.558,
+   "top_n": 61,
+   "top_pct": 45.9
+  },
+  "2019 C-type": {
+   "n": 290,
+   "base_pct": 42.4,
+   "auc": 0.49,
+   "top_n": 58,
+   "top_pct": 39.7
+  },
+  "2019 R-type": {
+   "n": 295,
+   "base_pct": 49.5,
+   "auc": 0.533,
+   "top_n": 59,
+   "top_pct": 52.5
+  },
+  "2022 C-type": {
+   "n": 328,
+   "base_pct": 50.3,
+   "auc": 0.477,
+   "top_n": 66,
+   "top_pct": 42.4
+  },
+  "2022 R-type": {
+   "n": 293,
+   "base_pct": 52.6,
+   "auc": 0.522,
+   "top_n": 59,
+   "top_pct": 59.3
+  }
+ },
+ "pooled_judged_auc": 0.527,
+ "pooled_judged_auc_hours": 0.52,
+ "WORD": "FAIL",
+ "cells_top_58": 0,
+ "cells_beat_base_by_5": 1,
+ "top_inputs": {
+  "L3c_TV_1m_age": 351.7,
+  "L3c_SOTpl_1m_c_age": 294.5,
+  "L3b_RW_1m_age": 274.8,
+  "o_before": 245.3,
+  "L1_dL_bp_1m": 244.8,
+  "L3b_BH_B_1m_age": 236.4,
+  "L1_tod_prof": 230.1,
+  "L3b_F3M_1m_age": 226.2,
+  "L3b_CA_S_1m_age": 223.6,
+  "L3b_LLD_1m_age": 219.8,
+  "L2_sw1h_up1_d_bp": 216.0,
+  "L3c_WVp_15m_c_age": 207.9,
+  "L3c_DTx_1m_age": 206.7,
+  "L3b_SL_S_1m_age": 200.0,
+  "L3b_GD_1m_age": 197.9
+ }
+}

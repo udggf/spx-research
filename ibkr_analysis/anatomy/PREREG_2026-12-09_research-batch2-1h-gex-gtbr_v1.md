@@ -38,3 +38,19 @@ FAIL: 1M-OPEN-RUN (batch 3, local data), then 1H-LETF-ROD. PASS: one read on 202
 
 ## Files
 `rb2_train2_v1.py` (one run; refuses if `rb2_result_v1.json` exists; result read-only). Scoring reuses `rb1_train2_v1.score`.
+
+## RESULT (9 Dec 2026 ~19:10 AEST, one run, `rb2_result_v1.json`): FAIL by the written rule, on the 2017 year floor only. Strongest read so far.
+1,749 days; low-gamma (A) days 20% / 33% / 61% / 35% / 46% / 61% / 32% in 2016 / 17 / 18 / 19 / 20 / 22 / 23.
+- **Next 1 hour (judged):** right 55.9% on 838 calls (18.7% of bars, 205 days), always-up 51.8% on the same bars, **+4.1 points**,
+  day-clustered LCB 52.5% (se 1.7). Up calls 56.8% right, DOWN calls 54.7% right (both sides). Years 2017 51.0% (n 202; always-up
+  51.5%), 2019 56.8%, 2022 57.8%. Fails only "53%+ each judged year" (2017). **Train half the same: 55.8%, +4.1 points.**
+- **Next 4 hours (judged):** 56.9%, always-up 53.5%, +3.5 points, LCB 51.8% (just under 52%), years 48.0 / 56.4 / 62.0%. FAIL
+  (LCB and 2017). Train half 58.4%, +7.3 points.
+**Mechanism.** When dealers carry little or negative gamma (yesterday's GEX at or below its 6-month median) and SPY has moved away from
+yesterday's close by more than its expected volatility so far, the move tends to keep going for the next hour, up and down alike:
+dealers hedge in the direction of the move instead of against it. In 2017 (VIX near 11, dealers mostly long gamma, a third of days
+qualify) the effect is absent, which fits the mechanism rather than contradicting it. The edge is the same size on both halves of the
+years and does not lean on the market's rise (down calls work too). This is the first read today that beats always-up on both halves.
+**Next.** No 2024-25 read (that needs a PASS). Two tests, rules first: (1) a money test on open years: a same-day call or put bought
+at the signal and sold an hour later at real option quotes, to see whether +4 points of direction survives the spread and decay;
+(2) the report's 15M-GEX-VOL-EXP and 5M-GEX-5M-LOOP, the same gamma gate on shorter bars (more days, tighter bounds).

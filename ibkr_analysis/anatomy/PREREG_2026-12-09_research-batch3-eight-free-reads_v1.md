@@ -49,3 +49,26 @@ batch 4 (5M-GEX loop, scheduled-news jumps if a release calendar is on disk, clo
 
 ## Files
 `rb3_train2_v1.py` (one run; refuses if `rb3_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~21:25 AEST, one run, `rb3_result_v1.json`): all eight FAIL (both horizons)
+Judged half (right % vs always-up on the same bars; years 2017 / 2019 / 2022):
+1. LETF-ROD: next hour 53.7% vs 51.0% (+2.6, 721 calls, 32% coverage), LCB 50.1%, years 47.0 / 51.4 / 61.2%; to 15:55 51.9% vs 53.1%.
+   Train +3.0. Same family as `rb2` (afternoon move past expected volatility continues), weaker without the gamma gate, 2017 against.
+2. Last half hour, LOW gamma: 51.6% vs 47.5% (+4.1, 318), LCB 46.1%, years 39.0 / 52.9 / 57.7%; train 46.7% (-1.5). HIGH gamma: 47.3%
+   vs 50.8% (judged), train 54.3%. The two halves disagree: no stable last-half-hour effect in SPY 2016-2023 at our 15:55 cap.
+3. 1M-OPEN-RUN: next minute 46.1% vs 48.5% (30,143 calls, 10.6%), next 4 minutes 47.4% vs 50.1%; train the same way. Two same-way
+   1-minute bodies are followed by a step back (minute-level reversal, bid-ask bounce).
+4. IB C-period confirm: next hour 49.4% vs 53.8% (-4.4); to 15:55 47.4%. Narrow-IB subset worse (46.6%, -6.9). The described ES
+   statistics (extension after a C-period close outside the IB) do not give a direction edge in SPY over the next hour or to the close.
+5. Small gap fade (0.10-0.50%): 50.9% vs 53.3% next hour, 48.8% vs 54.4% to 13:20. No fade edge after 09:35.
+6. Daily IBS extremes, next day: 46.8% vs 52.9% (-6.2); train -8.9. Low-IBS days did not bounce next day more than always-up, and
+   high-IBS days did not fall: in 2016-2023 SPY the edge described for 2000-2020 is absent.
+7. Monday morning (call down): 48.9% vs 51.1% at 30 min; train 38.3% (Mondays mostly rose in the train years). No Monday weakness.
+8. 15M-GEX-VOL-EXP: 49.4% vs 50.9% (coverage 7.0%, under 10%); 60 min 51.7% vs 52.4%.
+**Mechanism.** Of eight published or practitioner reads, only the one built on the same mechanism as `rb2` (a big afternoon move keeps
+going) shows a lean, and it is weaker without the dealer-gamma state and fails in calm 2017. The rest are at or below always-up: at
+1-60 minute horizons SPY reverses short pushes (reads 3, 4, 8), and the daily / calendar effects described for earlier decades are not
+present in 2016-2023 (reads 5, 6, 7).
+**Next.** Batch 4: 5M-GEX loop with a written momentum-bar rule, jumps split by scheduled release times (if a release calendar is on
+disk), and the gamma state as the main axis (low-gamma continuation / high-gamma bounce) with a form that costs less than a same-day
+ATM option.

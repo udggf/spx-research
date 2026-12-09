@@ -191,11 +191,16 @@ def today_charts(root: Path) -> list:
         st = r.get("status") or ""; x = hr(_f(r["t0"])); p = r.get("pnl") or ""
         if st in ("FILLED", "PARTIAL") and p != "":
             ax.scatter(x, 0, s=90, marker="^" if _f(p) > 0 else "v", color=WIN if _f(p) > 0 else LOSS, zorder=4, edgecolor="white", lw=0.8)
+        elif st == "NOT_FILLED":   # no fill, no money: a grey cross, not an "open" circle
+            ax.scatter(x, 0, s=60, marker="x", color=OPEN, zorder=4, lw=1.8)
         else:
             ax.scatter(x, 0, s=60, marker="o", color=OPEN if st in ("FILLED", "PARTIAL") else "white", edgecolor=OPEN, zorder=4)
     ax.axvline(hr(now), color=INK, lw=1.2, ls="--"); ax.set_xlim(0, 24)
+    # the latest result often lands right at "now", where its step hides under the dashed line: print the total at the line's end
+    ax.annotate(f"{'+' if run >= 0 else '-'}${abs(run):.2f}", (hr(now), run), xytext=(8, 0), textcoords="offset points",
+                va="center", ha="left", fontsize=12, fontweight="bold", color=ACCENT)
     ax.set_xticks(range(0, 25, 3)); ax.set_xticklabels([f"{h:02d}:00" for h in range(0, 25, 3)], fontsize=10, color=MUTED)
-    ax.set_title("Today: orders (▲ won ▼ lost ● open) and P&L ($)", fontsize=11, color=MUTED, loc="left")
+    ax.set_title("Today: orders (▲ won ▼ lost ● open × not filled) and P&L ($); steps when each result comes in", fontsize=11, color=MUTED, loc="left")
 
     # 2. chance of an order in each coming window
     nxt = math.ceil(now / 900) * 900; ts = [nxt + 900 * k for k in range(16)]

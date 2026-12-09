@@ -43,7 +43,8 @@ Evidence so far:
 - Forward records of the recorded-only stages to 22 Dec: [FILL: M3 v2 added trades (those the live stages did not take) - count, won %, mean,
   by-day t, daily correlation with the live book; TWAP-Rev ADDS vs OVERLAPS split from the 22 Dec read].
 
-Questions:
+Questions (the owner judges everything by two numbers: win rate and profit at real fills after the fee. In every answer, say what the
+suggested change would do to both, and do not trade one away for the other without saying so):
 1. Is there any sign, from the evidence above, that a third stage adds profit beyond what S1-base + M2 already take? Judge the ADDED trades only.
    With this many forward trades, what can and cannot be concluded? How many more trades or weeks would a fair answer need?
 2. If a third stage is worth keeping, which form is most likely to add profit without adding losses: (a) a third vote (it can place an order

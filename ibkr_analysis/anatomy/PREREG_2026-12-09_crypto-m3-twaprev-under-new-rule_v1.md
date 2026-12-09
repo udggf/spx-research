@@ -53,7 +53,7 @@ the new market wording. Forward under the OLD rule (start = 60-s TWAP before the
 - Against what was written first: new rule ~57 - 60% (59.5%, as expected); pre-open 55 - 58% (58.3%, top of the range).
 
 ## FORWARD READ (written 9 Dec 10:24 AEST, before any forward window counts)
-- Windows from 9 Dec 10:30 AEST (t0 >= 1797215400) on, four coins, the newrule_after recorder's books at 3.5 s before the open (records every window; no
+- Windows from 9 Dec 10:30 AEST (t0 >= 1796776200 = 9 Dec 00:30 UTC; corrected 10:26 AEST from a wrong number written at 10:24) on, four coins, the newrule_after recorder's books at 3.5 s before the open (records every window; no
   new process needed), timing (b), band 0.45 < ask <= 0.60, fee as above, official result where recorded, else the stand-in.
 - Read once on **22 Dec 2026 at or after 11:00 AEST**. PASS: 50+ trades, mean >= +4% a trade, t >= 1.5 with returns summed per window (coins in one window
   together) and 10,000 hour-block draws. Also report BTC + ETH and SOL + XRP apart. A PASS goes to the owner as a pilot candidate; nothing changes before.

@@ -40,3 +40,15 @@ Rehearsal (made-up data): noise gave 1 PASS in 200 readings (the alpha level all
 ## Erratum 1 (code, not rule; before any number was seen)
 The first `run` stopped with a division by zero in the per-year breakdown (a judged year with no day in one fifth) before writing or
 printing anything. Fix: a year with fewer than 2 days in a fifth shows no gap. Rules unchanged; run once more.
+
+## RESULT (10 Dec 2026 ~00:20 AEST, one run after erratum 1, `brd_result_v1.json`): NOT RESOLVED on all four (as expected)
+1,499 days. Judged 2017 / 2019 / 2022, top fifth minus bottom fifth:
+- B200 (share above the 200-day), same day 09:35-15:55: -6.8 bp (se 10.0, p 0.50); train -25.0 bp. 2017 had no day in the bottom fifth
+  (breadth stayed high all year); 2019 -28.9, 2022 -62.7.
+- B200, next day: -4.7 bp (se 12.6, p 0.71); train -17.7. 2019 -41.7, 2022 +54.3.
+- B50M (change of the 8-day average of the 50-day share), same day: -7.7 bp (se 11.8, p 0.51); train -10.7; years -17.7 / -15.6 / -4.7.
+- B50M, next day: +9.1 bp (se 15.3, p 0.55); train +12.6; years -24.5 / +10.0 / +14.0.
+**Reading (not tested).** The same-day gaps lean the same way on train and judged years (high breadth -> slightly weaker day, a mild
+contrarian lean), but at 7-25 bp they sit well inside what these readings can resolve (se 10-15 bp), and the breadth file's history may
+lean on today's index members. Nothing here can be used; a breadth effect, if any, is smaller than these tests can see.
+**Next.** Breadth goes in as one input of any later daily-state screen, not as a rule.

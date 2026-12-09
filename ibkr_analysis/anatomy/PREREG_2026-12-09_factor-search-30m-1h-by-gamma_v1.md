@@ -72,3 +72,23 @@ next free tier (scheduled-news jumps with a release calendar, closing-window clo
 - The gamma state needs 126 earlier GEX_norm values from days in the minute data, which starts in 2016, so roughly the first seven
   months of 2016 have no gamma state and make no rows (train then has fewer 2016 rows). Same as `rb2`.
 - The month-end flags count trading days inside the month from the days present in the data.
+
+## RESULT (9 Dec 2026 ~20:30 AEST, one run, `fs1_result_v1.json`): FAIL. 11 of 12 cells not above luck; the one that was, failed judging
+28,620 rows. Passing factors vs the shuffle 95th percentile, per cell:
+- 30m UP LOW 6 vs 4.05: REAL (F13 up/down vol split +10.8, F20 previous-day autocorrelation +8.4, F19 time of day +7.1, F23 QQQ option
+  flow +6.7, F16 Monday -5.4, F18 month-end selling window -3.2). Every other cell 0-2 passing, at or under its shuffle median (2) or 95th.
+- 30m UP LOW scorecard: train ON 62.7% (295) vs OFF 52.5%: judged ON 55.5% (182) vs OFF 53.9%, only +1.6 points; years 2017 48.5% vs
+  53.4% (behind), 2019 57.9 vs 53.0, 2022 56.2 vs 55.1; lower bound 48.6%. FAIL (needed +5 points, ahead every year).
+- 2022 before May: ON 54.3% vs 53.6%; from May: 57.9% vs 56.1%. No sign of a regime split either way.
+**Cell base rates (the move type and gamma state alone; the same in both halves):**
+LOW gamma: up moves continue next bar 55.0 / 54.2% (30m, train / judged), 56.7 / 56.7% (1h); down moves continue 53.1 / 50.5% (30m),
+54.3 / 54.7% (1h). HIGH gamma: up moves continue 55.4 / 54.5% (30m), 54.1 / 53.5% (1h); down moves continue only 47.1 / 46.1% (30m)
+and 49.4 / 46.1% (1h), i.e. with dealers long gamma a down move is bounced more often than not.
+**Mechanism.** What carries information is the state (which way the day has moved, and whether dealers are short or long gamma), not
+the 25 factors read inside it: within a state they pass the floor about as often as shuffled data does. The one state where a few
+passed (30m up-moves on low-gamma days) gave a train-half scorecard that did not hold on the judged years. The base rates line up with
+the dealer-hedging mechanism: short gamma, moves both ways tend to continue; long gamma, falls tend to be bought.
+**Not a finding yet:** the high-gamma bounce (down moves continue only 46% on the judged half) was seen here, not tested; it goes in
+with rules first if pursued, judged on years not used for it.
+**Next.** The money test of the `rb2` gamma gate (low gamma + move past expected volatility, next hour) on open years with real option
+quotes, rules first: does +4 points of direction pay after the spread and decay of a same-day option?

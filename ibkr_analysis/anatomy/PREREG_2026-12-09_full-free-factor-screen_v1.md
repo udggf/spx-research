@@ -272,3 +272,26 @@ daily dummies; P14b where the "0" side is tiny).
 - Inputs: `holdout_2021.py`, `official_calendar_2016_2025.json`, `ecrk_train2_v1.py` (read as text for its date lists),
   `~/mm/gex/cal/macro_2021_2026.json`, `~/mm/in/{lockbox_build, es, moomoo/1m, opra_0dte, squeezemetrics_dix_gex.csv, spy_dividends_to2023.csv}`.
 - Not run: `run`. Not committed.
+
+## RESULT (10 Dec 2026 ~00:35 AEST, one run after review GO, `fs2_result_v1.json`): no factor large enough to pay; one real but tiny lead
+Rows: 1m 666,581; 5m 131,896; 15m 43,360; 30m 20,794; 60m 10,380; daily 1,694 / 1,681. 78 numbers from the 46 free factors.
+**Selection (train) vs luck:** 9 selected in all. Above the shuffle 95th: 1m DOWN H1 (1 vs 0), 1m SIDE H1 (2 vs 1), 1m DOWN H4 (1 vs 0),
+30m H1 (1 vs 0), 30m H4 (3 vs 0). Every other cell (5m, 15m, 60m, daily, 1m UP) selected 0. Bonferroni K = 9 (alpha 0.0056 each).
+**Judged (2017 / 2019 / 2022):** 0 PASS, 5 FAIL, 4 NOT RESOLVED. Scorecards: 1 FAIL, 1 NOT RESOLVED.
+- **N08a / N08b, ES leading SPY (1m, sideways context):** real and stable: next minute +0.19 bp top-minus-bottom fifth (95% range +0.13
+  to +0.25, p 5e-11), +0.25 bp over 4 minutes, positive in all three judged years (2017 +0.09, 2019 +0.14, 2022 +0.45 bp). FAIL only
+  because it is about a tenth of the smallest edge worth paying for at 1 minute (1.6 bp). The 2-factor scorecard: +0.18 bp, same word.
+- N08a in a down context: flipped sign on judged (-0.13 bp vs +0.13 on train): FAIL.
+- P26a (VXX lead, 1m down context, from 2018-11): -0.15 bp, range -0.42 to +0.71: FAIL (below the edge).
+- 30m large-edge cells (P18b late dip, P13 VWAP gap vs its usual sd, P24b straddle change with net option premium): gaps -1.9 to +1.4 bp
+  with 95% ranges of about +/-4-7 bp: NOT RESOLVED (these cells can only see gaps of about 3-10 bp). The 3-factor 30m H4 scorecard: +1.6
+  bp (range -1.2 to +4.5): NOT RESOLVED.
+**Reading (not tested).** Of the 46 free factors, nothing at 5, 15 or 60 minutes or daily got past selection, and the only effect that is
+clearly real is ES futures moving a minute ahead of SPY: a known price-discovery lead worth about 0.1-0.3 bp, far below what any option
+costs to hold. The cells that could have shown a payable edge (1m-15m) show none; the longer cells cannot resolve edges below 3-10 bp.
+**Reviewer's small defects (noted before the run, none affects a word):** FOMC days treated as 14:00 releases including three morning
+2020 releases and missing the 3 Mar 2020 cut (N09/N10, train only); P12 NaN floored to 0.05 on a handful of rows; inf values in P12 /
+P02a land in the top fifth (45 rows); one stale gamma day (2022-01-10). The reviewer read only time / symbol columns of the ES file and
+calendar dates outside the train years.
+**Next.** The free factor lists are now screened with a method that can find a payable edge where one exists at 1-15 minutes; none did.
+The live tests are the forward record (gamma rules, cheapest option form) and the dealer-gamma research (a better gamma measure).

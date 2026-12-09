@@ -4,6 +4,7 @@ v1.2 (owner 7 Dec 2026: "can we put on pilot starting now"): the frozen rule's b
 re-read at send time and the fill it would get is recorded in data/newrule_live_dryrun/intents.csv). REAL orders only when the OWNER sets
 CRYPTO_LIVE_ENABLED=true AND names "newrule" in CRYPTO_LIVE_STRATEGIES AND the explicit stake / stop settings and the vault preflight pass; then ledger
 data/newrule_live/ with its own daily and total loss stops, code ceiling $25 an order, HALT file. Nothing here turns money on by itself.
+v1.15 (9 Dec 2026): M3 v2 (newrule_m3v2.py, model_newrule/m3_v2_v1.json) is RECORDED ONLY (p5 / side5), worked out after the orders; it never votes.
 It records, for every BTC / ETH 15-minute window:
 the model's inputs and p at t0-5 s, the frozen rule's decision, and the REAL order books of both tokens read right after the decision.
 Outcomes are added from the settled market. Report: newrule_paper_report.py.
@@ -21,10 +22,12 @@ import xgboost as xgb
 from newrule_feats import features, FEATS
 from newrule_m2 import M2
 from newrule_m3 import M3 as M3Model, features as m3_features   # v1.14: chart-structure model (PREREG_2026-12-08_crypto-m3-chart-structure_v1.md)
+import newrule_m3v2   # v1.15: M3 v2 (PREREG_2026-12-08_crypto-m3-v2_v1.md), RECORDED ONLY: computed after the orders, never part of the order decision
 import live_exec   # pkg_nr1 copy of the pilot order path: dry run unless the owner switches "newrule" on
 M3_MODE = os.getenv("CRYPTO_NEWRULE_M3", "log").strip().lower()      # owner's switch: "vote" = M3 is a third vote; anything else = recorded only
 
-VERSION = "newrule_paper_v1.14"   # v1.14 (8 Dec, owner: "recommend building it now as a third vote"): M3 (chart structure) is computed every window from minute candles of the live 1-second mids (back-filled from the public 1-second klines at start and every 20 min) and recorded; it is a third vote only when the owner sets CRYPTO_NEWRULE_M3=vote
+VERSION = "newrule_paper_v1.15"   # v1.15 (9 Dec, owner 8 Dec: "Yes. Go ahead"; independent review 8 Dec: recorded-only yes, vote no): M3 v2 (m3_v2_v1.json: v1's structure + volume, wicks, stall, 60-minute frame, the other coin) is computed AFTER the window's orders, off the event loop, and recorded as p5 / side5 beside M3 v1's p4; it never enters the order decision, CRYPTO_NEWRULE_M3=vote included (that vote stays M3 v1's p4); minute candles keep volume, back-fill 260 minutes, hold 400; any v2 failure leaves the order path and the rest of the row as v1.14 and records m3v2_skip
+# was "newrule_paper_v1.14"   # v1.14 (8 Dec, owner: "recommend building it now as a third vote"): M3 (chart structure) is computed every window from minute candles of the live 1-second mids (back-filled from the public 1-second klines at start and every 20 min) and recorded; it is a third vote only when the owner sets CRYPTO_NEWRULE_M3=vote
 # was "newrule_paper_v1.13"   # v1.13 (8 Dec, owner: "I agree switch to alarm"): live_exec blocks orders by the edge-loss alarm (CUSUM 2.0, latches HALT) instead of the daily stop; the order rule is unchanged
 # was "newrule_paper_v1.12"   # v1.12 (8 Dec, owner: "sounds good" to a stricter rules check): a market is traded only if its whole rules text, resolution source and outcomes equal the copy saved on 8 Dec in data/health/rules_ref.json (missing file = no trade); the order rule is unchanged
 # was "newrule_paper_v1.11"   # v1.11 (7 Dec, owner: "yes do the faster one"): the official result is also read from the order-book service, which named the winner 29-65 s after the close against 61-321 s for the listing service (one window measured); results are due 20 s after the close, not 120 s
@@ -66,14 +69,14 @@ class Bars:
     """Closed 1-second Binance bars from the public websocket: {coin: {open second: (log mid, log high, log low)}}."""
     def __init__(self):
         self.b = {c: {} for c in COINS}; self.t_msg = 0.0
-        self.agg = {c: {} for c in COINS}   # v1.14: {minute id = (second + 5) // 60: [open, high, low, close]} of 1-second MIDS, for M3
+        self.agg = {c: {} for c in COINS}   # v1.14: {minute id = (second + 5) // 60: [open, high, low, close, seconds seen, volume (v1.15)]} of 1-second MIDS, for M3
 
-    def add_mid(self, coin: str, sec: int, mid: float):
+    def add_mid(self, coin: str, sec: int, mid: float, vol: float):
         a = self.agg[coin]; i = (sec + 5) // 60; v = a.get(i)
-        if v is None: a[i] = [mid, mid, mid, mid, 1]                 # 5th = seconds seen; M3 uses a minute only when all 60 are in (or it was back-filled)
-        else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid; v[4] += 1
-        if len(a) > 300:
-            for old in sorted(a)[:-240]: del a[old]
+        if v is None: a[i] = [mid, mid, mid, mid, 1, vol]            # 5th = seconds seen; M3 uses a minute only when all 60 are in (or it was back-filled)
+        else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid; v[4] += 1; v[5] += vol
+        if len(a) > 460:                                              # v1.15: hold 400 minutes (M3 v2 needs 240); was > 300 -> 240
+            for old in sorted(a)[:-400]: del a[old]
 
     async def run(self):
         while True:
@@ -85,7 +88,7 @@ class Bars:
                             if not k["x"]: continue
                             h, l = float(k["h"]), float(k["l"]); d = self.b[k["s"][:-4]]
                             d[int(k["t"]) // 1000] = (math.log((h + l) / 2), math.log(h), math.log(l)); self.t_msg = time.time()
-                            self.add_mid(k["s"][:-4], int(k["t"]) // 1000, (h + l) / 2)
+                            self.add_mid(k["s"][:-4], int(k["t"]) // 1000, (h + l) / 2, float(k["v"]))
                         except (KeyError, ValueError, TypeError):
                             continue
                         if len(d) > 900:
@@ -95,7 +98,7 @@ class Bars:
             await asyncio.sleep(1.0)
 
 
-async def backfill_agg(c, bars: "Bars", minutes: int = 150):
+async def backfill_agg(c, bars: "Bars", minutes: int = 260):   # v1.15: 260 minutes (M3 v2 needs 240), was 150
     """v1.14: fill bars.agg with minutes the stream has not (fully) seen, from the public 1-second klines (mid = (high + low) / 2, as in development).
     Only minutes whose 60 seconds are ALL inside the fetched klines are written (minute i = seconds i*60 - 5 .. i*60 + 54); they replace whatever
     the stream built (a minute the stream joined half-way has a wrong open). The minute still forming is left to the stream. Fixed 8 Dec after
@@ -113,14 +116,14 @@ async def backfill_agg(c, bars: "Bars", minutes: int = 150):
                     js = None
             if not js: break
             for k in js:
-                s = int(k[0]) // 1000; mid = (float(k[2]) + float(k[3])) / 2; i = (s + 5) // 60; last = s
+                s = int(k[0]) // 1000; mid = (float(k[2]) + float(k[3])) / 2; i = (s + 5) // 60; last = s; vol = float(k[5])
                 v = got.get(i)
-                if v is None: got[i] = [mid, mid, mid, mid]
-                else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid
+                if v is None: got[i] = [mid, mid, mid, mid, vol]
+                else: v[1] = max(v[1], mid); v[2] = min(v[2], mid); v[3] = mid; v[4] += vol
             t = last + 1
             if len(js) < 1000: break
         for i, v in got.items():
-            if i * 60 - 5 >= start and i * 60 + 54 <= last - 1: bars.agg[coin][i] = v + [60]    # whole minute fetched, and its last second is closed
+            if i * 60 - 5 >= start and i * 60 + 54 <= last - 1: bars.agg[coin][i] = v[:4] + [60, v[4]]    # whole minute fetched, and its last second is closed
     return sum(len(v) for v in bars.agg.values())
 
 
@@ -279,13 +282,24 @@ async def main():
     try: M3m = M3Model(Path(a.model_dir).expanduser())
     except Exception as exc:  # noqa: BLE001  (review, 8 Dec: a missing or changed M3 file must never stop the pilot)
         M3m = None; print(f"M3 not loaded ({exc!r}): M3 is off, the two models decide as before", flush=True)
+    try: M5m, m5_why = newrule_m3v2.M3v2(Path(a.model_dir).expanduser()), None      # v1.15: M3 v2, recorded only; a missing or changed file never stops the pilot
+    except Exception as exc:  # noqa: BLE001
+        M5m, m5_why = None, f"M3 v2 model not loaded ({exc!r})"[:120]
     done = set()
     if (out / "outcomes.jsonl").exists():
         for line in open(out / "outcomes.jsonl"):
             try: r = json.loads(line); done.add((r["coin"], r["t0"]))
             except ValueError: pass
     print(f"{VERSION} started {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}Z, model sha {M.F['model_sha256'][:12]}, order model M2 sha {M.m2.J['sha256']['m1'][:12]}, M3 {'off (file not loaded)' if M3m is None else 'VOTES' if M3_MODE == 'vote' else 'recorded only (no vote)'}", flush=True)
+    print(f"M3 v2: {'recorded only (never a vote), sha ' + newrule_m3v2.SHA if M5m is not None else m5_why + ': rows record m3v2_skip'}", flush=True)
     bars = Bars(); asyncio.create_task(bars.run()); keep = set()
+    def m3v2_all(snap, t0_):                                                         # v1.15: M3 v2 for every coin from a snapshot of complete minutes (runs in a thread)
+        own = {x: newrule_m3v2.own(snap[x], t0_) for x in COINS}; res = {}
+        for x in COINS:
+            f5 = newrule_m3v2.features(own, x)
+            if f5 is None: res[x] = dict(m3v2_skip="inputs missing (minute candles incomplete)")
+            else: p5 = M5m.p(f5); res[x] = dict(p5=p5, side5="Up" if p5 >= 0.5 else "Down", p5_side=max(p5, 1 - p5), m3v2_feats=f5)
+        return res
     def add_m3(r, x, t0_):                                                           # v1.14: M3's chance into the row; anything missing or failing -> no M3 entry
         if M3m is None or "side3" not in r or "p4" in r: return
         try:
@@ -346,7 +360,7 @@ async def main():
                                        feats={k: (None if not np.isfinite(f[k]) else f[k]) for k in FEATS},
                                        **(M.decide(f) if np.isfinite(f["H60"]) and np.isfinite(f["rv60"]) else dict(skip="no head start or no 60-minute volatility (bars missing)")))
                         if M3_MODE == "vote": add_m3(rows[x], x, t0)                    # v1.14: when M3 votes it is needed before the order; recorded-only M3 is computed after the orders
-                toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]
+                toks = [(x, s, mk[x][k]) for x in COINS if mk[x] for s, k in (("Up", "tok_up"), ("Down", "tok_dn"))]; sent_now = []
                 books = await asyncio.gather(*(read_book(c, t, t0) for _, _, t in toks))
                 for (x, s, _), bk in zip(toks, books): rows[x].setdefault("books", {})[s] = bk
                 for (x, s, _), bk in zip(toks20, books20): rows[x].setdefault("books_t20", {})[s] = bk
@@ -366,7 +380,7 @@ async def main():
                         r["order"] = dict(rule="real-ask 3c, either model" + (" or M3" if M3_MODE == "vote" else ""), side=oside, cap=cap, models=per, sent=it is not None, mode=EX.mode, why=None if it is not None else (
                             why or ("market outcomes are not [Up, Down] or no market id" if not tok_ok else f"too late ({time.time() - t0:+.1f} s)" if late else "no intent")))
                         if it is not None:
-                            task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done)
+                            task = asyncio.create_task(EX.submit(it)); keep.add(task); task.add_done_callback(submit_done); sent_now.append(task)
                 for x in COINS:                                                      # v1.14 (review, 8 Dec): recorded-only M3 is worked out AFTER the orders are on their way
                     r = rows[x]
                     if M3_MODE != "vote":
@@ -374,6 +388,19 @@ async def main():
                         if "side4" in r and "books" in r and "order" in r:
                             asks = r["books"][r["side4"]]["asks"]; cap4 = min(math.floor((r["p4_side"] - fee(0.5) - EDGE_KEEP) * 100 + 1e-9) / 100, CAP_MAX)
                             r["order"]["models"]["M3"] = dict(side=r["side4"], cap=cap4, best=asks[0][0] if asks else None, ok=bool(asks) and asks[0][0] <= cap4 + 1e-9, vote=False)
+                v2 = {}                                                              # v1.15: M3 v2 only once this window's orders are placed (their tasks done,
+                if any("side3" in rows[x] for x in COINS):                           # at most 8 s), worked out in a thread; any failure -> m3v2_skip, nothing else changes
+                    try:
+                        if sent_now: await asyncio.wait(sent_now, timeout=8.0)
+                        if M5m is None: v2 = {x: dict(m3v2_skip=m5_why) for x in COINS}
+                        else:
+                            snap = {x: {i: v[:4] + [v[5]] for i, v in bars.agg[x].items() if v[4] >= 60} for x in COINS}   # complete minutes only
+                            v2 = await asyncio.to_thread(m3v2_all, snap, t0)
+                    except Exception as exc:  # noqa: BLE001
+                        v2 = {x: dict(m3v2_skip=f"error {exc!r}"[:120]) for x in COINS}
+                for x in COINS:
+                    r = rows[x]
+                    if "side3" in r: r.update(v2.get(x, {}))
                     append(out / f"decisions_{datetime.fromtimestamp(t0, timezone.utc):%Y%m%d}.jsonl", r)
                 msg = " | ".join(f"{x} {r.get('side', '-')} p {r.get('p_side', 0):.3f} fit {r.get('fitted_price', 0):.3f} ask {r.get('best_ask')} "
                                  f"| S1b {r.get('side2', '-')} p {r.get('p2_side', 0):.3f} ask {r.get('best_ask2')} | M2 {r.get('side3', '-')} p {r.get('p3_side', 0):.3f} ask {r.get('best_ask3')} | M3 {r.get('side4', '-')} p {r.get('p4_side', 0):.3f} {'INTENT' if (r.get('order') or {}).get('sent') else 'pass'}"

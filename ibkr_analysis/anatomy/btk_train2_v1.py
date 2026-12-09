@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """PREREG_2026-12-09_better-trend-read-to-close_v1.md. ONE run.
-train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore btc_train2_v1.py"""
+train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore btk_train2_v1.py"""
 import json, os, sys
 from collections import deque
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.expanduser("~/mm"))
 import holdout_2021 as HO
 from antigravity_replay.a100_run_stage2_minute import NYSE_EARLY_CLOSES
-RES = os.path.join(HERE, "btc_result_v1.json"); BD = os.path.expanduser("~/mm/in/lockbox_build"); END = 954; N = 20  # build minute 954 = the bar ending 15:55
+RES = os.path.join(HERE, "btk_result_v1.json"); BD = os.path.expanduser("~/mm/in/lockbox_build"); END = 954; N = 20  # build minute 954 = the bar ending 15:55
 YEARS = ["2016", "2017", "2018", "2019", "2020", "2022", "2023"]
 TRAIN = {"2016", "2018", "2020", "2023"}; JUDGED = {"2017", "2019", "2022"}
 STATES = ["L1_state_1m", "L1_state_15m", "L1_state_1h", "L1_state_4h", "L1_state_daily"]
@@ -36,7 +36,7 @@ if __name__ == "__main__":
         for c in STATES: b[c] = L1[c].values
         b["vixr"] = pd.read_parquet(os.path.join(BD, "L4", f"{y}.parquet"), columns=["L4_vix_pct252_prev"]).L4_vix_pct252_prev.values
         b["date"] = b.date.astype(str).str[:10]; b["di"] = b.date.str.replace("-", "").astype(np.int64); b = b[HO.keep(b.di.to_numpy())]; parts.append(b)
-    base = pd.concat(parts, ignore_index=True); HO.refuse(base.di.to_numpy(), "btc build"); base["minute"] = base.minute.astype(int)
+    base = pd.concat(parts, ignore_index=True); HO.refuse(base.di.to_numpy(), "btk build"); base["minute"] = base.minute.astype(int)
     early = set(NYSE_EARLY_CLOSES); days = sorted(base.date.unique()); dord = {d: i for i, d in enumerate(days)}
     CA = {}
     for d, g in base.groupby("date"):

@@ -7,7 +7,7 @@ direction into the close is the most predictable target in the index, 0.554).
 - **Outcome** r = close of build minute 954 (the bar ending 15:55) / close m - 1, same day. Grid rows 600-900 as before.
 - **Records**: a call settles at 15:55, so each reader's last-20 record uses calls from earlier days only (a call made today is not
   settled at any grid minute today).
-- Script `btc_train2_v1.py` = `btr_train2_v1.py` with only those two changes (diff checked); result `btc_result_v1.json`.
+- Script `btk_train2_v1.py` = `btr_train2_v1.py` with only those two changes (diff checked); result `btk_result_v1.json`.
 Same rows, split (train 2016/2018/2020/2023, judged 2017/2019/2022, 2021 never loaded, 2024-25 not read), readers, reads A / B / C,
 model settings, coverage rule, and words (PASS: B or C right 55.0%+ judged, on 15%+ of rows, lower bound 52%+, beats A by 1.5+ points,
 53%+ each judged year; LEAN: 54%+, beats A by 1+, 53%+ in 2 of 3 years; FAIL otherwise).
@@ -18,3 +18,4 @@ FAIL, with a smaller gap to the 60-minute numbers than hoped: the model learns t
 
 ## What follows
 PASS or LEAN: one read on 2024-25, then a money test on open years (rules first). FAIL: the owner's hand read as reader 10.
+Name note (before the run): `btc_result_v1.json` already existed on train2 from an unrelated 8 Dec test, so the script refused; renamed to `btk_*`, nothing else changed.

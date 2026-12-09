@@ -32,3 +32,18 @@ next new input has to be data we do not yet hold (bonds / dollar minute data for
 
 ## Files
 `rb6_train2_v1.py` (one run; refuses if `rb6_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~21:10 AEST, one run, `rb6_result_v1.json`): all four FAIL
+Judged (right % vs always-up on the same bars):
+1. Same half-hour: 51.0% vs 52.3% (next half hour, 8,757 calls), 49.9% vs 52.6% (next hour); train the same way. Yesterday's same slot
+   says nothing about today's in SPY.
+2. Overnight tug-of-war: 52.6% vs 54.3% to 12:00, 50.9% vs 49.1% to 15:55 (175 calls; no 2017 day in either fifth; 2019 40% / 47%).
+3. Month-end cycle (both sides): 50.0% vs 51.2% to 12:00, 51.9% vs 51.4% to 15:55; train +2.3 / +2.6, judged gone.
+4. Autocorrelation regime (follow after a trending day, fade after a choppy one): 49.5% vs 52.1% (30 min), 49.8% vs 51.5% (60 min);
+   train -4.8: yesterday's 5-minute autocorrelation does not carry into today's 30-minute direction.
+**Mechanism.** These are slow or cross-sectional effects (a few basis points a day, or across hundreds of stocks); in one index at
+30-minute to one-day direction they sit at or below always-up. With batches 3-6 and `fs1`, the free factor lists from both research
+reports are now tested: only the dealer-gamma state has shown a lean on both halves.
+**Next.** The forward gamma record (live since 9 Dec, reading at 60 scored days) is the test in progress. A new input needs data not on
+disk: stock-bond state (bond / dollar minute data), or real dealer positioning (paid). Before any paid pull, a free cost estimate and
+the owner's yes to a figure.

@@ -79,3 +79,16 @@ Amendment 2 review (same morning): FIX FIRST on two points, both fixed in the fi
 Found: the pull read the key through `fwd_realquotes.load_key`, which falls back to the OWNER's own Databento key. The first 955 requests
 (US$0.0545) were charged to the owner's account, not friend2. Stopped (no broken download), switched to the friend2 key only
 (`friend2_db_key_v1.load_key`, no fallback), resumed. friend2 by our ledgers: about US$29 spent of about US$120 credit.
+
+## RESULT (9 Dec 2026 ~18:20 AEST, one run, `dxn_result_v1.json`): FAIL in both forms; DIX closed as an option entry
+Pull complete 17:41 AEST: 4,410 requests (retries included), US$0.177 in all, 0 server-failed. 2,201 days planned, 2,177 priced
+(22 with the level outside the strikes, 2 with no level), 804 HIGH-DIX days.
+- ITM2 call (main): HIGH 781 trades, mean +0.17% of premium (median -8.3%, 46% winners, t 0.06) vs other days 1,367 at -3.32%;
+  z 0.95. Spans 2016-18 -1.3%, 2019-20 +7.0%, 2022-23 -1.7%, 2024-25 -3.8%. FAIL.
+- ATM call: HIGH 794 at -0.38% (median -34.5%, 40% winners) vs other -4.11%; z 0.74. Only 2019-20 positive (+9.0%). FAIL.
+**Mechanism.** High dark-pool buying does tilt the next day and a half slightly up (HIGH beats other days by about 3.5-4 points of
+premium), but that tilt is far smaller than what a call loses to time and to overnight swings over two sessions; it only paid in
+2019-20, when nearly every two-day call paid. As the prereg said: DIX stays a day label only, closed as an option entry
+(same-day and two-session).
+**Next.** No further DIX option tests. The factor search by trend type (deep-research factors, floor, shuffle check, equal-vote
+scorecard) takes DIX in as one input among many, not as an entry by itself.

@@ -34,3 +34,17 @@ Any PASS: money test with `opra_0dte`, rules first. FAIL: batch 5 (combine the g
 
 ## Files
 `rb4_train2_v1.py` (one run; refuses if `rb4_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~21:50 AEST, one run, `rb4_result_v1.json`): all four FAIL
+Judged (right % vs always-up on the same bars; years 2017 / 2019 / 2022):
+1. 5M-GEX-LOOP: next 5 min 48.9% vs 49.6% (2,420 calls, 4.3%); next 20 min 50.9% vs 50.2% (+0.7). Train next 20 min +4.6: the
+   gamma continuation seen at 1 hour is not there in 5-minute bars on the judged years.
+2. Jump fade (|5-min z| >= 4, non-FOMC days): 50.7% vs 53.0% next 30 min, 50.4% vs 52.6% next 60 min; up-calls (fading drops) 53.8%,
+   down-calls (fading jumps up) 47.3%. FOMC 14:00 fade (shown): 16 days, 56% / 38%: too few to say anything.
+3. Drift-burst reversal: 51.1% vs 53.2% (30 min), 49.7% vs 54.2% (60 min); fading falls 54.1% / 53.7%, fading rises 47.5% / 44.8%.
+4. High-volume reversal (CGW): 47.3% vs 51.7% (30 min), 46.5% vs 52.3% (60 min); fading high-volume falls 49.2%, rises 44.8%.
+**Mechanism.** Big, fast or high-volume moves in SPY are not followed by a reversal beyond what the market's own rise gives: fading a
+drop "works" about as often as always-up does (the market rises anyway), and fading a jump up loses. The published reversal results
+(ETF panels 2002-2016, multi-asset drift bursts, daily index volume) do not carry to SPY 30-60 minute direction in 2016-2023.
+**Next.** Batch 5: the remaining free practitioner reads (morning VWAP pullback hold, previous-day high/low sweep and reclaim, round
+numbers, the value-area "80%" rule), each judged the same way.

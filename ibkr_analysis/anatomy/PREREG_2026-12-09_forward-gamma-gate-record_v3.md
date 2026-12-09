@@ -31,3 +31,12 @@ first reading.
 ## Expectation, written first
 A and U: NOT RESOLVED or FAIL (mean move about 0 on 2024-25). The research's model puts break-even near 52-53% right for this form;
 the 2024-25 up-side hit rate was 60%, the down side 48%. B: open.
+
+## Addition (10 Dec 2026 ~00:55 AEST, before any forward data is scored): own dealer-gamma inputs recorded
+From `RESEARCH_2026-12-10_deep-research_dealer-gamma-from-free-data_v1.md` (methods A and B): `chain_oi_recorder_v1.py` on train2 stores,
+each session at 09:40 New York, the whole SPY chain out to 60 days within 15% of the price (about 4,300 options, 17 expiries) with the
+previous night's open interest, IV, delta and gamma (`rec/chainoi/`). SPX index options are not on moomoo, so the measure is SPY-only.
+Purpose: build the research's own measures forward (net gamma from yesterday's open interest repriced at each decision, same-day and
+1-60-day buckets, scaled by dollar volume; and the break-even-band gate x hedge-pressure term) and compare them with the SqueezeMetrics
+daily GEX as the gamma state for rules A / U / B. Their exact formulas and the comparison test are written in a new rules file and
+rehearsed BEFORE any recorded day is scored; nothing is defined after looking.

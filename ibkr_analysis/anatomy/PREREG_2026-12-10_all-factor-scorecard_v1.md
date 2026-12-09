@@ -48,7 +48,139 @@ family first so one family seen many ways (the lesson of NB-D and S1) cannot out
 - Independent review before the run; one run; the result file is made read-only.
 
 ## Factor-to-family table [filled by the builder from the checklist headings, committed before any run]
-(to be filled)
+Rule used: a factor's family is the checklist heading its ID line sits under (sections 2-4 of
+`CHECKLIST_2026-12-09_all-factors_v1.md`). [fill] Sections 3 and 4 have no theme subheading, so their factors form one family each
+("3. IN-SCREEN-ONLY": S01-S04; "4. NOT-TESTED, Free": N01-N11). These two are status groups, not themes: N08 (ES lead), N05 (Kyle's
+lambda), N01-N04 (pullback / levels) and N09-N10 (releases) share one family vote. Written as found; not regrouped.
+Used: the 69 intraday factor numbers of fs2 (`FACTORS`); the daily ones (P19d, P20, P21a-d, P23, N11, P08d) are not, as the daily cells
+are left out. Form A uses the 59 without (M); form B all 69. Code: `family()` in `sc5_train2_v1.py`.
+
+| ID | fs2 column | family | bar lengths | forms |
+|---|---|---|---|---|
+| P01 | P01a, P01b | Pullbacks and bar structure (free) | 5m 15m 60m | A, B |
+| P02 | P02a, P02b | Pullbacks and bar structure (free) | 5m 15m 60m | A, B |
+| P03 | P03 | Pullbacks and bar structure (free) | 1m 5m 15m 60m | A, B |
+| P04 | P04a, P04b | Pullbacks and bar structure (free) | 1m 5m | A, B |
+| P05 | P05 | Pullbacks and bar structure (free) | 1m 5m 15m 60m | A, B |
+| P06 | P06a, P06b | Pullbacks and bar structure (free) | 5m 15m | A, B |
+| P07 | P07 | Pullbacks and bar structure (free) | 15m 30m | A, B |
+| P08 | P08a, P08b, P08c | Pullbacks and bar structure (free) | 30m 60m | A, B |
+| P09 | P09 | Pullbacks and bar structure (free) | 5m 15m | A, B |
+| P10 | P10 | Pullbacks and bar structure (free) | 1m 5m | A, B |
+| P11 | P11 | Pullbacks and bar structure (free) | all five | A, B |
+| P12 | P12 | Pullbacks and bar structure (free) | 1m 5m | A, B |
+| P13 | P13 | Pullbacks and bar structure (free) | 5m 15m 30m 60m | A, B |
+| P14 | P14a, P14b | Pullbacks and bar structure (free) | 5m 15m 60m | A, B |
+| P15 | P15a, P15b, P15c | Pullbacks and bar structure (free) | 1m 5m | A, B |
+| P16 | P16a, P16b | Pullbacks and bar structure (free) | 15m 30m | A, B |
+| P17 | P17a, P17b | Time, volatility and option-market (free) | all five | A, B |
+| P18 | P18a, P18b | Time, volatility and option-market (free) | 15m 30m | A, B |
+| P19 | P19 | Time, volatility and option-market (free) | 30m 60m | A, B |
+| P22 | P22a, P22b | Time, volatility and option-market (free) | 1m 5m | A, B |
+| P24 | P24a, P24b | Time, volatility and option-market (free) | 15m 30m | A, B |
+| P25 | P25 | Cross-market (moomoo, from Nov 2018) | 5m 15m | B |
+| P26 | P26a, P26b | Cross-market (moomoo, from Nov 2018) | 1m 5m | B |
+| P27 | P27a, P27b | Cross-market (moomoo, from Nov 2018) | 30m 60m | B |
+| P28 | P28 | Cross-market (moomoo, from Nov 2018) | 30m 60m | B |
+| P29 | P29a, P29b | Cross-market (moomoo, from Nov 2018) | 15m 30m | B |
+| P30 | P30 | Cross-market (moomoo, from Nov 2018) | 15m 30m | B |
+| P31 | P31 | Cross-market (moomoo, from Nov 2018) | 30m 60m | B |
+| S01 | S01 | 3. IN-SCREEN-ONLY | 5m 15m 30m | A, B |
+| S02 | S02a, S02b | 3. IN-SCREEN-ONLY | 15m 30m 60m | A, B |
+| S03 | S03 | 3. IN-SCREEN-ONLY | 30m 60m | A, B |
+| S04 | S04 | 3. IN-SCREEN-ONLY | 1m 5m | A, B |
+| N01 | N01a, N01b | 4. NOT-TESTED, Free | 1m 5m 15m | A, B |
+| N02 | N02 | 4. NOT-TESTED, Free | 30m 60m | A, B |
+| N03 | N03a, N03b | 4. NOT-TESTED, Free | 5m 15m | A, B |
+| N04 | N04a, N04b, N04c | 4. NOT-TESTED, Free | 5m 15m 60m | A, B |
+| N05 | N05 | 4. NOT-TESTED, Free | 1m 5m | A, B |
+| N06 | N06 | 4. NOT-TESTED, Free | 15m 30m | A, B |
+| N07 | N07a, N07b, N07c | 4. NOT-TESTED, Free | 30m 60m | A, B |
+| N08 | N08a, N08b | 4. NOT-TESTED, Free | 1m 5m | A, B |
+| N09 | N09a, N09b, N09c | 4. NOT-TESTED, Free | 30m 60m | A, B |
+| N10 | N10 | 4. NOT-TESTED, Free | 1m 5m | A, B |
+
+Factor numbers per family in each scorecard (before the train sign rule drops any):
+
+| bar | form | Pullbacks | Time / vol / option | Cross-market (M) | In-screen-only | Not-tested free | total | families |
+|---|---|---|---|---|---|---|---|---|
+| 1m | A | 10 | 4 | - | 1 | 6 | 21 | 4 |
+| 5m | A | 20 | 4 | - | 2 | 11 | 37 | 4 |
+| 15m | A | 16 | 6 | - | 3 | 8 | 33 | 4 |
+| 30m | A | 8 | 7 | - | 4 | 8 | 27 | 4 |
+| 60m | A | 13 | 3 | - | 3 | 10 | 29 | 4 |
+| 1m | B | 10 | 4 | 2 | 1 | 6 | 23 | 5 |
+| 5m | B | 20 | 4 | 3 | 2 | 11 | 40 | 5 |
+| 15m | B | 16 | 6 | 4 | 3 | 8 | 37 | 5 |
+| 30m | B | 8 | 7 | 7 | 4 | 8 | 34 | 5 |
+| 60m | B | 13 | 3 | 4 | 3 | 10 | 33 | 5 |
+
+## Builder's choices [fill] (sc5_train2_v1.py; nothing else in the rules above is changed)
+1. A factor value that is NaN or infinite is missing: it votes 0 and is not counted in its family's mean (fs2 put +inf of P12 / P02a in
+   the top fifth on train but dropped it on judged; here both sides treat it alike).
+2. Cut points, train gaps and the 3-of-4 rule reuse fs2's `cutmask` / `apply_cut` (so a factor with fewer than 60 finite train values
+   has no usable cut and votes 0) and `MIN_YEAR` = 5. The pooled train gap is over all train rows (not the mean of the year gaps).
+3. Scores are rounded to 6 decimals before the percentile step, so equal scores compare equal.
+4. Luck check: fs2's `perms` (whole days swap slot for slot within each year, seed 1210) on the outcome grid; a shuffled slot with no
+   outcome counts 0 (as fs2); the shuffle redoes signs, kept votes and score percentiles (cut points depend on factor values only,
+   so they do not change). Shown per cell: shuffle median, 95th percentile, share of shuffles at or above the judged gap.
+5. "With side alone against always-up": on judged "with" rows, mean signed R, mean unsigned R (always up), and their difference with a
+   day-clustered se. Hit rate: share of R > 0 (signed) on "with" rows and on "against" rows. Gamma split also shows "unknown" days.
+6. Power line and rehearsal rows: fs2's `build` on the four train years 2016, 2018, 2020, 2023 only (the dry run; form B needs the
+   (M) bars of 2020 / 2023). Each judged year is played by a train year's factor rows with freshly day-shuffled outcomes scaled by
+   the ratio of mean prior-day VIX (fs2's `year_info`, date and VIX columns only): form A 2017 <- 2016, 2019 <- 2018, 2022 <- 2020;
+   form B 2019 <- 2023, 2022 <- 2020. Train years play themselves with their own shuffled outcomes.
+7. Planted edge: each draw picks at random half of the families of the cell (rounded down, at least 1); every usable factor in them gets
+   +delta in its top fifth and -delta in its bottom fifth (sign +; the fitted sign does not know this); delta is set so that the
+   scorecard of planted votes only (true signs, family-averaged, train percentiles) has a true judged gap equal to the edge. The
+   resulting single-factor gap is reported (the rules say "about a quarter of the edge"; it is what the calibration gives, see below).
+8. Rehearsal (a): one planted draw per cell through the run's own `cell_report` (words, splits, 200-shuffle luck check); "cells the power
+   line says can see it" = power 80% or more. (b): 20 noise seeds per cell, judged per form (at most 1 cell-seed PASS in each form's
+   200). (c): the guard `only_train` raises on any non-train or judged row at the cut, vote and percentile steps (not an `assert`,
+   so it survives `python -O`); the rehearsal also feeds it a judged row (must raise) and replaces every judged outcome by wild values
+   (signs, kept votes and thresholds must not move).
+
+## Power line and rehearsal: results (before any run)
+`sc5_train2_v1.py rehearse` on train2, 10 Dec 2026 08:21-08:44 Brisbane (1,407 s), `sc5_rehearsal_v1.json` (train2 `~/mm/ag_work/`
+and a local copy). Dry run on 2016 / 2018 / 2020 / 2023 only (rows 1m 381,232; 5m 75,388; 15m 24,745; 30m 11,840; 60m 5,886), outcomes
+shuffled by whole days before any use; no real gap was computed. 500 draws per cell; PASS = the run's rule (one-sided p <= 0.005 and
+the 95% range reaching the edge). "Judged gap" = median over draws of the fitted scorecard's judged gap; "one factor" = median
+single-factor top-minus-bottom gap of the planted factors, as a share of the edge.
+
+| cell | edge (bp) | A: power | A: judged gap / se | A: planted factors, one factor | B: power | B: judged gap / se | B: planted factors, one factor |
+|---|---|---|---|---|---|---|---|
+| 1m H1 | 1.6 | **32%** | 1.32 / 0.03 | 10, 0.61 | **11%** | 1.16 / 0.04 | 8, 0.57 |
+| 1m H4 | 1.7 | **32%** | 1.39 / 0.07 | 10, 0.61 | **30%** | 1.25 / 0.10 | 8, 0.57 |
+| 5m H1 | 1.8 | 50% | 1.54 / 0.14 | 15, 0.36 | **49%** | 1.43 / 0.19 | 15, 0.44 |
+| 5m H4 | 2.2 | 76% | 1.80 / 0.39 | 22, 0.40 | 68% | 1.67 / 0.49 | 15, 0.44 |
+| 15m H1 | 2.1 | 87% | 1.74 / 0.40 | 19, 0.40 | 63% | 1.61 / 0.53 | 12, 0.37 |
+| 15m H4 | 3.4 | **42%** | 2.81 / 1.19 | 14, 0.40 | **18%** | 2.45 / 1.49 | 14, 0.40 |
+| 30m H1 | 2.5 | **38%** | 1.75 / 0.77 | 12, 0.42 | **15%** | 1.45 / 1.05 | 15, 0.39 |
+| 30m H4 | 5.2 | **19%** | 3.46 / 2.03 | 15, 0.42 | **7%** | 2.93 / 2.59 | 14, 0.39 |
+| 60m H1 | 3.4 | **19%** | 2.39 / 1.48 | 16, 0.40 | **6%** | 1.90 / 1.96 | 13, 0.45 |
+| 60m H4 | 8.8 | **30%** | 6.98 / 3.38 | 16, 0.40 | **9%** | 5.00 / 4.21 | 14, 0.38 |
+
+**Under 50%, said plainly.** Form A: 1m H1, 1m H4, 15m H4, 30m H1, 30m H4, 60m H1, 60m H4 (7 of 10; 5m H1 is exactly 50%). Form B:
+every cell except 5m H4 and 15m H1 (8 of 10). Only form A 15m H1 reaches 80%.
+**Why 1m is low although its standard error is tiny:** the fitted scorecard recovers about 75-85% of the planted gap (median judged gap
+1.32 against a true 1.6 at 1m H1), because the families without a planted effect still vote, with their own fitted signs, and dilute
+the score that picks the "with" and "against" rows. At 1m the 95% range is only about +/-0.06 bp wide, so a recovered 1.32 bp cannot
+reach a 1.6 bp edge: those draws are FAIL, not NOT RESOLVED. At 15m-60m the shortfall plus wide ranges give NOT RESOLVED.
+**Single-factor gaps** come out at 0.36-0.61 of the edge, not the "about a quarter" the rules describe: with 4-5 families, half of
+them planted, the true scorecard gap equals the edge only if each planted factor is that strong (builder's choice 7).
+
+**Rehearsal (a), planted edge through the run path (one draw per cell, same family pick in every cell: form A "Pullbacks" + "4.
+NOT-TESTED, Free"; form B "Cross-market" + "4. NOT-TESTED, Free"):** the only cell the power line says can see it (power 80%+, form A
+15m H1) gave **FAIL** (judged gap 1.23 bp, range 0.43 to 2.04, edge 2.1). **(a) is not met as written.** Other cells: form A 0 PASS
+(1m-15m FAIL with judged gaps 0.74-1.23 bp, i.e. 45-60% of the planted edge; 30m H1, 30m H4, 60m H4 NOT RESOLVED; 60m H1 FAIL);
+form B PASS at 5m H1 (1.59 bp), 15m H1 (1.88), 30m H1 (2.69); 1m H1 and H4 FAIL; the rest NOT RESOLVED. This draw recovered less
+of the planted gap than the median draw in every form A cell, so the family pick it used is a hard one; the run path itself executed
+every branch (words, years, contexts, gamma, hit rates, family vote counts, equal points per factor, always-up, 200-shuffle luck check).
+**Rehearsal (b), noise, 20 seeds x 10 cells:** form A 0 PASS in 200 cell-seeds; form B 1 PASS (5m H4, seed 6) in 200. **Met** (at most 1).
+**Rehearsal (c):** the guard checked the year of every row used at the cut, vote and percentile steps (all calls, all cells, both
+forms) and raised when fed a judged row; replacing every judged outcome by wild values moved no sign, kept vote or threshold in any
+of the 10 bar x form tables. **Met.**
+Not run: `run`. Nothing has been read on judged years.
 
 ## Bug clause
 A defect found after the run is written here as an erratum with its effect; the run is redone only if the defect changes which rows or

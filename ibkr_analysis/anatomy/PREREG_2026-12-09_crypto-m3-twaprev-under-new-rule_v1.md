@@ -74,3 +74,14 @@ the new market wording. Forward under the OLD rule (start = 60-s TWAP before the
 - If LEAN HELPS: "TWAP-Rev + lean" is added as a second variant to the 16 Dec look and the 22 Dec read, using the live model's recorded chance from the
   pilot's decision files, same rules and bar. If not: TWAP-Rev alone, as written.
 - Expected: AGREE ~61%, AGAINST ~54%; chance LEAN HELPS ~45%.
+
+### RESULT improvement test 1 (9 Dec 2026, 10:33 AEST): LEAN does NOT help - because the live model already agrees with TWAP-Rev 93% of the time
+`crypto_m3_twaprev_lean_v1.py` (train2; early15m/twaprev_lean_v1.out). 4,119 timing-(b) signals Apr 2025 - 6 Dec 2026, all with a walk-forward
+prediction; stand-in label = panel label on 100%.
+- Pooled: all 59.0% | AGREE 3,831 (93%) right 59.7% | AGAINST 288 right 49.3%. By period AGREE beats AGAINST every time (57.6 vs 51.2; 62.7 vs 45.5;
+  59.7 vs 48.3) but lifts the hit rate by only +0.7 points (bar +2): **LEAN HELPS: no** by the rule.
+- 79% of AGREE signals have the live model's own side chance >= 0.55: most TWAP-Rev signals are windows the live model already leans on, so they
+  overlap heavily with what the live pilot can already buy.
+- |z14| band: 1.8 - 2.2 59.6% (1,670); 2.2 - 2.6 57.5% (869); >= 2.6 59.1% (1,580): no gain from a stricter cut.
+- Reading: TWAP-Rev is mostly a subset of what the live 15-minute model already sees. Its value is only in the trades the live pilot does NOT take;
+  the forward read stays as written (TWAP-Rev alone).

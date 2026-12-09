@@ -57,3 +57,20 @@ the new market wording. Forward under the OLD rule (start = 60-s TWAP before the
   new process needed), timing (b), band 0.45 < ask <= 0.60, fee as above, official result where recorded, else the stand-in.
 - Read once on **22 Dec 2026 at or after 11:00 AEST**. PASS: 50+ trades, mean >= +4% a trade, t >= 1.5 with returns summed per window (coins in one window
   together) and 10,000 hour-block draws. Also report BTC + ETH and SOL + XRP apart. A PASS goes to the owner as a pilot candidate; nothing changes before.
+
+## Amendment 1 (9 Dec 2026, 10:31 AEST; owner "3", before any forward window is read)
+- **Interim look on 16 Dec 2026 at or after 11:00 AEST**, same computation on the windows settled by then. It DECIDES NOTHING: reported as "early look",
+  no pass / fail; the 22 Dec read stays the one counted read, unchanged.
+
+## Improvement test 1 - "model lean" (owner "any improvement for this one?"; 10:31 AEST, before any number)
+- Idea from the crypto ledger: the one filter still alive there is the causal "model lean" (trade only when the live model agrees). Here: the live
+  15-minute model S1-base, walk-forward predictions `wf_s1base_preds.parquet` (train2; BTC + ETH, Apr 2025 - 6 Dec 2026; each month predicted by a model
+  trained only on earlier data), column `p` = chance of Up at the decision 5 s before the open.
+- TWAP-Rev timing-(b) signals split into AGREE (S1-base's chance on the signal's side >= 0.5) and AGAINST.
+- **LEAN HELPS** only if: AGREE hit rate >= all-signals hit rate + 2 points (pooled) AND AGREE > AGAINST in each of 2025 Apr - Dec, 2026 H1 and
+  2026 Jul - 6 Dec AND AGREE keeps >= 40% of the signals.
+- Shown, not judged: hit rate by |z14| band (1.8 - 2.2, 2.2 - 2.6, >= 2.6) and the share of AGREE signals where S1-base's own side chance is >= 0.55
+  (a rough stand-in for overlap with what the live pilot already trades).
+- If LEAN HELPS: "TWAP-Rev + lean" is added as a second variant to the 16 Dec look and the 22 Dec read, using the live model's recorded chance from the
+  pilot's decision files, same rules and bar. If not: TWAP-Rev alone, as written.
+- Expected: AGREE ~61%, AGAINST ~54%; chance LEAN HELPS ~45%.

@@ -20,3 +20,6 @@ Origin: PREREG_2026-12-09_polymarket-spx-daily-updown-screen_v1.md, description 
 - Read on 4 Jan 2027 AEST with every session from NY 10 Dec to 31 Dec 2026 (about 15 sessions).
 - PASS (go to a 4-week forward stake of $3 a day, owner's decision): MAIN 12+ bets, mean >= +4% a bet, day-t >= 1.5.
 - NO PASS otherwise. Low power is said first: 15 bets cannot prove an edge; a PASS only earns more forward days with a small stake.
+
+## STOPPED (9 Dec 2026, 18:13 AEST, owner: "Stop. No opening of spy on polymarket")
+Recorder cron removed before its first session; no row recorded; no read on 4 Jan. The Polymarket S&P line is closed on the owner's word.

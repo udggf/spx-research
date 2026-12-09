@@ -42,3 +42,13 @@ offset; day-clustered SE. "Knows more than the price" = coefficient > 0 at one-s
 
 ## Not counted
 Polymarket shows past trades, not past asks; a trade price is the best real price evidence it keeps. Fills of our own size are not proven.
+
+## RESULT (9 Dec 2026, ~18:25 AEST; train2, pm_spx_updown_screen_v1.py): NO LEAD - the price knows more than the simple S&P chance
+- Fit (2016-2020, 2022-2023, 131,058 rows): a +0.055, b 2.236; calibrated within ~3-5 points in every bin.
+- 26 markets, 3,479 trades; 2,018 taker BUYs in the session. SPY close vs prior close matched the official SPX result on 23 of 26 days.
+- MAIN (first qualifying trade a day, cap 0.60): 18 bets, won 50.0%, mean price 0.384, +31.8% a bet, +5.7 stakes, day-t 0.83 (noise).
+- Every qualifying trade, cap 0.60: 158 bets, won 29.7%, -24.6% a bet. Cap 0.97 first a day: 23 bets, -6.1%; every trade 339, -10.7%.
+- Information test: coef -0.256 (SE 0.197, z -1.30) - wrong sign. Log loss: model 0.634 against the trade price 0.515.
+- Why: where the model disagreed with the price, the price was right. The market already holds the S&P's position against yesterday's
+  close and more (live futures within the minute; SPY is not SPX on close-call days, 3 of 26 here).
+- Description only, not a rule: every taker BUY together won 69.3% at a mean price 0.663 (+9.4% a bet, day-t 0.94, 26 days).

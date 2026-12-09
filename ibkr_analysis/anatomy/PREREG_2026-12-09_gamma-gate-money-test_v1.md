@@ -31,3 +31,18 @@ FAIL: the reason (spread vs decay vs direction) by hour; the next queue item.
 
 ## Files
 `gmt_train2_v1.py` (one run; refuses if `gmt_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~21:00 AEST, one run, `gmt_result_v1.json`): FAIL; the direction edge is real but smaller than the option's hourly cost
+1,170 signals fell on same-day-expiry days; every one priced (no missing strike / entry / exit).
+- ATM judged: 444 trades (109 days), mean -5.7% of premium a trade (t -2.16), median -11.2%, 41% winners. Always-call on the same bars
+  -6.7%. Years 2017 -16.0% (48), 2019 -4.8% (153), 2022 -4.2% (243). Train +1.2% (726; always-call -5.6%). Median ask $0.94.
+- ITM1 (shown): judged -2.0% (t -1.09), 46% winners, always-call -3.6%; train +0.4% (always-call -4.7%). Median ask $1.96.
+- By decision hour (ATM, judged): 10:30 -5.1%, 11:30 +11.1%, 12:30 +1.1%, 13:30 -5.5%, 14:30 -15.3%, 15:30 -18.3%.
+- Calls -5.2%, puts -6.2%: both sides lose.
+**Mechanism.** Choosing the side by the gamma rule is worth about +1 to +7 points of premium over buying a call blindly (judged / train),
+which is the +4-point direction edge showing up in money. But an at-the-money same-day option bought at the ask and sold at the bid an
+hour later costs about 6-7% of premium on average (spread plus an hour of decay, the always-call line), and the afternoon hours cost far
+more as the option nears expiry. The edge does not cover the cost; it comes closest before 13:00 and with in-the-money strikes (less
+time value to lose).
+**Next.** The queue goes on (1H-LETF-ROD). A form with less decay (next-day expiry, or an in-the-money strike held only in the morning
+hours) is a separate test with rules first; the morning-only cut was seen here, so it cannot be judged on these years.

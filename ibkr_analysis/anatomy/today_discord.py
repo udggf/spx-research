@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 AEST = timezone(timedelta(hours=10))
-VAULT_CAP_USD = 75.0          # owner set 8 Dec 2026 (LEDGER.md); change here if the vault cap changes
+VAULT_CAP_USD = 105.0         # owner raised 75 -> 105 on 9 Dec 2026 11:06 AEST (LEDGER.md); change here if the vault cap changes
 ACCEPTED = ("FILLED", "PARTIAL", "NOT_FILLED")
 
 

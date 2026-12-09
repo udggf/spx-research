@@ -1,15 +1,21 @@
-"""`!today` for the crypto Discord bot (owner 9 Dec 2026: "a helper I can trigger to see expected trades left for today, in a short visual way").
-READ-ONLY: reads the live pilot's ledger (data/newrule_live/intents.csv) and nothing else; no keys, no orders, no settings.
+"""`!today` for the crypto Discord bot (owner 9 Dec 2026: "a helper I can trigger to see expected trades left for today, in a short visual way";
+then "nothing triggered, pushing time later, but prob are static that dont seem right" -> the steady-rate forecast was replaced by what the
+pilot actually sees). READ-ONLY: reads the live pilot's ledger (data/newrule_live/intents.csv), its per-window decision records
+(data/newrule_paper/decisions_*.jsonl) and the wallet's public pUSD balance; no keys, no orders, no settings.
 
 - So far today (Brisbane day): orders, fills, won / lost / open, P&L from the pilot's own book.
-- Vault room: the vault caps BUYS at VAULT_CAP_USD over any rolling 24 h (refusal text: "Daily BUY cap ... accepted in the last 24 h").
-  Accepted = orders the vault let through (FILLED, PARTIAL, NOT_FILLED); each counts its stake from its send time.
-- Expected rest of today: the rate the rule asked for orders over the last 24 h (every live ledger row, refused ones too) x hours left to
-  midnight Brisbane, capped by what the vault will allow before midnight (room now + stakes that roll out of the 24 h window before then).
+- How close: for each coin in the latest windows, the best ask on the model's side minus the most the rule would pay (the clearing cap of the
+  order models, as the pilot recorded it). Zero or below = an order.
+- Chance of an order per coming window: from the last 72 h of decision records, the share of windows at that Brisbane hour that produced at least
+  one order, shrunk toward the all-hours share (4 windows' weight), so it changes with the time of day and with how the market has been.
+- Vault room: the vault caps BUYS at VAULT_CAP_USD over any rolling 24 h; accepted = FILLED, PARTIAL, NOT_FILLED, counted from the send time.
 """
 from __future__ import annotations
 
 import csv
+import glob
+import json
+import math
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -17,6 +23,7 @@ from pathlib import Path
 AEST = timezone(timedelta(hours=10))
 VAULT_CAP_USD = 105.0         # owner raised 75 -> 105 on 9 Dec 2026 11:06 AEST (LEDGER.md); change here if the vault cap changes
 ACCEPTED = ("FILLED", "PARTIAL", "NOT_FILLED")
+COINS = ("BTC", "ETH", "SOL", "XRP")
 # Wallet (owner 9 Dec: "when wallet reaches $100 we raise the stake to $4"): the PUBLIC funder address (as in the weather repo's
 # scripts/check_wallet_balance.py) and pUSD, Polymarket's collateral token, read from Polygon's public node. No key is used.
 FUNDER = "0x26cD235c07eDC0B9D82c81093e30F67eCaec2dD6"
@@ -24,24 +31,6 @@ PUSD = "0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
 RPC = "https://polygon-bor-rpc.publicnode.com"
 WALLET_GOAL = 100.0
 _wcache: dict = {}
-
-
-def wallet_usd() -> float | None:
-    """pUSD cash in the funder wallet (open positions not included); cached 60 s; None if the public node does not answer."""
-    if _wcache and time.time() - _wcache["t"] < 60:
-        return _wcache["v"]
-    import json
-    import urllib.request
-    body = {"jsonrpc": "2.0", "method": "eth_call", "id": 1,
-            "params": [{"to": PUSD, "data": "0x70a08231" + FUNDER[2:].lower().zfill(64)}, "latest"]}
-    try:
-        req = urllib.request.Request(RPC, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=6) as r:
-            v = int(json.loads(r.read().decode()).get("result", "0x0"), 16) / 1e6
-    except Exception:
-        return None
-    _wcache.update(t=time.time(), v=v)
-    return v
 
 
 def _f(x, d=0.0):
@@ -56,20 +45,87 @@ def _bar(used: float, cap: float, n: int = 12) -> str:
     return "▰" * k + "▱" * (n - k)
 
 
-def today_text(root: Path) -> str:
+def wallet_usd() -> float | None:
+    """pUSD cash in the funder wallet (open positions not included); cached 60 s; None if the public node does not answer."""
+    if _wcache and time.time() - _wcache["t"] < 60:
+        return _wcache["v"]
+    import urllib.request
+    body = {"jsonrpc": "2.0", "method": "eth_call", "id": 1,
+            "params": [{"to": PUSD, "data": "0x70a08231" + FUNDER[2:].lower().zfill(64)}, "latest"]}
+    try:
+        req = urllib.request.Request(RPC, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            v = int(json.loads(r.read().decode()).get("result", "0x0"), 16) / 1e6
+    except Exception:
+        return None
+    _wcache.update(t=time.time(), v=v)
+    return v
+
+
+def _ledger(root: Path) -> list:
     f = root / "data" / "newrule_live" / "intents.csv"
-    rows = [r for r in csv.DictReader(open(f, newline="", encoding="utf-8")) if r.get("mode") == "live"] if f.exists() else []
-    now = time.time(); now_l = datetime.now(AEST)
-    mid0 = now_l.replace(hour=0, minute=0, second=0, microsecond=0); mid1 = mid0 + timedelta(days=1)
-    t_mid0, t_mid1 = mid0.timestamp(), mid1.timestamp()
+    return [r for r in csv.DictReader(open(f, newline="", encoding="utf-8")) if r.get("mode") == "live"] if f.exists() else []
+
+
+def _decisions(root: Path, hours: float = 72) -> list:
+    """Decision records of the order rule (v1.8 on: `order.models` present) from the last `hours`."""
+    cut = time.time() - hours * 3600; out = []
+    for f in sorted(glob.glob(str(root / "data" / "newrule_paper" / "decisions_*.jsonl")))[-5:]:
+        for line in open(f, encoding="utf-8"):
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if _f(o.get("t0")) >= cut and isinstance(o.get("order"), dict) and "models" in o["order"]:
+                out.append(o)
+    return out
+
+
+def _gap_cents(r: dict) -> float | None:
+    """Best ask on each order model's side minus that model's cap, in cents; the smallest over the models (<= 0 means it cleared)."""
+    best = None
+    for m in r["order"]["models"].values():
+        if m.get("vote") is False:      # recorded-only models (M3) never place an order
+            continue
+        side, cap = m.get("side"), m.get("cap")
+        asks = ((r.get("books") or {}).get(side) or {}).get("asks") or []
+        if side and cap is not None and asks:
+            g = (asks[0][0] - cap) * 100
+            best = g if best is None else min(best, g)
+    return best
+
+
+def _profile(dec: list) -> tuple:
+    """Per Brisbane hour: (windows, windows with an order, orders); and the all-hours window share."""
+    win = {}
+    for r in dec:
+        w = win.setdefault(int(r["t0"]), 0); win[int(r["t0"])] = w + (1 if (r["order"].get("side") or "") else 0)
+    by = {h: [0, 0, 0] for h in range(24)}
+    for t0, n in win.items():
+        h = datetime.fromtimestamp(t0, AEST).hour; by[h][0] += 1; by[h][1] += n > 0; by[h][2] += n
+    tot = sum(v[0] for v in by.values()); share = sum(v[1] for v in by.values()) / tot if tot else 0.0
+    per = sum(v[2] for v in by.values()) / tot if tot else 0.0
+    return by, share, per
+
+
+def _p_window(by: dict, share: float, h: int, a: float = 4.0) -> float:
+    n, k, _ = by[h]
+    return (k + a * share) / (n + a) if (n + a) > 0 else share
+
+
+def _o_window(by: dict, per: float, h: int, a: float = 4.0) -> float:
+    n, _, o = by[h]
+    return (o + a * per) / (n + a) if (n + a) > 0 else per
+
+
+def today_text(root: Path) -> str:
+    rows = _ledger(root); now = time.time(); now_l = datetime.now(AEST)
+    mid0 = now_l.replace(hour=0, minute=0, second=0, microsecond=0); t_mid0 = mid0.timestamp(); t_mid1 = t_mid0 + 86400
     L = [f"📅 **Today** — {now_l:%a %d %b %H:%M} (Brisbane) · live pilot"]
     w = wallet_usd()
-    if w is None:
-        L.append("Wallet: public node did not answer")
-    else:
-        L.append(f"Wallet: {_bar(min(w, WALLET_GOAL), WALLET_GOAL)} **${w:.2f}** / ${WALLET_GOAL:.0f} → stake $4"
-                 + (" ✅ reached" if w >= WALLET_GOAL else f" · ${WALLET_GOAL - w:.2f} to go"))
-
+    L.append("Wallet: public node did not answer" if w is None else
+             f"Wallet: {_bar(min(w, WALLET_GOAL), WALLET_GOAL)} **${w:.2f}** / ${WALLET_GOAL:.0f} → stake $4"
+             + (" ✅ reached" if w >= WALLET_GOAL else f" · ${WALLET_GOAL - w:.2f} to go"))
     td = [r for r in rows if _f(r.get("t0")) >= t_mid0]
     filled = [r for r in td if (r.get("status") or "") in ("FILLED", "PARTIAL")]
     done = [r for r in filled if (r.get("pnl") or "") != ""]
@@ -77,50 +133,35 @@ def today_text(root: Path) -> str:
     L.append(f"So far: **{len(td)}** orders · {len(filled)} filled · won {won} · lost {len(done) - won} · open {len(filled) - len(done)}"
              f" · P&L **{'+' if pnl >= 0 else '-'}${abs(pnl):.2f}**")
 
-    acc = []
-    for r in rows:
-        if (r.get("status") or "") in ACCEPTED:
-            t = _f(r.get("t0")) + _f(r.get("sent_at"))
-            if t > now - 86400:
-                acc.append((t, _f(r.get("stake"))))
-    used = sum(s for _, s in acc); stake = _f(rows[-1].get("stake"), 3.0) if rows else 3.0
-    room_now = max(0.0, VAULT_CAP_USD - used)
+    dec = _decisions(root); by, share, per = _profile(dec)
+    if dec:
+        last_t0 = max(int(r["t0"]) for r in dec)
+        gaps = {r["coin"]: _gap_cents(r) for r in dec if int(r["t0"]) == last_t0}
+        closest = min(((c, g) for c, g in gaps.items() if g is not None), key=lambda x: x[1], default=None)
+        L.append(f"Last window {datetime.fromtimestamp(last_t0, AEST):%H:%M}: " + " · ".join(
+            f"{c} {('✅ order' if g <= 0 else f'{g:.0f}c away')}" if g is not None else f"{c} –" for c, g in gaps.items()))
+        nxt = math.ceil(now / 900) * 900; ps = [_p_window(by, share, datetime.fromtimestamp(nxt + 900 * k, AEST).hour) for k in range(8)]
+        p1 = 1 - math.prod(1 - p for p in ps[:4]); p2 = 1 - math.prod(1 - p for p in ps)
+        L.append(f"Chance of an order: next window **{ps[0]:.0%}** · next hour **{p1:.0%}** · next 2 h **{p2:.0%}**"
+                 + (f" · closest now: {closest[0]} {closest[1]:.0f}c" if closest and closest[1] > 0 else ""))
+    acc = [(_f(r.get("t0")) + _f(r.get("sent_at")), _f(r.get("stake"))) for r in rows if (r.get("status") or "") in ACCEPTED]
+    acc = [(t, s) for t, s in acc if t > now - 86400]
+    used = sum(s for _, s in acc); stake = _f(rows[-1].get("stake"), 3.0) if rows else 3.0; room_now = max(0.0, VAULT_CAP_USD - used)
     L.append(f"Vault 24h: {_bar(used, VAULT_CAP_USD)} ${used:.0f} / ${VAULT_CAP_USD:.0f} · room for **{int(room_now // stake)}** orders now")
-
-    wanted = [r for r in rows if _f(r.get("t0")) > now - 86400]
-    span_h = min(24.0, max(1.0, (now - min((_f(r.get("t0")) for r in rows), default=now)) / 3600))
-    rate = len(wanted) / span_h; hours_left = max(0.0, (t_mid1 - now) / 3600)
-    freed = sum(s for t, s in acc if t + 86400 <= t_mid1)
-    allow = int((room_now + freed) // stake); exp = rate * hours_left
-    cap_note = " · ⚠️ vault cap will bind" if exp > allow else ""
-    L.append(f"Rest of today: ~**{min(exp, allow):.0f}** orders expected (rule asks ~{rate:.1f}/h × {hours_left:.1f} h; vault allows {allow}){cap_note}")
-
-    nxt = min((t for t, _ in acc), default=None)
-    mins = 15 - (now_l.minute % 15)
-    L.append(f"Next window in {mins} min" + (f" · next ${stake:.0f} of vault room frees at {datetime.fromtimestamp(nxt + 86400, AEST):%H:%M}" if nxt else ""))
-    L.append(f"-# read-only · vault cap ${VAULT_CAP_USD:.0f} per rolling 24 h · rate = orders the rule asked for in the last {span_h:.0f} h")
+    if dec:
+        ws = range(int(math.ceil(now / 900)), int(t_mid1 // 900)); exp = sum(_o_window(by, per, datetime.fromtimestamp(k * 900, AEST).hour) for k in ws)
+        allow = int((room_now + sum(s for t, s in acc if t + 86400 <= t_mid1)) // stake)
+        L.append(f"Rest of today: ~**{min(exp, allow):.0f}** orders expected (by hour of day, last 72 h; vault allows {allow})"
+                 + (" · ⚠️ vault cap will bind" if exp > allow else ""))
+    L.append("-# read-only · chances from the last 72 h of the pilot's own decisions at each hour · \"c away\" = ask minus the most the rule pays")
     return "\n".join(L)
 
 
-def _state(root: Path) -> dict:
-    """Everything the chart needs, from the ledger only."""
-    f = root / "data" / "newrule_live" / "intents.csv"
-    rows = [r for r in csv.DictReader(open(f, newline="", encoding="utf-8")) if r.get("mode") == "live"] if f.exists() else []
-    now = time.time(); now_l = datetime.now(AEST); mid0 = now_l.replace(hour=0, minute=0, second=0, microsecond=0)
-    t_mid0 = mid0.timestamp(); t_mid1 = t_mid0 + 86400
-    acc = [(_f(r.get("t0")) + _f(r.get("sent_at")), _f(r.get("stake"))) for r in rows if (r.get("status") or "") in ACCEPTED]
-    acc = [(t, s) for t, s in acc if t > now - 86400]
-    first = min((_f(r.get("t0")) for r in rows), default=now); span_h = min(24.0, max(1.0, (now - first) / 3600))
-    rate = sum(_f(r.get("t0")) > now - 86400 for r in rows) / span_h
-    stake = _f(rows[-1].get("stake"), 3.0) if rows else 3.0
-    return dict(rows=rows, now=now, now_l=now_l, t_mid0=t_mid0, t_mid1=t_mid1, acc=acc, rate=rate, stake=stake)
-
-
 def today_charts(root: Path) -> list:
-    """One PNG: today's timeline (orders, running P&L, when the next order is likely) over the vault room left through the day."""
+    """One PNG, three panels: today's orders and P&L; chance of an order in each of the next 16 windows; how close each coin was in the last
+    8 windows (ask minus the rule's cap, cents)."""
     try:
         import io
-        import math
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
@@ -128,72 +169,69 @@ def today_charts(root: Path) -> list:
         return []
     INK, MUTED, RULE, ACCENT = "#111111", "#6B7280", "#D1D5DB", "#2F6FED"
     WIN, LOSS, OPEN = "#2A9D5C", "#DB4D45", "#9CA3AF"
-    S = _state(root); now, t0d, t1d, rate, stake = S["now"], S["t_mid0"], S["t_mid1"], S["rate"], S["stake"]
-    hr = lambda t: (t - t0d) / 3600   # noqa: E731  hours since midnight Brisbane
-    td = [r for r in S["rows"] if _f(r.get("t0")) >= t0d]
+    CC = {"BTC": "#F59E0B", "ETH": "#6366F1", "SOL": "#10B981", "XRP": "#0EA5E9"}
+    rows = _ledger(root); now = time.time(); now_l = datetime.now(AEST)
+    t0d = now_l.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+    hr = lambda t: (t - t0d) / 3600   # noqa: E731
+    td = [r for r in rows if _f(r.get("t0")) >= t0d]
+    dec = _decisions(root); by, share, _ = _profile(dec)
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12})
-    fig, (ax, bx) = plt.subplots(2, 1, figsize=(10, 6.2), gridspec_kw={"height_ratios": [3, 1.6], "hspace": 0.35})
-    fig.subplots_adjust(top=0.80, left=0.08, right=0.97, bottom=0.09)
+    fig, (ax, px, gx) = plt.subplots(3, 1, figsize=(10, 9), gridspec_kw={"height_ratios": [2.4, 1.6, 1.8], "hspace": 0.55})
+    fig.subplots_adjust(top=0.86, left=0.09, right=0.97, bottom=0.06)
 
-    # running P&L of settled orders (settled at the window's end)
+    # 1. today: orders and running P&L
     done = sorted(((_f(r["t0"]) + 900, _f(r["pnl"])) for r in td if (r.get("pnl") or "") != ""), key=lambda x: x[0])
     xs, ys, run = [0.0], [0.0], 0.0
     for t, p in done:
         run += p; xs += [hr(t), hr(t)]; ys += [ys[-1], run]
     xs.append(hr(now)); ys.append(run)
-    ax.plot(xs, ys, color=ACCENT, lw=2.2, zorder=3)
-    ax.fill_between(xs, ys, 0, color=ACCENT, alpha=0.08, zorder=1)
-    ax.axhline(0, color=RULE, lw=1)
+    ax.plot(xs, ys, color=ACCENT, lw=2.2, zorder=3); ax.fill_between(xs, ys, 0, color=ACCENT, alpha=0.08); ax.axhline(0, color=RULE, lw=1)
     for r in td:
         st = r.get("status") or ""; x = hr(_f(r["t0"])); p = r.get("pnl") or ""
         if st in ("FILLED", "PARTIAL") and p != "":
             ax.scatter(x, 0, s=90, marker="^" if _f(p) > 0 else "v", color=WIN if _f(p) > 0 else LOSS, zorder=4, edgecolor="white", lw=0.8)
-        elif st in ("FILLED", "PARTIAL"):
-            ax.scatter(x, 0, s=70, marker="o", color=OPEN, zorder=4)
         else:
-            ax.scatter(x, 0, s=60, marker="o", facecolor="white", edgecolor=OPEN, zorder=4)
-    # when the next order is likely: orders arrive at about `rate` an hour -> chance of one by t = 1 - exp(-rate t)
-    xn = hr(now)
-    ax.axvline(xn, color=INK, lw=1.2, ls="--", zorder=2); ax.text(xn, 1.02, "now", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=10, color=INK)
-    head = "No order rate yet"
-    if rate > 0:
-        h50, h90 = math.log(2) / rate, math.log(10) / rate
-        ax.axvspan(xn, min(24, xn + h90), color=WIN, alpha=0.10, zorder=0)
-        ax.axvspan(xn, min(24, xn + h50), color=WIN, alpha=0.14, zorder=0)
-        for h, lab in ((h50, "50%"), (h90, "90%")):
-            if xn + h <= 24:
-                ax.axvline(xn + h, color=WIN, lw=1.4, zorder=2)
-                ax.text(xn + h, 0.97, f" {lab}\n {datetime.fromtimestamp(now + h * 3600, AEST):%H:%M}", transform=ax.get_xaxis_transform(), va="top", fontsize=10, color=WIN)
-        t50 = datetime.fromtimestamp(now + h50 * 3600, AEST); t90 = datetime.fromtimestamp(now + h90 * 3600, AEST)
-        head = f"Next order likely by {t50:%H:%M} (50%) · almost surely by {t90:%H:%M} (90%)"
-    nw = math.ceil(now / 900) * 900
-    for k in range(16):
-        ax.plot([hr(nw + 900 * k)] * 2, [0, 0], marker="|", ms=10, color=MUTED, zorder=2)
-    ax.set_xlim(0, 24); ax.set_xticks(range(0, 25, 3)); ax.set_xticklabels([f"{h:02d}:00" for h in range(0, 25, 3)], fontsize=10, color=MUTED)
-    ax.set_ylabel("P&L today ($)", color=MUTED, fontsize=11)
-    for s in ("top", "right"): ax.spines[s].set_visible(False)
-    ax.tick_params(colors=MUTED)
+            ax.scatter(x, 0, s=60, marker="o", color=OPEN if st in ("FILLED", "PARTIAL") else "white", edgecolor=OPEN, zorder=4)
+    ax.axvline(hr(now), color=INK, lw=1.2, ls="--"); ax.set_xlim(0, 24)
+    ax.set_xticks(range(0, 25, 3)); ax.set_xticklabels([f"{h:02d}:00" for h in range(0, 25, 3)], fontsize=10, color=MUTED)
+    ax.set_title("Today: orders (▲ won ▼ lost ● open) and P&L ($)", fontsize=11, color=MUTED, loc="left")
 
-    # vault room through the rest of the day (if no new orders): stakes drop out 24 h after they were accepted
-    ts = [now + 300 * k for k in range(int((t1d - now) // 300) + 2)]
-    room = [max(0.0, VAULT_CAP_USD - sum(s for ta, s in S["acc"] if ta > t - 86400)) for t in ts]
-    bx.step([hr(t) for t in ts], room, where="post", color=ACCENT, lw=2)
-    bx.fill_between([hr(t) for t in ts], room, step="post", color=ACCENT, alpha=0.10)
-    bx.axhline(stake, color=LOSS, lw=1, ls=":"); bx.text(0.2, stake, f" 1 order (${stake:.0f})", va="bottom", fontsize=9, color=LOSS)
-    bx.set_xlim(0, 24); bx.set_ylim(0, VAULT_CAP_USD * 1.05); bx.set_xticks(range(0, 25, 3))
-    bx.set_xticklabels([f"{h:02d}:00" for h in range(0, 25, 3)], fontsize=10, color=MUTED)
-    bx.set_ylabel("Vault room ($)", color=MUTED, fontsize=11); bx.axvline(xn, color=INK, lw=1.2, ls="--")
-    for s in ("top", "right"): bx.spines[s].set_visible(False)
-    bx.tick_params(colors=MUTED)
+    # 2. chance of an order in each coming window
+    nxt = math.ceil(now / 900) * 900; ts = [nxt + 900 * k for k in range(16)]
+    ps = [_p_window(by, share, datetime.fromtimestamp(t, AEST).hour) for t in ts] if dec else [0.0] * 16
+    labs = [datetime.fromtimestamp(t, AEST).strftime("%H:%M") for t in ts]
+    px.bar(range(16), [p * 100 for p in ps], color=[WIN if p >= 0.3 else "#A7D7B8" for p in ps], width=0.75)
+    for i, p in enumerate(ps):
+        px.text(i, p * 100 + 1.5, f"{p:.0%}", ha="center", fontsize=8.5, color=INK)
+    px.set_xticks(range(16)); px.set_xticklabels(labs, rotation=0, fontsize=8.5, color=MUTED)
+    for lab in px.get_xticklabels()[1::2]: lab.set_visible(False)
+    px.set_ylim(0, max(60, max(ps) * 100 + 12)); px.set_ylabel("%", color=MUTED)
+    px.set_title("Chance of an order in each coming window (from the last 72 h at that hour)", fontsize=11, color=MUTED, loc="left")
 
+    # 3. how close each coin was in the last 8 windows
+    t0s = sorted({int(r["t0"]) for r in dec})[-8:]
+    for c in COINS:
+        g = [next((_gap_cents(r) for r in dec if r["coin"] == c and int(r["t0"]) == t), None) for t in t0s]
+        xs2 = [i for i, v in enumerate(g) if v is not None]; ys2 = [g[i] for i in xs2]
+        gx.plot(xs2, ys2, marker="o", color=CC[c], lw=1.8, label=c)
+    gx.axhline(0, color=WIN, lw=1.5); gx.axhspan(-30, 0, color=WIN, alpha=0.08)
+    gx.text(len(t0s) - 0.5, 0.3, "order line", ha="right", va="bottom", fontsize=9, color=WIN)
+    gx.set_xticks(range(len(t0s))); gx.set_xticklabels([datetime.fromtimestamp(t, AEST).strftime("%H:%M") for t in t0s], fontsize=9, color=MUTED)
+    allg = [v for r in dec if int(r["t0"]) in t0s for v in [_gap_cents(r)] if v is not None]
+    gx.set_ylim(min(-3, min(allg, default=0) - 2), max(10, max(allg, default=10) + 2)); gx.set_ylabel("cents away", color=MUTED)
+    gx.legend(ncol=4, fontsize=9, frameon=False, loc="upper left")
+    gx.set_title("How close each coin came: ask minus the most the rule would pay (below the line = an order)", fontsize=11, color=MUTED, loc="left")
+    for a in (ax, px, gx):
+        for s in ("top", "right"): a.spines[s].set_visible(False)
+        a.tick_params(colors=MUTED)
+
+    p1 = 1 - math.prod(1 - p for p in ps[:4]); p2 = 1 - math.prod(1 - p for p in ps[:8])
     settled = [r for r in td if (r.get("pnl") or "") != ""]; won = sum(_f(r["pnl"]) > 0 for r in settled)
-    allow = int(room[-1] // stake) if room else 0; exp = min(rate * max(0.0, (t1d - now) / 3600), allow)
-    fig.text(0.08, 0.965, head, fontsize=16, fontweight="bold", color=INK, va="top")
-    w = wallet_usd(); ws = f"   ·   wallet ${w:.2f} / ${WALLET_GOAL:.0f}" if w is not None else ""
-    fig.text(0.08, 0.895, f"Today so far: {len(td)} orders · {won} won · {len(settled) - won} lost · P&L {'+' if run >= 0 else '-'}${abs(run):.2f}"
-             f"   ·   ~{exp:.0f} more expected before midnight{ws}", fontsize=11.5, color=MUTED, va="top")
-    fig.text(0.08, 0.845, "▲ won   ▼ lost   ● open   ○ not filled   |  next windows   shaded = when the next order is likely   ·   lower: vault room if no new orders",
-             fontsize=9, color=MUTED, va="top")
-    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=150, facecolor="white"); plt.close(fig)
+    w = wallet_usd()
+    fig.text(0.09, 0.975, f"Chance of an order: next window {ps[0]:.0%} · next hour {p1:.0%} · next 2 h {p2:.0%}", fontsize=15, fontweight="bold", color=INK, va="top")
+    fig.text(0.09, 0.925, f"Today: {len(td)} orders · {won} won · {len(settled) - won} lost · P&L {'+' if run >= 0 else '-'}${abs(run):.2f}"
+             + (f"   ·   wallet ${w:.2f} / ${WALLET_GOAL:.0f}" if w is not None else "") + f"   ·   {now_l:%H:%M} Brisbane",
+             fontsize=11, color=MUTED, va="top")
+    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=140, facecolor="white"); plt.close(fig)
     return [("today.png", buf.getvalue())]

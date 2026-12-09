@@ -36,3 +36,6 @@ before its first reading.
 
 ## Expectation, written first
 A and U: FAIL or NOT RESOLVED (mean move about 0 in 2024-25). B: open.
+
+## Superseded in part (10 Dec 2026 ~00:10 AEST)
+The judged option form is replaced by `PREREG_2026-12-09_forward-gamma-gate-record_v3.md` (1-day expiry, 0.70 delta) before any forward result was looked at; signals and reading unchanged.

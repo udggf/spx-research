@@ -40,3 +40,6 @@ A: FAIL or LEAN (gmt: ITM1 -2.0% judged, morning hours best but seen). B: open.
 
 ## Note (9 Dec 2026 ~20:40 AEST, before the first session)
 Recording moved to train2 on the owner's word ("put opend on train2"): moomoo OpenD 10.12.7208 (command-line build, checksum matched) logged in by the owner in tmux session `opend`; both recorders copied to `~/mm/gex_live/` and run from train2 crontab at 13:00 UTC on weekdays (each waits for its NY window). Files now land in `train2:~/mm/gex_live/rec/optsnap/`; the DIX.csv the owner downloads goes there too (or on the laptop path, copied over). If train2 restarts, OpenD needs the owner to log in again.
+
+## Superseded (9 Dec 2026 ~23:00 AEST)
+Rules and reading replaced by `PREREG_2026-12-09_forward-gamma-gate-record_v2.md` before any forward result was looked at.

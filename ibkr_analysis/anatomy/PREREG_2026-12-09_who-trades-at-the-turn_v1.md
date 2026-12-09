@@ -37,3 +37,16 @@ the level (not 5); "no reading" below 50 contracts (not 100), since fewer strike
 friend2 key only, hard cap US$40.
 
 ## Amendment 2 (9 Dec ~12:10 AEST, before any volume): the trimmed quote (down-turns, +/-3) was US$42.54, over the cap; nothing bought. Strikes within 2 of the level (not 3); "no reading" below 30 contracts. Everything else unchanged.
+
+## RESULT (9 Dec 2026 ~17:35 AEST, one run, `wht_result_v1.json`): SAME; heavy put trading leans "keeps falling" by 2.5 points, fading
+Pull complete: 2,397 requests, 0 server-failed, US$34.63 on the friend2 key. All 2,397 windows had 30+ contracts; 2,195 down-turns read
+(the first 200 have no earlier reference). Median put share 59.1%; heavy 50%.
+- All: heavy put share ended the hour lower 49.0% (1,091, 578 days) vs 46.5% (1,104); gap +2.5 points, z 1.14. SAME.
+- Spans: 2017-18 +7.7 (z 1.61; 458 turns), 2019-20 +2.6 (z 0.71), 2022-23 +0.4 (z 0.12). Years: 2018 +9.2, 2020 +4.4, others -1.9 to +1.3.
+- Already falling before the turn (C-type) +4.8 (z 1.35); fresh turns (R-type) +1.2 (z 0.44).
+**Mechanism.** The put share says puts were traded, not who started the trade: a heavy print is as likely a seller writing puts into the
+drop as a buyer paying up for protection, and those mean opposite things. The small lean is in the years before same-day options were
+busy (2018) and in falls already under way; by 2022-23, when 0DTE volume is mostly short-term traders on both sides, it is gone.
+**Next.** Who started the trade: buyer-paid (at the ask) vs seller-hit (at the bid) put volume at the turn. Free going forward from
+the moomoo recorder (buy/sell side on each trade, running from tonight); for history, Databento `tcbbo` (each trade with the quote
+at that moment) exists from 28 Mar 2023, so Apr-Dec 2023 down-turns could be read once a free cost check and the owner's yes are in.

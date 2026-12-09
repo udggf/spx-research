@@ -1,0 +1,76 @@
+22:49:22 year info {'2016': {'days': 251, 'vix': 15.842182159423828}, '2017': {'days': 249, 'vix': 11.102190971374512}, '2018': {'days': 248, 'vix': 16.582550048828125}, '2019': {'days': 249, 'vix': 15.43404769897461}, '2020': {'days': 246, 'vix': 29.37242889404297}, '2022': {'days': 245, 'vix': 25.76918601989746}, '2023': {'days': 248, 'vix': 16.920198440551758}}
+22:49:22 spy days 1000 half 7
+22:49:24 es
+22:49:32 moomoo
+22:49:53 opra expiry days 614
+22:49:53 flow, calendars, gamma
+22:49:54 minute-level done 32
+22:50:00 1m factors 23 38
+22:50:01 5m factors 40 40
+22:50:02 15m factors 37 40
+22:50:04 30m factors 34 42
+22:50:05 60m factors 33 43
+22:50:05 daily factors 43
+22:50:06 tables built {'1m': 381232, '5m': 75388, '15m': 24745, '30m': 11840, '60m': 5886, 'D0935': 909, 'D1555': 902} 44
+22:50:06 dry run {'1m': {'rows': 381232, 'per_year': {'2016': 96364, '2018': 95212, '2020': 94444, '2023': 95212}}, '5m': {'rows': 75388, 'per_year': {'2016': 19056, '2018': 18828, '2020': 18676, '2023': 18828}}, '15m': {'rows': 24745, 'per_year': {'2016': 6255, '2018': 6180, '2020': 6130, '2023': 6180}}, '30m': {'rows': 11840, 'per_year': {'2016': 2993, '2018': 2957, '2020': 2933, '2023': 2957}}, '60m': {'rows': 5886, 'per_year': {'2016': 1488, '2018': 1470, '2020': 1458, '2023': 1470}}}
+22:51:48 calibrated A|1m|H1 strength bp/vote 0.4544 path [[0.2, 0.72], [0.44448, 1.5651], [0.4544, 1.5999]] 100
+22:54:57 power A|1m|H1 {'power': 0.66, 'draws': 500, 'edge_bp': 1.6, 'strength_bp_per_vote': 0.4544, 'median_judged_gap': 1.675, 'median_se': 0.03, 'median_planted_factors': 11.0, 'ids': 14, 'implied_single_factor_gap_bp': 1.126, 'implied_single_factor_share_of_edge': 0.704, 'seconds': 289}
+22:56:06 rehearsal a A|1m|H1 PASS 1.7367 [1.675, 1.798] b 0
+22:57:46 calibrated A|1m|H4 strength bp/vote 0.4574 path [[0.2125, 0.811], [0.44544, 1.6557], [0.45736, 1.6995]] 99
+23:00:56 power A|1m|H4 {'power': 0.708, 'draws': 500, 'edge_bp': 1.7, 'strength_bp_per_vote': 0.45736, 'median_judged_gap': 1.71, 'median_se': 0.077, 'median_planted_factors': 11.0, 'ids': 14, 'implied_single_factor_gap_bp': 1.141, 'implied_single_factor_share_of_edge': 0.671, 'seconds': 290}
+23:02:06 rehearsal a A|1m|H4 FAIL 1.5302 [1.376, 1.684] b 0
+23:02:27 calibrated A|5m|H1 strength bp/vote 0.2949 path [[0.225, 1.3735], [0.29488, 1.8022]] 19
+23:03:22 power A|5m|H1 {'power': 0.804, 'draws': 500, 'edge_bp': 1.8, 'strength_bp_per_vote': 0.29488, 'median_judged_gap': 1.85, 'median_se': 0.133, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 0.786, 'implied_single_factor_share_of_edge': 0.436, 'seconds': 75}
+23:03:42 rehearsal a A|5m|H1 PASS 1.9737 [1.73, 2.217] b 0
+23:04:36 calibrated A|5m|H4 strength bp/vote 0.3515 path [[0.275, 1.6265], [0.37195, 2.3213], [0.31982, 1.9683], [0.3449, 2.154], [0.35817, 2.2452], [0.35148, 2.2029]] 54
+23:05:33 power A|5m|H4 {'power': 0.892, 'draws': 500, 'edge_bp': 2.2, 'strength_bp_per_vote': 0.35148, 'median_judged_gap': 2.201, 'median_se': 0.376, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 0.998, 'implied_single_factor_share_of_edge': 0.454, 'seconds': 110}
+23:05:52 rehearsal a A|5m|H4 PASS 1.6459 [0.963, 2.329] b 0
+23:06:15 calibrated A|15m|H1 strength bp/vote 0.3316 path [[0.2625, 1.6153], [0.34127, 2.1743], [0.2993, 1.8782], [0.3196, 2.0147], [0.33026, 2.0623], [0.33572, 2.1425], [0.33297, 2.1247], [0.33161, 2.0913]] 22
+23:06:32 power A|15m|H1 {'power': 0.888, 'draws': 500, 'edge_bp': 2.1, 'strength_bp_per_vote': 0.33161, 'median_judged_gap': 2.065, 'median_se': 0.377, 'median_planted_factors': 16.0, 'ids': 20, 'implied_single_factor_gap_bp': 0.813, 'implied_single_factor_share_of_edge': 0.387, 'seconds': 39}
+23:06:38 rehearsal a A|15m|H1 FAIL 0.6705 [0.004, 1.337] b 0
+23:06:49 calibrated A|15m|H4 strength bp/vote 0.5312 path [[0.425, 2.5256], [0.57213, 3.6528], [0.49311, 3.1589], [0.53115, 3.3916]] 11
+23:07:05 power A|15m|H4 {'power': 0.646, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.53115, 'median_judged_gap': 3.391, 'median_se': 1.103, 'median_planted_factors': 17.0, 'ids': 20, 'implied_single_factor_gap_bp': 1.3, 'implied_single_factor_share_of_edge': 0.382, 'seconds': 27}
+23:07:11 rehearsal a A|15m|H4 PASS 3.3108 [1.229, 5.392] b 0
+23:07:18 calibrated A|30m|H1 strength bp/vote 0.4531 path [[0.3125, 1.6351], [0.47781, 2.6166], [0.38642, 2.08], [0.42969, 2.3265], [0.45311, 2.479]] 6
+23:07:26 power A|30m|H1 {'power': 0.724, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.45311, 'median_judged_gap': 2.54, 'median_se': 0.764, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 1.304, 'implied_single_factor_share_of_edge': 0.522, 'seconds': 14}
+23:07:29 rehearsal a A|30m|H1 PASS 2.9942 [1.305, 4.684] b 0
+23:07:34 calibrated A|30m|H4 strength bp/vote 1.0578 path [[0.65, 2.7167], [1.24416, 6.1043], [0.89928, 4.2873], [1.05775, 5.1814]] 5
+23:07:42 power A|30m|H4 {'power': 0.53, 'draws': 500, 'edge_bp': 5.2, 'strength_bp_per_vote': 1.05775, 'median_judged_gap': 5.324, 'median_se': 2.012, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 3.25, 'implied_single_factor_share_of_edge': 0.625, 'seconds': 13}
+23:07:45 rehearsal a A|30m|H4 NOT RESOLVED 3.9484 [0.136, 7.761] b 0
+23:07:49 calibrated A|60m|H1 strength bp/vote 0.5574 path [[0.425, 2.203], [0.65592, 4.1215], [0.52798, 3.1776], [0.58849, 3.6289], [0.55742, 3.3778]] 4
+23:07:54 power A|60m|H1 {'power': 0.458, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.55742, 'median_judged_gap': 3.579, 'median_se': 1.447, 'median_planted_factors': 15.0, 'ids': 16, 'implied_single_factor_gap_bp': 1.801, 'implied_single_factor_share_of_edge': 0.53, 'seconds': 9}
+23:07:56 rehearsal a A|60m|H1 PASS 4.8377 [1.928, 7.748] b 0
+23:08:00 calibrated A|60m|H4 strength bp/vote 1.5192 path [[1.1, 6.0844], [1.59095, 9.1852], [1.32289, 7.3779], [1.45075, 8.1857], [1.51923, 8.7399]] 4
+23:08:04 power A|60m|H4 {'power': 0.592, 'draws': 500, 'edge_bp': 8.8, 'strength_bp_per_vote': 1.51923, 'median_judged_gap': 9.997, 'median_se': 3.407, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 4.976, 'implied_single_factor_share_of_edge': 0.565, 'seconds': 9}
+23:08:06 rehearsal a A|60m|H4 PASS 12.0549 [5.485, 18.624] b 0
+23:08:44 calibrated B|1m|H1 strength bp/vote 0.4227 path [[0.2, 0.7571], [0.42269, 1.5861]] 37
+23:10:33 power B|1m|H1 {'power': 0.576, 'draws': 500, 'edge_bp': 1.6, 'strength_bp_per_vote': 0.42269, 'median_judged_gap': 1.571, 'median_se': 0.038, 'median_planted_factors': 11.0, 'ids': 15, 'implied_single_factor_gap_bp': 1.021, 'implied_single_factor_share_of_edge': 0.638, 'seconds': 146}
+23:11:12 rehearsal a B|1m|H1 FAIL 1.4699 [1.398, 1.542] b 0
+23:12:06 calibrated B|1m|H4 strength bp/vote 0.4582 path [[0.2125, 0.8165], [0.44241, 1.6414], [0.4582, 1.7053]] 54
+23:13:58 power B|1m|H4 {'power': 0.784, 'draws': 500, 'edge_bp': 1.7, 'strength_bp_per_vote': 0.4582, 'median_judged_gap': 1.725, 'median_se': 0.102, 'median_planted_factors': 11.0, 'ids': 15, 'implied_single_factor_gap_bp': 1.109, 'implied_single_factor_share_of_edge': 0.652, 'seconds': 165}
+23:14:37 rehearsal a B|1m|H4 FAIL 1.3574 [1.166, 1.549] b 0
+23:15:07 calibrated B|5m|H1 strength bp/vote 0.288 path [[0.225, 1.3833], [0.29279, 1.834], [0.25667, 1.5811], [0.27413, 1.6881], [0.28331, 1.7758], [0.28801, 1.8044]] 30
+23:15:38 power B|5m|H1 {'power': 0.812, 'draws': 500, 'edge_bp': 1.8, 'strength_bp_per_vote': 0.28801, 'median_judged_gap': 1.808, 'median_se': 0.177, 'median_planted_factors': 19.0, 'ids': 25, 'implied_single_factor_gap_bp': 0.706, 'implied_single_factor_share_of_edge': 0.392, 'seconds': 60}
+23:15:49 rehearsal a B|5m|H1 PASS 1.8855 [1.519, 2.252] b 0
+23:16:19 calibrated B|5m|H4 strength bp/vote 0.3844 path [[0.275, 1.4567], [0.41534, 2.3879], [0.33796, 1.8506], [0.37466, 2.1035], [0.39447, 2.2618], [0.38444, 2.1931]] 30
+23:16:49 power B|5m|H4 {'power': 0.89, 'draws': 500, 'edge_bp': 2.2, 'strength_bp_per_vote': 0.38444, 'median_judged_gap': 2.209, 'median_se': 0.494, 'median_planted_factors': 19.0, 'ids': 25, 'implied_single_factor_gap_bp': 0.909, 'implied_single_factor_share_of_edge': 0.413, 'seconds': 61}
+23:17:00 rehearsal a B|5m|H4 PASS 1.7631 [0.733, 2.793] b 0
+23:17:04 calibrated B|15m|H1 strength bp/vote 0.333 path [[0.2625, 1.6554], [0.33301, 2.0855]] 4
+23:17:15 power B|15m|H1 {'power': 0.87, 'draws': 500, 'edge_bp': 2.1, 'strength_bp_per_vote': 0.33301, 'median_judged_gap': 2.127, 'median_se': 0.498, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 0.766, 'implied_single_factor_share_of_edge': 0.365, 'seconds': 14}
+23:17:19 rehearsal a B|15m|H1 PASS 1.7674 [0.772, 2.762] b 0
+23:17:27 calibrated B|15m|H4 strength bp/vote 0.4996 path [[0.425, 2.8263], [0.51127, 3.4794], [0.46614, 3.0866], [0.48818, 3.1806], [0.49959, 3.4001]] 8
+23:17:38 power B|15m|H4 {'power': 0.316, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.49959, 'median_judged_gap': 2.909, 'median_se': 1.403, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 1.134, 'implied_single_factor_share_of_edge': 0.334, 'seconds': 19}
+23:17:42 rehearsal a B|15m|H4 NOT RESOLVED 3.7257 [0.538, 6.913] b 0
+23:17:45 calibrated B|30m|H1 strength bp/vote 0.5127 path [[0.3125, 1.2919], [0.60473, 3.0892], [0.43472, 2.0503], [0.51272, 2.5181]] 3
+23:17:51 power B|30m|H1 {'power': 0.53, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.51272, 'median_judged_gap': 2.668, 'median_se': 1.004, 'median_planted_factors': 16.0, 'ids': 21, 'implied_single_factor_gap_bp': 1.271, 'implied_single_factor_share_of_edge': 0.508, 'seconds': 9}
+23:17:53 rehearsal a B|30m|H1 PASS 3.0433 [1.118, 4.969] b 0
+23:17:59 calibrated B|30m|H4 strength bp/vote 1.0987 path [[0.65, 2.505], [1.3493, 7.1938], [0.93651, 4.125], [1.12411, 5.5743], [1.02603, 4.6668], [1.07395, 5.0949], [1.09875, 5.244]] 6
+23:18:04 power B|30m|H4 {'power': 0.36, 'draws': 500, 'edge_bp': 5.2, 'strength_bp_per_vote': 1.09875, 'median_judged_gap': 5.524, 'median_se': 2.533, 'median_planted_factors': 16.0, 'ids': 21, 'implied_single_factor_gap_bp': 2.587, 'implied_single_factor_share_of_edge': 0.498, 'seconds': 11}
+23:18:07 rehearsal a B|30m|H4 NOT RESOLVED 4.9619 [0.82, 9.104] b 0
+23:18:11 calibrated B|60m|H1 strength bp/vote 0.7024 path [[0.425, 1.4259], [1.01343, 5.4693], [0.65628, 3.0963], [0.81554, 4.1475], [0.73159, 3.8197], [0.69291, 3.3335], [0.71199, 3.6], [0.70239, 3.3862]] 4
+23:18:14 power B|60m|H1 {'power': 0.282, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.70239, 'median_judged_gap': 3.509, 'median_se': 1.913, 'median_planted_factors': 16.0, 'ids': 19, 'implied_single_factor_gap_bp': 2.193, 'implied_single_factor_share_of_edge': 0.645, 'seconds': 7}
+23:18:15 rehearsal a B|60m|H1 PASS 6.7753 [2.851, 10.7] b 1
+23:18:18 calibrated B|60m|H4 strength bp/vote 1.4709 path [[1.1, 5.6517], [1.71276, 10.8851], [1.3726, 7.9192], [1.53328, 9.2225], [1.45072, 8.6218], [1.49142, 8.9297], [1.47093, 8.7988]] 3
+23:18:22 power B|60m|H4 {'power': 0.274, 'draws': 500, 'edge_bp': 8.8, 'strength_bp_per_vote': 1.47093, 'median_judged_gap': 7.833, 'median_se': 4.213, 'median_planted_factors': 16.0, 'ids': 19, 'implied_single_factor_gap_bp': 4.322, 'implied_single_factor_share_of_edge': 0.491, 'seconds': 7}
+23:18:23 rehearsal a B|60m|H4 NOT RESOLVED 5.3163 [-1.29, 11.923] b 0
+23:18:23 REHEARSAL {'a_cells_power_ge_80': ['A|5m|H1', 'A|5m|H4', 'A|15m|H1', 'B|5m|H1', 'B|5m|H4', 'B|15m|H1'], 'a_all_PASS': False, 'a_not_PASS': ['A|15m|H1'], 'b_noise_PASS_per_form': {'A': 0, 'B': 1}, 'b_ok_per_form': {'A': True, 'B': True}, 'c_ok': True, 'under_50': {'A': ['A|60m|H1'], 'B': ['B|15m|H4', 'B|30m|H4', 'B|60m|H1', 'B|60m|H4']}}

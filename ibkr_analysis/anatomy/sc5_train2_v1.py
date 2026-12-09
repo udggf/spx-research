@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""PREREG_2026-12-10_all-factor-scorecard_v1.md (sc5). Every free factor of fs2 votes with its train sign (no size screen); votes are
-averaged inside a family (section headings of CHECKLIST_2026-12-09_all-factors_v1.md); score = sum of family scores. One scorecard per
-bar length x horizon (1m, 5m, 15m, 30m, 60m x H1, H4), contexts pooled. Form A: no (M) factor, train 2016/2018/2020/2023, judged
-2017/2019/2022. Form B: all factors, train 2020/2023, judged 2019/2022. Rows, contexts, outcomes, factors and smallest edges are fs2's
-(`fs2_train2_v1.build`, `EDGE`), not recoded.
+"""PREREG_2026-12-10_all-factor-scorecard_v1.md (sc5), with its AMENDMENT v2. Every free factor of fs2 votes with its train sign (no
+size screen). v2: one vote per checklist factor ID (P01 ... N10): its sub-numbers (P15a/b/c) are averaged, the IDs are summed.
+(v1, kept for reproduction only: one vote per CHECKLIST section heading.) One scorecard per bar length x horizon (1m, 5m, 15m, 30m,
+60m x H1, H4), contexts pooled. Form A: no (M) factor, train 2016/2018/2020/2023, judged 2017/2019/2022. Form B: all factors, train
+2020/2023, judged 2019/2022. Rows, contexts, outcomes, factors and smallest edges are fs2's (`fs2_train2_v1.build`, `EDGE`).
 Modes:
-  rehearse  dry run on the four train years only (outcomes shuffled by whole days before any use); power line (500 draws per cell and
-            form); rehearsal (a) planted edge through the run path, (b) noise over 20 seeds, (c) judged rows refused by the fitting steps.
-            Writes sc5_rehearsal_v1.json.
-  run       ONE run on 2016-2020, 2022, 2023. Refuses if sc5_result_v1.json exists; the result is made read-only.
+  rehearse     v2: dry run on the four train years only (outcomes shuffled by whole days before any use); planted strength calibrated
+               so the method's own median judged gap equals the edge; power line (500 draws per cell and form); rehearsal (a) planted
+               edge through the run path, (b) noise over 20 seeds, (c) judged rows refused by the fitting steps. Writes sc5_rehearsal_v2.json.
+  rehearse_v1  the v1 rehearsal (heading families, ideal-scorecard planting) as committed in 8f7ca6e; writes sc5_rehearsal_v1.json.
+  run          ONE run (v2 scorecard) on 2016-2020, 2022, 2023. Refuses if sc5_result_v2.json exists; the result is made read-only.
 train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore sc5_train2_v1.py rehearse|run"""
 import json, os, sys, time
 import numpy as np
@@ -17,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as HO
 import fs2_train2_v1 as F2
 
-RES = os.path.join(HERE, "sc5_result_v1.json"); REH = os.path.join(HERE, "sc5_rehearsal_v1.json")
+RES = os.path.join(HERE, "sc5_result_v2.json"); REH = os.path.join(HERE, "sc5_rehearsal_v2.json"); REH1 = os.path.join(HERE, "sc5_rehearsal_v1.json")
 BARS = ["1m", "5m", "15m", "30m", "60m"]; HS = (1, 4); ALPHA = 0.05 / 10          # ten primary cells
 NSH, SEED, NPOW, NNOISE = 200, 1210, 500, 20
 MIN_YEAR, SGN, LOG = F2.MIN_YEAR, F2.SGN, F2.LOG
@@ -41,6 +42,15 @@ def family(col):
     raise SystemExit("sc5: no family for " + col)
 
 
+GROUP = "id"                                                                 # amendment v2; "heading" = v1
+
+
+def group(col):
+    """the unit that gets one vote: v2 the checklist factor ID (P15a -> P15); v1 the checklist heading."""
+    fam = family(col)
+    return col[:3] if GROUP == "id" else fam
+
+
 # ----------------------------------------------------------------------------------------------------------- guard (rule c)
 GUARD = {"cut": 0, "vote": 0, "percentile": 0}
 
@@ -58,7 +68,7 @@ def prep(T, fm):
     """everything that depends only on factor values and the form's train years: cuts, vote matrix, families, train-year indicators."""
     f = FORMS[fm]; sub = np.flatnonzero(np.isin(T["year"], f["train"] + f["judged"])); yr = T["year"][sub]
     fi = [i for i, c in enumerate(T["fn"]) if f["moo"] or not T["moo"][i]]; cols = [T["fn"][i] for i in fi]
-    fams = sorted({family(c) for c in cols}); F, K = len(fi), len(fams)
+    fams = sorted({group(c) for c in cols}); F, K = len(fi), len(fams)
     trm = np.isin(yr, f["train"]); trn = np.flatnonzero(trm); jdn = np.flatnonzero(np.isin(yr, f["judged"]))
     V = np.zeros((len(sub), F), np.float32); NM = np.zeros((len(sub), F), np.float32); hascut = np.zeros(F, bool); cuts = []
     for j, i in enumerate(fi):
@@ -67,7 +77,7 @@ def prep(T, fm):
         if cu is None: continue
         top, bot = F2.apply_cut(v, cu); V[:, j] = (top & fin).astype(np.float32) - (bot & fin).astype(np.float32); hascut[j] = True
     W = np.zeros((F, K), np.float32)
-    for j, c in enumerate(cols): W[j, fams.index(family(c))] = 1
+    for j, c in enumerate(cols): W[j, fams.index(group(c))] = 1
     nY = len(f["train"]); ty = np.array([f["train"].index(v) for v in yr[trn]]); Vt = V[trn]; M = {}
     for side, m in (("t", Vt > 0), ("b", Vt < 0)):
         r_, c_ = np.nonzero(m); M[side] = sparse.csr_matrix((np.ones(len(r_)), (c_ * nY + ty[r_], r_)), shape=(F * nY, len(trn)))
@@ -146,7 +156,7 @@ def cell_report(pre, G, gyear, edge, nsh, seed):
     res["hit"] = dict(with_share_up=round(float((yj[wj] > 0).mean()), 4) if wj.any() else None,
                       against_share_up=round(float((yj[aj] > 0).mean()), 4) if aj.any() else None)
     res["votes_per_family"] = {fam: [int((used & (pre["W"][:, k] > 0)).sum()), int((pre["W"][:, k] > 0).sum())] for k, fam in enumerate(pre["fams"])}
-    res["factors"] = {c: dict(family=family(c), cut=pre["cuts"][j], sign=float(np.sign(pooled[j])) if np.isfinite(pooled[j]) else 0.0,
+    res["factors"] = {c: dict(family=family(c), vote=group(c), cut=pre["cuts"][j], sign=float(np.sign(pooled[j])) if np.isfinite(pooled[j]) else 0.0,
                               used=bool(used[j]), train_gap=None if not np.isfinite(pooled[j]) else round(float(pooled[j]), 4),
                               train_year_gaps=[None if not np.isfinite(x) else round(float(x), 4) for x in gy[j]], agree=int(agree[j]))
                       for j, c in enumerate(pre["cols"])}
@@ -187,7 +197,7 @@ def noise_grid(T, h, src, rng):
     return T[f"grid{h}"][pm] * src["vr"][:, None]
 
 
-def plant(pre, edge, rng):
+def plant_v1(pre, edge, rng):
     """weak effects in every usable factor of a random half of the families (sign +, [fill]); size set so that the planted-only
     scorecard (true signs, family-averaged, train percentiles) has a true judged gap equal to the edge."""
     fams = [k for k in range(len(pre["fams"])) if (pre["hascut"] & (pre["W"][:, k] > 0)).any()]
@@ -220,7 +230,9 @@ def votes_per_cell():
     return out
 
 
-def rehearse():
+def rehearse_v1():
+    """v1 rehearsal as committed in 8f7ca6e (heading families, ideal-scorecard planting); kept for reproduction."""
+    global GROUP; GROUP = "heading"
     t0 = time.time(); rep = dict(written=time.strftime("%Y-%m-%d %H:%M:%S"), family_table=family_table(), votes_per_cell=votes_per_cell())
     info = F2.year_info(); rep["year_info"] = info; LOG("year info", info)
     tabs, S = F2.build(DRY, F2.TRAIN); tabs = {k: tabs[k] for k in BARS}
@@ -238,7 +250,7 @@ def rehearse():
                 # power line: day-shuffled outcomes plus the planted edge, NPOW draws
                 pas, gaps, ses, dl, al, nf, skip = 0, [], [], [], [], [], 0; t1 = time.time()
                 for _ in range(NPOW):
-                    pl = plant(pre, edge, rng)
+                    pl = plant_v1(pre, edge, rng)
                     if pl is None: skip += 1; continue
                     r = evaluate(pre, yof(pre, noise_grid(tabs[name], h, src, rng)) + pl["Z"], edge)
                     pas += r["WORD"] == "PASS"; gaps.append(r.get("gap_bp", np.nan)); ses.append(r.get("se", np.nan)); dl.append(pl["delta"]); nf.append(pl["n_factors"])
@@ -250,7 +262,7 @@ def rehearse():
                 # (b) noise: shuffled outcomes, no plant, 20 seeds
                 B_[cell] = [evaluate(pre, yof(pre, noise_grid(tabs[name], h, src, np.random.default_rng(SEED + k))), edge)["WORD"] for k in range(NNOISE)]
                 # (a) planted edge through the run path (cell_report: words, splits, luck check with NSH shuffles)
-                pl = plant(pre, edge, np.random.default_rng(SEED + 7)); G = noise_grid(tabs[name], h, src, np.random.default_rng(SEED + 8))
+                pl = plant_v1(pre, edge, np.random.default_rng(SEED + 7)); G = noise_grid(tabs[name], h, src, np.random.default_rng(SEED + 8))
                 G[pre["day"], pre["slot"]] += pl["Z"] * SGN[pre["ctx"]]
                 r = cell_report(pre, G, PT["gyear"], edge, NSH, SEED)
                 A_[cell] = dict(WORD=r["WORD"], gap_bp=r.get("gap_bp"), range95=r.get("range95"), luck_p95=r["luck"]["p95"], planted_families=pl["families"],
@@ -277,12 +289,121 @@ def rehearse():
         c_ok=bool(neg and all(C_.values())),
         under_50={fm: [c for c, v in POW.items() if c.startswith(fm + "|") and v["power"] < 0.5] for fm in FORMS})
     rep["seconds"] = round(time.time() - t0)
+    json.dump(rep, open(REH1, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
+
+
+# ----------------------------------------------------------------------------------------------------------- v2 power line and rehearsal
+NCAL, CAL_TOL, CAL_MAX = 100, 0.01, 14                     # [fill] calibration draws (common to every step), tolerance, most steps
+
+
+def plant_draw(pre, rng):
+    """v2 planting: every usable factor of a random half of the IDs (rounded down, at least 1) gets +1 in its top fifth, -1 in its bottom
+    fifth (sign +); the strength (bp per vote) multiplies this pattern."""
+    ids = [k for k in range(len(pre["fams"])) if (pre["hascut"] & (pre["W"][:, k] > 0)).any()]
+    pick = rng.choice(ids, max(1, len(ids) // 2), replace=False); pf = pre["hascut"] & (pre["W"][:, pick].sum(1) > 0)
+    return pre["V"][:, pf].sum(1).astype(np.float32), pf
+
+
+def alone_gap(pre, Z, pf):
+    """median single-factor top-minus-bottom gap of the planted factors on judged rows, for a planted pattern Z (unit strength)."""
+    jd = pre["jd"]; zj = Z[jd]; Vj = pre["V"][jd]
+    a = [zj[Vj[:, j] > 0].mean() - zj[Vj[:, j] < 0].mean() for j in np.flatnonzero(pf) if (Vj[:, j] > 0).any() and (Vj[:, j] < 0).any()]
+    return float(np.median(a)) if a else np.nan
+
+
+def calibrate(pre, T, h, src, edge, seed):
+    """strength d (bp per vote) such that the median judged gap of the fitted scorecard over NCAL fixed draws equals the edge.
+    The same draws (noise and planted IDs) are used at every step; ratio steps until bracketed, then bisection on log d."""
+    rng = np.random.default_rng(seed); Y, Zs = [], []
+    for _ in range(NCAL):
+        Z, _ = plant_draw(pre, rng); Zs.append(Z); Y.append(yof(pre, noise_grid(T, h, src, rng)).astype(np.float32))
+    def med(d):
+        g = [evaluate(pre, Y[k] + d * Zs[k], edge).get("gap_bp", np.nan) for k in range(NCAL)]
+        return float(np.nanmedian(g))
+    path = []; d = edge / 8.0; lo = hi = None
+    for _ in range(CAL_MAX):
+        m = med(d); path.append([round(d, 5), round(m, 4)])
+        if abs(m - edge) <= CAL_TOL * edge: break
+        if m < edge: lo = (d, m)
+        else: hi = (d, m)
+        if lo is not None and hi is not None: d = float(np.sqrt(lo[0] * hi[0]))
+        else: d = d * min(4.0, max(0.25, edge / m)) if m > 0 else d * 4.0
+    return d, path
+
+
+def rehearse():
+    global GROUP; GROUP = "id"
+    t0 = time.time(); rep = dict(written=time.strftime("%Y-%m-%d %H:%M:%S"), amendment="v2", family_table=family_table(), ids_per_cell=ids_per_cell())
+    info = F2.year_info(); rep["year_info"] = info; LOG("year info", info)
+    tabs, S = F2.build(DRY, F2.TRAIN); tabs = {k: tabs[k] for k in BARS}
+    for T in tabs.values():
+        if not set(np.unique(T["year"])) <= set(DRY): raise SystemExit("sc5: a non-train year in the dry run")
+        HO.refuse(F2.di_of(T["gdate"]), "sc5 dry rows")
+    rep["dry_rows"] = {k: dict(rows=int(len(T["day"])), per_year={y: int((T["year"] == y).sum()) for y in DRY}) for k, T in tabs.items()}
+    LOG("dry run", rep["dry_rows"])
+    POW, A_, B_, C_ = {}, {}, {}, {}
+    for fm in FORMS:
+        for ib, name in enumerate(BARS):
+            PT, src = pseudo(tabs[name], fm, info); pre = prep(PT, fm)
+            for h in HS:
+                cell = f"{fm}|{name}|H{h}"; edge = F2.EDGE[(name, h)]; cs = SEED * 100 + 10 * ib + h + (0 if fm == "A" else 5000); t1 = time.time()
+                d, path = calibrate(pre, tabs[name], h, src, edge, cs + 777)
+                LOG("calibrated", cell, "strength bp/vote", round(d, 4), "path", path, round(time.time() - t1))
+                rng = np.random.default_rng(cs); pas, gaps, ses, al, nf = 0, [], [], [], []
+                for k in range(NPOW):
+                    Z, pf = plant_draw(pre, rng); r = evaluate(pre, yof(pre, noise_grid(tabs[name], h, src, rng)) + d * Z, edge)
+                    pas += r["WORD"] == "PASS"; gaps.append(r.get("gap_bp", np.nan)); ses.append(r.get("se", np.nan)); nf.append(int(pf.sum()))
+                    if k < 50: al.append(d * alone_gap(pre, Z, pf))
+                POW[cell] = dict(power=round(pas / NPOW, 3), draws=NPOW, edge_bp=edge, strength_bp_per_vote=round(d, 5), calibration_path=path,
+                                 median_judged_gap=round(float(np.nanmedian(gaps)), 3), median_se=round(float(np.nanmedian(ses)), 3),
+                                 median_planted_factors=float(np.median(nf)), ids=len(pre["fams"]),
+                                 implied_single_factor_gap_bp=round(float(np.nanmedian(al)), 3), implied_single_factor_share_of_edge=round(float(np.nanmedian(al)) / edge, 3),
+                                 seconds=round(time.time() - t1))
+                LOG("power", cell, {k_: v for k_, v in POW[cell].items() if k_ != "calibration_path"})
+                B_[cell] = [evaluate(pre, yof(pre, noise_grid(tabs[name], h, src, np.random.default_rng(SEED + k))), edge)["WORD"] for k in range(NNOISE)]
+                ra = np.random.default_rng(SEED + 7 + 100 * ib + h + (0 if fm == "A" else 50)); Z, pf = plant_draw(pre, ra); G = noise_grid(tabs[name], h, src, ra)
+                G[pre["day"], pre["slot"]] += d * Z * SGN[pre["ctx"]]
+                r = cell_report(pre, G, PT["gyear"], edge, NSH, SEED)
+                A_[cell] = dict(WORD=r["WORD"], gap_bp=r.get("gap_bp"), range95=r.get("range95"), luck_p95=r["luck"]["p95"], planted_factors=int(pf.sum()),
+                                planted_ids=sorted({group(c) for j, c in enumerate(pre["cols"]) if pf[j]}), used_votes=sum(v[0] for v in r["votes_per_family"].values()),
+                                equal_points_word=r["equal_points_per_factor"]["WORD"], power=POW[cell]["power"])
+                LOG("rehearsal a", cell, A_[cell]["WORD"], A_[cell]["gap_bp"], A_[cell]["range95"], "b", B_[cell].count("PASS"))
+            y = yof(pre, noise_grid(tabs[name], 1, src, np.random.default_rng(SEED + 9))); y2 = y.copy()
+            y2[pre["jd"]] = np.random.default_rng(1).normal(0, 1e4, len(pre["jd"]))
+            f1, f2 = fit(pre, y), fit(pre, y2); s1, s2 = scores(pre, f1[0], f1[1])[0], scores(pre, f2[0], f2[1])[0]
+            C_[f"{fm}|{name}"] = bool(np.array_equal(f1[0], f2[0]) and np.array_equal(f1[1], f2[1]) and classify(pre, s1)[2] == classify(pre, s2)[2])
+            del pre, PT
+    try:
+        only_train(["2016", "2017"], "A", "cut"); neg = False
+    except AssertionError:
+        neg = True
+    rep["power"] = POW; rep["rehearsal_b_words"] = B_; rep["rehearsal_a"] = A_
+    rep["rehearsal_c"] = dict(judged_outcomes_change_nothing=C_, guard_refuses_a_judged_row=neg, rows_checked=dict(GUARD))
+    seen = [c for c, v in POW.items() if v["power"] >= 0.8]
+    rep["REHEARSAL"] = dict(
+        a_cells_power_ge_80=seen, a_all_PASS=all(A_[c]["WORD"] == "PASS" for c in seen), a_not_PASS=[c for c in seen if A_[c]["WORD"] != "PASS"],
+        b_noise_PASS_per_form={fm: sum(v.count("PASS") for c, v in B_.items() if c.startswith(fm + "|")) for fm in FORMS},
+        b_ok_per_form={fm: sum(v.count("PASS") for c, v in B_.items() if c.startswith(fm + "|")) <= 1 for fm in FORMS},
+        c_ok=bool(neg and all(C_.values())),
+        under_50={fm: [c for c, v in POW.items() if c.startswith(fm + "|") and v["power"] < 0.5] for fm in FORMS})
+    rep["seconds"] = round(time.time() - t0)
     json.dump(rep, open(REH, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
+
+
+def ids_per_cell():
+    out = {}
+    for fm in FORMS:
+        for b in (1, 5, 15, 30, 60):
+            ids = sorted({c[:3] for c, (bl, m) in F2.FACTORS.items() if b in bl and (FORMS[fm]["moo"] or not m)})
+            nfac = sum(1 for c, (bl, m) in F2.FACTORS.items() if b in bl and (FORMS[fm]["moo"] or not m))
+            out[f"{fm}|{b}m"] = dict(ids=len(ids), factor_numbers=nfac, list=ids)
+    return out
 
 
 def run():
     if os.path.exists(RES): raise SystemExit("run already")
-    t0 = time.time(); tabs, S = F2.build(F2.YEARS, F2.TRAIN); out = dict(cells={}, rows={}, family_table=family_table(), votes_per_cell=votes_per_cell())
+    global GROUP; GROUP = "id"
+    t0 = time.time(); tabs, S = F2.build(F2.YEARS, F2.TRAIN); out = dict(amendment="v2", cells={}, rows={}, family_table=family_table(), ids_per_cell=ids_per_cell())
     for name in BARS:
         T = tabs[name]; HO.refuse(F2.di_of(T["gdate"]), "sc5 rows"); out["rows"][name] = int(len(T["day"]))
         for fm in FORMS:
@@ -299,5 +420,6 @@ def run():
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "rehearse": rehearse()
+    elif mode == "rehearse_v1": rehearse_v1()
     elif mode == "run": run()
-    else: raise SystemExit("mode: rehearse | run")
+    else: raise SystemExit("mode: rehearse | rehearse_v1 | run")

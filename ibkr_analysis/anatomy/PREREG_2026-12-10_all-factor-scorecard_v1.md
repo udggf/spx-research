@@ -203,3 +203,52 @@ about 75-85% of the planted gap. v1 is not run.
 3. **Cells run:** all 10 in each form, words as v1, alpha 0.05 / 10. Cells under 50% power are named before the run as cells that can
    mostly only say NOT RESOLVED or FAIL.
 4. Rehearsal (a): every cell with v2 power 80%+ must PASS on its planted draw; if any does not, stop and report (no run). (b), (c) as v1.
+
+### Amendment v2: builder's choices [fill] (`sc5_train2_v1.py`, md5 1cfd3279...)
+- v1 code path kept: `rehearse_v1` mode (heading families, v1 planting), output `sc5_rehearsal_v1.json`. `rehearse` and `run` are v2;
+  `run` writes `sc5_result_v2.json` (refuses if it exists, made read-only).
+- Planting: every usable factor of a random half of the usable IDs (rounded down, at least 1) gets +s in its top fifth and -s in its
+  bottom fifth; s (bp per vote) is one number per cell.
+- Calibration: 100 fixed draws (noise and planted IDs held fixed at every step); start s = edge / 8; ratio steps until bracketed, then
+  bisection on log s; stop when the median judged gap of the fitted scorecard is within 1% of the edge (at most 14 steps; all cells
+  converged in 2-8). Power then uses 500 fresh draws at that s. Single-factor gap = median over planted factors of its top-minus-bottom
+  planted gap on judged rows, median over the first 50 power draws.
+- Rehearsal (a): one planted draw per cell at the calibrated s, through `cell_report` (the run's own path, 200-shuffle luck check);
+  the draw's seed differs per cell (in v1 every cell used the same seed and so the same family positions).
+
+### Amendment v2: power line and rehearsal, results (before any run)
+`rehearse` on train2, 10 Dec 2026 08:49-09:18 Brisbane (1,742 s), `sc5_rehearsal_v2.json`, `sc5_rehearse_v2.log`. Same dry run as v1
+(train years only, outcomes day-shuffled before any use; no real gap computed). Columns: power (500 draws), planted strength s
+(bp per vote), median judged gap over the 500 power draws / median se, IDs in the cell, implied single-factor gap (bp, share of edge).
+
+| cell | edge | A power | A s | A gap / se | A IDs | A one factor | B power | B s | B gap / se | B IDs | B one factor |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1m H1 | 1.6 | 66% | 0.45 | 1.68 / 0.03 | 14 | 1.13 (0.70) | 58% | 0.42 | 1.57 / 0.04 | 15 | 1.02 (0.64) |
+| 1m H4 | 1.7 | 71% | 0.46 | 1.71 / 0.08 | 14 | 1.14 (0.67) | 78% | 0.46 | 1.73 / 0.10 | 15 | 1.11 (0.65) |
+| 5m H1 | 1.8 | **80%** | 0.29 | 1.85 / 0.13 | 23 | 0.79 (0.44) | **81%** | 0.29 | 1.81 / 0.18 | 25 | 0.71 (0.39) |
+| 5m H4 | 2.2 | **89%** | 0.35 | 2.20 / 0.38 | 23 | 1.00 (0.45) | **89%** | 0.38 | 2.21 / 0.49 | 25 | 0.91 (0.41) |
+| 15m H1 | 2.1 | **89%** | 0.33 | 2.07 / 0.38 | 20 | 0.81 (0.39) | **87%** | 0.33 | 2.13 / 0.50 | 23 | 0.77 (0.37) |
+| 15m H4 | 3.4 | 65% | 0.53 | 3.39 / 1.10 | 20 | 1.30 (0.38) | 32% under 50 | 0.50 | 2.91 / 1.40 | 23 | 1.13 (0.33) |
+| 30m H1 | 2.5 | 72% | 0.45 | 2.54 / 0.76 | 16 | 1.30 (0.52) | 53% | 0.51 | 2.67 / 1.00 | 21 | 1.27 (0.51) |
+| 30m H4 | 5.2 | 53% | 1.06 | 5.32 / 2.01 | 16 | 3.25 (0.63) | 36% under 50 | 1.10 | 5.52 / 2.53 | 21 | 2.59 (0.50) |
+| 60m H1 | 3.4 | 46% under 50 | 0.56 | 3.58 / 1.45 | 16 | 1.80 (0.53) | 28% under 50 | 0.70 | 3.51 / 1.91 | 19 | 2.19 (0.65) |
+| 60m H4 | 8.8 | 59% | 1.52 | 10.00 / 3.41 | 16 | 4.98 (0.57) | 27% under 50 | 1.47 | 7.83 / 4.21 | 19 | 4.32 (0.49) |
+
+**Under 50%, named before any run (cells that can mostly only say NOT RESOLVED or FAIL):** form A 60m H1; form B 15m H4, 30m H4,
+60m H1, 60m H4. **80% or more:** A 5m H1, 5m H4, 15m H1; B 5m H1, 5m H4, 15m H1.
+At 1m the range is about +/-0.06-0.2 bp, so power there is the share of draws whose captured gap lands at or above the edge (the
+spread comes from which IDs are planted, not from noise): 58-78% by construction of the median rule.
+The implied single-factor gap is 0.33-0.70 of the edge (about 0.4 at 5m-15m, 0.65-0.70 at 1m), not a quarter.
+**Calibration drift (shown):** the median judged gap on the 500 fresh draws differs from the 100-draw calibration median by up to
+about +/-14% in the cells with wide ranges (A 60m H4 10.0 vs 8.74; B 15m H4 2.91 vs 3.40; B 60m H4 7.83 vs 8.80); within 3% at 1m-15m H1.
+
+**Rehearsal (a): NOT MET. Stop: no run.** Of the six cells at 80%+, five gave PASS on their planted draw (A 5m H1 1.97 bp, A 5m H4
+1.65, B 5m H1 1.89, B 5m H4 1.76, B 15m H1 1.77); **form A 15m H1 (power 89%) gave FAIL**: judged gap 0.67 bp, range 0.004 to 1.34,
+edge 2.1 (planted IDs N01, P02, P03, P05, P06, P09, P14, P18, P24, S01; 16 factors; 20 votes kept). Other cells, shown: A 1m H1, 15m
+H4, 30m H1, 60m H1, 60m H4 PASS; A 1m H4 FAIL (1.53, range to 1.68 vs 1.7); A 30m H4 NOT RESOLVED; B 1m H1 / H4 FAIL (1.47, 1.36);
+B 30m H1, 60m H1 PASS; B 15m H4, 30m H4, 60m H4 NOT RESOLVED. 5 of 6 at an expected ~87% each is a plausible draw (about 1 in 3 for
+at least one miss), but the rule says every such cell must PASS, so it is not met.
+**Rehearsal (b): met.** Noise, 20 seeds x 10 cells: form A 0 PASS in 200; form B 1 PASS in 200 (60m H1, seed 17).
+**Rehearsal (c): met.** The guard checked every row at the cut, vote and percentile steps and refused a judged row; wild judged
+outcomes moved no sign, kept vote or threshold in any of the 10 bar x form tables.
+Not run: `run`. Nothing has been read on judged years.

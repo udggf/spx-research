@@ -87,3 +87,20 @@ Two weeks can only separate a gap of about 7 points a trade; the information tes
 - Reading: an 18-input ADDITIVE model (each input on its own, smooth bends, no combinations) matches the best tree model tonight (N2 0.67789 / 0.5972)
   with far fewer moving parts. In the calm third of windows (head start small, price near 0.50), its strongest 10% of picks were right 56.5%.
 - Against what was written first: Arm A confirmed (chance written 25%) and Arm B (20%) - neither happened.
+
+## RESULT stage 1b - reserved years (9 Dec 2026, 10:09 AEST): read once; interactions do NOT hold by the rule, but they help log loss on all three
+## old years; N2 (the 15 Dec main model) is the best picker in calm windows on every reserved year
+`crypto_5m_reserved_read_v1.py` (train2; early5m/reserved_read_v1.out). Frozen arms hash matched (468f9b47...). 2021: 209,156 windows (365 days);
+2022: 210,240 (365); 2024: 210,816 (366). No 2023 window built or scored. Base log loss 0.6931 each year.
+- Pooled (630,212 windows): log loss / AUC / calm-third top 10% right (22,059 picks each):
+  Arm 0 additive 0.68255 / 0.5806 / 55.1% | Arm A surfaces 0.68181 / 0.5825 / 55.4% | Arm B extra trees 0.68162 / 0.5833 / 55.8% |
+  Arm B0 stumps 0.68252 / 0.5808 / 55.5% | v2 0.68614 / 0.5657 / 52.7% | v3-5m 0.68302 / 0.5792 / 55.5% | M3-5m 0.68306 / 0.5789 / 55.4% |
+  **N2 0.68184 / 0.5832 / 57.1%** | BLEND-5m 0.68344 / 0.5769 / 54.9%.
+- By year, calm-third top 10%: N2 57.7% / 57.4% / 56.0% (2021 / 2022 / 2024) - best or tied best in each; v2 lowest every year (52.4 - 53.2%).
+- Interactions: Arm A vs Arm 0 log-loss gain +0.00073 (p 0.0000; +0.00096 / +0.00053 / +0.00071 by year); Arm B vs B0 +0.00090 (p 0.0000; +0.00085 /
+  +0.00073 / +0.00112). Calm-third top 10%: 55.4% vs 55.1% (p 0.17) and 55.8% vs 55.5% (p 0.20). **Does not hold** (not confirmed in stage 1, and
+  no gain where trades happen). Reading: on 2021 - 2024 the combinations add a small, steady amount of direction reading overall; on Mar - Oct 2026
+  they did not (-0.0002 / -0.0001); in the calm windows where the price is near 0.50 they add nothing in any period.
+- Profit stand-in (no asks in those years): at an ask near 0.51, break-even is ~52%; N2's calm-window picks at 56 - 58% would be about +8 to +12% a
+  trade IF the market priced those windows near 0.51. Not shown at real prices; the 15 Dec read (N2 main) is the test.
+- Against what was written first: written chance of an interaction confirming 20 - 25%: it did not confirm at stage 1 and does not hold here.

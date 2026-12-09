@@ -44,3 +44,18 @@ reader and year, and the owner's hand-judged read as the next input (his labels 
 
 ## Files
 `btr_train2_v1.py` (one run; refuses if `btr_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~16:15 AEST, one run, `btr_result_v1.json`): FAIL on both; nothing beats the 54% read
+104,504 grid rows. Judged half (2017, 2019, 2022):
+- A G4 (baseline): right 54.4% on 6,736 calls (15% of rows), bound 51.3-57.4%, years 52.9 / 53.2 / 56.4%. Always-up on the same rows 53.0%.
+- B HOT READER: right 52.5% on 12,367 (28%), years 50.4 / 50.4 / 56.0%, 1.9 points WORSE than G4. FAIL. It picked the 15-minute state
+  41% of the time; the other readers' good records did not carry.
+- C MODEL: right 54.8% on 9,808 (22%), bound 52.6-57.2%, years 56.0 / 53.2 / 55.1%, only +0.5 points over G4 (LEAN needed +1). FAIL.
+  Train half 85.2% right (AUC 0.75) vs judged AUC 0.509: it memorised the train years. Always-up on its rows 54.4%: nearly all its
+  "right" is the market rising. Top input VIX rank (23% of gain): calm market = call up.
+Every reader alone on the judged half: 49.1-51.5%.
+**Mechanism.** Over the next hour SPY is close to a coin; what a trend read gets right is mostly the drift up (always-up 51-59% by year).
+G4 adds about 1.4 points over always-up on the same rows; picking the hottest reader adds noise (the records are mostly luck at n = 20);
+a model learns the year's drift through VIX and does not carry. The 54% read is about as good as chart readers get on this target.
+**Next.** The owner's hand-judged trend read goes in as reader 10 on the same grid and split (rules unchanged); a read of a different
+target (direction to 15:55, the most predictable target in the index, 0.554) with the same three reads, rules first.

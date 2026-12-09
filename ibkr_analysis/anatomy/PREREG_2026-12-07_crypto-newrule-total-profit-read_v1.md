@@ -131,3 +131,11 @@
 - Reading: one hint only - trades that chase the last 1 - 5 minutes do worse than trades that go against them. p 0.01 - 0.06 among 23 looks is what luck
   gives; it is NOT acted on. The forward reads report signals split by the sign of the own 5-minute return toward the side; a rule is considered only
   if the forward gap is at least 10 points of loss rate on at least 100 trades.
+
+## Addition (9 Dec 2026, 21:24 AEST): deflated Sharpe of the live rule on the 19 backtest days (owner: "Deflated sharpe"; descriptive, no decision)
+`crypto_deflated_sharpe_v1.py` (train2, Bailey & Lopez de Prado 2014). Either model, margin 0.03: daily SR 0.626 (annualised 12.0), skew -0.46,
+kurtosis 4.49. Chance the true Sharpe is above 0 with no selection (PSR) 0.981. Deflated for the number of rules tried:
+- 20 tried (4 rules x margins 0.02-0.06), spread of those 20: luck bar 5.7 annualised, DSR 0.863. Same 20 with the no-skill spread 1/(T-1): bar 8.6, DSR 0.723.
+- 50 tried: bar 10.3, DSR 0.617. 200 tried (the crypto failed-ideas ledger): bar 12.5, DSR 0.466. 1000 tried: bar 14.7, DSR 0.319.
+- Reading: on 19 days the rule is not shown to beat luck once the whole crypto search is counted (DSR under 0.95 at every count). The live
+  rule is fixed since 7 Dec, so forward days carry no selection: the 14 Dec and 21 Dec reads also report PSR of the forward daily totals.

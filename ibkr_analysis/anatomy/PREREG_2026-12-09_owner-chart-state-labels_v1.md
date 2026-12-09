@@ -36,3 +36,6 @@ open-year hour; then the next-hour test at scale, rules first. FAIL: we look at 
 `lbq_build_train2_v1.py` (charts + key; writes `lbq_charts_v1.json` with no outcome), `LABEL_2026-12-09_chart-states_v1.html` (page),
 `lbq_score_train2_v1.py` (scorer, committed before the labels come back; one run; refuses if `lbq_result_v1.json` exists).
 Page: https://claude.ai/artifact/CyfgozNDbiMgwk8jBefMKH (slug 60fe0488-a27b-4416-b9a8-2ab247176b74), built from lbq_charts_v1.json (200 charts, 7,109 candles, no outcome). Scorer committed with this file, before any label.
+
+## CLOSED (9 Dec 2026 ~17:20 AEST): not run
+Owner: "I am not doing it makes no sense" (a trend he marks need not continue; the machine reads already show seeing the trend is not the hard part). No labels, no score; `lbq_key_v1.json` stays unread on train2.

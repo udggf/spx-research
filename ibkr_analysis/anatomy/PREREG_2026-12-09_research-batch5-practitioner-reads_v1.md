@@ -33,3 +33,16 @@ data: buyer/seller-signed option flow is now free on disk and goes into the next
 
 ## Files
 `rb5_train2_v1.py` (one run; refuses if `rb5_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~22:10 AEST, one run, `rb5_result_v1.json`): all four FAIL
+Judged (right % vs always-up on the same bars):
+1. Morning VWAP hold: 49.0% vs 52.0% (15 min), 49.8% vs 54.7% (60 min), 4,380 calls; holds above VWAP 51.3 / 54.4%, holds below 46.4 /
+   44.5%. A morning pullback that holds VWAP does not continue more than the market's drift; one that holds under VWAP tends to recover.
+2. Prior-day sweep and reclaim: 50.4% vs 55.3% (30 min) on 508 calls (0.9% coverage); reclaim of the low 55.6% (always-up level),
+   rejection at the high 45.0%.
+3. Round numbers: 49.5% vs 51.0% (15 min), 50.1% vs 50.6% (60 min). No whole-dollar effect in SPY.
+4. 80% rule: 42.7% vs 49.0% (30 min, 157 calls), 44.6% vs 49.7% to 15:55: the price kept going the way it opened, the opposite of the rule.
+**Mechanism.** The practitioner reads either equal the market's upward drift (every "up" variant lands near always-up) or lose on the
+"down" side; none adds direction. Same pattern as batches 3 and 4: in SPY 2016-2023 only the dealer-gamma state has shown a real lean.
+**Next.** The buyer-versus-seller test at down-turns, now free: the 5-minute option flow on train2 splits put volume at the ask
+(buyer started it) from at the bid (seller), which is what `wht` lacked.

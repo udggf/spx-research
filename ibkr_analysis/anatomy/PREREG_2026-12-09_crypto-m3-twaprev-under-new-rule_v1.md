@@ -57,6 +57,11 @@ the new market wording. Forward under the OLD rule (start = 60-s TWAP before the
   new process needed), timing (b), band 0.45 < ask <= 0.60, fee as above, official result where recorded, else the stand-in.
 - Read once on **22 Dec 2026 at or after 11:00 AEST**. PASS: 50+ trades, mean >= +4% a trade, t >= 1.5 with returns summed per window (coins in one window
   together) and 10,000 hour-block draws. Also report BTC + ETH and SOL + XRP apart. A PASS goes to the owner as a pilot candidate; nothing changes before.
+- (added 9 Dec 10:36 AEST, before any forward window is read) Also report, same rule, the split ADDS vs OVERLAPS: a TWAP-Rev trade OVERLAPS if the live
+  new-rule pilot's decision for the same coin and window (VPS data/newrule_paper/decisions_*.jsonl, field `side`) picked the same side; otherwise it
+  ADDS. Only ADDS is new profit for the account: a pilot candidate needs the PASS on all trades AND a positive mean on ADDS (reported with its t).
+- RESERVE (owner 9 Dec: "leave some for future test in case fail"): TWAP-Rev is not tested on 2021 - 2024 now; those years stay its untouched reserve
+  for a confirmation if the forward read passes or a redesign after a fail. See RESERVE_DATA_LEDGER_crypto_v1.md.
 
 ## Amendment 1 (9 Dec 2026, 10:31 AEST; owner "3", before any forward window is read)
 - **Interim look on 16 Dec 2026 at or after 11:00 AEST**, same computation on the windows settled by then. It DECIDES NOTHING: reported as "early look",

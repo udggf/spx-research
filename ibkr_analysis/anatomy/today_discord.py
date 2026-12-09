@@ -64,7 +64,51 @@ def wallet_usd() -> float | None:
 
 def _ledger(root: Path) -> list:
     f = root / "data" / "newrule_live" / "intents.csv"
-    return [r for r in csv.DictReader(open(f, newline="", encoding="utf-8")) if r.get("mode") == "live"] if f.exists() else []
+    return _reconcile([r for r in csv.DictReader(open(f, newline="", encoding="utf-8")) if r.get("mode") == "live"]) if f.exists() else []
+
+
+UNKNOWN = ("POST_UNKNOWN", "FILL_UNKNOWN")
+_tcache: dict = {}
+
+
+def _get_json(url: str):
+    import urllib.request
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=6) as r:
+        return json.loads(r.read().decode())
+
+
+def _reconcile(rows: list) -> list:
+    """Display only (owner 10 Dec 2026: "can you fix what shows on discord"): an order the pilot logged as unknown because the reply timed out
+    (06:30 on 10 Dec: Polymarket answered after the 3 s wait, but the orders filled) is looked up in the wallet's PUBLIC trades and, if it
+    filled, shown as filled; its P&L is the pilot's own formula (shares if won, minus cost, minus 0.07 p (1 - p) a share) once the market has
+    closed. The pilot's ledger file is never written."""
+    todo = [r for r in rows if (r.get("status") or "") in UNKNOWN and (r.get("pnl") or "") == "" and _f(r.get("t0")) > time.time() - 3 * 86400]
+    if not todo:
+        return rows
+    try:
+        if not _tcache or time.time() - _tcache["t"] > 120:
+            _tcache.update(t=time.time(), v=_get_json(f"https://data-api.polymarket.com/v2/trades?user={FUNDER}&limit=200").get("data") or [])
+        trades = _tcache["v"]
+    except Exception:
+        return rows
+    for r in todo:
+        t0 = _f(r.get("t0"))
+        fl = [t for t in trades if t.get("side") == "BUY" and str(t.get("token_id")) == str(r.get("token")) and t0 - 300 <= _f(t.get("timestamp")) <= t0 + 900]
+        if not fl:
+            continue
+        sh = sum(_f(t.get("size")) for t in fl); usd = sum(_f(t.get("size")) * _f(t.get("price")) for t in fl)
+        if sh <= 0:
+            continue
+        avg = usd / sh; fe = sh * 0.07 * avg * (1 - avg)
+        r.update(status="FILLED", fill_shares=round(sh, 4), fill_usd=round(usd, 4), fill_avg=round(avg, 4), fee=round(fe, 4), confirmed="exchange")
+        try:
+            m = _get_json(f"https://gamma-api.polymarket.com/markets/{r['market_id']}"); op = json.loads(m.get("outcomePrices") or "[]")
+            if m.get("closed") and len(op) == 2 and op[0] in ("0", "1"):
+                win = (op[0] == "1") == (r.get("side") == "UP")
+                r["pnl"] = round((sh if win else 0.0) - usd - fe, 4)
+        except Exception:
+            pass
+    return rows
 
 
 def _decisions(root: Path, hours: float = 72) -> list:
@@ -131,7 +175,8 @@ def today_text(root: Path) -> str:
     done = [r for r in filled if (r.get("pnl") or "") != ""]
     won = sum(_f(r["pnl"]) > 0 for r in done); pnl = sum(_f(r["pnl"]) for r in done)
     L.append(f"So far: **{len(td)}** orders · {len(filled)} filled · won {won} · lost {len(done) - won} · open {len(filled) - len(done)}"
-             f" · P&L **{'+' if pnl >= 0 else '-'}${abs(pnl):.2f}**")
+             f" · P&L **{'+' if pnl >= 0 else '-'}${abs(pnl):.2f}**"
+             + (f" · {nc} confirmed on the exchange after a timeout" if (nc := sum(r.get("confirmed") == "exchange" for r in td)) else ""))
 
     dec = _decisions(root); by, share, per = _profile(dec)
     if dec:

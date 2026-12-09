@@ -47,3 +47,18 @@ about +1 cent a share, partly from the trailing exit on synthetic wicks. A no-ed
 **every trade now pays 1 cent of slippage on entry and 1 on exit (2 cents a share round trip) inside R and cents; this is the judged
 number.** Rerun: no-edge seeds 7, 11, 12, 13, 14 give TIGHT +0.07 / -0.11 / -0.02 / -0.07 / -0.07R and WIDE -0.05 / -0.06 / +0.03 /
 -0.01 / 0.00R, none PASS; a planted continuation PASSes both forms. The "1 cent extra" shown line now means 3 cents in total.
+
+## RESULT (9 Dec 2026 ~23:55 AEST, one run, `orb_result_v1.json`): TIGHT FAIL; WIDE NOT RESOLVED (about zero); neither makes money
+Judged 2017 / 2019 / 2022, after 2 cents a share slippage:
+- **TIGHT** (stop under the breakout bar): 588 trades, **-0.17R a trade** (se 0.05; 95% range -0.28 to -0.07), 31% winners, -6.8 cents a
+  share. **+1R before the stop: 46%.** Years -0.24 / -0.08 / -0.21R. Train -0.14R. FAIL.
+- **WIDE** (stop at the far side of the range): 588 trades, **-0.005R** (95% range -0.10 to +0.09), 39% winners, -5.2 cents a share.
+  +1R before the stop: 45%. Years +0.01 / +0.02 / -0.05R. Train +0.04R (not significant). NOT RESOLVED, centred on zero.
+- Longs did a little better than shorts in both forms (WIDE +0.06R vs -0.07R): the market's rise, not the breakout. The post's overlap
+  check made no consistent difference (TIGHT high-overlap -0.19R vs low -0.16R; WIDE -0.04 vs +0.03).
+**Reading (not tested).** The post's own check answers itself: after a real-bodied 1-minute close outside the first 15 minutes' range,
+SPY reaches +1R before the stop less than half the time (45-46%). With a tight stop the breakout bar's own range is too small against
+SPY's one-minute noise, so the stop is hit first more often and the trail does not make it up. With a wide stop the trade is close to a
+coin. This matches the earlier ORB lines here and the deep research's sources (raw ORB in an index does not hold up). Not tested: the
+overnight high / low step (our bars are regular-session only) and option P&L (no point at about zero in the underlying).
+**Next.** Fold the small-edge research's levers into the forward record (record 1-3 day expiries too, about 0.70 delta, mid-price fills).

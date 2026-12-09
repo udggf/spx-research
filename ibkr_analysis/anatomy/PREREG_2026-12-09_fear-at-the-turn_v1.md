@@ -31,3 +31,14 @@ call the end of the hour; next would be who is trading (put vs call volume at th
 
 ## Files
 `fat_train2_v1.py` (one run; refuses if `fat_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~13:15 AEST, one run, `fat_result_v1.json`): SAME
+4,620 labelled rows on quote days (5 without a reading). Down-turns: fear RISING at 75% of them; RISING ended the hour lower 47.2%
+(1,802) vs NOT 45.8% (594), gap +1.4 points, z 0.56. Spans: 2017-18 +7.8, 2019-20 -11.2 (z -2.34), 2022-23 +4.2. Years swing from
+2018 +15.3 to 2020 -20.6. Falling hours: 47.6% vs 46.5%, z 0.5; 2017-18 the other way (-10.9). C-type and R-type alike (+2.1 / +1.1).
+**Mechanism.** Options get dearer on almost every fall (the usual link between a falling market and option prices), so "fear rising"
+mostly repeats "it fell" and splits off only the quiet quarter; and which side wins flips with the year. The size of fear at the turn
+does not call the end of the hour.
+Next (one reading, same rows): EXCESS fear, i.e. the option price rise beyond what that size of fall normally brings (fear against its
+usual amount per 0.1% of fall, from earlier days only), rules first. If that is SAME too, the option quotes we hold say nothing about the
+end of the hour, and the next input is who trades (put vs call volume), which our quote files do not hold.

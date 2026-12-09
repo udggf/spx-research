@@ -69,6 +69,7 @@ def _ledger(root: Path) -> list:
 
 UNKNOWN = ("POST_UNKNOWN", "FILL_UNKNOWN")
 _tcache: dict = {}
+_ocache: dict = {}   # market_id -> 1 / 0 once the market has closed (a closed result never changes)
 
 
 def _get_json(url: str):
@@ -102,9 +103,13 @@ def _reconcile(rows: list) -> list:
         avg = usd / sh; fe = sh * 0.07 * avg * (1 - avg)
         r.update(status="FILLED", fill_shares=round(sh, 4), fill_usd=round(usd, 4), fill_avg=round(avg, 4), fee=round(fe, 4), confirmed="exchange")
         try:
-            m = _get_json(f"https://gamma-api.polymarket.com/markets/{r['market_id']}"); op = json.loads(m.get("outcomePrices") or "[]")
-            if m.get("closed") and len(op) == 2 and op[0] in ("0", "1"):
-                win = (op[0] == "1") == (r.get("side") == "UP")
+            mid = r["market_id"]
+            if mid not in _ocache and _f(r.get("t0")) + 900 < time.time():
+                m = _get_json(f"https://gamma-api.polymarket.com/markets/{mid}"); op = json.loads(m.get("outcomePrices") or "[]")
+                if m.get("closed") and len(op) == 2 and op[0] in ("0", "1"):
+                    _ocache[mid] = int(op[0] == "1")
+            if mid in _ocache:
+                win = (_ocache[mid] == 1) == (r.get("side") == "UP")
                 r["pnl"] = round((sh if win else 0.0) - usd - fe, 4)
         except Exception:
             pass

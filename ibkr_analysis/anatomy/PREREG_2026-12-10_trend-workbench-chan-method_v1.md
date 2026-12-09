@@ -166,3 +166,7 @@ minute noise. Their own check (reading 1) is likely to sit near the "prior move 
 
 ## RESULT
 Not run. The owner runs `twb_train2_v1.py run` once, after review.
+
+## Before the run: review GO (`REVIEW_2026-12-10_twb_v1.md`)
+Fixed D1 (half-day time exit at minute 204 = 12:55, as `rb1`, was 205); D2 noted (reading 3 has no "one year carries over half the
+excess" flag; per-year numbers are written, so it is read from them in the result note). Selftest rerun after the fix.

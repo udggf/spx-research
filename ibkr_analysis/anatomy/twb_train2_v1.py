@@ -388,7 +388,7 @@ def plans(D, P, rec, m, meta):
             cap_day = d0 + 1
             if cap_day >= len(D) or meta[cap_day][1] != meta[d0][1] or meta[cap_day][0] - meta[d0][0] > 4:
                 row["status"] = "data-gap"; rows.append(row); continue
-        cap_min = (205 if D[cap_day]["half"] else CAP_MIN)
+        cap_min = (204 if D[cap_day]["half"] else CAP_MIN)                 # review D1: 12:55 on half days, as rb1
         inv, t1, t2 = plan["invalidationPrice"], plan["targets"][0]["price"], plan["targets"][1]["price"]
         px, why, de, ie, t1f = simulate_exit(D, d0, i0, dd, entry, inv, t1, t2, cap_day, cap_min)
         ex = px - dd * SLIP

@@ -53,7 +53,13 @@ def kw(p):                                                                   # b
 def estimate():
     import databento as db
     os.makedirs(QD, exist_ok=True); plan = make_plan(); json.dump(plan, open(PLAN, "w")); cl = db.Historical(friend2_key()); smp = plan[::5]; c = 0.0
-    for p in smp: c += float(cl.metadata.get_cost(**kw(p)))
+    for p in smp:
+        for i in range(4):                                                   # free call: a server error or timeout is retried
+            try:
+                c += float(cl.metadata.get_cost(**kw(p))); break
+            except Exception as ex:
+                if i == 3: raise
+                time.sleep(15 * (i + 1))
     est = dict(requests=len(plan), days=len({p["ds"] for p in plan}), sampled=len(smp), sample_usd=round(c, 4), est_total_usd=round(c * len(plan) / max(len(smp), 1), 2), cap_usd=CAP)
     json.dump(est, open(os.path.join(HERE, "wtp_estimate_v1.json"), "w"), indent=1); print(json.dumps(est))
 

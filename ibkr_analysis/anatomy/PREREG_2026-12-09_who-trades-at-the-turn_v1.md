@@ -10,7 +10,7 @@ spans (2017-18 expiry days, 2019-20, 10 Jan 2022 - 29 Dec 2023), as in `fat`. 20
 
 ## The reading
 From the paid 1-minute volume bars: same-day SPY calls and puts, whole-dollar strikes within 5 of the parity level at t, card minutes
-t-15..t. PUTSHARE = put volume / (put + call volume); no reading if under 100 contracts in all. Usual = median PUTSHARE of the 200 most
+t-15..t. PUTSHARE = put volume / (put + call volume); no reading if under 100 contracts in all (50 after amendment 1). Usual = median PUTSHARE of the 200 most
 recent EARLIER rows (strictly earlier days, any kind). HEAVY = PUTSHARE above its usual (puts being traded more than usual into the turn).
 Volume bars have no buyer / seller side (the schema with quotes starts 28 Mar 2023): heavy put volume can be buying or selling. Said now.
 
@@ -29,3 +29,9 @@ input of this family; judged when it holds 200 turns.
 
 ## Files
 `wtp_train2_v1.py` (pull), `wht_train2_v1.py` (the reading; one run; refuses if `wht_result_v1.json` exists; result read-only).
+
+## Amendment 1 (9 Dec ~11:50 AEST, before any volume is pulled or seen): trimmed to fit the cap
+The exact quote for all turns and falling hours at +/-5 strikes was US$96.73 (over the US$40 cap and over friend2's remaining credit;
+nothing bought). Owner: "Do what you recommend": DOWN-TURNS ONLY (the falling hours are dropped from this test) and strikes within 3 of
+the level (not 5); "no reading" below 50 contracts (not 100), since fewer strikes trade less. Everything else unchanged. Pull on the
+friend2 key only, hard cap US$40.

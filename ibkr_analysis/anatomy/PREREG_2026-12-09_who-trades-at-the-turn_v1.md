@@ -35,3 +35,5 @@ The exact quote for all turns and falling hours at +/-5 strikes was US$96.73 (ov
 nothing bought). Owner: "Do what you recommend": DOWN-TURNS ONLY (the falling hours are dropped from this test) and strikes within 3 of
 the level (not 5); "no reading" below 50 contracts (not 100), since fewer strikes trade less. Everything else unchanged. Pull on the
 friend2 key only, hard cap US$40.
+
+## Amendment 2 (9 Dec ~12:10 AEST, before any volume): the trimmed quote (down-turns, +/-3) was US$42.54, over the cap; nothing bought. Strikes within 2 of the level (not 3); "no reading" below 30 contracts. Everything else unchanged.

@@ -16,7 +16,7 @@ import sfi_train2_v1 as I
 import svs5_train2_v1 as S5
 import fwd_realquotes_v1 as base
 NY = "America/New_York"; QD = os.path.expanduser("~/mm/in/wtp_spy"); PLAN = os.path.join(QD, "plan.json"); SFP = os.path.join(QD, "server_failed.json")
-CAP = 40.0; PER_REQ = 0.05; SCHEMA = "ohlcv-1m"; W = 3   # owner 9 Dec: trimmed to fit US$40 (full quote US$96.73)
+CAP = 40.0; PER_REQ = 0.05; SCHEMA = "ohlcv-1m"; W = 2   # owner 9 Dec: trimmed to fit US$40 (quotes: full US$96.73; down-turns +/-3 US$42.54)
 ts = lambda day, m: (pd.Timestamp(day, tz=NY) + pd.Timedelta(minutes=int(m))).tz_convert("UTC").isoformat()
 sym = lambda exp, r, K: f"{'SPY':<6s}{exp[2:4]}{exp[5:7]}{exp[8:10]}{r}{int(round(K * 1000)):08d}"
 

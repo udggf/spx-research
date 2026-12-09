@@ -185,3 +185,21 @@ Not run: `run`. Nothing has been read on judged years.
 ## Bug clause
 A defect found after the run is written here as an erratum with its effect; the run is redone only if the defect changes which rows or
 votes are used, and both results are shown.
+
+## AMENDMENT v2 (10 Dec 2026, Claude; before any judged number; the rehearsal under v1 failed its own check)
+**What v1's rehearsal showed (`sc5_rehearsal_v1.json`, dry-run rows only):** power under 50% in 7 of 10 form A cells and 8 of 10 form B
+cells; rehearsal (a) failed (form A 15m H1, the only 80% cell, gave FAIL on a planted edge). Cause found by the builder: only 4-5
+families, two of them status groups rather than themes (S01-S04 one vote; N01-N11, i.e. ES lead, Kyle's lambda, pullbacks, pivots and
+release timing, one vote). The families without an effect vote with fitted noise signs and dilute the score; the method recovered
+about 75-85% of the planted gap. v1 is not run.
+**Changes (everything else in v1 stands):**
+1. **Family = checklist ID.** Each factor ID (P01 ... N10) is one vote: its sub-numbers (e.g. P15a/b/c) are averaged as in v1 step 4,
+   then the IDs are summed. 21-40 votes per cell instead of 4-5. No hand grouping by theme (it would be a judgment made with the
+   factor list in view); the 3-of-4 train-year sign rule stays per factor number. The v1 family table is kept for reference only.
+2. **Power is measured on what the scorecard captures.** Planting as v1 [fill 7] but in a random half of the IDs, and the planted
+   strength is set so that the median judged gap of the method's own fitted scorecard (fitted signs, kept votes, train percentiles)
+   equals the cell's edge. Power = share of 500 draws that PASS. Reason: PASS asks whether the scorecard as built earns the edge; v1
+   asked about an ideal scorecard the method cannot see. The single-factor gap this implies is reported per cell.
+3. **Cells run:** all 10 in each form, words as v1, alpha 0.05 / 10. Cells under 50% power are named before the run as cells that can
+   mostly only say NOT RESOLVED or FAIL.
+4. Rehearsal (a): every cell with v2 power 80%+ must PASS on its planted draw; if any does not, stop and report (no run). (b), (c) as v1.

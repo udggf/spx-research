@@ -1,0 +1,2301 @@
+{
+ "written": "2026-12-09 22:21:11",
+ "family_table": {
+  "P17a": {
+   "id": "P17",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P17b": {
+   "id": "P17",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P11": {
+   "id": "P11",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P04a": {
+   "id": "P04",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P04b": {
+   "id": "P04",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P03": {
+   "id": "P03",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P10": {
+   "id": "P10",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P12": {
+   "id": "P12",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P15a": {
+   "id": "P15",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P15b": {
+   "id": "P15",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P15c": {
+   "id": "P15",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P22a": {
+   "id": "P22",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P22b": {
+   "id": "P22",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P26a": {
+   "id": "P26",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "P26b": {
+   "id": "P26",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "S04": {
+   "id": "S04",
+   "family": "3. IN-SCREEN-ONLY",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N05": {
+   "id": "N05",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N08a": {
+   "id": "N08",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N08b": {
+   "id": "N08",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N10": {
+   "id": "N10",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "1m",
+    "5m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N01a": {
+   "id": "N01",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N01b": {
+   "id": "N01",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "1m",
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P01a": {
+   "id": "P01",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P01b": {
+   "id": "P01",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P02a": {
+   "id": "P02",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P02b": {
+   "id": "P02",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P05": {
+   "id": "P05",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "1m",
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P06a": {
+   "id": "P06",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P06b": {
+   "id": "P06",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P09": {
+   "id": "P09",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P13": {
+   "id": "P13",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P14a": {
+   "id": "P14",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P14b": {
+   "id": "P14",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P25": {
+   "id": "P25",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "5m",
+    "15m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "S01": {
+   "id": "S01",
+   "family": "3. IN-SCREEN-ONLY",
+   "bars": [
+    "5m",
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N03a": {
+   "id": "N03",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N03b": {
+   "id": "N03",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "5m",
+    "15m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N04a": {
+   "id": "N04",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N04b": {
+   "id": "N04",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N04c": {
+   "id": "N04",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "5m",
+    "15m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P07": {
+   "id": "P07",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P16a": {
+   "id": "P16",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P16b": {
+   "id": "P16",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P18a": {
+   "id": "P18",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P18b": {
+   "id": "P18",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P24a": {
+   "id": "P24",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P24b": {
+   "id": "P24",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P29a": {
+   "id": "P29",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "P29b": {
+   "id": "P29",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "P30": {
+   "id": "P30",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "S02a": {
+   "id": "S02",
+   "family": "3. IN-SCREEN-ONLY",
+   "bars": [
+    "15m",
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "S02b": {
+   "id": "S02",
+   "family": "3. IN-SCREEN-ONLY",
+   "bars": [
+    "15m",
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N06": {
+   "id": "N06",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "15m",
+    "30m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P08a": {
+   "id": "P08",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P08b": {
+   "id": "P08",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P08c": {
+   "id": "P08",
+   "family": "Pullbacks and bar structure (free)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P19": {
+   "id": "P19",
+   "family": "Time, volatility and option-market (free)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "P27a": {
+   "id": "P27",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "P27b": {
+   "id": "P27",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "P28": {
+   "id": "P28",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "P31": {
+   "id": "P31",
+   "family": "Cross-market (moomoo, from Nov 2018)",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": true,
+   "forms": "B"
+  },
+  "S03": {
+   "id": "S03",
+   "family": "3. IN-SCREEN-ONLY",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N02": {
+   "id": "N02",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N07a": {
+   "id": "N07",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N07b": {
+   "id": "N07",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N07c": {
+   "id": "N07",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N09a": {
+   "id": "N09",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N09b": {
+   "id": "N09",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  },
+  "N09c": {
+   "id": "N09",
+   "family": "4. NOT-TESTED, Free",
+   "bars": [
+    "30m",
+    "60m"
+   ],
+   "moomoo": false,
+   "forms": "A, B"
+  }
+ },
+ "votes_per_cell": {
+  "A|1m": {
+   "3. IN-SCREEN-ONLY": 1,
+   "4. NOT-TESTED, Free": 6,
+   "Pullbacks and bar structure (free)": 10,
+   "Time, volatility and option-market (free)": 4,
+   "total": 21
+  },
+  "A|5m": {
+   "3. IN-SCREEN-ONLY": 2,
+   "4. NOT-TESTED, Free": 11,
+   "Pullbacks and bar structure (free)": 20,
+   "Time, volatility and option-market (free)": 4,
+   "total": 37
+  },
+  "A|15m": {
+   "3. IN-SCREEN-ONLY": 3,
+   "4. NOT-TESTED, Free": 8,
+   "Pullbacks and bar structure (free)": 16,
+   "Time, volatility and option-market (free)": 6,
+   "total": 33
+  },
+  "A|30m": {
+   "3. IN-SCREEN-ONLY": 4,
+   "4. NOT-TESTED, Free": 8,
+   "Pullbacks and bar structure (free)": 8,
+   "Time, volatility and option-market (free)": 7,
+   "total": 27
+  },
+  "A|60m": {
+   "3. IN-SCREEN-ONLY": 3,
+   "4. NOT-TESTED, Free": 10,
+   "Pullbacks and bar structure (free)": 13,
+   "Time, volatility and option-market (free)": 3,
+   "total": 29
+  },
+  "B|1m": {
+   "3. IN-SCREEN-ONLY": 1,
+   "4. NOT-TESTED, Free": 6,
+   "Cross-market (moomoo, from Nov 2018)": 2,
+   "Pullbacks and bar structure (free)": 10,
+   "Time, volatility and option-market (free)": 4,
+   "total": 23
+  },
+  "B|5m": {
+   "3. IN-SCREEN-ONLY": 2,
+   "4. NOT-TESTED, Free": 11,
+   "Cross-market (moomoo, from Nov 2018)": 3,
+   "Pullbacks and bar structure (free)": 20,
+   "Time, volatility and option-market (free)": 4,
+   "total": 40
+  },
+  "B|15m": {
+   "3. IN-SCREEN-ONLY": 3,
+   "4. NOT-TESTED, Free": 8,
+   "Cross-market (moomoo, from Nov 2018)": 4,
+   "Pullbacks and bar structure (free)": 16,
+   "Time, volatility and option-market (free)": 6,
+   "total": 37
+  },
+  "B|30m": {
+   "3. IN-SCREEN-ONLY": 4,
+   "4. NOT-TESTED, Free": 8,
+   "Cross-market (moomoo, from Nov 2018)": 7,
+   "Pullbacks and bar structure (free)": 8,
+   "Time, volatility and option-market (free)": 7,
+   "total": 34
+  },
+  "B|60m": {
+   "3. IN-SCREEN-ONLY": 3,
+   "4. NOT-TESTED, Free": 10,
+   "Cross-market (moomoo, from Nov 2018)": 4,
+   "Pullbacks and bar structure (free)": 13,
+   "Time, volatility and option-market (free)": 3,
+   "total": 33
+  }
+ },
+ "year_info": {
+  "2016": {
+   "days": 251,
+   "vix": 15.842182159423828
+  },
+  "2017": {
+   "days": 249,
+   "vix": 11.102190971374512
+  },
+  "2018": {
+   "days": 248,
+   "vix": 16.582550048828125
+  },
+  "2019": {
+   "days": 249,
+   "vix": 15.43404769897461
+  },
+  "2020": {
+   "days": 246,
+   "vix": 29.37242889404297
+  },
+  "2022": {
+   "days": 245,
+   "vix": 25.76918601989746
+  },
+  "2023": {
+   "days": 248,
+   "vix": 16.920198440551758
+  }
+ },
+ "dry_rows": {
+  "1m": {
+   "rows": 381232,
+   "per_year": {
+    "2016": 96364,
+    "2018": 95212,
+    "2020": 94444,
+    "2023": 95212
+   }
+  },
+  "5m": {
+   "rows": 75388,
+   "per_year": {
+    "2016": 19056,
+    "2018": 18828,
+    "2020": 18676,
+    "2023": 18828
+   }
+  },
+  "15m": {
+   "rows": 24745,
+   "per_year": {
+    "2016": 6255,
+    "2018": 6180,
+    "2020": 6130,
+    "2023": 6180
+   }
+  },
+  "30m": {
+   "rows": 11840,
+   "per_year": {
+    "2016": 2993,
+    "2018": 2957,
+    "2020": 2933,
+    "2023": 2957
+   }
+  },
+  "60m": {
+   "rows": 5886,
+   "per_year": {
+    "2016": 1488,
+    "2018": 1470,
+    "2020": 1458,
+    "2023": 1470
+   }
+  }
+ },
+ "power": {
+  "A|1m|H1": {
+   "power": 0.324,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 1.6,
+   "median_judged_gap": 1.324,
+   "median_se": 0.029,
+   "median_planted_factors": 10.0,
+   "median_alone_gap_share_of_edge": 0.606,
+   "seconds": 264
+  },
+  "A|1m|H4": {
+   "power": 0.32,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 1.7,
+   "median_judged_gap": 1.385,
+   "median_se": 0.071,
+   "median_planted_factors": 10.0,
+   "median_alone_gap_share_of_edge": 0.606,
+   "seconds": 260
+  },
+  "A|5m|H1": {
+   "power": 0.5,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 1.8,
+   "median_judged_gap": 1.535,
+   "median_se": 0.136,
+   "median_planted_factors": 15.0,
+   "median_alone_gap_share_of_edge": 0.358,
+   "seconds": 65
+  },
+  "A|5m|H4": {
+   "power": 0.764,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 2.2,
+   "median_judged_gap": 1.796,
+   "median_se": 0.385,
+   "median_planted_factors": 22.0,
+   "median_alone_gap_share_of_edge": 0.396,
+   "seconds": 68
+  },
+  "A|15m|H1": {
+   "power": 0.868,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 2.1,
+   "median_judged_gap": 1.736,
+   "median_se": 0.396,
+   "median_planted_factors": 19.0,
+   "median_alone_gap_share_of_edge": 0.397,
+   "seconds": 22
+  },
+  "A|15m|H4": {
+   "power": 0.418,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 3.4,
+   "median_judged_gap": 2.805,
+   "median_se": 1.191,
+   "median_planted_factors": 14.0,
+   "median_alone_gap_share_of_edge": 0.397,
+   "seconds": 21
+  },
+  "A|30m|H1": {
+   "power": 0.382,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 2.5,
+   "median_judged_gap": 1.752,
+   "median_se": 0.772,
+   "median_planted_factors": 12.0,
+   "median_alone_gap_share_of_edge": 0.424,
+   "seconds": 10
+  },
+  "A|30m|H4": {
+   "power": 0.188,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 5.2,
+   "median_judged_gap": 3.459,
+   "median_se": 2.027,
+   "median_planted_factors": 15.0,
+   "median_alone_gap_share_of_edge": 0.424,
+   "seconds": 10
+  },
+  "A|60m|H1": {
+   "power": 0.192,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 3.4,
+   "median_judged_gap": 2.385,
+   "median_se": 1.482,
+   "median_planted_factors": 16.0,
+   "median_alone_gap_share_of_edge": 0.399,
+   "seconds": 4
+  },
+  "A|60m|H4": {
+   "power": 0.302,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 8.8,
+   "median_judged_gap": 6.982,
+   "median_se": 3.377,
+   "median_planted_factors": 16.0,
+   "median_alone_gap_share_of_edge": 0.399,
+   "seconds": 4
+  },
+  "B|1m|H1": {
+   "power": 0.114,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 1.6,
+   "median_judged_gap": 1.162,
+   "median_se": 0.038,
+   "median_planted_factors": 8.0,
+   "median_alone_gap_share_of_edge": 0.574,
+   "seconds": 148
+  },
+  "B|1m|H4": {
+   "power": 0.296,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 1.7,
+   "median_judged_gap": 1.251,
+   "median_se": 0.096,
+   "median_planted_factors": 8.0,
+   "median_alone_gap_share_of_edge": 0.574,
+   "seconds": 157
+  },
+  "B|5m|H1": {
+   "power": 0.488,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 1.8,
+   "median_judged_gap": 1.432,
+   "median_se": 0.185,
+   "median_planted_factors": 15.0,
+   "median_alone_gap_share_of_edge": 0.438,
+   "seconds": 37
+  },
+  "B|5m|H4": {
+   "power": 0.68,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 2.2,
+   "median_judged_gap": 1.669,
+   "median_se": 0.489,
+   "median_planted_factors": 15.0,
+   "median_alone_gap_share_of_edge": 0.438,
+   "seconds": 37
+  },
+  "B|15m|H1": {
+   "power": 0.632,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 2.1,
+   "median_judged_gap": 1.606,
+   "median_se": 0.53,
+   "median_planted_factors": 12.0,
+   "median_alone_gap_share_of_edge": 0.366,
+   "seconds": 13
+  },
+  "B|15m|H4": {
+   "power": 0.182,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 3.4,
+   "median_judged_gap": 2.451,
+   "median_se": 1.491,
+   "median_planted_factors": 14.0,
+   "median_alone_gap_share_of_edge": 0.4,
+   "seconds": 13
+  },
+  "B|30m|H1": {
+   "power": 0.154,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 2.5,
+   "median_judged_gap": 1.451,
+   "median_se": 1.046,
+   "median_planted_factors": 15.0,
+   "median_alone_gap_share_of_edge": 0.385,
+   "seconds": 6
+  },
+  "B|30m|H4": {
+   "power": 0.066,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 5.2,
+   "median_judged_gap": 2.932,
+   "median_se": 2.588,
+   "median_planted_factors": 14.0,
+   "median_alone_gap_share_of_edge": 0.385,
+   "seconds": 6
+  },
+  "B|60m|H1": {
+   "power": 0.058,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 3.4,
+   "median_judged_gap": 1.895,
+   "median_se": 1.959,
+   "median_planted_factors": 13.0,
+   "median_alone_gap_share_of_edge": 0.452,
+   "seconds": 3
+  },
+  "B|60m|H4": {
+   "power": 0.092,
+   "draws": 500,
+   "skipped": 0,
+   "edge_bp": 8.8,
+   "median_judged_gap": 5.001,
+   "median_se": 4.21,
+   "median_planted_factors": 14.0,
+   "median_alone_gap_share_of_edge": 0.384,
+   "seconds": 3
+  }
+ },
+ "rehearsal_b_words": {
+  "A|1m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "A|1m|H4": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "A|5m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "A|5m|H4": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "A|15m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "A|15m|H4": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "A|30m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "A|30m|H4": [
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "A|60m|H1": [
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "A|60m|H4": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "B|1m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "B|1m|H4": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "B|5m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "B|5m|H4": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "PASS",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "B|15m|H1": [
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL"
+  ],
+  "B|15m|H4": [
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "B|30m|H1": [
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "B|30m|H4": [
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL"
+  ],
+  "B|60m|H1": [
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED"
+  ],
+  "B|60m|H4": [
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL",
+   "NOT RESOLVED",
+   "NOT RESOLVED",
+   "FAIL"
+  ]
+ },
+ "rehearsal_a": {
+  "A|1m|H1": {
+   "WORD": "FAIL",
+   "gap_bp": 0.9245,
+   "range95": [
+    0.857,
+    0.992
+   ],
+   "luck_p95": 0.047339999999999986,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     1
+    ],
+    "4. NOT-TESTED, Free": [
+     5,
+     6
+    ],
+    "Pullbacks and bar structure (free)": [
+     10,
+     10
+    ],
+    "Time, volatility and option-market (free)": [
+     4,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.324
+  },
+  "A|1m|H4": {
+   "WORD": "FAIL",
+   "gap_bp": 0.8785,
+   "range95": [
+    0.706,
+    1.051
+   ],
+   "luck_p95": 0.10656999999999997,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     1
+    ],
+    "4. NOT-TESTED, Free": [
+     6,
+     6
+    ],
+    "Pullbacks and bar structure (free)": [
+     10,
+     10
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.32
+  },
+  "A|5m|H1": {
+   "WORD": "FAIL",
+   "gap_bp": 1.2217,
+   "range95": [
+    0.969,
+    1.474
+   ],
+   "luck_p95": 0.38521,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     2
+    ],
+    "4. NOT-TESTED, Free": [
+     11,
+     11
+    ],
+    "Pullbacks and bar structure (free)": [
+     18,
+     20
+    ],
+    "Time, volatility and option-market (free)": [
+     4,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.5
+  },
+  "A|5m|H4": {
+   "WORD": "FAIL",
+   "gap_bp": 1.1756,
+   "range95": [
+    0.511,
+    1.84
+   ],
+   "luck_p95": 0.6476749999999996,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     2
+    ],
+    "4. NOT-TESTED, Free": [
+     9,
+     11
+    ],
+    "Pullbacks and bar structure (free)": [
+     14,
+     20
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.764
+  },
+  "A|15m|H1": {
+   "WORD": "FAIL",
+   "gap_bp": 1.232,
+   "range95": [
+    0.428,
+    2.036
+   ],
+   "luck_p95": 0.9028049999999995,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     3,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     8,
+     8
+    ],
+    "Pullbacks and bar structure (free)": [
+     11,
+     16
+    ],
+    "Time, volatility and option-market (free)": [
+     6,
+     6
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.868
+  },
+  "A|15m|H4": {
+   "WORD": "FAIL",
+   "gap_bp": 0.743,
+   "range95": [
+    -1.475,
+    2.961
+   ],
+   "luck_p95": 2.1271149999999994,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     6,
+     8
+    ],
+    "Pullbacks and bar structure (free)": [
+     11,
+     16
+    ],
+    "Time, volatility and option-market (free)": [
+     6,
+     6
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.418
+  },
+  "A|30m|H1": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 1.922,
+   "range95": [
+    0.368,
+    3.476
+   ],
+   "luck_p95": 1.2411949999999996,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     4
+    ],
+    "4. NOT-TESTED, Free": [
+     5,
+     8
+    ],
+    "Pullbacks and bar structure (free)": [
+     6,
+     8
+    ],
+    "Time, volatility and option-market (free)": [
+     6,
+     7
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.382
+  },
+  "A|30m|H4": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 3.1002,
+   "range95": [
+    -1.274,
+    7.474
+   ],
+   "luck_p95": 2.775904999999999,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     4
+    ],
+    "4. NOT-TESTED, Free": [
+     6,
+     8
+    ],
+    "Pullbacks and bar structure (free)": [
+     3,
+     8
+    ],
+    "Time, volatility and option-market (free)": [
+     1,
+     7
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.188
+  },
+  "A|60m|H1": {
+   "WORD": "FAIL",
+   "gap_bp": 0.6981,
+   "range95": [
+    -1.88,
+    3.276
+   ],
+   "luck_p95": 2.2827049999999987,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     9,
+     10
+    ],
+    "Pullbacks and bar structure (free)": [
+     7,
+     13
+    ],
+    "Time, volatility and option-market (free)": [
+     1,
+     3
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.192
+  },
+  "A|60m|H4": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 5.9053,
+   "range95": [
+    -0.948,
+    12.759
+   ],
+   "luck_p95": 6.993084999999999,
+   "planted_families": [
+    "Pullbacks and bar structure (free)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     8,
+     10
+    ],
+    "Pullbacks and bar structure (free)": [
+     9,
+     13
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     3
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.302
+  },
+  "B|1m|H1": {
+   "WORD": "FAIL",
+   "gap_bp": 0.9609,
+   "range95": [
+    0.886,
+    1.036
+   ],
+   "luck_p95": 0.29036,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     1
+    ],
+    "4. NOT-TESTED, Free": [
+     5,
+     6
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     2,
+     2
+    ],
+    "Pullbacks and bar structure (free)": [
+     7,
+     10
+    ],
+    "Time, volatility and option-market (free)": [
+     4,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.114
+  },
+  "B|1m|H4": {
+   "WORD": "FAIL",
+   "gap_bp": 1.2447,
+   "range95": [
+    1.049,
+    1.44
+   ],
+   "luck_p95": 0.36612999999999996,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     0,
+     1
+    ],
+    "4. NOT-TESTED, Free": [
+     5,
+     6
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     2,
+     2
+    ],
+    "Pullbacks and bar structure (free)": [
+     8,
+     10
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.296
+  },
+  "B|5m|H1": {
+   "WORD": "PASS",
+   "gap_bp": 1.5854,
+   "range95": [
+    1.225,
+    1.946
+   ],
+   "luck_p95": 0.31093499999999996,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     2
+    ],
+    "4. NOT-TESTED, Free": [
+     9,
+     11
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     3,
+     3
+    ],
+    "Pullbacks and bar structure (free)": [
+     11,
+     20
+    ],
+    "Time, volatility and option-market (free)": [
+     4,
+     4
+    ]
+   },
+   "equal_points_word": "PASS",
+   "power": 0.488
+  },
+  "B|5m|H4": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 1.2777,
+   "range95": [
+    0.263,
+    2.292
+   ],
+   "luck_p95": 0.8174099999999996,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     2
+    ],
+    "4. NOT-TESTED, Free": [
+     6,
+     11
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     3,
+     3
+    ],
+    "Pullbacks and bar structure (free)": [
+     12,
+     20
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     4
+    ]
+   },
+   "equal_points_word": "FAIL",
+   "power": 0.68
+  },
+  "B|15m|H1": {
+   "WORD": "PASS",
+   "gap_bp": 1.8828,
+   "range95": [
+    0.738,
+    3.027
+   ],
+   "luck_p95": 1.1030449999999998,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     6,
+     8
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     3,
+     4
+    ],
+    "Pullbacks and bar structure (free)": [
+     8,
+     16
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     6
+    ]
+   },
+   "equal_points_word": "PASS",
+   "power": 0.632
+  },
+  "B|15m|H4": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 2.386,
+   "range95": [
+    -0.374,
+    5.146
+   ],
+   "luck_p95": 2.8853099999999983,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     2,
+     8
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     4,
+     4
+    ],
+    "Pullbacks and bar structure (free)": [
+     8,
+     16
+    ],
+    "Time, volatility and option-market (free)": [
+     3,
+     6
+    ]
+   },
+   "equal_points_word": "PASS",
+   "power": 0.182
+  },
+  "B|30m|H1": {
+   "WORD": "PASS",
+   "gap_bp": 2.6881,
+   "range95": [
+    0.672,
+    4.704
+   ],
+   "luck_p95": 1.5951449999999998,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     4
+    ],
+    "4. NOT-TESTED, Free": [
+     5,
+     8
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     5,
+     7
+    ],
+    "Pullbacks and bar structure (free)": [
+     4,
+     8
+    ],
+    "Time, volatility and option-market (free)": [
+     7,
+     7
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.154
+  },
+  "B|30m|H4": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 4.602,
+   "range95": [
+    -0.725,
+    9.929
+   ],
+   "luck_p95": 4.814664999999999,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     4
+    ],
+    "4. NOT-TESTED, Free": [
+     4,
+     8
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     3,
+     7
+    ],
+    "Pullbacks and bar structure (free)": [
+     3,
+     8
+    ],
+    "Time, volatility and option-market (free)": [
+     6,
+     7
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.066
+  },
+  "B|60m|H1": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 0.8757,
+   "range95": [
+    -3.194,
+    4.946
+   ],
+   "luck_p95": 3.600034999999999,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     2,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     6,
+     10
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     1,
+     4
+    ],
+    "Pullbacks and bar structure (free)": [
+     8,
+     13
+    ],
+    "Time, volatility and option-market (free)": [
+     1,
+     3
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.058
+  },
+  "B|60m|H4": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 7.2252,
+   "range95": [
+    -1.24,
+    15.69
+   ],
+   "luck_p95": 6.841075,
+   "planted_families": [
+    "Cross-market (moomoo, from Nov 2018)",
+    "4. NOT-TESTED, Free"
+   ],
+   "votes_per_family": {
+    "3. IN-SCREEN-ONLY": [
+     1,
+     3
+    ],
+    "4. NOT-TESTED, Free": [
+     7,
+     10
+    ],
+    "Cross-market (moomoo, from Nov 2018)": [
+     1,
+     4
+    ],
+    "Pullbacks and bar structure (free)": [
+     5,
+     13
+    ],
+    "Time, volatility and option-market (free)": [
+     1,
+     3
+    ]
+   },
+   "equal_points_word": "NOT RESOLVED",
+   "power": 0.092
+  }
+ },
+ "rehearsal_c": {
+  "judged_outcomes_change_nothing": {
+   "A|1m": true,
+   "A|5m": true,
+   "A|15m": true,
+   "A|30m": true,
+   "A|60m": true,
+   "B|1m": true,
+   "B|5m": true,
+   "B|15m": true,
+   "B|30m": true,
+   "B|60m": true
+  },
+  "guard_refuses_a_judged_row": true,
+  "rows_checked": {
+   "cut": 18716789,
+   "vote": 1079215276,
+   "percentile": 1829583792
+  }
+ },
+ "REHEARSAL": {
+  "a_planted_PASS_where_power_ge_80": false,
+  "a_cells_checked": [
+   "A|15m|H1"
+  ],
+  "b_noise_PASS_per_form": {
+   "A": 0,
+   "B": 1
+  },
+  "b_ok_per_form": {
+   "A": true,
+   "B": true
+  },
+  "c_ok": true,
+  "under_50": {
+   "A": [
+    "A|1m|H1",
+    "A|1m|H4",
+    "A|15m|H4",
+    "A|30m|H1",
+    "A|30m|H4",
+    "A|60m|H1",
+    "A|60m|H4"
+   ],
+   "B": [
+    "B|1m|H1",
+    "B|1m|H4",
+    "B|5m|H1",
+    "B|15m|H4",
+    "B|30m|H1",
+    "B|30m|H4",
+    "B|60m|H1",
+    "B|60m|H4"
+   ]
+  }
+ },
+ "seconds": 1407
+}

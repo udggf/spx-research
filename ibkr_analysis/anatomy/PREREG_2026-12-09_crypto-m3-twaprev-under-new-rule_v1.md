@@ -31,3 +31,29 @@ the new market wording. Forward under the OLD rule (start = 60-s TWAP before the
 ## Expected, written first
 - Timing (a) old rule ~60% (its own history). New rule: the 60-s average at the end smooths the finish, so ~57 - 60%. Timing (b) loses the last 5 s
   of the reversal: ~55 - 58%. Chance of WORKS ~40%.
+
+## RESULT (9 Dec 2026, 10:24 AEST): WORKS FOR DIRECTION under the new rule; thin margin over the price; 19 real-ask trades too few to judge
+`crypto_m3_twaprev_newrule_v1.py` (train2; early15m/twaprev_newrule_v1.out).
+- History BTC + ETH 1 Jan 2025 - 6 Dec 2026, 135,360 windows (old and new labels agree on 96.4%):
+
+  | period | (a) signals | (a) OLD rule | (a) NEW rule | (b) pre-open signals | (b) NEW rule |
+  |---|---|---|---|---|---|
+  | 2025 H1 | 1,254 | 56.1% | 56.6% | 1,264 | 55.2% |
+  | 2025 H2 | 1,207 | 58.4% | 58.2% | 1,231 | 57.1% |
+  | 2026 H1 | 1,252 | 62.6% | 63.5% | 1,266 | 61.8% |
+  | 2026 Jul - 6 Dec | 1,026 | 59.2% | 59.5% | 1,011 | 59.1% |
+  | pooled | 4,739 | 59.1% | 59.5% | 4,772 | **58.3%** |
+
+  BTC 57.8% (2,416), ETH 58.8% (2,356). **WORKS FOR DIRECTION (timing b): YES** (58.3% >= 57%, every half-year >= 55%; 2025 H1 55.2% is close).
+  The new rule does not hurt it: (a) new 59.5% vs old 59.1%. Moving the decision 5 s earlier costs about 1 point. SOL + XRP 14 Nov - 6 Dec: (b) 55.1% (158).
+- Real asks, new rule, pre-open books 7 - 9 Dec (descriptive): 20 signals in 676 settled coin-windows; 19 in the 45 - 60c band: won 68%, mean ask 0.555,
+  +22.5% a trade (+4.27 stakes); BTC 4, ETH 4, SOL 6 (-9.5%), XRP 5.
+- Reading: at a typical ask of ~0.555 the break-even is ~0.56 - 0.57 after fee; the history hit rate (58.3%) is only ~1.5 - 2 points above it. Under the old
+  rule the same signal at real prices earned about nothing. 19 trades say nothing yet. Per the rule above: a forward test at the ask, never a pilot from here.
+- Against what was written first: new rule ~57 - 60% (59.5%, as expected); pre-open 55 - 58% (58.3%, top of the range).
+
+## FORWARD READ (written 9 Dec 10:24 AEST, before any forward window counts)
+- Windows from 9 Dec 10:30 AEST (t0 >= 1797215400) on, four coins, the newrule_after recorder's books at 3.5 s before the open (records every window; no
+  new process needed), timing (b), band 0.45 < ask <= 0.60, fee as above, official result where recorded, else the stand-in.
+- Read once on **22 Dec 2026 at or after 11:00 AEST**. PASS: 50+ trades, mean >= +4% a trade, t >= 1.5 with returns summed per window (coins in one window
+  together) and 10,000 hour-block draws. Also report BTC + ETH and SOL + XRP apart. A PASS goes to the owner as a pilot candidate; nothing changes before.

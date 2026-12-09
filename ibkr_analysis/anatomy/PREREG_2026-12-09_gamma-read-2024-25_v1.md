@@ -36,3 +36,19 @@ the forward record. NOT RESOLVED or FAIL: the forward record decides (its rules 
 
 ## Rehearsal (before the run)
 The same script with the window set to 2023 (open, seen) and 300 shuffles, in `train2:~/mm/ag_work/audit_20261209/g25_rehearsal.py`: ran cleanly, 202 calls in 2023, shuffle median 50.5%. At that rate 2 Jan 2024 - 31 Oct 2025 gives about 370 calls, so power is below the audit's 80% (about 65-70% if the true rate is 55.8%).
+
+## RESULT (9 Dec 2026 ~22:45 AEST, one run, `g25_result_v1.json`): PASS by the written test; but no money in it, and only the up side held
+2 Jan 2024 - 31 Oct 2025: 461 days, 515 calls on 127 days.
+- **Primary:** right 55.5% vs the day-shuffle median 51.1% (95th 54.6%), **p 0.023 -> PASS**. Years 2024 56.8% (213), 2025 54.6% (302).
+- Up calls 60.3% right (317); **down calls 48.0% (198), below a coin.** Always-up on the same bars 57.1%, i.e. above the rule's 55.5%.
+- **Size of the move: next hour +0.34 bp a call (shuffle p 0.46); to 15:55 -2.63 bp (p 0.78), hit 52.6% (p 0.36).** No money signal.
+**Reading (not tested).** The rule picks the right moments in one sense: the days and hours it fires on are up-hours far more often
+than random days' same hours (57% vs 51%), which is why it beats the shuffle. But that is the up side only: a big move up on a
+low-gamma day kept going more often than not (60%), a big move down did not (48%). And the moves it catches are no larger on average
+than chance, so after an option's spread and decay nothing is left. On 2016-2023 both sides worked; in 2024-25 the down side did not,
+which may be the daily same-day options changing how dealers' hedging shows up on falls, or plain noise on 198 calls.
+**Verdict for use.** The written test passes, so the direction lead is confirmed in the sense it was asked; it is not a trading edge
+as it stands (mean move ~0, down side failing). 2024-25 is now spent for this rule.
+**Next.** Revise the forward record's rules before more data comes in (the audit's points: all hours, read by trade count, commission,
+ex-dividend days, and the mean-move measure as primary), and add the up-side-only form as its own forward rule (seen here, so judged
+forward only).

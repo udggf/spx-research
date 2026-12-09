@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 AEST = timezone(timedelta(hours=10))
-VAULT_CAP_USD = 105.0         # owner raised 75 -> 105 on 9 Dec 2026 11:06 AEST (LEDGER.md); change here if the vault cap changes
+VAULT_CAP_USD = 120.0         # owner: 105 -> 120 on 10 Dec 2026 08:14 AEST ("120 update"); was 75 -> 105 on 9 Dec; change here if the vault cap changes
 ACCEPTED = ("FILLED", "PARTIAL", "NOT_FILLED")
 COINS = ("BTC", "ETH", "SOL", "XRP")
 # Wallet (owner 9 Dec: "when wallet reaches $100 we raise the stake to $4"): the PUBLIC funder address (as in the weather repo's

@@ -48,3 +48,19 @@ owner's yes). Batch 3: 1M-OPEN-RUN (local data). PASS: one read on 2024-25, rule
 
 ## Files
 `rb1_train2_v1.py` (one run; refuses if `rb1_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~18:50 AEST, one run, `rb1_result_v1.json`): FAIL on all four cells; clean pushes REVERSE at the next bar
+1,749 days (13 half days). Judged half (2017, 2019, 2022):
+- 15M-NB-PATH, next 15m: right 49.1% on 1,390 calls (7.5% of bars, under the 10% floor), always-up 51.5%, -2.4 points, LCB 46.6%;
+  years 43.4 / 50.2 / 52.8%. Down calls 47.1% right.
+- 15M-NB-PATH, next 60m: 51.7%, always-up 54.0%, -2.3 points; years 45.8 / 48.8 / 58.4% (2022 only, the falling year).
+- 5M-META-STEADY, next 5m: 47.1% on 2,588 calls (4.6%), always-up 50.6%, -3.6 points, LCB 45.2%; years 44.6 / 43.9 / 51.4%.
+- 5M-META-STEADY, next 20m: 49.7%, always-up 51.9%, -2.2 points.
+Train half the same way round (15m next bar 49.5%, 5m next bar 48.2%): not a judged-half accident.
+**Mechanism.** A clean, steady 5- or 15-minute push in SPY is more often followed by a step back than by more of the same: at these
+lengths SPY mean-reverts (the report itself says reversion is strongest near 15 minutes). The filters (steady path, no single-minute
+jump, no volume climax, close at the extreme) pick exactly the bars that look most like continuation and they reverse slightly more
+than chance (about 2-3 points beyond a coin once ties are counted wrong). They only "work" in 2022 at 60m, i.e. in a falling year.
+**Next.** (1) The report's batch 2, 1H-GEX-GTBR, needs a daily GEX and VIX series: check what is already on disk; a download needs the
+owner's yes. (2) The reversal seen here is NOT a finding yet (seen on these years); if wanted, a fade of these same bars goes in with
+rules first and is judged only on years not looked at for it.

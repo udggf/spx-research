@@ -1,4 +1,4 @@
-# PREREG: Polymarket S&P 500 daily Up / Down - buy the favourite late in the day, forward record (written 9 Dec 2026, ~18:40 AEST, BEFORE any recorded row)
+# PREREG: Polymarket S&P 500 daily Up / Down - buy the favourite late in the day, forward record (written 9 Dec 2026, ~18:12 AEST, BEFORE any recorded row; time corrected from a guessed ~18:40)
 
 Owner, 9 Dec 2026: "1" (forward only; the reserved year stays closed).
 Origin: PREREG_2026-12-09_polymarket-spx-daily-updown-screen_v1.md, description line only (not a rule there): every taker BUY of

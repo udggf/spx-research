@@ -43,7 +43,7 @@ offset; day-clustered SE. "Knows more than the price" = coefficient > 0 at one-s
 ## Not counted
 Polymarket shows past trades, not past asks; a trade price is the best real price evidence it keeps. Fills of our own size are not proven.
 
-## RESULT (9 Dec 2026, ~18:25 AEST; train2, pm_spx_updown_screen_v1.py): NO LEAD - the price knows more than the simple S&P chance
+## RESULT (9 Dec 2026, ~18:11 AEST, corrected from a guessed ~18:25; train2, pm_spx_updown_screen_v1.py): NO LEAD - the price knows more than the simple S&P chance
 - Fit (2016-2020, 2022-2023, 131,058 rows): a +0.055, b 2.236; calibrated within ~3-5 points in every bin.
 - 26 markets, 3,479 trades; 2,018 taker BUYs in the session. SPY close vs prior close matched the official SPX result on 23 of 26 days.
 - MAIN (first qualifying trade a day, cap 0.60): 18 bets, won 50.0%, mean price 0.384, +31.8% a bet, +5.7 stakes, day-t 0.83 (noise).

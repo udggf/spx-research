@@ -201,9 +201,18 @@ def today_charts(root: Path) -> list:
     nxt = math.ceil(now / 900) * 900; ts = [nxt + 900 * k for k in range(16)]
     ps = [_p_window(by, share, datetime.fromtimestamp(t, AEST).hour) for t in ts] if dec else [0.0] * 16
     labs = [datetime.fromtimestamp(t, AEST).strftime("%H:%M") for t in ts]
-    px.bar(range(16), [p * 100 for p in ps], color=[WIN if p >= 0.3 else "#A7D7B8" for p in ps], width=0.75)
-    for i, p in enumerate(ps):
-        px.text(i, p * 100 + 1.5, f"{p:.0%}", ha="center", fontsize=8.5, color=INK)
+    # one flat line per hour (each hour's windows share one chance), labelled once in the middle of its run
+    xs3 = [i - 0.5 for i in range(16)] + [15.5]; ys3 = [p * 100 for p in ps] + [ps[-1] * 100]
+    px.step(xs3, ys3, where="post", color=WIN, lw=2.6)
+    px.fill_between(xs3, ys3, step="post", color=WIN, alpha=0.12)
+    i = 0
+    while i < 16:
+        j = i
+        while j + 1 < 16 and abs(ps[j + 1] - ps[i]) < 1e-12: j += 1
+        px.text((i + j) / 2, ps[i] * 100 + 2, f"{ps[i]:.0%}", ha="center", va="bottom", fontsize=11, fontweight="bold", color=INK)
+        if i > 0: px.axvline(i - 0.5, color=RULE, lw=0.8, zorder=0)
+        i = j + 1
+    px.set_xlim(-0.5, 15.5)
     px.set_xticks(range(16)); px.set_xticklabels(labs, rotation=0, fontsize=8.5, color=MUTED)
     for lab in px.get_xticklabels()[1::2]: lab.set_visible(False)
     px.set_ylim(0, max(60, max(ps) * 100 + 12)); px.set_ylabel("%", color=MUTED)

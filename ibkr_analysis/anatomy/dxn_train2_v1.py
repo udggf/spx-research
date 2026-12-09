@@ -24,6 +24,16 @@ sym = lambda exp, r, K: f"{'SPY':<6s}{exp[2:4]}{exp[5:7]}{exp[8:10]}{r}{int(roun
 di = lambda d: int(d.replace("-", ""))
 
 
+def free_cost(cl, kw):
+    """free get_cost with retries: a gateway timeout or server error is not a reason to stop (nothing is paid by this call)."""
+    for i in range(5):
+        try:
+            return float(cl.metadata.get_cost(**kw))
+        except Exception:
+            if i == 4: raise
+            time.sleep(20 * (i + 1))
+
+
 def friend2_key():
     """owner 9 Dec 2026: paid pulls on the friend2 account only (\"as long as it dont exceed what we have left on friend 2\"); never the owner's own key."""
     sys.path.append(os.path.expanduser("~/mm/gex")); import friend2_db_key_v1 as FK
@@ -93,7 +103,7 @@ def pull():
             if os.path.exists(raw + ".part"): raise SystemExit(f"STOP {raw}.part: a paid download broke off; a person decides (review 5)")
             if os.path.exists(raw): save(); continue                            # paid on an earlier run: never paid twice
             kw = dict(dataset=base.DATASET, schema=base.SCHEMA, symbols=syms, stype_in="raw_symbol", start=ts(day, a), end=ts(day, b))
-            cost = float(cl.metadata.get_cost(**kw))
+            cost = free_cost(cl, kw)
             if not (math.isfinite(cost) and 0 <= cost <= PER_REQ): raise SystemExit(f"STOP {t['d']} {tag}: cost {cost} outside the per-request limit; nothing sent")
             if L["total_usd"] + cost > CAP: raise SystemExit(f"STOP: cap ${CAP} would be passed (spent ${L['total_usd']:.6f}); nothing sent")
             L["total_usd"] += cost; L["requests"].append(dict(at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), usd=cost, what=f"{t['d']} {tag}"))

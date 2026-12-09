@@ -21,6 +21,16 @@ ts = lambda day, m: (pd.Timestamp(day, tz=NY) + pd.Timedelta(minutes=int(m))).tz
 sym = lambda exp, r, K: f"{'SPY':<6s}{exp[2:4]}{exp[5:7]}{exp[8:10]}{r}{int(round(K * 1000)):08d}"
 
 
+def free_cost(cl, kw):
+    """free get_cost with retries: a gateway timeout or server error is not a reason to stop (nothing is paid by this call)."""
+    for i in range(5):
+        try:
+            return float(cl.metadata.get_cost(**kw))
+        except Exception:
+            if i == 4: raise
+            time.sleep(20 * (i + 1))
+
+
 def friend2_key():
     """owner 9 Dec 2026: paid pulls on the friend2 account only (\"as long as it dont exceed what we have left on friend 2\"); never the owner's own key."""
     sys.path.append(os.path.expanduser("~/mm/gex")); import friend2_db_key_v1 as FK
@@ -81,7 +91,7 @@ def pull():
         if os.path.exists(fp) or (p["ds"], p["t"]) in SF: continue
         if os.path.exists(raw + ".part"): raise SystemExit(f"STOP {raw}.part: a paid download broke off; a person decides")
         if not os.path.exists(raw):
-            k = kw(p); cost = float(cl.metadata.get_cost(**k)); got = False
+            k = kw(p); cost = free_cost(cl, k); got = False
             for i in range(3):
                 reserve(cost, f"{p['ds']} {p['t']}" + (f" retry {i}" if i else ""))
                 try:

@@ -71,3 +71,19 @@ Two weeks can only separate a gap of about 7 points a trade; the information tes
   verdict is saved separately (m5_three_arm_verdict_v1.json) and read by stage 1b.
 - Logged beside the verdict: trees per bag for Arm B and B0 (flag if any bag reaches the 3,000 cap - an under-fitted B0 would flatter Arm B), and the
   largest |logit| and number of clipped predictions per arm on the check months.
+
+## RESULT stage 1 (9 Dec 2026, 09:59 AEST): NO INTERACTION CONFIRMED - the additive control is the best model; frozen before scoring
+`crypto_5m_three_arm_v1.py` (train2; early5m/three_arm_v1.out; 3,198 s).
+- FROZEN m5_three_arm_frozen_v1.pkl sha256 468f9b47630ce5f32d72a2b8975b5ffabc29cefcb8038a7bed57782e924af3a1 (2026-12-08 23:57:52 UTC = 9 Dec 09:57 AEST),
+  script sha256 81d9ac3be1856d27; lightgbm 4.7.0, xgboost 3.4.1.
+- Penalties by 2025 quarter folds: Arm 0 C 0.01 (0.67967; flat across the grid). **Arm A chose the HEAVIEST corner (C 1e-4, interaction scale 0.3,
+  0.67921)**; every lighter setting was worse - the data keep pushing the interaction surfaces toward zero. (The grid could not go further without a
+  second amendment; the corner choice itself says interactions do not pay.) Arm A at C 1.0 hit 1,000 iterations (not chosen; chosen fits converged in
+  31 - 126). Trees per bag: B 659 - 1,089; B0 1,434 - 2,983 (none at the 3,000 cap; one bag close). No prediction clipped; largest |logit| 1.17 - 2.73.
+- Check Mar - Oct 2026 (base 0.69313): **Arm 0 additive 0.67813, AUC 0.5974** | Arm A 0.67837, 0.5960 | Arm B 0.67830, 0.5964 | Arm B0 0.67821, 0.5973.
+- Arm A vs Arm 0: gain -0.00024 (p 0.969); low-|hs_z| top 10% right 56.0% vs 56.5% (p 0.81): not confirmed.
+  Arm B vs Arm B0: gain -0.00009 (p 0.708); 56.5% vs 57.2% (p 0.83): not confirmed.
+- **NO INTERACTION CONFIRMED; the candidate is Arm 0 (additive).** Stage 2's interaction questions fall away; stage 1b (reserved years) runs as written.
+- Reading: an 18-input ADDITIVE model (each input on its own, smooth bends, no combinations) matches the best tree model tonight (N2 0.67789 / 0.5972)
+  with far fewer moving parts. In the calm third of windows (head start small, price near 0.50), its strongest 10% of picks were right 56.5%.
+- Against what was written first: Arm A confirmed (chance written 25%) and Arm B (20%) - neither happened.

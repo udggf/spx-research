@@ -24,3 +24,14 @@ as one input; the moomoo forward record (buy / sell side per trade) keeps buildi
 
 ## Files
 `wbp_train2_v1.py` (one run; refuses if `wbp_result_v1.json` exists; result read-only).
+
+## RESULT (9 Dec 2026 ~22:25 AEST, one run, `wbp_result_v1.json`): SAME; who starts the put trade does not tell whether the fall holds
+3,883 turns, 3,873 with a reading, 3,673 read (after the 200-turn reference). Median buyer-started put share 64.9%.
+- BUYPUT heavy: ended the hour lower 48.1% (1,860) vs 46.8% (1,813), +1.3 points, z 0.77. Spans -1.3 / +3.7 / +1.5. SAME.
+- Fresh turns (R-type) +3.8 (z 1.81); falls already under way (C-type) -4.1 (z -1.46): opposite signs, together nothing.
+- NETPUT (shown): +1.4 points, z 0.82, the same split by type.
+**Mechanism.** Neither the amount of put trading (`wht`, +2.5) nor who started it (+1.3) separates the turns that keep falling from the
+ones that do not, at the 15-minute window before the turn. The faint lean on fresh turns and the opposite lean on falls already under
+way cancel; with the `wht` result this closes option flow at the turn as a stand-alone read (it was also a factor in the 30m / 1h search,
+F22-F24, and did not pass there).
+**Next.** Session report and handover; the dealer-gamma state remains the only input with a lean in both halves.

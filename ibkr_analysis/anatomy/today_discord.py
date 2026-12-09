@@ -17,6 +17,31 @@ from pathlib import Path
 AEST = timezone(timedelta(hours=10))
 VAULT_CAP_USD = 105.0         # owner raised 75 -> 105 on 9 Dec 2026 11:06 AEST (LEDGER.md); change here if the vault cap changes
 ACCEPTED = ("FILLED", "PARTIAL", "NOT_FILLED")
+# Wallet (owner 9 Dec: "when wallet reaches $100 we raise the stake to $4"): the PUBLIC funder address (as in the weather repo's
+# scripts/check_wallet_balance.py) and pUSD, Polymarket's collateral token, read from Polygon's public node. No key is used.
+FUNDER = "0x26cD235c07eDC0B9D82c81093e30F67eCaec2dD6"
+PUSD = "0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+RPC = "https://polygon-bor-rpc.publicnode.com"
+WALLET_GOAL = 100.0
+_wcache: dict = {}
+
+
+def wallet_usd() -> float | None:
+    """pUSD cash in the funder wallet (open positions not included); cached 60 s; None if the public node does not answer."""
+    if _wcache and time.time() - _wcache["t"] < 60:
+        return _wcache["v"]
+    import json
+    import urllib.request
+    body = {"jsonrpc": "2.0", "method": "eth_call", "id": 1,
+            "params": [{"to": PUSD, "data": "0x70a08231" + FUNDER[2:].lower().zfill(64)}, "latest"]}
+    try:
+        req = urllib.request.Request(RPC, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            v = int(json.loads(r.read().decode()).get("result", "0x0"), 16) / 1e6
+    except Exception:
+        return None
+    _wcache.update(t=time.time(), v=v)
+    return v
 
 
 def _f(x, d=0.0):
@@ -38,6 +63,12 @@ def today_text(root: Path) -> str:
     mid0 = now_l.replace(hour=0, minute=0, second=0, microsecond=0); mid1 = mid0 + timedelta(days=1)
     t_mid0, t_mid1 = mid0.timestamp(), mid1.timestamp()
     L = [f"📅 **Today** — {now_l:%a %d %b %H:%M} (Brisbane) · live pilot"]
+    w = wallet_usd()
+    if w is None:
+        L.append("Wallet: public node did not answer")
+    else:
+        L.append(f"Wallet: {_bar(min(w, WALLET_GOAL), WALLET_GOAL)} **${w:.2f}** / ${WALLET_GOAL:.0f} → stake $4"
+                 + (" ✅ reached" if w >= WALLET_GOAL else f" · ${WALLET_GOAL - w:.2f} to go"))
 
     td = [r for r in rows if _f(r.get("t0")) >= t_mid0]
     filled = [r for r in td if (r.get("status") or "") in ("FILLED", "PARTIAL")]
@@ -159,8 +190,9 @@ def today_charts(root: Path) -> list:
     settled = [r for r in td if (r.get("pnl") or "") != ""]; won = sum(_f(r["pnl"]) > 0 for r in settled)
     allow = int(room[-1] // stake) if room else 0; exp = min(rate * max(0.0, (t1d - now) / 3600), allow)
     fig.text(0.08, 0.965, head, fontsize=16, fontweight="bold", color=INK, va="top")
+    w = wallet_usd(); ws = f"   ·   wallet ${w:.2f} / ${WALLET_GOAL:.0f}" if w is not None else ""
     fig.text(0.08, 0.895, f"Today so far: {len(td)} orders · {won} won · {len(settled) - won} lost · P&L {'+' if run >= 0 else '-'}${abs(run):.2f}"
-             f"   ·   ~{exp:.0f} more expected before midnight", fontsize=11.5, color=MUTED, va="top")
+             f"   ·   ~{exp:.0f} more expected before midnight{ws}", fontsize=11.5, color=MUTED, va="top")
     fig.text(0.08, 0.845, "▲ won   ▼ lost   ● open   ○ not filled   |  next windows   shaded = when the next order is likely   ·   lower: vault room if no new orders",
              fontsize=9, color=MUTED, va="top")
     buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=150, facecolor="white"); plt.close(fig)

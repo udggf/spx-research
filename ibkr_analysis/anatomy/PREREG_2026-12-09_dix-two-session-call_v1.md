@@ -74,3 +74,8 @@ failed request stays in the ledger (counted, never refunded). Reviewed by an ind
 ## Free source checked (9 Dec ~11:55 AEST, owner: "Spy quote always try free moomoo opend first")
 moomoo OpenD, read-only: expired SPY option codes (2017-02-03, 2024-01-05, 2025-11-21 expiries) return "Unknown stock". No free source for these past quotes; the paid pull continues as approved.
 Amendment 2 review (same morning): FIX FIRST on two points, both fixed in the file: each retry reserves its cost again before the call; a logged skip is never re-requested (its day is dropped whole anyway). The pull already running uses the earlier code until it next restarts; on a server error there its ledger could under-count by at most two requests (about US$0.0002).
+
+## Account (9 Dec ~14:40 AEST): owner "as long as it dont exceed what we have left on friend 2"
+Found: the pull read the key through `fwd_realquotes.load_key`, which falls back to the OWNER's own Databento key. The first 955 requests
+(US$0.0545) were charged to the owner's account, not friend2. Stopped (no broken download), switched to the friend2 key only
+(`friend2_db_key_v1.load_key`, no fallback), resumed. friend2 by our ledgers: about US$29 spent of about US$120 credit.

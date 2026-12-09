@@ -21,6 +21,12 @@ ts = lambda day, m: (pd.Timestamp(day, tz=NY) + pd.Timedelta(minutes=int(m))).tz
 sym = lambda exp, r, K: f"{'SPY':<6s}{exp[2:4]}{exp[5:7]}{exp[8:10]}{r}{int(round(K * 1000)):08d}"
 
 
+def friend2_key():
+    """owner 9 Dec 2026: paid pulls on the friend2 account only (\"as long as it dont exceed what we have left on friend 2\"); never the owner's own key."""
+    sys.path.append(os.path.expanduser("~/mm/gex")); import friend2_db_key_v1 as FK
+    return FK.load_key()
+
+
 def make_plan():
     L = pd.read_csv(os.path.join(HERE, "lbl_labels_v1.csv")); HO.refuse(L.d.to_numpy(), "wtp labels"); L = L[L.label.isin(["C", "R", "F"])]
     L["ds"] = L.d.astype(str).str[:4] + "-" + L.d.astype(str).str[4:6] + "-" + L.d.astype(str).str[6:8]
@@ -46,7 +52,7 @@ def kw(p):                                                                   # b
 
 def estimate():
     import databento as db
-    os.makedirs(QD, exist_ok=True); plan = make_plan(); json.dump(plan, open(PLAN, "w")); cl = db.Historical(base.load_key()); smp = plan[::5]; c = 0.0
+    os.makedirs(QD, exist_ok=True); plan = make_plan(); json.dump(plan, open(PLAN, "w")); cl = db.Historical(friend2_key()); smp = plan[::5]; c = 0.0
     for p in smp: c += float(cl.metadata.get_cost(**kw(p)))
     est = dict(requests=len(plan), days=len({p["ds"] for p in plan}), sampled=len(smp), sample_usd=round(c, 4), est_total_usd=round(c * len(plan) / max(len(smp), 1), 2), cap_usd=CAP)
     json.dump(est, open(os.path.join(HERE, "wtp_estimate_v1.json"), "w"), indent=1); print(json.dumps(est))
@@ -56,7 +62,7 @@ def pull():
     import databento as db
     lk = open(os.path.join(QD, ".lock"), "w"); fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     lp = os.path.join(QD, "spend.json"); L = json.load(open(lp)) if os.path.exists(lp) else dict(total_usd=0.0, requests=[])
-    plan = json.load(open(PLAN)); cl = db.Historical(base.load_key())
+    plan = json.load(open(PLAN)); cl = db.Historical(friend2_key())
 
     def reserve(cost, what):
         if not (math.isfinite(cost) and 0 <= cost <= PER_REQ): raise SystemExit(f"STOP {what}: cost {cost} outside the per-request limit; nothing sent")

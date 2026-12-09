@@ -24,6 +24,12 @@ sym = lambda exp, r, K: f"{'SPY':<6s}{exp[2:4]}{exp[5:7]}{exp[8:10]}{r}{int(roun
 di = lambda d: int(d.replace("-", ""))
 
 
+def friend2_key():
+    """owner 9 Dec 2026: paid pulls on the friend2 account only (\"as long as it dont exceed what we have left on friend 2\"); never the owner's own key."""
+    sys.path.append(os.path.expanduser("~/mm/gex")); import friend2_db_key_v1 as FK
+    return FK.load_key()
+
+
 def days():
     """Every D in the spans with D+1 <= 2025-11-28: D-1, D, D+1 consecutive sessions, all kept; D+1 not a half day; yesterday's DIX rank exists."""
     Y = trk.yahoo_close("SPY", start="2015-12-01"); ses = list(Y.date)                   # dates only as a calendar; closes kept only on kept days
@@ -50,7 +56,7 @@ def reqs(t):
 
 def estimate():
     import databento as db
-    os.makedirs(QD, exist_ok=True); cl = db.Historical(base.load_key()); plan = json.load(open(PLAN)) if os.path.exists(PLAN) else {}
+    os.makedirs(QD, exist_ok=True); cl = db.Historical(friend2_key()); plan = json.load(open(PLAN)) if os.path.exists(PLAN) else {}
     for t in days():
         if t["d"] in plan: continue
         K0 = round(t["prev_close"]); d0 = pd.Timestamp(t["d"])
@@ -74,7 +80,7 @@ def pull():
     import databento as db
     lk = open(os.path.join(QD, ".lock"), "w"); fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)        # one pull at a time
     lp = os.path.join(QD, "spend.json"); L = json.load(open(lp)) if os.path.exists(lp) else dict(total_usd=0.0, requests=[])
-    plan = json.load(open(PLAN)); cl = db.Historical(base.load_key())
+    plan = json.load(open(PLAN)); cl = db.Historical(friend2_key())
     for t in sorted(plan.values(), key=lambda x: x["d"]):
         if not t["expiry"]: continue
         for tag, syms, day, a, b in reqs(t):

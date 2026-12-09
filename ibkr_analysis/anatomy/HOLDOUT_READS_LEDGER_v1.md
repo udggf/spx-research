@@ -14,3 +14,4 @@ One line per read: when, days, what was read, on whose word, file.
 - 8 Dec 2026 ~09:39 AEST | RESERVED: 4 Jan - 31 Mar 2021 (bars from 23 Dec 2020 as look-back) | frozen busy-hour buy at 2 points + baselines (U1, every busy hour, last-hour sign, non-busy) | owner "Open up 2021 firsr 3month for 2point" | PREREG_2026-12-08_busy-hour-buy-2021-q1-read_v1.md
 
 Not read: April - December 2021; 20 Nov 2025 onward. Earlier reads (before 8 Dec) are in the cycle log.
+- 9 Dec 2026 ~18:20 AEST | 15 Oct - 19 Nov 2025 (SPY minutes, part of the already-read 2024 - 19 Nov 2025 slice) | Polymarket S&P 500 daily Up/Down screen (not a card read) | owner "Yeah try", "If anything useful comeout this session will benefit" | PREREG_2026-12-09_polymarket-spx-daily-updown-screen_v1.md

@@ -4,7 +4,7 @@ strikes of SPY (re-centred every 5 minutes), with moomoo's own buy / sell side, 
   rec/pcv/<date>_SPY_opt_ticks.csv : recv, code, time, price, volume, direction, type
 Judged by D:\\0dte\\ibkr_analysis\\anatomy\\PREREG_2026-12-09_who-trades-at-the-turn_v1.md once it holds 200 labelled turns.
 Run: D:\\0dte\\gex_live\\venv\\Scripts\\python.exe -I pcv_recorder_v1.py [--day | --check]
-  --day   : exit after the window (for the scheduled task "PCV recorder")
+  --day   : record the next window (waits if started after the close or at a weekend), then exit
   --check : connect, find the next SPY expiry's chain, subscribe and unsubscribe one contract, exit (no file written)
 """
 import csv, datetime as dt, os, sys, threading, time
@@ -48,7 +48,7 @@ def main(mode):
                           volume=r.volume, direction=r.ticker_direction, type=getattr(r, "type", "")))
             return ret, df
 
-    q.set_handler(Ticks()); subs = set(); chain = None; chain_day = None; last_centre = 0.0
+    q.set_handler(Ticks()); subs = set(); chain = None; chain_day = None; last_centre = 0.0; seen = False   # day mode exits only after a window it was inside
     try:
         if mode == "check":
             d = dt.datetime.now(NY).strftime("%Y-%m-%d"); end = (dt.datetime.now(NY) + dt.timedelta(days=7)).strftime("%Y-%m-%d")
@@ -62,6 +62,7 @@ def main(mode):
             now = dt.datetime.now(NY); d = now.strftime("%Y-%m-%d"); mins = now.hour * 60 + now.minute; a, b = window(d)
             inside = now.weekday() < 5 and a <= mins < b
             if inside:
+                seen = True
                 if chain_day != d:
                     ret, ch = q.get_option_chain(code="US.SPY", start=d, end=d)
                     chain = ch[ch.strike_time.astype(str).str[:10] == d] if ret == RET_OK and len(ch) else None; chain_day = d
@@ -85,10 +86,8 @@ def main(mode):
             else:
                 if subs:
                     q.unsubscribe(sorted(subs), [SubType.TICKER]); subs = set(); log("window closed: unsubscribed")
-                if mode == "day" and now.weekday() < 5 and mins >= b:
+                if mode == "day" and seen:
                     log("day mode: window done, exiting"); return
-                if mode == "day" and now.weekday() >= 5:
-                    log("weekend in New York: exiting"); return
                 time.sleep(20)
     finally:
         q.close()

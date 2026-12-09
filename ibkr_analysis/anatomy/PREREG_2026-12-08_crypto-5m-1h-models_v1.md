@@ -96,3 +96,8 @@ they differ. Written before any forward book is opened.**
 ## ERRATUM 2 (8 Dec 2026, ~19:15 AEST, from the independent review of M3): the "check months Jan - Oct 2026" were 1 Jan - 26 Feb 2026 only
 No 1-second files exist on train2 for Mar - Oct 2026 and the builder skipped missing months silently, so every "check" figure in this file comes from
 about 53 days (Jan - Feb 2026), with a 9-month gap to the trading period. The figures stand for those days; they are a smaller check than stated.
+
+## INTERIM PEEK (9 Dec 2026, 14:54 AEST, owner "wanted to see how 5m doing today") - DECIDES NOTHING, the 15 Dec read and its rules are unchanged
+Same code as crypto_5m_read_1215_v1.py with the date lock removed (scratch copy, separate folder peek1209). 72 windows 08:40-14:35 AEST, 288 coin-windows.
+N2: 17 trades, won 58.8%, +18.4% a trade, +3.1 stakes, t 0.88. v2: 61, 42.6%, -7.6%. v3-5m: 29, 44.8%, -7.4%. M3-5m: 31, 45.2%, -6.4%.
+BLEND-5m: 22, 50.0%, +7.0%. Information test: none yet (N2 z 1.42, p 0.078). Too few trades for anything; nothing changes.

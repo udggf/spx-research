@@ -15,6 +15,7 @@ def gap_test(X, fac, hor):
     q20, q80 = np.quantile(tr[fac], [0.2, 0.8])
     def g(Z):
         t, b = Z[Z[fac] >= q80][hor], Z[Z[fac] <= q20][hor]
+        if len(t) < 2 or len(b) < 2: return float("nan"), float("nan"), int(len(t)), int(len(b))   # erratum 1: an empty fifth in a year
         d = t.mean() - b.mean(); se = np.sqrt(t.var(ddof=1) / len(t) + b.var(ddof=1) / len(b)); return float(d), float(se), int(len(t)), int(len(b))
     dtr = g(tr); dj = g(ju); z = dj[0] / dj[1] if dj[1] > 0 else 0.0; p = 2 * (1 - 0.5 * (1 + erf(abs(z) / sqrt(2))))
     word = "PASS" if (p <= ALPHA and np.sign(dj[0]) == np.sign(dtr[0])) else "NOT RESOLVED"

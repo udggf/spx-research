@@ -36,3 +36,7 @@ NOT RESOLVED on all four: daily state effects in an index are a few bp, far unde
 ## Before the run
 Rehearsal (made-up data): noise gave 1 PASS in 200 readings (the alpha level allows about that); a planted 40 bp gap PASSed (measured
 23.9 bp, p 0.011). The "shown" split of the `rb2` calls by breadth is dropped (not coded; it was never a test).
+
+## Erratum 1 (code, not rule; before any number was seen)
+The first `run` stopped with a division by zero in the per-year breakdown (a judged year with no day in one fifth) before writing or
+printing anything. Fix: a year with fewer than 2 days in a fifth shows no gap. Rules unchanged; run once more.

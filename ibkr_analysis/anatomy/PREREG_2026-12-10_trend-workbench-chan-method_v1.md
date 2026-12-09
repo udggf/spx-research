@@ -170,3 +170,17 @@ Not run. The owner runs `twb_train2_v1.py run` once, after review.
 ## Before the run: review GO (`REVIEW_2026-12-10_twb_v1.md`)
 Fixed D1 (half-day time exit at minute 204 = 12:55, as `rb1`, was 205); D2 noted (reading 3 has no "one year carries over half the
 excess" flag; per-year numbers are written, so it is read from them in the result note). Selftest rerun after the fix.
+
+## RESULT (10 Dec 2026 ~01:30 AEST, one run after review GO, `twb_result_v1.json`): FAIL on every judged reading
+Judged 2017 / 2019 / 2022:
+- **Their own 12-bar check:** right 50.3% (5m, 35,954 calls), 53.3% (15m, 12,638), 51.2% (1h, 2,918). Their baseline "the prior move
+  continues" scores 48.9% / 51.7% / 46.8%, so the method beats ITS baseline by 1.4-4.4 points, but "always up" on the same bars scores
+  52.8% / 55.2% / 56.2%, above the method on every bar length.
+- **Signed move per call (primary):** 5m -0.17 bp (95% range -1.13 to +0.41; smallest edge worth having 3.4 bp) FAIL; 15m +0.81 bp
+  (-1.82 to +2.54; edge 7.0) FAIL; 1h -1.82 bp (-20.4 to +7.2; edge 41) FAIL. Train the same: -0.06 / +1.40 / -6.19 bp.
+- **Their trade plans (entry zone, stop, two targets, 1-minute fills, 1 cent each way):** 5m -0.040R (1,823 plans; first target before
+  the stop 49.6%), 15m -0.029R (633; 42.7%), 1h -0.488R (98; 41.8%; significantly negative). All FAIL (95% ranges under the edge).
+**Reading (not tested).** The workbench's own scorecard flatters it: "the prior move continues" is a weak baseline in SPY, because short
+moves step back (as `rb1` found), so a method only needs to be near a coin to beat it. Against always-up, or in money, the Chan calls
+and plans give nothing at 5 minutes to 1 hour; the 1-hour plans lose about half a stop a trade. Review D2 check: no single judged year
+carries the 15m result (2017 +0.47, 2019 -0.45, 2022 +1.32 bp excess).

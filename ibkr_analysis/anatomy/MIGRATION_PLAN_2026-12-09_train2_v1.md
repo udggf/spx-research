@@ -34,7 +34,16 @@ the owner said "Dont set it yet").
   (about 7.5 GB). A `pip freeze` list of each is saved in step 0; rebuilt on the new machine.
 - `.cache` 1.3 GB, `ctouch/data/cache` 3.7 GB: dropped.
 
-### Tier 3: COLD, owner decides (about 53 GB)
+### Archives decided (owner, 9 Dec: the weather research is still active; contents listed without unpacking, all packed 1 Dec)
+- **MOVE (Tier 1), 12.6 GB packed:** `cities.tar.zst` 2.3 GB (31 airport weather databases, recorded Polymarket weather books 1 GB),
+  `v2.tar.zst` 6.4 GB (NOAA LAMP archive 5.8 GB, minute obs, weather-market prices and events), `replay.tar.zst` 3.9 GB (weather bot database
+  snapshots, replay runs); plus `verify_gem1113`, `wn2`, `wn3test` (under 20 MB).
+- **MOVE if the disk allows (Tier 1b), 9.8 GB packed:** `wn3` 3.3, `r12` 1.9, `toptr` 1.3, `gem` 1.2, `srcfeat` 0.9, `r6` 0.8, `work` 0.2,
+  `arb1117` 0.1 (training arrays, run outputs, trade databases; rebuildable at hours of compute). Fits a 256 GB disk with Tier 1.
+- **DROP, 9.6 GB packed:** `aurora` 8.8 (public model weights and free ECMWF data; keep `run.py`, `patch.py` and the logs, a few KB),
+  `nbcheck` 0.6 (a Python setup), `err2` 0.2 (a torch setup; keep `runs/e1.pkl`, 50 MB).
+
+### Tier 3: COLD, owner decides (the November work folders, about 20 GB; archives decided above)
 - Archives: `aurora` 8.8, `v2` 6.4, `replay` 3.9, `wn3` 3.3, `cities` 2.3, `r12` 1.9, `toptr` 1.3, `gem` 1.2, `srcfeat` 0.9, `r6` 0.8, `nbcheck` 0.6,
   smaller `.tar.zst` (GB). Mostly the November weather and replay work.
 - Old work folders from November: `phys1115` 2.9, `opt_lab` 3.6 (its `market_data` 1.8 GB may be bought: check), `reg1`, `stage2_bundle`, `v2var`, `p2`,
@@ -67,4 +76,4 @@ the owner said "Dont set it yet").
 - `mm/ag_work/lw_out` and `lw_out_co` (9.2 GB): rebuildable outputs or needed? (0DTE session's work.)
 - `golive` and `opt_lab/market_data`: still used, and bought or rebuildable?
 - Both SPY option snapshot recorders v1 and v2 run at once: is v1 meant to stop? (0DTE session.)
-- Tier 3: leave, bundle, or move.
+- Tier 3 (November work folders, about 20 GB): list their contents the same way, then leave, bundle, or move.

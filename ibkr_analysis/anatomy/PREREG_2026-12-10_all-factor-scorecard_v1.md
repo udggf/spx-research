@@ -252,3 +252,16 @@ at least one miss), but the rule says every such cell must PASS, so it is not me
 **Rehearsal (c): met.** The guard checked every row at the cut, vote and percentile steps and refused a judged row; wild judged
 outcomes moved no sign, kept vote or threshold in any of the 10 bar x form tables.
 Not run: `run`. Nothing has been read on judged years.
+
+## AMENDMENT v3 (10 Dec 2026, Claude; before any judged number; fake-data rehearsal only so far)
+**v2 rehearsal (commit 422dd3f):** five of six 80%+ cells PASS on their one planted draw; form A 15m H1 (power 89%) FAIL (0.67 bp,
+edge 2.1). Stopped as written. **The v2 rule (a) was badly designed, said plainly:** with six cells at about 87% power, all six pass a
+single draw only about 0.87^6 = 43% of the time, so the rule fails a correct method more often than not. It is replaced; the failed draw
+is not waved away but checked for a bug first:
+1. **Path check (bug test):** the failed draw (same seed, same planted IDs, same noise) is rerun through the power-line path; its gap
+   must equal the run path's 0.67 bp to 1e-6. Same for one passing draw. If not equal, that is a bug: fix, record, rehearse again.
+2. **Tail check:** the share of the cell's 500 power draws with a gap at or below 0.67 bp is reported.
+3. **New (a):** 20 planted draws per 80%+ cell through the run's own code path (the 200-shuffle luck check off for these draws only).
+   Met if the pooled PASS share over these cells is at least 70% AND no cell is below 50%.
+4. **Calibration** on 300 fixed draws instead of 100 (the drift of up to 14% seen in wide cells), then power redone on 500 fresh draws.
+(b), (c) and all run rules as v2.

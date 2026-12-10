@@ -86,3 +86,10 @@ judges M3's ADDED trades, by window, at the recorded asks, using the recorded ch
 - Reading: M3's direction reading is real and steady over eight unseen months (a little weaker than the Jan - Feb figure, 0.547 vs 0.560, and
   weakest in the latest month). This settles point 1 of the review. It does NOT settle point 3 (do its added trades earn at real asks): that is the
   14 Dec read on the recorded decisions. M3 stays recorded-only.
+
+## FORWARD PEEK (10 Dec 2026, ~19:40 AEST, owner "M3 performance also") - DECIDES NOTHING; M3 stays recorded only
+`crypto_m3_peek_v1.py` (VPS, read-only): every recorded 15m window, same cap rule as the live models, paper at the recorded best ask, fee 0.07 p (1 - p).
+- M3 v1 (p4; 756 windows recorded): 111 would-be trades, won 45.9%, -9.1% a trade, -$30.25 at $3, t -0.93. Alone (S1 and M2 not clearing): 97, 45.4%, -10.1%.
+  With S1-base same side: 11, 54.5%, +5.1%.
+- M3 v2 (p5; 508 windows): 31 would-be trades, won 35.5%, -29.6% a trade, -$27.50 at $3, t -1.62.
+- Neither has shown an edge forward; keeping both out of the vote saved about $30 each.

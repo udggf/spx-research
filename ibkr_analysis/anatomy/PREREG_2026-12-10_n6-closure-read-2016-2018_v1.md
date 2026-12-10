@@ -38,3 +38,13 @@ money (SPY was $190-290, 2017 was the calmest year on record, there were no dail
   action; the same-day other-minute placebo.
 - **Expectation (Fable, written first):** NOT CONFIRMED about 85%. Power about 70% if the gate's before-cost effect is real and scales with
   volatility, about 25% if half real, about 10% if skill lives only in turbulent sessions.
+
+## AMENDMENT 1 (10 Dec 2026, before anything of 2016-2018 is built): second word for the step-1 surfaces model
+`NOTE_2026-12-10_n6-free-checks_v1.md` (8999d12), part B, found the frozen model about 94% additive (interaction share of score variance
+0.06-0.08; penalties main 1 x N, interaction 100 x N), while the fold models behind the 2022-2024 gate trades were about 90% interaction
+(both penalties 100 x N) and shared only 15-33% of their top-2% rows with the frozen model. As this rule's clause foresaw ("If the frozen
+score turns out mostly additive"), a second word is added: **the step-1 surfaces model**, i.e. arm A exactly as fitted for step 1 (fit
+Dec 2018 - Dec 2020, both penalties at the grid ceiling, `PLAN_2026-12-03_...` section 14), scored on 2016-2018 with the same rule,
+outcome and test. **Each word at p <= 0.0125** (two words). The conditions 1-6 apply to both (overlap checks for both scores; power for
+both). The step-1 model's parameters must be reproduced exactly from the step-1 script (hash and a parity check on its stored 2022-2024
+scores) before any 2016-2018 bar is built.

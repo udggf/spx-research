@@ -94,4 +94,11 @@ the owner said "Dont set it yet").
 - 0DTE side needed on the new machine (0DTE session, 10 Dec): ~/mm/gex_live (135 MB, with rec/); OpenD + the owner's login; ~/mm/venv; ~/mm/ag_work
   scripts fs2/sc5/sc6/sc7/rb*/gmt *_train2_v1.py, holdout_2021.py, fgr_score_v3.py; ~/mm/in lockbox_build (381 MB), es (45 MB), moomoo (1.3 GB),
   opra_0dte (358 MB) and the VIX / GEX / calendar files fs2_train2_v1.py loads. Check: sc6 and its option look rerun on the new machine.
+- **N6 forward record - no gap allowed** (0DTE session, 10 Dec; 5 sessions scored 3 - 9 Dec, 20 needed before paper trades):
+  cron `12 22,23 * * 1-5 $HOME/mm/ag_work/ag_a17_daily_train2_v1.sh` (A17 bar fetch, first) and `40 22,23 * * 1-5 $HOME/mm/ag_work/n6_fwd_daily_train2_v1.sh`
+  (08:12 / 08:40 AEST, and an hour later). Needs ~/mm/ag_work/n6_fwd/ (ledger, scores/, parity files), ~/mm/ag_work/n6_frozen_v1 (also in the repo),
+  n6_fwd_prep/score/slices_train2_v1.py, jump_fwd_train2_v1.py. Check: its parity test on the new machine matches n6_fwd_parity_results_v1.json exactly.
+  Cut-over: during the step-5 overlap the new machine runs both lines into a scratch copy of n6_fwd/ (never the real ledger) and its scores are compared
+  with train2's for the same session; at step 6 the two cron lines move in one step after that day's train2 run has finished, then a final rsync of
+  n6_fwd/, so no session is run twice or missed.
 - Tier 3 (November work folders, about 20 GB): list their contents the same way, then leave, bundle, or move.

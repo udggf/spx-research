@@ -370,3 +370,27 @@ fault on these draws; the cause was not looked for further. Under the rule as wr
 **Rehearsal (b): met (redone, its words depend on alpha).** Noise only, 20 seeds x 8 cells at 0.05 / 4: 0 PASS in form A, 0 in form B.
 **Rehearsal (c): not redone.** Fit, scores, thresholds and the guard are unchanged since v1, where (c) was met.
 Not run: `run`. Nothing has been read on judged years.
+
+### Amendment v2: why the (a) draws were low (diagnostic, before any run; no rule changed)
+`sc6_diag_a_v1.py` on train2, 10 Dec 2026 (335 s), `sc6_diag_a_v1.json` / `.log`; power path only, same dry run.
+**Code diff, (a) draws vs power draws (`rehearse_v2`):** same `plant_draw` (random half of the IDs with a cut, every number of a planted ID
++1 / -1), same strength, same `noise_grid` (same pseudo-year mapping and VIX scaling), plant then noise from one generator in both. Two
+differences only: (i) seeds: (a) uses `default_rng([cell seed, k])` per draw, power one stream `default_rng(cell seed + 333)`; (ii) the
+(a) plant is added to the raw grid before `nan_to_num`, the power plant after it, which matters only on rows with a missing outcome and is
+inert here (exact path check on all 60 (a) draws).
+**100 draws per seed scheme, 30m all days (v2 strength as stored, 5 decimals):**
+
+| cell | scheme | PASS share | median gap (bp) | planted numbers, median / mean | share of draws planting C38 / C33 |
+|---|---|---|---|---|---|
+| A 30m | (a) seeds | 78% | 2.38 | 437 / 333 | 54% / 44% |
+| A 30m | power seeds | 77% | 2.33 | 222 / 319 | 49% / 48% |
+| B 30m | (a) seeds | 57% | 2.45 | 216 / 313 | 43% / 42% |
+| B 30m | power seeds | 63% | 2.35 | 231 / 332 | 49% / 51% |
+
+The first 20 (a)-scheme draws reproduce the v2 record exactly (A 15 PASS, median 1.95; B 7 PASS, median 1.67). B's (a)-scheme draws 21-100:
+50 of 80 PASS (62.5%), in line with its 64% power.
+**Conclusion: chance, not a bug and not a difference between the generators.** Over 100 draws the two seed schemes agree. The 20 B 30m
+(a) draws were a low run (P 0.75%), helped by **ID-size heterogeneity in the planting**: an ID's whole set of numbers is planted, so a draw
+that plants C38 (288 numbers) or C33 (22) gets a much larger captured gap (median 2.7-3.1 bp with, 1.6-2.0 without; correlation of gap with
+planted numbers 0.33-0.50). B's first 20 (a) draws planted C33 in only 30% of draws (about 45% expected). This widens the draw-to-draw
+spread of the power line in every cell; it is not changed here.

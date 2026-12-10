@@ -394,3 +394,14 @@ The first 20 (a)-scheme draws reproduce the v2 record exactly (A 15 PASS, median
 that plants C38 (288 numbers) or C33 (22) gets a much larger captured gap (median 2.7-3.1 bp with, 1.6-2.0 without; correlation of gap with
 planted numbers 0.33-0.50). B's first 20 (a) draws planted C33 in only 30% of draws (about 45% expected). This widens the draw-to-draw
 spread of the power line in every cell; it is not changed here.
+
+## Before the run (10 Dec 2026): review GO (`REVIEW_2026-12-10_sc6_v1.md`, ff13ad4, no blocking defect). Notes, no rule changed:
+- **IDs that can never vote** (sparse numbers, fallback cut leaves 1-11 rows a side): T28@5m and T29@5m dead, so IDs T28 and T29 do
+  not vote; T10a, T12b, C51b dead but their IDs vote through other numbers. Voting IDs: form A 114 of 116, form B 125 of 127.
+- **2022 rows** start a new data segment (2021 held out): T31b, T39, C14, C22b never available on 2022 rows; T33, C15 only from late
+  October 2022. They count as missing there (vote 0), as the rules say.
+- **Restart clause:** if the run stops inside its own input checks (calendar vs daily file, T02 vs fs2 gamma) before any judged number is
+  computed or logged, the start marker may be removed and the run started again once; the log is kept and the reason written here.
+- Known and accepted: T17 on 3 train days reads the sign of the previous judged day's move; 2020-03-23 and 2020-03-31 Fed actions are in
+  the FOMC list as if scheduled (train rows only); power figures are upper estimates (dry-run judged years reuse train factor rows).
+- Reading note (as sc5 N5): compare each gap with its luck-check median and 95th percentile, not only with 0.

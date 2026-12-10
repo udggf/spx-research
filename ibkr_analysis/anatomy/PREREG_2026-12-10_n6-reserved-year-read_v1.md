@@ -280,3 +280,13 @@ never blocks a later non-calm one within a session; the number of sessions where
 **Power (my estimate now, gate non-calm trades resampled by week to the stretch's expected size, about 184 trades, 400 draws):** 39% if
 the true mean is the gate's +22.5 cents after cost; 5.5% false CONFIRMED at a true mean of 0.
 **Three words are now read (primary, SHARES-COST, NON-CALM).** None changes another; the primary stays the decision word as approved.
+
+## Before the read (10 Dec 2026): review GO (`REVIEW_2026-12-10_n6-reserved-read_v1.md`, 0c7d572, no blocking defect)
+- N7 fixed: the NON-CALM word is `n6_reserved_noncalm_v1.py`, sha256 `ac303b1c5e2ea5f2923a098ece613696b402c157df099d81b2f6f409cb2cee16`;
+  seed 20261203; boot_p / se_cluster / week_of copied verbatim from the read; u taken at full precision from `scores/<date>.npz`; it refuses
+  to run before the read's result exists; self-test on made-up data passed (planted non-calm edge CONFIRMED, calm CONTRADICTED). u is a
+  day-level input (constant within a session), so no calm trade can block a non-calm entry; the script checks and reports this.
+- N1 done: sha256 of every reused script and the gate trades equals the rehearsal record (`n6_reserved_rehearse_results_v1.json["scripts"]`).
+- N3 noted: on 27 Nov 2026 the Yahoo store lacks 12:46-13:00, so that day's last decision is 12:40 and an open trade exits at 12:46.
+- N2 noted: the start marker is created before the rebuild; a build failure uses up the read (the stricter order). Then: REVIEW_GO.txt,
+  one read under nohup with N6_RESERVED_READ=1, then the NON-CALM script.

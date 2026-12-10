@@ -1,0 +1,1888 @@
+{
+ "window": [
+  20251120,
+  20261202
+ ],
+ "sessions_scorable": 259,
+ "counted_after_warm_up": 239,
+ "first_counted_session": 20251219,
+ "bars_source": {
+  "moomoo_monthly_files": [
+   "in/moomoo/1m/SPY/2025-11.parquet",
+   "in/moomoo/1m/SPY/2025-12.parquet",
+   "in/moomoo/1m/SPY/2026-01.parquet",
+   "in/moomoo/1m/SPY/2026-02.parquet",
+   "in/moomoo/1m/SPY/2026-03.parquet",
+   "in/moomoo/1m/SPY/2026-04.parquet",
+   "in/moomoo/1m/SPY/2026-05.parquet",
+   "in/moomoo/1m/SPY/2026-06.parquet",
+   "in/moomoo/1m/SPY/2026-07.parquet",
+   "in/moomoo/1m/SPY/2026-08.parquet",
+   "in/moomoo/1m/SPY/2026-09.parquet",
+   "in/moomoo/1m/SPY/2026-10.parquet",
+   "in/moomoo/1m/SPY/2026-11.parquet"
+  ],
+  "moomoo_used_to": "2026-11-25",
+  "yahoo_store": "ag_work/a17_fwd/yahoo_SPY_1m.parquet",
+  "yahoo_used_from": "2026-11-26"
+ },
+ "by_vendor": {
+  "moomoo": 255,
+  "yahoo": 4
+ },
+ "short_sessions_under_390_bars": [
+  {
+   "date": 20261127,
+   "decisions": 36,
+   "bars": 196,
+   "vendor": "yahoo",
+   "inputs_sha256": "2f595e8683bce34111cd8856100d3a8c1b58db5db874fae36513087ea8d15ffc"
+  }
+ ],
+ "decisions_total": 18612,
+ "weekdays_without_a_session": {
+  "2025-11-27": "NYSE holiday",
+  "2025-12-25": "NYSE holiday",
+  "2026-01-01": "NYSE holiday",
+  "2026-01-19": "NYSE holiday",
+  "2026-02-16": "NYSE holiday",
+  "2026-04-03": "NYSE holiday",
+  "2026-05-25": "NYSE holiday",
+  "2026-06-19": "NYSE holiday",
+  "2026-07-03": "NYSE holiday",
+  "2026-09-07": "NYSE holiday",
+  "2026-11-26": "NYSE holiday"
+ },
+ "days_with_bars_but_under_180": [],
+ "u_median_of_decision_rows": 0.696,
+ "inputs_npz_sha256": "350542e8d5ac730acf0805615ae8b11be34046d811389bc19d6bca7c9f94f6e9",
+ "inputs_npz_keys": [
+  "X1m",
+  "X5m",
+  "Xctx",
+  "day_start_rth",
+  "dec_dt",
+  "dec_entm",
+  "dec_gk",
+  "dec_tm"
+ ],
+ "wrapper_sha256": "63351be234d5743058665f849891ecf8db501d68f523e2739329e1f1bdb19d79",
+ "generated_sha256": "2ab814f341aecb51b30771ec39cec8d1e81a4d3be76666664e6d6f375dd81239",
+ "devcheck_npz_sha256": "5d8a1652919a0e0c1c3764a838a6dc7e043a266e6c3885b1de01a6a2845c3e53",
+ "script_sha256": "aac1b596747035da0277ac5a933e3798b15302ac3278c873b343801e7784f985",
+ "sessions": [
+  {
+   "date": 20251120,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f150a7e2fc3cf995750eb79111de5dfde7bf385152983068c4805124fadd73d6"
+  },
+  {
+   "date": 20251121,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "184cbf31b69c78be52bbc1128258677800f9012ad2fa4958b0dad026ace07b0f"
+  },
+  {
+   "date": 20251124,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "be88fb058efe47395def69b47bad03ffc1b21fc406126dc30dc385e35e8b216b"
+  },
+  {
+   "date": 20251125,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6367d72d5502046b2781139197ccca36c5d009c1b00bdf924b86c382b90ede29"
+  },
+  {
+   "date": 20251126,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "4a0e4977021467085891ef8888095898f882055b495ac71c6af027f2b0e54bce"
+  },
+  {
+   "date": 20251128,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e9c121170e5b75350ce63f898c8d299f71573e8147d85a5af9b9e3063cb16bd5"
+  },
+  {
+   "date": 20251201,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "48ea1d7330bc128e9d426f7fa96bf8836ef468c4fdf57fab81521e159705c85a"
+  },
+  {
+   "date": 20251202,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ac2d2a454bee2a65cdc3066dc268fe1f3e840129719573fad4a711ad813651c5"
+  },
+  {
+   "date": 20251203,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a78cd06080b668a5f00ad1529cdb2ebfdf736c9bf94cbf26739c7bf705e1595e"
+  },
+  {
+   "date": 20251204,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "58185890f4733bd1360f18c5344f3accbab5675a64a1da0d74ee4190b0bd04cc"
+  },
+  {
+   "date": 20251205,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "9f65f83bd76e3ae739037bf2dca3a2c52191019b859551616817ec291e562724"
+  },
+  {
+   "date": 20251208,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "698d50d9bcb66a3dbd2c2bfcd8aecb298c467487171b23fba8f04dfa94d3b3bf"
+  },
+  {
+   "date": 20251209,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "39bad6bed7fd0e18f63bf4226a92cb9f5dbe84950975b5623c90e0ee90e516ed"
+  },
+  {
+   "date": 20251210,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "eb9203014aa4374ce36bb36d4eff637e402094cf4da6c8327719dc658bdcc55d"
+  },
+  {
+   "date": 20251211,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "628a89a1369c43cc7c4f7c77dfa7018be2420d17be0305263edce6ac292707c9"
+  },
+  {
+   "date": 20251212,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e3504d63047df5283eb71c989671b09ab46302d48688c21bb66966afeb91a14d"
+  },
+  {
+   "date": 20251215,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ff925716e0ee7ec1a67b81a9d02dbc3c0372f85555882c732475665529d71b3a"
+  },
+  {
+   "date": 20251216,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "9d1b471235fed245a33ec2da122d65ebc25f7af8923c4844ca14e559cfce4062"
+  },
+  {
+   "date": 20251217,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f6a10e66d27e348b9071d07a6125a0ba7e89cf2fb9669ff8b55865742b85f9fc"
+  },
+  {
+   "date": 20251218,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5ec399d0bf366823ec3bcb5a93c9113e11498235ce8cc780d985e13db6e04b4e"
+  },
+  {
+   "date": 20251219,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "20bbc58685d1ab808ed6bee276bc54328337f3ec67d57f2fd40efef34e58f46c"
+  },
+  {
+   "date": 20251222,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "258bacf6aee79ad1626dcb4d6e28cb26cbc14ce0d1e9501d015cc36e93455b23"
+  },
+  {
+   "date": 20251223,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7ba43d8588d67469373b9d5c876725b4f32a0feddb9c477027c2abcbd2d5586d"
+  },
+  {
+   "date": 20251224,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "084143aaa2542b068939326e5618f7061a0ff1ed40742cbf0c01ceb4cdb06adc"
+  },
+  {
+   "date": 20251226,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b0004aa3d90417a73c16c6771920f54ad5d5680acd708d0d19988e981c28d9bc"
+  },
+  {
+   "date": 20251229,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "1a5ea88ee687d1d883d5cba0ea1ac0a2e7778fc20a783305fd5fce13bd938f3d"
+  },
+  {
+   "date": 20251230,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ddd032d9040048629efe6aebabc573126f94e0e8ddde74280b241946225e9e4d"
+  },
+  {
+   "date": 20251231,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c9f4f9d5ea69e6878af2dc4944d0067915b23a35f4911c3843d00c7ab0e84ffe"
+  },
+  {
+   "date": 20260102,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fe623fc9e133fc15bfb763100ee978fcd8a7e8d033ca74f56869a0bdf4f56b3a"
+  },
+  {
+   "date": 20260105,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "38a224859b59c6c3bef0f7a0d045c586e4d4d8e8efd246b5a0752efe7ff9a3ab"
+  },
+  {
+   "date": 20260106,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "3aada954cc9438d4ed9977f360981c937731303a1afba2a723d9da448f81d7ad"
+  },
+  {
+   "date": 20260107,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ed6422c02497e0fc1fa72a04f22a5be68b31f3f6fad54df63db17d15ee3c9f9e"
+  },
+  {
+   "date": 20260108,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e7c7f68754418a9f875741a74e6d2701636b11d4ae169ad562317b38bec215c3"
+  },
+  {
+   "date": 20260109,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e543bb73b89804fa2705604477d8760994eb24f5833514991db4e5b56d8dfbb5"
+  },
+  {
+   "date": 20260112,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "02b4004bb30481c82b09c54bcf756a73a93b34be39b1f5fbf14e4e2ae3935a46"
+  },
+  {
+   "date": 20260113,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "4f9ed9f80a8fc667d43c1e899d172a6f4f12aec0660ed63a274e057707e96a19"
+  },
+  {
+   "date": 20260114,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "31b352d06a661cbc5325f5979918f2d1d6b94b55a28acd100393aee4cd0ebeaa"
+  },
+  {
+   "date": 20260115,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "bce26bcc9183f236f2aeb22f4690f085016187b5d44f6c68f51a02a9fef18e3e"
+  },
+  {
+   "date": 20260116,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2dab6918276274948c97982cd260548bb8ca7e84cfb5268f3fdb9b380b804a05"
+  },
+  {
+   "date": 20260120,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "953a9cdf9eaf290a9ff08d02895a21805d6538053fdc6e50590e455ef1a002fe"
+  },
+  {
+   "date": 20260121,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c49761771dcdbbcc49083c5e685caae1ead079877286ac812e783dba947bfc18"
+  },
+  {
+   "date": 20260122,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b34e059efe344c29bc595d646c9c84b8914d576d24482cfe43d75e1f38eecb65"
+  },
+  {
+   "date": 20260123,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "8b7b855e17ceba8dd6145e1e6e8986fc338803af9d993341d4b35baebde281b7"
+  },
+  {
+   "date": 20260126,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "216698bac886e33d634482a3401756aee92bc381ae5ec013115aaaddd9076134"
+  },
+  {
+   "date": 20260127,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "12c2b47b0a50304646b23657efdba740737d28467c8d1a25a52c5e43637ead47"
+  },
+  {
+   "date": 20260128,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "31d167241c21acd24ec442d62e405397f39d682e8de2fc008fad46aabfed13d6"
+  },
+  {
+   "date": 20260129,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2a3dee7649feb9a0f58cfdb9be5a7b95bbb3046ac53a6dbe09f861ae00dafdfd"
+  },
+  {
+   "date": 20260130,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "63848d94f4b28df608689a0b0c0105cd4da3f44a0b009502f1e08940a11163b3"
+  },
+  {
+   "date": 20260202,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2092af8b225ece1f039a9d743e88be650138f250bc0b278826e5fbfcff7d5848"
+  },
+  {
+   "date": 20260203,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fc96ec86e475d9367599f0360fce0dbf93d422119001718bf1adc84c3c67d275"
+  },
+  {
+   "date": 20260204,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "28f050b29c949543262b9529318d7def103eab2d10e7f74d113a2ca475e5401b"
+  },
+  {
+   "date": 20260205,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f7360a626660a423598ffbaa94d63b7ffc5a8884be60f8b2d641666c92f03d50"
+  },
+  {
+   "date": 20260206,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e756f355996d93f96f184aa1d7f86ca4f656fb45f9762597893f41cf383b3ffe"
+  },
+  {
+   "date": 20260209,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5ac355fd3553172acb1c99406712747322b4a1107011bcd60fa3e14c42c77476"
+  },
+  {
+   "date": 20260210,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e01460f4f674c713947d15b04d085f4eb456182e1aa9f756ef8fe152a0cfb28a"
+  },
+  {
+   "date": 20260211,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "de872b5ef866cd55486424453883249cd956467930bb72a60fd95c4234e14d16"
+  },
+  {
+   "date": 20260212,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5fa95e0c57e5b1edc54ce616661b76ade366caa9b9100677fcd5fd475de8d2d4"
+  },
+  {
+   "date": 20260213,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "596058074ed8bb0b3e64a3e2c37a0fb16ab1f78c5b65ce16a66be0822606aea2"
+  },
+  {
+   "date": 20260217,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "536148250b188cc497eae60373d8ddebf17d8623d4496b53282460518c85dafa"
+  },
+  {
+   "date": 20260218,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e9b3ef37b1a479c6029f488d8bd4cd274724e1ab39c29d2428d72170f408e845"
+  },
+  {
+   "date": 20260219,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "cf653c6dccf9fc8ece54f6bc3f64642061c2e223eebdf3f3ba00d975921c7f95"
+  },
+  {
+   "date": 20260220,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fcd9ede533c97a741f20439b99049bb627cec2a0e73796185df1f880dd388bfe"
+  },
+  {
+   "date": 20260223,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "53c0d8144f0e97e70b92eeb1ba0e95b160adc7800b587df40c5830e30963801a"
+  },
+  {
+   "date": 20260224,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "cd104cfd19a1294e992c987251dba1e089da892f2a623ccf6e20d2b97c09becd"
+  },
+  {
+   "date": 20260225,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "1a4bea088edb67a19f25704c895e700a75db0de2bdfe43318a9a635145857e64"
+  },
+  {
+   "date": 20260226,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "634ccd93bccda2beef49d82d01ea30a290ef0c0581df491902ea707090fdb6c7"
+  },
+  {
+   "date": 20260227,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ff5a5dfe865c9fef12b587cbddf06b96664327c95912329c58c58de78882beff"
+  },
+  {
+   "date": 20260302,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "61274e005e2e142d896ad0062ddcb2364794ce21d320de371a00c6c078b49922"
+  },
+  {
+   "date": 20260303,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "8cf1384ed610a6aa271a9c7dc0a2b8c29ee8407a9515322f9c59ebadb4acad34"
+  },
+  {
+   "date": 20260304,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b0d1b0467a0bcb7ebb4229e03bd915a6e76b8b72013137e31084f689407af4d1"
+  },
+  {
+   "date": 20260305,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "1a848df4d3fb57b156f7ddb24830c1ba0ae550f4e2d62514bd325f72e61cf835"
+  },
+  {
+   "date": 20260306,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "14971d21b0405375e15d56caa4bb25e4ae11ccf0dc1960e78c74bcaf33cfeb5d"
+  },
+  {
+   "date": 20260309,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "069352f0d9010e476b67f1c58e523c5cb54ade06e005d1e937eba57572bbc09c"
+  },
+  {
+   "date": 20260310,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "9f3dd8337c931c3510c933482fd53c49360d5ee25336c96ace4e97cb173c0eb9"
+  },
+  {
+   "date": 20260311,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f037247f4a3772a86ee2e708b78d08d5bded1724041395988e6ed69064b61ae2"
+  },
+  {
+   "date": 20260312,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "46a9510fabc27ab11730e1266fbebb3c3f06530c3f6ab4a8d8c87bf5085f2a14"
+  },
+  {
+   "date": 20260313,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fd725d10dd4787f56cf6a36f209755d16616d9b0c53f16a6f3831f3cc1b4c64a"
+  },
+  {
+   "date": 20260316,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f512af148b54df98538ccb44ece6431a9d226b19f5343f9bdc4d8d62ff4eca4a"
+  },
+  {
+   "date": 20260317,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b4474d53bf84ea603ec96d92a0d57f343f1d6e273cc5dadcd8f237e678d7e59c"
+  },
+  {
+   "date": 20260318,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ea6f5368302b92215ca64a30f1cb2394183adc126a01e7727eb3eec93678f94e"
+  },
+  {
+   "date": 20260319,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "780885d8b2e59f6f41265d82b87d1afe95ee0b28f9890aa01facfce39846a70a"
+  },
+  {
+   "date": 20260320,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2c87aa3b6c79f358822f78da035d9926e9751c7aa014fcfb428d201d0f5a0fa5"
+  },
+  {
+   "date": 20260323,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "042369c602fbab2b5a0701fa30ee1e5b3d04297876aa06dd89a607d28eed3777"
+  },
+  {
+   "date": 20260324,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "71b22ebf70a02db09e70b06e553c183f6bb8f632cf0b9c622c0a994adbe7c9b6"
+  },
+  {
+   "date": 20260325,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5bd7809387236650eda0b78d452b8dafe4b93bf2a0b1c7d5847a5ac76494b5c7"
+  },
+  {
+   "date": 20260326,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f535577f19127e2eb6e9b11edb45fae8cf7ae7d9754e379a61ca9fdd3e6be7d8"
+  },
+  {
+   "date": 20260327,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e782bcf5865907adfa221c1dde0a3b800f01c79527edd133be517ac87e6f135d"
+  },
+  {
+   "date": 20260330,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "13deffbe699f9530fa75873e7d3d1a6625fa462d05a699a6720d135098d70399"
+  },
+  {
+   "date": 20260331,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2e81f6f476420242dd235541692fd2940ee8e3416a67fce41c777646a33ce488"
+  },
+  {
+   "date": 20260401,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ce67d05eaf5cd417daa5f7a6d6d84e9a740106d8afd370555445b1af0917e7ad"
+  },
+  {
+   "date": 20260402,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fe61580fa99e9f0055ff18afd7c2dc5ca2b8eb743cd2912897336c9500608c0b"
+  },
+  {
+   "date": 20260406,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "9243579a3ef4c802c9b4a74aba0bdbe072f4a5cdec052cc5f5ab47e994b1677d"
+  },
+  {
+   "date": 20260407,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "d509c1b671102c2aedc3cc9e309af3b6f7e311a1ec9697f34a772dd2f717156e"
+  },
+  {
+   "date": 20260408,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fe71b200285e90086e2b10c83a3a2b59fd3db3df35171160089a22d3a0fa7e37"
+  },
+  {
+   "date": 20260409,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "035ca499250dbd3e57835953f4920b9c205b9e3eef1a276b6cd68e415783a3d4"
+  },
+  {
+   "date": 20260410,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "914e7295767f9f868324a1bff73302b0c6bb49b4fffb25d09e3b086bce15d01e"
+  },
+  {
+   "date": 20260413,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f596e074fd9de6faae36a10c1991fc6c3ce8b1d2c90142a397ac623462b6226c"
+  },
+  {
+   "date": 20260414,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "159741b097d16139c8d7ee88249b21e279a6a670c64930b1f8b84201daa4e6ea"
+  },
+  {
+   "date": 20260415,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5adccc885973902b10ec79fee98e4653de2ed074c33b2895c932070176024f6e"
+  },
+  {
+   "date": 20260416,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "61f542fc319a9165d86f5e32e2a372992d1fb6f215280fabedeca1d8e6e50671"
+  },
+  {
+   "date": 20260417,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "88e5f2cba84a6dde107ce9fb9e96e2712924e22885e71a57d525cebe3ca78f96"
+  },
+  {
+   "date": 20260420,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "26a0eb7b38a615328e07dafcf9af3e24f2141f45d06d08735682f8b9c2542ab1"
+  },
+  {
+   "date": 20260421,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "049b02fcdf068b1a81c42feb937c2bea01aa0631662b3f119f57fed8af51e814"
+  },
+  {
+   "date": 20260422,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "937b052699d1dbbe1fb2ea9fa8fa1cc42dbe1108063259bd601c86efa9022c96"
+  },
+  {
+   "date": 20260423,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fa57cd290d19c41fe74f3115bab14a716dbc18c0f99a7010fdd22a27b3e94fe8"
+  },
+  {
+   "date": 20260424,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ce396726d88bcc1f8e55c149fc90292f119ae57823370bbfa34085d61f69751b"
+  },
+  {
+   "date": 20260427,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5301fafa01f0fe209eff5b87cfa4a3714c070c20299c14dede08547f8a4d7378"
+  },
+  {
+   "date": 20260428,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7ed383fb29ef6b164d3931126fa4074967206286b2c801da3bebde7ee2fcb2b1"
+  },
+  {
+   "date": 20260429,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "abea54de916ed3fead6144b421e7d816b6cb9bcf8d38d46a1648b81d165e84a7"
+  },
+  {
+   "date": 20260430,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "dc7974ef6a41692e34bbde7a477ecb1f4afc698de721495073282046df5d23da"
+  },
+  {
+   "date": 20260501,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "815fce8465b167cc267834bfa1cf4afaaf07ad31a707e1f64ad9fd1ff280fd2c"
+  },
+  {
+   "date": 20260504,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "207bf8e0c82049e93f9f7e4a3fcb3bfd0f42063c223d42bfe5b64e287eeb7b8a"
+  },
+  {
+   "date": 20260505,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "888043b84f94e2842cb21557c9f3f36102384726b6a01b43dfd1ab95627d9c3d"
+  },
+  {
+   "date": 20260506,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b55cbb9fcb2d497d2b33b1c69add9ae7d303cca31a0c897e8be640ccd183d6b9"
+  },
+  {
+   "date": 20260507,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5f72ace33651f231a862bbf4acf386f504a1af9d804af3a7588e6808a75b6836"
+  },
+  {
+   "date": 20260508,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "204f59b32ea6186f2dbea423cee08af12dc29b0e727194f815e655bdd3635f7c"
+  },
+  {
+   "date": 20260511,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "79e7b905861dcc1bd3e67bfdfb5c4d96efcd96a9d8e2e894d5aa8e3c16b9516a"
+  },
+  {
+   "date": 20260512,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "125959feaf96a857db193bc93fe911eff9cf510e8a73335714dc31cc415a7cdf"
+  },
+  {
+   "date": 20260513,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "9dac58824d4eb98a503e329412b5c8069219e123d6b657e70cce54b396f8d112"
+  },
+  {
+   "date": 20260514,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "3ccb51b1c7c6c89c388e00e705e09546999cd2e0bf54d678ad9c534e34faa0a5"
+  },
+  {
+   "date": 20260515,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "68e9ab5a0d8041c7d7dd6cb3bebc2e69fa7910459476a945d0261fe1f5817cdb"
+  },
+  {
+   "date": 20260518,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5e168f158883c0050c3780537bc002021870d0fb84861716821aceb9c2a9da6b"
+  },
+  {
+   "date": 20260519,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f66291a991d5f01c6b1f194db77abb189429741ae65dac7d29558eb6169c19f6"
+  },
+  {
+   "date": 20260520,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b48bf6cbdbab16725c0d83c6e7bc8a75ed289b32e62471d354258639c673d9f9"
+  },
+  {
+   "date": 20260521,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "0ab619f66043bd67d217fa99a658370863e1c7d00a3314c174b2dc76e56dc118"
+  },
+  {
+   "date": 20260522,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6ae8fd3e6496d68024ed854b8a3c092d3ffda14f8c687a1ce5e5d755ff2d9912"
+  },
+  {
+   "date": 20260526,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7523f508bc95efb6ffb69b896566cde05ee465faea689b18fc76d80e839aca17"
+  },
+  {
+   "date": 20260527,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2068c02325a93949297f6e6c72e520bec515c8f1a9b8110872437c5a4137b68d"
+  },
+  {
+   "date": 20260528,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b231fe4ea5df0f89d20b21e6f9c332cfa3a92b34e6a867b03521f119c9949a9a"
+  },
+  {
+   "date": 20260529,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a200b205597d3fee6cb0a9a92f5f65f48a32560f93919355e89f0bfe124056d0"
+  },
+  {
+   "date": 20260601,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "3a34ae13f6d0d6fdccfe77a972ef97dc741e1f6abaf981d2979c1e6b48a5d3fa"
+  },
+  {
+   "date": 20260602,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c3b6af5afbe95896aa99a83b7ef7905b8e1d2c7085d3a1b13d1cd734c2aa8230"
+  },
+  {
+   "date": 20260603,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "507891ddef746485ee57c59f300efc04784e04bf49da9fce133c9d794e2c2ec9"
+  },
+  {
+   "date": 20260604,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "131a05083835742916fa5a093a460516ea8e3d01191a399d39b32701e94d2647"
+  },
+  {
+   "date": 20260605,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "594b53672559de5b2bd0d33742bcd54846768145938e30e45ae2992bf70673d7"
+  },
+  {
+   "date": 20260608,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "527cdc112d1c713d9560081cdb207829a0c92fafdcb56e69056b19bc1b563e71"
+  },
+  {
+   "date": 20260609,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e582a3a13c0b6d46c54cfa701f5bc8453922b7d9c5732f1b468f0cdfedad3d7a"
+  },
+  {
+   "date": 20260610,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "aa94d36090bac2bd46f35cfaea68003d43173acc4117a0e3f63289dc3f18d92c"
+  },
+  {
+   "date": 20260611,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7a9806cf7dc61fdacd6ebb98cb6673691c6365a309b84bcc66fad4ce4cd38ba9"
+  },
+  {
+   "date": 20260612,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "524a8f71d372aacac27335a3e691510423d9e2794f6836f1d53a129b47faa247"
+  },
+  {
+   "date": 20260615,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "48a73fae4cafbbee16115f04409473ace7cf836c5869f2248e7db0924a2fa235"
+  },
+  {
+   "date": 20260616,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7cafda353c44225a7e314f2370cd397977fb0d7ac71ac2403c353f21eb047ac5"
+  },
+  {
+   "date": 20260617,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a2f2fb61f7f75cd1e7068a957fbc91e55baef37a577c25dd1b768fd6503da418"
+  },
+  {
+   "date": 20260618,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "cf9ef39954c076721f8aab2815975c8da8371c36436d6d5fd1b5626f1ae3a30f"
+  },
+  {
+   "date": 20260622,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b7765c2d9fc2ce22793c9ceae9a51ec7f45c9047460c1d548dede908a97f9daf"
+  },
+  {
+   "date": 20260623,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c8d02a09d11e2f8c3696366317e0351b331acbf808c9efde2ac65592f2df2d80"
+  },
+  {
+   "date": 20260624,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "d8452aec37d1f0e57c5c03e852f3bcd6aed69549c02536a7027f3bdb8f44c494"
+  },
+  {
+   "date": 20260625,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ac402642115fc28a368a549ef433fe86d09a5c8e1e3101f7087f6d29630c5bf5"
+  },
+  {
+   "date": 20260626,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "03a0dc5b9c460fb916d1474cb16b7a9243c9c7f91cb84114bb2e0690218cfc9d"
+  },
+  {
+   "date": 20260629,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "9b9a9268c6bdc1ee2bacb15aec3a33c9245545435371612f989a863f11cf8b5a"
+  },
+  {
+   "date": 20260630,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6f3c418cac73f716e032284a0263b7c960a9cc1fdffcecf517c1482c22c2a291"
+  },
+  {
+   "date": 20260701,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ab6f99be25e6ccf1152b3e2f557c6def08939af73b376281af7427dcc73f56a5"
+  },
+  {
+   "date": 20260702,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f201697c5c8e40b5452ed8ddc50f382237781229a4d95c0bea71177417371592"
+  },
+  {
+   "date": 20260706,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "001d6fbbc9bb36ab386d4885db9ff4681cd096c0abc4503359ac89e4ba675bae"
+  },
+  {
+   "date": 20260707,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "3f3984f94a71e12f8f802785c03ced2fafb176f66b0b272e6bf8d7f64ad3ce93"
+  },
+  {
+   "date": 20260708,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2fa3162130b6a0dcff7429f99d41e3fd5ccd2330d7d5c3af520f72da16db256f"
+  },
+  {
+   "date": 20260709,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "45a7ec6e6b15f7b952a73f678b484d9b9f7060459c88049b68ba67726b68e6bb"
+  },
+  {
+   "date": 20260710,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "778ea2a40d6c81efb68d8abbdf714d1f54a3a0b432e005bf65c0a6ec24e30fb2"
+  },
+  {
+   "date": 20260713,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "cf55ec1d56a0e84f8780d4c20161c1a65388d74163f13194c5f088eac1954ff5"
+  },
+  {
+   "date": 20260714,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "403772a17b8beb30dbad97c756751122a397cce7d90803fdd4d05bcf9274b68f"
+  },
+  {
+   "date": 20260715,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "99af0c4db13aa2d4d372dcd67858d4da1d094f0c7c076d80430fb20e1a82a1e8"
+  },
+  {
+   "date": 20260716,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a6bd99fb2b9a0afa7e6b20e61df80f6354d24e8b0dcba6329ba8e0e4fed94599"
+  },
+  {
+   "date": 20260717,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6300fd695377e60d87d11841ac70962e4b7b3e1185120dd0e47c46b538bfe16a"
+  },
+  {
+   "date": 20260720,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a603945ec82999d0cebb783dcf04d595836145f0d976eec5f38d6b829bb5da73"
+  },
+  {
+   "date": 20260721,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5d217cbccc5990f443f4996aca4974a25311a064c72972422418ab411e7a049b"
+  },
+  {
+   "date": 20260722,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "315572e7ac6ff9cfd996e991c131652d667bf72e27e667bea3dfa73a2aaf3f76"
+  },
+  {
+   "date": 20260723,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "12010ffb7a29f0f3346edfe09b9c747994350d8382477dce4ddcd9c0167cf396"
+  },
+  {
+   "date": 20260724,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "01315a3aaeda2e53e293318e4b4b6ca8f1d9aaaa184d60ff273315242d772406"
+  },
+  {
+   "date": 20260727,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "4d0cac2aa33bf96ee44f9e367f129fe049297584b502b2511dfdad0238060a54"
+  },
+  {
+   "date": 20260728,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ea4f6ba69a10d3fd8c1bcb7d8a864c259a684b9fccae9f835f82afe33fbfd5fa"
+  },
+  {
+   "date": 20260729,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7abe8dcbb9bf948db27a6f2fd31bd521e83ac2dc4d8a92cefa727a31c9aae8d6"
+  },
+  {
+   "date": 20260730,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "69efcbfdcb4170a3ec8f38def8413de7416936aaddf7197ea2774dca962db138"
+  },
+  {
+   "date": 20260731,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7c56684c0b689b82259c52bc23f793e561b5a17028c272ae2daf23c5ce0a6415"
+  },
+  {
+   "date": 20260803,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "28eda076bb7dac2cf36c17b88e87f72b47aba2649819c6005cea84f9384dfe9b"
+  },
+  {
+   "date": 20260804,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "dcb65910456e82153aa7f9a535bed317f87b2b138f7e0e5183f68ceabda01f63"
+  },
+  {
+   "date": 20260805,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "faf4c6f3d61ef5d3d7b51ee86b8f62e5e9c07feefa14581b2aeb430ac5473b54"
+  },
+  {
+   "date": 20260806,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "14bb2e686f06255897c8fe57604d85ccbbdf0db68e5c759556f3148c7532fe02"
+  },
+  {
+   "date": 20260807,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "3644cf545b02e66b9212ff9286ca05fc2ffe02791bab6214ad9c13ff889a706f"
+  },
+  {
+   "date": 20260810,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "8ee2d94b296f058eb32908fe0f9e1f4e91efae33104ce59e109c5f909c1dc225"
+  },
+  {
+   "date": 20260811,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fded63deb917273dde4a8ad299841e4150a69eafb89dd7a3126163617e918ab5"
+  },
+  {
+   "date": 20260812,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "411d2a87e7977cda833d16ba369e5bbbea6d9eff36bd90337144f6be57d95d98"
+  },
+  {
+   "date": 20260813,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "8ec7cf8e81e572ff0fc735a0fd5595840a372b26b3cea8fcd1699adcccc15383"
+  },
+  {
+   "date": 20260814,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e5d9aa1aa2545407ea892891223f264dc69d9cb4fcd3adf2428df87f505083ae"
+  },
+  {
+   "date": 20260817,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "d4e5bea7273e0e0e62a5558d729645276164ae5f28910dda29a7145362eba07b"
+  },
+  {
+   "date": 20260818,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "d877e3ba693386d2df75b955503896c252d3f6452bf2c814f48d9b0d68ac730c"
+  },
+  {
+   "date": 20260819,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a338b7a3eaa28aa5af5b467bed0d25400142968b1792eddc39e8b0de61bc2f73"
+  },
+  {
+   "date": 20260820,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "31977eeae08b3fe2893d64b91472e0be13762afcb020cba575957f9ce6789e30"
+  },
+  {
+   "date": 20260821,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "0b10878c6f33fabdaf5c6af83182617bdd630c16ffdc7c0d8838cf3f4a766e6f"
+  },
+  {
+   "date": 20260824,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "96db608e191f7b0b6a81578abefa5c7c62eca285210d73ad56ce819c92c5d38c"
+  },
+  {
+   "date": 20260825,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "10db7ed333db67bd3079861d488b7478ac76c8689632e6d32bfd622efc16923d"
+  },
+  {
+   "date": 20260826,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "66694a8c795198278d4217868a9a67f42e5cf3a65d10f3eda9acc9e8e9471c35"
+  },
+  {
+   "date": 20260827,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2c45964f0e2bf7c94c977460bd3e115b08bf1cd4b5c8e47caa7bb6eb3027c2f8"
+  },
+  {
+   "date": 20260828,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "eff99f4e4bd2c83ecb42d26d9bd9298768b31a5709973ce8ae586d1fea3ba7f3"
+  },
+  {
+   "date": 20260831,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "39ba06c3e3b11d2c06e4f9301fb330c4ec13a2da8581a786d242f5a20e8fc16b"
+  },
+  {
+   "date": 20260901,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f1f01e4176c04baff7572cf4dcf8c2e6c04479ea914483c82da9043a92d0a692"
+  },
+  {
+   "date": 20260902,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f6ca74633525555b3c40756a07b9113452eb5554a718aa81c12b8c60ab62284e"
+  },
+  {
+   "date": 20260903,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "d26b17fafcd1e06056e48b8dd202c947153e3e88ccae69ad5119182bc31a9c10"
+  },
+  {
+   "date": 20260904,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6ca78681530478681f7870a0ea629a714cad8a250be97336b169ac6b01bd3b7b"
+  },
+  {
+   "date": 20260908,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ccddb2addb1aa6d38cfc1c7b31fbb15177e164a7fde97eafe3dcf393c2df70f2"
+  },
+  {
+   "date": 20260909,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "96212ef6b0057ee24580cf219090ce9486ba815feb3fff3b213210d2f0b09f60"
+  },
+  {
+   "date": 20260910,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "1849edd34d054f203b23684491b67114ee4a8aed0f758fd4d77f1f2ba477ab05"
+  },
+  {
+   "date": 20260911,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e9ffbaf74a25297bb9e1281e33e0f1cc34377240ffafa35f6f6112776597a2b2"
+  },
+  {
+   "date": 20260914,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2ac540ad48bfa08f30c7495736f63ecce1d669571a893edbaa133ed46bf3e79c"
+  },
+  {
+   "date": 20260915,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "524fa8fac5a30d863435743751ee10df370ca95849084a99a5d6eade04d6c566"
+  },
+  {
+   "date": 20260916,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6f67bf0f41a11ad3367b8f67c926fef2591f0327d47ba0ff2f8db7cf70cc4381"
+  },
+  {
+   "date": 20260917,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "95a33cd721e817e70509cb05c7a8e55e03b7b6ac291a5e3a138e6117f17a588d"
+  },
+  {
+   "date": 20260918,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b691802316c334b2b4d3a18b95d03582be1b9addff8eadd165279c3d1d5d18d0"
+  },
+  {
+   "date": 20260921,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "847a05dc416ab2af31f43c93fc9600e3cd3a21f46ae86ec4bdc891f19e0969e2"
+  },
+  {
+   "date": 20260922,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "22b180806aaa3fd5ef2ba8504bdcf28898e0eb5ea468e4434528fed766af464a"
+  },
+  {
+   "date": 20260923,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "802a42b9851a497d6a0313946b896d2cf666b673b66e5b5398ff92d51593cbd2"
+  },
+  {
+   "date": 20260924,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "fd938a02a9a1a773c814900f927fb608c21455a8dc3f65c7bb7f80b12a2bb5d1"
+  },
+  {
+   "date": 20260925,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6f3171aecdb0aca1365fb34e5b54edca3e06fa3049c3d64f07ec286249747015"
+  },
+  {
+   "date": 20260928,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "1f57326392e4f4d44b78f9c1f7e00d8b8dc8c5bace01711aa0a737a8627b6843"
+  },
+  {
+   "date": 20260929,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2f16c5d9e4cbc0b085245bc1ed3d3539b508588a010319709c09bedcff99baa1"
+  },
+  {
+   "date": 20260930,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "3ba5992da428ea5a72236e7428e10201fb42433c8dabde09e136d92a51d52bd8"
+  },
+  {
+   "date": 20261001,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "569a2b5ce179aac6dacabfd5f85828dc7d8686ef199fd82cd897ab29b20130c8"
+  },
+  {
+   "date": 20261002,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5c2654e2f248d70a463b3cfa47a2bf9e8e906df43ab405668cf1b5cddc913326"
+  },
+  {
+   "date": 20261005,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "cd749dee192e2c0bb9b3658840c091d4285b517ee51fc7d98b74340d2545c2da"
+  },
+  {
+   "date": 20261006,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "24fec0887c6e9ea63056340d8ece90e7e39b9d4863ad995c994f08cdf5627e5c"
+  },
+  {
+   "date": 20261007,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "afa08268b13c4bdd1947b3a39aec94b28785166aa47d6d87a307c77aa03635e8"
+  },
+  {
+   "date": 20261008,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "da58bdd27f75111277b11bf87c6a544453a26ce9b5b256fcbafe136b5f3aec04"
+  },
+  {
+   "date": 20261009,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "862e184ae012965e97b8dd8c5bf47ecb4f1bab9bb466b3d233406a9decb38a04"
+  },
+  {
+   "date": 20261012,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2756c998335ff45f8ec6f4d201055e3eb2551a21ef8a3d7d10de0db5adef91df"
+  },
+  {
+   "date": 20261013,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6186492ff06307484942549261025a94aeb0636c7d10a9287c4644f2c06404b2"
+  },
+  {
+   "date": 20261014,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "61bd6eb58e22272ab2451e4f34cebb75aaadc6a2efaf85dd2bdb217bfc89e4e3"
+  },
+  {
+   "date": 20261015,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ba6e156173f7cc775ec5cf38d9421b6a3d430d4950e5d41825dc63910b5c32f7"
+  },
+  {
+   "date": 20261016,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e7de854040dfd2e032a21aafa79741e3005f2910c60c23803179a5bef7ea546c"
+  },
+  {
+   "date": 20261019,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f13e50b7d25244ff983ed6aadbd54317ac0a3c5ea667504031bf9110f0d5e898"
+  },
+  {
+   "date": 20261020,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "e95ba89290f93a25c6a20363e9f0fa440e17fdcba4c6cfe4adbeed6c9b7da280"
+  },
+  {
+   "date": 20261021,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "60ce9a15f3e7b6f2f3efc3ca871a30e4232211121e1a9c70c053d3b50350bac5"
+  },
+  {
+   "date": 20261022,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "7a59d16211875a24b984b128efa47bdde966183faceefc8bc069345e430e90f9"
+  },
+  {
+   "date": 20261023,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b7e41d65a5dbc04718b02b089126d1c374dc882d8daedbcd8f1fcc7731e27180"
+  },
+  {
+   "date": 20261026,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5216b6bdd8f079b07a2ccd980ea890189a66f3136be0256b42377896b86a136f"
+  },
+  {
+   "date": 20261027,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "f8813506399254db4376067a7d891c53ad7235cdcfb251aac04f861feaa57d34"
+  },
+  {
+   "date": 20261028,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "009e96f98bf989babfa117c60b322daaee4668ef73687d3151212eaa9fb4877c"
+  },
+  {
+   "date": 20261029,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "042ca5656ad0105b2d49464359fee2d3a910ea3479191d4339b8b09397590349"
+  },
+  {
+   "date": 20261030,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "ec8eecfcff00b1e2b79c9d9e5c7558acb6ca241f7b9627e032e45cd40f17784d"
+  },
+  {
+   "date": 20261102,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "8d3090980d5d1796ac8cfb92db66ea064e801eee26a78a9ca993d234d4173d47"
+  },
+  {
+   "date": 20261103,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "63fe61aec256602aa57e464312e28b51068fe70df466af0bfd855c6f7bb96144"
+  },
+  {
+   "date": 20261104,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "6c31712d7c4ddc58f5b50e3a9aaa21839bec2827a56a20048f612097381c205d"
+  },
+  {
+   "date": 20261105,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "acc320e3f415410b4ce77a1ba16305bc9997abdde79c8332ed808fa1a77c4bc6"
+  },
+  {
+   "date": 20261106,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "b7dbfea2d040b9bf82092084a5e28ebd24dd1a4a12071ff6b235bf6abb34e98e"
+  },
+  {
+   "date": 20261109,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "a18223af81abf45a61d29359712921794b78c4ae017dd47a89b5ae4f3d67edc9"
+  },
+  {
+   "date": 20261110,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c9a98db501eeb4e53914a2479cf0ba44abe1e93b9bbcb4de4a9eb9a255b30ae6"
+  },
+  {
+   "date": 20261111,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "73b3da2639461e174401343d19cef446ac9ef9c896e6b992ac03ee7ec1d4408c"
+  },
+  {
+   "date": 20261112,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c70ee0760f050658c913a7f2ba54eabce7f6fd1e8eccef2b7cdf8e9fa42e2b7f"
+  },
+  {
+   "date": 20261113,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "795056dcb12a7be1e5ffddb5c3f2c6eee1d0d20975a2eaf93ec5795f75374b5f"
+  },
+  {
+   "date": 20261116,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "79e33b04252c45e19ab85bdbd4563c7d5db51d93518b47a19d96e6763e1adffb"
+  },
+  {
+   "date": 20261117,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "d863d9e159e6c779b4ad0ad7332d1267031df930766e9b63ca40d88b6a47c80f"
+  },
+  {
+   "date": 20261118,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "2bce593f2cbdc248030d25b5068d14f7930932d56bf09e0ef4e1ea96a3151843"
+  },
+  {
+   "date": 20261119,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "1d0fdfdd982b8e91814464babc89d10853d06094c4b935eaf61b7dc33314a309"
+  },
+  {
+   "date": 20261120,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "5a85ca27837f53da13af863211edec32325ac9b52345681c00711e7e9c7c6cef"
+  },
+  {
+   "date": 20261123,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "c478e4df6de4cd834f53e17431e4cb466fb2dfb09fefb5ad401090a487ff00f1"
+  },
+  {
+   "date": 20261124,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "96151770cfec0f610af938c5268701c44c5c6def5a90a00ba4f26cf2fa77ea05"
+  },
+  {
+   "date": 20261125,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "moomoo",
+   "inputs_sha256": "cc653ce2ff323c14001f43a2e7ac3fffbfedf92657c7d3b6d233472c07690f3e"
+  },
+  {
+   "date": 20261127,
+   "decisions": 36,
+   "bars": 196,
+   "vendor": "yahoo",
+   "inputs_sha256": "2f595e8683bce34111cd8856100d3a8c1b58db5db874fae36513087ea8d15ffc"
+  },
+  {
+   "date": 20261130,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "yahoo",
+   "inputs_sha256": "4566be82ec7219bd374b33d6d2be1f0d4bfd92e494f1cf970ab98fca22423713"
+  },
+  {
+   "date": 20261201,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "yahoo",
+   "inputs_sha256": "24e0f9ccac3d90a457df52658a2c2df93c0755888c750604babeb2dd3ca8345c"
+  },
+  {
+   "date": 20261202,
+   "decisions": 72,
+   "bars": 390,
+   "vendor": "yahoo",
+   "inputs_sha256": "3fc1f09221a86c658e5f0323c6cfd5f5763f31b92a5dbd1f28aececd00483291"
+  }
+ ]
+}

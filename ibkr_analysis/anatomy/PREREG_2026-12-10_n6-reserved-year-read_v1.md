@@ -50,7 +50,7 @@ Antigravity had advised against reading it (`AG_REAUDIT_2026-12-03_n6-part2-free
   sessions, scores or trades are used, and both results are shown.
 
 ## Build, power and rehearsal (10 Dec 2026, about 18:00 AEST; builder: Claude). The read itself has NOT been run
-Script `n6_reserved_read_v1.py` (sha256 `59fe3c2b0eafc18b`), modes `prep | power | rehearse | read`, on train2 in `~/mm/ag_work/`.
+Script `n6_reserved_read_v1.py` (sha256 `aac1b596747035da`, after Amendment 1; the first build was `59fe3c2b0eafc18b`), modes `prep | power | rehearse | read`, on train2 in `~/mm/ag_work/`.
 Outputs in `~/mm/ag_work/n6_reserved/` only; the forward ledger `n6_fwd/`, the forward scripts and the cron line were not touched
 (checked: file times unchanged). No stretch outcome, trade or P&L was computed or looked at.
 
@@ -94,7 +94,7 @@ says CONFIRMED 6.0% of the time, not 2.5%.** The gate's +9.0 (p 0.084) is fixed 
 Antigravity warned of on 3 Dec. It does not change the rule, which is written above; a CONFIRMED word carries a false-positive rate of
 about 6%, not 2.5%.
 
-**Rehearsal: PASS on all six checks** (`n6_reserved_rehearse_results_v1.json`, `n6_reserved_rehearse_v1.log`; no stretch data read):
+**Rehearsal of the primary (9-cent) word: PASS on all six checks** (`n6_reserved_rehearse_results_v1.json`, `n6_reserved_rehearse_v1.log`; no stretch data read). The rehearsal as a whole now FAILS on Amendment 1's coin check; see the note at the end.
 1. The 907 gate trades fed as the stretch reproduce the gate's pooled numbers exactly: the gate's `stats` dict identical; weekly
    bootstrap p 0.0842 (stretch alone, and pooled with an empty stretch); +9.00 after cost, se 6.02, t 1.50 by day, 1.38 by week;
    +5,197.4 without the two best days; the ten best days 101.8% of the total.
@@ -116,8 +116,8 @@ about 6%, not 2.5%.
 - `~/mm/in/owner_spy_chain_20251103_20261030/options/`: OPRA cbbo-1m for every SPY strike and expiry, one row per contract per minute
   (bid / ask at the minute stamp, plus the last trade's time, price and size). 250 days, 3 Nov 2025 - 30 Oct 2026; 30 Oct ends at 09:26
   New York.
-  - **It covers the stretch's sessions 20 Nov 2025 - 29 Oct 2026: 236 of 259, and 216 of the 239 counted.**
-  - **Not covered: 30 Oct - 2 Dec 2026 (23 sessions).**
+  - **It has a file for every stretch session from 20 Nov 2025 to 29 Oct 2026: 236 of 259, and 216 of the 239 counted.** 234 of these files run to 16:00. On the two half days (28 Nov and 24 Dec 2025) the file ends just after the 13:00 close. A trade counts as covered when its day's file runs past its exit minute (rule fixed in the script after the first count, before any price was read).
+  - **Not covered: 30 Oct - 2 Dec 2026 (23 sessions), and any trade that exits after the last stamp of its day (the moomoo half days are padded with bars to 16:00).**
   - Its README warns that it is not a fresh sample: the old 0DTE bot was tested on these quotes, and SPY minute prices for Nov 2025 -
     Jul 2026 were opened on 24 Nov 2026 for playbooks B and E.
 - `~/mm/in/hf_spy_options/hf_spy_options_2025.parquet`: one-minute option trade bars (no bid / ask), through 31 Dec 2025. It covers only
@@ -179,3 +179,32 @@ at about 1 cent of spread plus commission and fees, about 1.5-2 cents a share. T
 instead of 9 (pooled gate trades re-costed at 2 cents as well), reported beside the primary word and named "SHARES-COST word".
 It cannot change the primary word. Trading N6 as SPY shares is outside the workbench's v1 scope (SPY options only, CLAUDE.md) and would
 be a separate owner decision; the secondary word only says whether that route is worth his decision.
+
+### Amendment 1 as built (10 Dec 2026, about 18:10 AEST; builder: Claude). The read has NOT been run
+Script sha256 `aac1b596747035da`. `read` now also computes the SHARES-COST word: the same `words()` function, stretch and gate trades
+at 2 cents a trade, seed 20261203. It is printed and stored beside the primary word and cannot change it. Prep was re-run (inputs file
+sha256 `350542e8d5ac730a` again, parity exact again); the 9-cent power and rehearsal numbers above are reproduced exactly.
+
+**Power, both words** (`n6_reserved_power_results_v1.json`; 2,000 draws each, as above):
+
+| word | true mean after cost | P(CONFIRMED) | P(stretch mean > 0) | P(pooled p <= 0.025) | P(CONTRADICTED) | median pooled p |
+|---|---|---|---|---|---|---|
+| primary, 9 cents | +9.0 | 21.3% | 78.6% | 21.3% | 0.5% | 0.057 |
+| primary, 9 cents | 0 | 6.0% | 50.6% | 6.0% | 4.6% | 0.108 |
+| SHARES-COST, 2 cents | +16.0 | **92.2%** | 92.2% | 96.3% | 0.0% | 0.002 |
+| SHARES-COST, 2 cents | 0 | **49.3%** | 49.4% | 69.8% | 2.9% | 0.014 |
+
+**Rehearsal of the SHARES-COST word:**
+- **1b PASS.** The gate trades at 2 cents reproduce correctly: +16.00 after cost (+18.0 - 2), se 6.02 (unchanged), t 2.66 by day and
+  2.45 by week, total +14,509.1. The weekly bootstrap p is 0.0053, the same by both routes: the stretch alone, and pooled with an
+  empty stretch.
+- **3b FAIL.** With coin outcomes the word says CONFIRMED in **7 of 20 seeds** (allowed: 1).
+
+**What this means.** At 2 cents the 907 gate trades alone already have weekly p 0.0053. Pooled with them, any stretch whose mean is
+above 0 almost always passes p <= 0.025. The SHARES-COST word therefore says CONFIRMED about half the time when the stretch's true
+mean is 0: 49.3% by the power run, 7 of 20 by the coin. As written, it measures the gate trades, not the stretch. By this PREREG's own
+rehearsal rule it fails, so `rehearse` reports FAIL. `read` refuses to start until the rehearsal passes, so **the read is blocked until
+the owner decides**. Nothing was changed to make it pass. Two ways open to him, neither applied:
+- (a) keep the SHARES-COST word, labelled as failing its rehearsal, and let the read go on the primary rehearsal alone;
+- (b) judge the SHARES-COST word on the stretch alone (stretch mean at 2 cents above 0 AND the stretch's own weekly bootstrap p at most
+  0.025). Its power and coin rate would be computed before the read.

@@ -100,3 +100,6 @@ signal matched the generator's independent computation (0 mismatches).
 
 **Counts so far (first `count`, 10 Dec 2026, train2):** days recorded 1 (9 Dec), scored 1, no slot missing. Signals / priced:
 A 1 / 1, U 0 / 0, B 0 / 0, A_own 1 / 1, U_own 0 / 0, B_own 0 / 0. No P&L computed.
+
+## Erratum (10 Dec 2026, Brisbane; adds a line, changes no rule)
+- The statement in "Addition" that "SPX index options are not on moomoo" was wrong: moomoo serves SPX, SPXW (and SPXO) options under the code `US..SPX` (only the index quote itself is refused). They are recorded daily from 10 Dec 2026 by `spx_chain_oi_recorder_v1.py` (`NOTE_2026-12-10_spx-chain-recorder_v1.md`). The measures and rules in this file stay SPY-only as written.

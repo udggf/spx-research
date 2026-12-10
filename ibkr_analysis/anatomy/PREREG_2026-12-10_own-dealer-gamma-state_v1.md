@@ -63,3 +63,6 @@ vendor delta and gamma, bid, ask. SPY daily bars from `rec/optsnap2/SPY_daily.cs
   and 20 fair: 0 PASS for A_own, U_own and B_own; the scorer's own-state signals matched the generator's on every record. Details,
   [fill] choices and the guard test in the v3 file's "Scorer and rehearsal" section and in `fgr_rehearsal_v3.json`.
 - Counts so far (10 Dec 2026): 1 day; A_own 1 signal, 1 priced; U_own 0; B_own 0.
+
+## Erratum (10 Dec 2026, Brisbane; adds a line, changes no rule)
+- This file builds on the forward-record v3 statement that "SPX index options are not on moomoo"; that statement was wrong: moomoo serves SPX, SPXW (and SPXO) options under `US..SPX` (only the index quote itself is refused), recorded daily from 10 Dec 2026 by `spx_chain_oi_recorder_v1.py` (`NOTE_2026-12-10_spx-chain-recorder_v1.md`). The measures and rules here stay SPY-only as written.

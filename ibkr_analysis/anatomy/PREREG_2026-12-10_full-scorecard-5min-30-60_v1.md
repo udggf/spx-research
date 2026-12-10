@@ -343,3 +343,30 @@ they add far fewer independent rows than their count (median se about 1.2 bp at 
    above the 2.5% quantile of Binomial(number of draws, mean power of those cells), no cell has 0 PASS, and the path check is exact.
    Reason: (a) is a check that the run path behaves as the power line says, not a second power test.
 4. Cells under 50% power after step 2 are named before the run as cells that can mostly only say NOT RESOLVED or FAIL.
+
+### Amendment v2: results (before any run)
+`sc6_train2_v1.py rehearse` (= `rehearse_v2`; script md5 ad4e2466..., factors md5 ed76148d... and fs2 md5 053e5ee1... unchanged; the v1
+rehearsal stays reproducible as mode `rehearse_v1`) on train2, 10 Dec 2026 03:01-03:48 UTC (2,735 s), `sc6_rehearsal_v2.json`,
+`sc6_rehearse_v2.log`. Same dry run as v1 (2016 / 2018 / 2020 / 2023 only, outcomes day-shuffled before any use; no real gap computed).
+Code changes for v2: alpha 0.05 / 4; the run's summary line counts only the four primary cells, the LOW cells go to a separate
+`secondary_gamma_LOW` entry; the new mode. [fill] The secondary LOW cells use the same alpha 0.05 / 4 for their words. [fill] The path
+check is done on every (a) draw (run path `cell_report` vs power path `evaluate`, gap to 1e-6 and the same word).
+Calibration uses v1's seeds, so the strengths are v1's to the last digit (calibration does not depend on alpha); power is on 500 fresh draws.
+
+| primary cell | edge (bp) | power at 0.05 / 4 | strength (bp per vote) | median judged gap / se | (a) PASS of 20 | (a) median gap |
+|---|---|---|---|---|---|---|
+| A 30m all days | 2.5 | 80% | 0.043 | 2.40 / 0.66 | 15 | 1.95 |
+| A 60m all days | 3.4 | 63% | 0.063 | 3.36 / 1.23 | 13 | 3.15 |
+| B 30m all days | 2.5 | 64% | 0.044 | 2.50 / 0.86 | 7 | 1.67 |
+| B 60m all days | 3.4 | **47% under 50** | 0.063 | 3.33 / 1.57 | not drawn (under 50%) | - |
+
+**Under 50%, named before the run:** B 60m all days (primary), and all four gamma-LOW cells (secondary; 16-38% at 0.05 / 8 in v1).
+**Rehearsal (a): MET, narrowly.** Cells: A 30m, A 60m, B 30m (60 draws); mean power 0.692; 2.5% quantile of Binomial(60, 0.692) = 34;
+PASS = 35 >= 34; no cell has 0 PASS; path check exact on all 60 draws (largest difference 0.0, same word every time). Every non-PASS was
+NOT RESOLVED or FAIL.
+**Said plainly:** B 30m gave 7 PASS of 20 at a stated power of 64% (P(X <= 7) = 0.75% under Binomial(20, 0.642)), and its 20 draws had a
+median gap of 1.67 bp against the power line's 2.50; A 30m's draws were also low (median 1.95 vs 2.40). The path check rules out a run-path
+fault on these draws; the cause was not looked for further. Under the rule as written (a) is met.
+**Rehearsal (b): met (redone, its words depend on alpha).** Noise only, 20 seeds x 8 cells at 0.05 / 4: 0 PASS in form A, 0 in form B.
+**Rehearsal (c): not redone.** Fit, scores, thresholds and the guard are unchanged since v1, where (c) was met.
+Not run: `run`. Nothing has been read on judged years.

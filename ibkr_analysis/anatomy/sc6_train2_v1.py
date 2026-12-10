@@ -9,7 +9,9 @@ in sc6_factors_v1.py (fixtures there).
 Modes:
   fixtures   the factor fixtures (hand-worked values on synthetic bars); writes sc6_fixtures_v1.json.
   table      prints the factor table (IDs, columns, bar lengths, forms, source) for the PREREG; reads no data.
-  rehearse   dry run on the train years 2016 / 2018 / 2020 / 2023 only, outcomes shuffled by whole days before any use: power line
+  rehearse   amendment v2 (rehearse_v2): power of the four primary cells at 0.05 / 4, (a) binomial path check, (b) redone; sc6_rehearsal_v2.json.
+  rehearse_v1  the v1 rehearsal (alpha 0.05 / 8):
+             dry run on the train years 2016 / 2018 / 2020 / 2023 only, outcomes shuffled by whole days before any use: power line
              (strength calibrated on 300 fixed draws, power on 500 fresh draws, per cell), rehearsal (a) 20 planted draws per 80%+ cell
              through the run path, (b) noise 20 seeds x 8 cells, (c) guard and wild judged outcomes. Writes sc6_rehearsal_v1.json.
   run        ONE run. A start marker makes a second start refuse; the result records the script md5s and the rule version; read-only.
@@ -24,9 +26,9 @@ import fs2_train2_v1 as F2
 import sc6_factors_v1 as X6
 KD = X6.KD
 
-RULES = "PREREG_2026-12-10_full-scorecard-5min-30-60_v1.md (3cf847c) + section 'sc6 factor table'"
-RES = os.path.join(HERE, "sc6_result_v1.json"); REH = os.path.join(HERE, "sc6_rehearsal_v1.json"); FIXO = os.path.join(HERE, "sc6_fixtures_v1.json")
-HS = (30, 60); EDGE = {30: 2.5, 60: 3.4}; ALPHA = 0.05 / 8; SUBS = ("all", "LOW")
+RULES = "PREREG_2026-12-10_full-scorecard-5min-30-60_v1.md (3cf847c) + section 'sc6 factor table' + AMENDMENT v2 (84dc0a9)"
+RES = os.path.join(HERE, "sc6_result_v1.json"); REH = os.path.join(HERE, "sc6_rehearsal_v1.json"); REH2 = os.path.join(HERE, "sc6_rehearsal_v2.json"); FIXO = os.path.join(HERE, "sc6_fixtures_v1.json")
+HS = (30, 60); EDGE = {30: 2.5, 60: 3.4}; ALPHA = 0.05 / 4; SUBS = ("all", "LOW")   # amendment v2: 0.05 / 4 (v1: 0.05 / 8, kept in rehearse_v1); [fill] the same alpha for the secondary LOW cells
 NSH, SEED, NPOW, NNOISE, NCAL, NA_DRAWS = 200, 1211, 500, 20, 300, 20
 CAL_TOL, CAL_MAX = 0.01, 14
 MIN_YEAR, LOG = F2.MIN_YEAR, F2.LOG
@@ -627,6 +629,62 @@ def rehearse():
     json.dump(rep, open(REH, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
 
 
+def rehearse_v2():
+    """AMENDMENT v2: power for the four primary (all-days) cells at alpha 0.05 / 4 (300 calibration draws, 500 fresh, the v1 seeds);
+    rehearsal (a): 20 planted draws through the run path in each primary cell with power >= 50%; met if the pooled PASS count >= the 2.5%
+    quantile of Binomial(draws, mean power of those cells), no cell has 0 PASS, and every draw's run-path gap equals its power-path gap
+    (1e-6) [fill: the path check on every (a) draw]. (b) is redone, all 8 cells (its words depend on alpha); (c) is not (fit, scores,
+    thresholds and the guard are unchanged)."""
+    from scipy.stats import binom
+    t0 = time.time(); rep = dict(written=time.strftime("%Y-%m-%d %H:%M:%S"), amendment="v2", rules=RULES, ncal=NCAL, npow=NPOW, na_draws=NA_DRAWS, alpha=ALPHA, edges=EDGE)
+    info = F2.year_info(); rep["year_info"] = info
+    T = build6(DRY)
+    if not set(np.unique(T["year"])) <= set(DRY): raise SystemExit("sc6: a non-train year in the dry run")
+    HO.refuse(F2.di_of(T["gdate"]), "sc6 dry rows")
+    rep["dry_rows"] = dict(rows=int(len(T["day"])), days=int(len(T["gdate"])), columns=len(T["fn"]))
+    POW, A_, B_ = {}, {}, {}
+    for fm in FORMS:
+        PT, src = pseudo(T, fm, info); pre = prep(PT, fm)
+        for h in HS:
+            for sub in SUBS:
+                cell = cname(fm, h, sub); edge = EDGE[h]; cs = cseed(fm, h, sub)
+                B_[cell] = [evaluate(pre, yof(pre, noise_grid(T, h, src, np.random.default_rng(SEED + k))), edge, sub)["WORD"] for k in range(NNOISE)]
+                LOG("rehearsal b", cell, B_[cell].count("PASS"), "PASS of", NNOISE)
+                if sub != "all": continue
+                t1 = time.time(); d, path = calibrate(pre, T, h, src, edge, cs + 777, sub)
+                LOG("calibrated", cell, "strength bp/vote", round(d, 4), "path", path, round(time.time() - t1))
+                rng = np.random.default_rng(cs + 333); pas, gaps, ses = 0, [], []
+                for k in range(NPOW):
+                    Z, pf = plant_draw(pre, rng); r = evaluate(pre, yof(pre, noise_grid(T, h, src, rng)) + d * Z, edge, sub)
+                    pas += r["WORD"] == "PASS"; gaps.append(r.get("gap_raw", np.nan)); ses.append(r.get("se", np.nan))
+                POW[cell] = dict(power=round(pas / NPOW, 3), draws=NPOW, edge_bp=edge, alpha=ALPHA, strength_bp_per_vote=round(d, 5), calibration_path=path,
+                                 median_judged_gap=round(float(np.nanmedian(gaps)), 3), median_se=round(float(np.nanmedian(ses)), 3), seconds=round(time.time() - t1))
+                LOG("power", cell, {k_: v for k_, v in POW[cell].items() if k_ != "calibration_path"})
+                if POW[cell]["power"] >= 0.5:
+                    ws = []
+                    for k in range(NA_DRAWS):
+                        ra = np.random.default_rng([cs, k]); Z, pf = plant_draw(pre, ra); Gn = noise_grid(T, h, src, ra); G = Gn.copy(); G[pre["day"], pre["slot"]] += d * Z
+                        r = cell_report(pre, G, PT["gyear"], edge, sub, 0, SEED); r2 = evaluate(pre, yof(pre, Gn) + d * Z, edge, sub)
+                        ws.append([r["WORD"], r.get("gap_bp"), r.get("range95"), r2["WORD"], float(abs(r.get("gap_raw", np.nan) - r2.get("gap_raw", np.nan)))])
+                    A_[cell] = dict(words=ws, PASS=sum(w[0] == "PASS" for w in ws), power=POW[cell]["power"],
+                                    path_equal=bool(all(w[4] <= 1e-6 and w[0] == w[3] for w in ws)), max_path_difference=max(w[4] for w in ws))
+                    LOG("rehearsal a", cell, A_[cell]["PASS"], "of", NA_DRAWS, "path equal", A_[cell]["path_equal"])
+        del pre, PT
+    n = NA_DRAWS * len(A_); pbar = float(np.mean([v["power"] for v in A_.values()])) if A_ else None
+    thr = int(binom.ppf(0.025, n, pbar)) if A_ else None; tot = sum(v["PASS"] for v in A_.values())
+    rep["power"] = POW; rep["rehearsal_a"] = A_; rep["rehearsal_b_words"] = B_
+    rep["REHEARSAL"] = dict(
+        a_cells=list(A_), a_draws=n, a_mean_power=pbar, a_binomial_2_5pct_quantile=thr, a_PASS=tot,
+        a_no_cell_zero=bool(all(v["PASS"] > 0 for v in A_.values())), a_path_exact=bool(all(v["path_equal"] for v in A_.values())),
+        a_met=bool(A_ and tot >= thr and all(v["PASS"] > 0 for v in A_.values()) and all(v["path_equal"] for v in A_.values())),
+        b_noise_PASS_per_form={fm: sum(v.count("PASS") for c, v in B_.items() if c.startswith(fm + "|")) for fm in FORMS},
+        b_ok_per_form={fm: sum(v.count("PASS") for c, v in B_.items() if c.startswith(fm + "|")) <= 1 for fm in FORMS},
+        c="not redone (fit, scores, thresholds and the guard are unchanged since v1; v1 (c) met)",
+        primary_under_50=[c for c, v in POW.items() if v["power"] < 0.5], primary_ge_50=[c for c, v in POW.items() if v["power"] >= 0.5])
+    rep["seconds"] = round(time.time() - t0)
+    json.dump(rep, open(REH2, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
+
+
 def md5(p): return hashlib.md5(open(p, "rb").read()).hexdigest()
 
 
@@ -645,7 +703,9 @@ def run():
                 cell = cname(fm, h, sub); out["cells"][cell] = cell_report(pre, T[f"grid{h}"], T["gyear"], EDGE[h], sub, NSH, SEED)
                 LOG(cell, out["cells"][cell]["WORD"], out["cells"][cell].get("gap_bp"), out["cells"][cell].get("range95"))
         del pre
-    out["summary"] = {fm: {w: sum(1 for c, v in out["cells"].items() if c.startswith(fm + "|") and v["WORD"] == w) for w in ("PASS", "FAIL", "NOT RESOLVED")} for fm in FORMS}
+    prim = [cname(fm, h, "all") for fm in FORMS for h in HS]                      # amendment v2: the four all-days cells are primary; LOW secondary
+    out["summary"] = {fm: {w: sum(1 for c in prim if c.startswith(fm + "|") and out["cells"][c]["WORD"] == w) for w in ("PASS", "FAIL", "NOT RESOLVED")} for fm in FORMS}
+    out["secondary_gamma_LOW"] = {c: v["WORD"] for c, v in out["cells"].items() if c not in prim}; out["primary_cells"] = prim
     out["guard_rows_checked"] = dict(GUARD); out["seconds"] = round(time.time() - t0)
     json.dump(out, open(RES, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); os.chmod(RES, 0o444)
     LOG("summary", out["summary"])
@@ -660,6 +720,8 @@ if __name__ == "__main__":
         if not ok: raise SystemExit(1)
     elif mode == "table":
         t, c = table_md(); print(t); print(c)
-    elif mode == "rehearse": rehearse()
+    elif mode == "rehearse": rehearse_v2()
+    elif mode == "rehearse_v1":
+        ALPHA = 0.05 / 8; rehearse()
     elif mode == "run": run()
-    else: raise SystemExit("mode: fixtures | table | rehearse | run")
+    else: raise SystemExit("mode: fixtures | table | rehearse (v2) | rehearse_v1 | run")

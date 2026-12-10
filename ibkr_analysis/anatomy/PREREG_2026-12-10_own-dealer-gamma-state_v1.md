@@ -40,3 +40,14 @@ vendor delta and gamma, bid, ask. SPY daily bars from `rec/optsnap2/SPY_daily.cs
   both are non-zero (median ratio shown); (d) a guard that the script reads only the 09:40 chain file and the daily bars before that day.
 - `fgr_score_v3.py` is extended to read `state.csv` for the three own-state rules, and rehearsed again on made-up data before its first
   reading.
+
+## [fill] and checks (10 Dec 2026, before any recorded day is scored)
+- M2's 20-session dollar volume uses only sessions from 9 Dec 2026 (the record's first session) on, so no input comes from the closed
+  period; M2 is blank for the first 20 sessions (it is shown only; the state uses the flip).
+- Checks run on train2 (`own_gamma_v1.py check`): (a) hand-worked three-contract example matches to 1e-9 (M1 = 6,779,890.98); (b) two-strike
+  flip found at 99.94 (between the strikes, M1 > 0 above, < 0 below); (c) 9 Dec recording: Black-Scholes gamma / vendor gamma median 0.983
+  on 3,160 contracts with both non-zero; no contract where the vendor shows 0 and Black-Scholes is material. (d) the script reads only
+  the chain file and daily bars dated before the day; it refuses a chain file whose snapshot is not before 10:00.
+- `state.csv` is rebuilt by the scorer before each count or reading (no new crontab line; the build is cheap and reads no outcome).
+- First day built: 9 Dec 2026, state NEG (M1 = -$6.81 billion per 1% move, flip 732.62 above the 09:40 price 724.61, same-day share 0.14).
+  A state is an input, not a result.

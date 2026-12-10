@@ -26,3 +26,31 @@ mark trades of the frozen rule; they never block, add or alter a trade.
 ## Build (before the first forward trade)
 - A small reader `n6_fwd_shadow_v1.py` computes the three marks from the ledger, the score files, the 10:30 snapshots and the VIX file,
   with a self-test on made-up rows; committed with its hash before the first forward trade. The nightly N6 job is not edited.
+
+## Build (10 Dec 2026, Claude; before any forward trade exists)
+`n6_fwd_shadow_v1.py`, **sha256 `491fba9349eba5865b8c7ef701bb1020e781d612af0360ae60393aebf7d6d3cc`**. The repo copy and
+`~/mm/ag_work/n6_fwd_shadow_v1.py` on train2 are identical. Modes are `selftest` and `marks`.
+
+**What it reads.**
+- The forward trade list, `date, tm, action` only. No result column is read or written.
+- `u` at full precision from `n6_fwd/scores/<date>.npz`.
+- The 10:30 rows of `~/mm/gex_live/rec/optsnap2/<date>_SPY_snap.csv` and the recorder's `SPY_daily.csv`, for the previous session.
+- The Cboe VIX file, fetched as `fgr_score_v3.py` does. A dated copy is kept in `~/mm/ag_work/n6_fwd_shadow/`.
+
+**What it writes.**
+- `n6_fwd/shadow_marks.csv` (marks only).
+- `n6_fwd_shadow/shadow_R.csv` (R and its bar for each recorded day).
+
+**[fill] choices:**
+- The ATM strike is the one nearest the 10:30 SPY price among strikes with a two-sided call and put quote; on a tie, the lower strike.
+- T runs from the snapshot's own receive time to 16:00, kept on half days.
+- VIX(d-1) must be dated the recorder's previous session.
+- A "recorded session" is a day whose R exists.
+- The top fifth means R at or above numpy's default 80th percentile of the previous 60 recorded sessions.
+- SH-d uses the ledger's `tm` (660-779), the S2 slice's definition.
+- `sh_e_primary` = tm >= 635.
+
+**Self-test PASS, 15 of 15 checks** (made-up data; the checks are listed in `NOTE_2026-12-10_n6-free-checks_v1.md` part D).
+
+**First `marks` run (10 Dec).** There were no forward trades yet, so the marks file has a header only. There is one recorded day,
+9 Dec 2026, with R = 1.716. SH-e can mark nothing before the recorder's 61st session, about early March 2027.

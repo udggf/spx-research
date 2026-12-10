@@ -1,0 +1,178 @@
+{
+ "frozen": {
+  "penalties_over_N": [
+   1.0,
+   100.0
+  ],
+  "penalties_abs": [
+   423648.0,
+   42364800.0
+  ],
+  "train_rows": 423648,
+  "intercept": {
+   "call_target": 0.5862936041438508,
+   "put_target": -0.2680612020264408
+  },
+  "beta_norm": {
+   "additive": 1.8159257557712383,
+   "tensor": 0.07011880626266284,
+   "modulation": 0.12916979117651767
+  },
+  "reserved": {
+   "call_target": {
+    "var_total": 3.3118083529122004,
+    "var_add_share": 0.9159613412607287,
+    "var_int_share": 0.03935963628339882,
+    "two_cov_share": 0.04467902245587264,
+    "attrib_add": 0.9383008524886647,
+    "attrib_int": 0.06169914751133514,
+    "attrib_tensor": -0.014517749154656586,
+    "attrib_modulation": 0.07621689666599171,
+    "corr_add_int": 0.1176547746607512
+   },
+   "put_target": {
+    "var_total": 3.35267766032814,
+    "var_add_share": 0.9398514137593749,
+    "var_int_share": 0.0427110587860474,
+    "two_cov_share": 0.01743752745457771,
+    "attrib_add": 0.9485701774866637,
+    "attrib_int": 0.05142982251333625,
+    "attrib_tensor": 0.009132614359135273,
+    "attrib_modulation": 0.042297208154200995,
+    "corr_add_int": 0.04351661847189114
+   },
+   "call_minus_put": {
+    "var_total": 12.640984850580654,
+    "var_add_share": 0.9363346341811746,
+    "var_int_share": 0.03839241240368879,
+    "two_cov_share": 0.02527295341513672,
+    "attrib_add": 0.9489711108887429,
+    "attrib_int": 0.051028889111257164,
+    "attrib_tensor": -0.008343603314527152,
+    "attrib_modulation": 0.05937249242578431,
+    "corr_add_int": 0.06664809741328384
+   },
+   "entry_score": {
+    "rows": 18546,
+    "call_share_pct": 56.713037851827885,
+    "top2_rows": 371,
+    "top2_call_share_pct": 86.52291105121293,
+    "top2_mean_score": 6.559273721194771,
+    "top2_mean_intercept": 0.47115144697804334,
+    "top2_mean_add": 5.483520041582765,
+    "top2_mean_int": 0.6046022326339636,
+    "top2_overlap_with_additive_only_top2_pct": 82.47978436657682,
+    "top2_overlap_with_interaction_only_top2_pct": 34.77088948787062,
+    "intercept_call_minus_put": 0.8543548061702916,
+    "mean_add_call_minus_put": -0.021759820029812183,
+    "mean_int_call_minus_put": 0.002175371509058787
+   }
+  },
+  "development_fit_rows_all_symbols": {
+   "call_target": {
+    "var_total": 3.588074439331672,
+    "var_add_share": 0.9160149094884986,
+    "var_int_share": 0.04437459611792062,
+    "two_cov_share": 0.039610494393580706,
+    "attrib_add": 0.9358201566852912,
+    "attrib_int": 0.06417984331471092,
+    "attrib_tensor": -0.011629018238339003,
+    "attrib_modulation": 0.07580886155304993,
+    "corr_add_int": 0.09823399117529447
+   },
+   "put_target": {
+    "var_total": 3.516757363463757,
+    "var_add_share": 0.9360233758039028,
+    "var_int_share": 0.05142740635500409,
+    "two_cov_share": 0.012549217841093287,
+    "attrib_add": 0.9422979847244506,
+    "attrib_int": 0.0577020152755507,
+    "attrib_tensor": 0.007850628034938339,
+    "attrib_modulation": 0.049851387240612464,
+    "corr_add_int": 0.028598681046763524
+   },
+   "call_minus_put": {
+    "var_total": 13.467494930254555,
+    "var_add_share": 0.9352387539981573,
+    "var_int_share": 0.04531659049640052,
+    "two_cov_share": 0.01944465550544213,
+    "attrib_add": 0.944961081750879,
+    "attrib_int": 0.055038918249121514,
+    "attrib_tensor": -0.008076382042269136,
+    "attrib_modulation": 0.06311530029139067,
+    "corr_add_int": 0.04722591669646567
+   },
+   "entry_score": {
+    "rows": 423648,
+    "call_share_pct": 57.160189591358865,
+    "top2_rows": 8473,
+    "top2_call_share_pct": 85.24725598961408,
+    "top2_mean_score": 6.619353386131228,
+    "top2_mean_intercept": 0.4602528266491188,
+    "top2_mean_add": 5.441388880932196,
+    "top2_mean_int": 0.7177116785499126,
+    "top2_overlap_with_additive_only_top2_pct": 79.18092765254337,
+    "top2_overlap_with_interaction_only_top2_pct": 34.21456390888705,
+    "intercept_call_minus_put": 0.8543548061702916,
+    "mean_add_call_minus_put": -5.112429854034602e-13,
+    "mean_int_call_minus_put": -3.6565659481332144e-15
+   }
+  },
+  "development_fit_rows_SPY": {
+   "call_target": {
+    "var_total": 3.5148800611318625,
+    "var_add_share": 0.921370098540812,
+    "var_int_share": 0.043058720928164734,
+    "two_cov_share": 0.03557118053102329,
+    "attrib_add": 0.9391556888063238,
+    "attrib_int": 0.06084431119367636,
+    "attrib_tensor": -0.012244167492261492,
+    "attrib_modulation": 0.07308847868593792,
+    "corr_add_int": 0.08929366809291873
+   },
+   "put_target": {
+    "var_total": 3.4813549456440707,
+    "var_add_share": 0.9385679504879243,
+    "var_int_share": 0.04841383724966885,
+    "two_cov_share": 0.013018212262406884,
+    "attrib_add": 0.9450770566191277,
+    "attrib_int": 0.054922943380872266,
+    "attrib_tensor": 0.007870040471587559,
+    "attrib_modulation": 0.04705290290928472,
+    "corr_add_int": 0.030535408881405192
+   },
+   "call_minus_put": {
+    "var_total": 13.2754640308671,
+    "var_add_share": 0.9388435287124524,
+    "var_int_share": 0.04333989478984099,
+    "two_cov_share": 0.017816576497706526,
+    "attrib_add": 0.9477518169613058,
+    "attrib_int": 0.05224818303869428,
+    "attrib_tensor": -0.008099197237686748,
+    "attrib_modulation": 0.060347380276380945,
+    "corr_add_int": 0.04416250771522825
+   },
+   "entry_score": {
+    "rows": 105912,
+    "call_share_pct": 57.70734194425561,
+    "top2_rows": 2119,
+    "top2_call_share_pct": 84.9929211892402,
+    "top2_mean_score": 6.590142032443191,
+    "top2_mean_intercept": 0.4580799050583611,
+    "top2_mean_add": 5.445542070114697,
+    "top2_mean_int": 0.6865200572701337,
+    "top2_overlap_with_additive_only_top2_pct": 79.70740915526193,
+    "top2_overlap_with_interaction_only_top2_pct": 32.98725814063238,
+    "intercept_call_minus_put": 0.8543548061702916,
+    "mean_add_call_minus_put": 0.0357326369032661,
+    "mean_int_call_minus_put": -0.004863557427242114
+   }
+  }
+ },
+ "reserved_check": {
+  "rows": 18546,
+  "sessions": 259,
+  "sessions_inputs_hash_differs": 0,
+  "largest_unit_difference_to_stored_scores": 1.5987211554602254e-14
+ }
+}

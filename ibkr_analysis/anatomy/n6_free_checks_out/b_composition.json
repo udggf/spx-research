@@ -1,0 +1,832 @@
+{
+ "frozen": {
+  "penalties_over_N": [
+   1.0,
+   100.0
+  ],
+  "penalties_abs": [
+   423648.0,
+   42364800.0
+  ],
+  "train_rows": 423648,
+  "intercept": {
+   "call_target": 0.5862936041438508,
+   "put_target": -0.2680612020264408
+  },
+  "beta_norm": {
+   "additive": 1.8159257557712383,
+   "tensor": 0.07011880626266284,
+   "modulation": 0.12916979117651767
+  },
+  "reserved": {
+   "call_target": {
+    "var_total": 3.3118083529122004,
+    "var_add_share": 0.9159613412607287,
+    "var_int_share": 0.03935963628339882,
+    "two_cov_share": 0.04467902245587264,
+    "attrib_add": 0.9383008524886647,
+    "attrib_int": 0.06169914751133514,
+    "attrib_tensor": -0.014517749154656586,
+    "attrib_modulation": 0.07621689666599171,
+    "corr_add_int": 0.1176547746607512
+   },
+   "put_target": {
+    "var_total": 3.35267766032814,
+    "var_add_share": 0.9398514137593749,
+    "var_int_share": 0.0427110587860474,
+    "two_cov_share": 0.01743752745457771,
+    "attrib_add": 0.9485701774866637,
+    "attrib_int": 0.05142982251333625,
+    "attrib_tensor": 0.009132614359135273,
+    "attrib_modulation": 0.042297208154200995,
+    "corr_add_int": 0.04351661847189114
+   },
+   "call_minus_put": {
+    "var_total": 12.640984850580654,
+    "var_add_share": 0.9363346341811746,
+    "var_int_share": 0.03839241240368879,
+    "two_cov_share": 0.02527295341513672,
+    "attrib_add": 0.9489711108887429,
+    "attrib_int": 0.051028889111257164,
+    "attrib_tensor": -0.008343603314527152,
+    "attrib_modulation": 0.05937249242578431,
+    "corr_add_int": 0.06664809741328384
+   },
+   "entry_score": {
+    "rows": 18546,
+    "call_share_pct": 56.713037851827885,
+    "top2_rows": 371,
+    "top2_call_share_pct": 86.52291105121293,
+    "top2_mean_score": 6.559273721194771,
+    "top2_mean_intercept": 0.47115144697804334,
+    "top2_mean_add": 5.483520041582765,
+    "top2_mean_int": 0.6046022326339636,
+    "top2_overlap_with_additive_only_top2_pct": 82.47978436657682,
+    "top2_overlap_with_interaction_only_top2_pct": 34.77088948787062,
+    "intercept_call_minus_put": 0.8543548061702916,
+    "mean_add_call_minus_put": -0.021759820029812183,
+    "mean_int_call_minus_put": 0.002175371509058787
+   }
+  },
+  "development_fit_rows_all_symbols": {
+   "call_target": {
+    "var_total": 3.588074439331672,
+    "var_add_share": 0.9160149094884986,
+    "var_int_share": 0.04437459611792062,
+    "two_cov_share": 0.039610494393580706,
+    "attrib_add": 0.9358201566852912,
+    "attrib_int": 0.06417984331471092,
+    "attrib_tensor": -0.011629018238339003,
+    "attrib_modulation": 0.07580886155304993,
+    "corr_add_int": 0.09823399117529447
+   },
+   "put_target": {
+    "var_total": 3.516757363463757,
+    "var_add_share": 0.9360233758039028,
+    "var_int_share": 0.05142740635500409,
+    "two_cov_share": 0.012549217841093287,
+    "attrib_add": 0.9422979847244506,
+    "attrib_int": 0.0577020152755507,
+    "attrib_tensor": 0.007850628034938339,
+    "attrib_modulation": 0.049851387240612464,
+    "corr_add_int": 0.028598681046763524
+   },
+   "call_minus_put": {
+    "var_total": 13.467494930254555,
+    "var_add_share": 0.9352387539981573,
+    "var_int_share": 0.04531659049640052,
+    "two_cov_share": 0.01944465550544213,
+    "attrib_add": 0.944961081750879,
+    "attrib_int": 0.055038918249121514,
+    "attrib_tensor": -0.008076382042269136,
+    "attrib_modulation": 0.06311530029139067,
+    "corr_add_int": 0.04722591669646567
+   },
+   "entry_score": {
+    "rows": 423648,
+    "call_share_pct": 57.160189591358865,
+    "top2_rows": 8473,
+    "top2_call_share_pct": 85.24725598961408,
+    "top2_mean_score": 6.619353386131228,
+    "top2_mean_intercept": 0.4602528266491188,
+    "top2_mean_add": 5.441388880932196,
+    "top2_mean_int": 0.7177116785499126,
+    "top2_overlap_with_additive_only_top2_pct": 79.18092765254337,
+    "top2_overlap_with_interaction_only_top2_pct": 34.21456390888705,
+    "intercept_call_minus_put": 0.8543548061702916,
+    "mean_add_call_minus_put": -5.112429854034602e-13,
+    "mean_int_call_minus_put": -3.6565659481332144e-15
+   }
+  },
+  "development_fit_rows_SPY": {
+   "call_target": {
+    "var_total": 3.5148800611318625,
+    "var_add_share": 0.921370098540812,
+    "var_int_share": 0.043058720928164734,
+    "two_cov_share": 0.03557118053102329,
+    "attrib_add": 0.9391556888063238,
+    "attrib_int": 0.06084431119367636,
+    "attrib_tensor": -0.012244167492261492,
+    "attrib_modulation": 0.07308847868593792,
+    "corr_add_int": 0.08929366809291873
+   },
+   "put_target": {
+    "var_total": 3.4813549456440707,
+    "var_add_share": 0.9385679504879243,
+    "var_int_share": 0.04841383724966885,
+    "two_cov_share": 0.013018212262406884,
+    "attrib_add": 0.9450770566191277,
+    "attrib_int": 0.054922943380872266,
+    "attrib_tensor": 0.007870040471587559,
+    "attrib_modulation": 0.04705290290928472,
+    "corr_add_int": 0.030535408881405192
+   },
+   "call_minus_put": {
+    "var_total": 13.2754640308671,
+    "var_add_share": 0.9388435287124524,
+    "var_int_share": 0.04333989478984099,
+    "two_cov_share": 0.017816576497706526,
+    "attrib_add": 0.9477518169613058,
+    "attrib_int": 0.05224818303869428,
+    "attrib_tensor": -0.008099197237686748,
+    "attrib_modulation": 0.060347380276380945,
+    "corr_add_int": 0.04416250771522825
+   },
+   "entry_score": {
+    "rows": 105912,
+    "call_share_pct": 57.70734194425561,
+    "top2_rows": 2119,
+    "top2_call_share_pct": 84.9929211892402,
+    "top2_mean_score": 6.590142032443191,
+    "top2_mean_intercept": 0.4580799050583611,
+    "top2_mean_add": 5.445542070114697,
+    "top2_mean_int": 0.6865200572701337,
+    "top2_overlap_with_additive_only_top2_pct": 79.70740915526193,
+    "top2_overlap_with_interaction_only_top2_pct": 32.98725814063238,
+    "intercept_call_minus_put": 0.8543548061702916,
+    "mean_add_call_minus_put": 0.0357326369032661,
+    "mean_int_call_minus_put": -0.004863557427242114
+   }
+  }
+ },
+ "reserved_check": {
+  "rows": 18546,
+  "sessions": 259,
+  "sessions_inputs_hash_differs": 0,
+  "largest_unit_difference_to_stored_scores": 1.5987211554602254e-14
+ },
+ "final_refit_vs_frozen": {
+  "beta_largest_difference": 0.0,
+  "intercept_largest_difference": 0.0,
+  "penalties_equal": true
+ },
+ "refit_vs_gate_trade_scores_largest_difference_c": {
+  "2022": 1.5543122344752192e-15,
+  "2023": 1.3322676295501878e-15,
+  "2024": 1.926666091854793,
+  "2025": 6.926542620543795
+ },
+ "models": {
+  "2022": {
+   "train_rows": 144288,
+   "penalties_over_N": [
+    100.0,
+    100.0
+   ],
+   "reserved_rows": {
+    "call_target": {
+     "var_total": 0.31006774063751535,
+     "var_add_share": 0.02508657758342055,
+     "var_int_share": 0.931893237062968,
+     "two_cov_share": 0.04302018535361155,
+     "attrib_add": 0.04659667026022632,
+     "attrib_int": 0.9534033297397735,
+     "attrib_tensor": 0.7398840134250484,
+     "attrib_modulation": 0.21351931631472534,
+     "corr_add_int": 0.14068198678815336
+    },
+    "put_target": {
+     "var_total": 0.2550766799235356,
+     "var_add_share": 0.012492498675781588,
+     "var_int_share": 0.9765934979893595,
+     "two_cov_share": 0.010914003334858768,
+     "attrib_add": 0.017949500343210974,
+     "attrib_int": 0.982050499656789,
+     "attrib_tensor": 0.5664248809476373,
+     "attrib_modulation": 0.4156256187091515,
+     "corr_add_int": 0.04940518344498353
+    },
+    "call_minus_put": {
+     "var_total": 0.9891181290733103,
+     "var_add_share": 0.007882768842934177,
+     "var_int_share": 0.9776710861603428,
+     "two_cov_share": 0.014446144996722803,
+     "attrib_add": 0.015105841341295572,
+     "attrib_int": 0.9848941586587042,
+     "attrib_tensor": 0.683945819813864,
+     "attrib_modulation": 0.3009483388448403,
+     "corr_add_int": 0.08227846721319647
+    },
+    "entry_score": {
+     "rows": 18546,
+     "call_share_pct": 69.63765771594953,
+     "top2_rows": 371,
+     "top2_call_share_pct": 18.867924528301888,
+     "top2_mean_score": 1.319854358734064,
+     "top2_mean_intercept": -0.7441132236791013,
+     "top2_mean_add": -0.00045998670912276784,
+     "top2_mean_int": 2.064427569122288,
+     "top2_overlap_with_additive_only_top2_pct": 2.4258760107816713,
+     "top2_overlap_with_interaction_only_top2_pct": 90.29649595687331,
+     "intercept_call_minus_put": 0.1594350804607344,
+     "mean_add_call_minus_put": 0.004731245289696431,
+     "mean_int_call_minus_put": 0.024374200789918733
+    }
+   },
+   "gate_test_rows_SPY_2022_2025": {
+    "call_target": {
+     "var_total": 0.32377051365485504,
+     "var_add_share": 0.025125182990110986,
+     "var_int_share": 0.9262419417178974,
+     "two_cov_share": 0.04863287529199149,
+     "attrib_add": 0.049441620636106735,
+     "attrib_int": 0.9505583793638938,
+     "attrib_tensor": 0.7456404260981507,
+     "attrib_modulation": 0.2049179532657427,
+     "corr_add_int": 0.15939809000351252
+    },
+    "put_target": {
+     "var_total": 0.26204434159427104,
+     "var_add_share": 0.011946116098614902,
+     "var_int_share": 0.9826139459270907,
+     "two_cov_share": 0.005439937974294278,
+     "attrib_add": 0.014666085085762046,
+     "attrib_int": 0.9853339149142378,
+     "attrib_tensor": 0.5768781042656284,
+     "attrib_modulation": 0.4084558106486091,
+     "corr_add_int": 0.02510493636530904
+    },
+    "call_minus_put": {
+     "var_total": 1.0359531390331482,
+     "var_add_share": 0.00792463546886213,
+     "var_int_share": 0.9777412637127412,
+     "two_cov_share": 0.014334100818396969,
+     "attrib_add": 0.015091685878060616,
+     "attrib_int": 0.9849083141219399,
+     "attrib_tensor": 0.6922756488388565,
+     "attrib_modulation": 0.2926326652830834,
+     "corr_add_int": 0.08142145145591402
+    },
+    "entry_score": {
+     "rows": 69840,
+     "call_share_pct": 68.32903780068729,
+     "top2_rows": 1397,
+     "top2_call_share_pct": 12.097351467430208,
+     "top2_mean_score": 1.3289299433799766,
+     "top2_mean_intercept": -0.7549078922863548,
+     "top2_mean_add": -0.010938936444750955,
+     "top2_mean_int": 2.094776772111082,
+     "top2_overlap_with_additive_only_top2_pct": 2.1474588403722263,
+     "top2_overlap_with_interaction_only_top2_pct": 92.19756621331425,
+     "intercept_call_minus_put": 0.1594350804607344,
+     "mean_add_call_minus_put": 0.001847143768890539,
+     "mean_int_call_minus_put": 0.0015706509461218584
+    }
+   }
+  },
+  "2023": {
+   "train_rows": 215136,
+   "penalties_over_N": [
+    100.0,
+    100.0
+   ],
+   "reserved_rows": {
+    "call_target": {
+     "var_total": 0.3191294111317732,
+     "var_add_share": 0.04990644357156357,
+     "var_int_share": 0.9063100252305207,
+     "two_cov_share": 0.04378353119791577,
+     "attrib_add": 0.07179820917052146,
+     "attrib_int": 0.9282017908294786,
+     "attrib_tensor": 0.5322601420853191,
+     "attrib_modulation": 0.39594164874415966,
+     "corr_add_int": 0.10293524113353827
+    },
+    "put_target": {
+     "var_total": 0.308596053867181,
+     "var_add_share": 0.17739450680549773,
+     "var_int_share": 0.8658417636587525,
+     "two_cov_share": -0.043236270464250104,
+     "attrib_add": 0.1557763715733725,
+     "attrib_int": 0.8442236284266275,
+     "attrib_tensor": 0.6530114751959566,
+     "attrib_modulation": 0.19121215323067087,
+     "corr_add_int": -0.05516058717678052
+    },
+    "call_minus_put": {
+     "var_total": 1.1136968140734802,
+     "var_add_share": 0.1127368512419829,
+     "var_int_share": 0.8787788037528905,
+     "two_cov_share": 0.008484345005126686,
+     "attrib_add": 0.11697902374454626,
+     "attrib_int": 0.8830209762554534,
+     "attrib_tensor": 0.5888450261428883,
+     "attrib_modulation": 0.2941759501125659,
+     "corr_add_int": 0.013477693869217936
+    },
+    "entry_score": {
+     "rows": 18546,
+     "call_share_pct": 64.34271541033107,
+     "top2_rows": 371,
+     "top2_call_share_pct": 22.10242587601078,
+     "top2_mean_score": 1.8982026474958682,
+     "top2_mean_intercept": -0.3706875390728949,
+     "top2_mean_add": 0.18494044914506272,
+     "top2_mean_int": 2.0839497374237004,
+     "top2_overlap_with_additive_only_top2_pct": 41.509433962264154,
+     "top2_overlap_with_interaction_only_top2_pct": 71.42857142857143,
+     "intercept_call_minus_put": 0.0851652608890811,
+     "mean_add_call_minus_put": -0.0023750505015402213,
+     "mean_int_call_minus_put": 0.0359234503743935
+    }
+   },
+   "gate_test_rows_SPY_2022_2025": {
+    "call_target": {
+     "var_total": 0.3138179350097748,
+     "var_add_share": 0.052538243683832635,
+     "var_int_share": 0.8956266547090418,
+     "two_cov_share": 0.05183510160712544,
+     "attrib_add": 0.07845579448739537,
+     "attrib_int": 0.9215442055126043,
+     "attrib_tensor": 0.5288264821560211,
+     "attrib_modulation": 0.3927177233565834,
+     "corr_add_int": 0.1194793023850243
+    },
+    "put_target": {
+     "var_total": 0.3318450946283128,
+     "var_add_share": 0.16829127680450728,
+     "var_int_share": 0.862977492261172,
+     "two_cov_share": -0.03126876906567928,
+     "attrib_add": 0.15265689227166765,
+     "attrib_int": 0.8473431077283322,
+     "attrib_tensor": 0.6279799317210875,
+     "attrib_modulation": 0.21936317600724517,
+     "corr_add_int": -0.04102515705040368
+    },
+    "call_minus_put": {
+     "var_total": 1.1427622588936448,
+     "var_add_share": 0.11251634904600767,
+     "var_int_share": 0.8699268465527147,
+     "two_cov_share": 0.01755680440127752,
+     "attrib_add": 0.12129475124664663,
+     "attrib_int": 0.8787052487533531,
+     "attrib_tensor": 0.5721974218122288,
+     "attrib_modulation": 0.30650782694112483,
+     "corr_add_int": 0.028058619029514346
+    },
+    "entry_score": {
+     "rows": 69840,
+     "call_share_pct": 63.977663230240545,
+     "top2_rows": 1397,
+     "top2_call_share_pct": 20.32927702219041,
+     "top2_mean_score": 1.9487007147461333,
+     "top2_mean_intercept": -0.3721976459202028,
+     "top2_mean_add": 0.2219281579869556,
+     "top2_mean_int": 2.0989702026793804,
+     "top2_overlap_with_additive_only_top2_pct": 42.7344309234073,
+     "top2_overlap_with_interaction_only_top2_pct": 71.51037938439512,
+     "intercept_call_minus_put": 0.0851652608890811,
+     "mean_add_call_minus_put": 0.00724491766780613,
+     "mean_int_call_minus_put": 0.018506080073865307
+    }
+   }
+  },
+  "2024": {
+   "train_rows": 287136,
+   "penalties_over_N": [
+    100.0,
+    100.0
+   ],
+   "reserved_rows": {
+    "call_target": {
+     "var_total": 0.26058124647302844,
+     "var_add_share": 0.07792440802872336,
+     "var_int_share": 0.8361824733895272,
+     "two_cov_share": 0.08589311858174924,
+     "attrib_add": 0.12087096731959798,
+     "attrib_int": 0.8791290326804018,
+     "attrib_tensor": 0.25846052070001174,
+     "attrib_modulation": 0.62066851198039,
+     "corr_add_int": 0.1682445827952816
+    },
+    "put_target": {
+     "var_total": 0.1663735959235758,
+     "var_add_share": 0.14126991500992317,
+     "var_int_share": 0.9038610935199278,
+     "two_cov_share": -0.04513100852985106,
+     "attrib_add": 0.11870441074499757,
+     "attrib_int": 0.8812955892550021,
+     "attrib_tensor": 0.5621982873538899,
+     "attrib_modulation": 0.31909730190111274,
+     "corr_add_int": -0.06314941834626794
+    },
+    "call_minus_put": {
+     "var_total": 0.7278602687705729,
+     "var_add_share": 0.11934562163413182,
+     "var_int_share": 0.8400790700315496,
+     "two_cov_share": 0.04057530833431861,
+     "attrib_add": 0.13963327580129106,
+     "attrib_int": 0.8603667241987089,
+     "attrib_tensor": 0.38034748774199184,
+     "attrib_modulation": 0.48001923645671696,
+     "corr_add_int": 0.06407203313709788
+    },
+    "entry_score": {
+     "rows": 18546,
+     "call_share_pct": 94.54868974441928,
+     "top2_rows": 371,
+     "top2_call_share_pct": 90.56603773584906,
+     "top2_mean_score": 2.378402160016962,
+     "top2_mean_intercept": 0.586196564672542,
+     "top2_mean_add": 0.28442007133606734,
+     "top2_mean_int": 1.5077855240083522,
+     "top2_overlap_with_additive_only_top2_pct": 42.318059299191376,
+     "top2_overlap_with_interaction_only_top2_pct": 85.71428571428571,
+     "intercept_call_minus_put": 1.3393087241085313,
+     "mean_add_call_minus_put": -0.0024797106714573944,
+     "mean_int_call_minus_put": 0.019348746483855973
+    }
+   },
+   "gate_test_rows_SPY_2022_2025": {
+    "call_target": {
+     "var_total": 0.2548125537404598,
+     "var_add_share": 0.08150103531426102,
+     "var_int_share": 0.8228608886026785,
+     "two_cov_share": 0.0956380760830605,
+     "attrib_add": 0.1293200733557913,
+     "attrib_int": 0.8706799266442098,
+     "attrib_tensor": 0.26873205931954414,
+     "attrib_modulation": 0.6019478673246647,
+     "corr_add_int": 0.18465287007362732
+    },
+    "put_target": {
+     "var_total": 0.18303681674798272,
+     "var_add_share": 0.13075417038967965,
+     "var_int_share": 0.8964445138166859,
+     "two_cov_share": -0.027198684206365325,
+     "attrib_add": 0.11715482828649684,
+     "attrib_int": 0.8828451717135036,
+     "attrib_tensor": 0.5499423188298607,
+     "attrib_modulation": 0.3329028528836421,
+     "corr_add_int": -0.03972175398964362
+    },
+    "call_minus_put": {
+     "var_total": 0.7494327906719647,
+     "var_add_share": 0.11828691498807771,
+     "var_int_share": 0.8305606064810143,
+     "two_cov_share": 0.051152478530907916,
+     "attrib_add": 0.14386315425353158,
+     "attrib_int": 0.8561368457464684,
+     "attrib_tensor": 0.3832329891206741,
+     "attrib_modulation": 0.47290385662579415,
+     "corr_add_int": 0.08159859278652536
+    },
+    "entry_score": {
+     "rows": 69840,
+     "call_share_pct": 94.44158075601375,
+     "top2_rows": 1397,
+     "top2_call_share_pct": 88.47530422333571,
+     "top2_mean_score": 2.438993324805166,
+     "top2_mean_intercept": 0.5581951883415902,
+     "top2_mean_add": 0.2820280393252604,
+     "top2_mean_int": 1.5987700971383154,
+     "top2_overlap_with_additive_only_top2_pct": 39.08375089477452,
+     "top2_overlap_with_interaction_only_top2_pct": 89.33428775948461,
+     "intercept_call_minus_put": 1.3393087241085313,
+     "mean_add_call_minus_put": 0.005834926936919111,
+     "mean_int_call_minus_put": 0.013453958068982272
+    }
+   }
+  },
+  "2025": {
+   "train_rows": 359712,
+   "penalties_over_N": [
+    1.0,
+    100.0
+   ],
+   "reserved_rows": {
+    "call_target": {
+     "var_total": 3.3182384121956017,
+     "var_add_share": 0.879948629522577,
+     "var_int_share": 0.05162233762920776,
+     "two_cov_share": 0.06842903284821528,
+     "attrib_add": 0.9141631459466847,
+     "attrib_int": 0.0858368540533154,
+     "attrib_tensor": -0.000862344109882917,
+     "attrib_modulation": 0.0866991981631983,
+     "corr_add_int": 0.16053247931401632
+    },
+    "put_target": {
+     "var_total": 3.189311456389473,
+     "var_add_share": 0.9258255733851339,
+     "var_int_share": 0.04038963175703421,
+     "two_cov_share": 0.033784794857831854,
+     "attrib_add": 0.9427179708140497,
+     "attrib_int": 0.05728202918595011,
+     "attrib_tensor": 0.015221129654823919,
+     "attrib_modulation": 0.04206089953112622,
+     "corr_add_int": 0.08735580242065441
+    },
+    "call_minus_put": {
+     "var_total": 12.313422131168425,
+     "var_add_share": 0.9102706287425382,
+     "var_int_share": 0.040561370067986255,
+     "two_cov_share": 0.049168001189475445,
+     "attrib_add": 0.9348546293372756,
+     "attrib_int": 0.06514537066272401,
+     "attrib_tensor": 0.0007860770790298507,
+     "attrib_modulation": 0.06435929358369413,
+     "corr_add_int": 0.127941366466071
+    },
+    "entry_score": {
+     "rows": 18546,
+     "call_share_pct": 58.95610913404508,
+     "top2_rows": 371,
+     "top2_call_share_pct": 87.6010781671159,
+     "top2_mean_score": 6.576588298515353,
+     "top2_mean_intercept": 0.461069312695073,
+     "top2_mean_add": 5.388009976476273,
+     "top2_mean_int": 0.7275090093440075,
+     "top2_overlap_with_additive_only_top2_pct": 80.86253369272237,
+     "top2_overlap_with_interaction_only_top2_pct": 30.997304582210244,
+     "intercept_call_minus_put": 0.900605832137229,
+     "mean_add_call_minus_put": 0.04585514088666823,
+     "mean_int_call_minus_put": 3.366546447357703e-05
+    }
+   },
+   "gate_test_rows_SPY_2022_2025": {
+    "call_target": {
+     "var_total": 3.4632794346416,
+     "var_add_share": 0.8808547343491613,
+     "var_int_share": 0.04705433857479932,
+     "two_cov_share": 0.07209092707603952,
+     "attrib_add": 0.9169001978871811,
+     "attrib_int": 0.08309980211281912,
+     "attrib_tensor": 0.0008713909954952806,
+     "attrib_modulation": 0.08222841111732374,
+     "corr_add_int": 0.17705110102998053
+    },
+    "put_target": {
+     "var_total": 3.2369611468152,
+     "var_add_share": 0.9255833280020265,
+     "var_int_share": 0.041223608208389016,
+     "two_cov_share": 0.03319306378958452,
+     "attrib_add": 0.9421798598968184,
+     "attrib_int": 0.057820140103181275,
+     "attrib_tensor": 0.016481209592026314,
+     "attrib_modulation": 0.041338930511154955,
+     "corr_add_int": 0.08496431928144016
+    },
+    "call_minus_put": {
+     "var_total": 12.679346642823479,
+     "var_add_share": 0.9113257869372696,
+     "var_int_share": 0.038715813156236546,
+     "two_cov_share": 0.04995839990649403,
+     "attrib_add": 0.936304986890516,
+     "attrib_int": 0.06369501310948358,
+     "attrib_tensor": 0.0018364081610441356,
+     "attrib_modulation": 0.06185860494843943,
+     "corr_add_int": 0.1329834213642871
+    },
+    "entry_score": {
+     "rows": 69840,
+     "call_share_pct": 60.504009163802976,
+     "top2_rows": 1397,
+     "top2_call_share_pct": 88.11739441660703,
+     "top2_mean_score": 6.535999438528266,
+     "top2_mean_intercept": 0.46571928695026216,
+     "top2_mean_add": 5.354547244111263,
+     "top2_mean_int": 0.7157329074667418,
+     "top2_overlap_with_additive_only_top2_pct": 79.38439513242663,
+     "top2_overlap_with_interaction_only_top2_pct": 29.7780959198282,
+     "intercept_call_minus_put": 0.900605832137229,
+     "mean_add_call_minus_put": 0.14734696165115838,
+     "mean_int_call_minus_put": 0.0034770822762978403
+    }
+   }
+  },
+  "final": {
+   "train_rows": 423648,
+   "penalties_over_N": [
+    1.0,
+    100.0
+   ],
+   "reserved_rows": {
+    "call_target": {
+     "var_total": 3.3118083529122004,
+     "var_add_share": 0.9159613412607287,
+     "var_int_share": 0.03935963628339882,
+     "two_cov_share": 0.04467902245587264,
+     "attrib_add": 0.9383008524886647,
+     "attrib_int": 0.06169914751133514,
+     "attrib_tensor": -0.014517749154656586,
+     "attrib_modulation": 0.07621689666599171,
+     "corr_add_int": 0.1176547746607512
+    },
+    "put_target": {
+     "var_total": 3.35267766032814,
+     "var_add_share": 0.9398514137593749,
+     "var_int_share": 0.0427110587860474,
+     "two_cov_share": 0.01743752745457771,
+     "attrib_add": 0.9485701774866637,
+     "attrib_int": 0.05142982251333625,
+     "attrib_tensor": 0.009132614359135273,
+     "attrib_modulation": 0.042297208154200995,
+     "corr_add_int": 0.04351661847189114
+    },
+    "call_minus_put": {
+     "var_total": 12.640984850580654,
+     "var_add_share": 0.9363346341811746,
+     "var_int_share": 0.03839241240368879,
+     "two_cov_share": 0.02527295341513672,
+     "attrib_add": 0.9489711108887429,
+     "attrib_int": 0.051028889111257164,
+     "attrib_tensor": -0.008343603314527152,
+     "attrib_modulation": 0.05937249242578431,
+     "corr_add_int": 0.06664809741328384
+    },
+    "entry_score": {
+     "rows": 18546,
+     "call_share_pct": 56.713037851827885,
+     "top2_rows": 371,
+     "top2_call_share_pct": 86.52291105121293,
+     "top2_mean_score": 6.559273721194771,
+     "top2_mean_intercept": 0.47115144697804334,
+     "top2_mean_add": 5.483520041582765,
+     "top2_mean_int": 0.6046022326339636,
+     "top2_overlap_with_additive_only_top2_pct": 82.47978436657682,
+     "top2_overlap_with_interaction_only_top2_pct": 34.77088948787062,
+     "intercept_call_minus_put": 0.8543548061702916,
+     "mean_add_call_minus_put": -0.021759820029812183,
+     "mean_int_call_minus_put": 0.002175371509058787
+    }
+   },
+   "gate_test_rows_SPY_2022_2025": {
+    "call_target": {
+     "var_total": 3.47645063640981,
+     "var_add_share": 0.9120620305309147,
+     "var_int_share": 0.03777500612688828,
+     "two_cov_share": 0.050162963342196755,
+     "attrib_add": 0.9371435122020122,
+     "attrib_int": 0.0628564877979867,
+     "attrib_tensor": -0.011902545597317004,
+     "attrib_modulation": 0.07475903339530371,
+     "corr_add_int": 0.13512594017785223
+    },
+    "put_target": {
+     "var_total": 3.4120162079041507,
+     "var_add_share": 0.9372366059324649,
+     "var_int_share": 0.04228196879887235,
+     "two_cov_share": 0.020481425268662787,
+     "attrib_add": 0.9474773185667963,
+     "attrib_int": 0.05252268143320377,
+     "attrib_tensor": 0.008284995723371338,
+     "attrib_modulation": 0.0442376857098324,
+     "corr_add_int": 0.05144319782936945
+    },
+    "call_minus_put": {
+     "var_total": 13.079052106496842,
+     "var_add_share": 0.9329225312055852,
+     "var_int_share": 0.037327672895374434,
+     "two_cov_share": 0.029749795899040313,
+     "attrib_add": 0.9477974291551051,
+     "attrib_int": 0.05220257084489462,
+     "attrib_tensor": -0.007642332409519691,
+     "attrib_modulation": 0.05984490325441426,
+     "corr_add_int": 0.0797105390448513
+    },
+    "entry_score": {
+     "rows": 69840,
+     "call_share_pct": 58.38344788087056,
+     "top2_rows": 1397,
+     "top2_call_share_pct": 88.04581245526127,
+     "top2_mean_score": 6.478261164635415,
+     "top2_mean_intercept": 0.48416242831676515,
+     "top2_mean_add": 5.368124122173533,
+     "top2_mean_int": 0.6259746141451165,
+     "top2_overlap_with_additive_only_top2_pct": 79.52755905511812,
+     "top2_overlap_with_interaction_only_top2_pct": 32.85612025769506,
+     "intercept_call_minus_put": 0.8543548061702916,
+     "mean_add_call_minus_put": 0.09635704769223567,
+     "mean_int_call_minus_put": 0.0025333162352687007
+    }
+   }
+  }
+ },
+ "top2_overlap": {
+  "reserved_rows": {
+   "2022|2023": {
+    "top2_overlap_pct": 57.4,
+    "spearman_score": 0.616,
+    "same_side_pct_all_rows": 84.0
+   },
+   "2022|2024": {
+    "top2_overlap_pct": 16.2,
+    "spearman_score": 0.304,
+    "same_side_pct_all_rows": 73.7
+   },
+   "2022|2025": {
+    "top2_overlap_pct": 12.7,
+    "spearman_score": 0.066,
+    "same_side_pct_all_rows": 61.3
+   },
+   "2022|final": {
+    "top2_overlap_pct": 14.6,
+    "spearman_score": 0.063,
+    "same_side_pct_all_rows": 58.7
+   },
+   "2023|2024": {
+    "top2_overlap_pct": 30.2,
+    "spearman_score": 0.341,
+    "same_side_pct_all_rows": 69.8
+   },
+   "2023|2025": {
+    "top2_overlap_pct": 19.9,
+    "spearman_score": 0.214,
+    "same_side_pct_all_rows": 68.1
+   },
+   "2023|final": {
+    "top2_overlap_pct": 22.6,
+    "spearman_score": 0.235,
+    "same_side_pct_all_rows": 66.3
+   },
+   "2024|2025": {
+    "top2_overlap_pct": 33.2,
+    "spearman_score": 0.189,
+    "same_side_pct_all_rows": 62.5
+   },
+   "2024|final": {
+    "top2_overlap_pct": 33.4,
+    "spearman_score": 0.148,
+    "same_side_pct_all_rows": 59.8
+   },
+   "2025|final": {
+    "top2_overlap_pct": 84.6,
+    "spearman_score": 0.918,
+    "same_side_pct_all_rows": 92.4
+   }
+  },
+  "gate_test_rows_SPY_2022_2025": {
+   "2022|2023": {
+    "top2_overlap_pct": 58.1,
+    "spearman_score": 0.62,
+    "same_side_pct_all_rows": 83.9
+   },
+   "2022|2024": {
+    "top2_overlap_pct": 17.5,
+    "spearman_score": 0.292,
+    "same_side_pct_all_rows": 72.6
+   },
+   "2022|2025": {
+    "top2_overlap_pct": 9.0,
+    "spearman_score": 0.067,
+    "same_side_pct_all_rows": 62.7
+   },
+   "2022|final": {
+    "top2_overlap_pct": 11.5,
+    "spearman_score": 0.065,
+    "same_side_pct_all_rows": 60.0
+   },
+   "2023|2024": {
+    "top2_overlap_pct": 30.5,
+    "spearman_score": 0.317,
+    "same_side_pct_all_rows": 69.5
+   },
+   "2023|2025": {
+    "top2_overlap_pct": 15.5,
+    "spearman_score": 0.235,
+    "same_side_pct_all_rows": 69.3
+   },
+   "2023|final": {
+    "top2_overlap_pct": 17.3,
+    "spearman_score": 0.253,
+    "same_side_pct_all_rows": 67.8
+   },
+   "2024|2025": {
+    "top2_overlap_pct": 34.6,
+    "spearman_score": 0.206,
+    "same_side_pct_all_rows": 64.1
+   },
+   "2024|final": {
+    "top2_overlap_pct": 36.5,
+    "spearman_score": 0.157,
+    "same_side_pct_all_rows": 61.6
+   },
+   "2025|final": {
+    "top2_overlap_pct": 82.0,
+    "spearman_score": 0.921,
+    "same_side_pct_all_rows": 92.3
+   }
+  }
+ }
+}

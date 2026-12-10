@@ -71,8 +71,20 @@ the owner said "Dont set it yet").
   train2 and step 6 waits until after them.
 - The whole move takes about one day of work plus one overnight US session for step 5. Start at least 2 days before train2 shuts off.
 
+## 4b. Dates (owner 10 Dec 2026: "Shutoff 22 lets say train2 move to azure most likely") - target Azure, not created yet
+- train2 shuts off **22 Dec**. The 14 Dec and 15 Dec reads and the 16 Dec look run on train2 as planned.
+- **By 15 Dec evening:** owner opens the Azure free trial and creates the VM (Claude does not create accounts). Opening it after the 15 Dec read
+  starts the 30-day credit as late as possible (to about mid January).
+- Trial limits to plan around (check on the portal when creating): about US$200 of credit for 30 days and a 4-core limit per region, so 4 cores /
+  16 GB (half of train2's 8 / 31). A 4-core VM plus a 256 GB standard SSD should cost roughly US$150-180 for 30 days in Australia East - inside the
+  credit, but only for 30 days.
+- **16 Dec:** steps 0-4 (freeze, links, set up, copy about 70 GB, verify). **16-17 Dec night:** step 5, recorders overlap one US session.
+  **17 Dec:** step 6, cut over. **17-21 Dec:** train2 untouched as fallback. **22 Dec:** off.
+- The 22 Dec counted read and the 16-22 Dec 5-minute second week (if N2 passes on 15 Dec) run on Azure.
+- Before the credit ends (about mid January) the next home must be chosen; nothing is paid without the owner's word.
+
 ## 5. To confirm before the copy
-- The exact date train2 shuts off.
+- ~~The exact date train2 shuts off.~~ 22 Dec (owner, 10 Dec).
 - `mm/ag_work/lw_out` and `lw_out_co` (9.2 GB): rebuildable outputs or needed? (0DTE session's work.)
 - `golive` and `opt_lab/market_data`: still used, and bought or rebuildable?
 - Both SPY option snapshot recorders v1 and v2 run at once: is v1 meant to stop? (0DTE session.)

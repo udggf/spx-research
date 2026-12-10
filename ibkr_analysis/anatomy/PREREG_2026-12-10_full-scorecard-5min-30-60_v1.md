@@ -298,3 +298,33 @@ the 5-minute decision bar, or at that window's bar length. D = a daily value (al
   range = same-slot 20-day median), held. **C51** a = minutes beyond T01's band, signed by the side at T; b = a when yesterday's GEX < 0.
 - **C55** cid's definitions (20-session sd of the TLT 12:59 -> 13:02 move, 60-session SPY-TLT correlation of daily returns from the 1m
   closes); 0 on other days and before 13:02. **C61** count of the 7 largest names with an earnings filing accepted at or after 16:00.
+
+## Power line and rehearsal: results (before any run)
+`sc6_train2_v1.py rehearse` (md5 d58fc46b..., factors md5 ed76148d..., fs2 md5 053e5ee1... unchanged) on train2, 10 Dec 2026 01:22-02:59
+UTC (5,828 s), `sc6_rehearsal_v1.json`, `sc6_rehearse_v1.log`. Fixtures first: 81 of 81 pass (`sc6_fixtures_v1.json`). Dry run on 2016 /
+2018 / 2020 / 2023 only (993 decision days, 64,545 rows, 673 columns), outcomes shuffled by whole days before any use; no real gap
+computed. Form A: 645 numbers, all with a usable cut, 116 IDs. Form B: 668 of 673 numbers with a cut, 124 of 127 IDs (with only 2020 /
+2023 as train years, a few sparse numbers have fewer than 60 finite train values). Calibration on 300 fixed draws, power on 500 fresh
+draws; PASS = the run's rule (one-sided p <= 0.05 / 8 and the 95% range reaching the edge).
+
+| cell | edge (bp) | power | strength (bp per vote) | median judged gap / se | implied single-number gap (bp, share of edge) |
+|---|---|---|---|---|---|
+| A 30m all days | 2.5 | 76% | 0.043 | 2.40 / 0.66 | 0.48 (0.19) |
+| A 30m LOW days | 2.5 | **37% under 50** | 0.047 | 2.47 / 1.16 | 0.57 (0.23) |
+| A 60m all days | 3.4 | 57% | 0.063 | 3.36 / 1.23 | 0.71 (0.21) |
+| A 60m LOW days | 3.4 | **16% under 50** | 0.062 | 3.22 / 2.18 | 0.59 (0.17) |
+| B 30m all days | 2.5 | 60% | 0.044 | 2.50 / 0.86 | 0.53 (0.21) |
+| B 30m LOW days | 2.5 | **38% under 50** | 0.045 | 2.47 / 1.19 | 0.56 (0.22) |
+| B 60m all days | 3.4 | **40% under 50** | 0.063 | 3.33 / 1.57 | 0.84 (0.25) |
+| B 60m LOW days | 3.4 | **22% under 50** | 0.062 | 3.31 / 2.19 | 0.79 (0.23) |
+
+**Under 50%, named before any run:** A 30m LOW, A 60m LOW, B 30m LOW, B 60m all, B 60m LOW (5 of 8). **No cell reaches 80%**; the
+highest is A 30m all days at 76%. Every calibration converged within 1% of the edge (4-7 steps).
+**Rehearsal (a): cannot be done as written.** It asks for 20 planted draws in each cell with power 80%+, and no cell has 80%+. The code
+records `a_met: false` with no cell checked. The builder does not lower the 80% line or pick other cells (that would change a rule):
+**stop and report; no run.** The run path itself is checked by the path check: run path (`cell_report`) and power-line path (`evaluate`)
+give the same judged gap on one planted draw (A 30m all days, 0.583152 bp both, difference 0.0).
+**Rehearsal (b): met.** Noise only, 20 seeds x 8 cells: 0 PASS in form A (80 cell-seeds), 0 PASS in form B (80).
+**Rehearsal (c): met.** The guard (explicit raise, not assert) refused a judged / held-out row at the cut, vote and threshold steps;
+replacing every judged outcome by wild values moved no sign, used vote or threshold in any of the 4 form x horizon fits.
+Not run: `run`. Nothing has been read on judged years.

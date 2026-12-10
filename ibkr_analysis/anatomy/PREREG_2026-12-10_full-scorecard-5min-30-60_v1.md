@@ -328,3 +328,18 @@ give the same judged gap on one planted draw (A 30m all days, 0.583152 bp both, 
 **Rehearsal (c): met.** The guard (explicit raise, not assert) refused a judged / held-out row at the cut, vote and threshold steps;
 replacing every judged outcome by wild values moved no sign, used vote or threshold in any of the 4 form x horizon fits.
 Not run: `run`. Nothing has been read on judged years.
+
+## AMENDMENT v2 (10 Dec 2026, Claude; before any judged number; the v1 rehearsal could not evaluate (a))
+**v1 rehearsal (commit 4915558):** power A30-all 76%, A60-all 57%, B30-all 60%, B60-all 40%; all four gamma-LOW cells 16-38%. No cell
+reached 80%, so (a) as written checks nothing. (b) and (c) met; the run path and power path agree exactly (0.583152 bp, difference 0.0).
+Why power is lower than hoped, said plainly: 5-minute decisions on the same day are strongly correlated, so with day-clustered errors
+they add far fewer independent rows than their count (median se about 1.2 bp at 30 and 60 minutes).
+**Changes (all else in v1 stands):**
+1. **Primary cells:** the four all-days cells ({30, 60 min} x {A, B}). **alpha = 0.05 / 4.** The four gamma-LOW cells are reported with
+   the same three words but as secondary (not counted in the summary line, not a basis for any decision alone); they are under 50%
+   power and are named so now.
+2. **Power** redone for the four primary cells at alpha 0.05 / 4 (same calibration: 300 fixed draws, 500 fresh).
+3. **Rehearsal (a):** for each primary cell with power 50%+, 20 planted draws through the run path. Met if the pooled PASS count is at or
+   above the 2.5% quantile of Binomial(number of draws, mean power of those cells), no cell has 0 PASS, and the path check is exact.
+   Reason: (a) is a check that the run path behaves as the power line says, not a second power test.
+4. Cells under 50% power after step 2 are named before the run as cells that can mostly only say NOT RESOLVED or FAIL.

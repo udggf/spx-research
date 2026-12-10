@@ -57,3 +57,6 @@ third as much as ATM. Form A ITM1 is UNCLEAR only because its 95% range reaches 
 
 **Decision (as fixed above):** form A is CLEAR LOSS at ATM but UNCLEAR at ITM1, so it is not CLEAR LOSS at both strikes: **the live build
 goes to the owner with these numbers.** No cell is BREAK-EVEN OR BETTER.
+
+**Owner (10 Dec), to the offer of a deeper in-the-money look ($3 / $5 ITM):** "No need". Not run. The live S6 build is not started;
+the draft (`DRAFT_2026-12-10_forward-record-S6_v1.md`) stays a draft.

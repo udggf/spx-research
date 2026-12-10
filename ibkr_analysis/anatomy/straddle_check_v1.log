@@ -1,0 +1,6 @@
+[check entry] 2016-01-08 K 195.0: call ask 0.65 mid 0.640 (flag 0.640), put ask 0.99 mid 0.980 (flag 0.980), strike+IV same True -> True
+[check entry] 2018-08-03 K 283.0: call ask 0.39 mid 0.380 (flag 0.380), put ask 0.33 mid 0.320 (flag 0.320), strike+IV same True -> True
+[check entry] 2020-07-29 K 323.0: call ask 1.08 mid 1.075 (flag 1.075), put ask 0.87 mid 0.860 (flag 0.860), strike+IV same True -> True
+[check entry] 2023-05-17 K 412.0: call ask 0.63 mid 0.625 (flag 0.625), put ask 0.91 mid 0.900 (flag 0.900), strike+IV same True -> True
+[check entry] 2023-12-29 K 477.0: call ask 0.63 mid 0.625 (flag 0.625), put ask 0.91 mid 0.905 (flag 0.905), strike+IV same True -> True
+[check] passed: True

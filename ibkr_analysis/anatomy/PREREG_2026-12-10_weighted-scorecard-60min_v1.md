@@ -47,3 +47,69 @@ lean; weights fitted on train years, shrunk toward zero, should keep more of it.
 ## Bug clause
 A defect found after the run is written here as an erratum with its effect; the run is redone only if it changes which rows or weights
 are used, and both results are shown.
+
+## Builder's choices [fill] (written 10 Dec 2026 by the builder, before any rehearsal number; no rule above is changed)
+Code: `sc7_train2_v1.py` (md5 b836db46...). It imports and reuses sc6's build, prep (cut points, -1 / 0 / +1 votes), yof, pseudo-years,
+noise grid, planting, calibration, split, side_vs_all, perms, gapread, word and the `only_train` guard; nothing of sc6 is recoded.
+1. **Features** = sc6 `prep`'s V (cut points from all train rows of the form). They are not recomputed inside the leave-one-year-out folds.
+2. **n_train** in the lambda grid = all train rows of the form (dry run: A 64,545, B 32,110). The same 13 values are used in every fold
+   and in the final refit (not rescaled to a fold's own row count).
+3. In the lambda choice, "its 80th / 20th percentile" = the percentiles of the left-out year's own out-of-fold predictions at that lambda.
+4. A left-out year's gap needs 2+ rows a side (`F2.gapread`'s floor). A lambda is eligible only if every left-out year has a gap. If no
+   lambda is eligible, the fit stands aside: no long or short row, the cell reads NOT RESOLVED.
+5. Ties = exactly equal mean gaps; the larger lambda wins.
+6. A missing outcome counts 0 in the ridge, the lambda choice and the gap (sc6 [fill] 7).
+7. "Above sc6" uses the written 2.26 (A) and 3.34 (B). sc6's exact gaps (2.2572, 3.3433, from `sc6_result_v1.json`) are recorded beside them.
+8. The words of the power line, rehearsal (a) and (b) use the power-line rule (no "above sc6" clause); counts by the run's full rule are
+   recorded too.
+9. **Seeds** (sc6's scheme with 1212): cell seed 121200 (A) / 121250 (B) + 20; calibration + 777, power + 333, noise 1212 + k,
+   (a) [cell seed, k]; the path check on every (a) draw; luck check `F2.perms` seed 1212.
+10. **Solver:** ridge on the normal equations. X'X per train year (exact in float32 for -1 / 0 / +1), centred per fit, one
+    eigendecomposition per fit (each fold and the full fit), outcome-free; X'y in float32. On synthetic data the weights matched a direct
+    `np.linalg.solve` ridge to 1e-7, the intercept to 1e-8.
+11. **Guard:** sc6's `only_train`, with two more steps, "ridge" and "lambda". Every fitting function checks the rows it actually reads
+    (X'X and X'y per train year, the left-out year's predictions, the out-of-fold rows for the thresholds). Judged rows are only predicted.
+12. **Option look:** `run` writes the gated result first (`sc7_result_v1.json`, read-only), then the option look to its own read-only
+    `sc7_optlook_v1.json`, so a stop in the look cannot touch the result. sc6's pricing loop sits inside `sc6_optlook_v1.main()` and cannot
+    be called, so it is copied unchanged; its `one_at_a_time`, `clstat`, `diff` and `word` are imported. The table is built once (sc6's
+    `build_with_prices` technique, with the years as an argument).
+13. **Smoke tests in the rehearsal, not gated:** the luck branch on 5 shuffles; the option-look pricing on the first five 2023 (train-year)
+    expiry days of the dry build.
+
+## Power line and rehearsal: results (before any run)
+`sc7_train2_v1.py rehearse` (md5 b836db462904ffcceba248ea651fc585; sc6 ad4e2466..., factors ed76148d..., fs2 053e5ee1..., holdout bb6b34ff...,
+optlook ce25b727..., all unchanged) on train2, 10 Dec 2026 05:48-06:11 UTC (1,340 s), `sc7_rehearsal_v1.json`, `sc7_rehearse_v1.log`.
+Dry run on 2016 / 2018 / 2020 / 2023 only (993 days, 64,545 rows, 673 columns), outcomes shuffled by whole days within pseudo-years
+before any use; no real gap computed. Form A: 645 numbers with a cut, 116 IDs. Form B: 668 of 673 numbers, 124 IDs.
+Power rule: one-sided p <= 0.005 and the 95% range reaching 3.4 bp ("above sc6" left out).
+
+| cell | power | strength (bp per vote) | calibration (steps, last median gap) | median judged gap / se, 500 draws | chosen lambda index, 500 draws |
+|---|---|---|---|---|---|
+| A 60m all days | **48.2% under 50** | 0.0508 | 10, 3.405 | 3.18 / 1.23 | 9 most often (236); 7-10: 444; 0-6: 56 |
+| B 60m all days | **41.0% under 50** | 0.0600 | 9, 3.408 | 3.55 / 1.56 | 9 most often (197); 7-11: 403; 0-6: 97 |
+
+**Under 50%, named before any run: both primary cells, A 60m and B 60m.** They can mostly only say NOT RESOLVED or FAIL.
+The calibration's median gap does not rise smoothly with strength (A: 0.0505 -> 3.30, 0.0532 -> 3.57, 0.0518 -> 3.51), because the chosen
+lambda jumps between grid values; every calibration still ended within 1% of 3.4.
+**Rehearsal (a): not applicable.** It is drawn only in cells with power 50%+, and neither cell has it (`a_met: false` with no cell).
+The path check (run path `cell_report7` = power path `evaluate7`, same gap to 1e-6 and same word) is run instead on 5 planted draws per
+cell in the doubled-edge power line below.
+**Rehearsal (b): met.** Noise only, 20 seeds x 2 cells: 0 PASS of 40 by the power rule, 0 by the run's full rule.
+**Rehearsal (c): met.** In both forms every fitting step refused a judged row put into the rows it reads (cut, ridge X'X, ridge X'y,
+lambda choice, thresholds), and the guard refused a 2021 row at each of the four steps. Replacing every judged outcome by wild values
+(sd 10,000 bp) left the chosen lambda, the cross-validation curve, the weights, the intercept, the thresholds, the out-of-fold
+predictions and the judged predictions bit-identical. Cut points take no outcome at all.
+**Smoke tests:** the luck branch ran (5 shuffles); the option-look pricing priced 30 of 30 trades at ATM and ITM1 on five 2023 days.
+**Run time estimate:** about 620 s (build 209 s, 402 fits at 0.57 s (A) / 0.28 s (B), option look about 240 s).
+Not run: `run`. Nothing has been read on judged years.
+
+### Extra power line at twice the edge (shown only, not a rule; coordinator's request, 10 Dec 2026)
+`sc7_power2x_v1.py` (md5 cb0d2067...) on train2, 06:12-06:33 UTC (1,274 s), `sc7_power2x_v1.json` / `.log`. Same dry run and machinery as
+the rehearsal; calibrated on 300 fixed draws to a median judged gap of 6.8 bp (the size options need), power on 500 fresh draws by the
+same power rule (p <= 0.005 and the 95% range reaching 3.4 bp). [fill] seeds: calibration cell seed + 7770, power + 3330, path check
+[cell seed, 1000 + k].
+
+| cell | power at a 6.8 bp planted gap | strength (bp per vote) | median judged gap / se, 500 draws | path check (5 planted draws) |
+|---|---|---|---|---|
+| A 60m all days | 89.2% | 0.0976 | 7.17 / 1.23 | exact: same word, gap difference 0.0 |
+| B 60m all days | 78.2% | 0.1081 | 6.77 / 1.47 | exact: same word, gap difference 0.0 |

@@ -1,0 +1,169 @@
+{
+ "written": "2026-12-10 06:12:09",
+ "note": "shown only, not a rule",
+ "target_median_gap_bp": 6.8,
+ "edge_bp": 3.4,
+ "alpha": 0.005,
+ "ncal": 300,
+ "npow": 500,
+ "md5": {
+  "sc7": "b836db462904ffcceba248ea651fc585",
+  "power2x": "cb0d2067de5e48bb31a3e4a40f549d06",
+  "sc6": "ad4e24662a979c7b874b19b7d2bb79b7"
+ },
+ "power": {
+  "A|H60|all": {
+   "power": 0.892,
+   "draws": 500,
+   "strength_bp_per_vote": 0.09755,
+   "calibration_path": [
+    [
+     0.85,
+     67.8982
+    ],
+    [
+     0.2125,
+     16.0557
+    ],
+    [
+     0.09,
+     6.3041
+    ],
+    [
+     0.13829,
+     10.1613
+    ],
+    [
+     0.11156,
+     8.003
+    ],
+    [
+     0.1002,
+     7.05
+    ],
+    [
+     0.09496,
+     6.6709
+    ],
+    [
+     0.09755,
+     6.85
+    ]
+   ],
+   "median_judged_gap": 7.173,
+   "median_se": 1.228,
+   "path_check": {
+    "draws": [
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ]
+    ],
+    "exact": true
+   },
+   "seconds": 728
+  },
+  "B|H60|all": {
+   "power": 0.782,
+   "draws": 500,
+   "strength_bp_per_vote": 0.10805,
+   "calibration_path": [
+    [
+     0.85,
+     65.8216
+    ],
+    [
+     0.2125,
+     14.6296
+    ],
+    [
+     0.09877,
+     6.0377
+    ],
+    [
+     0.14488,
+     9.3678
+    ],
+    [
+     0.11962,
+     7.6681
+    ],
+    [
+     0.1087,
+     6.9645
+    ],
+    [
+     0.10362,
+     6.5086
+    ],
+    [
+     0.10613,
+     6.6462
+    ],
+    [
+     0.10741,
+     6.6941
+    ],
+    [
+     0.10805,
+     6.8014
+    ]
+   ],
+   "median_judged_gap": 6.768,
+   "median_se": 1.473,
+   "path_check": {
+    "draws": [
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "NOT RESOLVED",
+      "NOT RESOLVED",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ],
+     [
+      "PASS",
+      "PASS",
+      0.0
+     ]
+    ],
+    "exact": true
+   },
+   "seconds": 415
+  }
+ },
+ "seconds": 1274
+}

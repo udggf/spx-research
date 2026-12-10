@@ -309,3 +309,35 @@ Not run: `run`. Nothing has been read on judged years.
 N1 a start marker (`sc5_result_v2.json.started`, created once; a second `run` refuses even if the first died part-way); N2 the result
 file records the script md5, the rule version and the start time. Run under nohup, output to `sc5_run_v1.log`, HOLDOUT_READ unset.
 Reading note from the review (N5): compare each gap with its luck-check median / 95th percentile and its context split, not with 0.
+
+## RESULT (10 Dec 2026, run 00:32-00:38 UTC on train2, `sc5_result_v2.json` read-only, script md5 ea7dc701...): 0 PASS
+**Form A:** 0 PASS, 9 FAIL, 1 NOT RESOLVED. **Form B:** 0 PASS, 6 FAIL, 4 NOT RESOLVED. Gap = with minus against, judged years, bp.
+
+| cell | A word | A gap [95%] | B word | B gap [95%] | edge |
+|---|---|---|---|---|---|
+| 1m H1 | FAIL | 0.05 [0.01, 0.09] | FAIL | 0.07 [0.01, 0.13] | 1.6 |
+| 1m H4 | FAIL | 0.11 [-0.02, 0.24] | FAIL | 0.29 [0.13, 0.45] | 1.7 |
+| 5m H1 | FAIL | 0.21 [-0.01, 0.44] | FAIL | 0.22 [-0.09, 0.54] | 1.8 |
+| 5m H4 | FAIL | 0.17 [-0.45, 0.78] | FAIL | 0.05 [-0.86, 0.96] | 2.2 |
+| 15m H1 | FAIL | 0.77 [0.14, 1.40] | FAIL | 1.00 [0.12, 1.89] | 2.1 |
+| 15m H4 | FAIL | 0.75 [-0.86, 2.36] | FAIL | 0.00 [-2.66, 2.67] | 3.4 |
+| 30m H1 | FAIL | 0.30 [-0.94, 1.54] | NOT RESOLVED | 1.27 [-0.51, 3.05] | 2.5 |
+| 30m H4 | FAIL | -1.54 [-5.13, 2.06] | NOT RESOLVED | 1.58 [-3.75, 6.91] | 5.2 |
+| 60m H1 | NOT RESOLVED | 2.32 [-0.26, 4.90] | NOT RESOLVED | 3.66 [0.17, 7.15] | 3.4 |
+| 60m H4 | FAIL | 3.62 [-0.92, 8.15] | NOT RESOLVED | 9.10 [0.92, 17.27] | 8.8 |
+
+**Shown, not gated.**
+- Luck check: 11 of 20 cells are above their shuffle 95th percentile (all four 1m, A 5m H1, both 15m H1, B 30m H1, A and B 60m H1,
+  B 60m H4). The combined factors carry real information, but at 1m-15m it is a quarter to a half of the edge.
+- The "with" side alone does not beat always-up at 1m-15m (differences -0.03 to +0.11 bp); the gap comes mostly from the "against"
+  side. At 60m the gaps lean on 2022 (A 60m H4: 2017 +1.7, 2019 -1.9, 2022 +12.1; B 60m H4: 2019 -3.6, 2022 +21.9).
+- Gamma split: LOW > HIGH in 13 of 20 cells, by a lot at 15m-60m (A 15m H1 1.35 vs 0.28; A 60m H1 4.16 vs 0.39; B 30m H1 2.38 vs 0.27;
+  B 60m H4 13.3 vs 5.4). Seen after the run; not evidence.
+- Equal points per factor (no ID averaging): same words except B 60m H1 PASS (4.64 bp [1.37, 7.92]); shown only, not the rule.
+**Mechanism.** Adding every free factor gives a real but small lean: it beats luck in about half the cells, but nothing like the 2 bp
+an option needs at 5m-15m, and at 30m-60m there are too few decision rows (one per bar close) to tell a 2-9 bp edge from noise.
+**Next test (sc6, rules first).** (1) All factors: these 46, the 44 tested before 9 Dec, and the 38 free untested ones from
+`CHECKLIST_2026-12-10_factors-addendum-carbon-etc_v1.md`, with daily-state factors voting on every intraday row and factors of
+several bar lengths voting together. (2) Decisions every 5 minutes with 30- and 60-minute horizons (overlapping, day-clustered), so the
+long horizons, where the gaps are larger, get about 6-12 times the rows. (3) Gamma LOW as a pre-registered split cell, written before
+the run. Power line and rehearsal first, as here.

@@ -51,3 +51,15 @@ vendor delta and gamma, bid, ask. SPY daily bars from `rec/optsnap2/SPY_daily.cs
 - `state.csv` is rebuilt by the scorer before each count or reading (no new crontab line; the build is cheap and reads no outcome).
 - First day built: 9 Dec 2026, state NEG (M1 = -$6.81 billion per 1% move, flip 732.62 above the 09:40 price 724.61, same-day share 0.14).
   A state is an input, not a result.
+
+## Scorer extension and rehearsal (10 Dec 2026, before any reading)
+- `fgr_score_v3.py` now runs `own_gamma_v1.py build` before each `count` or `read` and reads `rec/own_gamma/state.csv`.
+  A_own = A with NEG for LOW, U_own = U with NEG for LOW, B_own = B with POS for HIGH; same threshold, decisions, option form, exits,
+  baseline (A_own as A; U_own, B_own as U, B) and reading as v3; once each at 400 (and 800) with PASS at one-sided p <= 0.05/6.
+  A / U / B keep 0.05/3. An own-state day needs its state row and the VIX close; it does not need the GEX row. A day without a state row
+  is not scored for the own rules (counted).
+- Rehearsal on made-up data including made-up state.csv rows (NEG / POS at random, independent of LOW / HIGH; one day without a row):
+  edge planted on the own state, 5 seeds: A_own, U_own, B_own PASS 15/15 (judged mean +6.8% to +12.1%); coin, 20 seeds with spreads
+  and 20 fair: 0 PASS for A_own, U_own and B_own; the scorer's own-state signals matched the generator's on every record. Details,
+  [fill] choices and the guard test in the v3 file's "Scorer and rehearsal" section and in `fgr_rehearsal_v3.json`.
+- Counts so far (10 Dec 2026): 1 day; A_own 1 signal, 1 priced; U_own 0; B_own 0.

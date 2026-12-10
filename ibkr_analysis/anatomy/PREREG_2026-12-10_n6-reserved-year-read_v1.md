@@ -264,3 +264,19 @@ at the close of the last bar, the minute 12:59-13:00 (moomoo stamp 13:00 = m 780
 
 Amendment 1's blocking note above is superseded: the rehearsal passes, so the read now waits only for the independent review GO
 (`n6_reserved/REVIEW_GO.txt`).
+
+## AMENDMENT 3 (10 Dec 2026, Claude; before the read, no stretch score exists): a NON-CALM word, computed from the read's own trade list
+**Why.** `RESEARCH_2026-12-10_deep-research_n6-model-improvement_v1.md` (outside evidence; owner upload) ranks first an ex-ante volatility
+gate: N6's score is in volatility units while its cost is fixed in cents, so calm sessions cannot clear the cost. On the already-seen gate
+trades (descriptive only): calm (u < 0.8) 501 trades +7.1 cents before cost, normal 237 +19.6, volatile 169 +48.1; cents per unit of u
+positive in all four years (2022 19.6, 2023 6.8, 2024 27.5, 2025 24.9). `u` = the decision row's volatility unit / the frozen training
+median (`n6_fwd_score_train2_v1.py` line 113), an input known at the decision, so a u filter is ex-ante.
+**Added, secondary, declared now (no change to the read harness, which stays as reviewed):** after the read, a short script reads
+`n6_reserved` trades (with their `u`) and computes the **NON-CALM word**: the stretch's trades with u >= 0.8 (the builder's band, fixed in
+the build section before this amendment), 9 cents a trade, stretch alone: CONFIRMED when the mean after cost is above 0 and the one-sided
+weekly bootstrap p is at most 0.05; CONTRADICTED when the whole 95% range is below 0; NOT CONFIRMED otherwise. It treats the filter as a
+slice of the frozen rule's trades (a calm-day trade is dropped, not replaced), which is what the rule would trade only if a calm entry
+never blocks a later non-calm one within a session; the number of sessions where that happens is reported.
+**Power (my estimate now, gate non-calm trades resampled by week to the stretch's expected size, about 184 trades, 400 draws):** 39% if
+the true mean is the gate's +22.5 cents after cost; 5.5% false CONFIRMED at a true mean of 0.
+**Three words are now read (primary, SHARES-COST, NON-CALM).** None changes another; the primary stays the decision word as approved.

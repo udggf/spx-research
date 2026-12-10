@@ -1,0 +1,36 @@
+06:58:27 spy days 1749 half 13
+06:58:28 es
+06:58:45 moomoo
+06:59:19 opra expiry days 1036
+06:59:19 flow, calendars, gamma
+06:59:20 minute-level done 55
+06:59:31 1m factors 23 66
+06:59:34 5m factors 40 68
+06:59:35 15m factors 37 69
+06:59:38 30m factors 34 72
+06:59:39 60m factors 33 74
+06:59:39 daily factors 74
+06:59:40 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 75
+06:59:40 fs2 build done 1749 days 75
+06:59:41 daily factors 76
+06:59:53 intraday T01-T30 87
+07:00:18 skew days 1036 112
+07:00:21 T34-T40 116
+07:00:41 T41-C55 136
+07:00:45 bar-series factors 139
+07:02:01 table (112840, 673) columns 673 finite share 0.912 215
+07:02:01 sc6 table (112840, 673) rows 112840 215
+07:02:12 form A judged long rows 7796 want 7796 thresholds [7.755139400000002, -5.074870799999999] run thresholds [7.755139400000002, -5.074870799999999]
+07:02:12 form A {'judged_years': ['2017', '2019', '2022'], 'thresholds_p80_p20': [7.755139400000002, -5.074870799999999], 'run_thresholds_p80_p20': [7.755139400000002, -5.074870799999999], 'judged_long_rows': 7796, 'long_days': 411, 'judged_rows': 48295, 'judged_days': 743, 'scheduled': {'long': 1224, 'long_all': 7796, 'base': 4458}}
+07:02:16 form B judged long rows 7423 want 7423 thresholds [7.769113, -4.9651808] run thresholds [7.769113, -4.9651808]
+07:02:16 form B {'judged_years': ['2019', '2022'], 'thresholds_p80_p20': [7.769113, -4.9651808], 'run_thresholds_p80_p20': [7.769113, -4.9651808], 'judged_long_rows': 7423, 'long_days': 284, 'judged_rows': 32110, 'judged_days': 494, 'scheduled': {'long': 1072, 'long_all': 7423, 'base': 2964}}
+07:02:18 es symbols loaded 232
+07:02:18 priced 16240 times 232
+07:02:18 A SPY UNCLEAR {'n': 1224, 'days': 411, 'mean': 0.576, 'se': 0.807, 't': 0.71, 'range95': [-1.005, 2.156], 'median': 1.546, 'win_pct': 54.5} base -0.209 [-1.132, 0.713] diff {'difference_bp': 0.785, 'se_bp': 0.688, 't': 1.14, 'days': 743} years {'2017': -0.162, '2019': 0.794, '2022': 0.812} overlap {'n': 7796, 'mean_net_bp': 1.342, 'by_year_mean_net_bp': {'2017': 0.175, '2019': 0.905, '2022': 2.313}} missing {'long': 0, 'long_all': 0, 'base': 0} worst {'worst_day': {'date': '2022-12-13', 'sum': -208.18, 'trades': 4}, 'worst_20_run': {'sum': -419.8, 'first': '2022-12-08', 'last': '2022-12-28'}}
+07:02:18 A MES UNCLEAR {'n': 1223, 'days': 411, 'mean': -0.5, 'se': 0.81, 't': -0.62, 'range95': [-2.088, 1.089], 'median': 0.008, 'win_pct': 51.8} base -1.22 [-2.145, -0.295] diff {'difference_bp': 0.72, 'se_bp': 0.691, 't': 1.04, 'days': 743} years {'2017': -1.597, '2019': -0.279, '2022': -0.047} overlap {'n': 7795, 'mean_net_bp': 0.389, 'by_year_mean_net_bp': {'2017': -1.079, '2019': -0.11, '2022': 1.56}} missing {'long': 1, 'long_all': 1, 'base': 1} worst {'worst_day': {'date': '2022-12-13', 'sum': -213.14, 'trades': 4}, 'worst_20_run': {'sum': -436.94, 'first': '2022-12-08', 'last': '2022-12-28'}}
+07:02:18 A MES $ {'mean_usd_per_trade': -0.775, 'se_usd': 1.539, 'range95_usd': [-3.792, 2.242], 'total_usd': -947.77, 'trades_per_year': 407.7, 'usd_per_year': -315.92, 'by_year_usd': {'2017': -559.61, '2019': -286.71, '2022': -101.45}, 'worst_day': {'date': '2022-12-13', 'sum': -434.96, 'trades': 4}, 'worst_20_run': {'sum': -877.3, 'first': '2022-12-08', 'last': '2022-12-28'}} baseline $ {'mean_usd_per_trade': -2.066, 'usd_per_year': -3068.89} roll inside {'long': 0, 'long_all': 0, 'base': 0}
+07:02:19 B SPY UNCLEAR {'n': 1072, 'days': 284, 'mean': 1.681, 'se': 1.295, 't': 1.3, 'range95': [-0.857, 4.219], 'median': 3.307, 'win_pct': 54.0} base -0.19 [-1.543, 1.162] diff {'difference_bp': 1.871, 'se_bp': 0.952, 't': 1.96, 'days': 494} years {'2019': 2.204, '2022': 1.416} overlap {'n': 7423, 'mean_net_bp': 1.695, 'by_year_mean_net_bp': {'2019': 3.781, '2022': 0.723}} missing {'long': 0, 'long_all': 0, 'base': 0} worst {'worst_day': {'date': '2022-10-14', 'sum': -282.21, 'trades': 4}, 'worst_20_run': {'sum': -440.51, 'first': '2022-01-20', 'last': '2022-01-28'}}
+07:02:19 B MES UNCLEAR {'n': 1071, 'days': 284, 'mean': 0.742, 'se': 1.301, 't': 0.57, 'range95': [-1.808, 3.293], 'median': 2.537, 'win_pct': 53.4} base -1.099 [-2.455, 0.257] diff {'difference_bp': 1.841, 'se_bp': 0.958, 't': 1.92, 'days': 494} years {'2019': 1.082, '2022': 0.57} overlap {'n': 7421, 'mean_net_bp': 0.828, 'by_year_mean_net_bp': {'2019': 2.703, '2022': -0.045}} missing {'long': 1, 'long_all': 2, 'base': 1} worst {'worst_day': {'date': '2022-10-14', 'sum': -285.75, 'trades': 4}, 'worst_20_run': {'sum': -457.05, 'first': '2022-01-20', 'last': '2022-01-28'}}
+07:02:19 B MES $ {'mean_usd_per_trade': 1.051, 'se_usd': 2.525, 'range95_usd': [-3.898, 6.0], 'total_usd': 1125.71, 'trades_per_year': 535.5, 'usd_per_year': 562.86, 'by_year_usd': {'2019': 504.86, '2022': 620.85}, 'worst_day': {'date': '2022-10-14', 'sum': -523.71, 'trades': 4}, 'worst_20_run': {'sum': -1009.8, 'first': '2022-01-20', 'last': '2022-01-28'}} baseline $ {'mean_usd_per_trade': -2.198, 'usd_per_year': -3256.43} roll inside {'long': 0, 'long_all': 0, 'base': 0}
+07:02:19 WORDS {'SPY|A': 'UNCLEAR', 'MES|A': 'UNCLEAR', 'SPY|B': 'UNCLEAR', 'MES|B': 'UNCLEAR'}
+07:02:19 DECISION form A on MES is not POSITIVE: the sc6 lean is too small to trade even at futures costs

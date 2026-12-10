@@ -60,3 +60,241 @@ low-gamma cell written down now (sc5 showed LOW > HIGH in 13 of 20 cells after t
 ## Bug clause
 A defect found after the run is written here as an erratum with its effect; the run is redone only if it changes which rows or votes are
 used, and both results are shown.
+
+## sc6 factor table and builder's choices (written 10 Dec 2026 by the builder, before any rehearsal; no rule above is changed)
+Code: `sc6_train2_v1.py` (`spec()` is this table; mode `table` prints it from the code), new factors in `sc6_factors_v1.py`. Every detail
+the builder chose is marked [fill].
+
+### Counts
+- **Included: 127 IDs.** 46 reused from fs2 unchanged (P01-P31, S01-S04, N01-N11: fs2's own arrays, captured from `fs2_train2_v1.build()`,
+  not recoded) and 81 coded new (40 from section 1 of the 111: T01-T42 less T03, T26; 41 from the addendum).
+  **Form A: 116 IDs, 645 columns. Form B: 127 IDs, 673 columns** (B only: P25-P31, T08, T41, T42, C55).
+- **Left out: 50 IDs** (111 + 66 = 177 = 127 + 50): 37 PAID, 2 FREE-FORWARD, 7 VAGUE, 4 cannot be coded as written (listed below).
+- Fixtures: 81 new IDs, each with at least one hand-worked fixture on synthetic bars (`sc6_train2_v1.py fixtures`, `sc6_fixtures_v1.json`).
+
+### Left out, by ID
+- **PAID (111):** T43, T44, P32, P33, P34, P35, P36, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, N23, N24, N25, N26, N27.
+  (VVIX and SKEW daily files do sit on train2 in `vix_family_yahoo/`; the checklists label P33 / P34 PAID, so they stay out.)
+- **PAID (addendum):** C12 (also VAGUE), C49, C53, C54 (also VAGUE), C56, C57, C58, C59, C60, C62, C63, C64, C65, C66 (C62-C66 also VAGUE).
+- **FREE-FORWARD:** C50, C52.
+- **VAGUE:** T26 ("a level" and "a touch" not defined); C10 (no fit given); C24 (dip-buy v2.0 triggers not in the sources); C29 (slope
+  window not given; the checklist says code it only after the definition is fixed); C39 (pattern names only); C43 (owner interactions not
+  defined); C44 (formula not in the sources).
+- **Cannot be coded as written:** T03 (read at 15:30, after the last decision at 14:55); C06 (three different fitted models, VP OLS / V4
+  Ridge / V32 Ridge, fit window and refit not fixed by the line); C07 (the v3 Step V model's inputs are not in the line); C48 (the ten
+  channels and how the field is read at the price are not given, only w+ and S+).
+- Parts not coded inside included IDs: T13's news split (PAID); C11's print-vs-spot gap (intraday VIX, PAID; the Wednesday dummy is in);
+  C36's U (window not given; U is used inside C35 as a [fill]); T04's 15:30 read (after the window); T28's "touching a level" (no level named).
+- Label note: T32b uses VIX3M daily, counted FREE-NOW by the addendum (the 111's T32 line says VIX3M is not held).
+
+### Included, by ID
+"Bar lengths" are those the line names; a line naming none, or naming only a window ("30-min return", "last hour"), is read [fill] at
+the 5-minute decision bar, or at that window's bar length. D = a daily value (all 65 rows of the day). fs2 IDs keep fs2's bar lengths
+(the section-5 lines). Sub-numbers of an ID at all its bar lengths are averaged into the ID's one vote.
+
+| ID | columns (sub-numbers) | bar lengths | form | source |
+|---|---|---|---|---|
+| C01 | -; 1 columns | D | A, B | new |
+| C02 | a, b; 2 columns | D | A, B | new |
+| C03 | -; 1 columns | D | A, B | new |
+| C04 | a, b, c; 3 columns | D | A, B | new |
+| C05 | a, b, c; 3 columns | D | A, B | new |
+| C08 | -; 1 columns | D | A, B | new |
+| C09 | a, b; 2 columns | D | A, B | new |
+| C11 | -; 1 columns | D | A, B | new |
+| C13 | a, b; 2 columns | D | A, B | new |
+| C14 | -; 1 columns | D | A, B | new |
+| C15 | -; 1 columns | D | A, B | new |
+| C16 | -; 1 columns | D | A, B | new |
+| C17 | a, b; 2 columns | D | A, B | new |
+| C18 | -; 1 columns | D | A, B | new |
+| C19 | -; 1 columns | D | A, B | new |
+| C20 | -; 1 columns | D | A, B | new |
+| C21 | -; 1 columns | D | A, B | new |
+| C22 | a, b; 2 columns | D | A, B | new |
+| C23 | -; 1 columns | D | A, B | new |
+| C25 | -; 1 columns | 5m | A, B | new |
+| C26 | 13 sub-numbers (d2 .. w8); 13 columns | 1m | A, B | new |
+| C27 | -; 1 columns | 1m | A, B | new |
+| C28 | -; 1 columns | 5m | A, B | new |
+| C30 | -; 1 columns | 60m | A, B | new |
+| C31 | 22 sub-numbers (r1024 .. t8); 22 columns | 1m | A, B | new |
+| C32 | w128, w16, w256, w32, w512, w64, w8; 7 columns | 1m | A, B | new |
+| C33 | 22 sub-numbers (a1024 .. b8); 22 columns | 1m | A, B | new |
+| C34 | 11 sub-numbers (w1024 .. w8); 11 columns | 1m | A, B | new |
+| C35 | -; 3 columns | 1m, 5m, 15m | A, B | new |
+| C36 | a, b, c; 3 columns | 1m | A, B | new |
+| C37 | -; 1 columns | 1m | A, B | new |
+| C38 | 288 sub-numbers (b15_00 .. u5_23); 288 columns | 1m, 5m, 15m | A, B | new |
+| C40 | -; 2 columns | 1m, 5m | A, B | new |
+| C41 | -, agree; 6 columns | 1m, 5m, 15m, 30m, 60m | A, B | new |
+| C42 | e120, e20, e250, e60, e8; 10 columns | 1m, 5m | A, B | new |
+| C45 | -; 1 columns | 5m | A, B | new |
+| C46 | -; 1 columns | 1m | A, B | new |
+| C47 | -; 1 columns | 1m | A, B | new |
+| C51 | a, b; 2 columns | 1m | A, B | new |
+| C55 | -; 1 columns | 1m | B | new |
+| C61 | -; 1 columns | D | A, B | new |
+| N01 | a, b; 6 columns | 1m, 5m, 15m | A, B | fs2 |
+| N02 | -; 2 columns | 30m, 60m | A, B | fs2 |
+| N03 | a, b; 4 columns | 5m, 15m | A, B | fs2 |
+| N04 | a, b, c; 9 columns | 5m, 15m, 60m | A, B | fs2 |
+| N05 | -; 2 columns | 1m, 5m | A, B | fs2 |
+| N06 | -; 2 columns | 15m, 30m | A, B | fs2 |
+| N07 | a, b, c; 6 columns | 30m, 60m | A, B | fs2 |
+| N08 | a, b; 4 columns | 1m, 5m | A, B | fs2 |
+| N09 | a, b, c; 6 columns | 30m, 60m | A, B | fs2 |
+| N10 | -; 2 columns | 1m, 5m | A, B | fs2 |
+| N11 | -; 1 columns | D | A, B | fs2 |
+| P01 | a, b; 6 columns | 5m, 15m, 60m | A, B | fs2 |
+| P02 | a, b; 6 columns | 5m, 15m, 60m | A, B | fs2 |
+| P03 | -; 4 columns | 1m, 5m, 15m, 60m | A, B | fs2 |
+| P04 | a, b; 4 columns | 1m, 5m | A, B | fs2 |
+| P05 | -; 4 columns | 1m, 5m, 15m, 60m | A, B | fs2 |
+| P06 | a, b; 4 columns | 5m, 15m | A, B | fs2 |
+| P07 | -; 2 columns | 15m, 30m | A, B | fs2 |
+| P08 | a, b, c, d; 7 columns | 30m, 60m, D | A, B | fs2 |
+| P09 | -; 2 columns | 5m, 15m | A, B | fs2 |
+| P10 | -; 2 columns | 1m, 5m | A, B | fs2 |
+| P11 | -; 5 columns | 1m, 5m, 15m, 30m, 60m | A, B | fs2 |
+| P12 | -; 2 columns | 1m, 5m | A, B | fs2 |
+| P13 | -; 4 columns | 5m, 15m, 30m, 60m | A, B | fs2 |
+| P14 | a, b; 6 columns | 5m, 15m, 60m | A, B | fs2 |
+| P15 | a, b, c; 6 columns | 1m, 5m | A, B | fs2 |
+| P16 | a, b; 4 columns | 15m, 30m | A, B | fs2 |
+| P17 | a, b; 10 columns | 1m, 5m, 15m, 30m, 60m | A, B | fs2 |
+| P18 | a, b; 4 columns | 15m, 30m | A, B | fs2 |
+| P19 | -, d; 3 columns | 30m, 60m, D | A, B | fs2 |
+| P20 | -; 1 columns | D | A, B | fs2 |
+| P21 | a, b, c, d; 4 columns | D | A, B | fs2 |
+| P22 | a, b; 4 columns | 1m, 5m | A, B | fs2 |
+| P23 | -; 1 columns | D | A, B | fs2 |
+| P24 | a, b; 4 columns | 15m, 30m | A, B | fs2 |
+| P25 | -; 2 columns | 5m, 15m | B | fs2 |
+| P26 | a, b; 4 columns | 1m, 5m | B | fs2 |
+| P27 | a, b; 4 columns | 30m, 60m | B | fs2 |
+| P28 | -; 2 columns | 30m, 60m | B | fs2 |
+| P29 | a, b; 4 columns | 15m, 30m | B | fs2 |
+| P30 | -; 2 columns | 15m, 30m | B | fs2 |
+| P31 | -; 2 columns | 30m, 60m | B | fs2 |
+| S01 | -; 3 columns | 5m, 15m, 30m | A, B | fs2 |
+| S02 | a, b; 6 columns | 15m, 30m, 60m | A, B | fs2 |
+| S03 | -; 2 columns | 30m, 60m | A, B | fs2 |
+| S04 | -; 2 columns | 1m, 5m | A, B | fs2 |
+| T01 | -; 2 columns | 5m, 60m | A, B | new |
+| T02 | a, b; 2 columns | D | A, B | new |
+| T04 | -; 1 columns | 60m | A, B | new |
+| T05 | -; 1 columns | D | A, B | new |
+| T06 | a, b; 2 columns | 5m | A, B | new |
+| T07 | -; 1 columns | D | A, B | new |
+| T08 | -; 1 columns | 5m | B | new |
+| T09 | -; 1 columns | D | A, B | new |
+| T10 | a, b; 2 columns | 15m | A, B | new |
+| T11 | a, b; 2 columns | 5m | A, B | new |
+| T12 | a, b; 2 columns | 30m | A, B | new |
+| T13 | -; 1 columns | 5m | A, B | new |
+| T14 | a, b; 2 columns | 30m | A, B | new |
+| T15 | a, b; 2 columns | 30m, D | A, B | new |
+| T16 | -; 1 columns | 1m | A, B | new |
+| T17 | a, b; 2 columns | 5m | A, B | new |
+| T18 | -; 1 columns | D | A, B | new |
+| T19 | a, b; 2 columns | 5m, D | A, B | new |
+| T20 | a, b; 2 columns | 30m | A, B | new |
+| T21 | a, b, c, d; 4 columns | 5m | A, B | new |
+| T22 | -; 1 columns | 30m | A, B | new |
+| T23 | a, b; 2 columns | 5m | A, B | new |
+| T24 | a, b, c; 3 columns | 5m | A, B | new |
+| T25 | a, b; 2 columns | 5m | A, B | new |
+| T27 | a, b; 2 columns | 15m | A, B | new |
+| T28 | -; 1 columns | 5m | A, B | new |
+| T29 | -; 1 columns | 5m | A, B | new |
+| T30 | a, b; 2 columns | 5m | A, B | new |
+| T31 | a, b; 2 columns | D | A, B | new |
+| T32 | a, b; 2 columns | D | A, B | new |
+| T33 | -; 1 columns | D | A, B | new |
+| T34 | a, b, c; 3 columns | 5m | A, B | new |
+| T35 | -; 1 columns | 5m | A, B | new |
+| T36 | a, b; 2 columns | 5m | A, B | new |
+| T37 | a, b; 2 columns | 5m | A, B | new |
+| T38 | -; 1 columns | 5m | A, B | new |
+| T39 | -; 1 columns | D | A, B | new |
+| T40 | -; 1 columns | 5m | A, B | new |
+| T41 | a, b, c, d; 4 columns | 30m | B | new |
+| T42 | a, b; 2 columns | 60m | B | new |
+
+### Builder's choices [fill], general
+1. **Reading at a decision T:** a factor at bar length b is read at the last b-minute bar close at or before T (bars aligned at 09:30, fs2
+   `bars_of`). Before the first b-bar of the day completes (60m at 09:35-10:25, 30m at 09:35-09:55, 15m at 09:35-09:40) the previous
+   session's last bar (16:00) is read if that session is the adjacent one (fs2 `prevok`), else missing.
+2. **Daily inputs:** SPY daily bars `spy_daily_to2023.csv`, VIX / VIX3M / VIX9D `cboe_vol_daily_to2023_v1.parquet`, DIX
+   `squeezemetrics_dix_gex.csv`, each read for the build years plus 2015 as warm-up (no row is from 2015), `keep` / `refuse` on each.
+   Windows restart after a gap of more than 4 days, so in the dry run 2018, 2020 and 2023 lack the long windows (200-252 sessions: T31b,
+   T33, T39, C14, C15, C22b) for most of the year; judged years are never read for them. "At the close" daily values are used from the
+   next session; calendar items, the open gap (T19a), T02, C16 and C21 are for the session itself.
+3. **T02 / gamma state:** exactly fs2 `gamma_low` (GEX read as fs2 reads it); the build stops if T02's LOW flag differs from fs2's.
+4. **Missing:** NaN and inf vote 0 (sc5's fill 1). Event flags are 0 on rows without the event and missing only when an input is missing.
+5. **Side s:** where a line multiplies by the trade side s (C26, C38) s is dropped; the fitted sign plays it. Supporting / opposing wick
+   (C38) = lower / upper wick.
+6. **Units:** price-unit scales are put in bp of price (C36a, C36b, C37, C41, C42); log units where the line divides by sigma_t (C32, C33).
+7. **Outcome grid:** a decision row whose outcome is missing counts 0 (sc5 `yof`). Half days are not decision days.
+8. **Cells and shown items:** the gamma-LOW cell's power line is calibrated on its own judged LOW rows. "Long side alone vs always-up on
+   the same rows" = mean R on long rows minus mean R on all judged rows of the cell (day-clustered se); short side the same with -R.
+   Luck check: fs2 `perms` (whole days within year, seed 1211) on the grid days; the whole fit is redone.
+9. **Rehearsal seeds:** calibration `1211 x 100 + cell offset + 777`, power `+ 333`, noise `1211 + k`, (a) draws `[cell seed, k]`; the
+   200-shuffle luck check is off for the (a) draws (sc5 v3). A path check (run path = power-line path on one draw, form A 30 min all days)
+   is reported, not gated. Pseudo-years and VIX scaling as sc5 (`PLAY`).
+
+### Builder's choices [fill], per new factor (definitions as coded; fixtures in `sc6_factors_v1.py`)
+- **T01** sign of the move since yesterday's close when LOW gamma and |move| >= 0.75 sqrt(f) sh, f = 0.5 + 0.5 x minutes/390, sh =
+  min(VIX, 1.15 RV20)/sqrt(252) from the prior close (rb2); 0 otherwise. **T02** a = gn - its 126-session median, b = sign of yesterday's GEX.
+- **T04** at the 60m closes 13:30 and 14:30: sign of the move when |move| >= k (k = rb3's band) and it agrees with yesterday's close -> 10:00.
+- **T05** FOMC statement day (D). **T06** first 15 minutes after the latest 08:30 / 10:00 / 14:00 release (08:30 on ES), a = that move (bp),
+  b = share of it held. **T07** rb6's month cycle on the NYSE calendar (built from holiday rules and checked against the daily file).
+- **T08** last 5 sessions of the month: SPY minus TLT month-to-date (bp) from the previous month's last 1m close. **T09** weekday 0-4.
+- **T10** a = distance beyond the noise band (14-day same-minute mean |move from open|, 10 of 14 days needed), b = VWAP side.
+- **T11** last 12 5m bars of the session: a = share of sum |r| in the 3 largest, b = share with the 12-bar sign. **T12** a = z as written,
+  b = z when volume >= 1.5 x usual. **T13** 5-min return / 20-day same-slot median |return| (news split PAID, left out).
+- **T14** a = log 30-min volume z; b = sign of the 30-min return when a >= 1.5 and |return| >= its usual ("a large bar").
+- **T15** a = yesterday's lag-1 autocorrelation of 5-min returns (D); b = rb6's switch at 30m. **T16** rb3 #3 as coded there (fs2 `usual`).
+- **T17** sign of yesterday's return over the next 30 (a) / 60 (b) minutes. **T18** rb6's EWMA, restarted at a segment start.
+- **T19** a = gap / ATR14d (D), b = share of the gap held at 10:00. **T20** a = IB width / ATR14d, b = 11:00 close beyond the IB.
+- **T21** first 5m close beyond the 5 / 15 / 30-minute range (a, b, c), d = first-5-minute volume / its 20-day median.
+- **T22** 70% value area (10-cent bins of minute closes, POC outwards one bin at a time) of yesterday; signal once two consecutive 30m
+  closes are inside. **T23** a = close beyond yesterday's high / low, b = rejection within 3 bars. **T24** sweep by one of the last 3 5m
+  bars and close back inside: a prior day, b overnight ES mapped to SPY, c the 20 bars before (across sessions). **T25** distance to the
+  nearest $1 / $5 / 5m ATR. **T27** ATR15 = 20-bar ATR of 15m bars; b = any VWAP cross. **T28** new session extreme only; value = wick share.
+- **T29** breakout = new session high / low; signed volume / usual. **T30** a = bar, b = day-so-far close location.
+- **T31** a = VIX, b = share of the last 252 RV20 values at or below today's. **T32** a = VIX9D/VIX, b = VIX/VIX3M. **T33** side of SMA200.
+- **T34** IV of the put at the nearest strike <= spot minus the call at the nearest strike >= spot (Black-Scholes r = q = 0, tau = minutes
+  to 16:00 / 525,600), fs2's quote alignment; b, c = 15- and 30-minute changes. Expiry days only.
+- **T35** xfa's form at the decision clocks: residual of the 15-minute straddle change on the 15-minute SPY change, line fitted on the
+  200 latest earlier decision rows of earlier days (fs2's straddle). **T36** 30 / 60 minutes, window cut at 09:30. **T37** 15 / 60 minutes.
+- **T38** put / (put + call) volume, 30 minutes, all strikes (the file has no strike), / its 20-day same-clock median.
+- **T39** share of the last 250 DIX values at or below yesterday's. **T40** VPIN: buy share Phi(1m return / sd of the prior 20 sessions'
+  1m returns), bucket = prior 20 sessions' mean daily volume / 50, whole minutes to buckets, last 50 complete buckets (across sessions).
+- **T41** a, b = z of the SPY-QQQ (IWM) 30-min return spread vs 20-day same-clock mean and sd; c, d = SPY new session high (low) in the
+  last 30 minutes while QQQ's (IWM's) high there stays below (low above) its earlier session high (low). **T42** needs 5 of the 7 names.
+- **C01-C05, C08, C09** daily VIX state at the prior close; C02b strict variant = VIX >= 30 with the same 1.25 ratio; C04c = ln VIX -
+  5-day mean; C09a = VIX above its prior-5 max and SPY below its prior-5 min, C09b = VIX at its 20-day high and SPY below SMA5.
+- **C11** VIX settlement Wednesday = 30 days before the next month's third Friday (session before if a holiday). **C13-C15, C17-C20, C22**
+  SPY daily at the prior close; C17 a = distance / ATR14d, b = side; C22 a = (close - EMA5) / ATR14d (EMA span 5 from the 5th session),
+  b = 5-day return / sd of 5-day returns over 252 sessions. **C16** lockbox L4_B_cumrsi2_prev (the project's RSI2_sum) as is.
+- **C21** close j-1 below close j-2 with RSI2_sum >= 80 at one of closes j-4 .. j-2. **C23** as the line, simple returns; 0 when the
+  next session has an FOMC / CPI / jobs release. **C25** 5m bars closing 09:35-13:30 (missing after).
+- **C26** W = 2 .. 2048 1m bars ending at T, across sessions; 2- / 3-day = range of the 2 / 3 prior sessions.
+- **C27, C46, C47** the sweep is of C45's first impulse bar's virtual stop: breach by a 1m bar, first 1m close back beyond it 1-10 minutes
+  later; values held from the reclaim to the close; R1's median range = C45's; C27's levels = high / low of the prior 2 and 5 sessions,
+  ATR_5m = fs2's 20-bar 5m ATR. **C28** above the prior 2 sessions' high. **C30** touch of EMA(20) from above / below at 60m closes,
+  near (0.5 ATR14d) the 2-day or last week's high / low by the close, or a close beyond the 2-day range.
+- **C31** W + 1 bars; **C32** one-bar change of the W-bar mean; **C33** the same 11 windows as C26; **C34** ties to the latest bar.
+- **C35** zigzag on 1m / 5m / 15m with reversal 0.4 / 1.0 / 1.8 U, U = mean 5m range of the 20 prior sessions; down = mirror of AR's up rule;
+  runs across sessions inside a segment (the "previous 5 sessions" seed is contained in that).
+- **C36** a = sqrt(EWMA alpha 2/21 of squared 1m true range), first minute H - L; b as the line with the first-hour blend; c = sigma_t:
+  1m returns / 20-day same-minute median |r|, EWMA alpha 1/64 of the square across sessions, times that median.
+- **C37** EDM = 0.5 x sqrt(EWMA, 10-day half-life, of prior sessions' 5-min RV) + 0.5 x 09:31 straddle / spot (expiry days only); Clock
+  factor from 60 prior sessions (45 needed). **C38** rolling bars ending at T across sessions, / (sigma_t x price x sqrt(minutes)).
+- **C40** Wilder RSI(6) from the 6th change. **C41** histogram (MACD - signal) in bp, from the 35th bar; agree = sum of the 5 signs at 5m.
+- **C42** (close - EMA_k) / close in bp, k = 8, 20, 60, 120, 250, from the k-th bar. **C45** first impulse direction so far (median 5m
+  range = same-slot 20-day median), held. **C51** a = minutes beyond T01's band, signed by the side at T; b = a when yesterday's GEX < 0.
+- **C55** cid's definitions (20-session sd of the TLT 12:59 -> 13:02 move, 60-session SPY-TLT correlation of daily returns from the 1m
+  closes); 0 on other days and before 13:02. **C61** count of the 7 largest names with an earnings filing accepted at or after 16:00.

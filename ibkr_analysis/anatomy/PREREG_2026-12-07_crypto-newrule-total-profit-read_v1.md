@@ -147,3 +147,8 @@ kurtosis 4.49. Chance the true Sharpe is above 0 with no selection (PSR) 0.981. 
 - Also seen, smaller: 12:00 - 18:00 AEST 14 trades won 36%, -$12.10; XRP today 1 of 6.
 - About 30 slices were looked at; 1 of 9 is about a 1-in-100 event at a true 55%, so roughly a 1-in-4 chance that one slice looks this bad by luck.
   Suggestive, not proof. The 14 Dec read already reports either / S1-base alone / M2 alone / both on the whole forward book; that is the test.
+- Peek on every recorded paper window since 7 Dec (`crypto_m2only_peek_v1.py`, 18:30 AEST; recorded best ask, fee 0.07 p (1 - p), no fill misses):
+  83 windows with a clear. Both 25, won 68%, +36% a trade. S1 only 48, 58%, +12%. **M2 only 10, won 20%, -60% a trade, -6.0 stakes, t -2.08.**
+  S1-base rule (S1 only + both) 73, 62%, +20%, +14.7 stakes, against either 83, 57%, +10%, +8.7. The paper sample is barely bigger than the live one.
+- Against it: in the 19-day backtest the M2-only trades ADDED about +20 stakes (either +76.2 against S1-base alone +55.9), and S1-base alone had the
+  highest Sharpe in only 0.6% of resamples. Forward 10 trades against backtest 19 days: not settled either way.

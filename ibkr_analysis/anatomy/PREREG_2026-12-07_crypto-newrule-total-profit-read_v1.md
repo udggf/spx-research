@@ -139,3 +139,11 @@ kurtosis 4.49. Chance the true Sharpe is above 0 with no selection (PSR) 0.981. 
 - 50 tried: bar 10.3, DSR 0.617. 200 tried (the crypto failed-ideas ledger): bar 12.5, DSR 0.466. 1000 tried: bar 14.7, DSR 0.319.
 - Reading: on 19 days the rule is not shown to beat luck once the whole crypto search is counted (DSR under 0.95 at every count). The live
   rule is fixed since 7 Dec, so forward days carry no selection: the 14 Dec and 21 Dec reads also report PSR of the forward daily totals.
+
+## OBSERVED in the live pilot (10 Dec 2026, 18:24 AEST, owner "analyse failure" after a 47% day) - DECIDES NOTHING; the 14 Dec read and its rules stand
+`crypto_pilot_loss_slices_v1.py` (VPS, read-only), 68 settled live trades 7 - 10 Dec, real fills after fees, with the 3 exchange-confirmed 06:30 rows.
+- Cleared by M2 only (S1-base did not): 9 trades, won 1 (11%), -$20.87. S1-base only: 41, 56%, +$13.54. Both: 18, 72%, +$23.46.
+  Without the M2-only trades: 59, won 61%, +$37.00 (today 25, 56%, +$6.99).
+- Also seen, smaller: 12:00 - 18:00 AEST 14 trades won 36%, -$12.10; XRP today 1 of 6.
+- About 30 slices were looked at; 1 of 9 is about a 1-in-100 event at a true 55%, so roughly a 1-in-4 chance that one slice looks this bad by luck.
+  Suggestive, not proof. The 14 Dec read already reports either / S1-base alone / M2 alone / both on the whole forward book; that is the test.

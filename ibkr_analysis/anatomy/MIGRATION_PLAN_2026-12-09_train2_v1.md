@@ -85,7 +85,13 @@ the owner said "Dont set it yet").
 
 ## 5. To confirm before the copy
 - ~~The exact date train2 shuts off.~~ 22 Dec (owner, 10 Dec).
-- `mm/ag_work/lw_out` and `lw_out_co` (9.2 GB): rebuildable outputs or needed? (0DTE session's work.)
-- `golive` and `opt_lab/market_data`: still used, and bought or rebuildable?
-- Both SPY option snapshot recorders v1 and v2 run at once: is v1 meant to stop? (0DTE session.)
+- `mm/ag_work/lw_out` and `lw_out_co` (9.2 GB): outputs of the closed 4-5 Dec wick test (FAIL), rebuildable, nothing reads them (0DTE session,
+  10 Dec). **Not migrated.** Its suggestion: archive to the laptop, or drop if the owner agrees - owner decides.
+- `golive`: already moved to the laptop 10 Dec 04:04 AEST, checksum-verified (D:\0dte\train2_archive\folder_golive.tar); not on train2 any more.
+  `opt_lab/market_data`: weather side, still open.
+- SPY recorder v1: a one-night backup for 9 Dec, not running, not in crontab. **Not migrated.** The three crontab lines that matter (13:00 UTC
+  weekdays, ~/mm/gex_live): opt_snap_recorder_v2, pcv_recorder_v1 (timeout 9h), chain_oi_recorder_v1.
+- 0DTE side needed on the new machine (0DTE session, 10 Dec): ~/mm/gex_live (135 MB, with rec/); OpenD + the owner's login; ~/mm/venv; ~/mm/ag_work
+  scripts fs2/sc5/sc6/sc7/rb*/gmt *_train2_v1.py, holdout_2021.py, fgr_score_v3.py; ~/mm/in lockbox_build (381 MB), es (45 MB), moomoo (1.3 GB),
+  opra_0dte (358 MB) and the VIX / GEX / calendar files fs2_train2_v1.py loads. Check: sc6 and its option look rerun on the new machine.
 - Tier 3 (November work folders, about 20 GB): list their contents the same way, then leave, bundle, or move.

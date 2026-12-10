@@ -29,3 +29,15 @@ month m trained on all history plus development months before m)
 ## Expected, written first
 - S+Y: almost no change (2021 - 2022 carry little weight). S+Y24: a small change either way; crypto in 2021 - 2022 behaved differently (bigger moves,
   thinner books). Chance either is a better S1 by the bar: about 10%.
+
+## RESULT (10 Dec 2026, ~20:50 AEST): NOT A BETTER S1 - more years add nothing; a longer memory makes it slightly worse
+`crypto_s1_more_data_v1.py` (train2; research/s1more_test_v1.out). History rows 140,338 -> 280,350 (2021 - 22 added, all inputs present). S reproduces
+the filed S1-base exactly (largest difference 0.0).
+1. Mar - Oct 2026 (47,040 windows): S AUC 0.5575, log loss 0.68811 | S+Y 0.5574, -0.0001 [-0.0011, +0.0008], 0.68810 | S+Y24 0.5562,
+   -0.0013 [-0.0028, +0.0003], 0.68829.
+2. Alone at the recorded asks, 16 Nov - 4 Dec: S 500 trades, won 58.6%, +11.2%, t 2.66 (SOL + XRP 259, 58.7%, +11.8%) | S+Y 458, 56.3%, +7.5%,
+   t 1.68 (SOL + XRP 244, 58.6%, +12.4%) | S+Y24 417, 57.1%, +11.0%, t 2.33 (SOL + XRP 228, 57.5%, +12.6%).
+- By the rule: neither is a better S1 (AUC not above S; fewer wins on all four). Against what was written first: as expected.
+- Reading: 2021 - 22 carry almost no weight at a 12-month memory, so S+Y is S plus noise; giving them more weight (S+Y24) blurs the recent market.
+  More history is not where S1's edge comes from. S1-base stays as it is.
+- Next: the 14 Dec read (four rules ranked, HOLD split at the M2 switch); the 15 Dec 5-minute read.

@@ -101,3 +101,12 @@ about 53 days (Jan - Feb 2026), with a 9-month gap to the trading period. The fi
 Same code as crypto_5m_read_1215_v1.py with the date lock removed (scratch copy, separate folder peek1209). 72 windows 08:40-14:35 AEST, 288 coin-windows.
 N2: 17 trades, won 58.8%, +18.4% a trade, +3.1 stakes, t 0.88. v2: 61, 42.6%, -7.6%. v3-5m: 29, 44.8%, -7.4%. M3-5m: 31, 45.2%, -6.4%.
 BLEND-5m: 22, 50.0%, +7.0%. Information test: none yet (N2 z 1.42, p 0.078). Too few trades for anything; nothing changes.
+
+## INTERIM PEEK 2 (10 Dec 2026, ~10:55 AEST, owner "check 5m how did it go last night") - DECIDES NOTHING, the 15 Dec read and its rules are unchanged
+Same code as crypto_5m_read_1215_v1.py with the date lock removed and trades saved (train2 peek1210_read_v1.py, folder peek1210). 312 windows
+9 Dec 08:40 - 10 Dec 10:35 AEST, 1,248 coin-windows.
+- N2: 114 trades, won 60.5%, +19.9% a trade, +22.7 stakes, t 2.16 (would clear its bar if read now; it is not read now).
+  9 Dec day 08:40-18:00: 40, won 47.5%, -2.4%. Night 18:00-08:00: 56, won 67.9%, +32.5%. 10 Dec 08:00-10:35: 18, won 66.7%, +30.6%.
+  BTC + ETH 56, +3.4% (t 0.29); SOL + XRP 58, +35.9% (t 2.84).
+- v2 250, +9.1%, t 1.42. v3-5m 154, +15.4%, t 1.87. M3-5m 148, +17.9%, t 1.89. BLEND-5m 114, +21.8%, t 2.63.
+- Information test: none at p <= 0.025 (N2 p 0.049). One good night after a flat day; 26 hours is not 7 days. Nothing changes.

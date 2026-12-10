@@ -290,3 +290,27 @@ the true mean is the gate's +22.5 cents after cost; 5.5% false CONFIRMED at a tr
 - N3 noted: on 27 Nov 2026 the Yahoo store lacks 12:46-13:00, so that day's last decision is 12:40 and an open trade exits at 12:46.
 - N2 noted: the start marker is created before the rebuild; a build failure uses up the read (the stricter order). Then: REVIEW_GO.txt,
   one read under nohup with N6_RESERVED_READ=1, then the NON-CALM script.
+
+## RESULT (10 Dec 2026, read 08:27-08:28 UTC on train2; `n6_reserved_read_result_v1.json` and `n6_reserved_noncalm_result_v1.json` read-only; copies in `n6_reserved_out/`)
+**Primary word: NOT CONFIRMED.** Stretch (239 counted sessions, 19 Dec 2025 - 2 Dec 2026): 219 trades on 128 days, **-1.2 cents a trade
+before cost, -10.2 after the 9-cent cost** (se 10.4 by day; 95% range -30.6 to +10.2; weekly bootstrap p 0.85). Pooled with the 907 gate
+trades: 1,126 trades, +5.3 cents after cost, weekly bootstrap p 0.171 (needed 0.025). Not CONTRADICTED (range reaches +10.2).
+**SHARES-COST word (2 cents, stretch alone): NOT CONFIRMED** (-3.2 cents a trade; p 0.85-level). **NON-CALM word (u >= 0.8, 9 cents,
+stretch alone): NOT CONFIRMED** (93 trades, -10.1 cents, weekly bootstrap p 0.70). u was constant within all 259 sessions (no blocking).
+Shown, not gated:
+- Day permutation (same minutes on other stretch days, 10,000 draws): before cost p 0.48, after cost p 0.87. **The entries did no better than
+  the same minutes on random days** (the gate had p < 0.001 before cost).
+- By quarter after cost: 2025Q4 -43.5 (5), 2026Q1 -6.1 (61), Q2 -8.1 (59), Q3 +7.3 (50), Q4 -35.1 (44).
+- Day types: calm 126 trades -10.4; normal 87 -4.9; volatile only 6 trades (-84.9). Median u traded 0.74: a calm year, unlike 2022 / 2025.
+- S1 (u >= 1.3) 6 trades -84.9; S2 (entered 11:00-12:59) 54 trades +13.8 (se 25.6, t 0.54).
+- Calls 182 trades -7.0, puts 37 -26.1. Ten best days +3,485, ten worst -4,441; total -2,243.6; without the two best days -3,612.
+- As real same-day options (owner chain, 188 of 219 trades covered): at trade prices +0.12% of premium a trade (se 3.9), at bid / ask
+  -1.13% (se 3.8): about break-even, no edge.
+- Half days: 24 Dec 2025 two trades, none past 13:00; 28 Nov 2025 and 27 Nov 2026 none.
+**Reading.** N6's timing skill did not carry into the reserved year: before cost it made about nothing, and its entries were no better than
+the same minutes on random days. The gate's result came from the volatile years (2022, 2025); 2026 was mostly calm, and the edge per unit
+of volatility that the gate trades showed (positive in all four years) is not there either (before-cost mean -1.2 cents). The pooled rule's
+known 6% false-confirm rate did not matter.
+**Next.** The frozen N6 forward record continues unchanged (owner's 3 Dec rule; nothing is refitted). The next tests use new information,
+not more price-pattern models: the SPX dealer-gamma state from the Databento open-interest history (2016-2022), then forward with the
+moomoo SPX recorder.

@@ -121,3 +121,21 @@ same power rule (p <= 0.005 and the 95% range reaching 3.4 bp). [fill] seeds: ca
   unaffected.
 - Restart clause as sc6: a stop before the first cell line in the log may be restarted once by removing the marker; the log is kept.
 - Power at 3.4 bp (48% / 41%) and at 6.8 bp (89% / 78%) are upper estimates.
+
+## RESULT (10 Dec 2026, run 06:45-06:50 UTC on train2, `sc7_result_v1.json` and `sc7_optlook_v1.json` read-only): 0 PASS
+| cell | word | gap [95%] | p | chosen lambda (index) | judged years | luck 95th / share >= | vs sc6 equal votes |
+|---|---|---|---|---|---|---|---|
+| A 60m all | NOT RESOLVED | 1.65 [-0.34, 3.65] | 0.052 | 20,411 (5) | 2017 +1.43, 2019 +1.05, 2022 +2.69 | 2.16 / 0.115 | lower (sc6 2.26) |
+| B 60m all | FAIL | -1.06 [-5.34, 3.22] | 0.69 | 102 (1) | 2019 +1.17, 2022 -4.03 | 3.10 / 0.725 | lower (sc6 3.34) |
+
+Option look (shown, same-day calls, one at a time, ask in / bid out minus $0.013): A ATM -5.38% a trade (CLEAR LOSS), A ITM1 -1.81%
+(UNCLEAR, range to +0.41%), B ATM -6.04% (CLEAR LOSS), B ITM1 -3.71% (CLEAR LOSS). A ATM loses 2.9 points less than always-call (t 2.2).
+**Reading.** Fitted weights did worse than equal votes in both forms: A kept a smaller gap (1.65 vs 2.26 bp) and is no longer above the
+luck check's 95th percentile; B turned negative. The leave-one-year-out curves show why: A's left-out-year gaps disagree in sign
+(2016 and 2023 negative at most lambdas, 2018 and 2020 strongly positive), and in B every lambda had a negative mean left-out gap, so
+the "best" was a lightly shrunk fit to two years of noise. With ~650 weak, correlated features and 2-4 train years, weights fit
+year-specific noise; equal votes average it out.
+**Mechanism.** The lean is spread thinly and unevenly across years; no stable subset of factors carries it, so weighting cannot find one.
+**Next.** Weighting is closed. The equal-vote sc6 score stays the best signal (2.3-3.3 bp at 60 minutes). The gap to money is in the
+option form, not the signal: next is the research prompt on keeping a small directional edge through option structure and execution,
+then a pre-registered structure test on the sc6 score.

@@ -1,0 +1,159 @@
+{
+ "timing_check": {
+  "0": 0.081,
+  "1": 0.836,
+  "2": 0.056
+ },
+ "priced": 896,
+ "not_priced": 11,
+ "option_cents_per_spy_cent": 0.472,
+ "A": {
+  "all priced trades": {
+   "trades": 896,
+   "mean": 0.7,
+   "se": 1.62,
+   "t": 0.43,
+   "winners_pct": 44.6,
+   "mean_usd_a_contract": 3.14,
+   "se_usd": 2.14
+  },
+  "  2022": {
+   "trades": 240,
+   "mean": 1.91,
+   "se": 2.72,
+   "t": 0.7,
+   "winners_pct": 43.3,
+   "mean_usd_a_contract": 7.53,
+   "se_usd": 4.71
+  },
+  "  2023": {
+   "trades": 264,
+   "mean": -1.91,
+   "se": 3.06,
+   "t": -0.62,
+   "winners_pct": 42.0,
+   "mean_usd_a_contract": -0.89,
+   "se_usd": 2.58
+  },
+  "  2024": {
+   "trades": 210,
+   "mean": 1.67,
+   "se": 3.69,
+   "t": 0.45,
+   "winners_pct": 45.7,
+   "mean_usd_a_contract": 0.66,
+   "se_usd": 3.8
+  },
+  "  2025": {
+   "trades": 182,
+   "mean": 1.78,
+   "se": 3.63,
+   "t": 0.49,
+   "winners_pct": 48.9,
+   "mean_usd_a_contract": 6.08,
+   "se_usd": 6.24
+  },
+  "  calm (volatility under 0.8)": {
+   "trades": 493,
+   "mean": -1.99,
+   "se": 2.32,
+   "t": -0.86,
+   "winners_pct": 43.6,
+   "mean_usd_a_contract": -0.48,
+   "se_usd": 2.42
+  },
+  "  normal": {
+   "trades": 234,
+   "mean": 2.39,
+   "se": 3.08,
+   "t": 0.77,
+   "winners_pct": 44.9,
+   "mean_usd_a_contract": 2.58,
+   "se_usd": 4.09
+  },
+  "  volatile (above 1.3)": {
+   "trades": 169,
+   "mean": 6.21,
+   "se": 3.22,
+   "t": 1.93,
+   "winners_pct": 47.3,
+   "mean_usd_a_contract": 14.51,
+   "se_usd": 6.81
+  }
+ },
+ "B": {
+  "quoted trades, at bid and ask": {
+   "trades": 405,
+   "mean": -2.87,
+   "se": 2.45,
+   "t": -1.17,
+   "winners_pct": 41.0,
+   "mean_usd_a_contract": -1.34,
+   "se_usd": 2.68
+  },
+  "the same trades at trade prices (A)": {
+   "trades": 405,
+   "mean": -1.23,
+   "se": 2.48,
+   "t": -0.5,
+   "winners_pct": 42.0,
+   "mean_usd_a_contract": 0.28,
+   "se_usd": 2.68
+  }
+ },
+ "spread": {
+  "median_quoted_spread_usd": 0.01,
+  "mean_quoted_spread_usd": 0.015,
+  "median_round_trip_cost_vs_trade_prices_usd": 0.01,
+  "mean_round_trip_cost_vs_trade_prices_usd": 0.016,
+  "spread_pct_of_premium_median": 1.39
+ },
+ "C": {
+  "all priced trades (estimate)": {
+   "trades": 896,
+   "mean": -0.33,
+   "se": 1.63,
+   "t": -0.2,
+   "winners_pct": 44.2,
+   "mean_usd_a_contract": 2.14,
+   "se_usd": 2.14
+  },
+  "  2022": {
+   "trades": 240,
+   "mean": 1.21,
+   "se": 2.73,
+   "t": 0.44,
+   "winners_pct": 42.9,
+   "mean_usd_a_contract": 6.53,
+   "se_usd": 4.71
+  },
+  "  2023": {
+   "trades": 264,
+   "mean": -3.31,
+   "se": 3.07,
+   "t": -1.08,
+   "winners_pct": 41.3,
+   "mean_usd_a_contract": -1.89,
+   "se_usd": 2.58
+  },
+  "  2024": {
+   "trades": 210,
+   "mean": 0.47,
+   "se": 3.69,
+   "t": 0.13,
+   "winners_pct": 45.7,
+   "mean_usd_a_contract": -0.34,
+   "se_usd": 3.8
+  },
+  "  2025": {
+   "trades": 182,
+   "mean": 1.04,
+   "se": 3.64,
+   "t": 0.29,
+   "winners_pct": 48.4,
+   "mean_usd_a_contract": 5.08,
+   "se_usd": 6.24
+  }
+ },
+ "cost_in_spy_cents_at_actual_price": 5.1
+}

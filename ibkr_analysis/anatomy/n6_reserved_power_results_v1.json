@@ -1,0 +1,90 @@
+{
+ "K_counted_sessions": 239,
+ "gate_weeks": 186,
+ "gate_counted_sessions": 890,
+ "draws": 2000,
+ "bootstrap_draws_each": 10000,
+ "scenarios": {
+  "cost_9c_true_mean_+9.0": {
+   "cost_c": 9.0,
+   "word": "primary (pooled with the gate)",
+   "seed": 91,
+   "gate_mean_after_this_cost_c": 8.997,
+   "P_CONFIRMED": 0.2125,
+   "P_stretch_mean_above_0": 0.786,
+   "P_p_at_most_alpha": 0.2125,
+   "alpha": 0.025,
+   "p_is": "pooled weekly bootstrap",
+   "P_CONTRADICTED": 0.0045,
+   "median_p": 0.0566,
+   "mean_trades": 246.2,
+   "trades_5_95": [
+    215,
+    278
+   ],
+   "sd_of_stretch_mean_c": 12.31,
+   "mean_sessions_drawn": 240.9
+  },
+  "cost_9c_true_mean_+0.0": {
+   "cost_c": 9.0,
+   "word": "primary (pooled with the gate)",
+   "seed": 90,
+   "gate_mean_after_this_cost_c": 8.997,
+   "P_CONFIRMED": 0.06,
+   "P_stretch_mean_above_0": 0.506,
+   "P_p_at_most_alpha": 0.06,
+   "alpha": 0.025,
+   "p_is": "pooled weekly bootstrap",
+   "P_CONTRADICTED": 0.046,
+   "median_p": 0.1079,
+   "mean_trades": 245.7,
+   "trades_5_95": [
+    217,
+    276
+   ],
+   "sd_of_stretch_mean_c": 12.55,
+   "mean_sessions_drawn": 240.9
+  },
+  "cost_2c_true_mean_+16.0": {
+   "cost_c": 2.0,
+   "word": "SHARES-COST (stretch alone, Amendment 2)",
+   "seed": 93,
+   "gate_mean_after_this_cost_c": 15.997,
+   "P_CONFIRMED": 0.4275,
+   "P_stretch_mean_above_0": 0.922,
+   "P_p_at_most_alpha": 0.4275,
+   "alpha": 0.05,
+   "p_is": "stretch-alone weekly bootstrap",
+   "P_CONTRADICTED": 0.0,
+   "median_p": 0.0814,
+   "mean_trades": 245.8,
+   "trades_5_95": [
+    216,
+    277
+   ],
+   "sd_of_stretch_mean_c": 12.3,
+   "mean_sessions_drawn": 240.9
+  },
+  "cost_2c_true_mean_+0.0": {
+   "cost_c": 2.0,
+   "word": "SHARES-COST (stretch alone, Amendment 2)",
+   "seed": 92,
+   "gate_mean_after_this_cost_c": 15.997,
+   "P_CONFIRMED": 0.053,
+   "P_stretch_mean_above_0": 0.4935,
+   "P_p_at_most_alpha": 0.053,
+   "alpha": 0.05,
+   "p_is": "stretch-alone weekly bootstrap",
+   "P_CONTRADICTED": 0.029,
+   "median_p": 0.5094,
+   "mean_trades": 246.0,
+   "trades_5_95": [
+    216,
+    278
+   ],
+   "sd_of_stretch_mean_c": 12.38,
+   "mean_sessions_drawn": 240.9
+  }
+ },
+ "script_sha256": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d"
+}

@@ -1,0 +1,62 @@
+{
+ "early": {
+  "decisions": 2506,
+  "days": 502,
+  "no_outcome": 0,
+  "no_outcome_busy": 0,
+  "no_outcome_busy_1pt_buy": 0,
+  "no_outcome_busy_rsi_down": 0,
+  "busy": 376,
+  "busy_1pt_buy": 81,
+  "busy_rsi_down": 58,
+  "no_rv60": 0,
+  "by_slot_no_outcome": {
+   "635": 0,
+   "695": 0,
+   "755": 0,
+   "815": 0,
+   "875": 0
+  },
+  "days_with_a_missing": []
+ },
+ "check": {
+  "decisions": 2495,
+  "days": 499,
+  "no_outcome": 0,
+  "no_outcome_busy": 0,
+  "no_outcome_busy_1pt_buy": 0,
+  "no_outcome_busy_rsi_down": 0,
+  "busy": 659,
+  "busy_1pt_buy": 148,
+  "busy_rsi_down": 140,
+  "no_rv60": 0,
+  "by_slot_no_outcome": {
+   "635": 0,
+   "695": 0,
+   "755": 0,
+   "815": 0,
+   "875": 0
+  },
+  "days_with_a_missing": []
+ },
+ "build": {
+  "decisions": 4850,
+  "days": 970,
+  "no_outcome": 0,
+  "no_outcome_busy": 0,
+  "no_outcome_busy_1pt_buy": 0,
+  "no_outcome_busy_rsi_down": 0,
+  "busy": 1416,
+  "busy_1pt_buy": 327,
+  "busy_rsi_down": 243,
+  "no_rv60": 0,
+  "by_slot_no_outcome": {
+   "635": 0,
+   "695": 0,
+   "755": 0,
+   "815": 0,
+   "875": 0
+  },
+  "days_with_a_missing": []
+ }
+}

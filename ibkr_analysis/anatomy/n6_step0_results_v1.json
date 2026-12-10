@@ -1,0 +1,331 @@
+{
+ "held_out": {
+  "put target alone": {
+   "B1 weakest half": {
+    "rows": 37534,
+    "days": 1042,
+    "predicted_c": -2.5,
+    "real_c": -1.7,
+    "se_c": 1.7,
+    "real_units": -1.1,
+    "se_units": 1.5,
+    "se_units_by_week": 1.6,
+    "day_herfindahl": 0.001,
+    "largest_day_share_pct": 0.2,
+    "puts_pct": 100
+   },
+   "B2 50-80": {
+    "rows": 25471,
+    "days": 1048,
+    "predicted_c": -0.5,
+    "real_c": -1.9,
+    "se_c": 1.3,
+    "real_units": -2.1,
+    "se_units": 1.5,
+    "se_units_by_week": 1.5,
+    "day_herfindahl": 0.001,
+    "largest_day_share_pct": 0.3,
+    "puts_pct": 100
+   },
+   "B3 80-95": {
+    "rows": 11992,
+    "days": 876,
+    "predicted_c": 2.0,
+    "real_c": -2.4,
+    "se_c": 2.5,
+    "real_units": 0.5,
+    "se_units": 2.6,
+    "se_units_by_week": 2.6,
+    "day_herfindahl": 0.002,
+    "largest_day_share_pct": 0.6,
+    "puts_pct": 100
+   },
+   "B4 strongest 5%": {
+    "rows": 4275,
+    "days": 440,
+    "predicted_c": 7.5,
+    "real_c": 6.2,
+    "se_c": 7.2,
+    "real_units": 6.7,
+    "se_units": 6.4,
+    "se_units_by_week": 6.5,
+    "day_herfindahl": 0.007,
+    "largest_day_share_pct": 1.7,
+    "puts_pct": 100
+   },
+   "strongest 2%": {
+    "rows": 1946,
+    "days": 246,
+    "predicted_c": 10.0,
+    "real_c": 7.9,
+    "se_c": 10.1,
+    "real_units": 7.5,
+    "se_units": 7.9,
+    "se_units_by_week": 7.2,
+    "day_herfindahl": 0.012,
+    "largest_day_share_pct": 3.0,
+    "puts_pct": 100
+   },
+   "strongest 0.5%": {
+    "rows": 706,
+    "days": 85,
+    "predicted_c": 12.8,
+    "real_c": 22.3,
+    "se_c": 16.4,
+    "real_units": 22.7,
+    "se_units": 11.8,
+    "se_units_by_week": 11.2,
+    "day_herfindahl": 0.026,
+    "largest_day_share_pct": 7.4,
+    "puts_pct": 100
+   }
+  },
+  "best of eight": {
+   "B1 weakest half": {
+    "rows": 42513,
+    "days": 983,
+    "predicted_c": 1.5,
+    "real_c": 2.8,
+    "se_c": 2.1,
+    "real_units": 3.7,
+    "se_units": 2.7,
+    "se_units_by_week": 2.6,
+    "day_herfindahl": 0.001,
+    "largest_day_share_pct": 0.2,
+    "puts_pct": 16
+   },
+   "B2 50-80": {
+    "rows": 20219,
+    "days": 953,
+    "predicted_c": 3.4,
+    "real_c": 4.3,
+    "se_c": 3.5,
+    "real_units": 3.6,
+    "se_units": 3.4,
+    "se_units_by_week": 3.1,
+    "day_herfindahl": 0.002,
+    "largest_day_share_pct": 0.4,
+    "puts_pct": 16
+   },
+   "B3 80-95": {
+    "rows": 11892,
+    "days": 767,
+    "predicted_c": 5.6,
+    "real_c": 15.5,
+    "se_c": 6.7,
+    "real_units": 7.3,
+    "se_units": 4.2,
+    "se_units_by_week": 4.5,
+    "day_herfindahl": 0.003,
+    "largest_day_share_pct": 0.6,
+    "puts_pct": 29
+   },
+   "B4 strongest 5%": {
+    "rows": 4648,
+    "days": 376,
+    "predicted_c": 11.1,
+    "real_c": -5.8,
+    "se_c": 9.3,
+    "real_units": -2.5,
+    "se_units": 6.0,
+    "se_units_by_week": 6.3,
+    "day_herfindahl": 0.007,
+    "largest_day_share_pct": 1.4,
+    "puts_pct": 48
+   },
+   "strongest 2%": {
+    "rows": 2143,
+    "days": 216,
+    "predicted_c": 13.5,
+    "real_c": -21.4,
+    "se_c": 15.3,
+    "real_units": -7.3,
+    "se_units": 8.5,
+    "se_units_by_week": 8.9,
+    "day_herfindahl": 0.012,
+    "largest_day_share_pct": 2.8,
+    "puts_pct": 48
+   },
+   "strongest 0.5%": {
+    "rows": 743,
+    "days": 88,
+    "predicted_c": 16.7,
+    "real_c": -1.1,
+    "se_c": 25.5,
+    "real_units": -2.6,
+    "se_units": 15.4,
+    "se_units_by_week": 13.4,
+    "day_herfindahl": 0.029,
+    "largest_day_share_pct": 7.0,
+    "puts_pct": 53
+   }
+  }
+ },
+ "seen": {
+  "put target alone": {
+   "B1 weakest half": {
+    "rows": 37979,
+    "days": 1057,
+    "predicted_c": -4.0,
+    "real_c": -19.1,
+    "se_c": 1.5,
+    "real_units": -18.9,
+    "se_units": 1.2,
+    "se_units_by_week": 1.3,
+    "day_herfindahl": 0.001,
+    "largest_day_share_pct": 0.2,
+    "puts_pct": 100
+   },
+   "B2 50-80": {
+    "rows": 25218,
+    "days": 1061,
+    "predicted_c": -0.4,
+    "real_c": 1.1,
+    "se_c": 1.3,
+    "real_units": 1.4,
+    "se_units": 1.5,
+    "se_units_by_week": 1.4,
+    "day_herfindahl": 0.001,
+    "largest_day_share_pct": 0.3,
+    "puts_pct": 100
+   },
+   "B3 80-95": {
+    "rows": 11662,
+    "days": 862,
+    "predicted_c": 4.4,
+    "real_c": 20.2,
+    "se_c": 3.0,
+    "real_units": 23.5,
+    "se_units": 2.9,
+    "se_units_by_week": 3.4,
+    "day_herfindahl": 0.002,
+    "largest_day_share_pct": 0.6,
+    "puts_pct": 100
+   },
+   "B4 strongest 5%": {
+    "rows": 4413,
+    "days": 473,
+    "predicted_c": 13.8,
+    "real_c": 79.5,
+    "se_c": 8.9,
+    "real_units": 80.3,
+    "se_units": 7.2,
+    "se_units_by_week": 8.6,
+    "day_herfindahl": 0.007,
+    "largest_day_share_pct": 1.6,
+    "puts_pct": 100
+   },
+   "strongest 2%": {
+    "rows": 2045,
+    "days": 237,
+    "predicted_c": 17.8,
+    "real_c": 113.8,
+    "se_c": 15.5,
+    "real_units": 106.6,
+    "se_units": 9.9,
+    "se_units_by_week": 10.4,
+    "day_herfindahl": 0.013,
+    "largest_day_share_pct": 3.3,
+    "puts_pct": 100
+   },
+   "strongest 0.5%": {
+    "rows": 748,
+    "days": 98,
+    "predicted_c": 23.0,
+    "real_c": 176.4,
+    "se_c": 31.8,
+    "real_units": 144.0,
+    "se_units": 20.5,
+    "se_units_by_week": 20.4,
+    "day_herfindahl": 0.031,
+    "largest_day_share_pct": 7.2,
+    "puts_pct": 100
+   }
+  },
+  "best of eight": {
+   "B1 weakest half": {
+    "rows": 41892,
+    "days": 1031,
+    "predicted_c": 1.6,
+    "real_c": 4.0,
+    "se_c": 1.8,
+    "real_units": 6.1,
+    "se_units": 2.0,
+    "se_units_by_week": 1.8,
+    "day_herfindahl": 0.001,
+    "largest_day_share_pct": 0.2,
+    "puts_pct": 19
+   },
+   "B2 50-80": {
+    "rows": 21538,
+    "days": 1035,
+    "predicted_c": 3.4,
+    "real_c": 20.8,
+    "se_c": 2.9,
+    "real_units": 24.2,
+    "se_units": 2.7,
+    "se_units_by_week": 2.9,
+    "day_herfindahl": 0.002,
+    "largest_day_share_pct": 0.3,
+    "puts_pct": 24
+   },
+   "B3 80-95": {
+    "rows": 11387,
+    "days": 843,
+    "predicted_c": 6.8,
+    "real_c": 50.8,
+    "se_c": 5.1,
+    "real_units": 52.8,
+    "se_units": 4.3,
+    "se_units_by_week": 4.5,
+    "day_herfindahl": 0.003,
+    "largest_day_share_pct": 0.6,
+    "puts_pct": 49
+   },
+   "B4 strongest 5%": {
+    "rows": 4455,
+    "days": 448,
+    "predicted_c": 14.7,
+    "real_c": 102.3,
+    "se_c": 11.1,
+    "real_units": 94.6,
+    "se_units": 7.5,
+    "se_units_by_week": 9.1,
+    "day_herfindahl": 0.007,
+    "largest_day_share_pct": 1.5,
+    "puts_pct": 83
+   },
+   "strongest 2%": {
+    "rows": 2027,
+    "days": 227,
+    "predicted_c": 18.6,
+    "real_c": 135.6,
+    "se_c": 17.8,
+    "real_units": 119.2,
+    "se_units": 11.0,
+    "se_units_by_week": 12.6,
+    "day_herfindahl": 0.013,
+    "largest_day_share_pct": 3.3,
+    "puts_pct": 93
+   },
+   "strongest 0.5%": {
+    "rows": 787,
+    "days": 98,
+    "predicted_c": 23.2,
+    "real_c": 199.2,
+    "se_c": 33.8,
+    "real_units": 157.0,
+    "se_units": 20.8,
+    "se_units_by_week": 20.2,
+    "day_herfindahl": 0.03,
+    "largest_day_share_pct": 6.9,
+    "puts_pct": 97
+   }
+  }
+ },
+ "top_holds_on_held_out_days": {
+  "put target alone": true,
+  "best of eight": false
+ },
+ "reading": "ACTION CHOICE: put target alone holds on held-out days, the best-of-eight choice does not"
+}

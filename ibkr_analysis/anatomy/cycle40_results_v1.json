@@ -1,0 +1,760 @@
+{
+ "at the money": {
+  "trades": 146,
+  "mean_ret_pct": {
+   "all": 32.2,
+   "y2016_2022": 24.1,
+   "y2022_2026": 43.2
+  },
+  "median_premium_usd": {
+   "y2016_2022": 172,
+   "y2022_2026": 236
+  },
+  "stakes": {
+   "5% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 12226,
+     "growth_a_year_pct": 8.8,
+     "worst_drop_pct": -21.3,
+     "signals": 146,
+     "skipped_too_small": 35,
+     "worst_year_pct": -14.0,
+     "best_year_pct": 40.0,
+     "losing_years": 3,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -12.0,
+      "2017": 7.0,
+      "2018": -14.0,
+      "2019": 24.0,
+      "2020": 4.0,
+      "2021": 28.0,
+      "2022": -9.0,
+      "2023": 40.0,
+      "2024": 5.0,
+      "2025": 4.0,
+      "2026": 32.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 6214,
+     "growth_a_year_pct": 3.6,
+     "worst_drop_pct": -21.3,
+     "signals": 84,
+     "skipped_too_small": 25,
+     "worst_year_pct": -14.0,
+     "best_year_pct": 28.0,
+     "losing_years": 3,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -12.0,
+      "2017": 7.0,
+      "2018": -14.0,
+      "2019": 24.0,
+      "2020": 4.0,
+      "2021": 28.0,
+      "2022": -7.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 11387,
+     "growth_a_year_pct": 19.9,
+     "worst_drop_pct": -14.8,
+     "signals": 62,
+     "skipped_too_small": 12,
+     "worst_year_pct": 3.0,
+     "best_year_pct": 34.0,
+     "losing_years": 0,
+     "years": 5,
+     "by_year_pct": {
+      "2022": 3.0,
+      "2023": 34.0,
+      "2024": 20.0,
+      "2025": 4.0,
+      "2026": 32.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 2.0,
+     "p10_pct": -14.0,
+     "p90_pct": 32.0,
+     "chance_of_a_losing_year_pct": 46.0,
+     "chance_of_losing_half_pct": 0.0,
+     "chance_of_doubling_pct": 0.1,
+     "chance_of_ten_times_pct": 0.0
+    }
+   },
+   "10% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 90892,
+     "growth_a_year_pct": 31.3,
+     "worst_drop_pct": -40.8,
+     "signals": 146,
+     "skipped_too_small": 4,
+     "worst_year_pct": -20.0,
+     "best_year_pct": 106.0,
+     "losing_years": 2,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -19.0,
+      "2017": 13.0,
+      "2018": -20.0,
+      "2019": 43.0,
+      "2020": 21.0,
+      "2021": 106.0,
+      "2022": 15.0,
+      "2023": 101.0,
+      "2024": 18.0,
+      "2025": 31.0,
+      "2026": 95.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 14248,
+     "growth_a_year_pct": 18.8,
+     "worst_drop_pct": -40.8,
+     "signals": 84,
+     "skipped_too_small": 4,
+     "worst_year_pct": -20.0,
+     "best_year_pct": 106.0,
+     "losing_years": 2,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -19.0,
+      "2017": 13.0,
+      "2018": -20.0,
+      "2019": 43.0,
+      "2020": 21.0,
+      "2021": 106.0,
+      "2022": 10.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 16510,
+     "growth_a_year_pct": 30.2,
+     "worst_drop_pct": -42.3,
+     "signals": 62,
+     "skipped_too_small": 1,
+     "worst_year_pct": -8.0,
+     "best_year_pct": 89.0,
+     "losing_years": 2,
+     "years": 5,
+     "by_year_pct": {
+      "2022": -1.0,
+      "2023": 89.0,
+      "2024": 14.0,
+      "2025": -8.0,
+      "2026": 69.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 21.0,
+     "p10_pct": -24.0,
+     "p90_pct": 108.0,
+     "chance_of_a_losing_year_pct": 30.0,
+     "chance_of_losing_half_pct": 0.2,
+     "chance_of_doubling_pct": 11.4,
+     "chance_of_ten_times_pct": 0.0
+    }
+   },
+   "20% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 70471,
+     "growth_a_year_pct": 28.2,
+     "worst_drop_pct": -81.2,
+     "signals": 146,
+     "skipped_too_small": 7,
+     "worst_year_pct": -68.0,
+     "best_year_pct": 254.0,
+     "losing_years": 3,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -44.0,
+      "2017": 30.0,
+      "2018": -68.0,
+      "2019": 52.0,
+      "2020": 9.0,
+      "2021": 254.0,
+      "2022": -10.0,
+      "2023": 219.0,
+      "2024": 9.0,
+      "2025": 11.0,
+      "2026": 198.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 6855,
+     "growth_a_year_pct": 5.3,
+     "worst_drop_pct": -81.2,
+     "signals": 84,
+     "skipped_too_small": 7,
+     "worst_year_pct": -68.0,
+     "best_year_pct": 254.0,
+     "losing_years": 2,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -44.0,
+      "2017": 30.0,
+      "2018": -68.0,
+      "2019": 52.0,
+      "2020": 9.0,
+      "2021": 254.0,
+      "2022": 1.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 41929,
+     "growth_a_year_pct": 59.9,
+     "worst_drop_pct": -61.0,
+     "signals": 62,
+     "skipped_too_small": 0,
+     "worst_year_pct": -21.0,
+     "best_year_pct": 202.0,
+     "losing_years": 1,
+     "years": 5,
+     "by_year_pct": {
+      "2022": -21.0,
+      "2023": 202.0,
+      "2024": 7.0,
+      "2025": 12.0,
+      "2026": 194.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 43.0,
+     "p10_pct": -49.0,
+     "p90_pct": 354.0,
+     "chance_of_a_losing_year_pct": 34.0,
+     "chance_of_losing_half_pct": 9.6,
+     "chance_of_doubling_pct": 35.3,
+     "chance_of_ten_times_pct": 1.9
+    }
+   },
+   "35% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 24508,
+     "growth_a_year_pct": 16.1,
+     "worst_drop_pct": -93.4,
+     "signals": 146,
+     "skipped_too_small": 6,
+     "worst_year_pct": -79.0,
+     "best_year_pct": 627.0,
+     "losing_years": 5,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -70.0,
+      "2017": 38.0,
+      "2018": -79.0,
+      "2019": 159.0,
+      "2020": 56.0,
+      "2021": 627.0,
+      "2022": -56.0,
+      "2023": 310.0,
+      "2024": -33.0,
+      "2025": -50.0,
+      "2026": 216.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 10523,
+     "growth_a_year_pct": 13.0,
+     "worst_drop_pct": -93.4,
+     "signals": 84,
+     "skipped_too_small": 6,
+     "worst_year_pct": -79.0,
+     "best_year_pct": 627.0,
+     "losing_years": 3,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -70.0,
+      "2017": 38.0,
+      "2018": -79.0,
+      "2019": 159.0,
+      "2020": 56.0,
+      "2021": 627.0,
+      "2022": -18.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 20019,
+     "growth_a_year_pct": 35.8,
+     "worst_drop_pct": -86.0,
+     "signals": 62,
+     "skipped_too_small": 0,
+     "worst_year_pct": -47.0,
+     "best_year_pct": 336.0,
+     "losing_years": 3,
+     "years": 5,
+     "by_year_pct": {
+      "2022": -47.0,
+      "2023": 336.0,
+      "2024": -31.0,
+      "2025": -23.0,
+      "2026": 227.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 22.0,
+     "p10_pct": -80.0,
+     "p90_pct": 872.0,
+     "chance_of_a_losing_year_pct": 45.0,
+     "chance_of_losing_half_pct": 27.3,
+     "chance_of_doubling_pct": 36.9,
+     "chance_of_ten_times_pct": 9.64
+    }
+   },
+   "50% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 86,
+     "growth_a_year_pct": -31.7,
+     "worst_drop_pct": -98.3,
+     "signals": 146,
+     "skipped_too_small": 117,
+     "worst_year_pct": -91.0,
+     "best_year_pct": 27.0,
+     "losing_years": 2,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -84.0,
+      "2017": 27.0,
+      "2018": -91.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 86,
+     "growth_a_year_pct": -48.7,
+     "worst_drop_pct": -98.3,
+     "signals": 84,
+     "skipped_too_small": 55,
+     "worst_year_pct": -91.0,
+     "best_year_pct": 27.0,
+     "losing_years": 2,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -84.0,
+      "2017": 27.0,
+      "2018": -91.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 290,
+     "growth_a_year_pct": -46.7,
+     "worst_drop_pct": -98.3,
+     "signals": 62,
+     "skipped_too_small": 22,
+     "worst_year_pct": -86.0,
+     "best_year_pct": 394.0,
+     "losing_years": 3,
+     "years": 5,
+     "by_year_pct": {
+      "2022": -66.0,
+      "2023": 394.0,
+      "2024": -75.0,
+      "2025": -86.0,
+      "2026": 0.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": -32.0,
+     "p10_pct": -93.0,
+     "p90_pct": 1003.0,
+     "chance_of_a_losing_year_pct": 57.0,
+     "chance_of_losing_half_pct": 44.7,
+     "chance_of_doubling_pct": 31.0,
+     "chance_of_ten_times_pct": 10.62
+    }
+   }
+  }
+ },
+ "1% in the money": {
+  "trades": 144,
+  "mean_ret_pct": {
+   "all": 16.1,
+   "y2016_2022": 15.9,
+   "y2022_2026": 16.4
+  },
+  "median_premium_usd": {
+   "y2016_2022": 424,
+   "y2022_2026": 634
+  },
+  "stakes": {
+   "5% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 4751,
+     "growth_a_year_pct": -0.5,
+     "worst_drop_pct": -5.7,
+     "signals": 144,
+     "skipped_too_small": 139,
+     "worst_year_pct": -5.0,
+     "best_year_pct": -0.0,
+     "losing_years": 1,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -5.0,
+      "2017": -0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 4751,
+     "growth_a_year_pct": -0.8,
+     "worst_drop_pct": -5.7,
+     "signals": 84,
+     "skipped_too_small": 79,
+     "worst_year_pct": -5.0,
+     "best_year_pct": -0.0,
+     "losing_years": 1,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -5.0,
+      "2017": -0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 5000,
+     "growth_a_year_pct": 0.0,
+     "worst_drop_pct": 0.0,
+     "signals": 60,
+     "skipped_too_small": 60,
+     "worst_year_pct": 0.0,
+     "best_year_pct": 0.0,
+     "losing_years": 0,
+     "years": 5,
+     "by_year_pct": {
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 0.0,
+     "p10_pct": -2.0,
+     "p90_pct": 1.0,
+     "chance_of_a_losing_year_pct": 23.0,
+     "chance_of_losing_half_pct": 0.0,
+     "chance_of_doubling_pct": 0.0,
+     "chance_of_ten_times_pct": 0.0
+    }
+   },
+   "10% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 16535,
+     "growth_a_year_pct": 12.1,
+     "worst_drop_pct": -24.7,
+     "signals": 144,
+     "skipped_too_small": 10,
+     "worst_year_pct": -21.0,
+     "best_year_pct": 50.0,
+     "losing_years": 3,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -3.0,
+      "2017": 10.0,
+      "2018": -21.0,
+      "2019": 12.0,
+      "2020": 21.0,
+      "2021": 50.0,
+      "2022": 17.0,
+      "2023": 34.0,
+      "2024": 20.0,
+      "2025": -14.0,
+      "2026": 20.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 9704,
+     "growth_a_year_pct": 11.5,
+     "worst_drop_pct": -23.1,
+     "signals": 84,
+     "skipped_too_small": 10,
+     "worst_year_pct": -21.0,
+     "best_year_pct": 50.0,
+     "losing_years": 2,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -3.0,
+      "2017": 10.0,
+      "2018": -21.0,
+      "2019": 12.0,
+      "2020": 21.0,
+      "2021": 50.0,
+      "2022": 14.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 6377,
+     "growth_a_year_pct": 5.8,
+     "worst_drop_pct": -10.2,
+     "signals": 60,
+     "skipped_too_small": 39,
+     "worst_year_pct": -10.0,
+     "best_year_pct": 27.0,
+     "losing_years": 1,
+     "years": 5,
+     "by_year_pct": {
+      "2022": -10.0,
+      "2023": 27.0,
+      "2024": 12.0,
+      "2025": 0.0,
+      "2026": 0.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 4.0,
+     "p10_pct": -15.0,
+     "p90_pct": 35.0,
+     "chance_of_a_losing_year_pct": 41.0,
+     "chance_of_losing_half_pct": 0.0,
+     "chance_of_doubling_pct": 0.1,
+     "chance_of_ten_times_pct": 0.0
+    }
+   },
+   "20% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 68120,
+     "growth_a_year_pct": 28.4,
+     "worst_drop_pct": -55.6,
+     "signals": 144,
+     "skipped_too_small": 0,
+     "worst_year_pct": -37.0,
+     "best_year_pct": 117.0,
+     "losing_years": 3,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -4.0,
+      "2017": 34.0,
+      "2018": -37.0,
+      "2019": 36.0,
+      "2020": 89.0,
+      "2021": 117.0,
+      "2022": 3.0,
+      "2023": 92.0,
+      "2024": 43.0,
+      "2025": -32.0,
+      "2026": 56.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 20843,
+     "growth_a_year_pct": 26.4,
+     "worst_drop_pct": -55.6,
+     "signals": 84,
+     "skipped_too_small": 0,
+     "worst_year_pct": -37.0,
+     "best_year_pct": 117.0,
+     "losing_years": 3,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -4.0,
+      "2017": 34.0,
+      "2018": -37.0,
+      "2019": 36.0,
+      "2020": 89.0,
+      "2021": 117.0,
+      "2022": -8.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 14279,
+     "growth_a_year_pct": 27.4,
+     "worst_drop_pct": -43.1,
+     "signals": 60,
+     "skipped_too_small": 0,
+     "worst_year_pct": -22.0,
+     "best_year_pct": 77.0,
+     "losing_years": 1,
+     "years": 5,
+     "by_year_pct": {
+      "2022": 5.0,
+      "2023": 77.0,
+      "2024": 36.0,
+      "2025": -22.0,
+      "2026": 44.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 27.0,
+     "p10_pct": -26.0,
+     "p90_pct": 125.0,
+     "chance_of_a_losing_year_pct": 30.0,
+     "chance_of_losing_half_pct": 0.7,
+     "chance_of_doubling_pct": 15.2,
+     "chance_of_ten_times_pct": 0.0
+    }
+   },
+   "35% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 71162,
+     "growth_a_year_pct": 28.9,
+     "worst_drop_pct": -80.7,
+     "signals": 144,
+     "skipped_too_small": 0,
+     "worst_year_pct": -63.0,
+     "best_year_pct": 225.0,
+     "losing_years": 4,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -17.0,
+      "2017": 59.0,
+      "2018": -61.0,
+      "2019": 41.0,
+      "2020": 158.0,
+      "2021": 225.0,
+      "2022": -26.0,
+      "2023": 188.0,
+      "2024": 72.0,
+      "2025": -63.0,
+      "2026": 71.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 22659,
+     "growth_a_year_pct": 28.2,
+     "worst_drop_pct": -78.0,
+     "signals": 84,
+     "skipped_too_small": 0,
+     "worst_year_pct": -61.0,
+     "best_year_pct": 225.0,
+     "losing_years": 3,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -17.0,
+      "2017": 59.0,
+      "2018": -61.0,
+      "2019": 41.0,
+      "2020": 158.0,
+      "2021": 225.0,
+      "2022": -25.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 17560,
+     "growth_a_year_pct": 33.6,
+     "worst_drop_pct": -75.3,
+     "signals": 60,
+     "skipped_too_small": 0,
+     "worst_year_pct": -54.0,
+     "best_year_pct": 166.0,
+     "losing_years": 1,
+     "years": 5,
+     "by_year_pct": {
+      "2022": 4.0,
+      "2023": 166.0,
+      "2024": 66.0,
+      "2025": -54.0,
+      "2026": 65.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 35.0,
+     "p10_pct": -51.0,
+     "p90_pct": 311.0,
+     "chance_of_a_losing_year_pct": 37.0,
+     "chance_of_losing_half_pct": 10.6,
+     "chance_of_doubling_pct": 32.1,
+     "chance_of_ten_times_pct": 1.32
+    }
+   },
+   "50% of the account a signal": {
+    "whole_history_2016_2026": {
+     "final_usd": 22307,
+     "growth_a_year_pct": 15.4,
+     "worst_drop_pct": -94.2,
+     "signals": 144,
+     "skipped_too_small": 0,
+     "worst_year_pct": -84.0,
+     "best_year_pct": 305.0,
+     "losing_years": 4,
+     "years": 11,
+     "by_year_pct": {
+      "2016": -25.0,
+      "2017": 93.0,
+      "2018": -75.0,
+      "2019": 54.0,
+      "2020": 180.0,
+      "2021": 305.0,
+      "2022": -60.0,
+      "2023": 275.0,
+      "2024": 91.0,
+      "2025": -84.0,
+      "2026": 52.0
+     }
+    },
+    "from_2016_to_apr_2022": {
+     "final_usd": 16249,
+     "growth_a_year_pct": 21.3,
+     "worst_drop_pct": -89.9,
+     "signals": 84,
+     "skipped_too_small": 0,
+     "worst_year_pct": -75.0,
+     "best_year_pct": 305.0,
+     "losing_years": 3,
+     "years": 7,
+     "by_year_pct": {
+      "2016": -25.0,
+      "2017": 93.0,
+      "2018": -75.0,
+      "2019": 54.0,
+      "2020": 180.0,
+      "2021": 305.0,
+      "2022": -47.0
+     }
+    },
+    "from_may_2022": {
+     "final_usd": 4530,
+     "growth_a_year_pct": -2.3,
+     "worst_drop_pct": -89.6,
+     "signals": 60,
+     "skipped_too_small": 0,
+     "worst_year_pct": -75.0,
+     "best_year_pct": 189.0,
+     "losing_years": 2,
+     "years": 5,
+     "by_year_pct": {
+      "2022": -41.0,
+      "2023": 189.0,
+      "2024": 86.0,
+      "2025": -75.0,
+      "2026": 13.0
+     }
+    },
+    "one_resampled_year": {
+     "median_pct": 18.0,
+     "p10_pct": -73.0,
+     "p90_pct": 551.0,
+     "chance_of_a_losing_year_pct": 45.0,
+     "chance_of_losing_half_pct": 23.5,
+     "chance_of_doubling_pct": 35.2,
+     "chance_of_ten_times_pct": 5.22
+    }
+   }
+  }
+ }
+}

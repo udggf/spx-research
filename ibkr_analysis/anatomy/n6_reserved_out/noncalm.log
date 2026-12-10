@@ -1,0 +1,46 @@
+{
+ "rule": "PREREG_2026-12-10_n6-reserved-year-read_v1.md AMENDMENT 3",
+ "script_sha256": "ac303b1c5e2ea5f2923a098ece613696b402c157df099d81b2f6f409cb2cee16",
+ "cut_u": 0.8,
+ "cost_c": 9.0,
+ "seed": 20261203,
+ "sessions_with_constant_u": 259,
+ "score_files": 259,
+ "blocked_entries": "0 by construction when u is constant within every session (a calm session has no non-calm row)",
+ "NON_CALM": {
+  "word": "NOT CONFIRMED",
+  "trades": 93,
+  "days": 52,
+  "mean_after_cost_c": -10.086881720430107,
+  "se_day_c": 21.399277736534927,
+  "range95_c": [
+   -52.02946608403856,
+   31.855702643178347
+  ],
+  "weekly_bootstrap_p": 0.7005
+ },
+ "shown_calm_trades": {
+  "word": "NOT CONFIRMED",
+  "trades": 126,
+  "days": 76,
+  "mean_after_cost_c": -10.36142857142857,
+  "se_day_c": 8.993377273156833,
+  "range95_c": [
+   -27.98844802681596,
+   7.26559088395882
+  ],
+  "weekly_bootstrap_p": 0.8541
+ },
+ "shown_all_trades": {
+  "word": "NOT CONFIRMED",
+  "trades": 219,
+  "days": 128,
+  "mean_after_cost_c": -10.244840182648405,
+  "se_day_c": 10.405959983121564,
+  "range95_c": [
+   -30.640521749566666,
+   10.150841384269858
+  ],
+  "weekly_bootstrap_p": 0.8491
+ }
+}

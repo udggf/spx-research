@@ -1,0 +1,522 @@
+{
+ "GRID": "ROBUST",
+ "others_positive": 11,
+ "others_median": 54.7,
+ "filed_35": 60.6,
+ "phase": {
+  "0": {
+   "n": 317,
+   "days": 156,
+   "sold_after": 48.4,
+   "right": 59,
+   "score": 2.98,
+   "period": {
+    "early": {
+     "n": 41,
+     "days": 23,
+     "sold_after": 69.2,
+     "right": 59,
+     "score": 2.05
+    },
+    "check": {
+     "n": 106,
+     "days": 44,
+     "sold_after": 88.8,
+     "right": 58,
+     "score": 2.87
+    },
+    "build": {
+     "n": 170,
+     "days": 89,
+     "sold_after": 18.2,
+     "right": 61,
+     "score": 0.89
+    }
+   }
+  },
+  "5": {
+   "n": 389,
+   "days": 186,
+   "sold_after": 54.7,
+   "right": 55,
+   "score": 3.39,
+   "period": {
+    "early": {
+     "n": 52,
+     "days": 24,
+     "sold_after": 83.9,
+     "right": 54,
+     "score": 2.49
+    },
+    "check": {
+     "n": 127,
+     "days": 55,
+     "sold_after": 67.9,
+     "right": 52,
+     "score": 2.23
+    },
+    "build": {
+     "n": 210,
+     "days": 107,
+     "sold_after": 39.5,
+     "right": 57,
+     "score": 1.83
+    }
+   }
+  },
+  "10": {
+   "n": 383,
+   "days": 181,
+   "sold_after": 58.8,
+   "right": 56,
+   "score": 3.57,
+   "period": {
+    "early": {
+     "n": 54,
+     "days": 24,
+     "sold_after": 68.6,
+     "right": 57,
+     "score": 2.03
+    },
+    "check": {
+     "n": 125,
+     "days": 54,
+     "sold_after": 65.5,
+     "right": 53,
+     "score": 2.17
+    },
+    "build": {
+     "n": 204,
+     "days": 103,
+     "sold_after": 52.2,
+     "right": 57,
+     "score": 2.28
+    }
+   }
+  },
+  "15": {
+   "n": 388,
+   "days": 181,
+   "sold_after": 58.5,
+   "right": 57,
+   "score": 3.51,
+   "period": {
+    "early": {
+     "n": 57,
+     "days": 24,
+     "sold_after": 52.9,
+     "right": 58,
+     "score": 1.49
+    },
+    "check": {
+     "n": 129,
+     "days": 53,
+     "sold_after": 55.8,
+     "right": 53,
+     "score": 1.79
+    },
+    "build": {
+     "n": 202,
+     "days": 104,
+     "sold_after": 61.8,
+     "right": 58,
+     "score": 2.68
+    }
+   }
+  },
+  "20": {
+   "n": 391,
+   "days": 187,
+   "sold_after": 51.7,
+   "right": 56,
+   "score": 2.97,
+   "period": {
+    "early": {
+     "n": 58,
+     "days": 27,
+     "sold_after": 47.3,
+     "right": 66,
+     "score": 1.37
+    },
+    "check": {
+     "n": 129,
+     "days": 54,
+     "sold_after": 55.8,
+     "right": 49,
+     "score": 1.55
+    },
+    "build": {
+     "n": 204,
+     "days": 106,
+     "sold_after": 50.3,
+     "right": 57,
+     "score": 2.26
+    }
+   }
+  },
+  "25": {
+   "n": 394,
+   "days": 190,
+   "sold_after": 55.9,
+   "right": 57,
+   "score": 3.33,
+   "period": {
+    "early": {
+     "n": 57,
+     "days": 25,
+     "sold_after": 32.1,
+     "right": 58,
+     "score": 0.87
+    },
+    "check": {
+     "n": 126,
+     "days": 53,
+     "sold_after": 74.4,
+     "right": 56,
+     "score": 2.23
+    },
+    "build": {
+     "n": 211,
+     "days": 112,
+     "sold_after": 51.3,
+     "right": 58,
+     "score": 2.36
+    }
+   }
+  },
+  "30": {
+   "n": 439,
+   "days": 198,
+   "sold_after": 58.4,
+   "right": 57,
+   "score": 3.49,
+   "period": {
+    "early": {
+     "n": 61,
+     "days": 27,
+     "sold_after": 32.4,
+     "right": 57,
+     "score": 0.8
+    },
+    "check": {
+     "n": 143,
+     "days": 56,
+     "sold_after": 70.4,
+     "right": 57,
+     "score": 2.24
+    },
+    "build": {
+     "n": 235,
+     "days": 115,
+     "sold_after": 57.8,
+     "right": 57,
+     "score": 2.6
+    }
+   }
+  },
+  "35": {
+   "n": 441,
+   "days": 200,
+   "sold_after": 60.6,
+   "right": 58,
+   "score": 3.58,
+   "period": {
+    "early": {
+     "n": 58,
+     "days": 26,
+     "sold_after": 19.6,
+     "right": 57,
+     "score": 0.42
+    },
+    "check": {
+     "n": 140,
+     "days": 53,
+     "sold_after": 98.6,
+     "right": 59,
+     "score": 3.18
+    },
+    "build": {
+     "n": 243,
+     "days": 121,
+     "sold_after": 48.4,
+     "right": 57,
+     "score": 2.25
+    }
+   }
+  },
+  "40": {
+   "n": 431,
+   "days": 195,
+   "sold_after": 53.7,
+   "right": 54,
+   "score": 3.12,
+   "period": {
+    "early": {
+     "n": 60,
+     "days": 27,
+     "sold_after": 37.9,
+     "right": 58,
+     "score": 0.81
+    },
+    "check": {
+     "n": 137,
+     "days": 52,
+     "sold_after": 100.8,
+     "right": 57,
+     "score": 3.11
+    },
+    "build": {
+     "n": 234,
+     "days": 116,
+     "sold_after": 30.2,
+     "right": 51,
+     "score": 1.44
+    }
+   }
+  },
+  "45": {
+   "n": 434,
+   "days": 198,
+   "sold_after": 59.9,
+   "right": 56,
+   "score": 3.52,
+   "period": {
+    "early": {
+     "n": 59,
+     "days": 26,
+     "sold_after": 54.1,
+     "right": 59,
+     "score": 1.21
+    },
+    "check": {
+     "n": 141,
+     "days": 54,
+     "sold_after": 87.3,
+     "right": 56,
+     "score": 2.84
+    },
+    "build": {
+     "n": 234,
+     "days": 118,
+     "sold_after": 44.9,
+     "right": 56,
+     "score": 2.02
+    }
+   }
+  },
+  "50": {
+   "n": 436,
+   "days": 196,
+   "sold_after": 48.5,
+   "right": 53,
+   "score": 2.8,
+   "period": {
+    "early": {
+     "n": 62,
+     "days": 28,
+     "sold_after": 25.7,
+     "right": 55,
+     "score": 0.64
+    },
+    "check": {
+     "n": 140,
+     "days": 53,
+     "sold_after": 101.5,
+     "right": 60,
+     "score": 3.08
+    },
+    "build": {
+     "n": 234,
+     "days": 115,
+     "sold_after": 22.9,
+     "right": 49,
+     "score": 1.05
+    }
+   }
+  },
+  "55": {
+   "n": 430,
+   "days": 194,
+   "sold_after": 45.1,
+   "right": 58,
+   "score": 2.7,
+   "period": {
+    "early": {
+     "n": 60,
+     "days": 28,
+     "sold_after": 26.4,
+     "right": 57,
+     "score": 0.73
+    },
+    "check": {
+     "n": 140,
+     "days": 55,
+     "sold_after": 89.1,
+     "right": 61,
+     "score": 2.73
+    },
+    "build": {
+     "n": 230,
+     "days": 111,
+     "sold_after": 23.3,
+     "right": 57,
+     "score": 1.1
+    }
+   }
+  }
+ },
+ "ADDED": "NO",
+ "added": {
+  "n": 40,
+  "days": 38,
+  "sold_after": -44.1,
+  "right": 42,
+  "score": -1.5
+ },
+ "added_period": {
+  "early": {
+   "n": 7,
+   "days": 7,
+   "sold_after": -30.9,
+   "right": 43,
+   "score": null
+  },
+  "check": {
+   "n": 11,
+   "days": 10,
+   "sold_after": -34.2,
+   "right": 36,
+   "score": null
+  },
+  "build": {
+   "n": 22,
+   "days": 21,
+   "sold_after": -53.3,
+   "right": 45,
+   "score": -1.4
+  }
+ },
+ "hourly": {
+  "n": 441,
+  "days": 200,
+  "sold_after": 60.6,
+  "right": 58,
+  "score": 3.58
+ },
+ "hourly_period": {
+  "early": {
+   "n": 58,
+   "days": 26,
+   "sold_after": 19.6,
+   "right": 57,
+   "score": 0.42
+  },
+  "check": {
+   "n": 140,
+   "days": 53,
+   "sold_after": 98.6,
+   "right": 59,
+   "score": 3.18
+  },
+  "build": {
+   "n": 243,
+   "days": 121,
+   "sold_after": 48.4,
+   "right": 57,
+   "score": 2.25
+  }
+ },
+ "hourly_year": {
+  "2017": {
+   "n": 4,
+   "days": 4,
+   "sold_after": -203.4,
+   "right": 0,
+   "score": null
+  },
+  "2018": {
+   "n": 54,
+   "days": 22,
+   "sold_after": 36.1,
+   "right": 61,
+   "score": 0.74
+  },
+  "2019": {
+   "n": 42,
+   "days": 18,
+   "sold_after": 44.9,
+   "right": 57,
+   "score": 1.67
+  },
+  "2020": {
+   "n": 98,
+   "days": 35,
+   "sold_after": 121.6,
+   "right": 59,
+   "score": 2.94
+  },
+  "2022": {
+   "n": 106,
+   "days": 47,
+   "sold_after": 64.2,
+   "right": 63,
+   "score": 1.76
+  },
+  "2023": {
+   "n": 48,
+   "days": 28,
+   "sold_after": -30.3,
+   "right": 46,
+   "score": -0.97
+  },
+  "2024": {
+   "n": 28,
+   "days": 17,
+   "sold_after": 20.7,
+   "right": 50,
+   "score": 0.51
+  },
+  "2025": {
+   "n": 61,
+   "days": 29,
+   "sold_after": 95.6,
+   "right": 59,
+   "score": 2.12
+  }
+ },
+ "phase_year_positive": {
+  "0": 4,
+  "5": 4,
+  "10": 5,
+  "15": 5,
+  "20": 4,
+  "25": 5,
+  "30": 5,
+  "35": 6,
+  "40": 5,
+  "45": 5,
+  "50": 5,
+  "55": 5
+ },
+ "phase_years_counted": {
+  "0": 7,
+  "5": 7,
+  "10": 7,
+  "15": 7,
+  "20": 7,
+  "25": 7,
+  "30": 7,
+  "35": 7,
+  "40": 7,
+  "45": 7,
+  "50": 7,
+  "55": 7
+ },
+ "baseline_every_busy_slot": {
+  "n": 26574,
+  "days": 852,
+  "sold_after": -8.1,
+  "right": 48,
+  "score": -1.12
+ }
+}

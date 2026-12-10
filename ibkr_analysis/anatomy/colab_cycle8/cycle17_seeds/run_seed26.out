@@ -1,0 +1,6 @@
+device: cuda NVIDIA GeForce RTX 4060 Laptop GPU | data: D:/0dte/ibkr_analysis/anatomy/colab_cycle8/cycle8_data.npz
+days 247 (2025-11-03..2026-10-29) | train 78 | check 43 | later (not scored here) 126
+[flow ] epoch 1/2 loss 0.3784 | check-period correlation 1m +0.009 5m +0.022 15m +0.063 | strongest tenth right way (5m) 52.1% | 174s | about 3 min left for this model (1 of 3)
+[flow ] epoch 2/2 loss 0.3623 | check-period correlation 1m -0.006 5m +0.016 15m +0.041 | strongest tenth right way (5m) 54.0% | 347s | about 0 min left for this model (1 of 3)
+[flow] seed 26: final-epoch weights kept (check-period mean correlation +0.0168, shown not used)
+saved .\cycle17_preds_seed26.csv 85462 rows

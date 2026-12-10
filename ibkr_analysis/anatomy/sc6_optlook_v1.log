@@ -1,0 +1,41 @@
+05:01:20 spy days 1749 half 13
+05:01:22 es
+05:01:40 moomoo
+05:02:14 opra expiry days 1036
+05:02:14 flow, calendars, gamma
+05:02:15 minute-level done 56
+05:02:27 1m factors 23 68
+05:02:29 5m factors 40 70
+05:02:30 15m factors 37 71
+05:02:33 30m factors 34 74
+05:02:35 60m factors 33 76
+05:02:35 daily factors 76
+05:02:36 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 77
+05:02:36 fs2 build done 1749 days 77
+05:02:37 daily factors 78
+05:02:48 intraday T01-T30 89
+05:03:10 skew days 1036 111
+05:03:13 T34-T40 114
+05:03:33 T41-C55 134
+05:03:36 bar-series factors 137
+05:04:41 table (112840, 673) columns 673 finite share 0.912 202
+05:04:41 sc6 table (112840, 673) rows 112840 202
+05:04:50 form A judged long rows 7796 want 7796 thresholds [7.755139400000002, -5.074870799999999] run thresholds [7.755139400000002, -5.074870799999999]
+05:04:50 form A {'judged_years': ['2017', '2019', '2022'], 'thresholds_p80_p20': [7.755139400000002, -5.074870799999999], 'run_thresholds_p80_p20': [7.755139400000002, -5.074870799999999], 'judged_long_rows': 7796, 'long_rows_on_expiry_days': 4676, 'long_days_on_expiry_days': 234, 'judged_rows': 48295, 'judged_days': 743, 'judged_expiry_days': 422, 'scheduled': {'long': 725, 'long_all': 4676, 'base': 2532}}
+05:04:55 form B judged long rows 7423 want 7423 thresholds [7.769113, -4.9651808] run thresholds [7.769113, -4.9651808]
+05:04:55 form B {'judged_years': ['2019', '2022'], 'thresholds_p80_p20': [7.769113, -4.9651808], 'run_thresholds_p80_p20': [7.769113, -4.9651808], 'judged_long_rows': 7423, 'long_rows_on_expiry_days': 4922, 'long_days_on_expiry_days': 187, 'judged_rows': 32110, 'judged_days': 494, 'judged_expiry_days': 319, 'scheduled': {'long': 711, 'long_all': 4922, 'base': 1914}}
+05:04:56 priced days 50 217
+05:04:58 priced days 100 219
+05:05:02 priced days 150 223
+05:05:05 priced days 200 226
+05:05:09 priced days 250 230
+05:05:12 priced days 300 233
+05:05:17 priced days 350 238
+05:05:22 priced days 400 243
+05:05:24 priced 422 days 9923 times 245
+05:05:24 A ATM CLEAR LOSS {'n': 725, 'days': 234, 'mean_pct': -5.97, 't': -2.89, 'median_pct': -12.37, 'win_pct': 40.6, 'se_pct': 2.064, 'range95_pct': [-10.02, -1.93]} base -8.3 diff {'difference_pct': 2.32, 'se_pct': 1.764, 't': 1.32, 'days': 422} years {'2017': -5.47, '2019': -10.71, '2022': -2.08} overlap {'n': 4676, 'mean_pct': -6.17} missing {'long': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'long_all': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'base': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}}
+05:05:24 A ITM1 UNCLEAR {'n': 725, 'days': 234, 'mean_pct': -2.19, 't': -1.86, 'median_pct': -2.39, 'win_pct': 46.3, 'se_pct': 1.178, 'range95_pct': [-4.5, 0.12]} base -3.06 diff {'difference_pct': 0.87, 'se_pct': 1.037, 't': 0.84, 'days': 422} years {'2017': -0.43, '2019': -3.18, '2022': -1.93} overlap {'n': 4676, 'mean_pct': -1.98} missing {'long': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'long_all': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'base': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}}
+05:05:24 B ATM UNCLEAR {'n': 711, 'days': 187, 'mean_pct': -4.15, 't': -1.73, 'median_pct': -12.67, 'win_pct': 40.9, 'se_pct': 2.396, 'range95_pct': [-8.85, 0.55]} base -7.24 diff {'difference_pct': 3.09, 'se_pct': 1.825, 't': 1.7, 'days': 319} years {'2019': -6.83, '2022': -2.94} overlap {'n': 4922, 'mean_pct': -1.94} missing {'long': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'long_all': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'base': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}}
+05:05:24 B ITM1 UNCLEAR {'n': 711, 'days': 187, 'mean_pct': -2.21, 't': -1.31, 'median_pct': -3.82, 'win_pct': 46.0, 'se_pct': 1.681, 'range95_pct': [-5.5, 1.09]} base -3.43 diff {'difference_pct': 1.22, 'se_pct': 1.265, 't': 0.97, 'days': 319} years {'2019': -1.36, '2022': -2.58} overlap {'n': 4922, 'mean_pct': -0.95} missing {'long': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'long_all': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'base': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}}
+05:05:24 WORDS {'A|ATM': 'CLEAR LOSS', 'A|ITM1': 'UNCLEAR', 'B|ATM': 'UNCLEAR', 'B|ITM1': 'UNCLEAR'}
+05:05:24 DECISION form A is not CLEAR LOSS at both strikes: the live build goes to the owner with these numbers

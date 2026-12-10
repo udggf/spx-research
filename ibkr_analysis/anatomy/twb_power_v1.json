@@ -1,0 +1,245 @@
+{
+ "days": 1000,
+ "dropped_bars": {
+  "5m": 0,
+  "15m": 0,
+  "1h": 0,
+  "4h": 0
+ },
+ "by_bar": {
+  "5m": {
+   "coverage": {
+    "decisions": 77454,
+    "ready": 77402,
+    "long": 27673,
+    "short": 19829,
+    "higher_ready": 76972,
+    "missing_outcome": 0,
+    "anchor_cells": 75468
+   },
+   "calls_per_train_year": {
+    "2016": {
+     "days": 251,
+     "calls": 11675
+    },
+    "2018": {
+     "days": 248,
+     "calls": 11639
+    },
+    "2020": {
+     "days": 246,
+     "calls": 11134
+    },
+    "2023": {
+     "days": 248,
+     "calls": 11848
+    }
+   },
+   "reading2_power": {
+    "true_edge_0.0x": {
+     "true_bp": 0.0,
+     "PASS": 0.0,
+     "FAIL": 1.0
+    },
+    "true_edge_1.0x": {
+     "true_bp": 3.4,
+     "PASS": 0.983,
+     "FAIL": 0.017
+    },
+    "true_edge_1.5x": {
+     "true_bp": 5.1,
+     "PASS": 1.0,
+     "FAIL": 0.0
+    },
+    "true_edge_2.0x": {
+     "true_bp": 6.8,
+     "PASS": 1.0,
+     "FAIL": 0.0
+    }
+   },
+   "reading3_power": {
+    "entered_single_position": 2585,
+    "per_year": {
+     "2016": 674,
+     "2018": 649,
+     "2020": 555,
+     "2023": 707
+    },
+    "sd_R": 1.268,
+    "se_week_3yrs": 0.0279,
+    "edge_R": 0.2285,
+    "hours_mean": 0.719,
+    "risk_bp_median": 12.45,
+    "power_at_edge": 1.0,
+    "power_at_2x_edge": 1.0,
+    "fail_if_true_zero": 1.0,
+    "statuses": {
+     "ambiguous-confirmation": 5608,
+     "closed": 5753,
+     "expired": 455,
+     "invalidated-before-entry": 5970,
+     "missed-condition": 26498,
+     "skipped-entry": 1116,
+     "window-end": 896
+    }
+   },
+   "seconds": 240.6
+  },
+  "15m": {
+   "coverage": {
+    "decisions": 25818,
+    "ready": 25766,
+    "long": 9517,
+    "short": 6681,
+    "higher_ready": 25203,
+    "missing_outcome": 0,
+    "anchor_cells": 24825
+   },
+   "calls_per_train_year": {
+    "2016": {
+     "days": 251,
+     "calls": 3999
+    },
+    "2018": {
+     "days": 248,
+     "calls": 3635
+    },
+    "2020": {
+     "days": 246,
+     "calls": 3870
+    },
+    "2023": {
+     "days": 248,
+     "calls": 4050
+    }
+   },
+   "reading2_power": {
+    "true_edge_0.0x": {
+     "true_bp": 0.0,
+     "PASS": 0.0,
+     "FAIL": 1.0
+    },
+    "true_edge_1.0x": {
+     "true_bp": 7.0,
+     "PASS": 0.975,
+     "FAIL": 0.025
+    },
+    "true_edge_1.5x": {
+     "true_bp": 10.5,
+     "PASS": 1.0,
+     "FAIL": 0.0
+    },
+    "true_edge_2.0x": {
+     "true_bp": 14.0,
+     "PASS": 1.0,
+     "FAIL": 0.0
+    }
+   },
+   "reading3_power": {
+    "entered_single_position": 744,
+    "per_year": {
+     "2016": 222,
+     "2018": 178,
+     "2020": 164,
+     "2023": 180
+    },
+    "sd_R": 1.282,
+    "se_week_3yrs": 0.0552,
+    "edge_R": 0.2393,
+    "hours_mean": 1.045,
+    "risk_bp_median": 13.07,
+    "power_at_edge": 0.974,
+    "power_at_2x_edge": 1.0,
+    "fail_if_true_zero": 0.991,
+    "statuses": {
+     "ambiguous-confirmation": 2840,
+     "closed": 1090,
+     "expired": 25,
+     "invalidated-before-entry": 2540,
+     "missed-condition": 8094,
+     "skipped-entry": 141,
+     "window-end": 824
+    }
+   },
+   "seconds": 328.9
+  },
+  "1h": {
+   "coverage": {
+    "decisions": 6951,
+    "ready": 6899,
+    "long": 2850,
+    "short": 1367,
+    "higher_ready": 6410,
+    "missing_outcome": 40,
+    "anchor_cells": 5958
+   },
+   "calls_per_train_year": {
+    "2016": {
+     "days": 251,
+     "calls": 1014
+    },
+    "2018": {
+     "days": 248,
+     "calls": 934
+    },
+    "2020": {
+     "days": 246,
+     "calls": 916
+    },
+    "2023": {
+     "days": 248,
+     "calls": 733
+    }
+   },
+   "reading2_power": {
+    "true_edge_0.0x": {
+     "true_bp": 0.0,
+     "PASS": 0.0,
+     "FAIL": 1.0
+    },
+    "true_edge_1.0x": {
+     "true_bp": 41.0,
+     "PASS": 0.892,
+     "FAIL": 0.108
+    },
+    "true_edge_1.5x": {
+     "true_bp": 61.5,
+     "PASS": 1.0,
+     "FAIL": 0.0
+    },
+    "true_edge_2.0x": {
+     "true_bp": 82.0,
+     "PASS": 1.0,
+     "FAIL": 0.0
+    }
+   },
+   "reading3_power": {
+    "entered_single_position": 137,
+    "per_year": {
+     "2016": 40,
+     "2018": 27,
+     "2020": 42,
+     "2023": 28
+    },
+    "sd_R": 1.877,
+    "se_week_3yrs": 0.1748,
+    "edge_R": 0.4589,
+    "hours_mean": 5.446,
+    "risk_bp_median": 28.08,
+    "power_at_edge": 0.592,
+    "power_at_2x_edge": 0.998,
+    "fail_if_true_zero": 0.747,
+    "statuses": {
+     "ambiguous-confirmation": 742,
+     "closed": 160,
+     "data-gap": 2,
+     "expired": 6,
+     "invalidated-before-entry": 790,
+     "missed-condition": 1859,
+     "skipped-entry": 49
+    }
+   },
+   "seconds": 362.5
+  }
+ }
+}

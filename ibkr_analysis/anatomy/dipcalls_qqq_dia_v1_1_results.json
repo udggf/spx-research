@@ -1,0 +1,2127 @@
+{
+ "SPY alone | mid | fractional": {
+  "end": 64894.67,
+  "cagr_all": 26.54,
+  "worst_drop_pct": 26.7,
+  "trades": 93,
+  "trades_a_year": 8.5,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 7.71,
+  "cagr_2020-23": 54.64,
+  "cagr_2024-26": 20.0,
+  "notes": {
+   "no_contract": 0,
+   "wide": 2,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 9
+  },
+  "per_trade": {
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 7.5
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 49.3
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 18.3
+   }
+  }
+ },
+ "SPY alone | mid | fractional, $1.40 a contract round trip": {
+  "end": 59217.89,
+  "cagr_all": 25.48,
+  "worst_drop_pct": 27.9,
+  "trades": 93,
+  "trades_a_year": 8.5,
+  "fees_usd": 1069.85,
+  "cagr_2016-19": 6.33,
+  "cagr_2020-23": 53.42,
+  "cagr_2024-26": 19.65,
+  "notes": {
+   "no_contract": 0,
+   "wide": 2,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 9
+  },
+  "per_trade": {
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 7.5
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 49.3
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 18.3
+   }
+  }
+ },
+ "SPY alone | mid | whole contracts, $1.40 a contract round trip": {
+  "end": 36455.2,
+  "cagr_all": 20.01,
+  "worst_drop_pct": 22.1,
+  "trades": 87,
+  "trades_a_year": 8.0,
+  "fees_usd": 776.3,
+  "cagr_2016-19": 7.98,
+  "cagr_2020-23": 36.73,
+  "cagr_2024-26": 16.1,
+  "notes": {
+   "no_contract": 0,
+   "wide": 2,
+   "no_quote_entry": 0,
+   "below_one_contract": 7,
+   "exit_no_quote_zero": 7
+  },
+  "per_trade": {
+   "SPY 2016-19": {
+    "n": 23,
+    "win_pct": 57,
+    "mean_pct": 15.8
+   },
+   "SPY 2020-23": {
+    "n": 38,
+    "win_pct": 68,
+    "mean_pct": 44.5
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "SPY A": {
+    "n": 20,
+    "mean_pct": 38.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 47,
+    "mean_pct": 22.1
+   }
+  }
+ },
+ "QQQ alone | mid | fractional": {
+  "end": 12660.62,
+  "cagr_all": 8.9,
+  "worst_drop_pct": 36.4,
+  "trades": 91,
+  "trades_a_year": 8.4,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 2.15,
+  "cagr_2020-23": 6.47,
+  "cagr_2024-26": 22.77,
+  "notes": {
+   "no_contract": 0,
+   "wide": 0,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 8
+  },
+  "per_trade": {
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 54,
+    "mean_pct": 7.8
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 9.6
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   }
+  },
+  "per_trigger": {
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 13.5
+   }
+  }
+ },
+ "QQQ alone | mid | fractional, $1.40 a contract round trip": {
+  "end": 11803.77,
+  "cagr_all": 8.21,
+  "worst_drop_pct": 37.3,
+  "trades": 91,
+  "trades_a_year": 8.4,
+  "fees_usd": 394.63,
+  "cagr_2016-19": 1.0,
+  "cagr_2020-23": 6.07,
+  "cagr_2024-26": 22.41,
+  "notes": {
+   "no_contract": 0,
+   "wide": 0,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 8
+  },
+  "per_trade": {
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 54,
+    "mean_pct": 7.8
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 9.6
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   }
+  },
+  "per_trigger": {
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 13.5
+   }
+  }
+ },
+ "QQQ alone | mid | whole contracts, $1.40 a contract round trip": {
+  "end": 8682.3,
+  "cagr_all": 5.2,
+  "worst_drop_pct": 21.4,
+  "trades": 63,
+  "trades_a_year": 5.8,
+  "fees_usd": 336.7,
+  "cagr_2016-19": 2.22,
+  "cagr_2020-23": 6.97,
+  "cagr_2024-26": 7.04,
+  "notes": {
+   "no_contract": 0,
+   "wide": 0,
+   "no_quote_entry": 0,
+   "below_one_contract": 55,
+   "exit_no_quote_zero": 5
+  },
+  "per_trade": {
+   "QQQ 2016-19": {
+    "n": 27,
+    "win_pct": 59,
+    "mean_pct": 15.8
+   },
+   "QQQ 2020-23": {
+    "n": 21,
+    "win_pct": 62,
+    "mean_pct": 19.9
+   },
+   "QQQ 2024-26": {
+    "n": 15,
+    "win_pct": 53,
+    "mean_pct": 14.9
+   }
+  },
+  "per_trigger": {
+   "QQQ A": {
+    "n": 13,
+    "mean_pct": 37.0
+   },
+   "QQQ B": {
+    "n": 31,
+    "mean_pct": 1.7
+   },
+   "QQQ C": {
+    "n": 19,
+    "mean_pct": 28.1
+   }
+  }
+ },
+ "DIA alone | mid | fractional": {
+  "end": 18517.85,
+  "cagr_all": 12.77,
+  "worst_drop_pct": 29.6,
+  "trades": 81,
+  "trades_a_year": 7.4,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 13.95,
+  "cagr_2020-23": 13.0,
+  "cagr_2024-26": 10.95,
+  "notes": {
+   "no_contract": 0,
+   "wide": 31,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 10
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.3
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 61,
+    "mean_pct": 17.5
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 69.8
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.1
+   }
+  }
+ },
+ "DIA alone | mid | fractional, $1.40 a contract round trip": {
+  "end": 17689.64,
+  "cagr_all": 12.3,
+  "worst_drop_pct": 29.7,
+  "trades": 81,
+  "trades_a_year": 7.4,
+  "fees_usd": 384.11,
+  "cagr_2016-19": 13.41,
+  "cagr_2020-23": 12.45,
+  "cagr_2024-26": 10.67,
+  "notes": {
+   "no_contract": 0,
+   "wide": 31,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 10
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.3
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 61,
+    "mean_pct": 17.5
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 69.8
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.1
+   }
+  }
+ },
+ "DIA alone | mid | whole contracts, $1.40 a contract round trip": {
+  "end": 15496.1,
+  "cagr_all": 10.94,
+  "worst_drop_pct": 21.6,
+  "trades": 79,
+  "trades_a_year": 7.3,
+  "fees_usd": 323.4,
+  "cagr_2016-19": 11.36,
+  "cagr_2020-23": 13.3,
+  "cagr_2024-26": 7.28,
+  "notes": {
+   "no_contract": 0,
+   "wide": 31,
+   "no_quote_entry": 0,
+   "below_one_contract": 3,
+   "exit_no_quote_zero": 10
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.8
+   },
+   "DIA 2020-23": {
+    "n": 29,
+    "win_pct": 62,
+    "mean_pct": 17.6
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 8,
+    "mean_pct": 85.2
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 55,
+    "mean_pct": 16.1
+   }
+  }
+ },
+ "SPY+QQQ+DIA | mid | fractional": {
+  "end": 376313.69,
+  "cagr_all": 48.7,
+  "worst_drop_pct": 45.6,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 21.19,
+  "cagr_2020-23": 74.79,
+  "cagr_2024-26": 58.09,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.3
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 61,
+    "mean_pct": 17.5
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 54,
+    "mean_pct": 7.8
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 9.6
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 7.5
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 49.3
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 69.8
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 13.5
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 18.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA | mid | fractional, $1.40 a contract round trip": {
+  "end": 308305.25,
+  "cagr_all": 46.0,
+  "worst_drop_pct": 45.8,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 6671.06,
+  "cagr_2016-19": 17.85,
+  "cagr_2020-23": 72.05,
+  "cagr_2024-26": 56.83,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.3
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 61,
+    "mean_pct": 17.5
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 54,
+    "mean_pct": 7.8
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 9.6
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 7.5
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 49.3
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 69.8
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 13.5
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 18.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA | mid | whole contracts, $1.40 a contract round trip": {
+  "end": 305399.2,
+  "cagr_all": 45.87,
+  "worst_drop_pct": 34.1,
+  "trades": 259,
+  "trades_a_year": 23.8,
+  "fees_usd": 6670.3,
+  "cagr_2016-19": 17.59,
+  "cagr_2020-23": 74.56,
+  "cagr_2024-26": 53.68,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 13,
+   "exit_no_quote_zero": 26
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 26.8
+   },
+   "DIA 2020-23": {
+    "n": 30,
+    "win_pct": 63,
+    "mean_pct": 19.9
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   },
+   "QQQ 2016-19": {
+    "n": 27,
+    "win_pct": 56,
+    "mean_pct": 9.4
+   },
+   "QQQ 2020-23": {
+    "n": 32,
+    "win_pct": 56,
+    "mean_pct": 10.5
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   },
+   "SPY 2016-19": {
+    "n": 24,
+    "win_pct": 54,
+    "mean_pct": 11.5
+   },
+   "SPY 2020-23": {
+    "n": 40,
+    "win_pct": 70,
+    "mean_pct": 48.9
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 8,
+    "mean_pct": 85.2
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.7
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 47,
+    "mean_pct": 15.2
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 49,
+    "mean_pct": 19.8
+   }
+  }
+ },
+ "SPY+QQQ+DIA one-third size | mid | fractional": {
+  "end": 27956.48,
+  "cagr_all": 17.12,
+  "worst_drop_pct": 17.7,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 8.43,
+  "cagr_2020-23": 25.19,
+  "cagr_2024-26": 18.94,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.3
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 61,
+    "mean_pct": 17.5
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 54,
+    "mean_pct": 7.8
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 9.6
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 7.5
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 49.3
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 69.8
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 13.5
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 18.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA one-third size | mid | fractional, $1.40 a contract round trip": {
+  "end": 26050.36,
+  "cagr_all": 16.36,
+  "worst_drop_pct": 17.7,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 561.45,
+  "cagr_2016-19": 7.37,
+  "cagr_2020-23": 24.47,
+  "cagr_2024-26": 18.61,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 25.3
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 61,
+    "mean_pct": 17.5
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 20.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 54,
+    "mean_pct": 7.8
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 9.6
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 22.9
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 7.5
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 49.3
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 77,
+    "mean_pct": 26.8
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 69.8
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 6.9
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 17.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 35.4
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -0.1
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 13.5
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 48.1
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 47.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 18.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA one-third size | mid | whole contracts, $1.40 a contract round trip": {
+  "end": 15784.1,
+  "cagr_all": 11.13,
+  "worst_drop_pct": 11.6,
+  "trades": 116,
+  "trades_a_year": 10.7,
+  "fees_usd": 417.9,
+  "cagr_2016-19": 7.65,
+  "cagr_2020-23": 19.4,
+  "cagr_2024-26": 5.26,
+  "notes": {
+   "no_contract": 0,
+   "wide": 47,
+   "no_quote_entry": 0,
+   "below_one_contract": 246,
+   "exit_no_quote_zero": 11
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 5,
+    "win_pct": 80,
+    "mean_pct": 70.5
+   },
+   "DIA 2020-23": {
+    "n": 18,
+    "win_pct": 61,
+    "mean_pct": 36.7
+   },
+   "DIA 2024-26": {
+    "n": 7,
+    "win_pct": 43,
+    "mean_pct": 0.2
+   },
+   "QQQ 2016-19": {
+    "n": 15,
+    "win_pct": 60,
+    "mean_pct": 29.8
+   },
+   "QQQ 2020-23": {
+    "n": 15,
+    "win_pct": 73,
+    "mean_pct": 52.0
+   },
+   "QQQ 2024-26": {
+    "n": 11,
+    "win_pct": 55,
+    "mean_pct": 13.8
+   },
+   "SPY 2016-19": {
+    "n": 10,
+    "win_pct": 70,
+    "mean_pct": 55.4
+   },
+   "SPY 2020-23": {
+    "n": 24,
+    "win_pct": 58,
+    "mean_pct": 42.7
+   },
+   "SPY 2024-26": {
+    "n": 11,
+    "win_pct": 73,
+    "mean_pct": 31.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 7,
+    "mean_pct": 81.5
+   },
+   "DIA B": {
+    "n": 17,
+    "mean_pct": 6.6
+   },
+   "DIA C": {
+    "n": 6,
+    "mean_pct": 55.2
+   },
+   "QQQ A": {
+    "n": 8,
+    "mean_pct": 46.1
+   },
+   "QQQ B": {
+    "n": 30,
+    "mean_pct": 26.0
+   },
+   "QQQ C": {
+    "n": 3,
+    "mean_pct": 76.9
+   },
+   "SPY A": {
+    "n": 16,
+    "mean_pct": 41.3
+   },
+   "SPY B": {
+    "n": 28,
+    "mean_pct": 41.9
+   },
+   "SPY C": {
+    "n": 1,
+    "mean_pct": 92.6
+   }
+  }
+ },
+ "SPY alone | ask_bid | fractional": {
+  "end": 52575.81,
+  "cagr_all": 24.11,
+  "worst_drop_pct": 28.1,
+  "trades": 93,
+  "trades_a_year": 8.5,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 6.14,
+  "cagr_2020-23": 51.57,
+  "cagr_2024-26": 17.07,
+  "notes": {
+   "no_contract": 0,
+   "wide": 2,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 9
+  },
+  "per_trade": {
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 4.8
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 47.2
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 45.0
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 16.3
+   }
+  }
+ },
+ "SPY alone | ask_bid | fractional, $1.40 a contract round trip": {
+  "end": 48125.25,
+  "cagr_all": 23.11,
+  "worst_drop_pct": 29.2,
+  "trades": 93,
+  "trades_a_year": 8.5,
+  "fees_usd": 953.11,
+  "cagr_2016-19": 4.83,
+  "cagr_2020-23": 50.39,
+  "cagr_2024-26": 16.74,
+  "notes": {
+   "no_contract": 0,
+   "wide": 2,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 9
+  },
+  "per_trade": {
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 4.8
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 47.2
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 45.0
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 16.3
+   }
+  }
+ },
+ "SPY alone | ask_bid | whole contracts, $1.40 a contract round trip": {
+  "end": 30735.3,
+  "cagr_all": 18.14,
+  "worst_drop_pct": 22.4,
+  "trades": 86,
+  "trades_a_year": 7.9,
+  "fees_usd": 686.7,
+  "cagr_2016-19": 7.27,
+  "cagr_2020-23": 32.87,
+  "cagr_2024-26": 14.89,
+  "notes": {
+   "no_contract": 0,
+   "wide": 2,
+   "no_quote_entry": 0,
+   "below_one_contract": 8,
+   "exit_no_quote_zero": 7
+  },
+  "per_trade": {
+   "SPY 2016-19": {
+    "n": 23,
+    "win_pct": 57,
+    "mean_pct": 12.7
+   },
+   "SPY 2020-23": {
+    "n": 37,
+    "win_pct": 68,
+    "mean_pct": 43.1
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "SPY A": {
+    "n": 20,
+    "mean_pct": 35.2
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 46,
+    "mean_pct": 19.9
+   }
+  }
+ },
+ "QQQ alone | ask_bid | fractional": {
+  "end": 10408.2,
+  "cagr_all": 6.96,
+  "worst_drop_pct": 39.1,
+  "trades": 91,
+  "trades_a_year": 8.4,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 0.56,
+  "cagr_2020-23": 5.0,
+  "cagr_2024-26": 19.51,
+  "notes": {
+   "no_contract": 0,
+   "wide": 0,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 8
+  },
+  "per_trade": {
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 50,
+    "mean_pct": 4.9
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 7.7
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   }
+  },
+  "per_trigger": {
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -3.3
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 11.1
+   }
+  }
+ },
+ "QQQ alone | ask_bid | fractional, $1.40 a contract round trip": {
+  "end": 9731.39,
+  "cagr_all": 6.31,
+  "worst_drop_pct": 40.0,
+  "trades": 91,
+  "trades_a_year": 8.4,
+  "fees_usd": 360.89,
+  "cagr_2016-19": -0.51,
+  "cagr_2020-23": 4.61,
+  "cagr_2024-26": 19.17,
+  "notes": {
+   "no_contract": 0,
+   "wide": 0,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 8
+  },
+  "per_trade": {
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 50,
+    "mean_pct": 4.9
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 7.7
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   }
+  },
+  "per_trigger": {
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -3.3
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 11.1
+   }
+  }
+ },
+ "QQQ alone | ask_bid | whole contracts, $1.40 a contract round trip": {
+  "end": 9767.7,
+  "cagr_all": 6.34,
+  "worst_drop_pct": 22.7,
+  "trades": 65,
+  "trades_a_year": 6.0,
+  "fees_usd": 342.3,
+  "cagr_2016-19": 1.39,
+  "cagr_2020-23": 10.35,
+  "cagr_2024-26": 8.0,
+  "notes": {
+   "no_contract": 0,
+   "wide": 0,
+   "no_quote_entry": 0,
+   "below_one_contract": 52,
+   "exit_no_quote_zero": 5
+  },
+  "per_trade": {
+   "QQQ 2016-19": {
+    "n": 27,
+    "win_pct": 56,
+    "mean_pct": 12.6
+   },
+   "QQQ 2020-23": {
+    "n": 21,
+    "win_pct": 62,
+    "mean_pct": 29.4
+   },
+   "QQQ 2024-26": {
+    "n": 17,
+    "win_pct": 53,
+    "mean_pct": 16.5
+   }
+  },
+  "per_trigger": {
+   "QQQ A": {
+    "n": 14,
+    "mean_pct": 40.0
+   },
+   "QQQ B": {
+    "n": 32,
+    "mean_pct": 7.1
+   },
+   "QQQ C": {
+    "n": 19,
+    "mean_pct": 23.8
+   }
+  }
+ },
+ "DIA alone | ask_bid | fractional": {
+  "end": 13172.74,
+  "cagr_all": 9.3,
+  "worst_drop_pct": 31.9,
+  "trades": 81,
+  "trades_a_year": 7.4,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 11.36,
+  "cagr_2020-23": 8.16,
+  "cagr_2024-26": 8.13,
+  "notes": {
+   "no_contract": 0,
+   "wide": 31,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 10
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 19.6
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 58,
+    "mean_pct": 11.3
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 60.4
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.1
+   }
+  }
+ },
+ "DIA alone | ask_bid | fractional, $1.40 a contract round trip": {
+  "end": 12610.67,
+  "cagr_all": 8.87,
+  "worst_drop_pct": 32.1,
+  "trades": 81,
+  "trades_a_year": 7.4,
+  "fees_usd": 311.23,
+  "cagr_2016-19": 10.86,
+  "cagr_2020-23": 7.66,
+  "cagr_2024-26": 7.88,
+  "notes": {
+   "no_contract": 0,
+   "wide": 31,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 10
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 19.6
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 58,
+    "mean_pct": 11.3
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 60.4
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.1
+   }
+  }
+ },
+ "DIA alone | ask_bid | whole contracts, $1.40 a contract round trip": {
+  "end": 11722.2,
+  "cagr_all": 8.14,
+  "worst_drop_pct": 22.8,
+  "trades": 78,
+  "trades_a_year": 7.2,
+  "fees_usd": 282.8,
+  "cagr_2016-19": 10.74,
+  "cagr_2020-23": 8.29,
+  "cagr_2024-26": 4.51,
+  "notes": {
+   "no_contract": 0,
+   "wide": 31,
+   "no_quote_entry": 0,
+   "below_one_contract": 6,
+   "exit_no_quote_zero": 10
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 20.2
+   },
+   "DIA 2020-23": {
+    "n": 28,
+    "win_pct": 57,
+    "mean_pct": 10.8
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 8,
+    "mean_pct": 75.7
+   },
+   "DIA B": {
+    "n": 17,
+    "mean_pct": -5.2
+   },
+   "DIA C": {
+    "n": 53,
+    "mean_pct": 12.8
+   }
+  }
+ },
+ "SPY+QQQ+DIA | ask_bid | fractional": {
+  "end": 184199.14,
+  "cagr_all": 39.26,
+  "worst_drop_pct": 47.3,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 15.17,
+  "cagr_2020-23": 62.25,
+  "cagr_2024-26": 46.83,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 19.6
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 58,
+    "mean_pct": 11.3
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 50,
+    "mean_pct": 4.9
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 7.7
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 4.8
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 47.2
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 60.4
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -3.3
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 11.1
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 45.0
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 16.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA | ask_bid | fractional, $1.40 a contract round trip": {
+  "end": 152020.33,
+  "cagr_all": 36.82,
+  "worst_drop_pct": 47.5,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 4025.73,
+  "cagr_2016-19": 12.14,
+  "cagr_2020-23": 59.76,
+  "cagr_2024-26": 45.69,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 19.6
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 58,
+    "mean_pct": 11.3
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 50,
+    "mean_pct": 4.9
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 7.7
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 4.8
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 47.2
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 60.4
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -3.3
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 11.1
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 45.0
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 16.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA | ask_bid | whole contracts, $1.40 a contract round trip": {
+  "end": 112486.8,
+  "cagr_all": 33.09,
+  "worst_drop_pct": 41.6,
+  "trades": 252,
+  "trades_a_year": 23.1,
+  "fees_usd": 3168.2,
+  "cagr_2016-19": 13.49,
+  "cagr_2020-23": 49.93,
+  "cagr_2024-26": 40.94,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 23,
+   "exit_no_quote_zero": 24
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 56,
+    "mean_pct": 21.1
+   },
+   "DIA 2020-23": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 13.7
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   },
+   "QQQ 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 9.6
+   },
+   "QQQ 2020-23": {
+    "n": 31,
+    "win_pct": 55,
+    "mean_pct": 9.5
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   },
+   "SPY 2016-19": {
+    "n": 23,
+    "win_pct": 57,
+    "mean_pct": 13.3
+   },
+   "SPY 2020-23": {
+    "n": 36,
+    "win_pct": 67,
+    "mean_pct": 42.8
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 8,
+    "mean_pct": 75.7
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.8
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 27,
+    "mean_pct": -5.4
+   },
+   "QQQ C": {
+    "n": 44,
+    "mean_pct": 17.1
+   },
+   "SPY A": {
+    "n": 20,
+    "mean_pct": 35.2
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 45,
+    "mean_pct": 19.5
+   }
+  }
+ },
+ "SPY+QQQ+DIA one-third size | ask_bid | fractional": {
+  "end": 21657.28,
+  "cagr_all": 14.41,
+  "worst_drop_pct": 18.5,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 0.0,
+  "cagr_2016-19": 6.48,
+  "cagr_2020-23": 21.88,
+  "cagr_2024-26": 15.85,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 19.6
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 58,
+    "mean_pct": 11.3
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 50,
+    "mean_pct": 4.9
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 7.7
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 4.8
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 47.2
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 60.4
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -3.3
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 11.1
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 45.0
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 16.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA one-third size | ask_bid | fractional, $1.40 a contract round trip": {
+  "end": 20239.56,
+  "cagr_all": 13.7,
+  "worst_drop_pct": 18.5,
+  "trades": 265,
+  "trades_a_year": 24.3,
+  "fees_usd": 489.23,
+  "cagr_2016-19": 5.49,
+  "cagr_2020-23": 21.2,
+  "cagr_2024-26": 15.54,
+  "notes": {
+   "no_contract": 0,
+   "wide": 33,
+   "no_quote_entry": 0,
+   "below_one_contract": 0,
+   "exit_no_quote_zero": 27
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 25,
+    "win_pct": 52,
+    "mean_pct": 19.6
+   },
+   "DIA 2020-23": {
+    "n": 31,
+    "win_pct": 58,
+    "mean_pct": 11.3
+   },
+   "DIA 2024-26": {
+    "n": 25,
+    "win_pct": 60,
+    "mean_pct": 15.7
+   },
+   "QQQ 2016-19": {
+    "n": 28,
+    "win_pct": 50,
+    "mean_pct": 4.9
+   },
+   "QQQ 2020-23": {
+    "n": 33,
+    "win_pct": 55,
+    "mean_pct": 7.7
+   },
+   "QQQ 2024-26": {
+    "n": 30,
+    "win_pct": 60,
+    "mean_pct": 19.6
+   },
+   "SPY 2016-19": {
+    "n": 26,
+    "win_pct": 54,
+    "mean_pct": 4.8
+   },
+   "SPY 2020-23": {
+    "n": 41,
+    "win_pct": 71,
+    "mean_pct": 47.2
+   },
+   "SPY 2024-26": {
+    "n": 26,
+    "win_pct": 69,
+    "mean_pct": 23.3
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 9,
+    "mean_pct": 60.4
+   },
+   "DIA B": {
+    "n": 16,
+    "mean_pct": 0.7
+   },
+   "DIA C": {
+    "n": 56,
+    "mean_pct": 12.1
+   },
+   "QQQ A": {
+    "n": 16,
+    "mean_pct": 32.6
+   },
+   "QQQ B": {
+    "n": 26,
+    "mean_pct": -3.3
+   },
+   "QQQ C": {
+    "n": 49,
+    "mean_pct": 11.1
+   },
+   "SPY A": {
+    "n": 21,
+    "mean_pct": 45.0
+   },
+   "SPY B": {
+    "n": 20,
+    "mean_pct": 43.6
+   },
+   "SPY C": {
+    "n": 52,
+    "mean_pct": 16.3
+   }
+  }
+ },
+ "SPY+QQQ+DIA one-third size | ask_bid | whole contracts, $1.40 a contract round trip": {
+  "end": 14540.6,
+  "cagr_all": 10.3,
+  "worst_drop_pct": 12.6,
+  "trades": 115,
+  "trades_a_year": 10.6,
+  "fees_usd": 407.4,
+  "cagr_2016-19": 6.77,
+  "cagr_2020-23": 21.09,
+  "cagr_2024-26": 1.5,
+  "notes": {
+   "no_contract": 0,
+   "wide": 47,
+   "no_quote_entry": 0,
+   "below_one_contract": 248,
+   "exit_no_quote_zero": 11
+  },
+  "per_trade": {
+   "DIA 2016-19": {
+    "n": 5,
+    "win_pct": 80,
+    "mean_pct": 62.4
+   },
+   "DIA 2020-23": {
+    "n": 18,
+    "win_pct": 56,
+    "mean_pct": 28.8
+   },
+   "DIA 2024-26": {
+    "n": 7,
+    "win_pct": 43,
+    "mean_pct": -5.3
+   },
+   "QQQ 2016-19": {
+    "n": 15,
+    "win_pct": 53,
+    "mean_pct": 25.1
+   },
+   "QQQ 2020-23": {
+    "n": 16,
+    "win_pct": 75,
+    "mean_pct": 61.3
+   },
+   "QQQ 2024-26": {
+    "n": 10,
+    "win_pct": 50,
+    "mean_pct": -2.3
+   },
+   "SPY 2016-19": {
+    "n": 10,
+    "win_pct": 70,
+    "mean_pct": 50.4
+   },
+   "SPY 2020-23": {
+    "n": 23,
+    "win_pct": 61,
+    "mean_pct": 43.4
+   },
+   "SPY 2024-26": {
+    "n": 11,
+    "win_pct": 64,
+    "mean_pct": 28.1
+   }
+  },
+  "per_trigger": {
+   "DIA A": {
+    "n": 7,
+    "mean_pct": 72.0
+   },
+   "DIA B": {
+    "n": 17,
+    "mean_pct": 0.0
+   },
+   "DIA C": {
+    "n": 6,
+    "mean_pct": 48.3
+   },
+   "QQQ A": {
+    "n": 8,
+    "mean_pct": 55.9
+   },
+   "QQQ B": {
+    "n": 30,
+    "mean_pct": 22.4
+   },
+   "QQQ C": {
+    "n": 3,
+    "mean_pct": 71.9
+   },
+   "SPY A": {
+    "n": 15,
+    "mean_pct": 43.7
+   },
+   "SPY B": {
+    "n": 28,
+    "mean_pct": 38.1
+   },
+   "SPY C": {
+    "n": 1,
+    "mean_pct": 90.2
+   }
+  }
+ },
+ "setup": {
+  "headline": "fractional contracts, no commission (as pre-registered); the other lines are reported beside it",
+  "commission": "$0.70 a contract per side ($1.40 round trip); no exit commission when the call is worth $0",
+  "exit_without_quote": "no valid quote (bid > 0 and ask > 0) on the exit day = $0.00 that day, as dipcalls_oos_v1.py",
+  "one_third_size": "each trigger's account fraction / 3: 5% / 3.33% / 1.67%",
+  "notes": "counted per run"
+ }
+}

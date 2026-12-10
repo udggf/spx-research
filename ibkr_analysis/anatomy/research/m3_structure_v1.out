@@ -1,0 +1,8 @@
+(1) M3 check months: fit 70080, check 10144; log loss 0.68772 vs base 0.69320; AUC 0.5603; side chance >= 0.55: 3146 windows (31.0%), right 57.6%
+   strongest inputs: m15_hh 0.053, m1_body 0.052, m5_pos 0.052, m15_pos 0.044, m1_ret 0.044, m5_ll 0.038, m1_trend 0.037, m15_ll 0.036
+(2) backtest coin-windows 6964, with M3 6964
+   A now (S1-base + M2): trades 566, won 59.5%, +16.4% a trade, total +93.0, Sharpe 14.2, worst day -12.9, drop 17.7, weeks [25.4, 46.0, 21.6]
+   B + M3: trades 1247, won 54.0%, +9.5% a trade, total +118.4, Sharpe 12.4, worst day -11.1, drop 26.9, weeks [19.9, 66.6, 31.9]
+   C M3 alone: trades 831, won 50.8%, +5.9% a trade, total +49.0, Sharpe 6.2, worst day -7.1, drop 28.5, weeks [0.2, 34.3, 14.6]
+   F A without M3's strong objections: trades 524, won 59.2%, +15.0% a trade, total +78.6, Sharpe 13.2, worst day -11.0, drop 15.8, weeks [22.3, 40.1, 16.3]
+(3) part 1 (check months) met; B not met; F not met -> M3 does not assist

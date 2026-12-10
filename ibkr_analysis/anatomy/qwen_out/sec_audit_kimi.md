@@ -1,0 +1,7 @@
+- **`day.level_score(m - 1, ..., ext_before=m - 5)`** — `ext_before` restricts only `dayext`; `zones_at` can still use zones/swings established during `m-5..m-1`, contrary to “zones known before the window.” **Fix:** score against a zone/swing snapshot frozen before that window, leaving the engine file unchanged.
+- **`if t0 is None: continue` before `free = s_tr + 600`** — a trigger without a valid next-second entry never starts the required 10-minute same-side blackout. **Fix:** set `free = s_tr + 600` immediately after `s_tr` is found, before testing the entry.
+- **`if len(sod) < 1000: return [], [], nstray`** — silently removes otherwise valid days using an unregistered whole-day filter, while those days remain counted in `DAYS`. **Fix:** remove the filter, or stop/report the affected file as a data failure rather than silently excluding it.
+- **Rounded values in `st(...)`/`pairs`, then reused by `worth_taking_further`** — the pass/fail tests compare values rounded to 0.001 bp, so small positive means or bounds can be incorrectly rejected. **Fix:** retain unrounded statistics for decisions; round only displayed output.
+- **`st(...)`** — omits the preregistered share of means above 4 bp. **Fix:** emit the required share, e.g. `float(np.mean(bt > 4))` for the bootstrap means.
+
+FIX FIRST

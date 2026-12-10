@@ -1,0 +1,17 @@
+[check iv] C S 400.00 K 400.0 mid 0.80: hand 0.2000742018  script 0.2000742018  diff 1.36e-15
+[check iv] P S 271.35 K 271.0 mid 0.42: hand 0.2133077017  script 0.2133077017  diff 9.16e-16
+[check iv] C S 452.10 K 450.0 mid 2.55: hand 0.2714618325  script 0.2714618325  diff 1.59e-14
+[check timing] 2016-01-08 K 195.0: corr at shift -1/0/1/2 = {0: 0.837, 1: -0.064, 2: 0.103, -1: -0.04}
+[check timing] 2018-08-03 K 283.0: corr at shift -1/0/1/2 = {0: 0.886, 1: -0.049, 2: -0.066, -1: 0.022}
+[check timing] 2020-07-29 K 323.0: corr at shift -1/0/1/2 = {0: 0.958, 1: -0.098, 2: -0.003, -1: -0.063}
+[check timing] 2023-05-17 K 411.0: corr at shift -1/0/1/2 = {0: 0.963, 1: 0.026, 2: -0.032, -1: 0.045}
+[check timing] 2023-12-29 K 477.0: corr at shift -1/0/1/2 = {0: 0.615, 1: 0.073, 2: -0.042, -1: 0.079}
+[check timing] mean over 5 days {0: 0.852, 1: -0.023, 2: -0.008, -1: 0.009} -> best shift 0 (expected 0)
+[check power] train eligible days 614, usable rows 614 (share 1.000); judged full-day quote files {'2017': 103, '2019': 153, '2022': 166} -> pseudo-year rows {'2017': 103, '2019': 153, '2022': 166}
+[check power] 200 draws: PASS share so far 0.645
+[check power] 400 draws: PASS share so far 0.632
+[check power] 600 draws: PASS share so far 0.653
+[check power] 800 draws: PASS share so far 0.652
+[check power] 1000 draws: PASS share so far 0.658
+[check power] {'draws': 1000, 'planted': 0.15, 'rows_per_pseudo_year': {'2017': 103, '2019': 153, '2022': 166}, 'pass_share': 0.658, 'not_resolved_share': 0.331, 'fail_share': 0.011, 'realised_partial_mean': 0.1432, 'realised_partial_p05_p95': [0.0635, 0.2232]}
+[check] passed: True

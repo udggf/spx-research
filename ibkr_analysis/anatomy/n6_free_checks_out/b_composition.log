@@ -1,0 +1,120 @@
+reserved rows {'rows': 18546, 'sessions': 259, 'sessions_inputs_hash_differs': 0, 'largest_unit_difference_to_stored_scores': 1.5987211554602254e-14} [12s]
+frozen done [29s]
+  [refit 2022 stage 1] ridge penalties main 100xN, interaction 100xN [24s]
+refit 2022 rows 144288 penalties/N [100.0, 100.0] [55s]
+  [refit 2023 stage 1] ridge penalties main 100xN, interaction 100xN [52s]
+refit 2023 rows 215136 penalties/N [100.0, 100.0] [83s]
+  [refit 2024 stage 1] ridge penalties main 100xN, interaction 100xN [110s]
+refit 2024 rows 287136 penalties/N [100.0, 100.0] [141s]
+  [refit 2025 stage 1] ridge penalties main 1xN, interaction 100xN [215s]
+refit 2025 rows 359712 penalties/N [1.0, 100.0] [245s]
+  [refit final stage 1] ridge penalties main 1xN, interaction 100xN [270s]
+refit final rows 423648 penalties/N [1.0, 100.0] [301s]
+checks {'beta_largest_difference': 0.0, 'intercept_largest_difference': 0.0, 'penalties_equal': True} {'2022': 1.5543122344752192e-15, '2023': 1.3322676295501878e-15, '2024': 1.926666091854793, '2025': 6.926542620543795}
+{
+ "reserved_rows": {
+  "2022|2023": {
+   "top2_overlap_pct": 57.4,
+   "spearman_score": 0.616,
+   "same_side_pct_all_rows": 84.0
+  },
+  "2022|2024": {
+   "top2_overlap_pct": 16.2,
+   "spearman_score": 0.304,
+   "same_side_pct_all_rows": 73.7
+  },
+  "2022|2025": {
+   "top2_overlap_pct": 12.7,
+   "spearman_score": 0.066,
+   "same_side_pct_all_rows": 61.3
+  },
+  "2022|final": {
+   "top2_overlap_pct": 14.6,
+   "spearman_score": 0.063,
+   "same_side_pct_all_rows": 58.7
+  },
+  "2023|2024": {
+   "top2_overlap_pct": 30.2,
+   "spearman_score": 0.341,
+   "same_side_pct_all_rows": 69.8
+  },
+  "2023|2025": {
+   "top2_overlap_pct": 19.9,
+   "spearman_score": 0.214,
+   "same_side_pct_all_rows": 68.1
+  },
+  "2023|final": {
+   "top2_overlap_pct": 22.6,
+   "spearman_score": 0.235,
+   "same_side_pct_all_rows": 66.3
+  },
+  "2024|2025": {
+   "top2_overlap_pct": 33.2,
+   "spearman_score": 0.189,
+   "same_side_pct_all_rows": 62.5
+  },
+  "2024|final": {
+   "top2_overlap_pct": 33.4,
+   "spearman_score": 0.148,
+   "same_side_pct_all_rows": 59.8
+  },
+  "2025|final": {
+   "top2_overlap_pct": 84.6,
+   "spearman_score": 0.918,
+   "same_side_pct_all_rows": 92.4
+  }
+ },
+ "gate_test_rows_SPY_2022_2025": {
+  "2022|2023": {
+   "top2_overlap_pct": 58.1,
+   "spearman_score": 0.62,
+   "same_side_pct_all_rows": 83.9
+  },
+  "2022|2024": {
+   "top2_overlap_pct": 17.5,
+   "spearman_score": 0.292,
+   "same_side_pct_all_rows": 72.6
+  },
+  "2022|2025": {
+   "top2_overlap_pct": 9.0,
+   "spearman_score": 0.067,
+   "same_side_pct_all_rows": 62.7
+  },
+  "2022|final": {
+   "top2_overlap_pct": 11.5,
+   "spearman_score": 0.065,
+   "same_side_pct_all_rows": 60.0
+  },
+  "2023|2024": {
+   "top2_overlap_pct": 30.5,
+   "spearman_score": 0.317,
+   "same_side_pct_all_rows": 69.5
+  },
+  "2023|2025": {
+   "top2_overlap_pct": 15.5,
+   "spearman_score": 0.235,
+   "same_side_pct_all_rows": 69.3
+  },
+  "2023|final": {
+   "top2_overlap_pct": 17.3,
+   "spearman_score": 0.253,
+   "same_side_pct_all_rows": 67.8
+  },
+  "2024|2025": {
+   "top2_overlap_pct": 34.6,
+   "spearman_score": 0.206,
+   "same_side_pct_all_rows": 64.1
+  },
+  "2024|final": {
+   "top2_overlap_pct": 36.5,
+   "spearman_score": 0.157,
+   "same_side_pct_all_rows": 61.6
+  },
+  "2025|final": {
+   "top2_overlap_pct": 82.0,
+   "spearman_score": 0.921,
+   "same_side_pct_all_rows": 92.3
+  }
+ }
+}
+done [315s]

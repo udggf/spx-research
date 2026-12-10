@@ -1,0 +1,2 @@
+device: cuda NVIDIA GeForce RTX 4060 Laptop GPU | data: D:/0dte/ibkr_analysis/anatomy/colab_cycle8/cycle8_data.npz
+days 247 (2025-11-03..2026-10-29) | train 100 | check 21 | later (not scored here) 126

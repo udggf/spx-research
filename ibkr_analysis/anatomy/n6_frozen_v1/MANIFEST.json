@@ -1,0 +1,47 @@
+{
+ "files": {
+  "params.pkl": "113f2171e75b3382f76bb97a9dbb44fa6d9064f4c7b9c66bd14bef8387506bb7",
+  "reference_predictions.npz": "0171b5ab967e7fdbf2dedacc030d3b99843c06b10cfa69ceb7e04f5b44631e08",
+  "_script": "0b0f61daba2af2de75d6847ac6ed81bf47da2e9514656d7ddf46e788d853bd94",
+  "_all": "357a0660ee412bc8ba96049295c71e1e7b894bbc2a1b0a32e30ef0e8d47bdac2"
+ },
+ "info": {
+  "train_rows": 423648,
+  "median_dec_vol_train": 0.01313673472031951,
+  "cap_units": 711.8047573729482,
+  "stage1": {
+   "ridge_penalties": [
+    423648.0,
+    42364800.0
+   ]
+  },
+  "stage2": {
+   "by_action": {
+    "call_target": {
+     "model": false,
+     "rows_a_leaf": 6000,
+     "fewest_days_in_a_leaf": 69,
+     "trees_median": 21,
+     "reason_if_none": "dropped: the other entry action has no stage 2 in this fold"
+    },
+    "put_target": {
+     "model": false,
+     "rows_a_leaf": null,
+     "fewest_days_in_a_leaf": null,
+     "trees_median": null,
+     "reason_if_none": "a leaf covers 49 days after 2 raises; then too few rows or days (stop rows 6204 on 115 days; smallest bag 53232 rows)"
+    }
+   }
+  },
+  "stage2_rows_by_action": {
+   "call_scalp": 160719,
+   "call_target": 217864,
+   "call_midline": 108032,
+   "call_runner": 248051,
+   "put_scalp": 60406,
+   "put_target": 85893,
+   "put_midline": 49782,
+   "put_runner": 22532
+  }
+ }
+}

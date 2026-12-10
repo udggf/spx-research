@@ -1,0 +1,14 @@
+**Not ready; keep the real run refused.** Amendment 3 fixes **1–2, 4–8 and 11–12** look correctly implemented. Fixes **3, 9 and 10** are incomplete, and two independent result blockers remain.
+
+- **`m_checks.snap` — broken look-ahead comparison (A3.10), likely prevents any real run.** Truncation makes `manage` synthesize a `"close"` exit at the truncation minute. Example: a trade entered at 10:00 exits at 10:15 in the full panel; at a 10:05 truncation, the full snapshot has no completed trade, while the truncated snapshot records a 10:05 close exit. `exit_m <= m` therefore reports look-ahead although all signals are identical. **Fix:** do not manufacture an exit at the artificial panel end; censor still-open trades and compare actions/completions available in both panels.
+
+- **`m_real`, `passes["vs_shuffle"]` — wrong pass criterion.** `S["lb2_5"] > shuf` is not Amendment 2’s day-clustered 2.5% bound of the **paired per-day arm-minus-control difference**. It can flip pass/fail: arm LB `0.10` and `shuf=0.15` fail in code even if the paired per-day difference LB is `+0.02`, which should pass. **Fix:** aggregate each of the 200 side draws by day, average those draws to obtain the control per-day expectation, pair with arm days, bootstrap days, and require the 2.5% difference bound `>0`.
+
+- **`candidates_at` — fallback stop is not entirely at pattern end (A3.3).** Zone stops use `e`, but a zero-level stop uses `u = day.U(m)`. For a 1m pattern ending 09:39 with confirmation at 09:40, this uses the 5m candle completed at 09:40, rather than the U available at 09:39. **Fix:** use `ue = day.U(e)` for the pattern-extreme fallback stop.
+
+- **Random-minute control (A3.9) is still not equivalent.** Twenty failed draws silently drop a trade, so counts need not match. Validity also ignores `last_dec(day)`: on a half day it can select 12:50, after the 12:44 last entry, and produce a shortened close exit rather than the same 15-minute management. **Fix:** draw from valid minutes within that day’s decision window, redraw/enumerate until successful, and assert the same trade count per day.
+
+Two further rule/data defects should also be fixed before regenerating results:
+
+- **`Day.levels`:** `mates` can overcount tests not spaced from one another—tests at candles `0,1,4` can form a three-test floor (`fac=1`) instead of a two-test floor (`fac=.75`). Joins can also exceed Amendment 1’s width cap: anchor `9`, tol `1`, zone `[9,11]`, then test low `8` produces width `3*tol`. **Fix:** count a properly spaced test sequence and enforce `hi-lo <= 2*tol` on every formation/join.
+- **`World.__init__`:** flattened `ffill` creates phantom bars after early closes—180 flat 1m bars and 36 flat 5m bars after a 13:00 close—corrupting the next session’s EMA/Bollinger history. **Fix:** compute indicators over observed bars only, then map values back to the panel.

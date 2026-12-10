@@ -1,0 +1,15 @@
+fit 70080 (of 70080), check Mar - Oct 2026 47040 (of 47040)
+== 1. unseen Mar - Oct 2026 (Up settled 49.8%)
+  S1-base walk-forward: 47040 windows, log loss 0.68811, AUC 0.5575, >= 0.55: 38.6% right 57.2%, >= 0.60: 7.3% right 61.4%, says Up 52.0%
+  M2 walk-forward: 47040 windows, log loss 0.68805, AUC 0.5582, >= 0.55: 35.8% right 57.6%, >= 0.60: 6.7% right 61.3%, says Up 51.9%
+  M3 v2: 47040 windows, log loss 0.68902, AUC 0.5529, >= 0.55: 33.2% right 56.7%, >= 0.60: 4.2% right 59.9%, says Up 50.2%
+  S1m (S1 inputs, mirror, fit 2025): 47040 windows, log loss 0.68866, AUC 0.5543, >= 0.55: 32.0% right 57.3%, >= 0.60: 5.6% right 60.5%, says Up 50.3%
+  M3 v3 (structure + S1 inputs): 47040 windows, log loss 0.68861, AUC 0.5544, >= 0.55: 33.6% right 57.4%, >= 0.60: 5.4% right 60.4%, says Up 50.4%
+  bar 1: v3 is not a better core model (v3 - S1 walk-forward AUC -0.0031; v3 - S1m +0.0001)
+  v3 strongest inputs: s_H60 0.053, s_rsi14 0.038, s_H30 0.019, m60_pos 0.016, m15_ll 0.015, xb_m5_pos 0.014, m5_pos 0.014, m1_body 0.014, m5_hl 0.014, m5_vol_rel 0.014, s_H90 0.013, m5_ll 0.013 | share of importance on structure inputs: 70%
+== 2. alone at the recorded asks, 16 Nov - 4 Dec, 6964 coin-windows, actual settlement (the 7 Dec test)
+  S1-base: trades 500, won 58.6%, mean ask 0.510, +11.2% a trade, t 2.65 (by window 2.34); BTC 162 +7.1%; ETH 79 +17.6%; SOL 126 +20.6%; XRP 133 +3.3%
+  M2: trades 277, won 61.4%, mean ask 0.502, +18.2% a trade, t 3.21 (by window 2.92); BTC 74 +14.3%; ETH 39 +27.9%; SOL 77 +16.3%; XRP 87 +19.0%
+  S1m: trades 419, won 55.1%, mean ask 0.497, +7.5% a trade, t 1.57 (by window 1.33); BTC 125 +5.3%; ETH 91 +14.8%; SOL 118 +9.9%; XRP 85 -0.5%
+  M3 v3: trades 420, won 53.8%, mean ask 0.497, +4.8% a trade, t 1.01 (by window 0.88); BTC 135 -0.3%; ETH 87 +7.0%; SOL 96 +11.0%; XRP 102 +4.1%
+  bar 2: not met -> the structure line adds nothing beyond S1-base and M2

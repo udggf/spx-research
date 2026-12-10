@@ -1,0 +1,290 @@
+{
+ "days": 1469,
+ "days_with_return": 1469,
+ "cuts": {
+  "new0": 76.4501953125,
+  "rsi": -0.12229319661855698,
+  "busy": 0.002488462045922073
+ },
+ "baseline": {
+  "every_day_buy": {
+   "n": 1469,
+   "a_year": 252.0,
+   "after": -0.8,
+   "right": 54,
+   "score": -0.11
+  },
+  "every_busy_day_buy": {
+   "n": 431,
+   "a_year": 73.9,
+   "after": 8.8,
+   "right": 55,
+   "score": 0.44
+  },
+  "every_day_sell": {
+   "n": 1469,
+   "a_year": 252.0,
+   "after": -17.2,
+   "right": 46,
+   "score": -2.22
+  },
+  "every_busy_day_sell": {
+   "n": 431,
+   "a_year": 73.9,
+   "after": -26.8,
+   "right": 45,
+   "score": -1.33
+  }
+ },
+ "BUY (NEW0 turns high on the pre-market candle)": {
+  "WORD": "TOO FEW",
+  "main": {
+   "n": 4,
+   "a_year": 0.7,
+   "after": 381.6,
+   "right": 100,
+   "score": null
+  },
+  "period": {
+   "check": {
+    "n": 3,
+    "a_year": 0.5,
+    "after": 354.0,
+    "right": 100,
+    "score": null
+   },
+   "build": {
+    "n": 1,
+    "a_year": 0.2,
+    "after": 464.2,
+    "right": 100,
+    "score": null
+   }
+  },
+  "year": {
+   "2020": {
+    "n": 3,
+    "a_year": 0.5,
+    "after": 354.0,
+    "right": 100,
+    "score": null
+   },
+   "2022": {
+    "n": 1,
+    "a_year": 0.2,
+    "after": 464.2,
+    "right": 100,
+    "score": null
+   }
+  },
+  "no_busy_condition": {
+   "n": 24,
+   "a_year": 4.1,
+   "after": 126.8,
+   "right": 62,
+   "score": 2.52
+  },
+  "no_busy_period": {
+   "check": {
+    "n": 11,
+    "a_year": 1.9,
+    "after": 104.7,
+    "right": 64,
+    "score": null
+   },
+   "build": {
+    "n": 13,
+    "a_year": 2.2,
+    "after": 145.5,
+    "right": 62,
+    "score": null
+   }
+  },
+  "entry_5_min_later": {
+   "n": 4,
+   "a_year": 0.7,
+   "after": 385.0,
+   "right": 100,
+   "score": null
+  },
+  "state_without_turn": {
+   "n": 500,
+   "a_year": 85.8,
+   "after": -4.1,
+   "right": 52,
+   "score": -0.36
+  },
+  "state_without_turn_busy": {
+   "n": 111,
+   "a_year": 19.0,
+   "after": -1.2,
+   "right": 59,
+   "score": -0.03
+  }
+ },
+ "SELL (RSI turns low on the pre-market candle)": {
+  "WORD": "TOO FEW",
+  "main": {
+   "n": 30,
+   "a_year": 5.1,
+   "after": -79.7,
+   "right": 33,
+   "score": -1.27
+  },
+  "period": {
+   "check": {
+    "n": 5,
+    "a_year": 0.9,
+    "after": 38.2,
+    "right": 60,
+    "score": null
+   },
+   "build": {
+    "n": 25,
+    "a_year": 4.3,
+    "after": -103.2,
+    "right": 28,
+    "score": -1.45
+   }
+  },
+  "year": {
+   "2019": {
+    "n": 1,
+    "a_year": 0.2,
+    "after": -155.6,
+    "right": 0,
+    "score": null
+   },
+   "2020": {
+    "n": 4,
+    "a_year": 0.7,
+    "after": 86.7,
+    "right": 75,
+    "score": null
+   },
+   "2022": {
+    "n": 17,
+    "a_year": 2.9,
+    "after": -91.8,
+    "right": 35,
+    "score": null
+   },
+   "2023": {
+    "n": 5,
+    "a_year": 0.9,
+    "after": -75.8,
+    "right": 20,
+    "score": null
+   },
+   "2024": {
+    "n": 1,
+    "a_year": 0.2,
+    "after": -205.1,
+    "right": 0,
+    "score": null
+   },
+   "2025": {
+    "n": 2,
+    "a_year": 0.3,
+    "after": -218.4,
+    "right": 0,
+    "score": null
+   }
+  },
+  "no_busy_condition": {
+   "n": 63,
+   "a_year": 10.8,
+   "after": -41.5,
+   "right": 43,
+   "score": -1.15
+  },
+  "no_busy_period": {
+   "check": {
+    "n": 16,
+    "a_year": 2.7,
+    "after": -55.6,
+    "right": 44,
+    "score": null
+   },
+   "build": {
+    "n": 47,
+    "a_year": 8.1,
+    "after": -36.7,
+    "right": 43,
+    "score": -0.82
+   }
+  },
+  "entry_5_min_later": {
+   "n": 30,
+   "a_year": 5.1,
+   "after": -106.0,
+   "right": 30,
+   "score": -1.88
+  },
+  "state_without_turn": {
+   "n": 462,
+   "a_year": 79.2,
+   "after": -14.5,
+   "right": 48,
+   "score": -0.89
+  },
+  "state_without_turn_busy": {
+   "n": 186,
+   "a_year": 31.9,
+   "after": -30.7,
+   "right": 47,
+   "score": -0.92
+  }
+ },
+ "premarket_candle_itself": {
+  "up_then_buy": {
+   "n": 728,
+   "a_year": 124.9,
+   "after": 3.0,
+   "right": 55,
+   "score": 0.27
+  },
+  "down_then_buy": {
+   "n": 729,
+   "a_year": 125.0,
+   "after": -3.8,
+   "right": 52,
+   "score": -0.34
+  },
+  "solid_up_then_buy": {
+   "n": 231,
+   "a_year": 39.6,
+   "after": 23.0,
+   "right": 58,
+   "score": 1.29
+  },
+  "solid_down_then_buy": {
+   "n": 235,
+   "a_year": 40.3,
+   "after": 6.8,
+   "right": 54,
+   "score": 0.34
+  },
+  "solid_down_then_sell": {
+   "n": 235,
+   "a_year": 40.3,
+   "after": -24.8,
+   "right": 46,
+   "score": -1.23
+  },
+  "busy_solid_up_then_buy": {
+   "n": 76,
+   "a_year": 13.0,
+   "after": 41.4,
+   "right": 64,
+   "score": 1.01
+  },
+  "busy_solid_down_then_sell": {
+   "n": 58,
+   "a_year": 9.9,
+   "after": -89.3,
+   "right": 38,
+   "score": -1.51
+  }
+ }
+}

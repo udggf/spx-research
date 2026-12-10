@@ -1,0 +1,81 @@
+{
+ "script_sha256": "ae0fba8e7cd72d9a12ed9e6e0e3c02b85acfbcbc5419ee9c67ab3d6ea6f16098",
+ "checks": {
+  "R1 hours match the filed rows": {
+   "sessions": 162,
+   "my_hours": 31,
+   "my_hours_on_filed_quote_days": 31,
+   "filed_rows": 31,
+   "both": 31,
+   "only_mine": 0,
+   "only_filed": 0,
+   "max_move_diff_c": 0.0,
+   "max_rv60_rel_diff": 0.0,
+   "early_close_days": [
+    20250703
+   ],
+   "PASS": true
+  },
+  "R2 pricing path matches the filed returns": {
+   "my_hours": 14,
+   "filed_rows": 14,
+   "both": 14,
+   "only_mine": 0,
+   "only_filed": 0,
+   "ITM_same": true,
+   "ITM_at0_same": true,
+   "ATM_same": true,
+   "PASS": true
+  },
+  "R3 owner chain prices the open hours": {
+   "hours": 3,
+   "manifest_mismatch": [],
+   "spy_with_entry": 3,
+   "spx_filed_priced": 3,
+   "spy_mean_pct": 26.71,
+   "spx_mean_pct": 21.84,
+   "same_sign": 3,
+   "why": [],
+   "PASS": true
+  },
+  "R4 owner chain stamps": {
+   "entry": {
+    "day": "2025-11-04",
+    "rows": 666,
+    "same_quote_share": 1.0,
+    "same_quote_share_one_minute_off": 0.2012
+   },
+   "close": {
+    "day": "2025-11-05",
+    "rows": 44,
+    "same_quote_share": 1.0,
+    "same_quote_share_one_minute_off": 0.0455
+   },
+   "morning": {
+    "day": "2025-11-05",
+    "rows": 1628,
+    "same_quote_share": 1.0,
+    "same_quote_share_one_minute_off": 0.027
+   },
+   "PASS": true
+  },
+  "R5 slice sessions have a chain file": {
+   "sessions": 61,
+   "missing": [],
+   "PASS": true
+  }
+ },
+ "pins": {
+  "hbp_train2_v1.py": "1caeb0b8905f81d5690a174c28127afbd4fe01f94bd0a2c7dbfc82f2119dd188",
+  "sfi_train2_v1.py": "2280fe53420fcfaf5ef89a970b667012c6a1fadd5aefd2e4d79f5f722fee7f68",
+  "sfo_train2_v1.py": "fc456535d003c67ef8ae145aea448d17bbad7593b27b2997bc806c6fa02ae945",
+  "sfc_train2_v1.py": "3db017b4613111af545168fc7f67658e8870a82bbac046faa3517e47e6402c04",
+  "holdout_2021.py": "51824ddcb6c4577259a71d917fcb6982e0f1c1be11dd148e9a2a5cf5d9989aa9",
+  "hb_fwd_record_train2_v1.py": "77bcfc7d12fb0118a7c3053d6d90f67c3da364274d1b078c08e4ba0cdd6411b0",
+  "hc_fwd_record_train2_v1.py": "7348704f6dac03513a5148b3506cd3f8170bd752d106302129e541991b1bd485",
+  "ag_a12_dataset.npz": "3c7c53a93ce4b8d7ac48cffb087257312efe1ed5c4468a41386a694a4ae39e04",
+  "hc_frozen_v1.json": "03ab129e49df7d7bebd51a22da1582bb1189f09983134b4cd84b473ef80c2564",
+  "hb_frozen_v1.json": "e9dce53a5a42f5af06e75890dfb6d690af40733bc24e1ea37b23a3df64ceaff3"
+ },
+ "PASS": true
+}

@@ -1,0 +1,65 @@
+[run] days traded 1036, entry mismatches 0
+[run] JUDGED  top             n  93  bid/ask  -10.33% +-  7.17 [ -24.40,   +3.73]  mid   -6.33%  move/mid 0.90  intrinsic legs 23
+[run] JUDGED  middle          n 204  bid/ask  -23.17% +-  3.53 [ -30.10,  -16.24]  mid  -19.57%  move/mid 0.75  intrinsic legs 48
+[run] JUDGED  bottom          n 125  bid/ask  -22.06% +-  5.07 [ -31.99,  -12.14]  mid  -16.74%  move/mid 0.76  intrinsic legs 35
+[run] JUDGED  all             n 422  bid/ask  -20.02% +-  2.77 [ -25.45,  -14.58]  mid  -15.81%  move/mid 0.79  intrinsic legs 106
+[run] JUDGED  top_fed_days    n  17  bid/ask  -18.22% +- 12.97 [ -43.65,   +7.21]  mid  -14.92%  move/mid 0.81  intrinsic legs 5
+[run] JUDGED  top_other_days  n  76  bid/ask   -8.57% +-  8.31 [ -24.85,   +7.71]  mid   -4.41%  move/mid 0.92  intrinsic legs 18
+[run] JUDGED  top-bottom      {'bid_ask': {'diff_pct': 11.73, 'se_pct': 8.78, 'lo95_pct': -5.48, 'hi95_pct': 28.94}, 'mid_to_mid': {'diff_pct': 10.41, 'se_pct': 9.08, 'lo95_pct': -7.39, 'hi95_pct': 28.21}}
+[run] train   top             n 123  bid/ask  -11.54% +-  5.92 [ -23.15,   +0.06]  mid   -5.30%  move/mid 0.92  intrinsic legs 34
+[run] train   middle          n 368  bid/ask  -10.12% +-  3.36 [ -16.72,   -3.53]  mid   -5.57%  move/mid 0.90  intrinsic legs 104
+[run] train   bottom          n 123  bid/ask   +2.70% +-  7.64 [ -12.27,  +17.66]  mid   +8.24%  move/mid 1.02  intrinsic legs 31
+[run] train   all             n 614  bid/ask   -7.84% +-  2.80 [ -13.32,   -2.36]  mid   -2.75%  move/mid 0.93  intrinsic legs 169
+[run] train   top_fed_days    n  15  bid/ask  -20.41% +- 11.84 [ -43.62,   +2.80]  mid  -14.80%  move/mid 0.83  intrinsic legs 6
+[run] train   top_other_days  n 108  bid/ask  -10.31% +-  6.54 [ -23.14,   +2.51]  mid   -3.98%  move/mid 0.94  intrinsic legs 28
+[run] train   top-bottom      {'bid_ask': {'diff_pct': -14.24, 'se_pct': 9.67, 'lo95_pct': -33.18, 'hi95_pct': 4.7}, 'mid_to_mid': {'diff_pct': -13.54, 'se_pct': 10.24, 'lo95_pct': -33.6, 'hi95_pct': 6.52}}
+[run] 2016    top             n   8  bid/ask   -9.62% +- 19.11 [ -47.07,  +27.83]  mid   -2.53%  move/mid 1.00  intrinsic legs 3
+[run] 2016    middle          n  42  bid/ask   -9.00% +-  9.47 [ -27.55,   +9.56]  mid   -2.99%  move/mid 0.88  intrinsic legs 18
+[run] 2016    bottom          n  20  bid/ask   +1.22% +- 22.41 [ -42.70,  +45.14]  mid   +8.77%  move/mid 0.88  intrinsic legs 7
+[run] 2016    all             n  70  bid/ask   -6.15% +-  8.72 [ -23.24,  +10.94]  mid   +0.42%  move/mid 0.89  intrinsic legs 28
+[run] 2016    top_fed_days    n   2  bid/ask  -18.37% +-  9.81 [ -37.59,   +0.86]  mid   -5.33%  move/mid 0.95  intrinsic legs 1
+[run] 2016    top_other_days  n   6  bid/ask   -6.70% +- 25.85 [ -57.38,  +43.97]  mid   -1.60%  move/mid 1.02  intrinsic legs 2
+[run] 2016    top-bottom      {'bid_ask': {'diff_pct': -10.84, 'se_pct': 29.45, 'lo95_pct': -68.57, 'hi95_pct': 46.89}, 'mid_to_mid': {'diff_pct': -11.3, 'se_pct': 30.76, 'lo95_pct': -71.6, 'hi95_pct': 49.0}}
+[run] 2017    top             n   5  bid/ask   -9.00% +- 27.46 [ -62.83,  +44.83]  mid   -2.81%  move/mid 0.84  intrinsic legs 1
+[run] 2017    middle          n  30  bid/ask  -37.83% +-  7.27 [ -52.08,  -23.59]  mid  -34.13%  move/mid 0.55  intrinsic legs 7
+[run] 2017    bottom          n  68  bid/ask  -16.92% +-  7.55 [ -31.72,   -2.13]  mid  -11.08%  move/mid 0.80  intrinsic legs 22
+[run] 2017    all             n 103  bid/ask  -22.63% +-  5.61 [ -33.63,  -11.63]  mid  -17.39%  move/mid 0.73  intrinsic legs 30
+[run] 2017    top_fed_days    n   2  bid/ask  -31.22% +- 34.34 [ -98.54,  +36.09]  mid  -26.68%  move/mid 0.69  intrinsic legs 0
+[run] 2017    top_other_days  n   3  bid/ask   +5.82% +- 42.97 [ -78.41,  +90.05]  mid  +13.11%  move/mid 0.93  intrinsic legs 1
+[run] 2017    top-bottom      {'bid_ask': {'diff_pct': 7.92, 'se_pct': 28.48, 'lo95_pct': -47.9, 'hi95_pct': 63.74}, 'mid_to_mid': {'diff_pct': 8.27, 'se_pct': 30.98, 'lo95_pct': -52.46, 'hi95_pct': 69.0}}
+[run] 2018    top             n  43  bid/ask   +7.48% +- 13.02 [ -18.04,  +33.00]  mid  +17.98%  move/mid 1.16  intrinsic legs 16
+[run] 2018    middle          n  75  bid/ask   +4.82% +-  8.21 [ -11.27,  +20.91]  mid  +14.43%  move/mid 1.10  intrinsic legs 33
+[run] 2018    bottom          n  27  bid/ask  -10.94% +- 13.28 [ -36.97,  +15.10]  mid   -4.71%  move/mid 0.93  intrinsic legs 11
+[run] 2018    all             n 145  bid/ask   +2.68% +-  6.23 [  -9.53,  +14.89]  mid  +11.92%  move/mid 1.09  intrinsic legs 60
+[run] 2018    top_fed_days    n   3  bid/ask  -27.09% +- 26.70 [ -79.41,  +25.24]  mid  -19.02%  move/mid 0.83  intrinsic legs 0
+[run] 2018    top_other_days  n  40  bid/ask  +10.08% +- 13.82 [ -17.01,  +37.17]  mid  +20.76%  move/mid 1.19  intrinsic legs 16
+[run] 2018    top-bottom      {'bid_ask': {'diff_pct': 18.42, 'se_pct': 18.6, 'lo95_pct': -18.03, 'hi95_pct': 54.87}, 'mid_to_mid': {'diff_pct': 22.69, 'se_pct': 20.13, 'lo95_pct': -16.77, 'hi95_pct': 62.15}}
+[run] 2019    top             n  28  bid/ask  -18.14% +- 13.02 [ -43.66,   +7.39]  mid  -13.44%  move/mid 0.82  intrinsic legs 7
+[run] 2019    middle          n  70  bid/ask  -32.46% +-  4.86 [ -41.97,  -22.94]  mid  -27.77%  move/mid 0.66  intrinsic legs 9
+[run] 2019    bottom          n  55  bid/ask  -28.35% +-  6.68 [ -41.44,  -15.25]  mid  -23.54%  move/mid 0.72  intrinsic legs 13
+[run] 2019    all             n 153  bid/ask  -28.36% +-  4.04 [ -36.27,  -20.45]  mid  -23.63%  move/mid 0.71  intrinsic legs 29
+[run] 2019    top_fed_days    n   7  bid/ask  -27.50% +- 15.73 [ -58.34,   +3.33]  mid  -23.65%  move/mid 0.69  intrinsic legs 1
+[run] 2019    top_other_days  n  21  bid/ask  -15.01% +- 16.69 [ -47.73,  +17.70]  mid  -10.03%  move/mid 0.86  intrinsic legs 6
+[run] 2019    top-bottom      {'bid_ask': {'diff_pct': 10.21, 'se_pct': 14.63, 'lo95_pct': -18.47, 'hi95_pct': 38.89}, 'mid_to_mid': {'diff_pct': 10.1, 'se_pct': 15.28, 'lo95_pct': -19.85, 'hi95_pct': 40.05}}
+[run] 2020    top             n  32  bid/ask  -21.04% +-  9.02 [ -38.72,   -3.37]  mid  -16.31%  move/mid 0.78  intrinsic legs 4
+[run] 2020    middle          n  62  bid/ask  -16.83% +-  7.13 [ -30.80,   -2.85]  mid  -13.07%  move/mid 0.82  intrinsic legs 7
+[run] 2020    bottom          n  59  bid/ask   +5.87% +- 10.68 [ -15.06,  +26.79]  mid  +10.57%  move/mid 1.06  intrinsic legs 10
+[run] 2020    all             n 153  bid/ask   -8.96% +-  5.42 [ -19.59,   +1.68]  mid   -4.63%  move/mid 0.91  intrinsic legs 21
+[run] 2020    top_fed_days    n   2  bid/ask  -61.74% +-  4.29 [ -70.15,  -53.34]  mid  -58.97%  move/mid 0.25  intrinsic legs 0
+[run] 2020    top_other_days  n  30  bid/ask  -18.33% +-  9.41 [ -36.78,   +0.12]  mid  -13.46%  move/mid 0.81  intrinsic legs 4
+[run] 2020    top-bottom      {'bid_ask': {'diff_pct': -26.91, 'se_pct': 13.98, 'lo95_pct': -54.31, 'hi95_pct': 0.49}, 'mid_to_mid': {'diff_pct': -26.88, 'se_pct': 14.53, 'lo95_pct': -55.36, 'hi95_pct': 1.6}}
+[run] 2022    top             n  60  bid/ask   -6.80% +-  9.12 [ -24.69,  +11.08]  mid   -3.31%  move/mid 0.94  intrinsic legs 15
+[run] 2022    middle          n 104  bid/ask  -12.70% +-  5.58 [ -23.64,   -1.76]  mid   -9.84%  move/mid 0.87  intrinsic legs 32
+[run] 2022    bottom          n   2  bid/ask  -24.11% +- 29.03 [ -81.01,  +32.79]  mid  -21.94%  move/mid 0.72  intrinsic legs 0
+[run] 2022    all             n 166  bid/ask  -10.70% +-  4.80 [ -20.12,   -1.29]  mid   -7.63%  move/mid 0.89  intrinsic legs 47
+[run] 2022    top_fed_days    n   8  bid/ask   -6.84% +- 23.55 [ -52.99,  +39.32]  mid   -4.34%  move/mid 0.94  intrinsic legs 4
+[run] 2022    top_other_days  n  52  bid/ask   -6.80% +-  9.97 [ -26.34,  +12.74]  mid   -3.15%  move/mid 0.94  intrinsic legs 11
+[run] 2022    top-bottom      {'bid_ask': {'diff_pct': 17.31, 'se_pct': 30.43, 'lo95_pct': -42.33, 'hi95_pct': 76.95}, 'mid_to_mid': {'diff_pct': 18.63, 'se_pct': 31.19, 'lo95_pct': -42.5, 'hi95_pct': 79.76}}
+[run] 2023    top             n  40  bid/ask  -24.79% +-  7.72 [ -39.91,   -9.66]  mid  -22.08%  move/mid 0.76  intrinsic legs 11
+[run] 2023    middle          n 189  bid/ask  -14.10% +-  4.70 [ -23.32,   -4.89]  mid  -11.62%  move/mid 0.85  intrinsic legs 46
+[run] 2023    bottom          n  17  bid/ask  +15.07% +- 24.43 [ -32.81,  +62.95]  mid  +20.06%  move/mid 1.22  intrinsic legs 3
+[run] 2023    all             n 246  bid/ask  -13.82% +-  4.19 [ -22.04,   -5.61]  mid  -11.13%  move/mid 0.86  intrinsic legs 60
+[run] 2023    top_fed_days    n   8  bid/ask   -8.08% +- 18.98 [ -45.29,  +29.12]  mid   -4.54%  move/mid 0.95  intrinsic legs 5
+[run] 2023    top_other_days  n  32  bid/ask  -28.96% +-  8.40 [ -45.42,  -12.51]  mid  -26.46%  move/mid 0.72  intrinsic legs 6
+[run] 2023    top-bottom      {'bid_ask': {'diff_pct': -39.86, 'se_pct': 25.62, 'lo95_pct': -90.08, 'hi95_pct': 10.36}, 'mid_to_mid': {'diff_pct': -42.14, 'se_pct': 26.73, 'lo95_pct': -94.53, 'hi95_pct': 10.25}}
+[run] WORD UNCLEAR -> the flag stays a forecast of range only, used as a slice

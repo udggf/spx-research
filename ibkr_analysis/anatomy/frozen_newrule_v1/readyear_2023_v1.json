@@ -1,0 +1,39 @@
+{
+ "year": 2023,
+ "windows": 70066,
+ "days": 364.9,
+ "logloss": 0.6885,
+ "PRIMARY candidate, decision-time price": {
+  "n": 1798,
+  "per_day": 4.93,
+  "win": 0.6151,
+  "price": 0.5562,
+  "mean": 0.072,
+  "t": 3.6,
+  "BTC": 0.1133,
+  "ETH": 0.0382,
+  "H1": 0.0944,
+  "H2": 0.0498,
+  "months_pos": "10/12"
+ },
+ "same trades, Amendment-1 price": {
+  "n": 1798,
+  "per_day": 4.93,
+  "win": 0.6151,
+  "price": 0.583,
+  "mean": 0.0244,
+  "t": 1.28,
+  "BTC": 0.0642,
+  "ETH": -0.0082,
+  "H1": 0.0439,
+  "H2": 0.005,
+  "months_pos": "7/12"
+ },
+ "H60>=3 alone": {
+  "n": 9927,
+  "win": 0.5515,
+  "mean": 0.0293
+ },
+ "made_money": true,
+ "reaches_bar": false
+}

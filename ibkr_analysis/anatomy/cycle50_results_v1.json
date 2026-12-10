@@ -1,0 +1,111 @@
+{
+ "setup": {
+  "stocks": 177,
+  "earnings_events": 4336,
+  "signals": 1877,
+  "signals_per_year": 234.6,
+  "drops": {
+   "no_session": 0,
+   "no_prices": 27,
+   "small": 2428,
+   "hold_past_file": 4
+  },
+  "median_surprise_pct": 7.58,
+  "swing_sd_R5_pct": 9.18
+ },
+ "discovery_2016_2021": {
+  "to the close of R+1": [
+   1251,
+   0.279,
+   3.18
+  ],
+  "to the close of R+5": [
+   1251,
+   0.563,
+   2.67
+  ],
+  "to the close of R+10": [
+   1251,
+   0.55,
+   2.4
+  ],
+  "up surprises, R+5": [
+   643,
+   0.723,
+   2.1
+  ],
+  "down surprises, R+5": [
+   608,
+   0.393,
+   1.6
+  ],
+  "R+5 without the 5 best weeks": 0.283,
+  "by year, R+5": {
+   "2016": [
+    177,
+    -0.092
+   ],
+   "2017": [
+    232,
+    0.724
+   ],
+   "2018": [
+    200,
+    -0.189
+   ],
+   "2019": [
+    229,
+    1.129
+   ],
+   "2020": [
+    167,
+    0.125
+   ],
+   "2021": [
+    246,
+    1.264
+   ]
+  },
+  "winners_pct_R+5": 52.4
+ },
+ "validation_2022_2023": {
+  "to the close of R+1": [
+   626,
+   0.163,
+   0.75
+  ],
+  "to the close of R+5": [
+   626,
+   -0.876,
+   -1.68
+  ],
+  "to the close of R+10": [
+   626,
+   -0.32,
+   -0.52
+  ],
+  "up surprises, R+5": [
+   322,
+   -0.128,
+   -0.25
+  ],
+  "down surprises, R+5": [
+   304,
+   -1.668,
+   -1.58
+  ],
+  "R+5 without the 5 best weeks": -1.349,
+  "by year, R+5": {
+   "2022": [
+    289,
+    -0.447
+   ],
+   "2023": [
+    337,
+    -1.244
+   ]
+  },
+  "winners_pct_R+5": 49.8
+ },
+ "verdict": "FAIL (the locked years stay closed)"
+}

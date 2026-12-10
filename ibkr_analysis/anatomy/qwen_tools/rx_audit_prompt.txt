@@ -1,0 +1,170 @@
+Audit this research code before its result is read. Report BLOCKING bugs (wrong result, look-ahead, mismatch with the written plan) and MINOR issues, each with the line, a concrete example and a fix. Be concise. Do not comment on whether the idea is good.
+
+=== PLAN (preregistration) ===
+# PREREG: T's past trades with the owner's reversal exit (5 Dec 2026, written before any run)
+
+Owner, 5 Dec 2026 (after T's 4 Dec trade went $3 against before winning): "when i entered a trade holding we switch for exit and so reversal signs or direction against us is then focus"; to "rerun only the exits with your reversal rule vs T's own exits, in option money": "yep sounds good". Claude. A check of an exit rule on trades that already exist: no model is fitted or tuned.
+
+## Trades
+Book T (frozen A-line tree, `ag_a16_score_train2_v1.py` arm T, SPY, the same selection that gave +12.78 cents a trade): its trades in folds 1-4, 1 Jan 2022 - 31 Oct 2025 (inside allowed dates; nothing from 2021 or after 19 Nov 2025; `holdout_2021.keep` applied). Entry unchanged: SPY close of the END-labelled bar `ent_m`; option bought in the option bar that starts at clock minute `ent_m` (`mi = ent_m - 570`), strike by `v3_opt.pick` (contracts that printed in the 15 minutes before; calls at or just below SPY, puts at or just above). Same-day expiry option minute bars (`su_out/opt`, trade prices, no quotes). Trades on days without an option file, or with no print in the entry minute, are dropped from all exits alike and counted.
+
+## Exits compared (the same trades, the same entry fill)
+- **A (T's own):** SPY decision at the close of bar `ex_m`; option sold in bar `mi = ex_m - 570`.
+- **B (owner's reversal, primary):** from the first bar after entry, at each bar close k a **reversal sign against the position** = (1) the 1-minute close is on the wrong side of the 1-minute middle line (mean of the last 20 closes of the day, at least 10 available), AND (2) among bars max(ent_m + 1, k - 4) .. k there is a candle against the position whose body is at least 2x the average body of the 20 bars before it (the "fast break" of the 3 Dec definition). Exit at the first sign; option sold in bar `mi = k - 570`. Also exit if the option's last print before the decision is at or below 50% of the entry price (loss cap), or at 15:55 (bar 955) at the latest.
+- **C (shown, not judged):** A or the reversal sign, whichever comes first (no cap).
+Not included from the 3 Dec definition: the stretch-at-the-band condition before the break and the "hold" confirmation (they are entry conditions or cost time; noted, not tested).
+
+## Fills and money
+Option result = (exit - entry - 0.015) / entry. Pessimistic: buy at the bar's high, sell at the bar's low. Fair: both at the bar's open. Exit with no later print that day: worth at expiry from the SPY close. SPY result for every trade in basis points (A and B) beside it.
+
+## Judged
+Paired difference B - A per trade (percentage points of premium). **B is better if** the mean difference is above 0 with a day-clustered bootstrap 95% lower bound above 0 at BOTH fill assumptions, and the difference has the same sign in at least 3 of 2022, 2023, 2024, 2025. Otherwise: "not shown". Also reported: how often the sign fires, median hold A vs B, exit reasons for B, B and A means by year, C.
+
+## Checks before the result is read
+A look-ahead test inside the script (signs recomputed with all prices after the decision minute spoiled, 300 random cases, must match 300 of 300); the SPY move of exit A recomputed from bars must match T's own `mv_c`; Qwen and Kimi read the code before the result is opened.
+
+=== CONVENTIONS ===
+SPY 1-minute bars are END-labelled: bar m covers clock minute m-1..m (m = minutes after midnight), column j = m - 571. Option bars are START-labelled: mi = minutes after 09:30, bar mi covers clock 09:30+mi..+1. A decision at the close of SPY bar m (clock m) is filled in option bar mi = m - 570. Option bars array Z['bars'][contract, mi, (open, high, low)], NaN when no trade. T's trades come from rx_dump (columns date_int, ent_m, ex_m, side +1 call / -1 put, mv_c = side*(close[ex_m]/close[ent_m]-1)*68000).
+
+=== v3_opt.py (shared helpers, already audited for v3) ===
+"""Shared option helpers for v3 (same-day option minute bars cached by v3_data_train2_v1.py). Amendment 3 (code audits by Qwen and Kimi).
+Minute index mi = minutes after 09:30 (option bars carry the START minute); the option bar right after the SPY decision at SPY index j is mi = j + 1."""
+import os
+import numpy as np
+OD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "su_out", "opt"); CACHE = {}; FEE = 0.015
+def day(d):
+    if d not in CACHE:
+        f = os.path.join(OD, f"{d}.npz"); CACHE.clear(); CACHE[d] = dict(np.load(f)) if os.path.exists(f) else None
+    return CACHE[d]
+
+
+def last_print(Z, i, mi, back=15):                                                               # last traded price (bar high as a cautious proxy of its close is not stored: use the bar's open/high/low mid) strictly BEFORE minute mi
+    for x in range(mi - 1, max(mi - 1 - back, -1), -1):
+        b = Z["bars"][i, x]
+        if np.isfinite(b[1]): return float((b[1] + b[2]) / 2)
+    return None
+
+
+def pick(Z, S, side, mi, itm=0.0):
+    """Strike chosen from contracts that traded in the 15 minutes BEFORE the decision (known then): calls at or just below S (0-0.3% in the money), puts at or just above;
+    if none inside the band, the nearest such contract (logged by the caller as 'outside band'). Returns (index, inside_band) or None."""
+    r = "C" if side > 0 else "P"; seen = np.isfinite(Z["bars"][:, max(mi - 15, 0):mi, 1]).any(1) if mi > 0 else np.zeros(len(Z["strike"]), bool)
+    idx = np.flatnonzero((Z["right"] == r) & seen)
+    if not len(idx): return None
+    K = Z["strike"][idx]; tgt = S * (1 - side * itm)
+    good = idx[(side * (tgt - K) >= 0) & (side * (tgt - K) <= 0.003 * S)] if itm == 0 else idx
+    cand = good if len(good) else idx; return int(cand[np.argmin(np.abs(Z["strike"][cand] - tgt))]), bool(len(good)) or itm > 0
+
+
+def entry(Z, i, mi):                                                                             # entry only in the minute after the signal (no lag): (pessimistic = high, optimistic = open) or None
+    b = Z["bars"][i, mi] if mi < 390 else None
+    return (float(b[1]), float(b[0])) if b is not None and np.isfinite(b[1]) else None
+
+
+def exit_(Z, i, mi, K, side, spy_close):                                                         # first print from minute mi on (pessimistic = low, optimistic = open); none left that day: worth exercised at the close
+    for x in range(mi, 390):
+        b = Z["bars"][i, x]
+        if np.isfinite(b[1]): return float(b[2]), float(b[0]), x, "print"
+    v = max(side * (spy_close - K), 0.0); return v, v, 390, "expiry_value"
+
+
+def run_legs(Z, i, K, side, legs, spy_close):
+    """legs: list of (entry_mi, exit_mi) in order; a later leg is taken only if its entry minute is after the previous leg's actual exit minute.
+    Returns dict: total pnl (pessimistic / optimistic), first entry prices, actual last exit minute, flags."""
+    pp = po = 0.0; first = None; end = -1; flags = []
+
+=== rx_exit_train2_v1.py (to audit) ===
+#!/usr/bin/env python3
+"""PREREG_2026-12-05_t-trades-reversal-exit_v1.md: book T's trades (Jan 2022 - Oct 2025) priced as same-day options with
+A = T's own exit, B = the owner's reversal sign against the position (or 50% loss cap, or 15:55), C = A or the sign, whichever first.
+SPY bars END-labelled (j = m - 571); option bars START-labelled (mi = minutes after 09:30); a decision at the close of SPY bar m trades in option bar mi = m - 570.
+Writes rx_out/rx_result.json and rx_out/rx_trades.parquet."""
+import os, sys, json
+import numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import holdout_2021 as HO
+import lw_common as LC
+import v3_opt as V
+OUT = os.path.join(HERE, "rx_out"); FEE = V.FEE; CAP = 0.50; LAST_M = 955
+T = pd.read_parquet(os.path.join(OUT, "t_trades.parquet")); T = T[HO.keep(T["date_int"].to_numpy())].reset_index(drop=True)
+r = LC.data("SPY").sort_values(["di", "m"]).reset_index(drop=True); r = r[r["di"] >= 20220101]
+px = LC.Px(r)
+O = r.pivot_table(index="di", columns="m", values="open").reindex(index=px.days, columns=range(571, 961)).to_numpy(float); C = px.CM
+
+
+def sign_at(o, c, j, ent_j, side):
+    """Reversal sign against the position at the close of bar j, using bars <= j only."""
+    w = c[max(0, j - 19):j + 1]
+    if np.isfinite(w).sum() < 10 or not np.isfinite(c[j]): return False
+    if not side * (c[j] - np.nanmean(w)) < 0: return False                       # close on the wrong side of the 1-minute middle line
+    for b in range(max(ent_j + 1, j - 4), j + 1):
+        body = c[b] - o[b]
+        if not np.isfinite(body) or not side * body < 0: continue                # a candle against the position
+        pb = np.abs(c[max(0, b - 20):b] - o[max(0, b - 20):b])
+        if np.isfinite(pb).sum() >= 10 and abs(body) >= 2.0 * np.nanmean(pb): return True
+    return False
+
+
+def money(fin, fout): return (fout - fin - FEE) / fin
+
+
+rows, drops, mv_bad, rng = [], {}, 0, np.random.default_rng(20261205)
+la_cases, la_bad = 0, 0
+for t in T.itertuples():
+    d, side, em, xm = int(t.date_int), int(t.side), int(t.ent_m), int(t.ex_m)
+    if d not in px.row: drops["no_spy_day"] = drops.get("no_spy_day", 0) + 1; continue
+    k = px.row[d]; o, c = O[k], C[k]; ej, xj = em - 571, xm - 571
+    mv = side * (c[xj] / c[ej] - 1.0) * 68000.0
+    if not abs(mv - t.mv_c) < 0.5: mv_bad += 1
+    Z = V.day(d)
+    if Z is None: drops["no_option_file"] = drops.get("no_option_file", 0) + 1; continue
+    mi_in = em - 570; S = float(c[ej]); pk = V.pick(Z, S, side, mi_in)
+    if pk is None: drops["no_contract"] = drops.get("no_contract", 0) + 1; continue
+    i = pk[0]; K = float(Z["strike"][i]); e = V.entry(Z, i, mi_in)
+    if e is None: drops["no_entry_print"] = drops.get("no_entry_print", 0) + 1; continue
+    p_in, f_in = e; spy_close = float(c[389])
+    xa = V.exit_(Z, i, xm - 570, K, side, spy_close)
+    bm, breason, cm = None, "close", None                                       # B: first sign / cap / 15:55; C: first sign or T's exit
+    for m in range(em + 1, LAST_M + 1):
+        j = m - 571; sg = sign_at(o, c, j, ej, side)
+        if cm is None and (sg or m == xm): cm = m
+        if bm is None:
+            lp = V.last_print(Z, i, m - 570)
+            if lp is not None and lp <= CAP * f_in: bm, breason = m, "cap"
+            elif sg: bm, breason = m, "reversal"
+            elif m == LAST_M: bm, breason = m, "close"
+            if bm is not None and la_cases < 300 and rng.random() < 0.3:     # look-ahead test: spoil every price after bar j
+                o2, c2 = o.copy(), c.copy(); o2[j + 1:] = np.nan; c2[j + 1:] = np.nan
+                for jj in range(max(ej + 1, j - 3), j + 1):
+                    la_cases += 1; la_bad += int(sign_at(o, c, jj, ej, side) != sign_at(o2, c2, jj, ej, side))
+        if bm is not None and cm is not None: break
+    if bm is None: bm, breason = min(em + 1, 959), "close"
+    if cm is None: cm = xm
+    xb = V.exit_(Z, i, bm - 570, K, side, spy_close); xc = V.exit_(Z, i, cm - 570, K, side, spy_close)
+    rows.append(dict(date_int=d, year=d // 10000, side=side, ent_m=em, ex_a=xm, ex_b=bm, ex_c=cm, b_reason=breason,
+                     A_p=money(p_in, xa[0]), A_f=money(f_in, xa[1]), B_p=money(p_in, xb[0]), B_f=money(f_in, xb[1]),
+                     C_p=money(p_in, xc[0]), C_f=money(f_in, xc[1]), spyA_bp=mv / 6.8, spyB_bp=side * (c[bm - 571] / c[ej] - 1.0) * 1e4, prem=f_in))
+R = pd.DataFrame(rows); R.to_parquet(os.path.join(OUT, "rx_trades.parquet"))
+assert la_bad == 0, f"look-ahead test failed {la_bad} of {la_cases}"
+
+
+def boot_lb(x, days, n=5000, q=5.0):
+    g = pd.Series(x).groupby(days); s, cnt = g.sum().to_numpy(), g.size().to_numpy(); b = np.random.default_rng(7)
+    idx = b.integers(0, len(s), size=(n, len(s))); return float(np.percentile(s[idx].sum(1) / cnt[idx].sum(1), q))
+
+
+res = {"trades_in": int(len(T)), "priced": int(len(R)), "drops": drops, "mv_check_mismatch": mv_bad, "lookahead_cases": la_cases, "lookahead_bad": la_bad,
+       "b_reason_share": R["b_reason"].value_counts(normalize=True).round(3).to_dict(),
+       "median_hold_A": float((R["ex_a"] - R["ent_m"]).median()), "median_hold_B": float((R["ex_b"] - R["ent_m"]).median()), "median_hold_C": float((R["ex_c"] - R["ent_m"]).median()),
+       "median_premium": float(R["prem"].median())}
+for f in ("p", "f"):
+    dlt = (R[f"B_{f}"] - R[f"A_{f}"]).to_numpy()
+    res[f"fill_{f}"] = {"A_mean": float(R[f"A_{f}"].mean()), "B_mean": float(R[f"B_{f}"].mean()), "C_mean": float(R[f"C_{f}"].mean()),
+                        "B_minus_A_mean": float(dlt.mean()), "B_minus_A_lb5_dayboot": boot_lb(dlt, R["date_int"].to_numpy()),
+                        "by_year": {int(y): {"A": float(g[f"A_{f}"].mean()), "B": float(g[f"B_{f}"].mean()), "C": float(g[f"C_{f}"].mean()), "B_minus_A": float((g[f"B_{f}"] - g[f"A_{f}"]).mean()), "n": int(len(g))} for y, g in R.groupby("year")}}
+res["spy_bp"] = {"A": float(R["spyA_bp"].mean()), "B": float(R["spyB_bp"].mean())}
+yrs = [res["fill_p"]["by_year"][y]["B_minus_A"] > 0 for y in (2022, 2023, 2024, 2025) if y in res["fill_p"]["by_year"]]
+yrs_f = [res["fill_f"]["by_year"][y]["B_minus_A"] > 0 for y in (2022, 2023, 2024, 2025) if y in res["fill_f"]["by_year"]]
+res["B_better"] = bool(all(res[f"fill_{f}"]["B_minus_A_mean"] > 0 and res[f"fill_{f}"]["B_minus_A_lb5_dayboot"] > 0 for f in ("p", "f")) and sum(yrs) >= 3 and sum(yrs_f) >= 3)
+json.dump(res, open(os.path.join(OUT, "rx_result.json"), "w"), indent=1)
+print("written rx_out/rx_result.json; priced", len(R), "of", len(T), "| drops", drops, "| mv mismatches", mv_bad, "| look-ahead", la_bad, "of", la_cases, flush=True)

@@ -1,0 +1,164 @@
+<title>v3.0 Tree Opened</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, figures as quiet panels; numbers in mono, verdicts carried by colour + words */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --ink:#15202b; --muted:#5b6670; --rule:#dde2e6;
+  --accent:#1f6f8b; --good:#2f8a4c; --bad:#b8433a; --zero:#8a949c; --hi:#e8f2f6;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11161b;--panel:#182028;--ink:#e6ebef;--muted:#9aa6b0;--rule:#2a343d;--accent:#5fb3d0;--good:#5cbf7a;--bad:#e07b70;--zero:#6d7880;--hi:#1d2a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161b;--panel:#182028;--ink:#e6ebef;--muted:#9aa6b0;--rule:#2a343d;--accent:#5fb3d0;--good:#5cbf7a;--bad:#e07b70;--zero:#6d7880;--hi:#1d2a33;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body)}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.9rem} h2{font-size:1.25rem}
+p{margin:0;max-width:65ch} .muted{color:var(--muted)}
+.eyebrow{font:500 .75rem var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fig{display:flex;flex-direction:column;gap:2px}
+.fig b{font:600 1.45rem var(--f-num);font-variant-numeric:tabular-nums}
+.fig span{color:var(--muted);font-size:.85rem;line-height:1.35}
+ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:6px} li{max-width:65ch}
+.neg{color:var(--bad)} .pos{color:var(--good)} .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.chain{display:flex;flex-direction:column;gap:8px;counter-reset:c}
+.chain div{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.chain div::before{counter-increment:c;content:counter(c);font:600 .85rem var(--f-num);color:var(--accent);border:1px solid var(--rule);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.chart{overflow-x:auto} svg text{fill:var(--muted);font:11px var(--f-num)} svg .lab{fill:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,11rem) 1fr 4.2rem;gap:8px;align-items:center;font-size:.88rem}
+.bar .track{position:relative;height:12px;background:var(--hi);border-radius:3px}
+.bar .fill{position:absolute;top:0;bottom:0;border-radius:3px}
+.bar .v{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mini{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+.mini.star{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.mini h3{margin:0;font:600 .9rem var(--f-body)} .mini p{font-size:.78rem;color:var(--muted)}
+.trades{display:flex;flex-direction:column;gap:6px}
+.trade{display:grid;grid-template-columns:6.2rem 3.2rem 2.6rem 1fr auto;gap:8px;align-items:baseline;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--rule)}
+.trade .r{font-family:var(--f-num);text-align:right}
+.pill{font:500 .72rem var(--f-num);padding:1px 6px;border-radius:999px;border:1px solid var(--rule)}
+@media (max-width:480px){.trade{grid-template-columns:5.6rem 2.8rem 2.4rem 1fr;}.trade .r.f{grid-column:2/-1;text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:8px">
+  <span class="eyebrow">SPY same-day options · short-term model · one real run, 5 Dec 2026</span>
+  <h1>v3.0 tree, opened up</h1>
+  <p>v3.0 failed its one run because your setups, as coded, carried no direction edge on SPY in 2022 to 2025. The learner saw that and stood aside. None of the pre-trained pieces broke; they were simply too weak to lift any group of setups above the cost of an option trade.</p>
+</header>
+
+<section>
+  <div class="figs" id="figs"></div>
+</section>
+
+<section>
+  <span class="eyebrow">What v3.0 was</span>
+  <ul>
+    <li><b>Where it looked:</b> your setup. A candle touches a level ($5 number, prior day or 2-day or week high/low, opening range) and closes back with a wick of at least 40% of its range, then the next candle pushes your way with a solid body. 1-minute candles 09:32 to 09:40, then 5-minute candles to 14:30.</li>
+    <li><b>What it read, all at once:</b> 23 inputs. Higher-timeframe trends and rejection wicks, the 20 EMA, risk size, level type, time of day, volume, the option's price before the decision, VIX and regime, and four pre-trained answers (level/break hold, "is the move cheap", the daily VIX model, and v2's read).</li>
+    <li><b>What it did:</b> your plan. Same-day option at the money, stop just past the wick tip, target 1.5 times the risk, 20-minute time stop, one quick re-entry, at most 2 a day.</li>
+    <li><b>What it learned:</b> a small tree, refitted every month on all earlier setups, predicted each setup's net option result. It traded only setups predicted above zero.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Why it failed, step by step</span>
+  <div class="chain">
+    <div><p><b>The setups went nowhere on average.</b> Across 1,764 setups, SPY's result was <span class="num">0.00</span> of the risk per trade. 2022 and 2023 were slightly positive, 2024 and 2025 slightly negative.</p></div>
+    <div><p><b>An option needs more than "nowhere".</b> At fair prices the average setup lost <span class="num neg">−1.6%</span> of premium; at the cautious prices written into the plan, <span class="num neg">−14.0%</span>. To profit, a group of setups had to beat the average by about 14 points.</p></div>
+    <div><p><b>No input could split the setups that much.</b> The best input moved the result by about 7 points between its top and bottom fifth. Most moved it by 1 to 3.</p></div>
+    <div><p><b>So the tree predicted a loss almost every time.</b> From June 2023 onward every monthly median prediction sat between −10% and −17%. It found 15 setups above zero, all but one in Feb to May 2023, and traded 14 of them at <span class="num neg">−23%</span>.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">What the tree predicted, month by month</span>
+  <div class="panel chart"><div id="months"></div>
+  <p class="muted" style="font-size:.82rem;margin-top:6px">Line: the median predicted net option result that month. Dots: the best single setup that month. Above the dashed zero line means the tree would trade it.</p></div>
+</section>
+
+<section>
+  <span class="eyebrow">Inside the setups</span>
+  <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+    <div><h2 style="font-size:1rem;margin-bottom:6px">By level, SPY result in units of risk</h2><div class="bars" id="levels"></div></div>
+    <div><h2 style="font-size:1rem;margin-bottom:6px">By year</h2><div class="bars" id="years"></div></div>
+    <ul id="misc"></ul>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">What the tree listened to</span>
+  <p>Share of the tree's splits by input, summed over five seeds. A large share does not mean an input was useful. v2's read took the most splits while carrying nothing, so the tree was splitting on noise there.</p>
+  <div class="panel"><div class="bars" id="imp"></div></div>
+</section>
+
+<section>
+  <span class="eyebrow">Did any input separate winners from losers?</span>
+  <p>Each panel splits the setups into fifths by one input, lowest on the left. Bars show SPY's result in units of risk. A useful input would rise steadily from left to right.</p>
+  <div class="multi" id="multi"></div>
+</section>
+
+<section>
+  <span class="eyebrow">The 15 setups it liked</span>
+  <p class="muted">Option result at fair and cautious prices, and SPY's result in units of risk. The tree traded 14 of these; one overlapped another trade.</p>
+  <div class="panel trades" id="trades"></div>
+</section>
+
+<section>
+  <span class="eyebrow">What this means for v3.1</span>
+  <ul>
+    <li>The touch-and-reject-then-push setup, traded over 20 minutes, has no edge on SPY in 2018 to 2025. Adding more inputs or a smarter learner cannot create one.</li>
+    <li>Real levels did no better than fake levels at the same distance. 2-day and week levels were positive, but on only 13 to 35 setups each.</li>
+    <li>The one useful input asked whether the coming move would be big enough for the option's price (step B). Its top fifth reached about +3% at fair prices.</li>
+    <li>Your same-side re-entry after an early stop showed +0.80 of the risk in a separate test, but only 13 times in two years.</li>
+    <li>v3.1, now being designed by Carbon and reviewed by Fable, starts from those last two signals and must beat v2 (the frozen tree, about break-even as real options) on the same period.</li>
+  </ul>
+</section>
+</div>
+<script>
+const D = {"base":{"n":1764,"n_scored":1408,"spy_R":-0.00048444413014557644,"opt_fair":-0.016259053648285587,"opt_cautious":-0.13998011519230508,"win_fair":0.45068027210884354},"by_year":{"2022":{"n":312,"spy_R":0.07142206476329714,"opt_fair":0.004882302268267442,"opt_cautious":-0.11788044334065144},"2023":{"n":482,"spy_R":0.040265718235508674,"opt_fair":-0.009118585975360874,"opt_cautious":-0.12880832940538833},"2024":{"n":487,"spy_R":-0.0435147170338629,"opt_fair":-0.03942992524001928,"opt_cautious":-0.15610260992629085},"2025":{"n":483,"spy_R":-0.04421253135765935,"opt_fair":-0.013678502921867251,"opt_cautious":-0.14914832105474554}},"by_level":{"d2_h":{"n":35,"spy_R":-0.002561209763941281,"opt_fair":0.05451800510730465},"d2_l":{"n":31,"spy_R":0.2461349857144324,"opt_fair":0.07847537693307799},"or_h":{"n":342,"spy_R":0.04948968399678625,"opt_fair":0.007514460266967951},"or_l":{"n":353,"spy_R":-0.006601078277322636,"opt_fair":-0.020920667897460197},"pd_c":{"n":232,"spy_R":-0.05942389101325058,"opt_fair":-0.024139868163684568},"pd_h":{"n":192,"spy_R":0.014551838532098496,"opt_fair":-0.011210559883640045},"pd_l":{"n":136,"spy_R":-0.004456004985263708,"opt_fair":-0.043603707505201206},"r5":{"n":413,"spy_R":-0.04781205509525622,"opt_fair":-0.03742788705959253},"wk_h":{"n":17,"spy_R":0.21850923677289003,"opt_fair":0.034499761206599054},"wk_l":{"n":13,"spy_R":0.3569027052397304,"opt_fair":0.02672426189878128}},"by_module":{"day":{"n":1634,"spy_R":0.01847893103421345,"opt_fair":-0.013163877828932719},"open":{"n":130,"spy_R":-0.2388394827344737,"opt_fair":-0.05516303279307475}},"by_side":{"put":{"n":751,"spy_R":-0.02873152968432141,"opt_fair":-0.02206763293411946},"call":{"n":1013,"spy_R":0.02045687990853758,"opt_fair":-0.011952792005974398}},"exit_mix":{"time":0.5833333333333334,"stop":0.2896825396825397,"target":0.12698412698412698},"reentry_share":0.18537414965986396,"pred_by_month":{"202302":{"median":-0.09764940714197648,"max":0.04283818127715029,"above0":1,"n":43},"202303":{"median":-0.10605857173984973,"max":0.09090419957519943,"above0":4,"n":60},"202304":{"median":-0.05377125281015604,"max":0.05652569829752223,"above0":8,"n":32},"202305":{"median":-0.12279803877503914,"max":0.026308609378333698,"above0":1,"n":33},"202306":{"median":-0.20124628617655893,"max":-0.0827700398852097,"above0":0,"n":36},"202307":{"median":-0.12747722126063757,"max":-0.04549010433052436,"above0":0,"n":34},"202308":{"median":-0.1434126472137235,"max":-0.007226935933679352,"above0":0,"n":59},"202309":{"median":-0.14639232464472934,"max":-0.029760097048083696,"above0":0,"n":31},"202310":{"median":-0.12999163579845913,"max":-0.04761527496811472,"above0":0,"n":32},"202311":{"median":-0.11203734915548244,"max":0.01014250988707132,"above0":1,"n":40},"202312":{"median":-0.14103903522289282,"max":-0.05006387646039401,"above0":0,"n":38},"202401":{"median":-0.13522357148922803,"max":-0.06998718239177863,"above0":0,"n":37},"202402":{"median":-0.14162992675559807,"max":-0.053130887195531974,"above0":0,"n":47},"202403":{"median":-0.1589479630892005,"max":-0.06686179860811871,"above0":0,"n":46},"202404":{"median":-0.14858331237120342,"max":-0.05531882305429725,"above0":0,"n":37},"202405":{"median":-0.1531453833206319,"max":-0.07115589639216521,"above0":0,"n":46},"202406":{"median":-0.14710370846031606,"max":-0.09705163818802182,"above0":0,"n":39},"202407":{"median":-0.16196190298030755,"max":-0.07013402261307554,"above0":0,"n":47},"202408":{"median":-0.12882270890177844,"max":-0.03170585473639053,"above0":0,"n":38},"202409":{"median":-0.11656051873151668,"max":-0.03758470607027533,"above0":0,"n":33},"202410":{"median":-0.1254176175084269,"max":-0.055636055826777886,"above0":0,"n":41},"202411":{"median":-0.14478040341695098,"max":-0.06867805598975336,"above0":0,"n":34},"202412":{"median":-0.16703968552673398,"max":-0.08361695741694515,"above0":0,"n":42},"202501":{"median":-0.14234747459633157,"max":-0.05798086163954118,"above0":0,"n":46},"202502":{"median":-0.14277308651399184,"max":-0.061988503987507874,"above0":0,"n":42},"202503":{"median":-0.1349482317317205,"max":-0.065163373510134,"above0":0,"n":48},"202504":{"median":-0.14693586780029977,"max":-0.0797234826520452,"above0":0,"n":64},"202505":{"median":-0.12434114718573562,"max":-0.06885275022742256,"above0":0,"n":47},"202506":{"median":-0.13956172804615413,"max":-0.05721875450848392,"above0":0,"n":55},"202507":{"median":-0.14599884298814947,"max":-0.06410215772818932,"above0":0,"n":41},"202508":{"median":-0.150647160386932,"max":-0.09056775709383015,"above0":0,"n":37},"202509":{"median":-0.1725377122875807,"max":-0.11334901885557896,"above0":0,"n":37},"202510":{"median":-0.13771852179572497,"max":-0.048973290549388926,"above0":0,"n":43},"202511":{"median":-0.1696843593365773,"max":-0.07580509698124108,"above0":0,"n":23}},"importance":{"n6_own":{"gain_pct":12.970293744404723,"splits_pct":12.370341913177104},"tr_h1":{"gain_pct":9.53643484047744,"splits_pct":9.68113714944295},"prem_rel":{"gain_pct":9.427802325820966,"splits_pct":8.144448713023435},"b_move":{"gain_pct":9.110301928792625,"splits_pct":8.797541298501729},"tod":{"gain_pct":8.365678574685914,"splits_pct":8.067614291202458},"a_break":{"gain_pct":6.638809465450289,"splits_pct":5.455243949289281},"vix":{"gain_pct":6.407895055214067,"splits_pct":6.1083365347675755},"tr_w":{"gain_pct":6.115388237334994,"splits_pct":6.799846331156358},"rj_w":{"gain_pct":4.8849460350202065,"splits_pct":5.339992316557818},"vix_up":{"gain_pct":4.601822004360525,"splits_pct":4.917402996542451},"vol5":{"gain_pct":4.219628267342629,"splits_pct":4.57164809834806},"vix_dv":{"gain_pct":3.7512411144623594,"splits_pct":4.149058778332693},"risk_u":{"gain_pct":3.66498308618909,"splits_pct":3.6112178255858627},"vix_vix3m":{"gain_pct":2.4542760008262623,"splits_pct":3.1502112946600076},"rawrisk_u":{"gain_pct":2.2751421209243596,"splits_pct":2.573953131002689},"rj_h4":{"gain_pct":2.1392386311877365,"splits_pct":2.4587014982712256},"lvl":{"gain_pct":1.9558753748463003,"splits_pct":2.151363810987322},"rv_terc":{"gain_pct":0.7307800654105273,"splits_pct":0.8835958509412216},"above200":{"gain_pct":0.3523700864392923,"splits_pct":0.3457548981943911},"ema_rej":{"gain_pct":0.1821045512152779,"splits_pct":0.2305032654629274},"open_mod":{"gain_pct":0.1712475730861633,"splits_pct":0.1152516327314637},"ema_side":{"gain_pct":0.043740916508253236,"splits_pct":0.0768344218209758},"a_hold":{"gain_pct":0,"splits_pct":0}},"inputs_by_fifth":{"tr_h1":{"n":1764,"spy_R":[-0.034344886557479984,0.10143322648613831,0.007251272229027343,-0.0020058848499913476,-0.074734033747773],"opt_fair":[-0.023539317465561798,0.007782926274321487,0.002555454486384015,-0.02203510241009395,-0.04600593023657777],"pred":[-0.15642136504156368,-0.13320217915363536,-0.13025295375691126,-0.12862475406030546,-0.15053258924606927]},"tr_w":{"n":1764,"spy_R":[0.041660993494367006,-0.03073409672932444,0.032093271385728574,0.000871147798205232,-0.04622124845376695],"opt_fair":[-0.010339284720203474,-0.023476545416066776,-0.011598086361442096,0.001606718057319155,-0.03747486592770091],"pred":[-0.14945468145368343,-0.14016335046975115,-0.13525838328002382,-0.1390501419516014,-0.13656761004038612]},"rj_w":{"n":1764,"spy_R":[-0.05711829322690112,0.021241151637888193,-0.025463464601762683,0.01730869662812675,0.04153892681426762],"opt_fair":[-0.03406511726201671,-0.017172408423961377,-0.00693996209636254,-0.016746949364697464,-0.006344431401608195],"pred":[-0.14740694302322493,-0.14502165685715676,-0.14439435120508592,-0.13174974995085345,-0.132407549535724]},"rj_h4":{"n":1764,"spy_R":[0.012139546418138067,-0.027420827288992724,-0.017393185669607285,0.04925672947584937,-0.01905238370379088],"opt_fair":[-0.016087875480257488,-0.02506146401381561,-0.015658869084096468,-0.004167419713092989,-0.020317939710606792],"pred":[-0.14524391150341742,-0.1361028115415325,-0.1386630679356829,-0.1467510555886986,-0.1336467299152014]},"ema_rej":{"n":1764,"spy_R":[0.026686995159550284,0.06107190192580652,-0.04223737036814224,-0.030786404688641876,-0.017275622923600846],"opt_fair":[-0.007970931126367679,0.005386194358888954,-0.04038809744587756,-0.013282304257096965,-0.02510848400269592],"pred":[-0.14284160852039746,-0.11992943427578297,-0.1446155362853732,-0.14899450299168385,-0.14204303986143735]},"risk_u":{"n":1764,"spy_R":[-0.013151686125511687,0.010212291552119182,0.09070763991810056,-0.08855634607617274,-0.0013757854035458218],"opt_fair":[-0.022594532104176068,-0.011812893648884173,0.011502795533155974,-0.03863855041472024,-0.019673442141700206],"pred":[-0.1366274678542973,-0.1331077753425074,-0.13402327202757877,-0.151482596942968,-0.1453773934503103]},"rawrisk_u":{"n":1764,"spy_R":[-0.004140776596248749,0.01882229832220545,0.031225689154827194,-0.046356394657024874,-0.001883206468580483],"opt_fair":[-0.01886637033132931,-0.005823372145350776,-0.008127283655122485,-0.03222068701763901,-0.016234518916368335],"pred":[-0.13622275138295264,-0.1329375704484551,-0.13580119199347024,-0.1534711876908245,-0.14269320607913608]},"tod":{"n":1764,"spy_R":[-0.07539964483572019,0.007595623151741002,-0.007667686023753072,0.047737619886394696,0.025291518043432257],"opt_fair":[-0.025877898586171844,-0.007978469420506252,-0.01244021585454126,-0.014792935249105039,-0.020194930893727505],"pred":[-0.13339805623785475,-0.13810471636882618,-0.12854293670986267,-0.1315957028460332,-0.16725029318242496]},"lvl":{"n":1764,"spy_R":[-0.04487597722960546,0.03463605348441415,-0.0022985227052224107,-0.020377692248372502,0.030488779015267725],"opt_fair":[-0.0409319212584407,0.0035907643715591816,-0.015635523435845514,-0.031015552470852834,0.002698730926691424],"pred":[-0.1538297668827967,-0.1318221591848425,-0.1423114787650263,-0.14313037880936308,-0.12743640649416976]},"prem_rel":{"n":1764,"spy_R":[-0.043727291575218985,0.04088342127875013,-0.004952099511994584,-0.05643308415997613,0.06179417707017103],"opt_fair":[-0.04931295298336412,-0.0010540976400620907,-0.022259748669450095,-0.009862456266531042,0.0011769881819421117],"pred":[-0.16681388050180293,-0.1309884023067341,-0.13141398755828235,-0.12722729636307137,-0.137872901378774]},"vix":{"n":1764,"spy_R":[0.02641637116384278,-0.05716206058010539,-0.03872205897173611,0.07368303846582008,-0.006745832583624568],"opt_fair":[-0.029519614419504427,-0.034357520448034105,-0.02867999334046767,0.01593340258834767,-0.004706729419764258],"pred":[-0.15045133908142536,-0.1488360390484248,-0.1342338346596862,-0.1210517959646668,-0.13597543209792634]},"vix_vix3m":{"n":1764,"spy_R":[0.00034998212235595825,-0.00021614445898797004,0.04841959646498048,-0.031574314922594,-0.01926280149785595],"opt_fair":[-0.03019492918786979,-0.02033575235584616,-0.005207202500106945,-0.024371826217048236,-0.0011542496203636693],"pred":[-0.15154172667260016,-0.13801533342596126,-0.13749290981617643,-0.1347761064919658,-0.13537637093550514]},"rv_terc":{"n":1764,"spy_R":[0.052643570437996626,-0.01304790243827633,0.035998060347223776,-0.04871467588045634,-0.02919792324617493],"opt_fair":[0.0024614316013537064,-0.02858898263117173,-0.015257018755832474,-0.03732350849379823,-0.0025843513362215583],"pred":[-0.11841562773043389,-0.14760630941060573,-0.13769736489867057,-0.15001276080584752,-0.14357662394423418]},"vol5":{"n":1764,"spy_R":[0.00027754896724910516,0.023432146901849575,-0.024718187140494577,-0.01833130018073675,0.01684891997134709],"opt_fair":[-0.021800246723420652,-0.007428728059089887,-0.0267659068267357,-0.007958528951358988,-0.017371622137418895],"pred":[-0.12970317894891584,-0.13138622069711306,-0.14535316262536133,-0.1485095376702629,-0.145559075894209]},"a_break":{"n":232,"spy_R":[-0.029999042299858492,-0.09636603783996323,-0.12038592148800645,-0.1804482127427415,-0.07253268418874836],"opt_fair":[-0.04321925203327476,-0.035650063558807864,-0.10805011187013476,-0.056201606585471034,-0.06610996338320241],"pred":[-0.13672805155079182,-0.14796452572092428,-0.16806549754855654,-0.14256042914864217,-0.16677633252927018]},"b_move":{"n":1146,"spy_R":[-0.04120435740096169,-0.07586334897479247,-0.05580557541379413,0.021514173417089794,0.16526087953060695],"opt_fair":[-0.04106321055920913,-0.03529934729646171,-0.03894704602373166,-0.004835445095549551,0.030296332433293077],"pred":[-0.1506014441915674,-0.14448734114416167,-0.14395759222723448,-0.12821670148324615,-0.11500020739914177]},"n6_own":{"n":1634,"spy_R":[-0.0075600139577903114,-0.03015240841530805,0.1515476502505669,-0.020521422226894473,-0.0005122125002519134],"opt_fair":[-0.015005063566096025,-0.026752029345458582,0.018880545573796672,-0.027998612511715683,-0.014846234116588357],"pred":[-0.13937118951839278,-0.14484179310828563,-0.12022553760894936,-0.1400863640869495,-0.1491802748381457]},"vix_up":{"n":1764,"spy_R":[-0.0036621936140983887,-0.02497057220630516,0.016238126899893613,-0.058511849806535614,0.06853164079878235],"opt_fair":[-0.0067961559620439895,-0.025122084147533547,-0.019169893624398783,-0.04509866811177326,0.014883287598723583],"pred":[-0.14351771253663417,-0.14713811846740288,-0.14211899585962942,-0.142379198156974,-0.12292119393899993]},"vix_dv":{"n":1764,"spy_R":[-0.05045680375176661,0.010699946761182983,0.06737225730810216,-0.04355450361353829,0.013709111261264182],"opt_fair":[-0.039066907922413935,-0.009178304651169417,0.003920918400581856,-0.023446311332194374,-0.01346749567660355],"pred":[-0.1511094219045265,-0.13816230573367172,-0.12212758766247868,-0.13356149899226288,-0.15294964614494994]}},"trades":[{"date":"20230217","time":"13:25","side":"put","level":"or_l","pred":0.04283818127715029,"opt_cautious":-0.3024193640492088,"opt_fair":-0.2284482310522738,"spy_R":-0.4203703703704234},{"date":"20230310","time":"12:10","side":"put","level":"r5","pred":0.012319667212509024,"opt_cautious":-0.3125000280206613,"opt_fair":-0.16272195287663999,"spy_R":-0.18000000000002578},{"date":"20230316","time":"12:50","side":"call","level":"d2_h","pred":0.012844388908649041,"opt_cautious":0.2527778003686746,"opt_fair":0.7947761316319618,"spy_R":1.4999999999999711},{"date":"20230329","time":"13:10","side":"call","level":"or_l","pred":0.09090419957519943,"opt_cautious":-0.10919538251725897,"opt_fair":0.06790122553772036,"spy_R":0.2466666666666884},{"date":"20230331","time":"11:00","side":"call","level":"or_h","pred":0.02635106203072851,"opt_cautious":0.17553192294793413,"opt_fair":0.18817203899989557,"spy_R":0.7380952380953154},{"date":"20230404","time":"09:37","side":"call","level":"pd_h","pred":0.015631264757089685,"opt_cautious":-0.3446969993487741,"opt_fair":-0.1785714601983832,"spy_R":-1},{"date":"20230404","time":"13:20","side":"call","level":"pd_l","pred":0.02517748597948946,"opt_cautious":0.05200003433227539,"opt_fair":0.06000002670288086,"spy_R":0.31132637853953904},{"date":"20230414","time":"09:50","side":"call","level":"pd_h","pred":0.042221078130251236,"opt_cautious":-0.6401274111881331,"opt_fair":-0.48239435055406715,"spy_R":-1},{"date":"20230421","time":"11:50","side":"put","level":"or_l","pred":0.02953236395239897,"opt_cautious":-0.6853932841771365,"opt_fair":-0.6511627812524821,"spy_R":-2},{"date":"20230424","time":"09:33","side":"put","level":"pd_h","pred":0.014162934994641097,"opt_cautious":-0.3897058782538329,"opt_fair":-0.31578954236989315,"spy_R":-2},{"date":"20230424","time":"09:38","side":"call","level":"pd_c","pred":0.018045533510892692,"opt_cautious":0.01171872791019219,"opt_fair":0.09126983817622653,"spy_R":0.4302325581395902},{"date":"20230424","time":"11:00","side":"put","level":"or_l","pred":0.004555148807366615,"opt_cautious":-0.03608251494724682,"opt_fair":0.1822916682576761,"spy_R":1.5},{"date":"20230426","time":"12:35","side":"put","level":"or_h","pred":0.05652569829752223,"opt_cautious":-0.16666670118518118,"opt_fair":-0.017647058328542756,"spy_R":0.08928571428563271},{"date":"20230517","time":"11:25","side":"put","level":"or_h","pred":0.026308609378333698,"opt_cautious":-0.6250000143051148,"opt_fair":-0.505681829049814,"spy_R":-0.7242798353909576},{"date":"20231121","time":"09:55","side":"call","level":"or_l","pred":0.01014250988707132,"opt_cautious":-0.14499999523162843,"opt_fair":-0.11616163912530726,"spy_R":-0.43023255813953337}]};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = v => (v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+'%';
+const r2 = v => (v>=0?'+':'−')+Math.abs(v).toFixed(2);
+const NAMES = {tr_h1:'1-hour trend, your side',tr_w:'Week trend, your side',rj_w:'Week rejection wicks',rj_h4:'Half-day rejection wicks',ema_rej:'Wick through the 20 EMA',ema_side:'Price on your side of 20 EMA',risk_u:'Risk size (clamped)',rawrisk_u:'Wick risk before clamp',tod:'Time of day',lvl:'Level type',prem_rel:'Option price before entry',vix:'VIX level',vix_vix3m:'VIX vs 3-month VIX',rv_terc:'Recent volatility level',above200:'SPY above 200-day',vol5:'Volume vs same time',open_mod:'Open module',a_break:'Step A: break holds',a_hold:'Step A: level holds',b_move:'Step B: move vs option price',n6_own:'v2 frozen tree read',vix_up:'VIX model: chance SPY up',vix_dv:'VIX model: VIX change'};
+const LV = {r5:'$5 round number',or_h:'Opening-range high',or_l:'Opening-range low',pd_h:'Prior-day high',pd_l:'Prior-day low',pd_c:'Prior-day close',d2_h:'2-day high',d2_l:'2-day low',wk_h:'Week high',wk_l:'Week low'};
+function render(){
+  const b=D.base;
+  document.getElementById('figs').innerHTML=[
+    [b.n.toLocaleString(),'real setups, Feb 2022 to Nov 2025'],
+    ['0.00 R','SPY result per setup (units of risk)'],
+    [pct(b.opt_fair)+' / '+pct(b.opt_cautious),'option result at fair / cautious prices'],
+    ['14','trades v3.0 took, at −23% each']
+  ].map(([v,t])=>`<div class="fig panel"><b>${v}</b><span>${t}</span></div>`).join('');
+  // monthly chart
+  const ms=Object.entries(D.pred_by_month); const W=Math.max(640,ms.length*18), H=210, L=46, T=12, B=30, R=8;
+  const ys=ms.flatMap(([,v])=>[v.median,v.max]); const lo=Math.min(-0.25,...ys), hi=Math.max(0.1,...ys);
+  const x=i=>L+i*(W-L-R)/(ms.length-1), y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Monthly predictions">`;
+  for(const g of [-0.2,-0.1,0,0.1]){ if(g<lo||g>hi) continue; s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="${css(g===0?'--zero':'--rule')}" ${g===0?'stroke-dasharray="4 3"':''}/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">${g===0?'0':pct(g)}</text>`; }
+  s+=`<polyline fill="none" stroke="${css('--accent')}" stroke-width="2" points="${ms.map(([,v],i)=>x(i)+','+y(v.median)).join(' ')}"/>`;
+  ms.forEach(([k,v],i)=>{ s+=`<circle cx="${x(i)}" cy="${y(v.max)}" r="3.2" fill="${css(v.max>0?'--good':'--zero')}"><title>${k}: best ${pct(v.max)}, median ${pct(v.median)}, ${v.above0} above zero</title></circle>`; if(k.endsWith('01')||i===0) s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle">${k.slice(0,4)}${k.endsWith('01')?'':'-'+k.slice(4)}</text>`; });
+  document.getElementById('months').innerHTML=s+'</svg>';
+  // bars helper
+  const bars=(el,rows,scale)=>{ document.getElementById(el).innerHTML=rows.map(([lab,v,note])=>{ const w=Math.min(50,Math.abs(v)/scale*50); const left=v>=0?50:50-w; return `<div class="bar"><span>${lab}${note?` <span class="muted">(${note})</span>`:''}</span><span class="track"><span class="fill" style="left:${left}%;width:${w}%;background:${css(v>=0?'--good':'--bad')}"></span><span style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:${css('--zero')}"></span></span><span class="v">${r2(v)}</span></div>`; }).join(''); };
+  bars('levels',Object.entries(D.by_level).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>[LV[k]||k,v.spy_R,'n '+v.n]),0.4);
+  bars('years',Object.entries(D.by_year).map(([k,v])=>[k,v.spy_R,'n '+v.n]),0.4);
+  const mo=D.by_module, si=D.by_side, ex=D.exit_mix;
+  document.getElementById('misc').innerHTML=`<li>Open module (09:32 to 09:40): <span class="num neg">${r2(mo.open.spy_R)} R</span> on ${mo.open.n} setups; the day module ${r2(mo.day.spy_R)} R on ${mo.day.n}.</li><li>Calls ${r2(si.call.spy_R)} R (${si.call.n}); puts ${r2(si.put.spy_R)} R (${si.put.n}).</li><li>How trades ended: time stop ${(ex.time*100).toFixed(0)}%, stop ${(ex.stop*100).toFixed(0)}%, target ${(ex.target*100).toFixed(0)}%. A re-entry followed ${(D.reentry_share*100).toFixed(0)}% of setups.</li>`;
+  const imp=Object.entries(D.importance).filter(([,v])=>v.gain_pct>=0.5);
+  document.getElementById('imp').innerHTML=imp.map(([k,v])=>`<div class="bar"><span>${NAMES[k]||k}</span><span class="track"><span class="fill" style="left:0;width:${v.gain_pct/14*100}%;background:${css(k==='n6_own'?'--bad':'--accent')}"></span></span><span class="v">${v.gain_pct.toFixed(1)}%</span></div>`).join('');
+  // small multiples
+  const order=Object.entries(D.inputs_by_fifth).sort((a,b)=>(b[1].spy_R[4]-b[1].spy_R[0])-(a[1].spy_R[4]-a[1].spy_R[0]));
+  document.getElementById('multi').innerHTML=order.map(([k,v])=>{ const w=180,h=64,bw=28,mid=h/2,sc=0.2; let sv=`<svg viewBox="0 0 ${w} ${h+14}" width="100%" role="img" aria-label="${NAMES[k]||k} by fifth"><line x1="0" x2="${w}" y1="${mid}" y2="${mid}" stroke="${css('--zero')}"/>`;
+    v.spy_R.forEach((r,i)=>{ const bh=Math.min(mid-2,Math.abs(r)/sc*(mid-2)); sv+=`<rect x="${6+i*36}" y="${r>=0?mid-bh:mid}" width="${bw}" height="${Math.max(bh,1)}" rx="2" fill="${css(r>=0?'--good':'--bad')}"><title>fifth ${i+1}: ${r2(r)} R, option ${pct(v.opt_fair[i])}</title></rect><text x="${6+i*36+bw/2}" y="${h+11}" text-anchor="middle">${r2(r)}</text>`; });
+    const spread=v.spy_R[4]-v.spy_R[0]; return `<div class="mini${k==='b_move'?' star':''}"><h3>${NAMES[k]||k}</h3>${sv}</svg><p>Top vs bottom fifth: ${r2(spread)} R; option ${pct(v.opt_fair[4])} vs ${pct(v.opt_fair[0])}${v.n<1500?' · '+v.n+' setups':''}</p></div>`; }).join('');
+  document.getElementById('trades').innerHTML=D.trades.map(t=>`<div class="trade"><span class="num">${t.date.slice(0,4)}-${t.date.slice(4,6)}-${t.date.slice(6)}</span><span class="num">${t.time}</span><span class="pill">${t.side}</span><span>${LV[t.level]||t.level}</span><span class="r f"><span class="${t.opt_fair>=0?'pos':'neg'}">${pct(t.opt_fair)}</span> / <span class="${t.opt_cautious>=0?'pos':'neg'}">${pct(t.opt_cautious)}</span> · ${r2(t.spy_R)} R</span></div>`).join('');
+}
+render();
+const mq=matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener&&mq.addEventListener('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>

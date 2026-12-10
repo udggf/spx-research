@@ -1,0 +1,142 @@
+<title>Full Read Post-Mortem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one reading column; verdict, five reasons, one before/after chart, then a stack of trade cards (5m day + 1m around the trade) */
+:root{--bg:#f5f6f8;--panel:#ffffff;--fg:#151a21;--muted:#5b6472;--line:#dde2e8;--accent:#2d5fc4;--up:#16926a;--down:#cf3f38;--sup:rgba(45,95,196,.13);--res:rgba(214,110,40,.15);--zig:#4f5662;--warn:#a86a00;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--panel:#171c23;--fg:#e6e9ee;--muted:#9aa3af;--line:#2a313b;--accent:#82a6ff;--up:#35c58f;--down:#f06b62;--sup:rgba(130,166,255,.17);--res:rgba(240,150,90,.17);--zig:#c4c8cf;--warn:#e0a640;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--panel:#171c23;--fg:#e6e9ee;--muted:#9aa3af;--line:#2a313b;--accent:#82a6ff;--up:#35c58f;--down:#f06b62;--sup:rgba(130,166,255,.17);--res:rgba(240,150,90,.17);--zig:#c4c8cf;--warn:#e0a640;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:24px;font-weight:600;margin:0;text-wrap:balance}h2{font-size:17px;font-weight:600;margin:0 0 8px;text-wrap:balance}h3{font-size:15px;font-weight:600;margin:0}
+p{margin:0}ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.muted{color:var(--muted)}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;color:var(--down);border:1px solid var(--down);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media (max-width:640px){.charts{grid-template-columns:1fr}}
+.cap{font-size:12px;color:var(--muted)}canvas{width:100%;height:240px;display:block}
+.meta{font-size:13px;color:var(--muted)}.res{font-family:var(--mono);font-weight:500}.neg{color:var(--down)}.pos{color:var(--up)}
+.news{font-size:12px;color:var(--warn);font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{font:inherit;font-size:13px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#cards{display:flex;flex-direction:column;gap:14px}
+svg text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+</style>
+<div class="wrap">
+  <header>
+    <div class="verdict">FAIL · BOTH ARMS</div>
+    <h1>Your full read, coded: one run on 2022–2025</h1>
+    <p class="muted">970 sessions, judged on the SPY move only (100 bp = 1%). Every check passed before the run: no look-ahead, the mirror test exact, planted moves found every time, three audits saying run.</p>
+  </header>
+
+  <section class="panel">
+    <h2>The result</h2>
+    <ul>
+      <li><b>Your weights (arm A):</b> 1,722 trades, about 1.8 a day. Average move <span class="mono neg">−0.05 bp</span>, wins 42%. Only 2025 was positive. Random minutes on the same days did better (<span class="mono">+0.69 bp</span>).</li>
+      <li><b>Learned weights (arm B):</b> 1,501 trades, average <span class="mono">+0.11 bp</span>, not significant, and no better than random minutes. The model learned weights of almost zero and traded in bursts on 223 days (up to 27 trades a day), so it is not a read.</li>
+      <li>Option selection was not started, because nothing passed.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Why it failed</h2>
+    <ul>
+      <li><b>It enters after the move.</b> In the 5 minutes before entry SPY had already moved <span class="mono">+10 bp</span> its way (median +7). After entry it moved about nothing. The code waits for the confirming candle (next candle closes beyond, 2 candles reclaim the mid band). You enter while the 1m is still dropping.</li>
+      <li><b>The clearer the read, the worse.</b> Clarity cut-off 0.3 → 0.7: <span class="mono">−0.02 → −0.63 bp</span>. The strongest signals are the most "already happened".</li>
+      <li><b>The loss is the entry, not the exit.</b> Holding a fixed 15 minutes gives <span class="mono">+0.13 bp</span>, against −0.05 with the exits. That is a coin flip either way.</li>
+      <li><b>Too many zones.</b> The charted trades had 10 to 35 zones live at entry, against your "up to 5 relevant". 86% of trades ended on "hit an opposing zone and closed back", after a median 5 minutes.</li>
+      <li><b>News days make the big losses.</b> 9 of the 12 worst trades were on FOMC afternoons or the April 2025 tariff swings. The read has no news filter.</li>
+    </ul>
+    <p class="muted" style="margin-top:10px">Was it the hard coding? Partly. The cut-offs were set by trade rate on 2019–2020, not tuned on these years, and the learned arm found nothing either. The likely culprit is a fixed rule: the confirming candle makes every entry late.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Before and after the entry (arm A)</h2>
+    <p class="cap">Average SPY move in the trade's direction, bp</p>
+    <div id="ba" style="overflow-x:auto"></div>
+  </section>
+
+  <section class="panel">
+    <h2>The fix I tried overnight: layer by layer, and entering earlier</h2>
+    <p class="muted" style="margin-bottom:8px">Run on 2019–2020 only, the years used to set the rules. 2022–2025 was not touched again. It is the step test Fable and Carbon suggested, with "early" (no confirming candle) split from "late". It shows the average 5-minute move after entry.</p>
+    <ul>
+      <li>Candle story away from any level: <span class="mono">+0.36 bp</span></li>
+      <li>Plus at a level: <span class="mono">+0.13 bp</span></li>
+      <li>Plus the 1m clarity signs: <span class="mono">+0.01 bp</span></li>
+      <li>Plus the trend not against: <span class="mono">+0.04 bp</span> (2019 negative)</li>
+      <li>Entering early instead of late changed it by <span class="mono">+0.07 bp</span>, not significant.</li>
+    </ul>
+    <p style="margin-top:10px">Each layer of the coded read makes it no better, and the clarity signs make it slightly worse: they fire after the price has already moved your way. Every number is under half a basis point, far below what an option needs. So I did not build a new version from it.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What comes next</h2>
+    <ul>
+      <li><b>Your real entries.</b> The plan already lists this check. Run the code on your 450 moomoo/IBKR entries: does it see a story at those minutes, and does SPY move your way in the 5 minutes after? If SPY moves your way at your entries but not at the code's, your edge is in timing or judgement the rules miss. It needs your OK, because your records stay on the laptop.</li>
+      <li>Zones capped at 5 and a news filter (FOMC, CPI) are worth keeping in any next version, but they cannot rescue a read that shows no direction.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The trades</h2>
+    <p class="muted" style="margin-bottom:10px">Each card shows the 5m day up to the exit, and the 1m from an hour before entry to just after the exit. The blue line is the entry, with ▲ for a call and ▼ for a put; the grey line is the exit. Bands are the zones the code had at entry: blue floors, orange ceilings. Dashed lines are the swing and day-extreme levels.</p>
+    <div class="tabs" role="group" aria-label="Which trades">
+      <button id="t-aw" aria-pressed="true">Arm A worst 12</button><button id="t-ab" aria-pressed="false">Arm A best 4</button><button id="t-bw" aria-pressed="false">Arm B worst 6</button><button id="t-bb" aria-pressed="false">Arm B best 2</button>
+    </div>
+  </section>
+  <div id="cards"></div>
+</div>
+<script>
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const TR=t=>t>0?"up":(t<0?"down":"sideways");
+const NEWS={20220921:"FOMC decision day (statement 14:00)",20220615:"FOMC decision day (statement 14:00)",20221214:"FOMC decision day (statement 14:00)",20221102:"FOMC decision day (statement 14:00)",20220406:"FOMC minutes (14:00)",20250407:"Tariff sell-off, headline swings all day",20250409:"Tariff pause announced (about 13:18)",20230207:"Powell speaking (about 12:40)"};
+function c5(b){const o=[];let c=null;for(const x of b){const k=Math.ceil(x[0]/5)*5;if(!c||c[0]!==k){if(c)o.push(c);c=[k,x[1],x[2],x[3],x[4],1]}else{c[2]=Math.max(c[2],x[2]);c[3]=Math.min(c[3],x[3]);c[4]=x[4];c[5]++}}if(c)o.push(c);return o}
+function draw(cv,bars,tf,t,zones){
+  const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;const g=cv.getContext("2d");g.setTransform(dp,0,0,dp,0,0);
+  const W=r.width,H=r.height,L=4,R=52,T=8,B=20;let lo=Math.min(...bars.map(b=>b[3])),hi=Math.max(...bars.map(b=>b[2]));const pd=(hi-lo)*.06||.1;lo-=pd;hi+=pd;
+  const m0=bars[0][0]-tf,m1=bars[bars.length-1][0]+tf,X=m=>L+(m-m0)/(m1-m0)*(W-L-R),Y=p=>T+(hi-p)/(hi-lo)*(H-T-B),bw=Math.max(1.2,(W-L-R)/((m1-m0)/tf)*.62);
+  for(const z of zones){if(z.hi<lo||z.lo>hi)continue;
+    if(z.kind==="zone5"||z.kind==="zone1"){const y0=Y(Math.min(hi,z.hi)),y1=Y(Math.max(lo,z.lo));g.fillStyle=css(z.side>0?"--sup":"--res");g.fillRect(L,y0-1,W-R-L,Math.max(2,y1-y0+2))}
+    else{g.strokeStyle=css(z.side>0?"--accent":"--warn");g.globalAlpha=.55;g.setLineDash([3,3]);g.beginPath();g.moveTo(L,Y(z.lo));g.lineTo(W-R,Y(z.lo));g.stroke();g.setLineDash([]);g.globalAlpha=1}}
+  g.font="11px "+css("--mono");g.fillStyle=css("--muted");g.strokeStyle=css("--line");g.lineWidth=1;g.textBaseline="middle";g.textAlign="left";
+  const sp=hi-lo,st=sp>16?4:sp>8?2:sp>4?1:sp>1.5?.5:.25;
+  for(let p=Math.ceil(lo/st)*st;p<=hi;p+=st){g.beginPath();g.moveTo(L,Y(p));g.lineTo(W-R,Y(p));g.stroke();g.fillText(p.toFixed(2),W-R+4,Y(p))}
+  g.textAlign="center";g.textBaseline="top";const ts=(m1-m0)>200?60:(m1-m0)>80?30:15;for(let m=Math.ceil(m0/ts)*ts;m<m1;m+=ts)g.fillText(hm(m),X(m),H-B+5);
+  for(const b of bars){const col=b[4]>=b[1]?css("--up"):css("--down"),x=X(b[0]-tf/2);g.strokeStyle=col;g.beginPath();g.moveTo(x,Y(b[2]));g.lineTo(x,Y(b[3]));g.stroke();g.fillStyle=col;const y0=Y(Math.max(b[1],b[4])),y1=Y(Math.min(b[1],b[4]));g.fillRect(x-bw/2,y0,bw,Math.max(1,y1-y0))}
+  g.lineWidth=2;g.strokeStyle=css("--accent");g.beginPath();g.moveTo(X(t.m),T);g.lineTo(X(t.m),H-B);g.stroke();
+  g.strokeStyle=css("--muted");g.beginPath();g.moveTo(X(t.exit_m),T);g.lineTo(X(t.exit_m),H-B);g.stroke();
+  g.fillStyle=css("--accent");g.font="14px sans-serif";g.textAlign="center";g.textBaseline=t.side>0?"top":"bottom";g.fillText(t.side>0?"▲":"▼",X(t.m),t.side>0?T:H-B)}
+function beforeAfter(){
+  const d=[["5 min before entry",10.42],["5 min after",0.22],["15 min after",0.13],["30 min after",-0.08]];
+  const W=520,H=190,L=150,R=56,T=10,rowH=40,mx=12,X=v=>L+(v+1)/(mx+1)*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Move before entry about 10 bp, after entry about zero">`;
+  s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T-4}" y2="${T+rowH*4}" stroke="var(--line)"/>`;
+  d.forEach(([k,v],i)=>{const y=T+i*rowH,x0=X(Math.min(0,v)),x1=X(Math.max(0,v));
+    s+=`<text x="0" y="${y+18}" style="font-family:var(--sans);font-size:13px;fill:var(--fg)">${k}</text>`;
+    s+=`<rect x="${x0}" y="${y+6}" width="${Math.max(2,x1-x0)}" height="18" rx="3" fill="${i?"var(--muted)":"var(--accent)"}"/>`;
+    s+=`<text x="${x1+6}" y="${y+19}">${v>0?"+":""}${v.toFixed(2)}</text>`});
+  document.getElementById("ba").innerHTML=s+"</svg>"}
+beforeAfter();
+let DATA=[],sel="aw";const cards=document.getElementById("cards");
+function render(){
+  cards.textContent="";const arm=sel[0]==="a"?"A":"B",grp=sel[1]==="w"?"worst":"best";
+  for(const t of DATA.filter(x=>x.arm===arm&&x.group===grp)){
+    const p=document.createElement("div");p.className="panel";const h=document.createElement("h3");
+    const ds=String(t.d).replace(/(\d{4})(\d{2})(\d{2})/,"$3/$2/$1");
+    h.textContent=`${ds} · ${t.side>0?"Call":"Put"} · ${hm(t.m)} → ${hm(t.exit_m)} New York`;
+    const res=document.createElement("div");res.className="res "+(t.bp<0?"neg":"pos");res.textContent=`${t.bp>0?"+":""}${(t.bp/100).toFixed(2)}% SPY move · exit: ${({stop:"5m close past the level",ceiling:"opposing zone, closed back",time:"15 minutes",opposite:"opposite signal",close:"market close"})[t.reason]||t.reason}`;
+    const m=document.createElement("div");m.className="meta";
+    m.textContent=`${t.verdict} on ${t.tf}m · score ${t.score} · trend 1m/5m/15m ${TR(t.trend[0])}/${TR(t.trend[1])}/${TR(t.trend[2])} · level tested ${t.tests}x · ${t.zones.length} zones live · fixed 15 min: ${t.f15===null?"n/a":(t.f15/100).toFixed(2)+"%"}`;
+    p.append(h,res,m);
+    if(NEWS[t.d]){const n=document.createElement("div");n.className="news";n.textContent="News: "+NEWS[t.d];p.append(n)}
+    const ch=document.createElement("div");ch.className="charts";const a=document.createElement("div"),b=document.createElement("div");
+    const ca=document.createElement("div");ca.className="cap";ca.textContent="5-minute, the day to the exit";const cva=document.createElement("canvas");a.append(ca,cva);
+    const cb=document.createElement("div");cb.className="cap";cb.textContent="1-minute, an hour before entry to the exit";const cvb=document.createElement("canvas");b.append(cb,cvb);
+    ch.append(a,b);p.append(ch);cards.appendChild(p);
+    const upto=t.bars.filter(x=>x[0]<=t.exit_m+10),five=c5(upto),one=upto.filter(x=>x[0]>t.m-60);
+    const go=()=>{draw(cva,five,5,t,t.zones.filter(z=>z.kind!=="zone1"));draw(cvb,one,1,t,t.zones)};requestAnimationFrame(go);addEventListener("resize",go)}}
+for(const k of ["aw","ab","bw","bb"])document.getElementById("t-"+k).addEventListener("click",()=>{sel=k;for(const j of ["aw","ab","bw","bb"])document.getElementById("t-"+j).setAttribute("aria-pressed",String(j===k));render()});
+fetch("trades.json").then(r=>r.json()).then(j=>{DATA=j;render()}).catch(()=>{cards.textContent="The trade data did not load. Reload the page."});
+</script>

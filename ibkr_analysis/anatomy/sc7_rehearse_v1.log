@@ -1,0 +1,35 @@
+05:48:58 spy days 1000 half 7
+05:48:59 es
+05:49:09 moomoo
+05:49:28 opra expiry days 614
+05:49:29 flow, calendars, gamma
+05:49:29 minute-level done 32
+05:49:36 1m factors 23 38
+05:49:37 5m factors 40 40
+05:49:38 15m factors 37 40
+05:49:40 30m factors 34 42
+05:49:41 60m factors 33 43
+05:49:41 daily factors 43
+05:49:41 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 43
+05:49:41 fs2 build done 1000 days 43
+05:49:42 daily factors 44
+05:49:48 intraday T01-T30 50
+05:50:02 skew days 614 64
+05:50:04 T34-T40 66
+05:50:14 T41-C55 76
+05:50:16 bar-series factors 78
+05:50:57 table (64545, 673) columns 673 finite share 0.896 119
+05:51:07 prep A {'numbers_with_cut': 645, 'numbers': 645, 'ids_with_cut': 116, 'rows': 112970, 'train_rows': 64545, 'judged_rows': 48425, 'lambda_grid': [64.545, 204.10921157556805, 645.45, 2041.0921157556804, 6454.5, 20410.921157556804, 64545.0, 204109.21157556804, 645450.0, 2041092.1157556803, 6454500.0, 20410921.157556806, 64545000.0], 'precompute_seconds': 0.6}
+05:51:10 rehearsal b A|H60|all PASS (power rule) 0 PASS (run rule) 0 of 20 s/eval 0.135
+05:51:10 rehearsal c A {'guard_refuses': {'cut': True, 'ridge_gram': True, 'ridge_xty': True, 'lambda': True, 'threshold': True, 'held_out_cut': True, 'held_out_ridge': True, 'held_out_lambda': True, 'held_out_threshold': True}, 'wild': {'checks': {'lambda_index': True, 'cv': True, 'weights': True, 'intercept': True, 'thresholds': True, 'out_of_fold': True, 'judged_predictions': True}, 'all_equal': True, 'lambda_index': 0}}
+06:00:02 calibrated A|H60|all strength bp/vote 0.0508 path [[0.425, 35.3184], [0.10625, 7.9624], [0.04537, 2.7945], [0.06943, 4.8839], [0.05612, 3.7912], [0.05046, 3.3031], [0.05322, 3.5684], [0.05182, 3.5103], [0.05114, 3.4557], [0.0508, 3.4047]] 531
+06:04:45 power A|H60|all {'power': 0.482, 'draws': 500, 'edge_bp': 3.4, 'alpha': 0.005, 'strength_bp_per_vote': 0.0508, 'median_judged_gap': 3.175, 'median_se': 1.229, 'lambda_index_counts': {0: 21, 1: 4, 2: 8, 4: 6, 5: 8, 6: 9, 7: 50, 8: 79, 9: 236, 10: 79}, 'seconds_per_fit': 0.567}
+06:04:46 smoke luck {'cell': 'A|H60|all', 'word': 'FAIL', 'luck': {'shuffles': 5, 'seed': 1212, 'usable': 5, 'p95': 1.5052399999999997, 'median': -0.1472, 'share_ge_observed': 0.4, 'above_p95': False}, 'keys': ['WORD', 'WORD_power', 'above_sc6', 'alpha', 'cv', 'edge_bp', 'gamma', 'gap_bp', 'gap_raw', 'intercept', 'lambda_chosen', 'lambda_grid_value', 'lambda_index', 'long_vs_always_up', 'luck', 'n_features', 'n_ids', 'n_long', 'n_short', 'p_one_sided', 'range95', 'sc6_gap_bp', 'se', 'thresholds_p80_p20', 'top20_weights', 'years'], 'seconds': 0.8}
+06:04:51 prep B {'numbers_with_cut': 668, 'numbers': 673, 'ids_with_cut': 124, 'rows': 64220, 'train_rows': 32110, 'judged_rows': 32110, 'lambda_grid': [32.11, 101.54073566800668, 321.1, 1015.4073566800665, 3211.0, 10154.073566800667, 32110.0, 101540.73566800666, 321100.0, 1015407.3566800666, 3211000.0, 10154073.566800665, 32110000.0], 'precompute_seconds': 0.3}
+06:04:53 rehearsal b B|H60|all PASS (power rule) 0 PASS (run rule) 0 of 20 s/eval 0.065
+06:04:53 rehearsal c B {'guard_refuses': {'cut': True, 'ridge_gram': True, 'ridge_xty': True, 'lambda': True, 'threshold': True, 'held_out_cut': True, 'held_out_ridge': True, 'held_out_lambda': True, 'held_out_threshold': True}, 'wild': {'checks': {'lambda_index': True, 'cv': True, 'weights': True, 'intercept': True, 'thresholds': True, 'out_of_fold': True, 'judged_predictions': True}, 'all_equal': True, 'lambda_index': 1}}
+06:08:58 calibrated B|H60|all strength bp/vote 0.05998 path [[0.425, 31.4272], [0.10625, 6.9676], [0.05185, 2.8245], [0.07422, 4.3771], [0.06203, 3.6903], [0.05671, 3.1956], [0.05931, 3.3613], [0.06066, 3.5917], [0.05998, 3.4077]] 245
+06:11:17 power B|H60|all {'power': 0.41, 'draws': 500, 'edge_bp': 3.4, 'alpha': 0.005, 'strength_bp_per_vote': 0.05998, 'median_judged_gap': 3.545, 'median_se': 1.558, 'lambda_index_counts': {0: 29, 1: 11, 2: 10, 3: 8, 4: 14, 5: 12, 6: 13, 7: 22, 8: 64, 9: 197, 10: 119, 11: 1}, 'seconds_per_fit': 0.278}
+06:11:17 smoke option look {'days': [np.str_('2023-01-03'), np.str_('2023-01-04'), np.str_('2023-01-05'), np.str_('2023-01-06'), np.str_('2023-01-09')], 'trades': 30, 'priced': {'ATM': 30, 'ITM1': 30}, 'missing': {'ATM': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}, 'ITM1': {'no_close': 0, 'no_strike': 0, 'no_entry': 0, 'no_exit': 0}}, 'clstat_n': {'ATM': 30, 'ITM1': 30}, 'seconds': 0.3}
+06:11:17 REHEARSAL {'power': {'A|H60|all': 0.482, 'B|H60|all': 0.41}, 'under_50': ['A|H60|all', 'B|H60|all'], 'a_cells': [], 'a_draws': 0, 'a_mean_power': None, 'a_binomial_2_5pct_quantile': None, 'a_PASS': 0, 'a_no_cell_zero': True, 'a_path_exact': True, 'a_met': False, 'b_PASS_power_rule': 0, 'b_PASS_run_rule': 0, 'b_met': True, 'c_met': True}
+06:11:17 run estimate {'build_seconds': 209, 'fits': 402, 'seconds_per_fit': {'A|H60|all': 0.567, 'B|H60|all': 0.278}, 'option_look_seconds': 240, 'total_seconds': 619}

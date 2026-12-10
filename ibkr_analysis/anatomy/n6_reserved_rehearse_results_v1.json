@@ -1,0 +1,932 @@
+{
+ "checks": {
+  "stats_reproduce_gate_pooled": {
+   "gate_stats_dict_identical": true,
+   "weekly_bootstrap_p_stretch_alone": 0.0842,
+   "pooled_p_with_empty_stretch": 0.0842,
+   "gate_p": 0.0842,
+   "without_two_best_days_c": 5197.4,
+   "gate_without_two_best_days_c": 5197.4,
+   "mean_after_cost_c": 9.0,
+   "se_day_c": 6.02,
+   "t_by_day": 1.5,
+   "t_by_week": 1.38,
+   "ten_best_days_share_pct": 101.8,
+   "plan_section_17": {
+    "after_cost": 9.0,
+    "se": 6.0,
+    "t_by_day": 1.5,
+    "t_by_week": 1.38,
+    "p_boot": 0.084,
+    "wo2": 5197.4,
+    "ten_best_share_pct": 102
+   },
+   "pass": true
+  },
+  "corrected_permutation_on_gate_trades": {
+   "draws": 10000,
+   "real_mean_before_cost_c": 18.0,
+   "perm_mean_c": -0.055,
+   "perm_sd_c": 4.5,
+   "p_after_cost": 0.0228,
+   "p_before_cost": 0.0001,
+   "antigravity_p_after_cost_counted_days": 0.0257,
+   "pass": true
+  },
+  "coin_20_seeds": {
+   "runs": [
+    {
+     "seed": 5001,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 4.86,
+     "pooled_p": 0.057
+    },
+    {
+     "seed": 5002,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -1.01,
+     "pooled_p": 0.1979
+    },
+    {
+     "seed": 5003,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -0.09,
+     "pooled_p": 0.2037
+    },
+    {
+     "seed": 5004,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 8.83,
+     "pooled_p": 0.04
+    },
+    {
+     "seed": 5005,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -7.0,
+     "pooled_p": 0.3912
+    },
+    {
+     "seed": 5006,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -7.22,
+     "pooled_p": 0.4213
+    },
+    {
+     "seed": 5007,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 2.37,
+     "pooled_p": 0.2292
+    },
+    {
+     "seed": 5008,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -6.14,
+     "pooled_p": 0.3802
+    },
+    {
+     "seed": 5009,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -8.35,
+     "pooled_p": 0.4758
+    },
+    {
+     "seed": 5010,
+     "word": "CONTRADICTED",
+     "stretch_mean": -11.97,
+     "pooled_p": 0.6361
+    },
+    {
+     "seed": 5011,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -5.47,
+     "pooled_p": 0.3316
+    },
+    {
+     "seed": 5012,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -5.41,
+     "pooled_p": 0.3326
+    },
+    {
+     "seed": 5013,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -3.05,
+     "pooled_p": 0.2648
+    },
+    {
+     "seed": 5014,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -3.0,
+     "pooled_p": 0.2548
+    },
+    {
+     "seed": 5015,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -6.29,
+     "pooled_p": 0.369
+    },
+    {
+     "seed": 5016,
+     "word": "CONFIRMED",
+     "stretch_mean": 10.48,
+     "pooled_p": 0.0044
+    },
+    {
+     "seed": 5017,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -1.53,
+     "pooled_p": 0.1816
+    },
+    {
+     "seed": 5018,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 1.63,
+     "pooled_p": 0.1235
+    },
+    {
+     "seed": 5019,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 9.09,
+     "pooled_p": 0.0542
+    },
+    {
+     "seed": 5020,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 2.82,
+     "pooled_p": 0.112
+    }
+   ],
+   "confirmed": 1,
+   "pass": true
+  },
+  "shares_cost_gate_trades_as_stretch": {
+   "mean_after_2c": 16.0,
+   "expected_gate_before_cost_less_2": 16.0,
+   "se_day_c": 6.02,
+   "se_day_at_9c": 6.02,
+   "t_by_day": 2.66,
+   "t_by_week": 2.45,
+   "weekly_bootstrap_p_line": 0.0053,
+   "weekly_bootstrap_p_word": 0.0053,
+   "total_after_2c": 14509.1,
+   "expected_total": 14509.1,
+   "word": "CONFIRMED",
+   "word_in_analyse": "CONFIRMED",
+   "basis": "stretch alone",
+   "alpha": 0.05,
+   "pass": true
+  },
+  "coin_20_seeds_shares_cost": {
+   "runs": [
+    {
+     "seed": 6001,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 7.52,
+     "stretch_p": 0.0888
+    },
+    {
+     "seed": 6002,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 6.79,
+     "stretch_p": 0.1304
+    },
+    {
+     "seed": 6003,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -4.02,
+     "stretch_p": 0.7857
+    },
+    {
+     "seed": 6004,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 3.49,
+     "stretch_p": 0.2932
+    },
+    {
+     "seed": 6005,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -0.35,
+     "stretch_p": 0.5236
+    },
+    {
+     "seed": 6006,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 3.64,
+     "stretch_p": 0.2674
+    },
+    {
+     "seed": 6007,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -1.53,
+     "stretch_p": 0.598
+    },
+    {
+     "seed": 6008,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -0.25,
+     "stretch_p": 0.5168
+    },
+    {
+     "seed": 6009,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 5.7,
+     "stretch_p": 0.1321
+    },
+    {
+     "seed": 6010,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -5.88,
+     "stretch_p": 0.8362
+    },
+    {
+     "seed": 6011,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 1.53,
+     "stretch_p": 0.4079
+    },
+    {
+     "seed": 6012,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 5.6,
+     "stretch_p": 0.1872
+    },
+    {
+     "seed": 6013,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -6.54,
+     "stretch_p": 0.8815
+    },
+    {
+     "seed": 6014,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 2.66,
+     "stretch_p": 0.3636
+    },
+    {
+     "seed": 6015,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -2.41,
+     "stretch_p": 0.6007
+    },
+    {
+     "seed": 6016,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -9.23,
+     "stretch_p": 0.947
+    },
+    {
+     "seed": 6017,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -0.07,
+     "stretch_p": 0.5102
+    },
+    {
+     "seed": 6018,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -9.54,
+     "stretch_p": 0.9593
+    },
+    {
+     "seed": 6019,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": -3.8,
+     "stretch_p": 0.7683
+    },
+    {
+     "seed": 6020,
+     "word": "NOT CONFIRMED",
+     "stretch_mean": 9.8,
+     "stretch_p": 0.052
+    }
+   ],
+   "confirmed": 0,
+   "pass": true
+  },
+  "marker_and_read_only_result": {
+   "first_marker_created": true,
+   "second_marker_refused": true,
+   "result_mode_octal": "0o444",
+   "result_write_refused": true,
+   "second_result_refused": true,
+   "result_unchanged": true,
+   "pass": true
+  },
+  "option_code_on_synthetic_chain": {
+   "summary": {
+    "chain": "/home/replay/mm/ag_work/n6_reserved/chain_test_0i4kzz7p",
+    "timing_check_corr_by_shift": {
+     "0": 0.472,
+     "1": 0.007,
+     "2": 0.04
+    },
+    "timing_days": 3,
+    "trades": 5,
+    "covered_by_chain": 3,
+    "priced": 3,
+    "not_covered": 2,
+    "not_covered_spy_result_c": 1.5,
+    "covered_not_priced": 0,
+    "covered_not_priced_spy_result_c": null,
+    "all_trades_spy_result_c": 2.2,
+    "median_premium_usd_a_share": 1.27,
+    "same_day_expiry_share_pct": 100.0,
+    "option_cents_per_spy_cent": -1.246,
+    "A_trade_prices": {
+     "all priced trades": {
+      "trades": 3,
+      "mean_return_on_premium_pct": -0.3,
+      "se_pct": 5.92,
+      "t": -0.05,
+      "winners_pct": 33.3,
+      "mean_usd_a_contract": -1.4,
+      "se_usd": 6.66
+     },
+     "2030Q1": {
+      "trades": 3,
+      "mean_return_on_premium_pct": -0.3,
+      "se_pct": 5.92,
+      "t": -0.05,
+      "winners_pct": 33.3,
+      "mean_usd_a_contract": -1.4,
+      "se_usd": 6.66
+     },
+     "calm (u < 0.8)": {
+      "trades": 1,
+      "mean_return_on_premium_pct": -1.74,
+      "se_pct": NaN,
+      "t": null,
+      "winners_pct": 0.0,
+      "mean_usd_a_contract": -2.4,
+      "se_usd": NaN
+     },
+     "normal": {
+      "trades": 1,
+      "mean_return_on_premium_pct": 10.6,
+      "se_pct": NaN,
+      "t": null,
+      "winners_pct": 100.0,
+      "mean_usd_a_contract": 10.6,
+      "se_usd": NaN
+     },
+     "volatile (u >= 1.3)": {
+      "trades": 1,
+      "mean_return_on_premium_pct": -9.76,
+      "se_pct": NaN,
+      "t": null,
+      "winners_pct": 0.0,
+      "mean_usd_a_contract": -12.4,
+      "se_usd": NaN
+     }
+    },
+    "B_bid_ask": {
+     "quoted trades": {
+      "trades": 3,
+      "mean_return_on_premium_pct": -1.97,
+      "se_pct": 5.74,
+      "t": -0.34,
+      "winners_pct": 33.3,
+      "mean_usd_a_contract": -3.4,
+      "se_usd": 6.66
+     },
+     "the same trades at trade prices": {
+      "trades": 3,
+      "mean_return_on_premium_pct": -0.3,
+      "se_pct": 5.92,
+      "t": -0.05,
+      "winners_pct": 33.3,
+      "mean_usd_a_contract": -1.4,
+      "se_usd": 6.66
+     }
+    },
+    "spread": {
+     "median_quoted_spread_usd": 0.02,
+     "median_round_trip_cost_vs_trade_prices_usd": 0.02
+    }
+   },
+   "expected_first_trade_A_usd": -2.4,
+   "got": -2.4,
+   "pass": true
+  },
+  "read_scoring_code_on_seen_days": {
+   "sessions": 78,
+   "sessions_scored": 78,
+   "counted": 58,
+   "trades": 62,
+   "score_files": 78,
+   "all_trades_on_counted_days": true,
+   "one_position_at_a_time": true,
+   "every_entry_at_or_above_its_day_bar_and_above_0": true,
+   "after_cost_is_result_less_9": true,
+   "word_computed": true,
+   "shown_items": [
+    "by_action",
+    "by_day_type_u",
+    "by_quarter",
+    "day_permutation",
+    "gate_stats_function_on_the_stretch",
+    "slice_S1_u_ge_1.3",
+    "slice_S2_entered_11_00_to_12_59",
+    "stretch_alone",
+    "ten_best_days",
+    "ten_worst_days",
+    "total_after_cost_c",
+    "total_without_two_best_days_c"
+   ],
+   "option_frame_columns_ok": true,
+   "note": "in-sample days for the frozen fit: mechanics only, no result kept",
+   "pass": true
+  }
+ },
+ "shown_items_on_gate_trades_as_stretch": {
+  "words": {
+   "word": "NOT CONFIRMED",
+   "stretch_trades": 907,
+   "stretch_mean_after_cost_c": 8.99681123300397,
+   "stretch_se_day_c": 6.016014191207919,
+   "stretch_95_range_c": [
+    -2.794576581763552,
+    20.788199047771492
+   ],
+   "pooled_trades": 1814,
+   "pooled_mean_after_cost_c": 8.99681123300397,
+   "pooled_weeks": 184,
+   "pooled_weekly_bootstrap_p": 0.0842,
+   "seed": 20261203
+  },
+  "words_shares_cost": {
+   "word": "CONFIRMED",
+   "cost_c": 2.0,
+   "basis": "stretch alone",
+   "alpha": 0.05,
+   "stretch_trades": 907,
+   "stretch_mean_after_cost_c": 15.99681123300397,
+   "stretch_se_day_c": 6.016014191207919,
+   "stretch_95_range_c": [
+    4.205423418236448,
+    27.788199047771492
+   ],
+   "stretch_weekly_bootstrap_p": 0.0053,
+   "seed": 20261203
+  },
+  "shown": {
+   "stretch_alone": {
+    "trades": 907,
+    "days": 527,
+    "mean_before_cost_c": 18.0,
+    "mean_after_cost_c": 9.0,
+    "se_day_c": 6.02,
+    "t_after_cost_by_day": 1.5,
+    "se_week_c": 6.52,
+    "t_after_cost_by_week": 1.38,
+    "weekly_bootstrap_p_after_cost": 0.0842,
+    "winners_pct": 49.5,
+    "total_after_cost_c": 8160.1
+   },
+   "by_quarter": {
+    "2022Q1": {
+     "trades": 29,
+     "days": 22,
+     "mean_before_cost_c": 45.65,
+     "mean_after_cost_c": 36.65,
+     "se_day_c": 33.63,
+     "t_after_cost_by_day": 1.09,
+     "se_week_c": 25.4,
+     "t_after_cost_by_week": 1.44,
+     "weekly_bootstrap_p_after_cost": 0.0575,
+     "winners_pct": 55.2,
+     "total_after_cost_c": 1063.0
+    },
+    "2022Q2": {
+     "trades": 68,
+     "days": 38,
+     "mean_before_cost_c": 20.99,
+     "mean_after_cost_c": 11.99,
+     "se_day_c": 42.14,
+     "t_after_cost_by_day": 0.28,
+     "se_week_c": 41.95,
+     "t_after_cost_by_week": 0.29,
+     "weekly_bootstrap_p_after_cost": 0.4063,
+     "winners_pct": 50.0,
+     "total_after_cost_c": 815.3
+    },
+    "2022Q3": {
+     "trades": 83,
+     "days": 45,
+     "mean_before_cost_c": 18.82,
+     "mean_after_cost_c": 9.82,
+     "se_day_c": 19.2,
+     "t_after_cost_by_day": 0.51,
+     "se_week_c": 20.93,
+     "t_after_cost_by_week": 0.47,
+     "weekly_bootstrap_p_after_cost": 0.3231,
+     "winners_pct": 42.2,
+     "total_after_cost_c": 814.8
+    },
+    "2022Q4": {
+     "trades": 62,
+     "days": 38,
+     "mean_before_cost_c": 45.41,
+     "mean_after_cost_c": 36.41,
+     "se_day_c": 22.44,
+     "t_after_cost_by_day": 1.62,
+     "se_week_c": 26.65,
+     "t_after_cost_by_week": 1.37,
+     "weekly_bootstrap_p_after_cost": 0.0829,
+     "winners_pct": 46.8,
+     "total_after_cost_c": 2257.7
+    },
+    "2023Q1": {
+     "trades": 51,
+     "days": 28,
+     "mean_before_cost_c": 28.45,
+     "mean_after_cost_c": 19.45,
+     "se_day_c": 23.94,
+     "t_after_cost_by_day": 0.81,
+     "se_week_c": 21.61,
+     "t_after_cost_by_week": 0.9,
+     "weekly_bootstrap_p_after_cost": 0.2133,
+     "winners_pct": 58.8,
+     "total_after_cost_c": 991.9
+    },
+    "2023Q2": {
+     "trades": 67,
+     "days": 45,
+     "mean_before_cost_c": -8.5,
+     "mean_after_cost_c": -17.5,
+     "se_day_c": 14.15,
+     "t_after_cost_by_day": -1.24,
+     "se_week_c": 16.42,
+     "t_after_cost_by_week": -1.07,
+     "weekly_bootstrap_p_after_cost": 0.8554,
+     "winners_pct": 41.8,
+     "total_after_cost_c": -1172.5
+    },
+    "2023Q3": {
+     "trades": 83,
+     "days": 44,
+     "mean_before_cost_c": 2.78,
+     "mean_after_cost_c": -6.22,
+     "se_day_c": 13.91,
+     "t_after_cost_by_day": -0.45,
+     "se_week_c": 17.2,
+     "t_after_cost_by_week": -0.36,
+     "weekly_bootstrap_p_after_cost": 0.613,
+     "winners_pct": 47.0,
+     "total_after_cost_c": -516.6
+    },
+    "2023Q4": {
+     "trades": 69,
+     "days": 41,
+     "mean_before_cost_c": 6.89,
+     "mean_after_cost_c": -2.11,
+     "se_day_c": 13.58,
+     "t_after_cost_by_day": -0.16,
+     "se_week_c": 13.27,
+     "t_after_cost_by_week": -0.16,
+     "weekly_bootstrap_p_after_cost": 0.5623,
+     "winners_pct": 43.5,
+     "total_after_cost_c": -145.8
+    },
+    "2024Q1": {
+     "trades": 36,
+     "days": 21,
+     "mean_before_cost_c": 20.48,
+     "mean_after_cost_c": 11.48,
+     "se_day_c": 15.24,
+     "t_after_cost_by_day": 0.75,
+     "se_week_c": 17.59,
+     "t_after_cost_by_week": 0.65,
+     "weekly_bootstrap_p_after_cost": 0.2533,
+     "winners_pct": 52.8,
+     "total_after_cost_c": 413.4
+    },
+    "2024Q2": {
+     "trades": 62,
+     "days": 37,
+     "mean_before_cost_c": 27.01,
+     "mean_after_cost_c": 18.01,
+     "se_day_c": 15.4,
+     "t_after_cost_by_day": 1.17,
+     "se_week_c": 14.26,
+     "t_after_cost_by_week": 1.26,
+     "weekly_bootstrap_p_after_cost": 0.0946,
+     "winners_pct": 54.8,
+     "total_after_cost_c": 1116.6
+    },
+    "2024Q3": {
+     "trades": 59,
+     "days": 37,
+     "mean_before_cost_c": -16.59,
+     "mean_after_cost_c": -25.59,
+     "se_day_c": 20.93,
+     "t_after_cost_by_day": -1.22,
+     "se_week_c": 19.48,
+     "t_after_cost_by_week": -1.31,
+     "weekly_bootstrap_p_after_cost": 0.9065,
+     "winners_pct": 44.1,
+     "total_after_cost_c": -1510.0
+    },
+    "2024Q4": {
+     "trades": 56,
+     "days": 29,
+     "mean_before_cost_c": 18.63,
+     "mean_after_cost_c": 9.63,
+     "se_day_c": 15.08,
+     "t_after_cost_by_day": 0.64,
+     "se_week_c": 19.59,
+     "t_after_cost_by_week": 0.49,
+     "weekly_bootstrap_p_after_cost": 0.3442,
+     "winners_pct": 53.6,
+     "total_after_cost_c": 539.1
+    },
+    "2025Q1": {
+     "trades": 39,
+     "days": 20,
+     "mean_before_cost_c": 33.01,
+     "mean_after_cost_c": 24.01,
+     "se_day_c": 24.83,
+     "t_after_cost_by_day": 0.97,
+     "se_week_c": 19.98,
+     "t_after_cost_by_week": 1.2,
+     "weekly_bootstrap_p_after_cost": 0.1051,
+     "winners_pct": 53.8,
+     "total_after_cost_c": 936.3
+    },
+    "2025Q2": {
+     "trades": 52,
+     "days": 29,
+     "mean_before_cost_c": 60.48,
+     "mean_after_cost_c": 51.48,
+     "se_day_c": 41.84,
+     "t_after_cost_by_day": 1.23,
+     "se_week_c": 55.08,
+     "t_after_cost_by_week": 0.93,
+     "weekly_bootstrap_p_after_cost": 0.21,
+     "winners_pct": 57.7,
+     "total_after_cost_c": 2677.1
+    },
+    "2025Q3": {
+     "trades": 45,
+     "days": 30,
+     "mean_before_cost_c": 3.18,
+     "mean_after_cost_c": -5.82,
+     "se_day_c": 20.25,
+     "t_after_cost_by_day": -0.29,
+     "se_week_c": 16.83,
+     "t_after_cost_by_week": -0.35,
+     "weekly_bootstrap_p_after_cost": 0.6242,
+     "winners_pct": 53.3,
+     "total_after_cost_c": -261.7
+    },
+    "2025Q4": {
+     "trades": 46,
+     "days": 23,
+     "mean_before_cost_c": 12.08,
+     "mean_after_cost_c": 3.08,
+     "se_day_c": 25.74,
+     "t_after_cost_by_day": 0.12,
+     "se_week_c": 26.84,
+     "t_after_cost_by_week": 0.11,
+     "weekly_bootstrap_p_after_cost": 0.4551,
+     "winners_pct": 52.2,
+     "total_after_cost_c": 141.6
+    }
+   },
+   "by_day_type_u": {
+    "calm (u < 0.8)": {
+     "trades": 501,
+     "days": 290,
+     "mean_before_cost_c": 7.08,
+     "mean_after_cost_c": -1.92,
+     "se_day_c": 5.79,
+     "t_after_cost_by_day": -0.33,
+     "se_week_c": 5.94,
+     "t_after_cost_by_week": -0.32,
+     "weekly_bootstrap_p_after_cost": 0.6353,
+     "winners_pct": 49.1,
+     "total_after_cost_c": -962.7
+    },
+    "normal (0.8 <= u < 1.3)": {
+     "trades": 237,
+     "days": 136,
+     "mean_before_cost_c": 19.62,
+     "mean_after_cost_c": 10.62,
+     "se_day_c": 11.64,
+     "t_after_cost_by_day": 0.91,
+     "se_week_c": 12.46,
+     "t_after_cost_by_week": 0.85,
+     "weekly_bootstrap_p_after_cost": 0.1992,
+     "winners_pct": 49.4,
+     "total_after_cost_c": 2518.1
+    },
+    "volatile (u >= 1.3)": {
+     "trades": 169,
+     "days": 101,
+     "mean_before_cost_c": 48.08,
+     "mean_after_cost_c": 39.08,
+     "se_day_c": 21.77,
+     "t_after_cost_by_day": 1.8,
+     "se_week_c": 23.88,
+     "t_after_cost_by_week": 1.64,
+     "weekly_bootstrap_p_after_cost": 0.0484,
+     "winners_pct": 50.9,
+     "total_after_cost_c": 6604.8
+    }
+   },
+   "slice_S1_u_ge_1.3": {
+    "trades": 169,
+    "days": 101,
+    "mean_before_cost_c": 48.08,
+    "mean_after_cost_c": 39.08,
+    "se_day_c": 21.77,
+    "t_after_cost_by_day": 1.8,
+    "se_week_c": 23.88,
+    "t_after_cost_by_week": 1.64,
+    "weekly_bootstrap_p_after_cost": 0.0484,
+    "winners_pct": 50.9,
+    "total_after_cost_c": 6604.8
+   },
+   "slice_S2_entered_11_00_to_12_59": {
+    "trades": 216,
+    "days": 181,
+    "mean_before_cost_c": 36.24,
+    "mean_after_cost_c": 27.24,
+    "se_day_c": 11.4,
+    "t_after_cost_by_day": 2.39,
+    "se_week_c": 11.65,
+    "t_after_cost_by_week": 2.34,
+    "weekly_bootstrap_p_after_cost": 0.0091,
+    "winners_pct": 48.6,
+    "total_after_cost_c": 5882.8
+   },
+   "ten_best_days": [
+    {
+     "date": 20220505,
+     "trades": 3,
+     "after_cost_c": 1518.3
+    },
+    {
+     "date": 20250409,
+     "trades": 3,
+     "after_cost_c": 1444.4
+    },
+    {
+     "date": 20250408,
+     "trades": 5,
+     "after_cost_c": 936.0
+    },
+    {
+     "date": 20220520,
+     "trades": 2,
+     "after_cost_c": 846.7
+    },
+    {
+     "date": 20221213,
+     "trades": 4,
+     "after_cost_c": 642.5
+    },
+    {
+     "date": 20220902,
+     "trades": 6,
+     "after_cost_c": 617.2
+    },
+    {
+     "date": 20251010,
+     "trades": 6,
+     "after_cost_c": 606.7
+    },
+    {
+     "date": 20220929,
+     "trades": 3,
+     "after_cost_c": 600.9
+    },
+    {
+     "date": 20240911,
+     "trades": 3,
+     "after_cost_c": 554.6
+    },
+    {
+     "date": 20220720,
+     "trades": 2,
+     "after_cost_c": 543.1
+    }
+   ],
+   "ten_worst_days": [
+    {
+     "date": 20220615,
+     "trades": 3,
+     "after_cost_c": -1296.4
+    },
+    {
+     "date": 20250404,
+     "trades": 1,
+     "after_cost_c": -1211.0
+    },
+    {
+     "date": 20220504,
+     "trades": 2,
+     "after_cost_c": -828.6
+    },
+    {
+     "date": 20220427,
+     "trades": 3,
+     "after_cost_c": -716.0
+    },
+    {
+     "date": 20230825,
+     "trades": 2,
+     "after_cost_c": -650.7
+    },
+    {
+     "date": 20230510,
+     "trades": 3,
+     "after_cost_c": -609.3
+    },
+    {
+     "date": 20230207,
+     "trades": 1,
+     "after_cost_c": -567.3
+    },
+    {
+     "date": 20251015,
+     "trades": 1,
+     "after_cost_c": -487.8
+    },
+    {
+     "date": 20220614,
+     "trades": 1,
+     "after_cost_c": -475.0
+    },
+    {
+     "date": 20220513,
+     "trades": 1,
+     "after_cost_c": -464.9
+    }
+   ],
+   "total_after_cost_c": 8160.1,
+   "total_without_two_best_days_c": 5197.4,
+   "by_action": {
+    "call_target": {
+     "trades": 354,
+     "days": 230,
+     "mean_before_cost_c": 15.67,
+     "mean_after_cost_c": 6.67,
+     "se_day_c": 8.25,
+     "t_after_cost_by_day": 0.81,
+     "se_week_c": 8.32,
+     "t_after_cost_by_week": 0.8,
+     "weekly_bootstrap_p_after_cost": 0.2157,
+     "winners_pct": 47.2,
+     "total_after_cost_c": 2361.2
+    },
+    "put_target": {
+     "trades": 553,
+     "days": 352,
+     "mean_before_cost_c": 19.49,
+     "mean_after_cost_c": 10.49,
+     "se_day_c": 8.55,
+     "t_after_cost_by_day": 1.23,
+     "se_week_c": 8.55,
+     "t_after_cost_by_week": 1.23,
+     "weekly_bootstrap_p_after_cost": 0.1081,
+     "winners_pct": 51.0,
+     "total_after_cost_c": 5798.9
+    }
+   },
+   "gate_stats_function_on_the_stretch": {
+    "trades": 907,
+    "days_with_a_trade": 527,
+    "mean_c": 18.0,
+    "after_cost_c": 9.0,
+    "se_c": 6.02,
+    "t_before_cost": 2.99,
+    "winners_pct": 49.5,
+    "action_share_pct": {
+     "call_target": 39.0,
+     "put_target": 61.0
+    },
+    "median_u_traded": 0.71
+   },
+   "day_permutation": {
+    "draws": 10000,
+    "real_mean_before_cost_c": 18.0,
+    "perm_mean_c": -0.055,
+    "perm_sd_c": 4.5,
+    "p_after_cost": 0.0228,
+    "p_before_cost": 0.0001
+   }
+  }
+ },
+ "pass": true,
+ "script_sha256": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d",
+ "scripts": {
+  "n6_reserved_read_v1.py": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d",
+  "n6_fwd_prep_train2_v1.py": "ee0b4a5bdfe8738b1b730d6652b82326e5119cb5bb592339dd8cf10ffd0b2c2f",
+  "n6_fwd_score_train2_v1.py": "927edaf0a91b3e7cb5f363fbcb81f6f4a54995c35b8b0300123a3f3acfc3b8e9",
+  "ag_n1_prep_symbol_train2_v1.py": "f7b8b3562836362bf069f38323e8acaa54c3967b422f4209c49a734e412e5a9f",
+  "n6_inputs_lib.py": "1ffd8d080494d71504ac981e2e916478bb7febcd3e70d916cb402efa8d04f7c3",
+  "holdout_2021.py": "51824ddcb6c4577259a71d917fcb6982e0f1c1be11dd148e9a2a5cf5d9989aa9",
+  "n6_gate_train2_v1.py": "0b0f61daba2af2de75d6847ac6ed81bf47da2e9514656d7ddf46e788d853bd94",
+  "n6_out/n6_gate_trades_v1.csv": "048c0046f0a865d7512eab4da130e3b753f76dd9cf39b97281613beb77f016e6"
+ }
+}

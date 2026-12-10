@@ -1,0 +1,50 @@
+01:22:07 spy days 1000 half 7
+01:22:08 es
+01:22:16 moomoo
+01:22:37 opra expiry days 614
+01:22:37 flow, calendars, gamma
+01:22:38 minute-level done 32
+01:22:44 1m factors 23 38
+01:22:45 5m factors 40 40
+01:22:46 15m factors 37 40
+01:22:48 30m factors 34 42
+01:22:49 60m factors 33 43
+01:22:49 daily factors 43
+01:22:49 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 43
+01:22:49 fs2 build done 1000 days 43
+01:22:50 daily factors 44
+01:22:56 intraday T01-T30 51
+01:23:10 skew days 614 65
+01:23:13 T34-T40 67
+01:23:23 T41-C55 77
+01:23:25 bar-series factors 79
+01:24:06 table (64545, 673) columns 673 finite share 0.896 121
+01:24:07 dry run {'rows': 64545, 'days': 993, 'per_year': {'2016': 16315, '2018': 16120, '2020': 15990, '2023': 16120}, 'columns': 673}
+01:24:15 prep A numbers with a cut 645 of 645 ids 116 rows 112970 judged LOW 16640
+01:30:56 calibrated A|H30|all strength bp/vote 0.0434 path [[0.3125, 16.9543], [0.07812, 4.4207], [0.04418, 2.5447], [0.0434, 2.4798]] 401
+01:36:57 power A|H30|all {'power': 0.756, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.0434, 'median_judged_gap': 2.402, 'median_se': 0.66, 'median_planted_numbers': 318.0, 'ids_with_cut': 116, 'implied_single_number_gap_bp': 0.479, 'implied_single_number_share_of_edge': 0.192, 'seconds': 761}
+01:37:01 rehearsal b A|H30|all 0 PASS of 20
+01:37:02 path check {'cell': 'A|H30|all', 'run_path': 0.5831518459815048, 'power_path': 0.5831518459815048, 'equal_to_1e_6': True}
+01:46:45 calibrated A|H30|LOW strength bp/vote 0.0474 path [[0.3125, 17.0293], [0.07812, 4.2642], [0.0458, 2.4134], [0.05982, 3.2093], [0.05234, 2.7921], [0.04896, 2.64], [0.04736, 2.5093]] 584
+01:52:07 power A|H30|LOW {'power': 0.366, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.04736, 'median_judged_gap': 2.472, 'median_se': 1.16, 'median_planted_numbers': 213.0, 'ids_with_cut': 116, 'implied_single_number_gap_bp': 0.565, 'implied_single_number_share_of_edge': 0.226, 'seconds': 906}
+01:52:12 rehearsal b A|H30|LOW 0 PASS of 20
+01:58:42 calibrated A|H60|all strength bp/vote 0.0628 path [[0.425, 23.2623], [0.10625, 5.6789], [0.06361, 3.4417], [0.06284, 3.3795]] 390
+02:04:27 power A|H60|all {'power': 0.566, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.06284, 'median_judged_gap': 3.36, 'median_se': 1.234, 'median_planted_numbers': 207.5, 'ids_with_cut': 116, 'implied_single_number_gap_bp': 0.711, 'implied_single_number_share_of_edge': 0.209, 'seconds': 735}
+02:04:31 rehearsal b A|H60|all 0 PASS of 20
+02:14:10 calibrated A|H60|LOW strength bp/vote 0.0623 path [[0.425, 23.6086], [0.10625, 6.0088], [0.06012, 3.3163], [0.07992, 4.5837], [0.06932, 3.896], [0.06456, 3.53], [0.0623, 3.4104]] 579
+02:19:31 power A|H60|LOW {'power': 0.158, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.0623, 'median_judged_gap': 3.218, 'median_se': 2.183, 'median_planted_numbers': 217.0, 'ids_with_cut': 116, 'implied_single_number_gap_bp': 0.585, 'implied_single_number_share_of_edge': 0.172, 'seconds': 900}
+02:19:35 rehearsal b A|H60|LOW 0 PASS of 20
+02:19:41 prep B numbers with a cut 668 of 673 ids 127 rows 64220 judged LOW 13845
+02:25:16 calibrated B|H30|all strength bp/vote 0.0444 path [[0.3125, 17.9634], [0.07812, 4.5663], [0.04277, 2.3552], [0.05781, 3.3117], [0.04972, 2.8106], [0.04612, 2.5975], [0.04441, 2.5066]] 335
+02:28:25 power B|H30|all {'power': 0.6, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.04441, 'median_judged_gap': 2.498, 'median_se': 0.859, 'median_planted_numbers': 226.0, 'ids_with_cut': 124, 'implied_single_number_gap_bp': 0.529, 'implied_single_number_share_of_edge': 0.212, 'seconds': 524}
+02:28:28 rehearsal b B|H30|all 0 PASS of 20
+02:35:19 calibrated B|H30|LOW strength bp/vote 0.0446 path [[0.3125, 19.4756], [0.07812, 4.7971], [0.04071, 2.3036], [0.0564, 3.2921], [0.04792, 2.7908], [0.04417, 2.4661], [0.04601, 2.603], [0.04508, 2.5626], [0.04462, 2.514]] 411
+02:38:11 power B|H30|LOW {'power': 0.378, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.04462, 'median_judged_gap': 2.473, 'median_se': 1.194, 'median_planted_numbers': 229.5, 'ids_with_cut': 124, 'implied_single_number_gap_bp': 0.557, 'implied_single_number_share_of_edge': 0.223, 'seconds': 584}
+02:38:14 rehearsal b B|H30|LOW 0 PASS of 20
+02:44:29 calibrated B|H60|all strength bp/vote 0.063 path [[0.425, 24.9346], [0.10625, 6.0553], [0.05966, 3.222], [0.07962, 4.4604], [0.06892, 3.785], [0.06412, 3.455], [0.06185, 3.3358], [0.06298, 3.418]] 375
+02:47:42 power B|H60|all {'power': 0.398, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.06298, 'median_judged_gap': 3.334, 'median_se': 1.569, 'median_planted_numbers': 453.0, 'ids_with_cut': 124, 'implied_single_number_gap_bp': 0.84, 'implied_single_number_share_of_edge': 0.247, 'seconds': 568}
+02:47:44 rehearsal b B|H60|all 0 PASS of 20
+02:56:19 calibrated B|H60|LOW strength bp/vote 0.0619 path [[0.425, 25.9279], [0.10625, 6.5324], [0.0553, 2.8906], [0.07665, 4.3148], [0.06511, 3.6578], [0.06, 3.25], [0.0625, 3.4898], [0.06124, 3.3621], [0.06187, 3.3625], [0.06219, 3.5054], [0.06203, 3.4644], [0.06195, 3.4077]] 515
+02:59:10 power B|H60|LOW {'power': 0.218, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.06195, 'median_judged_gap': 3.314, 'median_se': 2.188, 'median_planted_numbers': 236.0, 'ids_with_cut': 124, 'implied_single_number_gap_bp': 0.791, 'implied_single_number_share_of_edge': 0.233, 'seconds': 686}
+02:59:13 rehearsal b B|H60|LOW 0 PASS of 20
+02:59:14 REHEARSAL {'a_cells': [], 'a_pooled_PASS_share': None, 'a_min_cell_share': None, 'a_met': False, 'b_noise_PASS_per_form': {'A': 0, 'B': 0}, 'b_ok_per_form': {'A': True, 'B': True}, 'c_ok': True, 'power_ge_80': [], 'under_50': ['A|H30|LOW', 'A|H60|LOW', 'B|H30|LOW', 'B|H60|all', 'B|H60|LOW']}

@@ -1,0 +1,74 @@
+{
+ "BUY busy, net 1+": {
+  "WORD": "SAME",
+  "high": {
+   "n": 252,
+   "days": 162,
+   "after": 36.2,
+   "pct": 0.053,
+   "right": 63,
+   "score": 1.97,
+   "se": 18.38
+  },
+  "other": {
+   "n": 304,
+   "days": 185,
+   "after": 55.3,
+   "pct": 0.081,
+   "right": 59,
+   "score": 2.76,
+   "se": 20.03
+  },
+  "z_high_minus_other": -0.7,
+  "periods_high_other": {
+   "early": [
+    77.9,
+    -22.3
+   ],
+   "check": [
+    19.6,
+    143.0
+   ],
+   "build": [
+    35.6,
+    41.8
+   ]
+  }
+ },
+ "SELL busy, RSI down": {
+  "WORD": "SAME",
+  "high": {
+   "n": 188,
+   "days": 84,
+   "after": 29.9,
+   "pct": 0.044,
+   "right": 56,
+   "score": 1.19,
+   "se": 25.14
+  },
+  "other": {
+   "n": 253,
+   "days": 116,
+   "after": 83.3,
+   "pct": 0.123,
+   "right": 58,
+   "score": 3.64,
+   "se": 22.87
+  },
+  "z_high_minus_other": -1.57,
+  "periods_high_other": {
+   "early": [
+    10.0,
+    24.7
+   ],
+   "check": [
+    43.5,
+    149.2
+   ],
+   "build": [
+    24.9,
+    65.1
+   ]
+  }
+ }
+}

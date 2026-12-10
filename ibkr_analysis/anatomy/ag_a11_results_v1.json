@@ -1,0 +1,313 @@
+{
+  "folds": {
+    "fold_1_2022": {
+      "label": "Fold1_2022",
+      "market_days": 251,
+      "active_days": 127,
+      "zero_trade_uncertain_days": 124,
+      "n": 170,
+      "trades_per_day": 0.68,
+      "calls_share_pct": 95.9,
+      "win_pct": 57.1,
+      "med_hold_m": 74.5,
+      "mean_c": 10.88,
+      "t": 0.36,
+      "nodrift_mean_c": 9.38,
+      "nodrift_t": 0.31,
+      "wo5_c": -18.09,
+      "rand_mean_c": 9.32,
+      "beat_rand_pct": 54.6,
+      "fixed15_c": 2.39,
+      "fixed15_t": 0.19,
+      "by_style": {
+        "M1_QuickTarget": {
+          "n": 14,
+          "mean_c": 182.0
+        },
+        "M3_Runner": {
+          "n": 156,
+          "mean_c": -4.48
+        }
+      },
+      "expert_gate_avg": [
+        0.254,
+        0.212,
+        0.23,
+        0.304
+      ],
+      "thr_val": 51.886
+    },
+    "fold_2_2023": {
+      "label": "Fold2_2023",
+      "market_days": 250,
+      "active_days": 92,
+      "zero_trade_uncertain_days": 158,
+      "n": 121,
+      "trades_per_day": 0.48,
+      "calls_share_pct": 57.9,
+      "win_pct": 62.8,
+      "med_hold_m": 75.0,
+      "mean_c": 27.75,
+      "t": 1.19,
+      "nodrift_mean_c": 28.61,
+      "nodrift_t": 1.23,
+      "wo5_c": 6.54,
+      "rand_mean_c": 34.71,
+      "beat_rand_pct": 31.8,
+      "fixed15_c": 8.82,
+      "fixed15_t": 0.65,
+      "by_style": {
+        "M1_QuickTarget": {
+          "n": 3,
+          "mean_c": -136.15
+        },
+        "M3_Runner": {
+          "n": 118,
+          "mean_c": 31.92
+        }
+      },
+      "expert_gate_avg": [
+        0.249,
+        0.242,
+        0.242,
+        0.266
+      ],
+      "thr_val": 48.935
+    },
+    "fold_3_2024_Jan_Oct": {
+      "label": "Fold3_2024_Jan_Oct",
+      "market_days": 211,
+      "active_days": 21,
+      "zero_trade_uncertain_days": 190,
+      "n": 23,
+      "trades_per_day": 0.11,
+      "calls_share_pct": 65.2,
+      "win_pct": 56.5,
+      "med_hold_m": 66.0,
+      "mean_c": -2.85,
+      "t": -0.06,
+      "nodrift_mean_c": -4.46,
+      "nodrift_t": -0.09,
+      "wo5_c": -89.85,
+      "rand_mean_c": 43.98,
+      "beat_rand_pct": 10.0,
+      "fixed15_c": 10.89,
+      "fixed15_t": 0.74,
+      "by_style": {
+        "M3_Runner": {
+          "n": 23,
+          "mean_c": -2.85
+        }
+      },
+      "expert_gate_avg": [
+        0.252,
+        0.293,
+        0.245,
+        0.21
+      ],
+      "thr_val": 56.507
+    },
+    "fold_4_Nov2024_Oct2025": {
+      "label": "Fold4_Nov2024_Oct2025",
+      "market_days": 250,
+      "active_days": 109,
+      "zero_trade_uncertain_days": 141,
+      "n": 157,
+      "trades_per_day": 0.63,
+      "calls_share_pct": 58.6,
+      "win_pct": 59.9,
+      "med_hold_m": 72.0,
+      "mean_c": -0.55,
+      "t": -0.01,
+      "nodrift_mean_c": -1.5,
+      "nodrift_t": -0.04,
+      "wo5_c": -33.52,
+      "rand_mean_c": 44.24,
+      "beat_rand_pct": 3.2,
+      "fixed15_c": -23.41,
+      "fixed15_t": -0.74,
+      "by_style": {
+        "M1_QuickTarget": {
+          "n": 18,
+          "mean_c": -255.94
+        },
+        "M2_MidlineHold": {
+          "n": 1,
+          "mean_c": -359.17
+        },
+        "M3_Runner": {
+          "n": 138,
+          "mean_c": 35.36
+        }
+      },
+      "expert_gate_avg": [
+        0.227,
+        0.266,
+        0.242,
+        0.265
+      ],
+      "thr_val": 47.432
+    },
+    "fold_5_Nov2025_Apr2026_BlockC": {
+      "label": "Fold5_Nov2025_Apr2026_BlockC",
+      "market_days": 123,
+      "active_days": 68,
+      "zero_trade_uncertain_days": 55,
+      "n": 102,
+      "trades_per_day": 0.83,
+      "calls_share_pct": 52.9,
+      "win_pct": 57.8,
+      "med_hold_m": 68.0,
+      "mean_c": -9.8,
+      "t": -0.4,
+      "nodrift_mean_c": -11.37,
+      "nodrift_t": -0.46,
+      "wo5_c": -37.19,
+      "rand_mean_c": 7.58,
+      "beat_rand_pct": 10.6,
+      "fixed15_c": 1.61,
+      "fixed15_t": 0.11,
+      "by_style": {
+        "M1_QuickTarget": {
+          "n": 12,
+          "mean_c": 52.54
+        },
+        "M2_MidlineHold": {
+          "n": 5,
+          "mean_c": -0.89
+        },
+        "M3_Runner": {
+          "n": 85,
+          "mean_c": -19.13
+        }
+      },
+      "expert_gate_avg": [
+        0.257,
+        0.29,
+        0.217,
+        0.236
+      ],
+      "thr_val": 42.136
+    }
+  },
+  "pooled_folds_1_to_4": {
+    "label": "Pooled_Folds_1_to_4_2022_Oct2025",
+    "market_days": 962,
+    "active_days": 349,
+    "zero_trade_uncertain_days": 613,
+    "n": 471,
+    "trades_per_day": 0.49,
+    "calls_share_pct": 72.2,
+    "win_pct": 59.4,
+    "med_hold_m": 74.0,
+    "mean_c": 10.73,
+    "t": 0.6,
+    "nodrift_mean_c": 10.02,
+    "nodrift_t": 0.56,
+    "wo5_c": -2.34,
+    "rand_mean_c": 28.9,
+    "beat_rand_pct": 5.0,
+    "fixed15_c": -4.14,
+    "fixed15_t": -0.35,
+    "by_style": {
+      "M1_QuickTarget": {
+        "n": 35,
+        "mean_c": -70.49
+      },
+      "M2_MidlineHold": {
+        "n": 1,
+        "mean_c": -359.17
+      },
+      "M3_Runner": {
+        "n": 435,
+        "mean_c": 18.12
+      }
+    },
+    "expert_gate_avg": [
+      0.244,
+      0.242,
+      0.238,
+      0.277
+    ]
+  },
+  "pos_folds_of_4": 2,
+  "shuffled_sanity_fold4": {
+    "label": "Fold4_Nov2024_Oct2025_SHUF",
+    "market_days": 250,
+    "active_days": 62,
+    "zero_trade_uncertain_days": 188,
+    "n": 88,
+    "trades_per_day": 0.35,
+    "calls_share_pct": 100.0,
+    "win_pct": 52.3,
+    "med_hold_m": 21.5,
+    "mean_c": 4.58,
+    "t": 0.32,
+    "nodrift_mean_c": 3.83,
+    "nodrift_t": 0.27,
+    "wo5_c": -14.48,
+    "rand_mean_c": 2.64,
+    "beat_rand_pct": 55.6,
+    "fixed15_c": 14.82,
+    "fixed15_t": 1.14,
+    "by_style": {
+      "M1_QuickTarget": {
+        "n": 44,
+        "mean_c": 14.48
+      },
+      "M2_MidlineHold": {
+        "n": 44,
+        "mean_c": -5.33
+      }
+    },
+    "expert_gate_avg": [
+      0.239,
+      0.255,
+      0.258,
+      0.248
+    ],
+    "thr_val": -8.574
+  },
+  "fold5_opt_1dte_primary": {
+    "label": "Fold5_SPY_1DTE_ATM_Primary",
+    "n": 102,
+    "days": 68,
+    "win_pct": 50.0,
+    "net_pct": -4.62,
+    "med_net_pct": 0.4,
+    "t": -1.39,
+    "wo3_net_pct": -7.18,
+    "fixed15_net_pct": -1.88,
+    "fixed15_t": -0.9,
+    "drops": {
+      "no_quote_day": 0,
+      "no_atm_entry": 0,
+      "exit_missing_set0": 0
+    }
+  },
+  "fold5_opt_0dte_compare": {
+    "label": "Fold5_SPY_0DTE_ATM_Compare",
+    "n": 102,
+    "days": 68,
+    "win_pct": 46.1,
+    "net_pct": -8.58,
+    "med_net_pct": -5.07,
+    "t": -1.24,
+    "wo3_net_pct": -15.22,
+    "fixed15_net_pct": -1.77,
+    "fixed15_t": -0.44,
+    "drops": {
+      "no_quote_day": 0,
+      "no_atm_entry": 0,
+      "exit_missing_set0": 0
+    }
+  },
+  "may_oct_2026_sealed": true,
+  "bars": {
+    "b1_shuf": true,
+    "b2_wf": false,
+    "b3_nodrift": false,
+    "b4_opt": false,
+    "earns_sealed_read": false
+  }
+}

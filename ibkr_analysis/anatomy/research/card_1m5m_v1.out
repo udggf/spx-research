@@ -1,0 +1,14 @@
+build windows 70080, check windows 10176; votes non-zero share on build: rsi_turn 4%, boll_turn 6%, contraction_break 3%, solid_5m 32%, hour_turn 51%, heavy_vol 8%, run_1m 23%
+points: {'rsi_turn': np.float64(0.1), 'boll_turn': np.float64(0.1), 'contraction_break': np.float64(-0.1), 'solid_5m': np.float64(-0.1), 'hour_turn': np.float64(-0.0), 'heavy_vol': np.float64(-0.2), 'run_1m': np.float64(0.0)}
+T = 0.20
+build 2025: acts on 9.6% of windows, hit rate 55.0% (6745 windows); all non-zero scores: 52.7%
+check Jan-Oct 2026: acts on 10.2% of windows, hit rate 56.2% (1035 windows); all non-zero scores: 52.6%
+trades 574: Up 374, Down 200; trades where neither recomputed cap clears the ask: 9
+trades without votes: 0
+trades the card strongly agrees with 69, disagrees with 12
+  agrees: trades 69, won 67%, +27.3% a trade, total +18.8
+  disagrees: trades 12, won 83%, +56.2% a trade, total +6.7
+  neither: trades 493, won 58%, +10.3% a trade, total +50.7
+HOLD: total +76.2, Sharpe 12.0, worst day -13.4, drop 18.5, weeks [19.3, 42.8, 14.2]
+C1 skip strong disagreement: trades 562 | removed losses 2, wins 10 | total +69.5 (91%) | Sharpe 10.7 | worst day -13.4 | drop 19.4 | weeks [19.2, 39.5, 10.8] (0/3) | beats 2% of random skips | no
+C2 stake by the card: total +78.4 (103%) | Sharpe 12.5 | worst day -13.1 | drop 18.1 | weeks [20.5, 43.5, 14.3] (3/3) | no

@@ -1,0 +1,78 @@
+{
+ "window": "2022-05-02..2025-11-18",
+ "sessions": 892,
+ "years": 3.54,
+ "parts_1_3": {
+  "days": 91,
+  "a_year": 25.7,
+  "F1": 48,
+  "S1": 17,
+  "ECR": 37
+ },
+ "2 points": {
+  "part4_trades": 75,
+  "part4_days": 40,
+  "part4_days_a_year": 11.3,
+  "same_day_as_a_parts_1_3_signal": 2,
+  "day_after_a_parts_1_3_signal": 1,
+  "while_an_F1_call_is_still_open": 0,
+  "part4_days_with_no_other_part": 37,
+  "all_days_with_an_entry": 129,
+  "all_days_a_year": 36.4,
+  "by_year": {
+   "2022": {
+    "parts_1_3": 12,
+    "part4": 22,
+    "together": 33
+   },
+   "2023": {
+    "parts_1_3": 32,
+    "part4": 6,
+    "together": 37
+   },
+   "2024": {
+    "parts_1_3": 26,
+    "part4": 5,
+    "together": 31
+   },
+   "2025": {
+    "parts_1_3": 21,
+    "part4": 7,
+    "together": 28
+   }
+  }
+ },
+ "1 point": {
+  "part4_trades": 126,
+  "part4_days": 77,
+  "part4_days_a_year": 21.8,
+  "same_day_as_a_parts_1_3_signal": 12,
+  "day_after_a_parts_1_3_signal": 8,
+  "while_an_F1_call_is_still_open": 7,
+  "part4_days_with_no_other_part": 62,
+  "all_days_with_an_entry": 156,
+  "all_days_a_year": 44.1,
+  "by_year": {
+   "2022": {
+    "parts_1_3": 12,
+    "part4": 39,
+    "together": 45
+   },
+   "2023": {
+    "parts_1_3": 32,
+    "part4": 12,
+    "together": 42
+   },
+   "2024": {
+    "parts_1_3": 26,
+    "part4": 11,
+    "together": 35
+   },
+   "2025": {
+    "parts_1_3": 21,
+    "part4": 15,
+    "together": 34
+   }
+  }
+ }
+}

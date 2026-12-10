@@ -1,0 +1,12 @@
+{
+ "kept": [
+  "F1 hourly candle turn",
+  "F3 solid candle through mid",
+  "F4 short stretch, daily far side",
+  "G2 contraction-day breakout",
+  "G3 with a heavy-volume candle"
+ ],
+ "rule": "act when the net count of kept votes is 2 or more; side = its sign; equal points",
+ "built_on": "allowed rows 2022-01-10 .. 2025-11-19",
+ "cost_c": 9.0
+}

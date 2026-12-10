@@ -1,0 +1,17 @@
+{
+ "rows": 576,
+ "development_rows_in_the_same_days": 576,
+ "days": 8,
+ "inputs_largest_difference": 0.0,
+ "volatility_unit_largest_difference": 0.0,
+ "outcomes_largest_difference": 0.0,
+ "exit_minutes_differing": 0,
+ "predictions_largest_difference_on_the_reference_sessions": 0.0,
+ "reference_rows": 360,
+ "pass": true,
+ "same_as_forward_parity_json": true,
+ "build_path": "n6_fwd_prep_train2_v1.py forward bar path (moomoo to 25 Nov 2026, then Yahoo), window 2025-11-10..2025-11-19, guard N6_RESERVED_READ=1",
+ "script_sha256": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d",
+ "wrapper_sha256": "5307e3dad3cc07214a1498a957dc1156a14beced12f84fc6474b26aac3363fca",
+ "generated_sha256": "aff09f6951791c92d2039b473cfd1c1d77a5348a3554774e7ab8205602db41d0"
+}

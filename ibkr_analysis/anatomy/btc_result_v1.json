@@ -1,0 +1,90 @@
+{
+ "calls_2019_on": 279,
+ "matched": 279,
+ "ITM": {
+  "n": 226,
+  "not_lagging": [
+   152,
+   10.51,
+   61
+  ],
+  "lagging": [
+   74,
+   -2.8,
+   47
+  ],
+  "gap": 13.31,
+  "p": 0.0223,
+  "dose_lagging_mid_leading": [
+   2.9,
+   8.58,
+   6.95
+  ],
+  "dose_ok": false,
+  "years": {
+   "2022": [
+    79,
+    42,
+    18.1
+   ],
+   "2023": [
+    20,
+    10,
+    38.6
+   ],
+   "2024": [
+    9,
+    9,
+    -11.6
+   ]
+  },
+  "years_ok": true,
+  "all_mean": 6.16,
+  "score_not_lagging": 2.37,
+  "score_all": 1.75,
+  "reading": "SHARES ONLY"
+ },
+ "ATM": {
+  "n": 226,
+  "not_lagging": [
+   152,
+   14.63,
+   54
+  ],
+  "lagging": [
+   74,
+   -6.3,
+   38
+  ],
+  "gap": 20.93,
+  "p": 0.0141,
+  "dose_lagging_mid_leading": [
+   2.57,
+   10.95,
+   9.78
+  ],
+  "dose_ok": false,
+  "years": {
+   "2022": [
+    79,
+    42,
+    26.0
+   ],
+   "2023": [
+    20,
+    10,
+    67.2
+   ],
+   "2024": [
+    9,
+    9,
+    -26.2
+   ]
+  },
+  "years_ok": true,
+  "all_mean": 7.78,
+  "score_not_lagging": 2.25,
+  "score_all": 1.53,
+  "reading": "SHARES ONLY"
+ }
+}

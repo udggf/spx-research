@@ -1,0 +1,77 @@
+{
+ "days": 1499,
+ "readings": {
+  "B200|INTRA": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": -6.75,
+   "se": 9.98,
+   "p_two_sided": 0.4987,
+   "n_top": 336,
+   "n_bottom": 178,
+   "train_gap_bp": -24.99,
+   "cuts": [
+    0.4792,
+    0.7442
+   ],
+   "years": {
+    "2017": NaN,
+    "2019": -28.88,
+    "2022": -62.73
+   }
+  },
+  "B200|NEXT": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": -4.65,
+   "se": 12.56,
+   "p_two_sided": 0.7113,
+   "n_top": 332,
+   "n_bottom": 178,
+   "train_gap_bp": -17.66,
+   "cuts": [
+    0.4792,
+    0.7428
+   ],
+   "years": {
+    "2017": NaN,
+    "2019": -41.67,
+    "2022": 54.3
+   }
+  },
+  "B50M|INTRA": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": -7.73,
+   "se": 11.82,
+   "p_two_sided": 0.5133,
+   "n_top": 148,
+   "n_bottom": 124,
+   "train_gap_bp": -10.66,
+   "cuts": [
+    -0.016,
+    0.0146
+   ],
+   "years": {
+    "2017": -17.7,
+    "2019": -15.64,
+    "2022": -4.69
+   }
+  },
+  "B50M|NEXT": {
+   "WORD": "NOT RESOLVED",
+   "gap_bp": 9.09,
+   "se": 15.34,
+   "p_two_sided": 0.5536,
+   "n_top": 147,
+   "n_bottom": 128,
+   "train_gap_bp": 12.64,
+   "cuts": [
+    -0.0158,
+    0.0146
+   ],
+   "years": {
+    "2017": -24.45,
+    "2019": 9.96,
+    "2022": 13.96
+   }
+  }
+ }
+}

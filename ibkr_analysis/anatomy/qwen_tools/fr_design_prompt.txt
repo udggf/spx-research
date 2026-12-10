@@ -1,0 +1,277 @@
+Review this DRAFT research plan before any code is written. It encodes a discretionary SPY 0DTE trader's chart read (his write-up follows). Report: (1) places where the plan does NOT match the trader's read, (2) any look-ahead risk in the definitions, (3) where a fixed number is still hard-coded and how to make it relative or learned, (4) the best design for 'arm B' (a model that learns the weights of the 7 sign scores + trend type + hour, trained on 2019-2020, judged once on 2022-Nov 2025): what label, what model, what trade rule, how to avoid overfitting, (5) anything missing for a fair test. Be specific and concise; numbered points.
+
+=== THE TRADER'S READ ===
+# How the owner reads SPY: trend, levels, candle story (v2, 5 Dec 2026)
+
+Supersedes v1 (same date). Written from his own words and drawings on 5 Dec 2026, made precise enough to code. Where he gave a rule, it is quoted. Where a number is needed and he did not give one, a proposal is marked **[proposed]**: he can change it. His drawings: `research/owner_drawings_2026-12-05/` (4.png case 4, 5.png case 3, 6.png case 5, 7.png case 6, 8.png case 7, 9.png his Bollinger settings). Times are New York.
+
+His own summary: "1. assess trend on each time frame first; 2. then look at the candle: is it recovery? continuation of the trend? undetermined, sideways?"
+
+---
+
+## 0. The order of the read
+
+1. Start of day: background trend on 1h, 4h, daily.
+2. During the day: trend type on 15m, 5m and 1m.
+3. Levels: floors and ceilings the day has built (previous lows and highs that were tested).
+4. Where price is now against those levels, and the candle story there: recovery, rejection, continuation or undetermined.
+5. 1m and 5m side by side: which one is clearer, and is there a clear first sign on 1m.
+6. Decide: call, put, or wait.
+7. Manage: stop, exit, re-entry.
+
+---
+
+## 1. Start-of-day assessment (1h, 4h, daily)
+
+- Done once before the open; 1h is looked at again if he plans to hold longer.
+- What to note: the trend type on each (section 2), and the obvious levels from the last few days (prior day high, low and close; recent swing highs and lows). His look-back windows: 1h and 4h over 2 days or more, daily over about a week.
+- This is background: it tells which way trades are more likely to work, not when to enter.
+
+---
+
+## 2. Trend type on a timeframe (up, down, sideways)
+
+He draws zigzag lines through the swings "to understand what trend it is, sideways, up or down". These lines are only for the trend type, not levels.
+
+**Swing points [proposed]:** a swing low is a candle whose low is lower than the lows of the 2 candles before and the 2 after; a swing high the mirror. (Only completed swings count: the newest 2 candles cannot be confirmed yet.)
+
+**Trend type [proposed]:**
+- **Up:** the last two swing lows rise, and the last swing high is above the one before (rising lows and highs).
+- **Down:** the last two swing highs fall, and the last swing low is below the one before.
+- **Sideways:** anything else, or swings that stay inside one range.
+- One swing slightly out of line does not change the type ("the miss of 1 candle slightly is not an issue"); judge the overall picture.
+
+**Example, case 5 (1 Feb 2022, 5m):** morning low about 447.3 near 10:00, then lows about 449.2 (late morning) and about 448.9 (early afternoon), all well above the morning low, with highs near 450.9 to 451.0: overall **up** ("trend isn't actually bad, it's going up").
+
+---
+
+## 3. Levels: how to draw a floor (and a ceiling)
+
+The flat lines he draws are different from the trend lines: they "show you if it break previous lows, to suggest if there is a potential support or resistance there". Levels come from the day's own chart: "levels should not be fixed".
+
+### 3.1 Drawing a floor, step by step
+1. **Look back** over today's 5m candles (the whole day; on 1m, roughly the last hour or two) for lows that sit at about the same price.
+2. **Same price** means within a tolerance that grows with how fast the market is moving **[proposed]: half the day's average 5m candle range so far**. Examples: case 4 average range $0.65, tolerance about ±$0.32; case 6 $0.37, about ±$0.18; case 7 $0.80, about ±$0.40.
+3. **A test** of that price: price comes down to it, does not close clearly below it (a 5m close no lower than the level minus the tolerance), and "rebounds up the next candle usually or 2". No wick rule for a test.
+4. **Two tests make a floor**, with some time between them **[proposed]: at least 3 five-minute candles, so the two touches are separate visits, not one stay**. "The more the test, the better."
+5. **The floor is a zone, not one exact price** (owner: "could be a zone, dont have to be exact price"): from the lowest test low up to the highest test low (case 4: 381.04-381.20).
+6. **The third visit:** "usually the third bounces". This is the trade (section 6).
+7. **If the third visit does not hold** (a 5m close below the floor minus the tolerance): "it will be downtrend". The floor is broken: no call; the trend trade is a put.
+
+### 3.2 Drawing a ceiling
+The same, upside down: highs at about the same price, price comes up to it, does not close clearly above, and drops back within 1 or 2 candles. Two tests make a ceiling; the third visit usually rejects; a 5m close above it means the ceiling is broken (uptrend). Confirmation of a ceiling or a floor usually needs 2 tests (owner, 5 Dec). In case 3 the high zone 386.98-387.16 was tested several times between 10:42 and 10:47 before the failed retest at 11:19.
+
+### 3.3 Worked examples
+- **Case 4 (16 Dec 2022, floor that held, call at 14:45):** 5m lows 381.04 (12:55-13:00), 381.07 / 381.08 (13:00-13:10, then up to 381.41), 381.16 / 381.08 (13:25-13:35, then up to 381.69). Floor about **381.04-381.20**, tested twice with rebounds. Third visit 14:30-14:35, low 381.20 (inside the zone), next candle green to 381.55. Call. Result +35 bp in 15 minutes.
+- **Case 7 (14 Jan 2025, 1m floor that broke, put at 14:50):** 1m lows 582.96 (14:02), 582.85 (14:14), 582.91 (14:31), 582.87-582.88 (14:47-14:48): a 1m floor about **582.85-582.96**, tested four times. At 14:50 the low was 582.79 and the close 582.84, under the floor, with the 5m trend turning down. Put. Result -62 bp in 15 minutes.
+- **Case 3 (19 Sep 2022, ceiling at the day's high, put at 11:20):** day high 387.16 at 10:46. At 11:15-11:20 a 5m candle went back up to 387.06 (inside the tolerance) and closed far below its high; on 1m the 11:19 candle spiked to 387.06 and closed near its open, then 11:20 closed at its low. Put. Result -37.5 bp in 15 minutes.
+
+---
+
+## 4. The candle story at the level
+
+"As long as the story or the meaning conveyed is same", not exact textbook shapes; one candle slightly off is fine.
+
+### 4.1 The four verdicts
+- **Recovery (turn up):** sellers push to a floor or below the previous low and fail. Cues: the low holds (no close below the level), the candle closes in its upper part, a long lower wick, the next 1 or 2 candles rise; a bullish engulfing or rebound candle; in an uptrend, a pullback that does not break the previous swing low (case 5: last 5m lows 449.81, 449.97, then 450.14, each higher).
+- **Rejection (turn down):** buyers push to a ceiling or the day's high and fail. Cues: the candle gives back most of its push ("closed higher but lost most of the gain"; upper wick about **1.5 to 2 times the body**), then a solid candle the other way; a bearish engulfing; a dark cloud cover (opens at or above the previous close, closes into the lower part of the previous green body, then a red follow-through; "close" is enough: case 3 missed the middle of the body by 5 cents and still told the story).
+- **Continuation:** the trend carries on: a solid candle in the trend's direction and the previous low (downtrend) or high (uptrend) broken, or a floor / ceiling broken (case 7).
+- **Undetermined:** no clear story, small mixed candles, or 1m and 5m pointing opposite ways in a sideways market: wait.
+
+### 4.2 How clear is the story [proposed]
+Score each verdict by how many cues line up and how strongly: a level that was tested several times, a wick much longer than the body, a solid follow-through candle, an engulfing that covers more than one candle, big volume. A near miss still scores well if the meaning is there.
+
+**Example, case 6 (9 Jan 2024, put at 14:15):** day high 474.93 at 13:06; later highs 474.67 (13:50-13:55) and 474.55 (14:10-14:15): a lower high under the top. The 14:10-14:15 candle opened 474.52 and closed 473.99, covering the bodies of the two green candles before it (474.30-474.52): a big bearish engulfing; 1m rolling over, last 1m candle closed "really bearishly". Rejection. Result -8 bp in 15 minutes, never more than 5 cents against.
+
+---
+
+## 5. 1m and 5m together
+
+- Use them side by side: "5m should be used adjacent to 1m".
+- **1m usually shows first:** "1m usually shows quicker than 5m"; the first sign is often a large 1m candle completing a dark-cloud-type rejection, or "a candle with different wick look".
+- **A 1m sign against the 5m story is not noise:** "1m reversal happens before appearing as 1 green bar on 5m charts". A clear 1m reversal can be the turn itself.
+- **Order of checking candle patterns: shortest timeframe first, then the longer ones** (owner, 5 Dec: "always check short one first and then higher timeframe, cause longer timeframes take time to show effect"): 1m, then 5m, then 15m. A pattern that has appeared on 1m may not show on 5m or 15m until those candles finish. (Trend type, section 2, is still read on every timeframe; this order is for the candle story.)
+- **Go with the clearer one:** "look which one is clearer". If they contradict in a sideways market, "maybe have to wait".
+
+### 5.1 What makes a 1m sign clear
+His words: "consecutive candles, 2 or more, that attempt reversal by claiming the mid band (Bollinger); reaching a key EMA that was lost; or significant candle size compared to surrounding candles with big volumes".
+- **Bollinger:** 20 periods, 2 standard deviations (his chart). Two or more consecutive candles closing back across the middle band in the new direction.
+- **Key EMA / VWAP (agreed 5 Dec):** the 9 (his 8) and 20 EMA, and VWAP; on 5m also the 50. "Reclaimed" = closes back above (for a turn up) a line price had fallen below. His notes list an EMA stack 8/20/60/120/250.
+- **Big candle, big volume [proposed]:** body at least about twice the average body of the last 20 candles; volume scored from 1.5 times (counts a little) to 2 times or more (counts fully) the average of the last 20 candles.
+- The more of these together, the clearer the sign. (Measured on 3 Dec: his "fast break of the 1m middle band, then it holds" was followed by a real reversal 58-73% of the time against 24-31% without it.)
+
+---
+
+## 6. The decision
+
+- **Uptrend + recovery from a pullback** (the pullback holds above the previous low): call (case 5).
+- **Floor tested twice + recovery on the third visit:** call (case 4). Ceiling mirror: put.
+- **Lower high under the day's top / ceiling + rejection:** put, even if the bigger trend has not turned yet (cases 3 and 6).
+- **Floor broken on a later visit** (5m close below it), trend turning down: put (case 7). Ceiling broken: call.
+- **Undetermined, or 1m and 5m contradicting in a sideways market:** wait.
+- **Entry timing:** often while the 1m is still moving into the level ("1m still dropping but 5m a clear engulfing or rebound candle"), or on the first clear 1m sign.
+
+---
+
+## 7. Managing the trade
+
+- **Stop:** a 5-minute close beyond the level (below the floor for a call, above the ceiling for a put).
+- **Exit:** after about 15 minutes; earlier when a reversal shows, read the same way as an entry; or "I am going bullish but I hit a roof rather than floor, or I think there will be one, I may exit if it fails to break": at a ceiling, give it one 5-minute candle and get out if it closes back below (agreed 5 Dec). (His own record: trades held under 15 minutes made +$34.6k, longer holds lost $22.7k.)
+- **Re-entry:** allowed. "Sometimes I sold emotionally because of risk aversion, but after the trend became apparent, or held, or broke, I went back in." His record: quick re-entries after a failed call were his best money (+$12.2k); a third call after two failed calls on the same day lost.
+- **Time of day:** no exclusions.
+
+---
+
+## 8. His blind reads (Blind Forty, result 15 minutes after the decision)
+
+- Case 1, put: wrong (+16.0 bp).
+- Case 2, call: right (+8.9 bp).
+- Case 3, put (ceiling at the day's high rejected): right (-37.5 bp).
+- Case 4, call (floor tested, third visit held): right (+35.1 bp).
+- Case 5, call (uptrend, pullback held above the previous low): right (+26.4 bp).
+- Case 6, put (lower high, big 5m bearish engulfing, 1m rolling over): right (-8.2 bp).
+- Case 7, put (1m floor broke, 5m turning down): right (-61.8 bp).
+- 6 of 7 right. (Earlier Blind Ten on T's losing trades: 8 of 9 right, a sample tilted toward up moves.)
+
+---
+
+## 9. What is coded so far, and what is not
+
+- **Coded and in audit:** the floor / ceiling third-test check (`PREREG_2026-12-05_third-test-floor-ceiling_v1.md`): sections 3.1-3.2, entry at the touch or after the first up-candle, the 5m-close stop, the break trade. Not yet: trend type, candle verdict scoring, the 1m clarity markers, the exits of section 7.
+- **Next:** the full read as one check (sections 1-7), written for him to check before code.
+
+## 10. Settled on 5 Dec (his answers)
+1. Swing points: NOT a fixed candle count. Owner (5 Dec), after seeing the 2-candles-each-side rule on case 4 ("a bit too much"): "not two candle, but if the shape stays within range, not need as much". So small wiggles inside a range are not swings. [proposed] A swing is confirmed only when price moves away from it by at least 1x the day's average 5m candle range (twice the floor tolerance); smaller turns are ignored (a zigzag with a minimum reversal size). Drawn for him on case 4 (threshold = running average 5m range of the day so far; a swing is confirmed once price comes back from the running extreme by that amount): "yep perfect" (5 Dec). Agreed.
+2. A floor or ceiling is a zone, not an exact price.
+3. Confirmation of a floor or ceiling usually needs 2 tests.
+4. Key lines: 8 or 9 EMA, 20 EMA and VWAP.
+5. At a ceiling on a call: one 5-minute candle; out if it closes back below.
+
+=== DRAFT PLAN ===
+# PREREG DRAFT: the owner's full read as one rule set (5 Dec 2026; DRAFT, not yet final: written before any code or result)
+
+Owner, 5 Dec 2026: the read is written out in `research/OWNER_READ_2026-12-05_trend-levels-candle-story_v2.md` (his words, his drawings of cases 3-7, his answers). This file turns it into one testable rule set. Asked "So you doing those?" -> yes. Claude. Nothing is fitted: every number below is his or agreed with him, or marked [proposed] where he left it open. This draft becomes final once the owner has read it; then code, two outside code audits, one run.
+
+## Data
+- SPY 1-minute bars END-labelled (`lw_common`), regular hours, allowed dates: 2 Jan 2019 - 31 Dec 2020 and 10 Jan 2022 - 19 Nov 2025. 5-minute and 15-minute candles built from complete 1-minute bars (5m candle ending at e = bars e-4..e; 15m likewise). 1h / 4h / daily from the same bars (daily = regular session).
+- Volume: SPY 1-minute volume (same file).
+- Later, as a separate amendment: SPY 1-second data (Alpaca, downloading) for the first-sign timing inside the minute.
+
+## The rule set (each step from the owner's read)
+
+### Step 1. Background trend (start of day)
+On 1h (last 2 sessions or more), 4h (same) and daily (last 5 sessions): trend type by the swing rule of step 2. Recorded for each day; used as context and in the splits, not as a gate [proposed].
+
+### Step 2. Trend type per trading timeframe (1m, 5m, 15m), recomputed at every decision minute
+- **Swings (agreed on case 4, "yep perfect"):** a zigzag with a minimum reversal: the threshold is the running average high-low range of that timeframe's candles since the open; a swing high is confirmed when price comes back from the running high by at least the threshold (mirror for lows). Only confirmed swings count.
+- **Trend type:** up = last two confirmed swing lows rising and last swing high above the one before; down = mirror; sideways = anything else. One swing slightly out of line is tolerated [proposed: up/down also if 3 of the last 4 swing comparisons agree].
+
+### Step 3. Levels (floors and ceilings the day built)
+- Exactly the third-test rules of `PREREG_2026-12-05_third-test-floor-ceiling_v1.md` (with its Amendments): a test = a 5m candle that comes within tolerance of a previous low, does not close beyond it, rebounds within 2 candles; 2 tests make a floor (zone from the lowest to the highest test low); tolerance = half the day's mean 5m range so far; ceiling mirrored.
+- Also on 1m over the last 60-120 minutes (case 7's 1m floor) [proposed: same rules on 1m candles, tolerance = half the mean 1m range over the last 60 minutes].
+
+### Step 4. The candle story (checked shortest timeframe first: 1m, then 5m, then 15m)
+For each timeframe, at each decision minute, a verdict and a clarity score:
+- **Recovery** (call): the last candle or two show sellers failing at a floor zone or above the previous swing low: low inside or above the zone, close in the upper half of the candle, lower wick at least 1.5x the body or the next candle rising; or a bullish engulfing (body covers the previous body, colours opposite).
+- **Rejection** (put): mirror at a ceiling zone or under the day's high / last swing high: upper wick at least 1.5x the body, close in the lower half, then a solid candle down; or a bearish engulfing; or a dark-cloud-type pair (opens at or above the previous close, closes into the lower part of the previous green body, then a red follow-through), near misses allowed ("as long as the story is the same"; one candle slightly off is fine).
+- **Continuation:** a solid candle in the trend's direction that breaks the previous swing low (down) or high (up), or a 5m close through a floor / ceiling zone.
+- **Undetermined:** none of the above.
+- **Clarity score (0 to 1) [proposed weights, equal]:** the share of these that hold: level present (tested floor / ceiling or previous swing point); wick at least 1.5x body (2x counts fully); follow-through candle; engulfing covers more than one candle; and on 1m the clear-sign markers of step 5.
+
+### Step 5. A clear 1m sign (his words: "2 or more consecutive candles that attempt reversal by claiming the mid band (Bollinger); reaching a key EMA that was lost; or significant candle size compared to surrounding candles with big volumes")
+- Bollinger 20 / 2 on 1m: 2 or more consecutive 1m closes back across the middle band in the new direction.
+- Key lines (agreed): 9 EMA, 20 EMA, VWAP: a close back above (below) one that price had lost.
+- Big candle: body at least 2x the average body of the last 20 1m candles; volume scored 0 at 1.5x and 1 at 2x the 20-bar average (linear between).
+- Each marker present adds to the 1m clarity score.
+
+### Step 6. Decision (at the close of each 1m bar, 09:35-15:30)
+- Take the clearer of the 1m and 5m stories ("look which one is clearer"); a clear 1m reversal may go against the 5m story ("1m reversal happens before appearing as 1 green bar on 5m"). If 1m and 5m point opposite ways with neither clear, in a sideways 5m trend: wait.
+- **Call:** recovery verdict with clarity >= 0.6 [proposed], at a floor zone / previous swing low, or in an up trend after a pullback that held above the previous low (case 5).
+- **Put:** rejection or continuation-down verdict with clarity >= 0.6, at a ceiling / under the day's high or last swing high (cases 3, 6), or a floor broken (case 7).
+- One position at a time.
+
+### Step 7. Managing the trade
+- **Stop:** a 5m close beyond the level the trade was based on (floor zone for a call, ceiling zone for a put; for an up-trend pullback, the previous swing low).
+- **Exit:** at 15 minutes; earlier when the same read gives the opposite verdict with clarity >= 0.6; for a call at a ceiling zone, one 5m candle to break it, out if it closes back below (put mirrored).
+- **Re-entry:** allowed after an exit when the read gives the same direction again (the level holds or breaks his way); no third call after two losing calls on the same day (his record).
+
+## Measures
+1. **SPY stage (judged):** mean SPY move in the trade's direction (bp) from entry to exit; day-clustered 5% bound; by period (2019-2020, 2022-2025), by year, by verdict type, by hour (09:35-10:30, 10:30-11:30, 11:30-14:00, after 14:00), calls vs puts. Pass bar [proposed, as the third-test check]: at least +4 bp a trade, bound above 0, same sign in both periods, at least 3 bp better than random entries at the same minutes of the same days with the same exits, at least 100 trades.
+2. **Option stage:** only after a SPY pass, as an amendment: same-day ATM option, fair and pessimistic fills.
+3. **Agreement with his own best months (shown, not judged):** on 23 Jun - 12 Oct 2025 (before the reserved year), how often a coded signal fires within 5 minutes of one of his moomoo SPX / SPY entries, same side, against random minutes; and the coded read's results on his trading days by hour. His trade record stays on the laptop; only the coded signals (market-derived) are copied there for the comparison.
+
+## Checks before the run
+- Look-ahead: every signal recomputed with all prices after the decision minute spoiled.
+- A planted price path after real signals (+0.3 sd over the hold) must be found through the whole chain.
+- His seven drawn cases: the code's trend type, levels and verdict at each case's decision minute are printed beside his drawing for him to compare before the run (a description, not a test).
+- Qwen and Kimi read the code before the result is opened.
+
+## Settled with the owner (5 Dec): "sounds good"
+1. Clarity threshold 0.6 with equal weights, as a start.
+2. Background trend (1h / 4h / daily): context and splits only, not a gate.
+
+## If it fails: what will be analysed (owner: "if it does fail, analyse what failed, whether it is because hard coded"; written before any result)
+1. **Fidelity to his read:** at each of his seven drawn cases, does the code give the same trend type, the same levels (zones) and the same verdict he gave? Every mismatch is listed with the rule that caused it. If the code reads his own cases differently, the failure is the coding, not the read.
+2. **Agreement with his real entries (23 Jun - 12 Oct 2025):** the share of his moomoo SPX / SPY entries that have a coded signal within 5 minutes on the same side, against random minutes. Low agreement = the code is not what he does.
+3. **Hard-coded numbers (shown only, never used to pick a winner):** the same run with each proposed number moved across a range, one at a time: clarity 0.4 / 0.5 / 0.6 / 0.7 / 0.8; wick 1.5x / 2x; level tolerance 0.3 / 0.5 / 0.7 of the mean range; swing threshold 0.5 / 1 / 1.5 of the mean range; exit 10 / 15 / 20 minutes. If the result swings from clearly positive to clearly negative across these, the fixed numbers are the problem; if it stays near zero everywhere, the read in this form does not carry a SPY edge.
+4. **Which step loses:** entries compared with random entries at the same levels and minutes (does the read pick the right moments?); the same entries with the ideal exit inside the hold, with his exit rules, and with a fixed 15 minutes (is the money lost in the exit?); by verdict type, timeframe that decided, hour (his best period was 09:30-11:30), calm vs volatile days.
+5. **Next step if the numbers are the problem:** replace the fixed cut-offs with a scorer that learns them from the same inputs, as a new numbered test, only with the owner's go (no model is fitted without it).
+
+## Owner's changes (5 Dec, after "what is clarity 0.6", "is clarity maybe too high", "if you are doing it as an AND gate", "sounds good, don't hard code where possible")
+1. **No AND gate.** The level is not required: "at a level" (tested floor / ceiling zone, or the previous swing low / high) counts as one sign like the others. Each sign is a score from 0 to 1, not on / off:
+   - level: 1 inside the zone, falling to 0 at one tolerance away;
+   - wick: 0 at a wick equal to the body, 1 at twice the body;
+   - follow-through: the next candle's move in the new direction, 0 at none, 1 at one average candle range;
+   - engulfing: 0 if the body covers less than the previous body, 1 if it covers two or more previous bodies;
+   - Bollinger: 0 / 0.5 / 1 for 0 / 1 / 2+ consecutive closes back across the middle band;
+   - key line (9 EMA, 20 EMA, VWAP): 1 for a close back across one that was lost, else 0;
+   - big candle / volume: body vs the 20-candle average body (0 at 1x, 1 at 2x) times volume vs the 20-candle average (0 at 1.5x, 1 at 2x).
+   Clarity = the average of the seven. The cut-off is not fixed in advance as one number: results are reported at 0.3, 0.4, 0.5, 0.6 and 0.7, and the judged run uses the cut-off at which the code best matches his own calls on his seven drawn cases (his reads, not market results), fixed before the run.
+2. **Arm B (needs the owner's explicit go: it fits a model):** the same seven sign scores, plus trend type per timeframe and hour, given to a small model that learns how to weigh them (instead of equal weights and a cut-off), trained on 2019-2020 only and judged once on 2022 - Nov 2025 with the same measures. Arm A (the rule with soft scores) runs either way.
+3. **Weights set by the owner (5 Dec):** "technically we can rearrange weights right, I would [put] floor or hold level [at] 1.5". So clarity = weighted average of the seven scores, level weight 1.5, every other sign 1 (total weight 7.5). Arm A uses these weights; any other weight he gives later is a new numbered version.
+4. **Arm B approved (owner, 5 Dec): "model learn weight".** A small model learns the weights of the seven sign scores (plus trend type per timeframe and hour) on 2019-2020 only; judged once on 2022 - Nov 2025 beside arm A (his weights, level 1.5). Exact model, label and trade rule to be fixed in the final version of this file before any code runs.
+
+=== RELATED: floor/ceiling third-test plan ===
+# PREREG: the owner's third test of a floor / ceiling the day built itself (5 Dec 2026, written before any run)
+
+Owner, 5 Dec 2026 (his own blind cases 3 and 4, drawn by him): the 5-minute chart "tried to break lower multiple times, trend seem negative but each time it rebounded and went higher"; "levels should not be fixed; the more the test better; for a floor two would be good, usually the third bounces, if not it will be downtrend"; a test is "whether it same level holds and rebound up the next candle usually or 2" (no wick rule for a test); "lost most of the gain": "try 2, maybe 1.5 does good as well"; stop "a 5-minute close beyond the level: yes". The mirror (a ceiling, his case 3: a failed retake of the day's high, put) is the same rule upside down. Claude. A measurement of the owner's read on SPY: nothing fitted or tuned.
+
+## Data
+SPY 1-minute bars END-labelled (`lw_common`), regular hours, 2 Jan 2019 - 31 Dec 2020 and 10 Jan 2022 - 19 Nov 2025 (allowed dates). 5-minute candles = bars e-4 .. e for e a multiple of 5 (complete only).
+
+## The rule (floor; ceiling mirrored)
+- **Tolerance** tol = 0.5 x the mean high-low range of the day's 5-minute candles so far (at least 3 candles).
+- **Test of level F:** a 5-minute candle whose low is within tol of F (at or above F - tol) and whose close is above F - tol (it holds), followed within the next 2 candles by a close above that candle's close (the rebound). The level F of a cluster = the lowest low of its tests.
+- **Floor:** at least 2 tests of the same level (lows within tol of each other), the later one at least 3 candles after the earlier; the floor is the lowest low of those tests.
+- **Third visit:** after a floor exists, the first later 5-minute bar period in which price comes back within tol of the floor. Only the first third visit of each floor counts; at most one trade per floor; floors from 09:45 to 15:00 (entries by 15:00).
+- **Entry A (primary):** at the close of the first 1-minute bar whose low comes within tol of the floor (the touch, while the 1-minute chart is still falling into it); call (floor) / put (ceiling).
+- **Entry B (shown):** at the close of the first 5-minute candle after the touch that closes above the floor and above its own open. B15 / B20 (shown): B plus that candle's lower wick at least 1.5x / 2x its body.
+- **Stop:** a 5-minute close below F - tol (floor; above F + tol for a ceiling): out at that close. Otherwise out at 30 minutes after entry (15 and 60 shown).
+- **Break (shown, separate):** a 5-minute close below F - tol at the third visit: the trend trade the other way (put after a broken floor), entered at that close, held 30 minutes, no stop.
+
+## Controls
+- **First touch:** the first return of price to any level that has been tested only once (same tolerance, same entry and exits).
+- **Random minute, same day:** an entry at a random minute between 09:45 and 15:00 on the same days, same side, same exits.
+
+## Judged (SPY stage)
+Primary = Entry A, floors and ceilings pooled, 30-minute exit with the stop: mean SPY move in the trade's direction (bp). **Pass** if: at least +4 bp a trade (break-even of a same-day ATM option), day-clustered 5% bound above 0, at least +3 bp better than the first-touch control and the random-minute control, the same sign in 2019-2020 and in 2022-2025, and at least 100 trades. Only a pass goes to the option stage (same-day ATM calls / puts, the bars of `v3_opt`, fair and pessimistic fills), written as an amendment before it runs.
+
+## Checks
+Look-ahead: every trade's entry recomputed with all prices after the entry minute spoiled must match; a planted effect (SPY + 0.3 sd after real third visits, in a copy) must be found; Qwen and Kimi read the code before the result is opened.
+
+## Amendment 1 (5 Dec 2026, after the Qwen and Kimi audits `qwen_out/tt_audit_qwen.md`, `qwen_out/tt_audit_kimi.md`; before the real run)
+The first script had serious faults (no real run was made): ceiling (put) returns had the wrong sign; a test needed an unplanned "lowest of the last two candles" condition; "it holds" was never checked; the third visit did not need price to leave the level; the first-touch control had a 15-minute wait not in the plan; the plant was added to the result column. Rewritten:
+1. Every complete 5-minute candle is a candidate test of its own low; it is a test once a close within the next 2 candles is above its close. A floor = two tests at least 3 candles apart, lows within tol, the later one holding (its close above the earlier level - tol).
+2. Third visit and first touch both need a departure (a 5-minute close above F + tol after the level exists), then the first 1-minute bar whose low comes within the band; a bar that gaps wholly through the band is not a touch (counted, no trade).
+3. All returns on raw closes with the trade's side; the stop is a 5-minute close beyond the level, the candle ending at the entry included (an immediate stop = 0); holds capped at 16:00.
+4. B and the break are scanned separately; entries by 15:00; the break is looked for within 30 minutes of the touch.
+5. Random control: the same stop and exit as the trade, using that event's level (a no-stop version shown).
+6. Look-ahead: every entry (A, B, B15, B20, break, first-touch A) recomputed with all prices after it spoiled; the same event must give the same entry.
+7. Plant: real third-visit A entries get +0.3 sd of the 30-minute result (7 bp) in the trade's direction over the next 30 minutes, on a copy of the closes; the whole chain is rerun. It passes.
+**Note:** a first plant run at 4 bp (too small for the registered 0.3 sd) printed the planted primary's 5% bound (+3.6 bp) and which gates failed (only "mean at least 4 bp"); with 4 bp planted, this hints that the real primary mean is under about 4 bp. Recorded here before the real run.
+
+## Amendment 2 (5 Dec 2026, after Qwen's re-audit `qwen_out/tt_audit2_qwen.md`; Kimi's re-audit failed on a dropped connection and is retried on this version; before the real run)
+1. The plant is a smooth path on open, high, low and close together (+7 bp ramped over the 30 minutes after each real third-visit A entry, carried on after), and the whole chain (detection, entries, stops, controls, statistics) is rerun on the planted prices.
+2. First-touch control: a control touch is dropped once a floor exists at that level by the time of the touch (causal), and a control trade never equals a primary trade (same touch minute).
+3. B no longer stops scanning at a close below the floor (that condition was not in the plan); the break statistic uses only rows with an A entry.
+4. Kept as is, stated here: each floor's tolerance is the one at the time the floor formed (the day's mean 5-minute range so far at that moment); it is used for the touch, the stop and the controls.

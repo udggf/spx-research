@@ -1,0 +1,187 @@
+Audit this screen script against its preregistration. Look for look-ahead (only candles completed by the end of decision minute m may be used; 1m bar m is END-labelled, j = m - 571; 5m candle q ends at 575+5q, 15m at 585+15q, hourly closes at 630..930 and 960; flat index i*n+q, q=-1 = previous day's last), wrong sides for puts (side -1) vs calls (+1), mismatches with the prereg's four checks, and statistics errors. Brief, real problems only, line + fix. End with RUN or FIX FIRST.
+=== PREREG ===
+# PREREG 6 Dec 2026: the owner's bigger-chart "no trade" checks on the full read's trades (screen, 2019-2020 only)
+
+Written before any number below is computed. Source: the owner's reasons on Replay Fifteen cases r01-r05 and his stretch rule this morning
+(`research/OWNER_READ_2026-12-05_trend-levels-candle-story_v2.md`, addenda of 6 Dec). His reasons were almost all about the 15m / hourly
+context, which the coded read uses only as a trend label. This screen asks whether trades that pass his context checks move his way.
+
+## Trades
+Arm A of the full read (engine 059c7ca342e2c470, unchanged), c_A = 0.67, 2019-01-01 to 2020-12-31 only (1,200 trades, the set of
+`PREREG_2026-12-06_band-profit-exit_v1.md`). 2021 and 2022-2025 are not read. Decision at the close of minute m (side +1 call, -1 put).
+
+## The four checks (all from candles completed by the end of minute m; Bollinger 20, 2 on closes; bands may cross days, completed candles only)
+- V1 band holds in trend (owner r04): veto a put when the 5m trend label is up (t5 = +1) and, within the last 3 one-minute bars, a bar's low
+  reached the 1m lower band while that bar closed at or above it, and a later bar up to m closed at or above the 1m mid band. Mirror for a call
+  (t5 = -1, upper band, close at or below the mid band).
+- V2 unclear trend at a 15m extreme (owner r04): veto when the 15m trend label is 0 and the last completed 15m close is beyond 0.8 of the way
+  to an outer 15m band (z15 = (close - mid) / (2 sd) with |z15| >= 0.8).
+- V3 the 15m mid band (owner r01, r05): veto a call when the last completed 15m close is below the 15m mid band; veto a put when it is above.
+- V4 stretch (owner, 6 Dec morning; as amendment 1 of the 1-second screen): veto when side x z >= 1 on any of 5m, 15m, 60m.
+- KEPT = trades that no check vetoes.
+
+## Outcomes
+SPY move in the trade's direction from the entry open to the open 5 and 15 minutes later (fixed holds, bp), and the trade's own exit result.
+
+## Reading (decided now)
+- Primary: KEPT trades' 15-minute fixed move above 0 with a day-clustered 2.5% bound above 0, above 0 in 2019 and in 2020, and KEPT minus
+  VETOED (per-day paired where both exist) above 0 with a bound above 0.
+- Shown: each check alone (kept / vetoed, counts), 5-minute move, own-exit result, own exit with the band take-profit (XB), calls vs puts,
+  the share of trades kept.
+- Count first: fewer than 150 KEPT trades means the screen cannot see 2-3 bp; say so.
+- A pass leads to a written plan for forward days; never to 2022-2025. A screen on years used to set the cut-off can reject, not confirm.
+- Expected, written first: KEPT a little above VETOED (V3 does most of the work), KEPT near +0.5 bp, not significant; fail about 3 in 4.
+=== PREREG (with Amendment 1) ===
+# PREREG 6 Dec 2026: the owner's bigger-chart "no trade" checks on the full read's trades (screen, 2019-2020 only)
+
+Written before any number below is computed. Source: the owner's reasons on Replay Fifteen cases r01-r05 and his stretch rule this morning
+(`research/OWNER_READ_2026-12-05_trend-levels-candle-story_v2.md`, addenda of 6 Dec). His reasons were almost all about the 15m / hourly
+context, which the coded read uses only as a trend label. This screen asks whether trades that pass his context checks move his way.
+
+## Trades
+Arm A of the full read (engine 059c7ca342e2c470, unchanged), c_A = 0.67, 2019-01-01 to 2020-12-31 only (1,200 trades, the set of
+`PREREG_2026-12-06_band-profit-exit_v1.md`). 2021 and 2022-2025 are not read. Decision at the close of minute m (side +1 call, -1 put).
+
+## The four checks (all from candles completed by the end of minute m; Bollinger 20, 2 on closes; bands may cross days, completed candles only)
+- V1 band holds in trend (owner r04): veto a put when the 5m trend label is up (t5 = +1) and, within the last 3 one-minute bars, a bar's low
+  reached the 1m lower band while that bar closed at or above it, and a later bar up to m closed at or above the 1m mid band. Mirror for a call
+  (t5 = -1, upper band, close at or below the mid band).
+- V2 unclear trend at a 15m extreme (owner r04): veto when the 15m trend label is 0 and the last completed 15m close is beyond 0.8 of the way
+  to an outer 15m band (z15 = (close - mid) / (2 sd) with |z15| >= 0.8).
+- V3 the 15m mid band (owner r01, r05): veto a call when the last completed 15m close is below the 15m mid band; veto a put when it is above.
+- V4 stretch (owner, 6 Dec morning; as amendment 1 of the 1-second screen): veto when side x z >= 1 on any of 5m, 15m, 60m.
+- KEPT = trades that no check vetoes.
+
+## Outcomes
+SPY move in the trade's direction from the entry open to the open 5 and 15 minutes later (fixed holds, bp), and the trade's own exit result.
+
+## Reading (decided now)
+- Primary: KEPT trades' 15-minute fixed move above 0 with a day-clustered 2.5% bound above 0, above 0 in 2019 and in 2020, and KEPT minus
+  VETOED (per-day paired where both exist) above 0 with a bound above 0.
+- Shown: each check alone (kept / vetoed, counts), 5-minute move, own-exit result, own exit with the band take-profit (XB), calls vs puts,
+  the share of trades kept.
+- Count first: fewer than 150 KEPT trades means the screen cannot see 2-3 bp; say so.
+- A pass leads to a written plan for forward days; never to 2022-2025. A screen on years used to set the cut-off can reject, not confirm.
+- Expected, written first: KEPT a little above VETOED (V3 does most of the work), KEPT near +0.5 bp, not significant; fail about 3 in 4.
+
+## Amendment 1 (before the run; Qwen audit)
+- Qwen's point 1 is not adopted: V4 uses the 1-minute close against each timeframe's band, which is the definition this prereg cites (amendment 1
+  of the 1-second screen: "1m close ... minus that timeframe's Bollinger mid"); here the 1m close of the decision minute m. Kept as written.
+- Qwen's point 2 adopted: the trade file is also checked to start on or after 2019-01-01.
+=== SCRIPT ===
+"""Owner's bigger-chart vetoes on full-read arm A trades, 2019-2020 screen (PREREG_2026-12-06_owner-context-vetoes_v1.md). Engine unchanged."""
+import os, sys, json, hashlib
+sys.argv = ["x"]; os.environ["FR_MODE"] = "none"
+exec(open("fr_engine_train2_v1.py").read().split('if __name__ == "__main__":')[0])
+_h = hashlib.sha256(open("fr_engine_train2_v1.py", "rb").read()).hexdigest()[:16]; assert _h == "059c7ca342e2c470", _h
+WORLD = World(O0, H0, L0, C0, V0)
+
+
+def roll_band(X):
+    flat = X.reshape(-1); ok = np.isfinite(flat); mid = np.full(flat.shape, np.nan); sd = np.full(flat.shape, np.nan)
+    s_ = pd.Series(flat[ok]); mid[ok] = s_.rolling(20, min_periods=20).mean().to_numpy(); sd[ok] = s_.rolling(20, min_periods=20).std(ddof=0).to_numpy()
+    return mid, sd
+
+
+M1, S1 = roll_band(C0); M1, S1 = M1.reshape(C0.shape), S1.reshape(C0.shape); UP1, DN1 = M1 + 2 * S1, M1 - 2 * S1
+E60 = np.array([630, 690, 750, 810, 870, 930, 960]); C60 = C0[:, E60 - 571].copy()
+BANDS = {5: (WORLD.c5, *roll_band(WORLD.c5)), 15: (WORLD.c15, *roll_band(WORLD.c15)), 60: (C60, *roll_band(C60))}
+
+
+def last_q(tf, m):
+    """Index of the last candle of timeframe tf completed by the end of minute m (q = -1: previous day's last)."""
+    return (m - 575) // 5 if tf == 5 else ((m - 585) // 15 if tf == 15 else int((E60 <= m).sum()) - 1)
+
+
+def band_at(tf, i, m):
+    X, mid, sd = BANDS[tf]; n = X.shape[1]; k = i * n + last_q(tf, m); ks = k
+    while ks >= 0 and not np.isfinite(mid[ks]) and k - ks < n: ks -= 1                              # skip an incomplete candle back to the last completed one
+    if ks < 0 or not np.isfinite(mid[ks]) or not sd[ks] > 0: return np.nan, np.nan, np.nan
+    return X.reshape(-1)[ks], mid[ks], sd[ks]
+
+
+T = pd.read_parquet(os.path.join(OUT, "exit_trades_2019_2020.parquet")); assert T["di"].min() >= 20190101 and T["di"].max() <= 20201231 and len(T) == 1200   # audit (Qwen 2)
+
+
+def job(args):
+    d, rows = args; i = ROW[d]; day = Day(WORLD, d); o, c, h, l = day.o, day.c, day.h, day.l; out = []
+    for r_ in rows:
+        m, side = int(r_["m"]), int(r_["side"]); j = m - 571; t5, t15 = day.trend(5, m), day.trend(15, m)
+        v1 = False
+        if t5 == -side:                                                                             # put in an uptrend (or call in a downtrend)
+            for k in (j - 2, j - 1, j):
+                if k < 0: continue
+                touched = (l[k] <= DN1[i, k] and c[k] >= DN1[i, k]) if side < 0 else (h[k] >= UP1[i, k] and c[k] <= UP1[i, k])
+                if touched and any((c[k2] >= M1[i, k2]) if side < 0 else (c[k2] <= M1[i, k2]) for k2 in range(k + 1, j + 1)): v1 = True; break
+        c15, mid15, sd15 = band_at(15, i, m); z15 = (c15 - mid15) / (2 * sd15) if np.isfinite(c15) else np.nan
+        v2 = bool(t15 == 0 and np.isfinite(z15) and abs(z15) >= 0.8)
+        v3 = bool(np.isfinite(c15) and side * (c15 - mid15) < 0)
+        zs = []
+        for tf in (5, 15, 60):
+            _, mid_, sd_ = band_at(tf, i, m); zs.append(side * (c[j] - mid_) / (2 * sd_) if np.isfinite(mid_) else np.nan)
+        v4 = bool(np.isfinite(zs).any() and np.nanmax(zs) >= 1)
+        je = j + 1; f = lambda k: side * (o[je + k] / o[je] - 1) * 1e4 if je + k < 390 and np.isfinite(o[je + k]) and np.isfinite(o[je]) else np.nan
+        out.append(dict(di=d, m=m, side=side, v1=v1, v2=v2, v3=v3, v4=v4, z15=z15, f5=f(5), f15=f(15), own=r_["OWN_bp"], xb=r_["XB_bp"]))
+    return out
+
+
+def st(x, col):
+    x = x.dropna(subset=[col])
+    if len(x) < 20: return {"n": int(len(x))}
+    g = x.groupby("di")[col]; sm, cn = g.sum().to_numpy(), g.count().to_numpy(); bt = sm[(bi := np.random.default_rng(12).integers(0, len(sm), (4000, len(sm))))].sum(1) / cn[bi].sum(1)
+    return {"n": int(len(x)), "days": int(x["di"].nunique()), "mean": float(x[col].mean()), "lb": float(np.percentile(bt, 2.5)),
+            "y2019": float(x[x.di < 20200101][col].mean()), "y2020": float(x[x.di >= 20200101][col].mean())}
+
+
+def paired(a, b, col):
+    da = a.groupby("di")[col].mean(); db = b.groupby("di")[col].mean(); jj = da.index.intersection(db.index); dd = (da[jj] - db[jj]).dropna().to_numpy()
+    if len(dd) < 20: return {"days": int(len(dd))}
+    bi = np.random.default_rng(13).integers(0, len(dd), (4000, len(dd))); return {"days": int(len(dd)), "mean": float(dd.mean()), "lb": float(np.percentile(dd[bi].mean(1), 2.5))}
+
+
+if __name__ == "__main__":
+    R = pd.DataFrame([x for rr in run_pool(job, [(int(d), g.to_dict("records")) for d, g in T.groupby("di")]) for x in rr])
+    R["veto"] = R[["v1", "v2", "v3", "v4"]].any(axis=1); K, V = R[~R.veto], R[R.veto]
+    R.to_parquet(os.path.join(OUT, "veto_trades_2019_2020.parquet"))
+    out = {"trades": int(len(R)), "kept": int(len(K)), "share_kept": float(len(K) / len(R)), "count_first_ok": bool(len(K) >= 150)}
+    for nm, X in (("ALL", R), ("KEPT", K), ("VETOED", V)):
+        out[nm] = {col: st(X, col) for col in ("f15", "f5", "own", "xb")}
+    out["KEPT_minus_VETOED_f15"] = paired(K, V, "f15")
+    for v in ("v1", "v2", "v3", "v4"):
+        out[f"{v}_alone"] = {"vetoed": int(R[v].sum()), "kept_f15": st(R[~R[v]], "f15"), "vetoed_f15": st(R[R[v]], "f15")}
+    out["KEPT_by_side_f15"] = {str(k): st(g, "f15") for k, g in K.groupby("side")}
+    s = out["KEPT"]["f15"]; p = out["KEPT_minus_VETOED_f15"]
+    out["pass"] = bool(out["count_first_ok"] and s.get("mean", -1) > 0 and s.get("lb", -1) > 0 and s.get("y2019", -1) > 0 and s.get("y2020", -1) > 0 and p.get("lb", -1) > 0)
+    json.dump(out, open(os.path.join(OUT, "veto_2019_2020.json"), "w"), indent=1, default=float); print(json.dumps(out, indent=1, default=float))
+=== ENGINE World + trend ===
+class World:
+    """All causal arrays for one version of the prices (real, planted, mirrored or spoiled). Rows = DAYS_ALL[:nd]."""
+    def __init__(self, O, H, L, C, V):
+        self.O, self.H, self.L, self.C, self.V = O, H, L, C, V; nd = O.shape[0]
+        def obs_ind(X, fn):                                                             # audit 2 (Kimi): indicators over OBSERVED bars only, mapped back (no phantom bars after early closes)
+            flat = X.reshape(-1); ok = np.isfinite(flat); out = np.full(flat.shape, np.nan)
+            out[ok] = fn(flat[ok]); return out.reshape(X.shape)
+        self.e9, self.e20 = obs_ind(C, lambda s: ema(s, 9)), obs_ind(C, lambda s: ema(s, 20))
+        self.bb1 = obs_ind(C, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
+        tp = (H + L + C) / 3.0; vv = np.nan_to_num(V); self.vwap = np.cumsum(np.nan_to_num(tp) * vv, 1) / np.maximum(np.cumsum(vv, 1), 1)
+        comp = (np.isfinite(C) & np.isfinite(O) & np.isfinite(H) & np.isfinite(L)).reshape(nd, 78, 5).all(2)
+        o5 = O[:, 0::5].copy(); c5 = C[:, 4::5].copy()
+        with np.errstate(all="ignore"):
+            import warnings; warnings.simplefilter("ignore")
+            h5 = np.nanmax(H.reshape(nd, 78, 5), 2); l5 = np.nanmin(L.reshape(nd, 78, 5), 2); v5 = np.nansum(V.reshape(nd, 78, 5), 2)
+            comp15 = comp.reshape(nd, 26, 3).all(2)
+            self.h15 = np.nanmax(H.reshape(nd, 26, 15), 2); self.l15 = np.nanmin(L.reshape(nd, 26, 15), 2)
+        for z in (o5, h5, l5, c5, v5): z[~comp] = np.nan
+        self.o5, self.h5, self.l5, self.c5, self.v5, self.comp5 = o5, h5, l5, c5, v5, comp
+        self.e9_5, self.e20_5, self.e50_5 = obs_ind(c5, lambda s: ema(s, 9)), obs_ind(c5, lambda s: ema(s, 20)), obs_ind(c5, lambda s: ema(s, 50))
+        self.bb5 = obs_ind(c5, lambda s: pd.Series(s).rolling(20, min_periods=20).mean().to_numpy())
+        self.o15 = O[:, 0::15].copy(); self.c15 = C[:, 14::15].copy()
+        for z in (self.o15, self.c15, self.h15, self.l15): z[~comp15] = np.nan
+    def trend(self, tf, m):
+        u = self.U(m); s = [x for x in self.swings[tf] if x[0] <= m]
+        lows = [x[2] for x in s if x[1] == "L"][-2:]; highs = [x[2] for x in s if x[1] == "H"][-2:]
+        if len(lows) < 2 or len(highs) < 2 or not np.isfinite(u): return 0
+        L1, L2 = lows; H1, H2 = highs; t = 0.5 * u
+        up = (L2 >= L1 - t and H2 > H1 + t) or (L2 > L1 + t); dn = (H2 <= H1 + t and L2 < L1 - t) or (H2 < H1 - t)
+        return 0 if up == dn else (1 if up else -1)
+

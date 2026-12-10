@@ -1,0 +1,89 @@
+{
+ "prereg": "PREREG_2026-12-07_crypto-newrule-model-dev_v1.md Amendment 3",
+ "feats": [
+  "H30",
+  "H60",
+  "H90",
+  "late_share",
+  "last5",
+  "range60",
+  "r1m",
+  "r3m",
+  "r5m",
+  "r15m",
+  "r60m",
+  "r240m",
+  "rsi14",
+  "rv60",
+  "vratio",
+  "taker5",
+  "taker15",
+  "x_H60",
+  "x_r5m",
+  "hour",
+  "wday",
+  "is_eth"
+ ],
+ "params": {
+  "objective": "binary:logistic",
+  "eta": 0.05,
+  "max_depth": 4,
+  "min_child_weight": 500,
+  "subsample": 0.7,
+  "colsample_bytree": 0.7,
+  "nthread": 8,
+  "seed": 0,
+  "eval_metric": "logloss"
+ },
+ "rounds": 300,
+ "margin": 0.05,
+ "train": "panel_dev_v1.parquet, 1 Jan 2025 - 6 Dec 2026",
+ "train_rows": 135360,
+ "price_fit_decision_time": {
+  "a": 0.4339721513714758,
+  "b": 0.14539334253216704,
+  "c": 0.3316969262391693,
+  "n": 589
+ },
+ "price_fit_amendment1": {
+  "a": 0.27137267209031746,
+  "b": 0.4788945619048394,
+  "c": 0.4143205634080859,
+  "n": 792
+ },
+ "h_alone_price_by_bin": {
+  "-3..3": {
+   "mean": 0.5069,
+   "size": 264
+  },
+  "-8..-3": {
+   "mean": 0.4953,
+   "size": 83
+  },
+  "12..20": {
+   "mean": 0.5497,
+   "size": 29
+  },
+  "3..5": {
+   "mean": 0.5141,
+   "size": 50
+  },
+  "5..8": {
+   "mean": 0.5214,
+   "size": 38
+  },
+  "8..12": {
+   "mean": 0.5227,
+   "size": 36
+  },
+  "<=-8": {
+   "mean": 0.4873,
+   "size": 72
+  },
+  ">=20": {
+   "mean": 0.5886,
+   "size": 17
+  }
+ },
+ "model_sha256": "5da1c1228f5111de974eb2329e088e7f64ae773b47c0df004f3ad6d33dc47cf0"
+}

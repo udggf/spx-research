@@ -1,0 +1,5 @@
+A small account buys single listed options (calls or puts, never sold, no spreads) on liquid US index products, holding minutes to one day. Any liquid market may be used as an input.
+
+Statistics constraint: a rule can only be confirmed on new data within two years if it gives at least 300 independent trades a year AND its average edge per trade, after realistic bid/ask and commission, is at least one tenth of the standard deviation of a trade's result.
+
+Question: which documented, mechanism-based intraday or overnight effects plausibly meet BOTH conditions for an option buyer today? For each (up to 8), give: the mechanism and who is on the other side; the exact data needed at decision time; the precise entry and exit rule; published or reasoned estimates of edge and noise per trade with sources; trades per year; why it would survive option costs; and the single most likely reason it fails. Be specific and complete. If you believe nothing meets both conditions, say so and give the closest candidates with their numbers.

@@ -1,0 +1,179 @@
+{
+ "fomc_calendar_years": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "slot_1435": {
+  "Fed-decision day": {
+   "n": 4,
+   "days": 4,
+   "mean": 95.42,
+   "win": 75,
+   "score": null,
+   "sum_pct_of_all": 19
+  },
+  "other days": {
+   "n": 92,
+   "days": 92,
+   "mean": 9.43,
+   "win": 52,
+   "score": 1.6,
+   "sum_pct_of_all": 44
+  }
+ },
+ "all_slots": {
+  "Fed-decision day": {
+   "n": 5,
+   "days": 5,
+   "mean": 74.22,
+   "win": 60,
+   "score": null,
+   "sum_pct_of_all": 19
+  },
+  "other days": {
+   "n": 330,
+   "days": 147,
+   "mean": 4.84,
+   "win": 51,
+   "score": 1.87,
+   "sum_pct_of_all": 81
+  }
+ },
+ "stretch": {
+  "2017-18": {
+   "n": 38,
+   "days": 15,
+   "mean": 2.25,
+   "win": 47,
+   "score": 0.38,
+   "sum_pct_of_all": 4
+  },
+  "2019": {
+   "n": 28,
+   "days": 12,
+   "mean": 5.4,
+   "win": 61,
+   "score": 0.89,
+   "sum_pct_of_all": 8
+  },
+  "2020": {
+   "n": 70,
+   "days": 23,
+   "mean": 4.16,
+   "win": 50,
+   "score": 1.12,
+   "sum_pct_of_all": 15
+  },
+  "Jan-Apr 2022": {
+   "n": 20,
+   "days": 7,
+   "mean": 21.28,
+   "win": 60,
+   "score": 2.12,
+   "sum_pct_of_all": 22
+  },
+  "May-Dec 2022": {
+   "n": 42,
+   "days": 21,
+   "mean": 5.22,
+   "win": 52,
+   "score": 0.44,
+   "sum_pct_of_all": 11
+  },
+  "2023": {
+   "n": 48,
+   "days": 28,
+   "mean": -6.89,
+   "win": 44,
+   "score": -0.95,
+   "sum_pct_of_all": -17
+  },
+  "2024": {
+   "n": 28,
+   "days": 17,
+   "mean": 3.81,
+   "win": 50,
+   "score": 0.44,
+   "sum_pct_of_all": 5
+  },
+  "2025 to April": {
+   "n": 42,
+   "days": 18,
+   "mean": 16.86,
+   "win": 55,
+   "score": 1.86,
+   "sum_pct_of_all": 36
+  },
+  "2025 after April": {
+   "n": 19,
+   "days": 11,
+   "mean": 16.37,
+   "win": 53,
+   "score": null,
+   "sum_pct_of_all": 16
+  }
+ },
+ "vix": {
+  "above 20": {
+   "n": 187,
+   "days": 75,
+   "mean": 7.61,
+   "win": 52,
+   "score": 1.96,
+   "sum_pct_of_all": 72
+  },
+  "20 or below": {
+   "n": 145,
+   "days": 76,
+   "mean": 3.31,
+   "win": 50,
+   "score": 0.84,
+   "sum_pct_of_all": 24
+  },
+  "no label": {
+   "n": 3,
+   "days": 1,
+   "mean": 21.84,
+   "win": 67,
+   "score": null,
+   "sum_pct_of_all": 3
+  }
+ },
+ "vix_x_inst": {
+  "SPX, 20 or below": {
+   "n": 57,
+   "days": 33,
+   "mean": 6.25,
+   "win": 49,
+   "score": 0.85,
+   "sum_pct_of_all": 18
+  },
+  "SPX, above 20": {
+   "n": 29,
+   "days": 12,
+   "mean": 24.27,
+   "win": 59,
+   "score": 2.54,
+   "sum_pct_of_all": 36
+  },
+  "SPY, 20 or below": {
+   "n": 88,
+   "days": 43,
+   "mean": 1.4,
+   "win": 50,
+   "score": 0.32,
+   "sum_pct_of_all": 6
+  },
+  "SPY, above 20": {
+   "n": 158,
+   "days": 63,
+   "mean": 4.55,
+   "win": 51,
+   "score": 1.1,
+   "sum_pct_of_all": 37
+  }
+ },
+ "median_spy_ask": 2.38
+}

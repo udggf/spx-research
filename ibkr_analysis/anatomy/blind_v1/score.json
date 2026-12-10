@@ -1,0 +1,17 @@
+{
+ "n_take": 24,
+ "n_skip": 16,
+ "take_mean_c": -50.3,
+ "skip_mean_c": 44.0,
+ "all_mean_c": -12.6,
+ "D_c": -94.3,
+ "p": 0.95,
+ "pass": false,
+ "path_accuracy_claude": 0.3,
+ "path_accuracy_n6_always_continue": 0.35,
+ "majority_class": {
+  "reverse": 16,
+  "continue": 14,
+  "stall": 10
+ }
+}

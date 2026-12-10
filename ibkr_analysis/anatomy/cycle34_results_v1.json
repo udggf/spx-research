@@ -1,0 +1,824 @@
+{
+ "setup": {
+  "instruments": {
+   "SPY": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "QQQ": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "DIA": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "IWM": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "SMH": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "XLE": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "XLF": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "XLK": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "GLD": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "TLT": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "HYG": {
+    "first": "2007-04-11",
+    "days": 4679
+   },
+   "AAPL": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "AMZN": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "GOOGL": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "META": {
+    "first": "2012-05-18",
+    "days": 3391
+   },
+   "MSFT": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "NVDA": {
+    "first": "2005-01-03",
+    "days": 5249
+   },
+   "TSLA": {
+    "first": "2010-06-29",
+    "days": 3868
+   }
+  },
+  "years": 20.9,
+  "end": "2026-11-25"
+ },
+ "V20": {
+  "per instrument (drift-removed next-day move)": {
+   "SPY": {
+    "group": "SPY",
+    "signals_a_year": 14.7,
+    "mean_pct": 0.39,
+    "t": 3.28,
+    "overnight_pct": 0.182,
+    "share_on_spy_signal_days_pct": 100.0
+   },
+   "QQQ": {
+    "group": "equity_funds",
+    "signals_a_year": 16.1,
+    "mean_pct": 0.368,
+    "t": 3.15,
+    "overnight_pct": 0.17,
+    "share_on_spy_signal_days_pct": 54.0
+   },
+   "DIA": {
+    "group": "equity_funds",
+    "signals_a_year": 17.1,
+    "mean_pct": 0.309,
+    "t": 3.02,
+    "overnight_pct": 0.167,
+    "share_on_spy_signal_days_pct": 55.0
+   },
+   "IWM": {
+    "group": "equity_funds",
+    "signals_a_year": 15.2,
+    "mean_pct": 0.264,
+    "t": 2.22,
+    "overnight_pct": 0.044,
+    "share_on_spy_signal_days_pct": 49.0
+   },
+   "SMH": {
+    "group": "equity_funds",
+    "signals_a_year": 15.1,
+    "mean_pct": 0.46,
+    "t": 3.36,
+    "overnight_pct": 0.216,
+    "share_on_spy_signal_days_pct": 41.0
+   },
+   "XLE": {
+    "group": "equity_funds",
+    "signals_a_year": 13.1,
+    "mean_pct": 0.245,
+    "t": 1.44,
+    "overnight_pct": 0.186,
+    "share_on_spy_signal_days_pct": 36.0
+   },
+   "XLF": {
+    "group": "equity_funds",
+    "signals_a_year": 14.9,
+    "mean_pct": 0.213,
+    "t": 1.09,
+    "overnight_pct": 0.215,
+    "share_on_spy_signal_days_pct": 48.0
+   },
+   "XLK": {
+    "group": "equity_funds",
+    "signals_a_year": 17.0,
+    "mean_pct": 0.369,
+    "t": 3.13,
+    "overnight_pct": 0.164,
+    "share_on_spy_signal_days_pct": 50.0
+   },
+   "GLD": {
+    "group": "other_assets",
+    "signals_a_year": 13.1,
+    "mean_pct": 0.062,
+    "t": 0.73,
+    "overnight_pct": 0.096,
+    "share_on_spy_signal_days_pct": 17.0
+   },
+   "TLT": {
+    "group": "other_assets",
+    "signals_a_year": 11.3,
+    "mean_pct": 0.003,
+    "t": 0.05,
+    "overnight_pct": 0.037,
+    "share_on_spy_signal_days_pct": 5.0
+   },
+   "HYG": {
+    "group": "other_assets",
+    "signals_a_year": 18.4,
+    "mean_pct": 0.045,
+    "t": 0.63,
+    "overnight_pct": 0.105,
+    "share_on_spy_signal_days_pct": 37.0
+   },
+   "AAPL": {
+    "group": "single_stocks",
+    "signals_a_year": 17.1,
+    "mean_pct": 0.342,
+    "t": 2.32,
+    "overnight_pct": 0.173,
+    "share_on_spy_signal_days_pct": 34.0
+   },
+   "AMZN": {
+    "group": "single_stocks",
+    "signals_a_year": 16.3,
+    "mean_pct": 0.549,
+    "t": 3.21,
+    "overnight_pct": 0.247,
+    "share_on_spy_signal_days_pct": 26.0
+   },
+   "GOOGL": {
+    "group": "single_stocks",
+    "signals_a_year": 18.6,
+    "mean_pct": 0.177,
+    "t": 1.44,
+    "overnight_pct": 0.1,
+    "share_on_spy_signal_days_pct": 33.0
+   },
+   "META": {
+    "group": "single_stocks",
+    "signals_a_year": 15.4,
+    "mean_pct": 0.541,
+    "t": 3.16,
+    "overnight_pct": 0.24,
+    "share_on_spy_signal_days_pct": 29.0
+   },
+   "MSFT": {
+    "group": "single_stocks",
+    "signals_a_year": 14.1,
+    "mean_pct": 0.45,
+    "t": 3.25,
+    "overnight_pct": 0.151,
+    "share_on_spy_signal_days_pct": 39.0
+   },
+   "NVDA": {
+    "group": "single_stocks",
+    "signals_a_year": 16.4,
+    "mean_pct": 0.62,
+    "t": 2.93,
+    "overnight_pct": 0.194,
+    "share_on_spy_signal_days_pct": 26.0
+   },
+   "TSLA": {
+    "group": "single_stocks",
+    "signals_a_year": 12.1,
+    "mean_pct": 0.659,
+    "t": 1.68,
+    "overnight_pct": 0.095,
+    "share_on_spy_signal_days_pct": 27.0
+   }
+  },
+  "pooled SPY": {
+   "all": [
+    307,
+    0.39,
+    3.28
+   ],
+   "2006-2015": [
+    160,
+    0.258,
+    1.4
+   ],
+   "2016-2021": [
+    74,
+    0.537,
+    2.61
+   ],
+   "2022-2026": [
+    73,
+    0.53,
+    2.59
+   ]
+  },
+  "pooled equity_funds": {
+   "all": [
+    2263,
+    0.321,
+    3.16
+   ],
+   "2006-2015": [
+    1143,
+    0.191,
+    1.15
+   ],
+   "2016-2021": [
+    561,
+    0.411,
+    2.45
+   ],
+   "2022-2026": [
+    559,
+    0.496,
+    3.13
+   ]
+  },
+  "pooled other_assets": {
+   "all": [
+    848,
+    0.039,
+    0.88
+   ],
+   "2006-2015": [
+    423,
+    -0.016,
+    -0.22
+   ],
+   "2016-2021": [
+    237,
+    0.05,
+    0.92
+   ],
+   "2022-2026": [
+    188,
+    0.149,
+    1.63
+   ]
+  },
+  "pooled single_stocks": {
+   "all": [
+    2113,
+    0.452,
+    4.46
+   ],
+   "2006-2015": [
+    995,
+    0.344,
+    2.37
+   ],
+   "2016-2021": [
+    585,
+    0.447,
+    2.44
+   ],
+   "2022-2026": [
+    533,
+    0.661,
+    3.06
+   ]
+  },
+  "pooled all 17 non-SPY": {
+   "all": [
+    5224,
+    0.328,
+    4.09
+   ],
+   "2006-2015": [
+    2561,
+    0.216,
+    1.73
+   ],
+   "2016-2021": [
+    1383,
+    0.364,
+    2.74
+   ],
+   "2022-2026": [
+    1280,
+    0.514,
+    3.33
+   ]
+  },
+  "pooled all 17 non-SPY, without the 2 best days of each span": {
+   "all": [
+    5202,
+    0.284,
+    3.81
+   ],
+   "2006-2015": [
+    2543,
+    0.135,
+    1.21
+   ],
+   "2016-2021": [
+    1356,
+    0.259,
+    2.31
+   ],
+   "2022-2026": [
+    1253,
+    0.356,
+    3.17
+   ]
+  },
+  "pooled non-SPY, overnight part": {
+   "all": [
+    5224,
+    0.155,
+    2.89
+   ],
+   "2006-2015": [
+    2561,
+    0.134,
+    1.81
+   ],
+   "2016-2021": [
+    1383,
+    0.073,
+    0.86
+   ],
+   "2022-2026": [
+    1280,
+    0.283,
+    2.19
+   ]
+  },
+  "pooled non-SPY on days with NO SPY signal": {
+   "all": [
+    3302,
+    0.106,
+    1.75
+   ],
+   "2006-2015": [
+    1524,
+    0.071,
+    0.75
+   ],
+   "2016-2021": [
+    977,
+    0.118,
+    1.02
+   ],
+   "2022-2026": [
+    801,
+    0.156,
+    1.61
+   ]
+  },
+  "pooled non-SPY on SPY signal days": {
+   "all": [
+    1922,
+    0.711,
+    3.77
+   ],
+   "2006-2015": [
+    1037,
+    0.429,
+    1.57
+   ],
+   "2016-2021": [
+    406,
+    0.958,
+    2.85
+   ],
+   "2022-2026": [
+    479,
+    1.113,
+    3.09
+   ]
+  },
+  "book SPY only": {
+   "days": 307,
+   "days_a_year": 14.7,
+   "mean_pct": 0.39,
+   "t": 3.28,
+   "strength_mean_over_sd": 0.187,
+   "scoreboard_days_a_year_x_strength_sq": 0.515
+  },
+  "book all 18": {
+   "days": 2080,
+   "days_a_year": 99.7,
+   "mean_pct": 0.145,
+   "t": 3.16,
+   "strength_mean_over_sd": 0.069,
+   "scoreboard_days_a_year_x_strength_sq": 0.478
+  },
+  "book non-SPY signals on days with no SPY signal": {
+   "days": 1773,
+   "days_a_year": 85.0,
+   "mean_pct": 0.089,
+   "t": 1.81,
+   "strength_mean_over_sd": 0.043,
+   "scoreboard_days_a_year_x_strength_sq": 0.157
+  },
+  "scoreboard ratio, all 18 over SPY only": 0.93,
+  "verdict": "NO BREADTH"
+ },
+ "W3": {
+  "per instrument (drift-removed next-day move)": {
+   "SPY": {
+    "group": "SPY",
+    "signals_a_year": 29.7,
+    "mean_pct": 0.208,
+    "t": 2.91,
+    "overnight_pct": 0.111,
+    "share_on_spy_signal_days_pct": 100.0
+   },
+   "QQQ": {
+    "group": "equity_funds",
+    "signals_a_year": 30.2,
+    "mean_pct": 0.208,
+    "t": 2.79,
+    "overnight_pct": 0.093,
+    "share_on_spy_signal_days_pct": 71.0
+   },
+   "DIA": {
+    "group": "equity_funds",
+    "signals_a_year": 31.0,
+    "mean_pct": 0.156,
+    "t": 2.39,
+    "overnight_pct": 0.064,
+    "share_on_spy_signal_days_pct": 76.0
+   },
+   "IWM": {
+    "group": "equity_funds",
+    "signals_a_year": 32.9,
+    "mean_pct": 0.138,
+    "t": 1.91,
+    "overnight_pct": 0.024,
+    "share_on_spy_signal_days_pct": 65.0
+   },
+   "SMH": {
+    "group": "equity_funds",
+    "signals_a_year": 31.8,
+    "mean_pct": 0.231,
+    "t": 2.52,
+    "overnight_pct": 0.133,
+    "share_on_spy_signal_days_pct": 56.0
+   },
+   "XLE": {
+    "group": "equity_funds",
+    "signals_a_year": 34.8,
+    "mean_pct": 0.007,
+    "t": 0.08,
+    "overnight_pct": -0.016,
+    "share_on_spy_signal_days_pct": 45.0
+   },
+   "XLF": {
+    "group": "equity_funds",
+    "signals_a_year": 32.5,
+    "mean_pct": 0.207,
+    "t": 2.13,
+    "overnight_pct": 0.083,
+    "share_on_spy_signal_days_pct": 61.0
+   },
+   "XLK": {
+    "group": "equity_funds",
+    "signals_a_year": 30.1,
+    "mean_pct": 0.269,
+    "t": 3.37,
+    "overnight_pct": 0.089,
+    "share_on_spy_signal_days_pct": 69.0
+   },
+   "GLD": {
+    "group": "other_assets",
+    "signals_a_year": 30.8,
+    "mean_pct": -0.01,
+    "t": -0.18,
+    "overnight_pct": 0.025,
+    "share_on_spy_signal_days_pct": 19.0
+   },
+   "TLT": {
+    "group": "other_assets",
+    "signals_a_year": 32.8,
+    "mean_pct": 0.055,
+    "t": 1.52,
+    "overnight_pct": 0.042,
+    "share_on_spy_signal_days_pct": 11.0
+   },
+   "HYG": {
+    "group": "other_assets",
+    "signals_a_year": 32.2,
+    "mean_pct": -0.034,
+    "t": -0.76,
+    "overnight_pct": 0.029,
+    "share_on_spy_signal_days_pct": 48.0
+   },
+   "AAPL": {
+    "group": "single_stocks",
+    "signals_a_year": 32.1,
+    "mean_pct": 0.206,
+    "t": 2.09,
+    "overnight_pct": 0.007,
+    "share_on_spy_signal_days_pct": 43.0
+   },
+   "AMZN": {
+    "group": "single_stocks",
+    "signals_a_year": 30.9,
+    "mean_pct": 0.319,
+    "t": 2.84,
+    "overnight_pct": 0.117,
+    "share_on_spy_signal_days_pct": 46.0
+   },
+   "GOOGL": {
+    "group": "single_stocks",
+    "signals_a_year": 32.8,
+    "mean_pct": 0.107,
+    "t": 1.31,
+    "overnight_pct": 0.01,
+    "share_on_spy_signal_days_pct": 45.0
+   },
+   "META": {
+    "group": "single_stocks",
+    "signals_a_year": 29.9,
+    "mean_pct": 0.169,
+    "t": 1.39,
+    "overnight_pct": 0.023,
+    "share_on_spy_signal_days_pct": 40.0
+   },
+   "MSFT": {
+    "group": "single_stocks",
+    "signals_a_year": 30.0,
+    "mean_pct": 0.327,
+    "t": 3.75,
+    "overnight_pct": 0.133,
+    "share_on_spy_signal_days_pct": 50.0
+   },
+   "NVDA": {
+    "group": "single_stocks",
+    "signals_a_year": 32.9,
+    "mean_pct": 0.234,
+    "t": 1.54,
+    "overnight_pct": 0.108,
+    "share_on_spy_signal_days_pct": 42.0
+   },
+   "TSLA": {
+    "group": "single_stocks",
+    "signals_a_year": 32.4,
+    "mean_pct": 0.285,
+    "t": 1.48,
+    "overnight_pct": 0.093,
+    "share_on_spy_signal_days_pct": 36.0
+   }
+  },
+  "pooled SPY": {
+   "all": [
+    619,
+    0.208,
+    2.92
+   ],
+   "2006-2015": [
+    321,
+    0.187,
+    1.81
+   ],
+   "2016-2021": [
+    139,
+    0.308,
+    1.95
+   ],
+   "2022-2026": [
+    159,
+    0.161,
+    1.35
+   ]
+  },
+  "pooled equity_funds": {
+   "all": [
+    4653,
+    0.171,
+    2.77
+   ],
+   "2006-2015": [
+    2315,
+    0.168,
+    1.86
+   ],
+   "2016-2021": [
+    1166,
+    0.209,
+    1.69
+   ],
+   "2022-2026": [
+    1172,
+    0.138,
+    1.21
+   ]
+  },
+  "pooled other_assets": {
+   "all": [
+    1922,
+    0.006,
+    0.22
+   ],
+   "2006-2015": [
+    912,
+    -0.007,
+    -0.17
+   ],
+   "2016-2021": [
+    515,
+    0.013,
+    0.34
+   ],
+   "2022-2026": [
+    495,
+    0.022,
+    0.47
+   ]
+  },
+  "pooled single_stocks": {
+   "all": [
+    4205,
+    0.236,
+    3.45
+   ],
+   "2006-2015": [
+    1835,
+    0.154,
+    1.61
+   ],
+   "2016-2021": [
+    1122,
+    0.417,
+    2.93
+   ],
+   "2022-2026": [
+    1248,
+    0.192,
+    1.49
+   ]
+  },
+  "pooled all 17 non-SPY": {
+   "all": [
+    10780,
+    0.167,
+    3.31
+   ],
+   "2006-2015": [
+    5062,
+    0.131,
+    1.83
+   ],
+   "2016-2021": [
+    2803,
+    0.256,
+    2.52
+   ],
+   "2022-2026": [
+    2915,
+    0.142,
+    1.46
+   ]
+  },
+  "pooled all 17 non-SPY, without the 2 best days of each span": {
+   "all": [
+    10751,
+    0.142,
+    3.0
+   ],
+   "2006-2015": [
+    5044,
+    0.093,
+    1.39
+   ],
+   "2016-2021": [
+    2772,
+    0.18,
+    2.06
+   ],
+   "2022-2026": [
+    2887,
+    0.061,
+    0.78
+   ]
+  },
+  "pooled non-SPY, overnight part": {
+   "all": [
+    10780,
+    0.062,
+    1.82
+   ],
+   "2006-2015": [
+    5062,
+    0.051,
+    1.11
+   ],
+   "2016-2021": [
+    2803,
+    0.062,
+    0.91
+   ],
+   "2022-2026": [
+    2915,
+    0.08,
+    1.13
+   ]
+  },
+  "pooled non-SPY on days with NO SPY signal": {
+   "all": [
+    5545,
+    0.026,
+    0.6
+   ],
+   "2006-2015": [
+    2459,
+    -0.014,
+    -0.23
+   ],
+   "2016-2021": [
+    1583,
+    0.035,
+    0.42
+   ],
+   "2022-2026": [
+    1503,
+    0.084,
+    0.93
+   ]
+  },
+  "pooled non-SPY on SPY signal days": {
+   "all": [
+    5235,
+    0.315,
+    3.43
+   ],
+   "2006-2015": [
+    2603,
+    0.269,
+    2.14
+   ],
+   "2016-2021": [
+    1220,
+    0.544,
+    2.66
+   ],
+   "2022-2026": [
+    1412,
+    0.203,
+    1.16
+   ]
+  },
+  "book SPY only": {
+   "days": 619,
+   "days_a_year": 29.7,
+   "mean_pct": 0.208,
+   "t": 2.91,
+   "strength_mean_over_sd": 0.117,
+   "scoreboard_days_a_year_x_strength_sq": 0.407
+  },
+  "book all 18": {
+   "days": 3155,
+   "days_a_year": 151.2,
+   "mean_pct": 0.063,
+   "t": 1.94,
+   "strength_mean_over_sd": 0.035,
+   "scoreboard_days_a_year_x_strength_sq": 0.181
+  },
+  "book non-SPY signals on days with no SPY signal": {
+   "days": 2536,
+   "days_a_year": 121.6,
+   "mean_pct": 0.018,
+   "t": 0.52,
+   "strength_mean_over_sd": 0.01,
+   "scoreboard_days_a_year_x_strength_sq": 0.013
+  },
+  "scoreboard ratio, all 18 over SPY only": 0.44,
+  "verdict": "NO BREADTH"
+ }
+}

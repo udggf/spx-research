@@ -1,0 +1,54 @@
+{
+ "name": "DIA busy-hour buy v1",
+ "fund": "DIA",
+ "main": "D1",
+ "bars": {
+  "D1": 1.0,
+  "D2": 2.0
+ },
+ "busy_cut": {
+  "635": 0.004173140907133085,
+  "695": 0.003220387836149328,
+  "755": 0.0027580448240952663,
+  "815": 0.002527601137048763,
+  "875": 0.002654515247647203
+ },
+ "busy_cut_rows": {
+  "635": 995,
+  "695": 995,
+  "755": 995,
+  "815": 995,
+  "875": 995
+ },
+ "frozen_at_utc": "2026-12-08T03:03:12Z",
+ "forward_from": "2026-12-08",
+ "first_look_at_trades": 15,
+ "interim_at_trades": 45,
+ "final_at_trades": 175,
+ "final_deadline": "2029-12-31",
+ "verdict_score": 1.5,
+ "md5": {
+  "dia_fwd_record_train2_v1.py": "753dd12380d3731265fd7ce5480f6928",
+  "dia_fetch_bars_train2_v1.py": "2c1d3f8c28b9cba65f58f018ccf5a3df",
+  "dia_forward_prep_train2_v1.py": "34939fb02f9588d30c1a10d2c393f9fa",
+  "dia_fwd/yahoo_DIA_vol_scale.json": "848ab3683795798d21e6f28e443fdc80",
+  "hc_frozen_v1.json": "a1afdb22140693ada739839d4bf13745",
+  "hc_fwd_record_train2_v1.py": "2e3c4b5040080758c00567adbf2d1d93",
+  "hb_fwd_record_train2_v1.py": "aba5870c85000d9966744f62a3055092",
+  "ag_a16_prep_symbol_train2_v1.py": "7773b951f6f9cacb918dc2e9063c52ac",
+  "ag_a17_fetch_bars_train2_v1.py": "54dd11d06d41ec3df5a9ab0823619811",
+  "s3_scorecard_train2_v1.py": "ddcff33f463ce36c0060009cf628145f",
+  "sft_train2_v1.py": "a301bdb68d539f08bddd5df5c7fb45b6",
+  "svs4_train2_v1.py": "80d734ac3aef1480db187a566adda9cd"
+ },
+ "moomoo_history_sha256": {
+  "2026-08.parquet": "28bbf0ccc9067ddbe6e56e440a2fb9ce53afd4975bc79b0dfd129d85c859d148",
+  "2026-09.parquet": "3d864f8afd366d3e83a5fc4bfc711a5d36b027ea7d383297dd11bc1751c08b58",
+  "2026-10.parquet": "59eb3780356a6e9f6cc7ae8802bedfe7d867033e19e58419d387e879f0de998a",
+  "2026-11.parquet": "54496a4171a15418e1b7e9aae6a7d478fec765bf786306ad6a622d325d9d6bff"
+ },
+ "hold_minutes": 60,
+ "cost_cents": 9.0,
+ "rv_window": 60,
+ "ffill_limit": 5
+}

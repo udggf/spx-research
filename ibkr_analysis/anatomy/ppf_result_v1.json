@@ -1,0 +1,531 @@
+{
+ "READING": "NO FILTER",
+ "part4_all": {
+  "n": 380,
+  "days": 237,
+  "after": 58.2,
+  "right": 63,
+  "score": 3.4,
+  "money_a_year": 2814
+ },
+ "main_lasting": {
+  "lasting": {
+   "n": 243,
+   "days": 159,
+   "after": 41.1,
+   "right": 63,
+   "score": 2.0,
+   "money_a_year": 1271
+  },
+  "other": {
+   "n": 137,
+   "days": 112,
+   "after": 88.5,
+   "right": 61,
+   "score": 2.81,
+   "money_a_year": 1543
+  },
+  "gap": -47.4,
+  "p": 0.925,
+  "period": {
+   "early": {
+    "lasting": {
+     "n": 53,
+     "days": 36,
+     "after": 52.5,
+     "right": 66,
+     "score": 1.47,
+     "money_a_year": 354
+    },
+    "other": {
+     "n": 38,
+     "days": 29,
+     "after": -14.7,
+     "right": 53,
+     "score": -0.28,
+     "money_a_year": -71
+    }
+   },
+   "check": {
+    "lasting": {
+     "n": 108,
+     "days": 75,
+     "after": 38.9,
+     "right": 62,
+     "score": 1.0,
+     "money_a_year": 534
+    },
+    "other": {
+     "n": 38,
+     "days": 34,
+     "after": 168.9,
+     "right": 66,
+     "score": 2.52,
+     "money_a_year": 817
+    }
+   },
+   "build": {
+    "lasting": {
+     "n": 82,
+     "days": 48,
+     "after": 36.7,
+     "right": 63,
+     "score": 1.54,
+     "money_a_year": 383
+    },
+    "other": {
+     "n": 61,
+     "days": 49,
+     "after": 102.7,
+     "right": 64,
+     "score": 2.34,
+     "money_a_year": 797
+    }
+   }
+  },
+  "year": {
+   "2017": {
+    "lasting": {
+     "n": 2,
+     "days": 2,
+     "after": 182.7,
+     "right": 100,
+     "score": null,
+     "money_a_year": 46
+    },
+    "other": {
+     "n": 0
+    }
+   },
+   "2018": {
+    "lasting": {
+     "n": 51,
+     "days": 34,
+     "after": 47.4,
+     "right": 65,
+     "score": 1.28,
+     "money_a_year": 308
+    },
+    "other": {
+     "n": 38,
+     "days": 29,
+     "after": -14.7,
+     "right": 53,
+     "score": -0.28,
+     "money_a_year": -71
+    }
+   },
+   "2019": {
+    "lasting": {
+     "n": 26,
+     "days": 18,
+     "after": 27.7,
+     "right": 62,
+     "score": 0.94,
+     "money_a_year": 92
+    },
+    "other": {
+     "n": 8,
+     "days": 6,
+     "after": 121.6,
+     "right": 62,
+     "score": null,
+     "money_a_year": 124
+    }
+   },
+   "2020": {
+    "lasting": {
+     "n": 82,
+     "days": 57,
+     "after": 42.4,
+     "right": 62,
+     "score": 0.84,
+     "money_a_year": 443
+    },
+    "other": {
+     "n": 30,
+     "days": 28,
+     "after": 181.5,
+     "right": 67,
+     "score": 2.18,
+     "money_a_year": 693
+    }
+   },
+   "2022": {
+    "lasting": {
+     "n": 49,
+     "days": 28,
+     "after": 31.2,
+     "right": 65,
+     "score": 0.88,
+     "money_a_year": 195
+    },
+    "other": {
+     "n": 34,
+     "days": 27,
+     "after": 108.3,
+     "right": 65,
+     "score": 1.57,
+     "money_a_year": 468
+    }
+   },
+   "2023": {
+    "lasting": {
+     "n": 9,
+     "days": 6,
+     "after": 69.8,
+     "right": 56,
+     "score": null,
+     "money_a_year": 80
+    },
+    "other": {
+     "n": 7,
+     "days": 6,
+     "after": 48.6,
+     "right": 57,
+     "score": null,
+     "money_a_year": 43
+    }
+   },
+   "2024": {
+    "lasting": {
+     "n": 9,
+     "days": 5,
+     "after": 14.1,
+     "right": 67,
+     "score": null,
+     "money_a_year": 16
+    },
+    "other": {
+     "n": 9,
+     "days": 7,
+     "after": 44.2,
+     "right": 56,
+     "score": null,
+     "money_a_year": 51
+    }
+   },
+   "2025": {
+    "lasting": {
+     "n": 15,
+     "days": 9,
+     "after": 48.4,
+     "right": 60,
+     "score": null,
+     "money_a_year": 92
+    },
+    "other": {
+     "n": 11,
+     "days": 9,
+     "after": 167.8,
+     "right": 73,
+     "score": null,
+     "money_a_year": 235
+    }
+   }
+  }
+ },
+ "on_at_t_minus_5": {
+  "lasting": {
+   "n": 277,
+   "days": 182,
+   "after": 48.0,
+   "right": 64,
+   "score": 2.35,
+   "money_a_year": 1690
+  },
+  "other": {
+   "n": 103,
+   "days": 87,
+   "after": 85.8,
+   "right": 59,
+   "score": 2.51,
+   "money_a_year": 1124
+  },
+  "gap": -37.8,
+  "p": 0.8709,
+  "period": {
+   "early": {
+    "lasting": {
+     "n": 65,
+     "days": 45,
+     "after": 31.0,
+     "right": 65,
+     "score": 0.95,
+     "money_a_year": 256
+    },
+    "other": {
+     "n": 26,
+     "days": 23,
+     "after": 8.2,
+     "right": 50,
+     "score": 0.13,
+     "money_a_year": 27
+    }
+   },
+   "check": {
+    "lasting": {
+     "n": 125,
+     "days": 84,
+     "after": 60.8,
+     "right": 63,
+     "score": 1.58,
+     "money_a_year": 967
+    },
+    "other": {
+     "n": 21,
+     "days": 19,
+     "after": 143.7,
+     "right": 62,
+     "score": 1.97,
+     "money_a_year": 384
+    }
+   },
+   "build": {
+    "lasting": {
+     "n": 87,
+     "days": 53,
+     "after": 42.2,
+     "right": 64,
+     "score": 1.8,
+     "money_a_year": 467
+    },
+    "other": {
+     "n": 56,
+     "days": 45,
+     "after": 100.1,
+     "right": 62,
+     "score": 2.1,
+     "money_a_year": 713
+    }
+   }
+  },
+  "year": {
+   "2017": {
+    "lasting": {
+     "n": 2,
+     "days": 2,
+     "after": 182.7,
+     "right": 100,
+     "score": null,
+     "money_a_year": 46
+    },
+    "other": {
+     "n": 0
+    }
+   },
+   "2018": {
+    "lasting": {
+     "n": 63,
+     "days": 43,
+     "after": 26.1,
+     "right": 63,
+     "score": 0.78,
+     "money_a_year": 210
+    },
+    "other": {
+     "n": 26,
+     "days": 23,
+     "after": 8.2,
+     "right": 50,
+     "score": 0.13,
+     "money_a_year": 27
+    }
+   },
+   "2019": {
+    "lasting": {
+     "n": 28,
+     "days": 20,
+     "after": 33.5,
+     "right": 61,
+     "score": 1.18,
+     "money_a_year": 119
+    },
+    "other": {
+     "n": 6,
+     "days": 5,
+     "after": 125.8,
+     "right": 67,
+     "score": null,
+     "money_a_year": 96
+    }
+   },
+   "2020": {
+    "lasting": {
+     "n": 97,
+     "days": 64,
+     "after": 68.7,
+     "right": 64,
+     "score": 1.41,
+     "money_a_year": 847
+    },
+    "other": {
+     "n": 15,
+     "days": 14,
+     "after": 150.9,
+     "right": 60,
+     "score": null,
+     "money_a_year": 288
+    }
+   },
+   "2022": {
+    "lasting": {
+     "n": 50,
+     "days": 29,
+     "after": 33.9,
+     "right": 66,
+     "score": 0.97,
+     "money_a_year": 216
+    },
+    "other": {
+     "n": 33,
+     "days": 26,
+     "after": 106.6,
+     "right": 64,
+     "score": 1.5,
+     "money_a_year": 447
+    }
+   },
+   "2023": {
+    "lasting": {
+     "n": 11,
+     "days": 8,
+     "after": 44.9,
+     "right": 55,
+     "score": null,
+     "money_a_year": 63
+    },
+    "other": {
+     "n": 5,
+     "days": 5,
+     "after": 95.0,
+     "right": 60,
+     "score": null,
+     "money_a_year": 60
+    }
+   },
+   "2024": {
+    "lasting": {
+     "n": 10,
+     "days": 6,
+     "after": 36.4,
+     "right": 70,
+     "score": null,
+     "money_a_year": 46
+    },
+    "other": {
+     "n": 8,
+     "days": 6,
+     "after": 20.1,
+     "right": 50,
+     "score": null,
+     "money_a_year": 20
+    }
+   },
+   "2025": {
+    "lasting": {
+     "n": 16,
+     "days": 10,
+     "after": 70.1,
+     "right": 62,
+     "score": null,
+     "money_a_year": 143
+    },
+    "other": {
+     "n": 10,
+     "days": 8,
+     "after": 145.1,
+     "right": 70,
+     "score": null,
+     "money_a_year": 185
+    }
+   }
+  }
+ },
+ "run_band": {
+  "0": {
+   "n": 103,
+   "days": 87,
+   "after": 85.8,
+   "right": 59,
+   "score": 2.51,
+   "money_a_year": 1124
+  },
+  "1-2": {
+   "n": 46,
+   "days": 44,
+   "after": 71.7,
+   "right": 67,
+   "score": 1.23,
+   "money_a_year": 420
+  },
+  "3-5": {
+   "n": 56,
+   "days": 52,
+   "after": -4.6,
+   "right": 59,
+   "score": -0.09,
+   "money_a_year": -33
+  },
+  "6+": {
+   "n": 175,
+   "days": 113,
+   "after": 58.5,
+   "right": 65,
+   "score": 2.6,
+   "money_a_year": 1303
+  }
+ },
+ "all_54_times": {
+  "lasting": {
+   "n": 2417,
+   "days": 246,
+   "after": 49.2,
+   "right": 62,
+   "score": 3.21,
+   "money_a_year": 15142
+  },
+  "other": {
+   "n": 1580,
+   "days": 372,
+   "after": 32.2,
+   "right": 56,
+   "score": 2.08,
+   "money_a_year": 6482
+  },
+  "run_band": {
+   "0": {
+    "n": 1174,
+    "days": 366,
+    "after": 28.4,
+    "right": 55,
+    "score": 1.77,
+    "money_a_year": 4235
+   },
+   "1-2": {
+    "n": 649,
+    "days": 258,
+    "after": 37.9,
+    "right": 61,
+    "score": 1.76,
+    "money_a_year": 3132
+   },
+   "3-5": {
+    "n": 543,
+    "days": 175,
+    "after": 44.2,
+    "right": 59,
+    "score": 1.95,
+    "money_a_year": 3056
+   },
+   "6+": {
+    "n": 1631,
+    "days": 175,
+    "after": 54.0,
+    "right": 63,
+    "score": 3.11,
+    "money_a_year": 11201
+   }
+  }
+ }
+}

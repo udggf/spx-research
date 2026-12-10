@@ -1,0 +1,17 @@
+# Plan: the crypto M2 exit model on the filed busy-hour option trades (v1), written 18:17 AEST 8 Dec 2026 before any number
+
+Owner, 8 Dec: "the crypto bot had a mechanisric model i think we could leverage" ... "The m2 model". The crypto notes hold four things called M2; my question to him went unanswered, so this takes the one that is a model: the in-window EXIT model of 17 Nov (win chance from a table of realised outcomes by the position's state and the time left; sell when the price offered beats the table by a margin). If he meant another, this result stands on its own and that one gets its own plan.
+Not a repeat: the 6 Dec exit module tried fixed rules (hold to close, trailing, band take-profit) on another signal list; holding the put to the close was tried today. A table exit fitted on one period and applied to a later one has not been run.
+
+- Trades: the filed in-the-money option trades of the two busy-hour signals (327 calls, 335 puts; `bho_trades_v1.csv`), entry at the filed ask, planned exit at the bid 60 minutes later. Label: IDEA, seen signals.
+- Table, fitted ONLY on trades up to 31 Dec 2020 (SPY 2017-20): at every minute of the hold, the state is (minutes left: 45+, 30-44, 15-29, under 15) x (gain so far at the bid, % of the entry ask: under -30, -30 to -15, -15 to -5, -5 to 5, 5 to 15, 15 to 30, above 30). Cell value = average further change from that minute's bid to the planned exit bid, in % of the entry ask. Calls and puts share one table (cells need 30+ rows to be used).
+- Rule on trades from 2022 on (SPY 2022-23, SPX 2022-25), never used in the fit: sell at the bid at the first minute whose cell value is -2 or lower; otherwise keep to the planned exit. Commission unchanged.
+- Verdict: paired difference (table exit minus plain 60-minute hold) per trade. BETTER EXIT if the mean difference is above 0 with day-unit score 1.5 or more and at least 50 early sales; calls and puts also shown apart, and both must be non-negative. Otherwise NOT BETTER, with which cells sold and what happened after.
+- One run, `m2x_train2_v1.py`, result `m2x_result_v1.json`.
+
+## RESULT, 18:17 AEST 8 Dec: NOT BETTER (`m2x_result_v1.json`, one run; parity with the filed trades exact on 662)
+- Table fitted on 261 trades to 2020. It found one thing: a position already up 30%+ (or 15%+ with 15-29 minutes left) gave back from there (-5 to -13 points of premium further). Four sell cells, all of them "take the large early gain".
+- Applied to 401 trades from 2022 on: 216 sold early. Plain 60-minute hold +7.40% a trade (score 2.57); table exit +2.93% (score 1.45). Paired difference -4.47 points, score -2.48. Calls -3.2, puts -5.75: worse on both.
+- Mechanism: the fit period and the later period behave in opposite ways. In 2017-20 a large early gain faded; from 2022 on it kept going: after the table's sale the option gained a further +8.3 points on average (+16.6 when it was up 30%+ with 45+ minutes left, 68 sales). The table raised the win rate (53% -> 63%) by banking small wins and gave up the large ones, which is where these signals earn (best trades are not luck).
+- So a state-and-time-left table does not transfer between these periods, the same instability as the out-of-the-money cut and the last-half-hour test today: what 2022-25 pays for is the size of the move continuing.
+- Not followed: "let winners run longer than 60 minutes" is the mirror image seen after the fact; holding the put to the close was already tested today (lean, not better).

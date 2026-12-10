@@ -1,0 +1,31 @@
+{
+ "mode": "dry",
+ "PX1": {
+  "breakout_bars": 120295,
+  "events": 23086,
+  "event_days": 1452,
+  "both_sides_excluded": 76,
+  "terciles": [
+   0.20567667626468986,
+   0.5041000134427697
+  ],
+  "events_by_era": {
+   "1": 7421,
+   "2": 15665
+  }
+ },
+ "PX5": {
+  "breakout_bars": 17317,
+  "events": 3189,
+  "event_days": 1295,
+  "both_sides_excluded": 21,
+  "terciles": [
+   0.20052638175219792,
+   0.488414337077116
+  ],
+  "events_by_era": {
+   "1": 1032,
+   "2": 2157
+  }
+ }
+}

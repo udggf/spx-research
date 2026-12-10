@@ -1,0 +1,86 @@
+{
+ "puts": 297,
+ "lagging": 154,
+ "G": 4.58,
+ "mean_lagging": 8.54,
+ "mean_rest": 3.96,
+ "1_chance": {
+  "p": 0.2391,
+  "beyond_one_look": false,
+  "beyond_the_search": false
+ },
+ "2_dose": {
+  "most_lagging": 5.29,
+  "middle": 8.9,
+  "most_leading": 4.82,
+  "n": [
+   99,
+   99,
+   99
+  ],
+  "passes": false
+ },
+ "3_one_stock": {
+  "gaps": {
+   "AAPL": 2.08,
+   "AMZN": 2.93,
+   "GOOGL": 4.26,
+   "META": 5.72,
+   "MSFT": 1.94,
+   "NVDA": 2.58,
+   "TSLA": 4.69
+  },
+  "passes": false
+ },
+ "4_fed": {
+  "fed_day_puts": 6,
+  "gap_without": 7.53,
+  "mean_lagging_without": 8.54,
+  "passes": true
+ },
+ "5_cut": {
+  "half": 4.25,
+  "double": 4.63,
+  "n_half": 161,
+  "n_double": 142,
+  "passes": true
+ },
+ "6_years": {
+  "years": {
+   "2019": [
+    14,
+    14,
+    -1.9
+   ],
+   "2020": [
+    39,
+    31,
+    -1.0
+   ],
+   "2022": [
+    34,
+    28,
+    -6.1
+   ],
+   "2023": [
+    20,
+    28,
+    21.4
+   ],
+   "2024": [
+    15,
+    13,
+    -16.0
+   ],
+   "2025": [
+    32,
+    29,
+    16.8
+   ]
+  },
+  "positive": 2,
+  "counted": 6,
+  "passes": false
+ },
+ "reading": "FAILED: 2_dose, 3_one_stock, 6_years, 1_chance"
+}

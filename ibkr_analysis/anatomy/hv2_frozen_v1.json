@@ -1,0 +1,29 @@
+{
+ "name": "card v2 busy-hour buy",
+ "votes": {
+  "gap_up_holds": 1.0,
+  "dip_in_rising_hour": 1.0,
+  "long_upper_tail": -1.0
+ },
+ "bar": 2.0,
+ "bar_beside": 1.0,
+ "mid_slots": [
+  695,
+  755,
+  815
+ ],
+ "cost_cents": 9.0,
+ "hold_minutes": 60,
+ "forward_from": "2026-12-08",
+ "review_at_trades": 15,
+ "verdict_at_trades": 45,
+ "verdict_score": 1.5,
+ "md5": {
+  "hv2_fwd_record_train2_v1.py": "a12d7c661f13900037d67899e4a84552",
+  "cv3_reads_v1.py": "f0ca1c4a83c6974fdab363ae98365150",
+  "hb_fwd_record_train2_v1.py": "aba5870c85000d9966744f62a3055092",
+  "hb_frozen_v1.json": "c5bdd77870084a9840f69fc247b46835",
+  "hc_fwd_record_train2_v1.py": "2e3c4b5040080758c00567adbf2d1d93",
+  "hc_frozen_v1.json": "a1afdb22140693ada739839d4bf13745"
+ }
+}

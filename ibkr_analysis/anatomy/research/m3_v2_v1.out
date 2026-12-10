@@ -1,0 +1,15 @@
+fit 70080 windows, check (Mar - Oct 2026) 47040 windows on 245 days
+== 1. unseen months Mar - Oct 2026 (Up settled in 49.8%; base log loss 0.69314)
+  v1 (frozen): log loss 0.69008, AUC 0.5468, >= 0.55: 32.1% of windows right 56.1%, >= 0.58: 5222 right 58.5%, says Up 54.8% | AUC by month: 03 0.559; 04 0.550; 05 0.540; 06 0.548; 07 0.543; 08 0.561; 09 0.545; 10 0.531
+  v1s (v1 inputs + mirror): log loss 0.68976, AUC 0.5484, >= 0.55: 28.8% of windows right 56.4%, >= 0.58: 4290 right 57.9%, says Up 50.7% | AUC by month: 03 0.562; 04 0.558; 05 0.541; 06 0.554; 07 0.544; 08 0.559; 09 0.545; 10 0.528
+  v2 (all inputs + mirror): log loss 0.68902, AUC 0.5529, >= 0.55: 33.2% of windows right 56.7%, >= 0.58: 5044 right 57.9%, says Up 50.2% | AUC by month: 03 0.568; 04 0.564; 05 0.549; 06 0.554; 07 0.547; 08 0.555; 09 0.552; 10 0.536
+  bar 1, v1s (v1 inputs + mirror): not better than v1
+  bar 1, v2 (all inputs + mirror): BETTER THAN v1
+  v2 strongest inputs: m1_body 0.034, m5_pos 0.033, m15_pos 0.031, m1_ret 0.029, m1_trend 0.028, m15_ll 0.025, m60_pos 0.023, m15_hh 0.022, m5_trend 0.021, xb_m5_pos 0.021
+== 2. recorded asks 16 Nov - 4 Dec: 6964 coin-windows, new-rule results
+  A now: trades 566, won 60.1%, +17.5% a trade, total +99.0, Sharpe 14.5
+  + v1 (frozen): all trades 1247, total +136.3, Sharpe 13.2, drop 26.9 | ADDED trades 685, won 50.4%, +5.7% a trade, t by window 1.14
+  + v1s (v1 inputs + mirror): all trades 993, total +127.5, Sharpe 18.1, drop 13.3 | ADDED trades 430, won 50.7%, +6.8% a trade, t by window 1.12
+  + v2 (all inputs + mirror): all trades 874, total +119.0, Sharpe 21.9, drop 16.1 | ADDED trades 311, won 51.4%, +7.2% a trade, t by window 1.02
+  v1s (v1 inputs + mirror): bar 1 not met, bar 2 met -> no change
+  v2 (all inputs + mirror): bar 1 met, bar 2 met -> VOTE CANDIDATE (forward read, then the owner)

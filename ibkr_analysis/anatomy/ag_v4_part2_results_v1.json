@@ -1,0 +1,171 @@
+{
+  "total_timing_looks": 6,
+  "conditional_money_looks": 3,
+  "side_val_auc": 0.714,
+  "model_scores": {
+    "E1_Logit_RealTr": {
+      "real_val_auc": 0.5973,
+      "real_val_ap_x": 1.1,
+      "pb_val_auc": 0.5335,
+      "pb_val_ap_x": 1.22,
+      "pb_all_auc": 0.5361
+    },
+    "E2_GBDT_RealTr": {
+      "real_val_auc": 0.6217,
+      "real_val_ap_x": 1.31,
+      "pb_val_auc": 0.4979,
+      "pb_val_ap_x": 1.2,
+      "pb_all_auc": 0.5094
+    },
+    "E3_Blend_RealTr": {
+      "real_val_auc": 0.6088,
+      "real_val_ap_x": 1.16,
+      "pb_val_auc": 0.5125,
+      "pb_val_ap_x": 1.2,
+      "pb_all_auc": 0.5209
+    },
+    "E4_GBDT_JointTr": {
+      "real_val_auc": 0.5905,
+      "real_val_ap_x": 1.3,
+      "pb_val_auc": 0.5261,
+      "pb_val_ap_x": 1.13,
+      "pb_all_auc": 0.5599
+    },
+    "E5_CallGate_10_11": {
+      "real_val_n": 119,
+      "real_val_pos": 31,
+      "real_val_auc": 0.629,
+      "real_val_ap_x": 1.49,
+      "pb_all_auc": 0.862
+    },
+    "E6_PutGate_Bot3rd": {
+      "real_val_n": 107,
+      "real_val_pos": 25,
+      "real_val_auc": 0.6276,
+      "real_val_ap_x": 1.38,
+      "pb_all_auc": 0.7251
+    }
+  },
+  "best_model": "E5_CallGate_10_11",
+  "best_real_val_auc": 0.629,
+  "gate_060_pass": true,
+  "money_test": {
+    "threshold_train": 0.47602,
+    "exits": {
+      "E2_15": {
+        "n": 402,
+        "days": 140,
+        "spy_mean": -0.0095,
+        "win": 48.8,
+        "t_cl": -1.15,
+        "shift_null": -0.0019,
+        "p_shift": 0.8865,
+        "h1": -0.0068,
+        "h2": -0.0122,
+        "always_long": -0.0095,
+        "always_short": 0.012,
+        "paired_diff": 0.0034,
+        "paired_t": 0.45,
+        "ex_best2d": -0.0127,
+        "t_ex2d": -1.56,
+        "sym_trim2d": -0.0067,
+        "opt_lag0": {
+          "n": 344,
+          "days": 119,
+          "mean": -0.34,
+          "med": -2.52,
+          "win": 42.4,
+          "ex3": -1.26,
+          "flat_usd": -2702.0,
+          "flat_avg": -7.9
+        },
+        "opt_lag1": {
+          "n": 344,
+          "days": 119,
+          "mean": -0.3,
+          "med": -2.75,
+          "win": 45.3,
+          "ex3": -1.4,
+          "flat_usd": -2414.0,
+          "flat_avg": -7.0
+        }
+      },
+      "f10": {
+        "n": 629,
+        "days": 140,
+        "spy_mean": -0.0078,
+        "win": 50.6,
+        "t_cl": -1.36,
+        "shift_null": 0.0013,
+        "p_shift": 0.989,
+        "h1": -0.0043,
+        "h2": -0.0113,
+        "always_long": -0.0078,
+        "always_short": 0.0078,
+        "paired_diff": -0.0093,
+        "paired_t": -1.96,
+        "ex_best2d": -0.0097,
+        "t_ex2d": -1.72,
+        "sym_trim2d": -0.0056,
+        "opt_lag0": {
+          "n": 537,
+          "days": 119,
+          "mean": -0.55,
+          "med": -1.44,
+          "win": 46.7,
+          "ex3": -1.22,
+          "flat_usd": -6813.0,
+          "flat_avg": -12.7
+        },
+        "opt_lag1": {
+          "n": 537,
+          "days": 119,
+          "mean": -0.19,
+          "med": -0.69,
+          "win": 48.8,
+          "ex3": -0.87,
+          "flat_usd": -2323.0,
+          "flat_avg": -4.3
+        }
+      },
+      "f5": {
+        "n": 1080,
+        "days": 140,
+        "spy_mean": -0.0028,
+        "win": 51.1,
+        "t_cl": -1.02,
+        "shift_null": 0.0015,
+        "p_shift": 0.9775,
+        "h1": -0.0031,
+        "h2": -0.0025,
+        "always_long": -0.0028,
+        "always_short": 0.0028,
+        "paired_diff": -0.0079,
+        "paired_t": -3.0,
+        "ex_best2d": -0.0039,
+        "t_ex2d": -1.45,
+        "sym_trim2d": -0.0023,
+        "opt_lag0": {
+          "n": 932,
+          "days": 119,
+          "mean": -0.83,
+          "med": -1.22,
+          "win": 46.2,
+          "ex3": -1.14,
+          "flat_usd": -17830.0,
+          "flat_avg": -19.1
+        },
+        "opt_lag1": {
+          "n": 932,
+          "days": 119,
+          "mean": -0.5,
+          "med": -1.12,
+          "win": 47.1,
+          "ex3": -0.83,
+          "flat_usd": -10711.0,
+          "flat_avg": -11.5
+        }
+      }
+    }
+  }
+}

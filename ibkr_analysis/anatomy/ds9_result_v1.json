@@ -1,0 +1,495 @@
+{
+ "tried": 194,
+ "busy_hours": 2451,
+ "control_rsi_vote": {
+  "n": 441,
+  "sold_exc": 70.7,
+  "score": 4.18
+ },
+ "VOID": false,
+ "passes": [
+  {
+   "measure": "RSI 1-hour",
+   "j": 12,
+   "state": "turned LOW",
+   "n": [
+    58,
+    140,
+    243
+   ],
+   "means": [
+    27.5,
+    107.3,
+    60.1
+   ],
+   "mean": 70.8,
+   "score": 4.1,
+   "same": true,
+   "word": "PASS"
+  }
+ ],
+ "leans": [
+  {
+   "measure": "RSI 15-min",
+   "j": 11,
+   "state": "turned LOW",
+   "n": [
+    112,
+    224,
+    478
+   ],
+   "means": [
+    78.0,
+    56.4,
+    18.9
+   ],
+   "mean": 37.3,
+   "score": 3.18,
+   "same": true,
+   "word": "LEAN"
+  }
+ ],
+ "top": [
+  {
+   "measure": "RSI 1-hour",
+   "j": 12,
+   "state": "turned LOW",
+   "n": [
+    58,
+    140,
+    243
+   ],
+   "means": [
+    27.5,
+    107.3,
+    60.1
+   ],
+   "mean": 70.8,
+   "score": 4.1,
+   "same": true,
+   "word": "PASS"
+  },
+  {
+   "measure": "RSI 15-min",
+   "j": 11,
+   "state": "turned LOW",
+   "n": [
+    112,
+    224,
+    478
+   ],
+   "means": [
+    78.0,
+    56.4,
+    18.9
+   ],
+   "mean": 37.3,
+   "score": 3.18,
+   "same": true,
+   "word": "LEAN"
+  },
+  {
+   "measure": "NEW0 1-hour",
+   "j": 38,
+   "state": "turned LOW",
+   "n": [
+    32,
+    61,
+    93
+   ],
+   "means": [
+    65.3,
+    75.6,
+    56.1
+   ],
+   "mean": 64.1,
+   "score": 2.69,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "1-hour Bollinger position",
+   "j": 2,
+   "state": "turned LOW",
+   "n": [
+    79,
+    119,
+    293
+   ],
+   "means": [
+    61.3,
+    37.6,
+    24.1
+   ],
+   "mean": 33.4,
+   "score": 2.3,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "daily Bollinger position",
+   "j": 4,
+   "state": "turned LOW",
+   "n": [
+    27,
+    49,
+    82
+   ],
+   "means": [
+    9.6,
+    46.9,
+    72.6
+   ],
+   "mean": 53.8,
+   "score": 2.29,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "bigger charts stretched low",
+   "j": 5,
+   "state": "turned HIGH",
+   "n": [
+    91,
+    119,
+    280
+   ],
+   "means": [
+    21.4,
+    33.7,
+    36.2
+   ],
+   "mean": 32.8,
+   "score": 2.26,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "price against VWAP",
+   "j": 55,
+   "state": "turned LOW",
+   "n": [
+    181,
+    276,
+    619
+   ],
+   "means": [
+    32.2,
+    22.8,
+    18.1
+   ],
+   "mean": 21.7,
+   "score": 2.16,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "price against VWAP",
+   "j": 55,
+   "state": "is LOW",
+   "n": [
+    181,
+    276,
+    628
+   ],
+   "means": [
+    32.2,
+    22.8,
+    17.6
+   ],
+   "mean": 21.4,
+   "score": 2.13,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "hourly average slope",
+   "j": 29,
+   "state": "turned LOW",
+   "n": [
+    53,
+    90,
+    142
+   ],
+   "means": [
+    14.3,
+    94.0,
+    25.4
+   ],
+   "mean": 45.0,
+   "score": 2.12,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "RSI 15-min",
+   "j": 11,
+   "state": "is LOW",
+   "n": [
+    190,
+    328,
+    712
+   ],
+   "means": [
+    52.2,
+    39.5,
+    4.1
+   ],
+   "mean": 21.0,
+   "score": 2.12,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "price against hourly average",
+   "j": 30,
+   "state": "turned LOW",
+   "n": [
+    61,
+    100,
+    260
+   ],
+   "means": [
+    34.7,
+    49.9,
+    25.6
+   ],
+   "mean": 32.7,
+   "score": 2.05,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "MACD 15-min",
+   "j": 14,
+   "state": "turned LOW",
+   "n": [
+    103,
+    192,
+    438
+   ],
+   "means": [
+    14.2,
+    29.6,
+    25.0
+   ],
+   "mean": 24.7,
+   "score": 1.98,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "30-min slope",
+   "j": 10,
+   "state": "turned LOW",
+   "n": [
+    70,
+    97,
+    191
+   ],
+   "means": [
+    -13.1,
+    92.1,
+    21.3
+   ],
+   "mean": 33.8,
+   "score": 1.86,
+   "same": false,
+   "word": "-"
+  },
+  {
+   "measure": "4-hour Bollinger position",
+   "j": 3,
+   "state": "turned LOW",
+   "n": [
+    39,
+    57,
+    149
+   ],
+   "means": [
+    25.1,
+    50.6,
+    31.6
+   ],
+   "mean": 35.0,
+   "score": 1.86,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "MACD 15-min",
+   "j": 14,
+   "state": "is LOW",
+   "n": [
+    145,
+    271,
+    538
+   ],
+   "means": [
+    20.9,
+    26.7,
+    12.4
+   ],
+   "mean": 17.7,
+   "score": 1.66,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "30-min Bollinger position",
+   "j": 1,
+   "state": "turned LOW",
+   "n": [
+    101,
+    177,
+    350
+   ],
+   "means": [
+    68.8,
+    33.4,
+    3.0
+   ],
+   "mean": 22.2,
+   "score": 1.61,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "daily EMA stack",
+   "j": 28,
+   "state": "is HIGH",
+   "n": [
+    135,
+    347,
+    354
+   ],
+   "means": [
+    21.3,
+    17.3,
+    11.8
+   ],
+   "mean": 15.6,
+   "score": 1.58,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "1-min reversal candle up",
+   "j": 18,
+   "state": "turned HIGH",
+   "n": [
+    112,
+    201,
+    472
+   ],
+   "means": [
+    20.8,
+    19.0,
+    21.8
+   ],
+   "mean": 20.9,
+   "score": 1.55,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "1-min reversal candle up",
+   "j": 18,
+   "state": "is HIGH",
+   "n": [
+    112,
+    201,
+    472
+   ],
+   "means": [
+    20.8,
+    19.0,
+    21.8
+   ],
+   "mean": 20.9,
+   "score": 1.55,
+   "same": true,
+   "word": "-"
+  },
+  {
+   "measure": "price against hourly average",
+   "j": 30,
+   "state": "is LOW",
+   "n": [
+    221,
+    338,
+    744
+   ],
+   "means": [
+    27.3,
+    35.9,
+    0.8
+   ],
+   "mean": 14.4,
+   "score": 1.51,
+   "same": true,
+   "word": "-"
+  }
+ ],
+ "step2": {
+  "RSI 1-hour | turned LOW": {
+   "word": "PASS",
+   "new_hours": 1,
+   "a_year": 0.1,
+   "new_days_a_year": 0.1,
+   "sold_after": 644.0,
+   "score": null,
+   "years": [],
+   "NEW_DOWN_SIGNAL": false,
+   "overlap_with_rsi": 440
+  },
+  "RSI 15-min | turned LOW": {
+   "word": "LEAN",
+   "new_hours": 491,
+   "a_year": 62.5,
+   "new_days_a_year": 33.8,
+   "sold_after": 11.9,
+   "score": 0.79,
+   "years": [
+    [
+     2018,
+     64,
+     109.4
+    ],
+    [
+     2019,
+     30,
+     1.2
+    ],
+    [
+     2020,
+     95,
+     39.4
+    ],
+    [
+     2022,
+     168,
+     -18.2
+    ],
+    [
+     2023,
+     44,
+     37.2
+    ],
+    [
+     2024,
+     32,
+     24.6
+    ],
+    [
+     2025,
+     56,
+     -65.9
+    ]
+   ],
+   "NEW_DOWN_SIGNAL": false,
+   "overlap_with_rsi": 323
+  }
+ },
+ "READING": "NO NEW DOWN SIGNAL"
+}

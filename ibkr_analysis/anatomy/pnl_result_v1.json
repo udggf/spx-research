@@ -1,0 +1,779 @@
+{
+ "rows": 335,
+ "no_bars_or_history": 0,
+ "used": 335,
+ "turn_missing": 37,
+ "all": {
+  "n": 335,
+  "days": 152,
+  "mean": 5.87,
+  "median": 1.0,
+  "win": 51,
+  "score": 2.13,
+  "se": 2.756529449463621,
+  "spy_down_pct": 59,
+  "atm": 8.41
+ },
+ "medians": {
+  "fresh": {
+   "2017-18": 204.5,
+   "2019-20": 173.5,
+   "2022-23": 172.0,
+   "2024-25": 183.0
+  },
+  "room": {
+   "2017-18": 1.081,
+   "2019-20": 0.894,
+   "2022-23": 0.769,
+   "2024-25": 1.0
+  }
+ },
+ "readings": {
+  "FRESH": {
+   "WORD": "SAME",
+   "z": -0.11,
+   "periods_kept_above": 2,
+   "kept_positive_every_period": false,
+   "years": {
+    "2017": {
+     "kept": {
+      "n": 1,
+      "mean": -37.58
+     },
+     "dropped": {
+      "n": 0,
+      "mean": null
+     }
+    },
+    "2018": {
+     "kept": {
+      "n": 18,
+      "mean": 0.09
+     },
+     "dropped": {
+      "n": 19,
+      "mean": 6.39
+     }
+    },
+    "2019": {
+     "kept": {
+      "n": 13,
+      "mean": 13.03
+     },
+     "dropped": {
+      "n": 15,
+      "mean": -1.21
+     }
+    },
+    "2020": {
+     "kept": {
+      "n": 36,
+      "days": 18,
+      "mean": 9.41,
+      "median": 10.1,
+      "win": 56,
+      "score": 1.37,
+      "se": 6.848119715914039,
+      "spy_down_pct": 69,
+      "atm": 10.32
+     },
+     "dropped": {
+      "n": 34,
+      "days": 19,
+      "mean": -1.4,
+      "median": -7.7,
+      "win": 44,
+      "score": -0.23,
+      "se": 6.156095304926678,
+      "spy_down_pct": 53,
+      "atm": -3.37
+     }
+    },
+    "2022": {
+     "kept": {
+      "n": 31,
+      "days": 19,
+      "mean": 9.91,
+      "median": 0.2,
+      "win": 52,
+      "score": 0.72,
+      "se": 13.69500809761815,
+      "spy_down_pct": 58,
+      "atm": 11.22
+     },
+     "dropped": {
+      "n": 31,
+      "days": 18,
+      "mean": 10.89,
+      "median": 20.4,
+      "win": 58,
+      "score": 1.05,
+      "se": 10.348742428245775,
+      "spy_down_pct": 71,
+      "atm": 16.77
+     }
+    },
+    "2023": {
+     "kept": {
+      "n": 23,
+      "days": 16,
+      "mean": -21.63,
+      "median": -34.8,
+      "win": 30,
+      "score": -2.93,
+      "se": 7.369205871960309,
+      "spy_down_pct": 35,
+      "atm": -29.99
+     },
+     "dropped": {
+      "n": 25,
+      "days": 16,
+      "mean": 6.66,
+      "median": 0.3,
+      "win": 56,
+      "score": 0.59,
+      "se": 11.346646284813087,
+      "spy_down_pct": 56,
+      "atm": 14.7
+     }
+    },
+    "2024": {
+     "kept": {
+      "n": 11,
+      "mean": 5.55
+     },
+     "dropped": {
+      "n": 17,
+      "mean": 2.69
+     }
+    },
+    "2025": {
+     "kept": {
+      "n": 33,
+      "days": 21,
+      "mean": 17.59,
+      "median": 6.8,
+      "win": 52,
+      "score": 1.77,
+      "se": 9.949295377285601,
+      "spy_down_pct": 61,
+      "atm": 29.99
+     },
+     "dropped": {
+      "n": 28,
+      "days": 21,
+      "mean": 15.66,
+      "median": 12.2,
+      "win": 57,
+      "score": 1.17,
+      "se": 13.330658638845808,
+      "spy_down_pct": 57,
+      "atm": 28.02
+     }
+    }
+   },
+   "kept": {
+    "n": 166,
+    "days": 105,
+    "mean": 5.56,
+    "median": 0.7,
+    "win": 51,
+    "score": 1.34,
+    "se": 4.144154182034597,
+    "spy_down_pct": 59,
+    "atm": 8.41
+   },
+   "dropped": {
+    "n": 169,
+    "days": 107,
+    "mean": 6.18,
+    "median": 1.0,
+    "win": 52,
+    "score": 1.54,
+    "se": 4.013701672331552,
+    "spy_down_pct": 58,
+    "atm": 8.41
+   },
+   "share_on_pct": 50,
+   "periods": {
+    "2017-18": {
+     "kept": {
+      "n": 19,
+      "mean": -1.89
+     },
+     "dropped": {
+      "n": 19,
+      "mean": 6.39
+     }
+    },
+    "2019-20": {
+     "kept": {
+      "n": 49,
+      "days": 27,
+      "mean": 10.37,
+      "median": 13.3,
+      "win": 61,
+      "score": 1.86,
+      "se": 5.590045945262141,
+      "spy_down_pct": 71,
+      "atm": 13.25
+     },
+     "dropped": {
+      "n": 49,
+      "days": 27,
+      "mean": -1.34,
+      "median": -6.0,
+      "win": 45,
+      "score": -0.28,
+      "se": 4.713140081330269,
+      "spy_down_pct": 53,
+      "atm": -6.47
+     }
+    },
+    "2022-23": {
+     "kept": {
+      "n": 54,
+      "days": 35,
+      "mean": -3.52,
+      "median": -11.2,
+      "win": 43,
+      "score": -0.41,
+      "se": 8.52001390697127,
+      "spy_down_pct": 48,
+      "atm": -6.33
+     },
+     "dropped": {
+      "n": 56,
+      "days": 34,
+      "mean": 9.0,
+      "median": 6.0,
+      "win": 57,
+      "score": 1.17,
+      "se": 7.664996175964288,
+      "spy_down_pct": 64,
+      "atm": 15.85
+     }
+    },
+    "2024-25": {
+     "kept": {
+      "n": 44,
+      "days": 31,
+      "mean": 14.58,
+      "median": 2.4,
+      "win": 50,
+      "score": 1.73,
+      "se": 8.440120955671889,
+      "spy_down_pct": 57,
+      "atm": 27.22
+     },
+     "dropped": {
+      "n": 45,
+      "days": 34,
+      "mean": 10.76,
+      "median": 6.6,
+      "win": 56,
+      "score": 1.17,
+      "se": 9.172797346601783,
+      "spy_down_pct": 56,
+      "atm": 16.68
+     }
+    }
+   }
+  },
+  "ROOM": {
+   "WORD": "SAME",
+   "z": 0.16,
+   "periods_kept_above": 2,
+   "kept_positive_every_period": false,
+   "years": {
+    "2017": {
+     "kept": {
+      "n": 1,
+      "mean": -37.58
+     },
+     "dropped": {
+      "n": 0,
+      "mean": null
+     }
+    },
+    "2018": {
+     "kept": {
+      "n": 18,
+      "mean": 3.22
+     },
+     "dropped": {
+      "n": 19,
+      "mean": 3.43
+     }
+    },
+    "2019": {
+     "kept": {
+      "n": 8,
+      "mean": 23.49
+     },
+     "dropped": {
+      "n": 20,
+      "days": 8,
+      "mean": -1.84,
+      "median": -2.1,
+      "win": 50,
+      "score": -0.25,
+      "se": 7.2634643783905295,
+      "spy_down_pct": 55,
+      "atm": -12.41
+     }
+    },
+    "2020": {
+     "kept": {
+      "n": 41,
+      "days": 16,
+      "mean": 8.99,
+      "median": 5.5,
+      "win": 51,
+      "score": 1.59,
+      "se": 5.658666573227065,
+      "spy_down_pct": 63,
+      "atm": 7.14
+     },
+     "dropped": {
+      "n": 29,
+      "days": 14,
+      "mean": -2.65,
+      "median": -5.1,
+      "win": 48,
+      "score": -0.43,
+      "se": 6.17726784152814,
+      "spy_down_pct": 59,
+      "atm": -1.23
+     }
+    },
+    "2022": {
+     "kept": {
+      "n": 30,
+      "days": 20,
+      "mean": 8.88,
+      "median": 1.7,
+      "win": 57,
+      "score": 0.59,
+      "se": 15.022611791068092,
+      "spy_down_pct": 60,
+      "atm": 12.68
+     },
+     "dropped": {
+      "n": 32,
+      "days": 13,
+      "mean": 11.83,
+      "median": 14.5,
+      "win": 53,
+      "score": 1.35,
+      "se": 8.743889472465499,
+      "spy_down_pct": 69,
+      "atm": 15.24
+     }
+    },
+    "2023": {
+     "kept": {
+      "n": 25,
+      "days": 14,
+      "mean": -14.17,
+      "median": -25.4,
+      "win": 36,
+      "score": -1.65,
+      "se": 8.599031590977445,
+      "spy_down_pct": 40,
+      "atm": -16.55
+     },
+     "dropped": {
+      "n": 23,
+      "days": 16,
+      "mean": 1.02,
+      "median": 0.3,
+      "win": 52,
+      "score": 0.1,
+      "se": 9.994185529860234,
+      "spy_down_pct": 52,
+      "atm": 3.98
+     }
+    },
+    "2024": {
+     "kept": {
+      "n": 10,
+      "mean": 12.6
+     },
+     "dropped": {
+      "n": 18,
+      "mean": -1.07
+     }
+    },
+    "2025": {
+     "kept": {
+      "n": 34,
+      "days": 20,
+      "mean": 12.98,
+      "median": 9.4,
+      "win": 56,
+      "score": 1.47,
+      "se": 8.857572214618333,
+      "spy_down_pct": 62,
+      "atm": 20.57
+     },
+     "dropped": {
+      "n": 27,
+      "days": 14,
+      "mean": 21.4,
+      "median": 3.7,
+      "win": 52,
+      "score": 1.57,
+      "se": 13.648317306378173,
+      "spy_down_pct": 56,
+      "atm": 39.81
+     }
+    }
+   },
+   "kept": {
+    "n": 167,
+    "days": 94,
+    "mean": 6.32,
+    "median": 1.2,
+    "win": 51,
+    "score": 1.52,
+    "se": 4.167571924169725,
+    "spy_down_pct": 58,
+    "atm": 9.45
+   },
+   "dropped": {
+    "n": 168,
+    "days": 87,
+    "mean": 5.43,
+    "median": 0.5,
+    "win": 51,
+    "score": 1.47,
+    "se": 3.690455211189181,
+    "spy_down_pct": 59,
+    "atm": 7.38
+   },
+   "share_on_pct": 50,
+   "periods": {
+    "2017-18": {
+     "kept": {
+      "n": 19,
+      "mean": 1.07
+     },
+     "dropped": {
+      "n": 19,
+      "mean": 3.43
+     }
+    },
+    "2019-20": {
+     "kept": {
+      "n": 49,
+      "days": 22,
+      "mean": 11.35,
+      "median": 10.6,
+      "win": 57,
+      "score": 2.28,
+      "se": 4.976498698761076,
+      "spy_down_pct": 67,
+      "atm": 12.57
+     },
+     "dropped": {
+      "n": 49,
+      "days": 22,
+      "mean": -2.32,
+      "median": -5.1,
+      "win": 49,
+      "score": -0.49,
+      "se": 4.711625175940719,
+      "spy_down_pct": 57,
+      "atm": -5.79
+     }
+    },
+    "2022-23": {
+     "kept": {
+      "n": 55,
+      "days": 34,
+      "mean": -1.6,
+      "median": -2.2,
+      "win": 47,
+      "score": -0.18,
+      "se": 9.060570402542082,
+      "spy_down_pct": 51,
+      "atm": -0.61
+     },
+     "dropped": {
+      "n": 55,
+      "days": 29,
+      "mean": 7.31,
+      "median": 0.3,
+      "win": 53,
+      "score": 1.1,
+      "se": 6.617287412304709,
+      "spy_down_pct": 62,
+      "atm": 10.53
+     }
+    },
+    "2024-25": {
+     "kept": {
+      "n": 44,
+      "days": 28,
+      "mean": 12.89,
+      "median": 9.4,
+      "win": 55,
+      "score": 1.62,
+      "se": 7.979586061002295,
+      "spy_down_pct": 59,
+      "atm": 23.14
+     },
+     "dropped": {
+      "n": 45,
+      "days": 26,
+      "mean": 12.41,
+      "median": 1.0,
+      "win": 51,
+      "score": 1.35,
+      "se": 9.20832568952967,
+      "spy_down_pct": 53,
+      "atm": 20.66
+     }
+    }
+   }
+  },
+  "TURN": {
+   "WORD": "SAME",
+   "z": 1.01,
+   "periods_kept_above": 3,
+   "kept_positive_every_period": true,
+   "years": {
+    "2017": {
+     "kept": {
+      "n": 1,
+      "mean": -37.58
+     },
+     "dropped": {
+      "n": 0,
+      "mean": null
+     }
+    },
+    "2018": {
+     "kept": {
+      "n": 7,
+      "mean": 20.82
+     },
+     "dropped": {
+      "n": 28,
+      "days": 12,
+      "mean": -0.95,
+      "median": -1.4,
+      "win": 46,
+      "score": -0.23,
+      "se": 4.045618059297193,
+      "spy_down_pct": 64,
+      "atm": -6.57
+     }
+    },
+    "2019": {
+     "kept": {
+      "n": 3,
+      "mean": 26.74
+     },
+     "dropped": {
+      "n": 22,
+      "days": 10,
+      "mean": -1.36,
+      "median": 2.0,
+      "win": 55,
+      "score": -0.19,
+      "se": 6.993770445796716,
+      "spy_down_pct": 59,
+      "atm": -11.14
+     }
+    },
+    "2020": {
+     "kept": {
+      "n": 11,
+      "mean": 12.9
+     },
+     "dropped": {
+      "n": 50,
+      "days": 22,
+      "mean": 0.75,
+      "median": -4.2,
+      "win": 48,
+      "score": 0.18,
+      "se": 4.100255197157733,
+      "spy_down_pct": 56,
+      "atm": -0.65
+     }
+    },
+    "2022": {
+     "kept": {
+      "n": 12,
+      "mean": 24.73
+     },
+     "dropped": {
+      "n": 42,
+      "days": 21,
+      "mean": 6.48,
+      "median": 1.6,
+      "win": 52,
+      "score": 0.76,
+      "se": 8.579539902957393,
+      "spy_down_pct": 64,
+      "atm": 9.31
+     }
+    },
+    "2023": {
+     "kept": {
+      "n": 10,
+      "mean": -3.43
+     },
+     "dropped": {
+      "n": 32,
+      "days": 24,
+      "mean": -5.11,
+      "median": -14.9,
+      "win": 47,
+      "score": -0.53,
+      "se": 9.672461503416597,
+      "spy_down_pct": 47,
+      "atm": -4.34
+     }
+    },
+    "2024": {
+     "kept": {
+      "n": 7,
+      "mean": -19.06
+     },
+     "dropped": {
+      "n": 18,
+      "mean": 15.9
+     }
+    },
+    "2025": {
+     "kept": {
+      "n": 14,
+      "mean": 27.72
+     },
+     "dropped": {
+      "n": 41,
+      "days": 25,
+      "mean": 18.16,
+      "median": 6.8,
+      "win": 56,
+      "score": 1.73,
+      "se": 10.509550081280503,
+      "spy_down_pct": 56,
+      "atm": 32.14
+     }
+    }
+   },
+   "kept": {
+    "n": 65,
+    "days": 55,
+    "mean": 13.04,
+    "median": 11.8,
+    "win": 54,
+    "score": 1.73,
+    "se": 7.539877843780661,
+    "spy_down_pct": 58,
+    "atm": 19.57
+   },
+   "dropped": {
+    "n": 233,
+    "days": 126,
+    "mean": 4.81,
+    "median": 1.0,
+    "win": 52,
+    "score": 1.54,
+    "se": 3.1261428351355853,
+    "spy_down_pct": 58,
+    "atm": 6.47
+   },
+   "share_on_pct": 22,
+   "periods": {
+    "2017-18": {
+     "kept": {
+      "n": 8,
+      "mean": 13.52
+     },
+     "dropped": {
+      "n": 28,
+      "days": 12,
+      "mean": -0.95,
+      "median": -1.4,
+      "win": 46,
+      "score": -0.23,
+      "se": 4.045618059297193,
+      "spy_down_pct": 64,
+      "atm": -6.57
+     }
+    },
+    "2019-20": {
+     "kept": {
+      "n": 14,
+      "mean": 15.87
+     },
+     "dropped": {
+      "n": 72,
+      "days": 32,
+      "mean": 0.11,
+      "median": -1.4,
+      "win": 50,
+      "score": 0.03,
+      "se": 3.5411936902194747,
+      "spy_down_pct": 57,
+      "atm": -3.85
+     }
+    },
+    "2022-23": {
+     "kept": {
+      "n": 22,
+      "days": 19,
+      "mean": 11.93,
+      "median": -7.4,
+      "win": 50,
+      "score": 0.66,
+      "se": 18.151418316889366,
+      "spy_down_pct": 50,
+      "atm": 17.23
+     },
+     "dropped": {
+      "n": 74,
+      "days": 45,
+      "mean": 1.47,
+      "median": 0.1,
+      "win": 50,
+      "score": 0.23,
+      "se": 6.48778463258198,
+      "spy_down_pct": 57,
+      "atm": 3.41
+     }
+    },
+    "2024-25": {
+     "kept": {
+      "n": 21,
+      "days": 17,
+      "mean": 12.13,
+      "median": 12.0,
+      "win": 52,
+      "score": 1.11,
+      "se": 10.960964595443201,
+      "spy_down_pct": 57,
+      "atm": 20.12
+     },
+     "dropped": {
+      "n": 59,
+      "days": 37,
+      "mean": 17.47,
+      "median": 9.6,
+      "win": 58,
+      "score": 2.25,
+      "se": 7.750746218185282,
+      "spy_down_pct": 58,
+      "atm": 29.1
+     }
+    }
+   }
+  }
+ }
+}

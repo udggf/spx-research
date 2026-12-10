@@ -1,0 +1,8819 @@
+{
+ "made_up_data_only": true,
+ "drift_per_hour": 0.0015,
+ "rules": [
+  "A",
+  "U",
+  "B",
+  "A_own",
+  "U_own",
+  "B_own"
+ ],
+ "alpha": {
+  "A": 0.016666666666666666,
+  "U": 0.016666666666666666,
+  "B": 0.016666666666666666,
+  "A_own": 0.008333333333333333,
+  "U_own": 0.008333333333333333,
+  "B_own": 0.008333333333333333
+ },
+ "a_planted": [
+  {
+   "seed": 1,
+   "fwd_days": 801,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4772,
+    "signals_generator": 4772,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1398,
+     "priced": 1397,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 112
+    },
+    "U": {
+     "signals": 642,
+     "priced": 642,
+     "not_priced": {},
+     "exits_not_at_bid": 43
+    },
+    "B": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 39
+    },
+    "A_own": {
+     "signals": 1187,
+     "priced": 1187,
+     "not_priced": {},
+     "exits_not_at_bid": 96
+    },
+    "U_own": {
+     "signals": 560,
+     "priced": 560,
+     "not_priced": {},
+     "exits_not_at_bid": 42
+    },
+    "B_own": {
+     "signals": 555,
+     "priced": 554,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 29
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 11.963,
+     "t": 7.737,
+     "p": 5.0938153291313075e-12,
+     "ci95": [
+      8.894,
+      15.033
+     ],
+     "n": 404,
+     "days": 97,
+     "baseline_pct": 0.741,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 17
+     },
+     "P_pct": 12.595,
+     "ITM0_pct": 24.832,
+     "dir_hit": 67.1,
+     "shuffle_p": 0.0005
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 12.864,
+     "t": 8.54,
+     "p": 1.0112184182167851e-13,
+     "ci95": [
+      9.874,
+      15.855
+     ],
+     "n": 401,
+     "days": 97,
+     "baseline_pct": -0.139,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 20
+     },
+     "P_pct": 13.483,
+     "ITM0_pct": 27.927,
+     "dir_hit": 69.6,
+     "shuffle_p": 0.0005
+    },
+    "B": {
+     "WORD": "PASS",
+     "mean_pct": 10.622,
+     "t": 7.199,
+     "p": 1.1778017103390553e-11,
+     "ci95": [
+      7.708,
+      13.536
+     ],
+     "n": 403,
+     "days": 158,
+     "baseline_pct": -0.073,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 37
+     },
+     "P_pct": 11.197,
+     "ITM0_pct": 24.13,
+     "dir_hit": 67.0,
+     "shuffle_p": 0.0005
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 5.501,
+     "t": 3.146,
+     "p": 0.0010906543855627338,
+     "ci95": [
+      2.032,
+      8.97
+     ],
+     "n": 400,
+     "days": 101,
+     "baseline_pct": 1.78,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 14
+     },
+     "P_pct": 6.102,
+     "ITM0_pct": 11.289,
+     "dir_hit": 59.2,
+     "shuffle_p": 0.001
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 7.912,
+     "t": 4.406,
+     "p": 1.274102861879115e-05,
+     "ci95": [
+      4.351,
+      11.473
+     ],
+     "n": 403,
+     "days": 106,
+     "baseline_pct": -0.28,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 19
+     },
+     "P_pct": 8.513,
+     "ITM0_pct": 17.346,
+     "dir_hit": 62.5,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -5.814,
+     "t": -2.907,
+     "p": 0.9978498279631564,
+     "ci95": [
+      -9.772,
+      -1.857
+     ],
+     "n": 403,
+     "days": 129,
+     "baseline_pct": -0.156,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 17
+     },
+     "P_pct": -5.292,
+     "ITM0_pct": -10.023,
+     "dir_hit": 43.9,
+     "shuffle_p": 0.9995
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "fwd_days": 883,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 5306,
+    "signals_generator": 5306,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1548,
+     "priced": 1548,
+     "not_priced": {},
+     "exits_not_at_bid": 527
+    },
+    "U": {
+     "signals": 838,
+     "priced": 838,
+     "not_priced": {},
+     "exits_not_at_bid": 271
+    },
+    "B": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 166
+    },
+    "A_own": {
+     "signals": 1223,
+     "priced": 1222,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 341
+    },
+    "U_own": {
+     "signals": 675,
+     "priced": 674,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 182
+    },
+    "B_own": {
+     "signals": 592,
+     "priced": 592,
+     "not_priced": {},
+     "exits_not_at_bid": 121
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 13.701,
+     "t": 9.446,
+     "p": 1.3833693211444876e-15,
+     "ci95": [
+      10.821,
+      16.58
+     ],
+     "n": 403,
+     "days": 95,
+     "baseline_pct": 1.491,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 52
+     },
+     "P_pct": 14.264,
+     "ITM0_pct": 34.05,
+     "dir_hit": 74.2,
+     "shuffle_p": 0.0005
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 10.158,
+     "t": 6.765,
+     "p": 4.721913311786082e-10,
+     "ci95": [
+      7.178,
+      13.137
+     ],
+     "n": 401,
+     "days": 100,
+     "baseline_pct": 0.698,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 78
+     },
+     "P_pct": 10.672,
+     "ITM0_pct": 25.067,
+     "dir_hit": 67.3,
+     "shuffle_p": 0.0005
+    },
+    "B": {
+     "WORD": "PASS",
+     "mean_pct": 10.34,
+     "t": 7.759,
+     "p": 8.057798128583635e-13,
+     "ci95": [
+      7.706,
+      12.975
+     ],
+     "n": 401,
+     "days": 141,
+     "baseline_pct": 0.414,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 150
+     },
+     "P_pct": 10.779,
+     "ITM0_pct": 30.142,
+     "dir_hit": 66.1,
+     "shuffle_p": 0.0005
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 4.613,
+     "t": 2.861,
+     "p": 0.002524376329526867,
+     "ci95": [
+      1.418,
+      7.809
+     ],
+     "n": 401,
+     "days": 112,
+     "baseline_pct": 2.882,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 64
+     },
+     "P_pct": 5.112,
+     "ITM0_pct": 13.711,
+     "dir_hit": 58.6,
+     "shuffle_p": 0.004
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 6.3,
+     "t": 4.26,
+     "p": 2.1926183906007813e-05,
+     "ci95": [
+      3.369,
+      9.232
+     ],
+     "n": 401,
+     "days": 109,
+     "baseline_pct": 0.776,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 93
+     },
+     "P_pct": 6.777,
+     "ITM0_pct": 16.882,
+     "dir_hit": 59.9,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -4.002,
+     "t": -2.335,
+     "p": 0.9893602272019886,
+     "ci95": [
+      -7.397,
+      -0.607
+     ],
+     "n": 400,
+     "days": 117,
+     "baseline_pct": 0.513,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 74
+     },
+     "P_pct": -3.563,
+     "ITM0_pct": -6.989,
+     "dir_hit": 44.5,
+     "shuffle_p": 0.9975
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "fwd_days": 853,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 5332,
+    "signals_generator": 5332,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1565,
+     "priced": 1565,
+     "not_priced": {},
+     "exits_not_at_bid": 215
+    },
+    "U": {
+     "signals": 833,
+     "priced": 833,
+     "not_priced": {},
+     "exits_not_at_bid": 115
+    },
+    "B": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 54
+    },
+    "A_own": {
+     "signals": 1283,
+     "priced": 1283,
+     "not_priced": {},
+     "exits_not_at_bid": 168
+    },
+    "U_own": {
+     "signals": 671,
+     "priced": 671,
+     "not_priced": {},
+     "exits_not_at_bid": 95
+    },
+    "B_own": {
+     "signals": 550,
+     "priced": 550,
+     "not_priced": {},
+     "exits_not_at_bid": 34
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 13.434,
+     "t": 10.094,
+     "p": 1.150751781254915e-16,
+     "ci95": [
+      10.789,
+      16.078
+     ],
+     "n": 405,
+     "days": 89,
+     "baseline_pct": 1.468,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 25
+     },
+     "P_pct": 14.056,
+     "ITM0_pct": 28.723,
+     "dir_hit": 71.9,
+     "shuffle_p": 0.0005
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 11.607,
+     "t": 8.262,
+     "p": 5.854632053296859e-13,
+     "ci95": [
+      8.816,
+      14.398
+     ],
+     "n": 403,
+     "days": 91,
+     "baseline_pct": -0.547,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 28
+     },
+     "P_pct": 12.212,
+     "ITM0_pct": 24.413,
+     "dir_hit": 67.7,
+     "shuffle_p": 0.0005
+    },
+    "B": {
+     "WORD": "PASS",
+     "mean_pct": 10.842,
+     "t": 6.838,
+     "p": 8.994013152848685e-11,
+     "ci95": [
+      7.71,
+      13.974
+     ],
+     "n": 401,
+     "days": 154,
+     "baseline_pct": -0.459,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 50
+     },
+     "P_pct": 11.403,
+     "ITM0_pct": 25.758,
+     "dir_hit": 65.1,
+     "shuffle_p": 0.0005
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 6.073,
+     "t": 3.789,
+     "p": 0.0001281939314568015,
+     "ci95": [
+      2.894,
+      9.253
+     ],
+     "n": 402,
+     "days": 103,
+     "baseline_pct": -1.049,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 30
+     },
+     "P_pct": 6.646,
+     "ITM0_pct": 14.225,
+     "dir_hit": 59.7,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 6.398,
+     "t": 4.309,
+     "p": 1.938127886988541e-05,
+     "ci95": [
+      3.452,
+      9.344
+     ],
+     "n": 400,
+     "days": 100,
+     "baseline_pct": -0.562,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 30
+     },
+     "P_pct": 6.965,
+     "ITM0_pct": 14.276,
+     "dir_hit": 59.8,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -4.03,
+     "t": -2.233,
+     "p": 0.9862970343022903,
+     "ci95": [
+      -7.604,
+      -0.457
+     ],
+     "n": 400,
+     "days": 120,
+     "baseline_pct": -0.594,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 16
+     },
+     "P_pct": -3.504,
+     "ITM0_pct": -7.801,
+     "dir_hit": 45.2,
+     "shuffle_p": 0.9655
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "fwd_days": 844,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 5579,
+    "signals_generator": 5579,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1625,
+     "priced": 1624,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 988
+    },
+    "U": {
+     "signals": 876,
+     "priced": 875,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 541
+    },
+    "B": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 256
+    },
+    "A_own": {
+     "signals": 1289,
+     "priced": 1289,
+     "not_priced": {},
+     "exits_not_at_bid": 698
+    },
+    "U_own": {
+     "signals": 735,
+     "priced": 735,
+     "not_priced": {},
+     "exits_not_at_bid": 418
+    },
+    "B_own": {
+     "signals": 624,
+     "priced": 624,
+     "not_priced": {},
+     "exits_not_at_bid": 265
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 8.121,
+     "t": 5.214,
+     "p": 5.075828828500754e-07,
+     "ci95": [
+      5.03,
+      11.212
+     ],
+     "n": 403,
+     "days": 100,
+     "baseline_pct": 3.454,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 218
+     },
+     "P_pct": 8.484,
+     "ITM0_pct": 26.72,
+     "dir_hit": 62.8,
+     "shuffle_p": 0.0005
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 9.747,
+     "t": 6.533,
+     "p": 1.4474561849923264e-09,
+     "ci95": [
+      6.786,
+      12.707
+     ],
+     "n": 400,
+     "days": 99,
+     "baseline_pct": -0.789,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 228
+     },
+     "P_pct": 10.106,
+     "ITM0_pct": 29.87,
+     "dir_hit": 64.5,
+     "shuffle_p": 0.0005
+    },
+    "B": {
+     "WORD": "PASS",
+     "mean_pct": 7.669,
+     "t": 5.47,
+     "p": 9.523977970087306e-08,
+     "ci95": [
+      4.898,
+      10.44
+     ],
+     "n": 400,
+     "days": 147,
+     "baseline_pct": -1.153,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 235
+     },
+     "P_pct": 8.009,
+     "ITM0_pct": 21.484,
+     "dir_hit": 64.2,
+     "shuffle_p": 0.0005
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 4.488,
+     "t": 2.809,
+     "p": 0.0029394513574085156,
+     "ci95": [
+      1.322,
+      7.654
+     ],
+     "n": 401,
+     "days": 111,
+     "baseline_pct": 1.134,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 206
+     },
+     "P_pct": 4.841,
+     "ITM0_pct": 15.592,
+     "dir_hit": 57.6,
+     "shuffle_p": 0.002
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 4.97,
+     "t": 3.187,
+     "p": 0.0009383546214154113,
+     "ci95": [
+      1.879,
+      8.061
+     ],
+     "n": 405,
+     "days": 110,
+     "baseline_pct": -0.987,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 217
+     },
+     "P_pct": 5.318,
+     "ITM0_pct": 18.15,
+     "dir_hit": 59.0,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.384,
+     "t": -2.02,
+     "p": 0.9772099282850153,
+     "ci95": [
+      -6.701,
+      -0.068
+     ],
+     "n": 400,
+     "days": 121,
+     "baseline_pct": -0.668,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 167
+     },
+     "P_pct": -3.038,
+     "ITM0_pct": -7.005,
+     "dir_hit": 48.0,
+     "shuffle_p": 0.9585
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "fwd_days": 840,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 5036,
+    "signals_generator": 5036,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1436,
+     "priced": 1435,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 324
+    },
+    "U": {
+     "signals": 740,
+     "priced": 740,
+     "not_priced": {},
+     "exits_not_at_bid": 165
+    },
+    "B": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 101
+    },
+    "A_own": {
+     "signals": 1214,
+     "priced": 1213,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 229
+    },
+    "U_own": {
+     "signals": 654,
+     "priced": 654,
+     "not_priced": {},
+     "exits_not_at_bid": 128
+    },
+    "B_own": {
+     "signals": 562,
+     "priced": 562,
+     "not_priced": {},
+     "exits_not_at_bid": 98
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 12.864,
+     "t": 8.43,
+     "p": 1.9799697221559948e-13,
+     "ci95": [
+      9.835,
+      15.894
+     ],
+     "n": 400,
+     "days": 95,
+     "baseline_pct": -0.052,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 19
+     },
+     "P_pct": 13.468,
+     "ITM0_pct": 30.316,
+     "dir_hit": 70.0,
+     "shuffle_p": 0.0005
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 12.924,
+     "t": 8.295,
+     "p": 4.090229510665414e-13,
+     "ci95": [
+      9.83,
+      16.018
+     ],
+     "n": 401,
+     "days": 94,
+     "baseline_pct": 0.095,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 40
+     },
+     "P_pct": 13.505,
+     "ITM0_pct": 29.497,
+     "dir_hit": 66.3,
+     "shuffle_p": 0.0005
+    },
+    "B": {
+     "WORD": "PASS",
+     "mean_pct": 10.005,
+     "t": 6.922,
+     "p": 5.957161279716525e-11,
+     "ci95": [
+      7.149,
+      12.861
+     ],
+     "n": 400,
+     "days": 152,
+     "baseline_pct": -0.329,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 86
+     },
+     "P_pct": 10.515,
+     "ITM0_pct": 23.649,
+     "dir_hit": 65.5,
+     "shuffle_p": 0.0005
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 7.487,
+     "t": 4.222,
+     "p": 2.533520178779837e-05,
+     "ci95": [
+      3.972,
+      11.002
+     ],
+     "n": 402,
+     "days": 109,
+     "baseline_pct": 0.793,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": 8.077,
+     "ITM0_pct": 18.003,
+     "dir_hit": 61.2,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 7.534,
+     "t": 4.918,
+     "p": 1.5550671639688638e-06,
+     "ci95": [
+      4.498,
+      10.57
+     ],
+     "n": 400,
+     "days": 110,
+     "baseline_pct": -0.158,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 45
+     },
+     "P_pct": 8.081,
+     "ITM0_pct": 18.577,
+     "dir_hit": 60.8,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.53,
+     "t": -2.088,
+     "p": 0.9805092271622592,
+     "ci95": [
+      -6.879,
+      -0.182
+     ],
+     "n": 401,
+     "days": 119,
+     "baseline_pct": 0.03,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 44
+     },
+     "P_pct": -3.045,
+     "ITM0_pct": -5.834,
+     "dir_hit": 47.1,
+     "shuffle_p": 0.9765
+    }
+   }
+  }
+ ],
+ "a_planted_own": [
+  {
+   "seed": 51,
+   "fwd_days": 693,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4071,
+    "signals_generator": 4071,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1022,
+     "priced": 1022,
+     "not_priced": {},
+     "exits_not_at_bid": 95
+    },
+    "U": {
+     "signals": 537,
+     "priced": 537,
+     "not_priced": {},
+     "exits_not_at_bid": 54
+    },
+    "B": {
+     "signals": 498,
+     "priced": 497,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 36
+    },
+    "A_own": {
+     "signals": 1068,
+     "priced": 1067,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 155
+    },
+    "U_own": {
+     "signals": 516,
+     "priced": 516,
+     "not_priced": {},
+     "exits_not_at_bid": 80
+    },
+    "B_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 55
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.781,
+     "t": 1.047,
+     "p": 0.14858627915470415,
+     "ci95": [
+      -1.588,
+      5.15
+     ],
+     "n": 400,
+     "days": 117,
+     "baseline_pct": 3.002,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": 2.347,
+     "ITM0_pct": 6.092,
+     "dir_hit": 55.5,
+     "shuffle_p": 0.087
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 4.223,
+     "t": 2.796,
+     "p": 0.0030198048119187385,
+     "ci95": [
+      1.232,
+      7.214
+     ],
+     "n": 401,
+     "days": 120,
+     "baseline_pct": -0.238,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": 4.768,
+     "ITM0_pct": 11.061,
+     "dir_hit": 57.6,
+     "shuffle_p": 0.002
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -3.898,
+     "t": -2.078,
+     "p": 0.980076384023501,
+     "ci95": [
+      -7.613,
+      -0.184
+     ],
+     "n": 402,
+     "days": 121,
+     "baseline_pct": -0.219,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 27
+     },
+     "P_pct": -3.392,
+     "ITM0_pct": -5.148,
+     "dir_hit": 44.8,
+     "shuffle_p": 0.996
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 10.8,
+     "t": 7.112,
+     "p": 7.519427625860933e-11,
+     "ci95": [
+      7.788,
+      13.811
+     ],
+     "n": 402,
+     "days": 105,
+     "baseline_pct": -2.233,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 13
+     },
+     "P_pct": 11.402,
+     "ITM0_pct": 24.993,
+     "dir_hit": 66.2,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 9.345,
+     "t": 6.307,
+     "p": 3.5156716657420935e-09,
+     "ci95": [
+      6.407,
+      12.283
+     ],
+     "n": 400,
+     "days": 105,
+     "baseline_pct": -0.177,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 45
+     },
+     "P_pct": 9.889,
+     "ITM0_pct": 22.913,
+     "dir_hit": 64.5,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "PASS",
+     "mean_pct": 11.255,
+     "t": 7.537,
+     "p": 2.165342091363421e-12,
+     "ci95": [
+      8.305,
+      14.206
+     ],
+     "n": 401,
+     "days": 150,
+     "baseline_pct": -0.189,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 49
+     },
+     "P_pct": 11.814,
+     "ITM0_pct": 26.5,
+     "dir_hit": 64.1,
+     "shuffle_p": 0.0005
+    }
+   }
+  },
+  {
+   "seed": 52,
+   "fwd_days": 734,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4588,
+    "signals_generator": 4588,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1235,
+     "priced": 1235,
+     "not_priced": {},
+     "exits_not_at_bid": 312
+    },
+    "U": {
+     "signals": 681,
+     "priced": 681,
+     "not_priced": {},
+     "exits_not_at_bid": 162
+    },
+    "B": {
+     "signals": 467,
+     "priced": 467,
+     "not_priced": {},
+     "exits_not_at_bid": 89
+    },
+    "A_own": {
+     "signals": 1183,
+     "priced": 1183,
+     "not_priced": {},
+     "exits_not_at_bid": 419
+    },
+    "U_own": {
+     "signals": 592,
+     "priced": 592,
+     "not_priced": {},
+     "exits_not_at_bid": 210
+    },
+    "B_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 142
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.375,
+     "t": -0.245,
+     "p": 0.5963896483791586,
+     "ci95": [
+      -3.418,
+      2.667
+     ],
+     "n": 403,
+     "days": 111,
+     "baseline_pct": -0.512,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 66
+     },
+     "P_pct": 0.088,
+     "ITM0_pct": 0.784,
+     "dir_hit": 51.9,
+     "shuffle_p": 0.6742
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 3.033,
+     "t": 1.921,
+     "p": 0.02872686867426191,
+     "ci95": [
+      -0.098,
+      6.163
+     ],
+     "n": 400,
+     "days": 106,
+     "baseline_pct": -0.205,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 96
+     },
+     "P_pct": 3.483,
+     "ITM0_pct": 9.958,
+     "dir_hit": 54.0,
+     "shuffle_p": 0.0785
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -5.174,
+     "t": -3.012,
+     "p": 0.9984242429316562,
+     "ci95": [
+      -8.575,
+      -1.774
+     ],
+     "n": 400,
+     "days": 124,
+     "baseline_pct": -0.635,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 75
+     },
+     "P_pct": -4.748,
+     "ITM0_pct": -8.524,
+     "dir_hit": 46.0,
+     "shuffle_p": 1.0
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 9.607,
+     "t": 7.154,
+     "p": 6.604905892492311e-11,
+     "ci95": [
+      6.943,
+      12.27
+     ],
+     "n": 403,
+     "days": 103,
+     "baseline_pct": -0.999,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 129
+     },
+     "P_pct": 10.062,
+     "ITM0_pct": 26.35,
+     "dir_hit": 65.0,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 9.066,
+     "t": 6.582,
+     "p": 1.0823869597090046e-09,
+     "ci95": [
+      6.334,
+      11.799
+     ],
+     "n": 402,
+     "days": 101,
+     "baseline_pct": -0.81,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 142
+     },
+     "P_pct": 9.504,
+     "ITM0_pct": 24.825,
+     "dir_hit": 64.2,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "PASS",
+     "mean_pct": 10.917,
+     "t": 7.421,
+     "p": 4.411801523820072e-12,
+     "ci95": [
+      8.01,
+      13.824
+     ],
+     "n": 402,
+     "days": 147,
+     "baseline_pct": -0.452,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 131
+     },
+     "P_pct": 11.369,
+     "ITM0_pct": 29.524,
+     "dir_hit": 65.2,
+     "shuffle_p": 0.0005
+    }
+   }
+  },
+  {
+   "seed": 53,
+   "fwd_days": 833,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 5088,
+    "signals_generator": 5088,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1302,
+     "priced": 1301,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 164
+    },
+    "U": {
+     "signals": 726,
+     "priced": 725,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 97
+    },
+    "B": {
+     "signals": 554,
+     "priced": 554,
+     "not_priced": {},
+     "exits_not_at_bid": 46
+    },
+    "A_own": {
+     "signals": 1381,
+     "priced": 1381,
+     "not_priced": {},
+     "exits_not_at_bid": 186
+    },
+    "U_own": {
+     "signals": 691,
+     "priced": 691,
+     "not_priced": {},
+     "exits_not_at_bid": 100
+    },
+    "B_own": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 84
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.401,
+     "t": 1.004,
+     "p": 0.15889061749520106,
+     "ci95": [
+      -1.366,
+      4.168
+     ],
+     "n": 401,
+     "days": 112,
+     "baseline_pct": -0.791,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 9
+     },
+     "P_pct": 1.993,
+     "ITM0_pct": 3.964,
+     "dir_hit": 50.1,
+     "shuffle_p": 0.0675
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 2.333,
+     "t": 1.812,
+     "p": 0.03633238010048518,
+     "ci95": [
+      -0.218,
+      4.884
+     ],
+     "n": 403,
+     "days": 110,
+     "baseline_pct": -0.605,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 41
+     },
+     "P_pct": 2.877,
+     "ITM0_pct": 6.207,
+     "dir_hit": 51.1,
+     "shuffle_p": 0.027
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -4.693,
+     "t": -2.858,
+     "p": 0.9974718844242034,
+     "ci95": [
+      -7.945,
+      -1.441
+     ],
+     "n": 400,
+     "days": 116,
+     "baseline_pct": 0.034,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 19
+     },
+     "P_pct": -4.163,
+     "ITM0_pct": -8.148,
+     "dir_hit": 45.8,
+     "shuffle_p": 0.9935
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 6.792,
+     "t": 4.972,
+     "p": 1.4100325844923615e-06,
+     "ci95": [
+      4.081,
+      9.502
+     ],
+     "n": 401,
+     "days": 99,
+     "baseline_pct": -4.044,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 7.42,
+     "ITM0_pct": 15.108,
+     "dir_hit": 59.1,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 7.53,
+     "t": 5.878,
+     "p": 2.940482153792924e-08,
+     "ci95": [
+      4.987,
+      10.073
+     ],
+     "n": 401,
+     "days": 98,
+     "baseline_pct": -0.542,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 32
+     },
+     "P_pct": 8.101,
+     "ITM0_pct": 18.164,
+     "dir_hit": 61.6,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "PASS",
+     "mean_pct": 11.282,
+     "t": 8.017,
+     "p": 9.937300668268072e-14,
+     "ci95": [
+      8.503,
+      14.061
+     ],
+     "n": 404,
+     "days": 164,
+     "baseline_pct": -0.27,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 72
+     },
+     "P_pct": 11.823,
+     "ITM0_pct": 26.663,
+     "dir_hit": 66.1,
+     "shuffle_p": 0.0005
+    }
+   }
+  },
+  {
+   "seed": 54,
+   "fwd_days": 755,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4670,
+    "signals_generator": 4670,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1239,
+     "priced": 1239,
+     "not_priced": {},
+     "exits_not_at_bid": 451
+    },
+    "U": {
+     "signals": 661,
+     "priced": 661,
+     "not_priced": {},
+     "exits_not_at_bid": 255
+    },
+    "B": {
+     "signals": 467,
+     "priced": 467,
+     "not_priced": {},
+     "exits_not_at_bid": 129
+    },
+    "A_own": {
+     "signals": 1242,
+     "priced": 1241,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 458
+    },
+    "U_own": {
+     "signals": 629,
+     "priced": 628,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 234
+    },
+    "B_own": {
+     "signals": 432,
+     "priced": 432,
+     "not_priced": {},
+     "exits_not_at_bid": 170
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 3.763,
+     "t": 2.519,
+     "p": 0.0065959365213076535,
+     "ci95": [
+      0.803,
+      6.723
+     ],
+     "n": 402,
+     "days": 112,
+     "baseline_pct": -0.465,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 55
+     },
+     "P_pct": 4.271,
+     "ITM0_pct": 8.796,
+     "dir_hit": 56.5,
+     "shuffle_p": 0.002
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 5.248,
+     "t": 3.314,
+     "p": 0.0006202080775082373,
+     "ci95": [
+      2.11,
+      8.387
+     ],
+     "n": 403,
+     "days": 113,
+     "baseline_pct": -0.156,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 131
+     },
+     "P_pct": 5.685,
+     "ITM0_pct": 17.292,
+     "dir_hit": 60.5,
+     "shuffle_p": 0.0015
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -3.461,
+     "t": -2.2,
+     "p": 0.9851176349438975,
+     "ci95": [
+      -6.576,
+      -0.345
+     ],
+     "n": 402,
+     "days": 119,
+     "baseline_pct": -0.399,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 95
+     },
+     "P_pct": -3.034,
+     "ITM0_pct": -7.006,
+     "dir_hit": 44.8,
+     "shuffle_p": 0.9735
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 8.886,
+     "t": 5.443,
+     "p": 1.971227304031986e-07,
+     "ci95": [
+      5.646,
+      12.127
+     ],
+     "n": 400,
+     "days": 98,
+     "baseline_pct": -0.657,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 53
+     },
+     "P_pct": 9.427,
+     "ITM0_pct": 23.011,
+     "dir_hit": 63.0,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 10.471,
+     "t": 6.201,
+     "p": 5.761088412688377e-09,
+     "ci95": [
+      7.123,
+      13.82
+     ],
+     "n": 404,
+     "days": 105,
+     "baseline_pct": 0.217,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 115
+     },
+     "P_pct": 10.947,
+     "ITM0_pct": 30.736,
+     "dir_hit": 65.1,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "PASS",
+     "mean_pct": 6.911,
+     "t": 4.73,
+     "p": 2.6172738571507713e-06,
+     "ci95": [
+      4.024,
+      9.798
+     ],
+     "n": 403,
+     "days": 147,
+     "baseline_pct": -0.295,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 152
+     },
+     "P_pct": 7.332,
+     "ITM0_pct": 18.647,
+     "dir_hit": 61.0,
+     "shuffle_p": 0.0005
+    }
+   }
+  },
+  {
+   "seed": 55,
+   "fwd_days": 768,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4714,
+    "signals_generator": 4714,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1245,
+     "priced": 1245,
+     "not_priced": {},
+     "exits_not_at_bid": 303
+    },
+    "U": {
+     "signals": 629,
+     "priced": 629,
+     "not_priced": {},
+     "exits_not_at_bid": 162
+    },
+    "B": {
+     "signals": 448,
+     "priced": 448,
+     "not_priced": {},
+     "exits_not_at_bid": 99
+    },
+    "A_own": {
+     "signals": 1296,
+     "priced": 1296,
+     "not_priced": {},
+     "exits_not_at_bid": 348
+    },
+    "U_own": {
+     "signals": 666,
+     "priced": 666,
+     "not_priced": {},
+     "exits_not_at_bid": 187
+    },
+    "B_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 135
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "PASS",
+     "mean_pct": 3.766,
+     "t": 2.312,
+     "p": 0.01142382462065414,
+     "ci95": [
+      0.534,
+      6.998
+     ],
+     "n": 400,
+     "days": 101,
+     "baseline_pct": -0.368,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 28
+     },
+     "P_pct": 4.316,
+     "ITM0_pct": 8.379,
+     "dir_hit": 56.2,
+     "shuffle_p": 0.0065
+    },
+    "U": {
+     "WORD": "PASS",
+     "mean_pct": 5.123,
+     "t": 3.579,
+     "p": 0.0002639065915547855,
+     "ci95": [
+      2.284,
+      7.962
+     ],
+     "n": 401,
+     "days": 104,
+     "baseline_pct": -0.278,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 68
+     },
+     "P_pct": 5.628,
+     "ITM0_pct": 13.908,
+     "dir_hit": 58.6,
+     "shuffle_p": 0.0015
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -2.625,
+     "t": -1.451,
+     "p": 0.925301545306862,
+     "ci95": [
+      -6.206,
+      0.957
+     ],
+     "n": 400,
+     "days": 124,
+     "baseline_pct": -0.315,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 94
+     },
+     "P_pct": -2.188,
+     "ITM0_pct": -1.945,
+     "dir_hit": 48.8,
+     "shuffle_p": 0.8451
+    },
+    "A_own": {
+     "WORD": "PASS",
+     "mean_pct": 12.1,
+     "t": 8.514,
+     "p": 1.5182679144980364e-13,
+     "ci95": [
+      9.278,
+      14.923
+     ],
+     "n": 403,
+     "days": 93,
+     "baseline_pct": -2.051,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 20
+     },
+     "P_pct": 12.703,
+     "ITM0_pct": 26.185,
+     "dir_hit": 68.2,
+     "shuffle_p": 0.0005
+    },
+    "U_own": {
+     "WORD": "PASS",
+     "mean_pct": 11.319,
+     "t": 7.641,
+     "p": 9.475953386448866e-12,
+     "ci95": [
+      8.377,
+      14.261
+     ],
+     "n": 401,
+     "days": 94,
+     "baseline_pct": -0.385,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 60
+     },
+     "P_pct": 11.862,
+     "ITM0_pct": 27.248,
+     "dir_hit": 65.3,
+     "shuffle_p": 0.0005
+    },
+    "B_own": {
+     "WORD": "PASS",
+     "mean_pct": 8.894,
+     "t": 6.097,
+     "p": 4.225193952098836e-09,
+     "ci95": [
+      6.012,
+      11.776
+     ],
+     "n": 400,
+     "days": 154,
+     "baseline_pct": -0.344,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 122
+     },
+     "P_pct": 9.358,
+     "ITM0_pct": 22.074,
+     "dir_hit": 66.5,
+     "shuffle_p": 0.0005
+    }
+   }
+  }
+ ],
+ "b_coin_spread": [
+  {
+   "seed": 100,
+   "fwd_days": 606,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3550,
+    "signals_generator": 3550,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 844,
+     "priced": 843,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 3
+    },
+    "U": {
+     "signals": 440,
+     "priced": 440,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "B": {
+     "signals": 501,
+     "priced": 501,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    },
+    "A_own": {
+     "signals": 883,
+     "priced": 883,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "U_own": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "B_own": {
+     "signals": 451,
+     "priced": 450,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 4
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.002,
+     "t": -1.471,
+     "p": 0.9279170038461234,
+     "ci95": [
+      -4.699,
+      0.695
+     ],
+     "n": 401,
+     "days": 113,
+     "baseline_pct": -0.724,
+     "exits_not_at_bid": {},
+     "P_pct": -1.405,
+     "ITM0_pct": -2.929,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.4093
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.128,
+     "t": -0.917,
+     "p": 0.8194498853535315,
+     "ci95": [
+      -3.564,
+      1.309
+     ],
+     "n": 400,
+     "days": 115,
+     "baseline_pct": -1.54,
+     "exits_not_at_bid": {},
+     "P_pct": -0.526,
+     "ITM0_pct": -1.233,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.2359
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -3.415,
+     "t": -2.242,
+     "p": 0.9865541023483911,
+     "ci95": [
+      -6.432,
+      -0.398
+     ],
+     "n": 404,
+     "days": 114,
+     "baseline_pct": -2.087,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -2.832,
+     "ITM0_pct": -5.363,
+     "dir_hit": 49.3,
+     "shuffle_p": 0.8736
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.336,
+     "t": -0.222,
+     "p": 0.5877134429009883,
+     "ci95": [
+      -3.335,
+      2.662
+     ],
+     "n": 403,
+     "days": 112,
+     "baseline_pct": -1.864,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": 0.271,
+     "ITM0_pct": -0.136,
+     "dir_hit": 50.9,
+     "shuffle_p": 0.2969
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.697,
+     "t": -2.038,
+     "p": 0.9781080319853882,
+     "ci95": [
+      -5.318,
+      -0.076
+     ],
+     "n": 403,
+     "days": 121,
+     "baseline_pct": -1.54,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -2.1,
+     "ITM0_pct": -5.302,
+     "dir_hit": 47.9,
+     "shuffle_p": 0.8451
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.437,
+     "t": -0.306,
+     "p": 0.6199596057385897,
+     "ci95": [
+      -3.267,
+      2.392
+     ],
+     "n": 400,
+     "days": 120,
+     "baseline_pct": -1.717,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 0.167,
+     "ITM0_pct": -0.402,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.1709
+    }
+   }
+  },
+  {
+   "seed": 101,
+   "fwd_days": 696,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4004,
+    "signals_generator": 4004,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1017,
+     "priced": 1017,
+     "not_priced": {},
+     "exits_not_at_bid": 117
+    },
+    "U": {
+     "signals": 543,
+     "priced": 543,
+     "not_priced": {},
+     "exits_not_at_bid": 51
+    },
+    "B": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 43
+    },
+    "A_own": {
+     "signals": 1002,
+     "priced": 1002,
+     "not_priced": {},
+     "exits_not_at_bid": 106
+    },
+    "U_own": {
+     "signals": 554,
+     "priced": 554,
+     "not_priced": {},
+     "exits_not_at_bid": 44
+    },
+    "B_own": {
+     "signals": 457,
+     "priced": 457,
+     "not_priced": {},
+     "exits_not_at_bid": 47
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -3.17,
+     "t": -2.106,
+     "p": 0.9813674706970184,
+     "ci95": [
+      -6.15,
+      -0.19
+     ],
+     "n": 402,
+     "days": 125,
+     "baseline_pct": -1.441,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 33
+     },
+     "P_pct": -2.681,
+     "ITM0_pct": -5.983,
+     "dir_hit": 46.0,
+     "shuffle_p": 0.9715
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.337,
+     "t": -0.903,
+     "p": 0.8159439016902155,
+     "ci95": [
+      -4.266,
+      1.593
+     ],
+     "n": 403,
+     "days": 122,
+     "baseline_pct": -1.299,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 40
+     },
+     "P_pct": -0.844,
+     "ITM0_pct": -2.109,
+     "dir_hit": 47.6,
+     "shuffle_p": 0.5637
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.58,
+     "t": 0.408,
+     "p": 0.3418940420425042,
+     "ci95": [
+      -2.232,
+      3.391
+     ],
+     "n": 400,
+     "days": 127,
+     "baseline_pct": -1.271,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 40
+     },
+     "P_pct": 1.082,
+     "ITM0_pct": 3.124,
+     "dir_hit": 50.0,
+     "shuffle_p": 0.0665
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.795,
+     "t": -1.168,
+     "p": 0.8774507170423322,
+     "ci95": [
+      -4.837,
+      1.247
+     ],
+     "n": 401,
+     "days": 122,
+     "baseline_pct": -0.234,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 35
+     },
+     "P_pct": -1.301,
+     "ITM0_pct": -2.608,
+     "dir_hit": 50.9,
+     "shuffle_p": 0.7706
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.057,
+     "t": -0.698,
+     "p": 0.7568841938906721,
+     "ci95": [
+      -4.054,
+      1.939
+     ],
+     "n": 400,
+     "days": 121,
+     "baseline_pct": -1.25,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 27
+     },
+     "P_pct": -0.551,
+     "ITM0_pct": -3.254,
+     "dir_hit": 51.7,
+     "shuffle_p": 0.5507
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.484,
+     "t": 0.351,
+     "p": 0.3630888061061536,
+     "ci95": [
+      -2.243,
+      3.211
+     ],
+     "n": 402,
+     "days": 135,
+     "baseline_pct": -1.352,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 39
+     },
+     "P_pct": 0.99,
+     "ITM0_pct": 2.651,
+     "dir_hit": 49.0,
+     "shuffle_p": 0.0795
+    }
+   }
+  },
+  {
+   "seed": 102,
+   "fwd_days": 647,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3862,
+    "signals_generator": 3862,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 978,
+     "priced": 978,
+     "not_priced": {},
+     "exits_not_at_bid": 75
+    },
+    "U": {
+     "signals": 551,
+     "priced": 551,
+     "not_priced": {},
+     "exits_not_at_bid": 41
+    },
+    "B": {
+     "signals": 480,
+     "priced": 480,
+     "not_priced": {},
+     "exits_not_at_bid": 41
+    },
+    "A_own": {
+     "signals": 944,
+     "priced": 944,
+     "not_priced": {},
+     "exits_not_at_bid": 69
+    },
+    "U_own": {
+     "signals": 475,
+     "priced": 475,
+     "not_priced": {},
+     "exits_not_at_bid": 35
+    },
+    "B_own": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 42
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.404,
+     "t": -1.687,
+     "p": 0.9528593900500479,
+     "ci95": [
+      -5.226,
+      0.418
+     ],
+     "n": 401,
+     "days": 116,
+     "baseline_pct": -0.552,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 14
+     },
+     "P_pct": -1.878,
+     "ITM0_pct": -3.919,
+     "dir_hit": 47.1,
+     "shuffle_p": 0.8496
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.672,
+     "t": -1.157,
+     "p": 0.8751660797724508,
+     "ci95": [
+      -4.534,
+      1.191
+     ],
+     "n": 400,
+     "days": 111,
+     "baseline_pct": -1.768,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 27
+     },
+     "P_pct": -1.164,
+     "ITM0_pct": -1.934,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.5562
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -2.352,
+     "t": -1.794,
+     "p": 0.9623642544921084,
+     "ci95": [
+      -4.947,
+      0.243
+     ],
+     "n": 401,
+     "days": 122,
+     "baseline_pct": -1.804,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 38
+     },
+     "P_pct": -1.859,
+     "ITM0_pct": -4.968,
+     "dir_hit": 47.6,
+     "shuffle_p": 0.5392
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.448,
+     "t": -1.837,
+     "p": 0.9655658065835878,
+     "ci95": [
+      -5.088,
+      0.192
+     ],
+     "n": 403,
+     "days": 114,
+     "baseline_pct": -0.879,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 17
+     },
+     "P_pct": -1.926,
+     "ITM0_pct": -6.606,
+     "dir_hit": 46.4,
+     "shuffle_p": 0.8321
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.333,
+     "t": -1.783,
+     "p": 0.9613356742567386,
+     "ci95": [
+      -4.927,
+      0.26
+     ],
+     "n": 400,
+     "days": 110,
+     "baseline_pct": -1.761,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 35
+     },
+     "P_pct": -1.834,
+     "ITM0_pct": -4.391,
+     "dir_hit": 49.0,
+     "shuffle_p": 0.5762
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.787,
+     "t": -0.578,
+     "p": 0.7176863899674,
+     "ci95": [
+      -3.486,
+      1.911
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -1.741,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 42
+     },
+     "P_pct": -0.292,
+     "ITM0_pct": -0.886,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.3403
+    }
+   }
+  },
+  {
+   "seed": 103,
+   "fwd_days": 654,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3583,
+    "signals_generator": 3583,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 876,
+     "priced": 876,
+     "not_priced": {},
+     "exits_not_at_bid": 4
+    },
+    "U": {
+     "signals": 464,
+     "priced": 464,
+     "not_priced": {},
+     "exits_not_at_bid": 4
+    },
+    "B": {
+     "signals": 473,
+     "priced": 473,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "A_own": {
+     "signals": 893,
+     "priced": 893,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "U_own": {
+     "signals": 445,
+     "priced": 445,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "B_own": {
+     "signals": 432,
+     "priced": 432,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.119,
+     "t": -1.636,
+     "p": 0.9477385077640504,
+     "ci95": [
+      -4.685,
+      0.446
+     ],
+     "n": 401,
+     "days": 118,
+     "baseline_pct": -0.865,
+     "exits_not_at_bid": {},
+     "P_pct": -1.519,
+     "ITM0_pct": -4.105,
+     "dir_hit": 47.6,
+     "shuffle_p": 0.6662
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.251,
+     "t": -1.0,
+     "p": 0.8404589601503734,
+     "ci95": [
+      -3.727,
+      1.225
+     ],
+     "n": 403,
+     "days": 124,
+     "baseline_pct": -1.759,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.666,
+     "ITM0_pct": -1.26,
+     "dir_hit": 48.9,
+     "shuffle_p": 0.2874
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.358,
+     "t": -0.961,
+     "p": 0.8308023929541953,
+     "ci95": [
+      -4.157,
+      1.44
+     ],
+     "n": 400,
+     "days": 121,
+     "baseline_pct": -1.729,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.771,
+     "ITM0_pct": -1.047,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.4183
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -5.387,
+     "t": -4.929,
+     "p": 0.9999987146553165,
+     "ci95": [
+      -7.55,
+      -3.224
+     ],
+     "n": 402,
+     "days": 126,
+     "baseline_pct": -0.641,
+     "exits_not_at_bid": {},
+     "P_pct": -4.816,
+     "ITM0_pct": -9.909,
+     "dir_hit": 44.0,
+     "shuffle_p": 0.998
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.508,
+     "t": -3.065,
+     "p": 0.9986721870892369,
+     "ci95": [
+      -5.772,
+      -1.243
+     ],
+     "n": 404,
+     "days": 128,
+     "baseline_pct": -1.717,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -2.936,
+     "ITM0_pct": -5.237,
+     "dir_hit": 45.0,
+     "shuffle_p": 0.8971
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.26,
+     "t": -2.241,
+     "p": 0.9865100659566306,
+     "ci95": [
+      -6.142,
+      -0.378
+     ],
+     "n": 401,
+     "days": 115,
+     "baseline_pct": -1.725,
+     "exits_not_at_bid": {},
+     "P_pct": -2.665,
+     "ITM0_pct": -4.047,
+     "dir_hit": 49.4,
+     "shuffle_p": 0.906
+    }
+   }
+  },
+  {
+   "seed": 104,
+   "fwd_days": 681,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3782,
+    "signals_generator": 3782,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 959,
+     "priced": 958,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 8
+    },
+    "U": {
+     "signals": 494,
+     "priced": 493,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 2
+    },
+    "B": {
+     "signals": 497,
+     "priced": 497,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "A_own": {
+     "signals": 899,
+     "priced": 898,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 17
+    },
+    "U_own": {
+     "signals": 435,
+     "priced": 434,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 5
+    },
+    "B_own": {
+     "signals": 498,
+     "priced": 498,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.695,
+     "t": -1.862,
+     "p": 0.9674971692293274,
+     "ci95": [
+      -5.56,
+      0.17
+     ],
+     "n": 404,
+     "days": 120,
+     "baseline_pct": -2.685,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 7
+     },
+     "P_pct": -2.135,
+     "ITM0_pct": -3.822,
+     "dir_hit": 46.5,
+     "shuffle_p": 0.7061
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -2.98,
+     "t": -2.173,
+     "p": 0.9841470346937399,
+     "ci95": [
+      -5.695,
+      -0.265
+     ],
+     "n": 400,
+     "days": 124,
+     "baseline_pct": -1.547,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -2.377,
+     "ITM0_pct": -3.831,
+     "dir_hit": 46.8,
+     "shuffle_p": 0.7901
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.414,
+     "t": -0.286,
+     "p": 0.6121456849115592,
+     "ci95": [
+      -3.281,
+      2.454
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -1.543,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": 0.209,
+     "ITM0_pct": -0.519,
+     "dir_hit": 52.5,
+     "shuffle_p": 0.5312
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.695,
+     "t": -1.094,
+     "p": 0.8619766603606054,
+     "ci95": [
+      -4.763,
+      1.373
+     ],
+     "n": 400,
+     "days": 116,
+     "baseline_pct": -1.27,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 16
+     },
+     "P_pct": -1.135,
+     "ITM0_pct": -2.031,
+     "dir_hit": 47.0,
+     "shuffle_p": 0.3128
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.296,
+     "t": -1.671,
+     "p": 0.9513215071011397,
+     "ci95": [
+      -5.016,
+      0.425
+     ],
+     "n": 401,
+     "days": 120,
+     "baseline_pct": -1.517,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.691,
+     "ITM0_pct": -2.98,
+     "dir_hit": 45.6,
+     "shuffle_p": 0.4368
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.234,
+     "t": -0.886,
+     "p": 0.8111181295829165,
+     "ci95": [
+      -3.995,
+      1.527
+     ],
+     "n": 402,
+     "days": 112,
+     "baseline_pct": -1.6,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": -0.619,
+     "ITM0_pct": -1.982,
+     "dir_hit": 52.7,
+     "shuffle_p": 0.4493
+    }
+   }
+  },
+  {
+   "seed": 105,
+   "fwd_days": 706,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4251,
+    "signals_generator": 4251,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1116,
+     "priced": 1116,
+     "not_priced": {},
+     "exits_not_at_bid": 211
+    },
+    "U": {
+     "signals": 630,
+     "priced": 630,
+     "not_priced": {},
+     "exits_not_at_bid": 103
+    },
+    "B": {
+     "signals": 473,
+     "priced": 473,
+     "not_priced": {},
+     "exits_not_at_bid": 75
+    },
+    "A_own": {
+     "signals": 1064,
+     "priced": 1064,
+     "not_priced": {},
+     "exits_not_at_bid": 197
+    },
+    "U_own": {
+     "signals": 538,
+     "priced": 538,
+     "not_priced": {},
+     "exits_not_at_bid": 95
+    },
+    "B_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 76
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.621,
+     "t": 0.424,
+     "p": 0.3362948207596983,
+     "ci95": [
+      -2.284,
+      3.526
+     ],
+     "n": 401,
+     "days": 112,
+     "baseline_pct": 1.174,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 76
+     },
+     "P_pct": 1.087,
+     "ITM0_pct": 5.245,
+     "dir_hit": 52.9,
+     "shuffle_p": 0.3853
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.063,
+     "t": -0.042,
+     "p": 0.5166380496470123,
+     "ci95": [
+      -3.064,
+      2.938
+     ],
+     "n": 400,
+     "days": 118,
+     "baseline_pct": -0.462,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 75
+     },
+     "P_pct": 0.397,
+     "ITM0_pct": 3.163,
+     "dir_hit": 50.7,
+     "shuffle_p": 0.5752
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.343,
+     "t": -0.229,
+     "p": 0.5902074658011195,
+     "ci95": [
+      -3.312,
+      2.626
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -0.845,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 75
+     },
+     "P_pct": 0.113,
+     "ITM0_pct": 1.673,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.3993
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.445,
+     "t": -0.32,
+     "p": 0.6250419693017921,
+     "ci95": [
+      -3.205,
+      2.315
+     ],
+     "n": 401,
+     "days": 117,
+     "baseline_pct": 0.228,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 75
+     },
+     "P_pct": 0.015,
+     "ITM0_pct": 2.522,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.4808
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.461,
+     "t": -0.355,
+     "p": 0.6385628398915193,
+     "ci95": [
+      -3.029,
+      2.107
+     ],
+     "n": 404,
+     "days": 116,
+     "baseline_pct": -0.594,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 77
+     },
+     "P_pct": -0.007,
+     "ITM0_pct": 1.774,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.3928
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.438,
+     "t": -0.954,
+     "p": 0.8288836259881078,
+     "ci95": [
+      -4.423,
+      1.548
+     ],
+     "n": 401,
+     "days": 120,
+     "baseline_pct": -1.052,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 76
+     },
+     "P_pct": -0.985,
+     "ITM0_pct": -1.75,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.7266
+    }
+   }
+  },
+  {
+   "seed": 106,
+   "fwd_days": 660,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3742,
+    "signals_generator": 3742,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 928,
+     "priced": 928,
+     "not_priced": {},
+     "exits_not_at_bid": 50
+    },
+    "U": {
+     "signals": 465,
+     "priced": 465,
+     "not_priced": {},
+     "exits_not_at_bid": 28
+    },
+    "B": {
+     "signals": 435,
+     "priced": 434,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 33
+    },
+    "A_own": {
+     "signals": 940,
+     "priced": 940,
+     "not_priced": {},
+     "exits_not_at_bid": 49
+    },
+    "U_own": {
+     "signals": 508,
+     "priced": 508,
+     "not_priced": {},
+     "exits_not_at_bid": 23
+    },
+    "B_own": {
+     "signals": 466,
+     "priced": 465,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 36
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -3.222,
+     "t": -2.471,
+     "p": 0.9925807026530464,
+     "ci95": [
+      -5.804,
+      -0.641
+     ],
+     "n": 402,
+     "days": 123,
+     "baseline_pct": 1.274,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -2.641,
+     "ITM0_pct": -6.686,
+     "dir_hit": 46.0,
+     "shuffle_p": 0.974
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -0.502,
+     "t": -0.4,
+     "p": 0.6550172676938647,
+     "ci95": [
+      -2.99,
+      1.985
+     ],
+     "n": 401,
+     "days": 117,
+     "baseline_pct": -0.906,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 21
+     },
+     "P_pct": 0.045,
+     "ITM0_pct": -1.908,
+     "dir_hit": 50.4,
+     "shuffle_p": 0.4803
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 2.036,
+     "t": 1.396,
+     "p": 0.0825586602935979,
+     "ci95": [
+      -0.85,
+      4.921
+     ],
+     "n": 403,
+     "days": 129,
+     "baseline_pct": -0.873,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 28
+     },
+     "P_pct": 2.582,
+     "ITM0_pct": 6.482,
+     "dir_hit": 53.6,
+     "shuffle_p": 0.025
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.44,
+     "t": -2.616,
+     "p": 0.9949480081510272,
+     "ci95": [
+      -6.044,
+      -0.835
+     ],
+     "n": 401,
+     "days": 115,
+     "baseline_pct": 0.235,
+     "exits_not_at_bid": {},
+     "P_pct": -2.858,
+     "ITM0_pct": -6.995,
+     "dir_hit": 46.6,
+     "shuffle_p": 0.975
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.571,
+     "t": -1.209,
+     "p": 0.8853612419695548,
+     "ci95": [
+      -4.145,
+      1.004
+     ],
+     "n": 400,
+     "days": 114,
+     "baseline_pct": -0.806,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": -1.014,
+     "ITM0_pct": -3.694,
+     "dir_hit": 49.2,
+     "shuffle_p": 0.7871
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.01,
+     "t": 0.704,
+     "p": 0.2415224777780846,
+     "ci95": [
+      -1.832,
+      3.852
+     ],
+     "n": 403,
+     "days": 126,
+     "baseline_pct": -0.973,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 27
+     },
+     "P_pct": 1.553,
+     "ITM0_pct": 3.552,
+     "dir_hit": 52.9,
+     "shuffle_p": 0.1114
+    }
+   }
+  },
+  {
+   "seed": 107,
+   "fwd_days": 667,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3974,
+    "signals_generator": 3974,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 903,
+     "priced": 902,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "U": {
+     "signals": 431,
+     "priced": 430,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 581,
+     "priced": 581,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "A_own": {
+     "signals": 1034,
+     "priced": 1034,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "U_own": {
+     "signals": 503,
+     "priced": 503,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B_own": {
+     "signals": 522,
+     "priced": 522,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -1.012,
+     "t": -0.717,
+     "p": 0.7624476234684054,
+     "ci95": [
+      -3.81,
+      1.786
+     ],
+     "n": 400,
+     "days": 112,
+     "baseline_pct": -1.405,
+     "exits_not_at_bid": {},
+     "P_pct": -0.412,
+     "ITM0_pct": -0.734,
+     "dir_hit": 49.0,
+     "shuffle_p": 0.3643
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.244,
+     "t": -0.875,
+     "p": 0.8082285453738685,
+     "ci95": [
+      -4.06,
+      1.572
+     ],
+     "n": 402,
+     "days": 119,
+     "baseline_pct": -2.045,
+     "exits_not_at_bid": {},
+     "P_pct": -0.637,
+     "ITM0_pct": -2.136,
+     "dir_hit": 48.3,
+     "shuffle_p": 0.1919
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.591,
+     "t": -1.162,
+     "p": 0.8761193721045774,
+     "ci95": [
+      -4.305,
+      1.122
+     ],
+     "n": 401,
+     "days": 119,
+     "baseline_pct": -2.025,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.98,
+     "ITM0_pct": -2.884,
+     "dir_hit": 46.9,
+     "shuffle_p": 0.4118
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.165,
+     "t": -1.657,
+     "p": 0.9497010878824905,
+     "ci95": [
+      -4.756,
+      0.426
+     ],
+     "n": 403,
+     "days": 105,
+     "baseline_pct": -1.197,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -1.575,
+     "ITM0_pct": -3.538,
+     "dir_hit": 49.4,
+     "shuffle_p": 0.6482
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.606,
+     "t": -0.482,
+     "p": 0.6846098907624643,
+     "ci95": [
+      -3.101,
+      1.888
+     ],
+     "n": 402,
+     "days": 104,
+     "baseline_pct": -1.976,
+     "exits_not_at_bid": {},
+     "P_pct": 0.001,
+     "ITM0_pct": -0.354,
+     "dir_hit": 51.2,
+     "shuffle_p": 0.057
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.493,
+     "t": -1.689,
+     "p": 0.9529944370492496,
+     "ci95": [
+      -5.417,
+      0.431
+     ],
+     "n": 400,
+     "days": 116,
+     "baseline_pct": -1.994,
+     "exits_not_at_bid": {},
+     "P_pct": -1.887,
+     "ITM0_pct": -3.991,
+     "dir_hit": 48.2,
+     "shuffle_p": 0.7031
+    }
+   }
+  },
+  {
+   "seed": 108,
+   "fwd_days": 678,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3966,
+    "signals_generator": 3966,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1067,
+     "priced": 1066,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 69
+    },
+    "U": {
+     "signals": 613,
+     "priced": 612,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 33
+    },
+    "B": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 20
+    },
+    "A_own": {
+     "signals": 913,
+     "priced": 912,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 43
+    },
+    "U_own": {
+     "signals": 487,
+     "priced": 486,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 18
+    },
+    "B_own": {
+     "signals": 455,
+     "priced": 455,
+     "not_priced": {},
+     "exits_not_at_bid": 21
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.011,
+     "t": -0.008,
+     "p": 0.5030538449356408,
+     "ci95": [
+      -2.85,
+      2.828
+     ],
+     "n": 401,
+     "days": 113,
+     "baseline_pct": -1.065,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 61
+     },
+     "P_pct": 0.477,
+     "ITM0_pct": 1.486,
+     "dir_hit": 54.6,
+     "shuffle_p": 0.073
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.656,
+     "t": 0.473,
+     "p": 0.3185257937472947,
+     "ci95": [
+      -2.091,
+      3.403
+     ],
+     "n": 402,
+     "days": 112,
+     "baseline_pct": -0.401,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 28
+     },
+     "P_pct": 1.194,
+     "ITM0_pct": 2.147,
+     "dir_hit": 53.0,
+     "shuffle_p": 0.1819
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.068,
+     "t": 0.727,
+     "p": 0.23440055638117444,
+     "ci95": [
+      -1.84,
+      3.976
+     ],
+     "n": 400,
+     "days": 129,
+     "baseline_pct": -0.536,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 16
+     },
+     "P_pct": 1.619,
+     "ITM0_pct": 2.58,
+     "dir_hit": 51.7,
+     "shuffle_p": 0.2654
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.794,
+     "t": -2.194,
+     "p": 0.9849321760159201,
+     "ci95": [
+      -5.315,
+      -0.273
+     ],
+     "n": 405,
+     "days": 125,
+     "baseline_pct": -0.773,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 34
+     },
+     "P_pct": -2.276,
+     "ITM0_pct": -5.718,
+     "dir_hit": 49.4,
+     "shuffle_p": 0.7986
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.398,
+     "t": -0.286,
+     "p": 0.6122810056181787,
+     "ci95": [
+      -3.157,
+      2.36
+     ],
+     "n": 401,
+     "days": 123,
+     "baseline_pct": -0.397,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 14
+     },
+     "P_pct": 0.153,
+     "ITM0_pct": -0.48,
+     "dir_hit": 50.4,
+     "shuffle_p": 0.6127
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.811,
+     "t": -0.529,
+     "p": 0.7010315632540789,
+     "ci95": [
+      -3.847,
+      2.225
+     ],
+     "n": 401,
+     "days": 124,
+     "baseline_pct": -0.512,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 18
+     },
+     "P_pct": -0.271,
+     "ITM0_pct": -1.083,
+     "dir_hit": 49.6,
+     "shuffle_p": 0.9465
+    }
+   }
+  },
+  {
+   "seed": 109,
+   "fwd_days": 607,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3764,
+    "signals_generator": 3764,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 975,
+     "priced": 975,
+     "not_priced": {},
+     "exits_not_at_bid": 153
+    },
+    "U": {
+     "signals": 516,
+     "priced": 516,
+     "not_priced": {},
+     "exits_not_at_bid": 79
+    },
+    "B": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 62
+    },
+    "A_own": {
+     "signals": 896,
+     "priced": 896,
+     "not_priced": {},
+     "exits_not_at_bid": 138
+    },
+    "U_own": {
+     "signals": 476,
+     "priced": 476,
+     "not_priced": {},
+     "exits_not_at_bid": 77
+    },
+    "B_own": {
+     "signals": 470,
+     "priced": 470,
+     "not_priced": {},
+     "exits_not_at_bid": 66
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -4.749,
+     "t": -3.354,
+     "p": 0.9994669570723281,
+     "ci95": [
+      -7.552,
+      -1.946
+     ],
+     "n": 401,
+     "days": 121,
+     "baseline_pct": -1.239,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 42
+     },
+     "P_pct": -4.279,
+     "ITM0_pct": -9.871,
+     "dir_hit": 45.1,
+     "shuffle_p": 0.983
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -2.63,
+     "t": -1.78,
+     "p": 0.9611535881740768,
+     "ci95": [
+      -5.555,
+      0.296
+     ],
+     "n": 400,
+     "days": 120,
+     "baseline_pct": -0.293,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 64
+     },
+     "P_pct": -2.174,
+     "ITM0_pct": -3.151,
+     "dir_hit": 48.2,
+     "shuffle_p": 0.977
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.602,
+     "t": -0.438,
+     "p": 0.6687648432980913,
+     "ci95": [
+      -3.326,
+      2.122
+     ],
+     "n": 400,
+     "days": 119,
+     "baseline_pct": -0.682,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 62
+     },
+     "P_pct": -0.135,
+     "ITM0_pct": 0.082,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.5512
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.16,
+     "t": -2.146,
+     "p": 0.983085480696712,
+     "ci95": [
+      -6.074,
+      -0.245
+     ],
+     "n": 401,
+     "days": 125,
+     "baseline_pct": 0.028,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 51
+     },
+     "P_pct": -2.692,
+     "ITM0_pct": -3.863,
+     "dir_hit": 47.9,
+     "shuffle_p": 0.9325
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.273,
+     "t": -0.194,
+     "p": 0.5768976319437386,
+     "ci95": [
+      -3.051,
+      2.506
+     ],
+     "n": 401,
+     "days": 117,
+     "baseline_pct": -0.288,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 73
+     },
+     "P_pct": 0.183,
+     "ITM0_pct": 2.979,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.6572
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.975,
+     "t": -0.699,
+     "p": 0.7569323215993999,
+     "ci95": [
+      -3.739,
+      1.789
+     ],
+     "n": 400,
+     "days": 118,
+     "baseline_pct": -0.451,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 64
+     },
+     "P_pct": -0.513,
+     "ITM0_pct": 0.186,
+     "dir_hit": 50.5,
+     "shuffle_p": 0.7881
+    }
+   }
+  },
+  {
+   "seed": 110,
+   "fwd_days": 670,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3726,
+    "signals_generator": 3726,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 852,
+     "priced": 852,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "U": {
+     "signals": 438,
+     "priced": 438,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 578,
+     "priced": 578,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "A_own": {
+     "signals": 891,
+     "priced": 891,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "U_own": {
+     "signals": 433,
+     "priced": 433,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "B_own": {
+     "signals": 534,
+     "priced": 534,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -1.789,
+     "t": -1.258,
+     "p": 0.8945287650445961,
+     "ci95": [
+      -4.606,
+      1.027
+     ],
+     "n": 404,
+     "days": 124,
+     "baseline_pct": -1.686,
+     "exits_not_at_bid": {},
+     "P_pct": -1.184,
+     "ITM0_pct": -2.808,
+     "dir_hit": 47.8,
+     "shuffle_p": 0.4228
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.801,
+     "t": -1.297,
+     "p": 0.9014309035988783,
+     "ci95": [
+      -4.551,
+      0.948
+     ],
+     "n": 403,
+     "days": 123,
+     "baseline_pct": -1.991,
+     "exits_not_at_bid": {},
+     "P_pct": -1.185,
+     "ITM0_pct": -2.49,
+     "dir_hit": 49.1,
+     "shuffle_p": 0.4433
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.605,
+     "t": -1.097,
+     "p": 0.8626143292306584,
+     "ci95": [
+      -4.5,
+      1.291
+     ],
+     "n": 403,
+     "days": 125,
+     "baseline_pct": -2.015,
+     "exits_not_at_bid": {},
+     "P_pct": -0.98,
+     "ITM0_pct": -1.996,
+     "dir_hit": 49.9,
+     "shuffle_p": 0.3083
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.616,
+     "t": -0.445,
+     "p": 0.6716055016105174,
+     "ci95": [
+      -3.353,
+      2.121
+     ],
+     "n": 404,
+     "days": 122,
+     "baseline_pct": -1.108,
+     "exits_not_at_bid": {},
+     "P_pct": 0.002,
+     "ITM0_pct": -0.869,
+     "dir_hit": 49.5,
+     "shuffle_p": 0.3033
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.579,
+     "t": -0.394,
+     "p": 0.6530410564879667,
+     "ci95": [
+      -3.487,
+      2.328
+     ],
+     "n": 401,
+     "days": 123,
+     "baseline_pct": -1.98,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": 0.043,
+     "ITM0_pct": -0.12,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.1729
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.417,
+     "t": -0.99,
+     "p": 0.8379841527243389,
+     "ci95": [
+      -4.248,
+      1.414
+     ],
+     "n": 404,
+     "days": 132,
+     "baseline_pct": -1.995,
+     "exits_not_at_bid": {},
+     "P_pct": -0.795,
+     "ITM0_pct": -2.081,
+     "dir_hit": 50.2,
+     "shuffle_p": 0.5022
+    }
+   }
+  },
+  {
+   "seed": 111,
+   "fwd_days": 716,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4140,
+    "signals_generator": 4140,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1073,
+     "priced": 1073,
+     "not_priced": {},
+     "exits_not_at_bid": 163
+    },
+    "U": {
+     "signals": 566,
+     "priced": 566,
+     "not_priced": {},
+     "exits_not_at_bid": 95
+    },
+    "B": {
+     "signals": 490,
+     "priced": 490,
+     "not_priced": {},
+     "exits_not_at_bid": 55
+    },
+    "A_own": {
+     "signals": 1071,
+     "priced": 1071,
+     "not_priced": {},
+     "exits_not_at_bid": 159
+    },
+    "U_own": {
+     "signals": 510,
+     "priced": 510,
+     "not_priced": {},
+     "exits_not_at_bid": 85
+    },
+    "B_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 50
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.609,
+     "t": -0.407,
+     "p": 0.657622641835923,
+     "ci95": [
+      -3.572,
+      2.355
+     ],
+     "n": 400,
+     "days": 113,
+     "baseline_pct": 0.821,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 52
+     },
+     "P_pct": -0.118,
+     "ITM0_pct": 0.439,
+     "dir_hit": 50.0,
+     "shuffle_p": 0.2714
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.896,
+     "t": -0.604,
+     "p": 0.7266074970084615,
+     "ci95": [
+      -3.833,
+      2.041
+     ],
+     "n": 400,
+     "days": 116,
+     "baseline_pct": -0.682,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 71
+     },
+     "P_pct": -0.43,
+     "ITM0_pct": 0.084,
+     "dir_hit": 52.2,
+     "shuffle_p": 0.4708
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.786,
+     "t": -0.552,
+     "p": 0.7090386597505112,
+     "ci95": [
+      -3.605,
+      2.032
+     ],
+     "n": 403,
+     "days": 129,
+     "baseline_pct": -0.759,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 54
+     },
+     "P_pct": -0.304,
+     "ITM0_pct": -0.548,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.4293
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.949,
+     "t": -0.715,
+     "p": 0.7620025746124905,
+     "ci95": [
+      -3.576,
+      1.679
+     ],
+     "n": 401,
+     "days": 114,
+     "baseline_pct": -0.019,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 60
+     },
+     "P_pct": -0.47,
+     "ITM0_pct": -0.063,
+     "dir_hit": 50.6,
+     "shuffle_p": 0.2534
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.102,
+     "t": -0.789,
+     "p": 0.7841813436972437,
+     "ci95": [
+      -3.868,
+      1.664
+     ],
+     "n": 401,
+     "days": 121,
+     "baseline_pct": -0.402,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 78
+     },
+     "P_pct": -0.648,
+     "ITM0_pct": 0.48,
+     "dir_hit": 49.9,
+     "shuffle_p": 0.6467
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.483,
+     "t": 0.348,
+     "p": 0.3643097100323308,
+     "ci95": [
+      -2.263,
+      3.228
+     ],
+     "n": 400,
+     "days": 132,
+     "baseline_pct": -0.928,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 49
+     },
+     "P_pct": 0.976,
+     "ITM0_pct": 3.268,
+     "dir_hit": 53.0,
+     "shuffle_p": 0.1869
+    }
+   }
+  },
+  {
+   "seed": 112,
+   "fwd_days": 704,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4050,
+    "signals_generator": 4050,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1061,
+     "priced": 1061,
+     "not_priced": {},
+     "exits_not_at_bid": 11
+    },
+    "U": {
+     "signals": 549,
+     "priced": 549,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    },
+    "B": {
+     "signals": 455,
+     "priced": 454,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 2
+    },
+    "A_own": {
+     "signals": 1045,
+     "priced": 1044,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 14
+    },
+    "U_own": {
+     "signals": 509,
+     "priced": 509,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "B_own": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.026,
+     "t": -0.02,
+     "p": 0.5078426334800605,
+     "ci95": [
+      -2.666,
+      2.613
+     ],
+     "n": 400,
+     "days": 107,
+     "baseline_pct": -0.738,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": 0.541,
+     "ITM0_pct": 0.464,
+     "dir_hit": 50.2,
+     "shuffle_p": 0.1944
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.543,
+     "t": 0.381,
+     "p": 0.35177528166536354,
+     "ci95": [
+      -2.276,
+      3.362
+     ],
+     "n": 404,
+     "days": 115,
+     "baseline_pct": -0.698,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": 1.112,
+     "ITM0_pct": 2.654,
+     "dir_hit": 51.2,
+     "shuffle_p": 0.2549
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.826,
+     "t": -1.561,
+     "p": 0.9394100139942674,
+     "ci95": [
+      -4.143,
+      0.49
+     ],
+     "n": 402,
+     "days": 123,
+     "baseline_pct": -0.921,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -1.255,
+     "ITM0_pct": -3.286,
+     "dir_hit": 49.0,
+     "shuffle_p": 0.6807
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.606,
+     "t": 0.487,
+     "p": 0.3136522100069367,
+     "ci95": [
+      -1.861,
+      3.073
+     ],
+     "n": 402,
+     "days": 104,
+     "baseline_pct": -0.016,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 1.177,
+     "ITM0_pct": 1.991,
+     "dir_hit": 52.7,
+     "shuffle_p": 0.074
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.785,
+     "t": 0.589,
+     "p": 0.2783420194319805,
+     "ci95": [
+      -1.852,
+      3.421
+     ],
+     "n": 400,
+     "days": 116,
+     "baseline_pct": -0.775,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": 1.351,
+     "ITM0_pct": 2.0,
+     "dir_hit": 54.0,
+     "shuffle_p": 0.1189
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.572,
+     "t": -0.46,
+     "p": 0.6768482652535304,
+     "ci95": [
+      -3.032,
+      1.889
+     ],
+     "n": 402,
+     "days": 124,
+     "baseline_pct": -0.889,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": 0.004,
+     "ITM0_pct": -1.541,
+     "dir_hit": 52.2,
+     "shuffle_p": 0.4178
+    }
+   }
+  },
+  {
+   "seed": 113,
+   "fwd_days": 710,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3796,
+    "signals_generator": 3796,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 987,
+     "priced": 987,
+     "not_priced": {},
+     "exits_not_at_bid": 4
+    },
+    "U": {
+     "signals": 433,
+     "priced": 433,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "B": {
+     "signals": 466,
+     "priced": 465,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "A_own": {
+     "signals": 966,
+     "priced": 965,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 4
+    },
+    "U_own": {
+     "signals": 445,
+     "priced": 445,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "B_own": {
+     "signals": 499,
+     "priced": 499,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.441,
+     "t": -1.8,
+     "p": 0.9627705081074797,
+     "ci95": [
+      -5.128,
+      0.245
+     ],
+     "n": 404,
+     "days": 119,
+     "baseline_pct": -0.495,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -1.87,
+     "ITM0_pct": -3.387,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.7941
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -2.141,
+     "t": -1.685,
+     "p": 0.9528041185029577,
+     "ci95": [
+      -4.656,
+      0.373
+     ],
+     "n": 403,
+     "days": 127,
+     "baseline_pct": -1.612,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -1.55,
+     "ITM0_pct": -2.489,
+     "dir_hit": 50.6,
+     "shuffle_p": 0.6067
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.34,
+     "t": -0.944,
+     "p": 0.8265803082942771,
+     "ci95": [
+      -4.15,
+      1.469
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -1.711,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.76,
+     "ITM0_pct": -2.279,
+     "dir_hit": 50.7,
+     "shuffle_p": 0.3548
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.319,
+     "t": -2.221,
+     "p": 0.9859362552478643,
+     "ci95": [
+      -6.276,
+      -0.362
+     ],
+     "n": 404,
+     "days": 126,
+     "baseline_pct": -1.613,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": -2.748,
+     "ITM0_pct": -5.316,
+     "dir_hit": 45.3,
+     "shuffle_p": 0.9535
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.275,
+     "t": -1.589,
+     "p": 0.942730338774244,
+     "ci95": [
+      -5.107,
+      0.558
+     ],
+     "n": 405,
+     "days": 134,
+     "baseline_pct": -1.634,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -1.693,
+     "ITM0_pct": -3.418,
+     "dir_hit": 48.9,
+     "shuffle_p": 0.8176
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.104,
+     "t": -1.487,
+     "p": 0.9301303771870691,
+     "ci95": [
+      -4.905,
+      0.698
+     ],
+     "n": 405,
+     "days": 121,
+     "baseline_pct": -1.494,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -1.531,
+     "ITM0_pct": -4.132,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.6527
+    }
+   }
+  },
+  {
+   "seed": 114,
+   "fwd_days": 709,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4004,
+    "signals_generator": 4004,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1029,
+     "priced": 1029,
+     "not_priced": {},
+     "exits_not_at_bid": 97
+    },
+    "U": {
+     "signals": 563,
+     "priced": 563,
+     "not_priced": {},
+     "exits_not_at_bid": 48
+    },
+    "B": {
+     "signals": 470,
+     "priced": 470,
+     "not_priced": {},
+     "exits_not_at_bid": 48
+    },
+    "A_own": {
+     "signals": 1005,
+     "priced": 1005,
+     "not_priced": {},
+     "exits_not_at_bid": 117
+    },
+    "U_own": {
+     "signals": 503,
+     "priced": 503,
+     "not_priced": {},
+     "exits_not_at_bid": 60
+    },
+    "B_own": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 38
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.107,
+     "t": -1.737,
+     "p": 0.957468797886174,
+     "ci95": [
+      -4.509,
+      0.296
+     ],
+     "n": 405,
+     "days": 114,
+     "baseline_pct": -2.12,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 43
+     },
+     "P_pct": -1.625,
+     "ITM0_pct": -5.167,
+     "dir_hit": 48.1,
+     "shuffle_p": 0.6422
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -2.34,
+     "t": -1.968,
+     "p": 0.9742400359961424,
+     "ci95": [
+      -4.697,
+      0.016
+     ],
+     "n": 400,
+     "days": 115,
+     "baseline_pct": -1.19,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 38
+     },
+     "P_pct": -1.846,
+     "ITM0_pct": -4.906,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.8216
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.79,
+     "t": -1.469,
+     "p": 0.9277299392778564,
+     "ci95": [
+      -4.203,
+      0.623
+     ],
+     "n": 405,
+     "days": 117,
+     "baseline_pct": -1.211,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 32
+     },
+     "P_pct": -1.282,
+     "ITM0_pct": -2.619,
+     "dir_hit": 51.1,
+     "shuffle_p": 0.5762
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.838,
+     "t": -0.633,
+     "p": 0.7361251905084094,
+     "ci95": [
+      -3.459,
+      1.783
+     ],
+     "n": 402,
+     "days": 113,
+     "baseline_pct": 0.809,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 45
+     },
+     "P_pct": -0.348,
+     "ITM0_pct": -2.168,
+     "dir_hit": 50.0,
+     "shuffle_p": 0.2579
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.423,
+     "t": 0.321,
+     "p": 0.37438931019739,
+     "ci95": [
+      -2.189,
+      3.036
+     ],
+     "n": 402,
+     "days": 114,
+     "baseline_pct": -0.836,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 42
+     },
+     "P_pct": 0.932,
+     "ITM0_pct": 2.189,
+     "dir_hit": 53.2,
+     "shuffle_p": 0.1239
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.649,
+     "t": -1.269,
+     "p": 0.8964635624075062,
+     "ci95": [
+      -4.225,
+      0.926
+     ],
+     "n": 402,
+     "days": 115,
+     "baseline_pct": -1.211,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 38
+     },
+     "P_pct": -1.147,
+     "ITM0_pct": -2.147,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.6132
+    }
+   }
+  },
+  {
+   "seed": 115,
+   "fwd_days": 658,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3554,
+    "signals_generator": 3554,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 867,
+     "priced": 867,
+     "not_priced": {},
+     "exits_not_at_bid": 30
+    },
+    "U": {
+     "signals": 464,
+     "priced": 464,
+     "not_priced": {},
+     "exits_not_at_bid": 20
+    },
+    "B": {
+     "signals": 448,
+     "priced": 447,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 11
+    },
+    "A_own": {
+     "signals": 882,
+     "priced": 882,
+     "not_priced": {},
+     "exits_not_at_bid": 13
+    },
+    "U_own": {
+     "signals": 462,
+     "priced": 462,
+     "not_priced": {},
+     "exits_not_at_bid": 9
+    },
+    "B_own": {
+     "signals": 431,
+     "priced": 430,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 16
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -1.289,
+     "t": -1.072,
+     "p": 0.856943089812957,
+     "ci95": [
+      -3.672,
+      1.094
+     ],
+     "n": 405,
+     "days": 115,
+     "baseline_pct": -1.54,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.651,
+     "ITM0_pct": -2.181,
+     "dir_hit": 50.1,
+     "shuffle_p": 0.2399
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.09,
+     "t": -0.816,
+     "p": 0.7918288690744727,
+     "ci95": [
+      -3.735,
+      1.556
+     ],
+     "n": 402,
+     "days": 121,
+     "baseline_pct": -1.226,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 16
+     },
+     "P_pct": -0.508,
+     "ITM0_pct": -0.482,
+     "dir_hit": 48.0,
+     "shuffle_p": 0.4838
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.516,
+     "t": -0.351,
+     "p": 0.6370307453113465,
+     "ci95": [
+      -3.423,
+      2.391
+     ],
+     "n": 403,
+     "days": 126,
+     "baseline_pct": -1.253,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": 0.077,
+     "ITM0_pct": -0.854,
+     "dir_hit": 50.6,
+     "shuffle_p": 0.3923
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.519,
+     "t": -2.091,
+     "p": 0.9805891070188251,
+     "ci95": [
+      -4.907,
+      -0.132
+     ],
+     "n": 400,
+     "days": 112,
+     "baseline_pct": -2.945,
+     "exits_not_at_bid": {},
+     "P_pct": -1.874,
+     "ITM0_pct": -3.553,
+     "dir_hit": 49.0,
+     "shuffle_p": 0.7896
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.706,
+     "t": -2.153,
+     "p": 0.9833833411960939,
+     "ci95": [
+      -5.194,
+      -0.219
+     ],
+     "n": 403,
+     "days": 127,
+     "baseline_pct": -1.22,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": -2.118,
+     "ITM0_pct": -3.372,
+     "dir_hit": 46.9,
+     "shuffle_p": 0.952
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.761,
+     "t": -0.494,
+     "p": 0.6890407772522718,
+     "ci95": [
+      -3.807,
+      2.285
+     ],
+     "n": 404,
+     "days": 131,
+     "baseline_pct": -1.275,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 16
+     },
+     "P_pct": -0.182,
+     "ITM0_pct": -0.377,
+     "dir_hit": 52.5,
+     "shuffle_p": 0.4258
+    }
+   }
+  },
+  {
+   "seed": 116,
+   "fwd_days": 675,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3752,
+    "signals_generator": 3752,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 987,
+     "priced": 987,
+     "not_priced": {},
+     "exits_not_at_bid": 19
+    },
+    "U": {
+     "signals": 524,
+     "priced": 524,
+     "not_priced": {},
+     "exits_not_at_bid": 7
+    },
+    "B": {
+     "signals": 433,
+     "priced": 433,
+     "not_priced": {},
+     "exits_not_at_bid": 10
+    },
+    "A_own": {
+     "signals": 901,
+     "priced": 901,
+     "not_priced": {},
+     "exits_not_at_bid": 14
+    },
+    "U_own": {
+     "signals": 456,
+     "priced": 456,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    },
+    "B_own": {
+     "signals": 451,
+     "priced": 451,
+     "not_priced": {},
+     "exits_not_at_bid": 13
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.868,
+     "t": 0.635,
+     "p": 0.26324557965266604,
+     "ci95": [
+      -1.838,
+      3.574
+     ],
+     "n": 402,
+     "days": 111,
+     "baseline_pct": -2.298,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": 1.464,
+     "ITM0_pct": 2.922,
+     "dir_hit": 52.2,
+     "shuffle_p": 0.034
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.365,
+     "t": -0.977,
+     "p": 0.834647668138085,
+     "ci95": [
+      -4.133,
+      1.402
+     ],
+     "n": 402,
+     "days": 123,
+     "baseline_pct": -1.275,
+     "exits_not_at_bid": {},
+     "P_pct": -0.776,
+     "ITM0_pct": -1.048,
+     "dir_hit": 47.8,
+     "shuffle_p": 0.4868
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.041,
+     "t": -0.029,
+     "p": 0.5117124354365075,
+     "ci95": [
+      -2.787,
+      2.705
+     ],
+     "n": 402,
+     "days": 129,
+     "baseline_pct": -1.008,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 0.545,
+     "ITM0_pct": 0.153,
+     "dir_hit": 52.0,
+     "shuffle_p": 0.1924
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.25,
+     "t": -1.56,
+     "p": 0.9392640543029951,
+     "ci95": [
+      -5.107,
+      0.606
+     ],
+     "n": 401,
+     "days": 120,
+     "baseline_pct": -1.469,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -1.669,
+     "ITM0_pct": -2.253,
+     "dir_hit": 48.1,
+     "shuffle_p": 0.8056
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.641,
+     "t": -1.764,
+     "p": 0.9599187062415465,
+     "ci95": [
+      -5.604,
+      0.322
+     ],
+     "n": 400,
+     "days": 129,
+     "baseline_pct": -1.019,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -2.061,
+     "ITM0_pct": -2.938,
+     "dir_hit": 46.2,
+     "shuffle_p": 0.924
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.863,
+     "t": -1.315,
+     "p": 0.9045299328650687,
+     "ci95": [
+      -4.667,
+      0.941
+     ],
+     "n": 400,
+     "days": 121,
+     "baseline_pct": -1.051,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.288,
+     "ITM0_pct": -2.849,
+     "dir_hit": 49.5,
+     "shuffle_p": 0.7516
+    }
+   }
+  },
+  {
+   "seed": 117,
+   "fwd_days": 649,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3518,
+    "signals_generator": 3518,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 866,
+     "priced": 865,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 95
+    },
+    "U": {
+     "signals": 442,
+     "priced": 441,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 46
+    },
+    "B": {
+     "signals": 460,
+     "priced": 460,
+     "not_priced": {},
+     "exits_not_at_bid": 44
+    },
+    "A_own": {
+     "signals": 873,
+     "priced": 872,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 81
+    },
+    "U_own": {
+     "signals": 433,
+     "priced": 432,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 36
+    },
+    "B_own": {
+     "signals": 444,
+     "priced": 444,
+     "not_priced": {},
+     "exits_not_at_bid": 47
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.085,
+     "t": -1.495,
+     "p": 0.9312137243832943,
+     "ci95": [
+      -4.846,
+      0.676
+     ],
+     "n": 403,
+     "days": 121,
+     "baseline_pct": -1.988,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 45
+     },
+     "P_pct": -1.601,
+     "ITM0_pct": -3.747,
+     "dir_hit": 47.6,
+     "shuffle_p": 0.6132
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -0.729,
+     "t": -0.533,
+     "p": 0.7026111608170811,
+     "ci95": [
+      -3.437,
+      1.978
+     ],
+     "n": 403,
+     "days": 123,
+     "baseline_pct": -1.672,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 38
+     },
+     "P_pct": -0.231,
+     "ITM0_pct": -1.6,
+     "dir_hit": 49.9,
+     "shuffle_p": 0.2414
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -2.289,
+     "t": -1.782,
+     "p": 0.9614572574156166,
+     "ci95": [
+      -4.831,
+      0.252
+     ],
+     "n": 401,
+     "days": 129,
+     "baseline_pct": -1.691,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 40
+     },
+     "P_pct": -1.802,
+     "ITM0_pct": -5.168,
+     "dir_hit": 48.9,
+     "shuffle_p": 0.6457
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.3,
+     "t": -2.424,
+     "p": 0.991615656827891,
+     "ci95": [
+      -5.994,
+      -0.606
+     ],
+     "n": 400,
+     "days": 128,
+     "baseline_pct": -1.972,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 36
+     },
+     "P_pct": -2.814,
+     "ITM0_pct": -6.072,
+     "dir_hit": 45.5,
+     "shuffle_p": 0.9325
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.634,
+     "t": -1.859,
+     "p": 0.9673568018307869,
+     "ci95": [
+      -5.438,
+      0.169
+     ],
+     "n": 400,
+     "days": 128,
+     "baseline_pct": -1.71,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 34
+     },
+     "P_pct": -2.141,
+     "ITM0_pct": -5.513,
+     "dir_hit": 47.2,
+     "shuffle_p": 0.8106
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.487,
+     "t": -1.768,
+     "p": 0.9602179362472656,
+     "ci95": [
+      -5.271,
+      0.298
+     ],
+     "n": 402,
+     "days": 123,
+     "baseline_pct": -1.73,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 43
+     },
+     "P_pct": -2.007,
+     "ITM0_pct": -4.364,
+     "dir_hit": 46.3,
+     "shuffle_p": 0.8271
+    }
+   }
+  },
+  {
+   "seed": 118,
+   "fwd_days": 769,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4109,
+    "signals_generator": 4109,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 980,
+     "priced": 980,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "U": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "B": {
+     "signals": 593,
+     "priced": 593,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "A_own": {
+     "signals": 1085,
+     "priced": 1085,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "U_own": {
+     "signals": 482,
+     "priced": 482,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B_own": {
+     "signals": 538,
+     "priced": 538,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.142,
+     "t": -1.702,
+     "p": 0.9543262323736681,
+     "ci95": [
+      -4.633,
+      0.35
+     ],
+     "n": 402,
+     "days": 122,
+     "baseline_pct": -3.029,
+     "exits_not_at_bid": {},
+     "P_pct": -1.502,
+     "ITM0_pct": -3.331,
+     "dir_hit": 48.5,
+     "shuffle_p": 0.3613
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -3.721,
+     "t": -3.019,
+     "p": 0.9984877038295777,
+     "ci95": [
+      -6.158,
+      -1.284
+     ],
+     "n": 404,
+     "days": 138,
+     "baseline_pct": -1.455,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -3.106,
+     "ITM0_pct": -5.533,
+     "dir_hit": 47.0,
+     "shuffle_p": 0.7856
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -2.023,
+     "t": -1.384,
+     "p": 0.915530711629641,
+     "ci95": [
+      -4.916,
+      0.871
+     ],
+     "n": 403,
+     "days": 124,
+     "baseline_pct": -1.497,
+     "exits_not_at_bid": {},
+     "P_pct": -1.396,
+     "ITM0_pct": -2.652,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.6447
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.944,
+     "t": -0.674,
+     "p": 0.7490434278753086,
+     "ci95": [
+      -3.718,
+      1.831
+     ],
+     "n": 400,
+     "days": 119,
+     "baseline_pct": -2.608,
+     "exits_not_at_bid": {},
+     "P_pct": -0.306,
+     "ITM0_pct": -0.173,
+     "dir_hit": 52.0,
+     "shuffle_p": 0.2394
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.718,
+     "t": -1.249,
+     "p": 0.8929414926626047,
+     "ci95": [
+      -4.442,
+      1.005
+     ],
+     "n": 403,
+     "days": 126,
+     "baseline_pct": -1.457,
+     "exits_not_at_bid": {},
+     "P_pct": -1.089,
+     "ITM0_pct": -2.219,
+     "dir_hit": 47.9,
+     "shuffle_p": 0.5332
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.035,
+     "t": -1.423,
+     "p": 0.9213245966688002,
+     "ci95": [
+      -4.866,
+      0.797
+     ],
+     "n": 405,
+     "days": 120,
+     "baseline_pct": -1.321,
+     "exits_not_at_bid": {},
+     "P_pct": -1.408,
+     "ITM0_pct": -2.436,
+     "dir_hit": 49.6,
+     "shuffle_p": 0.7126
+    }
+   }
+  },
+  {
+   "seed": 119,
+   "fwd_days": 715,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4412,
+    "signals_generator": 4412,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1183,
+     "priced": 1183,
+     "not_priced": {},
+     "exits_not_at_bid": 111
+    },
+    "U": {
+     "signals": 587,
+     "priced": 587,
+     "not_priced": {},
+     "exits_not_at_bid": 61
+    },
+    "B": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 38
+    },
+    "A_own": {
+     "signals": 1131,
+     "priced": 1131,
+     "not_priced": {},
+     "exits_not_at_bid": 100
+    },
+    "U_own": {
+     "signals": 589,
+     "priced": 589,
+     "not_priced": {},
+     "exits_not_at_bid": 60
+    },
+    "B_own": {
+     "signals": 488,
+     "priced": 488,
+     "not_priced": {},
+     "exits_not_at_bid": 31
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.382,
+     "t": 0.274,
+     "p": 0.3923856178298739,
+     "ci95": [
+      -2.384,
+      3.147
+     ],
+     "n": 401,
+     "days": 99,
+     "baseline_pct": 1.239,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 9
+     },
+     "P_pct": 0.94,
+     "ITM0_pct": 1.651,
+     "dir_hit": 50.9,
+     "shuffle_p": 0.1604
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.757,
+     "t": 0.565,
+     "p": 0.2866330027871362,
+     "ci95": [
+      -1.899,
+      3.413
+     ],
+     "n": 400,
+     "days": 107,
+     "baseline_pct": -0.642,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 35
+     },
+     "P_pct": 1.277,
+     "ITM0_pct": 2.059,
+     "dir_hit": 52.8,
+     "shuffle_p": 0.2489
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.458,
+     "t": 0.309,
+     "p": 0.37905367032921605,
+     "ci95": [
+      -2.481,
+      3.398
+     ],
+     "n": 401,
+     "days": 130,
+     "baseline_pct": -0.645,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 29
+     },
+     "P_pct": 0.981,
+     "ITM0_pct": 0.587,
+     "dir_hit": 53.1,
+     "shuffle_p": 0.2549
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.055,
+     "t": -2.15,
+     "p": 0.9831272166457306,
+     "ci95": [
+      -5.871,
+      -0.239
+     ],
+     "n": 400,
+     "days": 112,
+     "baseline_pct": 0.66,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": -2.528,
+     "ITM0_pct": -5.28,
+     "dir_hit": 46.2,
+     "shuffle_p": 0.8116
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.893,
+     "t": -1.367,
+     "p": 0.9128074881956798,
+     "ci95": [
+      -4.637,
+      0.851
+     ],
+     "n": 403,
+     "days": 116,
+     "baseline_pct": -0.682,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 35
+     },
+     "P_pct": -1.385,
+     "ITM0_pct": -4.414,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.8831
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.827,
+     "t": -1.988,
+     "p": 0.9753882389878283,
+     "ci95": [
+      -5.644,
+      -0.01
+     ],
+     "n": 401,
+     "days": 112,
+     "baseline_pct": -0.395,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 18
+     },
+     "P_pct": -2.306,
+     "ITM0_pct": -4.139,
+     "dir_hit": 47.9,
+     "shuffle_p": 0.9535
+    }
+   }
+  }
+ ],
+ "b_coin_fair": [
+  {
+   "seed": 200,
+   "fwd_days": 724,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3973,
+    "signals_generator": 3973,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 996,
+     "priced": 996,
+     "not_priced": {},
+     "exits_not_at_bid": 60
+    },
+    "U": {
+     "signals": 503,
+     "priced": 503,
+     "not_priced": {},
+     "exits_not_at_bid": 28
+    },
+    "B": {
+     "signals": 561,
+     "priced": 561,
+     "not_priced": {},
+     "exits_not_at_bid": 35
+    },
+    "A_own": {
+     "signals": 963,
+     "priced": 963,
+     "not_priced": {},
+     "exits_not_at_bid": 63
+    },
+    "U_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 34
+    },
+    "B_own": {
+     "signals": 520,
+     "priced": 520,
+     "not_priced": {},
+     "exits_not_at_bid": 35
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.973,
+     "t": -0.645,
+     "p": 0.7397578721106366,
+     "ci95": [
+      -3.963,
+      2.017
+     ],
+     "n": 403,
+     "days": 120,
+     "baseline_pct": -0.408,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 46
+     },
+     "P_pct": -0.973,
+     "ITM0_pct": -0.409,
+     "dir_hit": 49.4,
+     "shuffle_p": 0.8356
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.07,
+     "t": 0.052,
+     "p": 0.47924917880147616,
+     "ci95": [
+      -2.595,
+      2.735
+     ],
+     "n": 401,
+     "days": 121,
+     "baseline_pct": -0.277,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 28
+     },
+     "P_pct": 0.07,
+     "ITM0_pct": 1.81,
+     "dir_hit": 51.6,
+     "shuffle_p": 0.7401
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.652,
+     "t": -0.476,
+     "p": 0.6825531170521866,
+     "ci95": [
+      -3.365,
+      2.061
+     ],
+     "n": 402,
+     "days": 118,
+     "baseline_pct": -0.251,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 33
+     },
+     "P_pct": -0.652,
+     "ITM0_pct": -2.195,
+     "dir_hit": 47.3,
+     "shuffle_p": 0.4413
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.943,
+     "t": -1.264,
+     "p": 0.8957104012752487,
+     "ci95": [
+      -4.987,
+      1.1
+     ],
+     "n": 405,
+     "days": 123,
+     "baseline_pct": -0.306,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 45
+     },
+     "P_pct": -1.943,
+     "ITM0_pct": -3.269,
+     "dir_hit": 47.7,
+     "shuffle_p": 0.9545
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.76,
+     "t": -0.51,
+     "p": 0.6944802835827661,
+     "ci95": [
+      -3.712,
+      2.191
+     ],
+     "n": 403,
+     "days": 129,
+     "baseline_pct": -0.551,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 34
+     },
+     "P_pct": -0.76,
+     "ITM0_pct": -0.57,
+     "dir_hit": 48.9,
+     "shuffle_p": 0.7916
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.245,
+     "t": -0.984,
+     "p": 0.8364543208025776,
+     "ci95": [
+      -3.75,
+      1.26
+     ],
+     "n": 401,
+     "days": 117,
+     "baseline_pct": -0.29,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 33
+     },
+     "P_pct": -1.245,
+     "ITM0_pct": -3.401,
+     "dir_hit": 49.1,
+     "shuffle_p": 0.6362
+    }
+   }
+  },
+  {
+   "seed": 201,
+   "fwd_days": 705,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4276,
+    "signals_generator": 4276,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1076,
+     "priced": 1075,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "U": {
+     "signals": 596,
+     "priced": 596,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 478,
+     "priced": 478,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    },
+    "A_own": {
+     "signals": 1109,
+     "priced": 1108,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "U_own": {
+     "signals": 587,
+     "priced": 587,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -1.359,
+     "t": -1.021,
+     "p": 0.8452724174325416,
+     "ci95": [
+      -3.997,
+      1.278
+     ],
+     "n": 404,
+     "days": 118,
+     "baseline_pct": -0.854,
+     "exits_not_at_bid": {},
+     "P_pct": -1.359,
+     "ITM0_pct": -1.955,
+     "dir_hit": 48.0,
+     "shuffle_p": 0.6497
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.347,
+     "t": -1.072,
+     "p": 0.8571197026168047,
+     "ci95": [
+      -3.836,
+      1.141
+     ],
+     "n": 401,
+     "days": 119,
+     "baseline_pct": -0.857,
+     "exits_not_at_bid": {},
+     "P_pct": -1.347,
+     "ITM0_pct": -2.867,
+     "dir_hit": 48.4,
+     "shuffle_p": 0.6037
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.164,
+     "t": -0.12,
+     "p": 0.5476303520868071,
+     "ci95": [
+      -2.88,
+      2.551
+     ],
+     "n": 402,
+     "days": 116,
+     "baseline_pct": -0.775,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.164,
+     "ITM0_pct": 0.273,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.2859
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.031,
+     "t": -0.764,
+     "p": 0.7768316829160455,
+     "ci95": [
+      -3.703,
+      1.641
+     ],
+     "n": 403,
+     "days": 114,
+     "baseline_pct": 0.122,
+     "exits_not_at_bid": {},
+     "P_pct": -1.031,
+     "ITM0_pct": -1.353,
+     "dir_hit": 49.6,
+     "shuffle_p": 0.5902
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.334,
+     "t": -1.787,
+     "p": 0.9617931629865745,
+     "ci95": [
+      -4.919,
+      0.252
+     ],
+     "n": 400,
+     "days": 121,
+     "baseline_pct": -0.783,
+     "exits_not_at_bid": {},
+     "P_pct": -2.334,
+     "ITM0_pct": -4.659,
+     "dir_hit": 47.5,
+     "shuffle_p": 0.8926
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.943,
+     "t": -0.641,
+     "p": 0.7385947894380154,
+     "ci95": [
+      -3.858,
+      1.971
+     ],
+     "n": 403,
+     "days": 121,
+     "baseline_pct": -0.697,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.943,
+     "ITM0_pct": -2.147,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.4698
+    }
+   }
+  },
+  {
+   "seed": 202,
+   "fwd_days": 709,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3976,
+    "signals_generator": 3976,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1062,
+     "priced": 1062,
+     "not_priced": {},
+     "exits_not_at_bid": 20
+    },
+    "U": {
+     "signals": 522,
+     "priced": 522,
+     "not_priced": {},
+     "exits_not_at_bid": 13
+    },
+    "B": {
+     "signals": 493,
+     "priced": 493,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "A_own": {
+     "signals": 911,
+     "priced": 910,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 19
+    },
+    "U_own": {
+     "signals": 433,
+     "priced": 432,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 11
+    },
+    "B_own": {
+     "signals": 555,
+     "priced": 555,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -1.493,
+     "t": -1.187,
+     "p": 0.8811695351780627,
+     "ci95": [
+      -3.984,
+      0.998
+     ],
+     "n": 403,
+     "days": 118,
+     "baseline_pct": -2.353,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -1.493,
+     "ITM0_pct": -2.986,
+     "dir_hit": 47.4,
+     "shuffle_p": 0.7506
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.387,
+     "t": -0.275,
+     "p": 0.6080868273629507,
+     "ci95": [
+      -3.175,
+      2.401
+     ],
+     "n": 404,
+     "days": 123,
+     "baseline_pct": -0.396,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": -0.387,
+     "ITM0_pct": 1.941,
+     "dir_hit": 50.7,
+     "shuffle_p": 0.5212
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.267,
+     "t": 0.192,
+     "p": 0.42391468958839257,
+     "ci95": [
+      -2.48,
+      3.014
+     ],
+     "n": 402,
+     "days": 122,
+     "baseline_pct": -0.324,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": 0.267,
+     "ITM0_pct": 0.413,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.4673
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.66,
+     "t": -2.713,
+     "p": 0.9961931647998878,
+     "ci95": [
+      -6.331,
+      -0.99
+     ],
+     "n": 400,
+     "days": 125,
+     "baseline_pct": -2.389,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -3.66,
+     "ITM0_pct": -8.026,
+     "dir_hit": 46.5,
+     "shuffle_p": 0.9745
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.33,
+     "t": -0.938,
+     "p": 0.8248024138437524,
+     "ci95": [
+      -4.141,
+      1.48
+     ],
+     "n": 401,
+     "days": 118,
+     "baseline_pct": -0.018,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 8
+     },
+     "P_pct": -1.33,
+     "ITM0_pct": -1.47,
+     "dir_hit": 51.4,
+     "shuffle_p": 0.7011
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.018,
+     "t": -0.677,
+     "p": 0.7500313106930481,
+     "ci95": [
+      -3.998,
+      1.962
+     ],
+     "n": 403,
+     "days": 113,
+     "baseline_pct": -0.515,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -1.018,
+     "ITM0_pct": -2.996,
+     "dir_hit": 51.1,
+     "shuffle_p": 0.8201
+    }
+   }
+  },
+  {
+   "seed": 203,
+   "fwd_days": 649,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3794,
+    "signals_generator": 3794,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 908,
+     "priced": 907,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "U": {
+     "signals": 431,
+     "priced": 430,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "B": {
+     "signals": 481,
+     "priced": 481,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "A_own": {
+     "signals": 1030,
+     "priced": 1029,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "U_own": {
+     "signals": 508,
+     "priced": 507,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 1
+    },
+    "B_own": {
+     "signals": 436,
+     "priced": 436,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -0.643,
+     "t": -0.492,
+     "p": 0.688195156277132,
+     "ci95": [
+      -3.229,
+      1.944
+     ],
+     "n": 401,
+     "days": 118,
+     "baseline_pct": -1.166,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.643,
+     "ITM0_pct": -1.313,
+     "dir_hit": 49.6,
+     "shuffle_p": 0.2789
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.064,
+     "t": -0.776,
+     "p": 0.7805190826424286,
+     "ci95": [
+      -3.777,
+      1.649
+     ],
+     "n": 401,
+     "days": 127,
+     "baseline_pct": -0.358,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -1.064,
+     "ITM0_pct": -1.519,
+     "dir_hit": 48.9,
+     "shuffle_p": 0.5287
+    },
+    "B": {
+     "WORD": "PASS",
+     "mean_pct": 3.222,
+     "t": 2.159,
+     "p": 0.016385838436964752,
+     "ci95": [
+      0.268,
+      6.176
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -0.182,
+     "exits_not_at_bid": {},
+     "P_pct": 3.222,
+     "ITM0_pct": 5.522,
+     "dir_hit": 53.5,
+     "shuffle_p": 0.0315
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.546,
+     "t": 0.405,
+     "p": 0.34325851416174025,
+     "ci95": [
+      -2.128,
+      3.22
+     ],
+     "n": 403,
+     "days": 115,
+     "baseline_pct": -2.428,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": 0.546,
+     "ITM0_pct": 1.664,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.0985
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.825,
+     "t": -0.608,
+     "p": 0.7277643697759428,
+     "ci95": [
+      -3.513,
+      1.862
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -0.167,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.825,
+     "ITM0_pct": -1.501,
+     "dir_hit": 50.5,
+     "shuffle_p": 0.5712
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.701,
+     "t": 1.126,
+     "p": 0.13104329347914598,
+     "ci95": [
+      -1.286,
+      4.687
+     ],
+     "n": 403,
+     "days": 134,
+     "baseline_pct": -0.391,
+     "exits_not_at_bid": {},
+     "P_pct": 1.701,
+     "ITM0_pct": 2.135,
+     "dir_hit": 52.9,
+     "shuffle_p": 0.1224
+    }
+   }
+  },
+  {
+   "seed": 204,
+   "fwd_days": 682,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3914,
+    "signals_generator": 3914,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 981,
+     "priced": 981,
+     "not_priced": {},
+     "exits_not_at_bid": 32
+    },
+    "U": {
+     "signals": 468,
+     "priced": 468,
+     "not_priced": {},
+     "exits_not_at_bid": 15
+    },
+    "B": {
+     "signals": 433,
+     "priced": 432,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 9
+    },
+    "A_own": {
+     "signals": 941,
+     "priced": 940,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 37
+    },
+    "U_own": {
+     "signals": 545,
+     "priced": 545,
+     "not_priced": {},
+     "exits_not_at_bid": 21
+    },
+    "B_own": {
+     "signals": 546,
+     "priced": 546,
+     "not_priced": {},
+     "exits_not_at_bid": 10
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.007,
+     "t": 0.005,
+     "p": 0.49798766504264386,
+     "ci95": [
+      -2.75,
+      2.764
+     ],
+     "n": 400,
+     "days": 116,
+     "baseline_pct": -1.08,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 17
+     },
+     "P_pct": 0.007,
+     "ITM0_pct": -0.802,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.3233
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.429,
+     "t": 0.31,
+     "p": 0.378579528695246,
+     "ci95": [
+      -2.313,
+      3.171
+     ],
+     "n": 401,
+     "days": 117,
+     "baseline_pct": -0.516,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 10
+     },
+     "P_pct": 0.429,
+     "ITM0_pct": 0.799,
+     "dir_hit": 51.1,
+     "shuffle_p": 0.2779
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.32,
+     "t": 0.235,
+     "p": 0.4072662057584502,
+     "ci95": [
+      -2.376,
+      3.016
+     ],
+     "n": 402,
+     "days": 123,
+     "baseline_pct": -0.309,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 8
+     },
+     "P_pct": 0.32,
+     "ITM0_pct": 0.917,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.2889
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.896,
+     "t": -0.67,
+     "p": 0.7480347259517519,
+     "ci95": [
+      -3.543,
+      1.751
+     ],
+     "n": 400,
+     "days": 115,
+     "baseline_pct": 1.089,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": -0.896,
+     "ITM0_pct": -1.993,
+     "dir_hit": 49.5,
+     "shuffle_p": 0.5772
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.67,
+     "t": -0.522,
+     "p": 0.6985791185117631,
+     "ci95": [
+      -3.215,
+      1.874
+     ],
+     "n": 403,
+     "days": 117,
+     "baseline_pct": -0.729,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": -0.67,
+     "ITM0_pct": -0.967,
+     "dir_hit": 50.4,
+     "shuffle_p": 0.4433
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.908,
+     "t": -1.474,
+     "p": 0.9284299565837298,
+     "ci95": [
+      -4.471,
+      0.655
+     ],
+     "n": 402,
+     "days": 121,
+     "baseline_pct": -0.807,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.908,
+     "ITM0_pct": -3.082,
+     "dir_hit": 49.3,
+     "shuffle_p": 0.8161
+    }
+   }
+  },
+  {
+   "seed": 205,
+   "fwd_days": 612,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3594,
+    "signals_generator": 3594,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 903,
+     "priced": 903,
+     "not_priced": {},
+     "exits_not_at_bid": 60
+    },
+    "U": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 32
+    },
+    "B": {
+     "signals": 445,
+     "priced": 445,
+     "not_priced": {},
+     "exits_not_at_bid": 30
+    },
+    "A_own": {
+     "signals": 916,
+     "priced": 915,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 65
+    },
+    "U_own": {
+     "signals": 451,
+     "priced": 450,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 37
+    },
+    "B_own": {
+     "signals": 448,
+     "priced": 448,
+     "not_priced": {},
+     "exits_not_at_bid": 33
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.355,
+     "t": -0.252,
+     "p": 0.5993035115633667,
+     "ci95": [
+      -3.148,
+      2.438
+     ],
+     "n": 403,
+     "days": 109,
+     "baseline_pct": 0.05,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.355,
+     "ITM0_pct": -1.878,
+     "dir_hit": 52.4,
+     "shuffle_p": 0.6717
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.731,
+     "t": 0.528,
+     "p": 0.299408246605806,
+     "ci95": [
+      -2.013,
+      3.475
+     ],
+     "n": 404,
+     "days": 114,
+     "baseline_pct": -0.609,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 26
+     },
+     "P_pct": 0.731,
+     "ITM0_pct": 0.726,
+     "dir_hit": 53.5,
+     "shuffle_p": 0.2109
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.039,
+     "t": -0.776,
+     "p": 0.7803396793212454,
+     "ci95": [
+      -3.691,
+      1.613
+     ],
+     "n": 403,
+     "days": 119,
+     "baseline_pct": -0.672,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 12
+     },
+     "P_pct": -1.039,
+     "ITM0_pct": -1.553,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.3533
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.976,
+     "t": -1.589,
+     "p": 0.9425606634331328,
+     "ci95": [
+      -4.44,
+      0.488
+     ],
+     "n": 402,
+     "days": 117,
+     "baseline_pct": 2.072,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -1.976,
+     "ITM0_pct": -3.988,
+     "dir_hit": 47.8,
+     "shuffle_p": 0.8451
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.286,
+     "t": -0.214,
+     "p": 0.5846142987427119,
+     "ci95": [
+      -2.929,
+      2.357
+     ],
+     "n": 403,
+     "days": 124,
+     "baseline_pct": -0.66,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 21
+     },
+     "P_pct": -0.286,
+     "ITM0_pct": -1.321,
+     "dir_hit": 51.9,
+     "shuffle_p": 0.2684
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.066,
+     "t": -1.624,
+     "p": 0.946380695984469,
+     "ci95": [
+      -4.587,
+      0.455
+     ],
+     "n": 404,
+     "days": 113,
+     "baseline_pct": -0.648,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 19
+     },
+     "P_pct": -2.066,
+     "ITM0_pct": -3.774,
+     "dir_hit": 46.3,
+     "shuffle_p": 0.7071
+    }
+   }
+  },
+  {
+   "seed": 206,
+   "fwd_days": 693,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3972,
+    "signals_generator": 3972,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 985,
+     "priced": 984,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 66
+    },
+    "U": {
+     "signals": 538,
+     "priced": 537,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 37
+    },
+    "B": {
+     "signals": 466,
+     "priced": 466,
+     "not_priced": {},
+     "exits_not_at_bid": 23
+    },
+    "A_own": {
+     "signals": 1016,
+     "priced": 1016,
+     "not_priced": {},
+     "exits_not_at_bid": 50
+    },
+    "U_own": {
+     "signals": 535,
+     "priced": 535,
+     "not_priced": {},
+     "exits_not_at_bid": 30
+    },
+    "B_own": {
+     "signals": 432,
+     "priced": 432,
+     "not_priced": {},
+     "exits_not_at_bid": 29
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.124,
+     "t": 0.09,
+     "p": 0.4640448110527983,
+     "ci95": [
+      -2.589,
+      2.837
+     ],
+     "n": 400,
+     "days": 112,
+     "baseline_pct": 1.429,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 0.124,
+     "ITM0_pct": 1.075,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.3668
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.409,
+     "t": -0.276,
+     "p": 0.6083587384178774,
+     "ci95": [
+      -3.343,
+      2.526
+     ],
+     "n": 401,
+     "days": 126,
+     "baseline_pct": 0.014,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 14
+     },
+     "P_pct": -0.409,
+     "ITM0_pct": -0.71,
+     "dir_hit": 48.6,
+     "shuffle_p": 0.6837
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.852,
+     "t": 1.228,
+     "p": 0.11093406432370141,
+     "ci95": [
+      -1.134,
+      4.838
+     ],
+     "n": 401,
+     "days": 123,
+     "baseline_pct": -0.014,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 20
+     },
+     "P_pct": 1.852,
+     "ITM0_pct": 4.392,
+     "dir_hit": 52.6,
+     "shuffle_p": 0.1089
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.037,
+     "t": 0.028,
+     "p": 0.4887562371133074,
+     "ci95": [
+      -2.547,
+      2.621
+     ],
+     "n": 400,
+     "days": 109,
+     "baseline_pct": -0.732,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": 0.037,
+     "ITM0_pct": 0.66,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.1944
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.701,
+     "t": -1.816,
+     "p": 0.9641261771316246,
+     "ci95": [
+      -5.645,
+      0.242
+     ],
+     "n": 401,
+     "days": 125,
+     "baseline_pct": 0.022,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 8
+     },
+     "P_pct": -2.701,
+     "ITM0_pct": -4.882,
+     "dir_hit": 49.6,
+     "shuffle_p": 0.9775
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 2.564,
+     "t": 1.586,
+     "p": 0.057571256521454346,
+     "ci95": [
+      -0.634,
+      5.761
+     ],
+     "n": 401,
+     "days": 130,
+     "baseline_pct": 0.047,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 26
+     },
+     "P_pct": 2.564,
+     "ITM0_pct": 5.401,
+     "dir_hit": 50.4,
+     "shuffle_p": 0.1584
+    }
+   }
+  },
+  {
+   "seed": 207,
+   "fwd_days": 639,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3759,
+    "signals_generator": 3759,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 987,
+     "priced": 987,
+     "not_priced": {},
+     "exits_not_at_bid": 225
+    },
+    "U": {
+     "signals": 593,
+     "priced": 593,
+     "not_priced": {},
+     "exits_not_at_bid": 136
+    },
+    "B": {
+     "signals": 433,
+     "priced": 433,
+     "not_priced": {},
+     "exits_not_at_bid": 112
+    },
+    "A_own": {
+     "signals": 811,
+     "priced": 811,
+     "not_priced": {},
+     "exits_not_at_bid": 183
+    },
+    "U_own": {
+     "signals": 462,
+     "priced": 462,
+     "not_priced": {},
+     "exits_not_at_bid": 101
+    },
+    "B_own": {
+     "signals": 473,
+     "priced": 473,
+     "not_priced": {},
+     "exits_not_at_bid": 108
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -1.374,
+     "t": -1.044,
+     "p": 0.8506726918052963,
+     "ci95": [
+      -3.98,
+      1.233
+     ],
+     "n": 405,
+     "days": 112,
+     "baseline_pct": 2.124,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 64
+     },
+     "P_pct": -1.374,
+     "ITM0_pct": -1.946,
+     "dir_hit": 49.9,
+     "shuffle_p": 0.8086
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.3,
+     "t": -0.226,
+     "p": 0.589173134786855,
+     "ci95": [
+      -2.935,
+      2.334
+     ],
+     "n": 402,
+     "days": 113,
+     "baseline_pct": 0.176,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 81
+     },
+     "P_pct": -0.3,
+     "ITM0_pct": 0.097,
+     "dir_hit": 51.2,
+     "shuffle_p": 0.5022
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.33,
+     "t": -0.23,
+     "p": 0.5907592661098426,
+     "ci95": [
+      -3.169,
+      2.509
+     ],
+     "n": 401,
+     "days": 128,
+     "baseline_pct": -0.108,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 103
+     },
+     "P_pct": -0.33,
+     "ITM0_pct": 0.622,
+     "dir_hit": 52.9,
+     "shuffle_p": 0.6777
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -3.141,
+     "t": -2.298,
+     "p": 0.98834370106816,
+     "ci95": [
+      -5.847,
+      -0.434
+     ],
+     "n": 400,
+     "days": 120,
+     "baseline_pct": 0.677,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 65
+     },
+     "P_pct": -3.141,
+     "ITM0_pct": -7.58,
+     "dir_hit": 45.5,
+     "shuffle_p": 0.9575
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.223,
+     "t": -1.709,
+     "p": 0.9549377693363283,
+     "ci95": [
+      -4.8,
+      0.353
+     ],
+     "n": 400,
+     "days": 120,
+     "baseline_pct": -0.142,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 86
+     },
+     "P_pct": -2.223,
+     "ITM0_pct": -7.062,
+     "dir_hit": 46.2,
+     "shuffle_p": 0.913
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.726,
+     "t": 0.478,
+     "p": 0.3168358573225376,
+     "ci95": [
+      -2.283,
+      3.735
+     ],
+     "n": 400,
+     "days": 119,
+     "baseline_pct": -0.139,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 97
+     },
+     "P_pct": 0.726,
+     "ITM0_pct": 3.506,
+     "dir_hit": 50.7,
+     "shuffle_p": 0.2919
+    }
+   }
+  },
+  {
+   "seed": 208,
+   "fwd_days": 585,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3693,
+    "signals_generator": 3693,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 922,
+     "priced": 921,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 35
+    },
+    "U": {
+     "signals": 478,
+     "priced": 477,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 12
+    },
+    "B": {
+     "signals": 491,
+     "priced": 491,
+     "not_priced": {},
+     "exits_not_at_bid": 19
+    },
+    "A_own": {
+     "signals": 929,
+     "priced": 929,
+     "not_priced": {},
+     "exits_not_at_bid": 42
+    },
+    "U_own": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 15
+    },
+    "B_own": {
+     "signals": 439,
+     "priced": 439,
+     "not_priced": {},
+     "exits_not_at_bid": 12
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.695,
+     "t": 1.167,
+     "p": 0.12297632680955911,
+     "ci95": [
+      -1.185,
+      4.574
+     ],
+     "n": 404,
+     "days": 109,
+     "baseline_pct": -0.174,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 27
+     },
+     "P_pct": 1.695,
+     "ITM0_pct": 4.382,
+     "dir_hit": 52.7,
+     "shuffle_p": 0.0685
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.701,
+     "t": 0.471,
+     "p": 0.3193823559918761,
+     "ci95": [
+      -2.249,
+      3.65
+     ],
+     "n": 402,
+     "days": 111,
+     "baseline_pct": -0.507,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 12
+     },
+     "P_pct": 0.701,
+     "ITM0_pct": 1.535,
+     "dir_hit": 54.0,
+     "shuffle_p": 0.2189
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -2.815,
+     "t": -2.007,
+     "p": 0.9763734754460114,
+     "ci95": [
+      -5.594,
+      -0.035
+     ],
+     "n": 402,
+     "days": 109,
+     "baseline_pct": -0.737,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 15
+     },
+     "P_pct": -2.815,
+     "ITM0_pct": -6.413,
+     "dir_hit": 46.8,
+     "shuffle_p": 0.9635
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.909,
+     "t": 1.308,
+     "p": 0.09686450822170808,
+     "ci95": [
+      -0.984,
+      4.802
+     ],
+     "n": 403,
+     "days": 108,
+     "baseline_pct": 0.952,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 34
+     },
+     "P_pct": 1.909,
+     "ITM0_pct": 4.486,
+     "dir_hit": 51.6,
+     "shuffle_p": 0.0505
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.968,
+     "t": 1.388,
+     "p": 0.08390963951363661,
+     "ci95": [
+      -0.841,
+      4.778
+     ],
+     "n": 401,
+     "days": 112,
+     "baseline_pct": -0.275,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 15
+     },
+     "P_pct": 1.968,
+     "ITM0_pct": 5.094,
+     "dir_hit": 54.1,
+     "shuffle_p": 0.0715
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.319,
+     "t": -0.904,
+     "p": 0.8161404216898883,
+     "ci95": [
+      -4.206,
+      1.569
+     ],
+     "n": 404,
+     "days": 118,
+     "baseline_pct": -0.594,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": -1.319,
+     "ITM0_pct": -3.818,
+     "dir_hit": 50.0,
+     "shuffle_p": 0.7826
+    }
+   }
+  },
+  {
+   "seed": 209,
+   "fwd_days": 686,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3854,
+    "signals_generator": 3854,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 963,
+     "priced": 963,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "U": {
+     "signals": 432,
+     "priced": 432,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "B": {
+     "signals": 473,
+     "priced": 473,
+     "not_priced": {},
+     "exits_not_at_bid": 7
+    },
+    "A_own": {
+     "signals": 983,
+     "priced": 983,
+     "not_priced": {},
+     "exits_not_at_bid": 17
+    },
+    "U_own": {
+     "signals": 491,
+     "priced": 491,
+     "not_priced": {},
+     "exits_not_at_bid": 7
+    },
+    "B_own": {
+     "signals": 512,
+     "priced": 512,
+     "not_priced": {},
+     "exits_not_at_bid": 9
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.287,
+     "t": -0.239,
+     "p": 0.5943009344040935,
+     "ci95": [
+      -2.668,
+      2.094
+     ],
+     "n": 400,
+     "days": 112,
+     "baseline_pct": -1.879,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.287,
+     "ITM0_pct": -1.495,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.3348
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.215,
+     "t": -0.157,
+     "p": 0.5622227856817159,
+     "ci95": [
+      -2.928,
+      2.498
+     ],
+     "n": 400,
+     "days": 118,
+     "baseline_pct": -0.654,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.215,
+     "ITM0_pct": -0.846,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.3248
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.091,
+     "t": -0.798,
+     "p": 0.7867159099072398,
+     "ci95": [
+      -3.799,
+      1.616
+     ],
+     "n": 400,
+     "days": 125,
+     "baseline_pct": -0.525,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.091,
+     "ITM0_pct": -1.64,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.7886
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.572,
+     "t": -1.156,
+     "p": 0.8749490432769373,
+     "ci95": [
+      -4.264,
+      1.121
+     ],
+     "n": 400,
+     "days": 119,
+     "baseline_pct": -2.906,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.572,
+     "ITM0_pct": -4.267,
+     "dir_hit": 48.2,
+     "shuffle_p": 0.6657
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.403,
+     "t": -0.267,
+     "p": 0.6051522881535942,
+     "ci95": [
+      -3.384,
+      2.579
+     ],
+     "n": 402,
+     "days": 124,
+     "baseline_pct": -0.614,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": -0.403,
+     "ITM0_pct": -0.907,
+     "dir_hit": 48.0,
+     "shuffle_p": 0.3343
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.673,
+     "t": -1.342,
+     "p": 0.908776037929927,
+     "ci95": [
+      -4.143,
+      0.798
+     ],
+     "n": 400,
+     "days": 114,
+     "baseline_pct": -0.551,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.673,
+     "ITM0_pct": -3.016,
+     "dir_hit": 50.0,
+     "shuffle_p": 0.7906
+    }
+   }
+  },
+  {
+   "seed": 210,
+   "fwd_days": 683,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3845,
+    "signals_generator": 3845,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1015,
+     "priced": 1015,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    },
+    "U": {
+     "signals": 484,
+     "priced": 484,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 1
+    },
+    "A_own": {
+     "signals": 955,
+     "priced": 954,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 3
+    },
+    "U_own": {
+     "signals": 474,
+     "priced": 473,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 0
+    },
+    "B_own": {
+     "signals": 483,
+     "priced": 483,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.89,
+     "t": -0.586,
+     "p": 0.7203287966792402,
+     "ci95": [
+      -3.902,
+      2.122
+     ],
+     "n": 403,
+     "days": 116,
+     "baseline_pct": -1.158,
+     "exits_not_at_bid": {},
+     "P_pct": -0.89,
+     "ITM0_pct": -1.335,
+     "dir_hit": 49.9,
+     "shuffle_p": 0.7126
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.786,
+     "t": -1.191,
+     "p": 0.8820526030087916,
+     "ci95": [
+      -4.755,
+      1.183
+     ],
+     "n": 400,
+     "days": 119,
+     "baseline_pct": -0.108,
+     "exits_not_at_bid": {},
+     "P_pct": -1.786,
+     "ITM0_pct": -3.087,
+     "dir_hit": 47.8,
+     "shuffle_p": 0.944
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.215,
+     "t": 0.152,
+     "p": 0.43974593878797114,
+     "ci95": [
+      -2.582,
+      3.012
+     ],
+     "n": 400,
+     "days": 131,
+     "baseline_pct": -0.483,
+     "exits_not_at_bid": {},
+     "P_pct": 0.215,
+     "ITM0_pct": 0.844,
+     "dir_hit": 51.5,
+     "shuffle_p": 0.2509
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.471,
+     "t": -0.368,
+     "p": 0.6432192792151874,
+     "ci95": [
+      -3.006,
+      2.064
+     ],
+     "n": 400,
+     "days": 117,
+     "baseline_pct": -0.755,
+     "exits_not_at_bid": {},
+     "P_pct": -0.471,
+     "ITM0_pct": -0.448,
+     "dir_hit": 49.2,
+     "shuffle_p": 0.5462
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.138,
+     "t": -0.838,
+     "p": 0.7982382354822071,
+     "ci95": [
+      -3.825,
+      1.549
+     ],
+     "n": 401,
+     "days": 125,
+     "baseline_pct": -0.438,
+     "exits_not_at_bid": {},
+     "P_pct": -1.138,
+     "ITM0_pct": -2.126,
+     "dir_hit": 48.4,
+     "shuffle_p": 0.7136
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.229,
+     "t": -0.154,
+     "p": 0.5608830005535648,
+     "ci95": [
+      -3.175,
+      2.718
+     ],
+     "n": 400,
+     "days": 127,
+     "baseline_pct": -0.445,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 1
+     },
+     "P_pct": -0.229,
+     "ITM0_pct": -0.294,
+     "dir_hit": 49.5,
+     "shuffle_p": 0.3493
+    }
+   }
+  },
+  {
+   "seed": 211,
+   "fwd_days": 669,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3849,
+    "signals_generator": 3849,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 925,
+     "priced": 925,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    },
+    "U": {
+     "signals": 474,
+     "priced": 474,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 571,
+     "priced": 571,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    },
+    "A_own": {
+     "signals": 929,
+     "priced": 929,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "U_own": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B_own": {
+     "signals": 520,
+     "priced": 520,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -2.435,
+     "t": -1.792,
+     "p": 0.9620985640351493,
+     "ci95": [
+      -5.127,
+      0.257
+     ],
+     "n": 403,
+     "days": 114,
+     "baseline_pct": 0.967,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -2.435,
+     "ITM0_pct": -6.03,
+     "dir_hit": 48.4,
+     "shuffle_p": 0.971
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.209,
+     "t": 0.157,
+     "p": 0.43770896667362935,
+     "ci95": [
+      -2.428,
+      2.847
+     ],
+     "n": 401,
+     "days": 110,
+     "baseline_pct": -0.338,
+     "exits_not_at_bid": {},
+     "P_pct": 0.209,
+     "ITM0_pct": -0.373,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.3223
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.048,
+     "t": 0.729,
+     "p": 0.2337988434105767,
+     "ci95": [
+      -1.799,
+      3.895
+     ],
+     "n": 403,
+     "days": 118,
+     "baseline_pct": -0.527,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": 1.048,
+     "ITM0_pct": 2.543,
+     "dir_hit": 48.9,
+     "shuffle_p": 0.1259
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.372,
+     "t": -0.256,
+     "p": 0.6006813148717046,
+     "ci95": [
+      -3.254,
+      2.51
+     ],
+     "n": 403,
+     "days": 105,
+     "baseline_pct": -0.319,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.372,
+     "ITM0_pct": -0.517,
+     "dir_hit": 53.3,
+     "shuffle_p": 0.5627
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.869,
+     "t": 0.634,
+     "p": 0.2637625815942685,
+     "ci95": [
+      -1.848,
+      3.586
+     ],
+     "n": 400,
+     "days": 114,
+     "baseline_pct": -0.327,
+     "exits_not_at_bid": {},
+     "P_pct": 0.869,
+     "ITM0_pct": 2.262,
+     "dir_hit": 53.8,
+     "shuffle_p": 0.2429
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.99,
+     "t": 1.4,
+     "p": 0.08206365883140168,
+     "ci95": [
+      -0.824,
+      4.804
+     ],
+     "n": 404,
+     "days": 121,
+     "baseline_pct": -0.522,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": 1.99,
+     "ITM0_pct": 4.675,
+     "dir_hit": 52.5,
+     "shuffle_p": 0.0215
+    }
+   }
+  },
+  {
+   "seed": 212,
+   "fwd_days": 688,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3942,
+    "signals_generator": 3942,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 980,
+     "priced": 980,
+     "not_priced": {},
+     "exits_not_at_bid": 67
+    },
+    "U": {
+     "signals": 543,
+     "priced": 543,
+     "not_priced": {},
+     "exits_not_at_bid": 28
+    },
+    "B": {
+     "signals": 480,
+     "priced": 480,
+     "not_priced": {},
+     "exits_not_at_bid": 37
+    },
+    "A_own": {
+     "signals": 994,
+     "priced": 994,
+     "not_priced": {},
+     "exits_not_at_bid": 61
+    },
+    "U_own": {
+     "signals": 511,
+     "priced": 511,
+     "not_priced": {},
+     "exits_not_at_bid": 34
+    },
+    "B_own": {
+     "signals": 434,
+     "priced": 434,
+     "not_priced": {},
+     "exits_not_at_bid": 44
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.196,
+     "t": -0.139,
+     "p": 0.554962396854127,
+     "ci95": [
+      -3.006,
+      2.613
+     ],
+     "n": 401,
+     "days": 110,
+     "baseline_pct": 0.516,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": -0.196,
+     "ITM0_pct": -0.029,
+     "dir_hit": 50.6,
+     "shuffle_p": 0.5637
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.082,
+     "t": -0.057,
+     "p": 0.5228611848531046,
+     "ci95": [
+      -2.905,
+      2.742
+     ],
+     "n": 401,
+     "days": 118,
+     "baseline_pct": 0.407,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 18
+     },
+     "P_pct": -0.082,
+     "ITM0_pct": 0.593,
+     "dir_hit": 51.4,
+     "shuffle_p": 0.7896
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.462,
+     "t": 0.991,
+     "p": 0.161718329841485,
+     "ci95": [
+      -1.457,
+      4.382
+     ],
+     "n": 400,
+     "days": 123,
+     "baseline_pct": 0.028,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": 1.462,
+     "ITM0_pct": 4.438,
+     "dir_hit": 50.5,
+     "shuffle_p": 0.1144
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.857,
+     "t": -0.523,
+     "p": 0.6990039526376275,
+     "ci95": [
+      -4.105,
+      2.39
+     ],
+     "n": 404,
+     "days": 119,
+     "baseline_pct": 0.935,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 14
+     },
+     "P_pct": -0.857,
+     "ITM0_pct": -1.864,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.7666
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.027,
+     "t": 0.017,
+     "p": 0.49334006185533386,
+     "ci95": [
+      -3.129,
+      3.183
+     ],
+     "n": 401,
+     "days": 126,
+     "baseline_pct": 0.145,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": 0.027,
+     "ITM0_pct": 2.127,
+     "dir_hit": 50.4,
+     "shuffle_p": 0.6592
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.223,
+     "t": 0.162,
+     "p": 0.4357425884708854,
+     "ci95": [
+      -2.506,
+      2.953
+     ],
+     "n": 400,
+     "days": 118,
+     "baseline_pct": 0.12,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 41
+     },
+     "P_pct": 0.223,
+     "ITM0_pct": 1.276,
+     "dir_hit": 49.2,
+     "shuffle_p": 0.5277
+    }
+   }
+  },
+  {
+   "seed": 213,
+   "fwd_days": 704,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3802,
+    "signals_generator": 3802,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 939,
+     "priced": 938,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 11
+    },
+    "U": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "B": {
+     "signals": 495,
+     "priced": 495,
+     "not_priced": {},
+     "exits_not_at_bid": 7
+    },
+    "A_own": {
+     "signals": 931,
+     "priced": 930,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 15
+    },
+    "U_own": {
+     "signals": 467,
+     "priced": 467,
+     "not_priced": {},
+     "exits_not_at_bid": 8
+    },
+    "B_own": {
+     "signals": 539,
+     "priced": 539,
+     "not_priced": {},
+     "exits_not_at_bid": 9
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -3.174,
+     "t": -2.599,
+     "p": 0.9947692999997445,
+     "ci95": [
+      -5.59,
+      -0.757
+     ],
+     "n": 400,
+     "days": 126,
+     "baseline_pct": -0.837,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": -3.174,
+     "ITM0_pct": -6.775,
+     "dir_hit": 47.0,
+     "shuffle_p": 0.9755
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -2.524,
+     "t": -1.846,
+     "p": 0.9663492840188576,
+     "ci95": [
+      -5.231,
+      0.182
+     ],
+     "n": 401,
+     "days": 126,
+     "baseline_pct": -0.481,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": -2.524,
+     "ITM0_pct": -5.341,
+     "dir_hit": 45.9,
+     "shuffle_p": 0.957
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.447,
+     "t": 1.071,
+     "p": 0.1430032618593974,
+     "ci95": [
+      -1.225,
+      4.12
+     ],
+     "n": 403,
+     "days": 131,
+     "baseline_pct": -0.403,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 7
+     },
+     "P_pct": 1.447,
+     "ITM0_pct": 3.218,
+     "dir_hit": 55.3,
+     "shuffle_p": 0.1224
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.747,
+     "t": -2.103,
+     "p": 0.9812939225454291,
+     "ci95": [
+      -5.332,
+      -0.163
+     ],
+     "n": 400,
+     "days": 128,
+     "baseline_pct": 0.395,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 13
+     },
+     "P_pct": -2.747,
+     "ITM0_pct": -6.107,
+     "dir_hit": 45.5,
+     "shuffle_p": 0.9105
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.681,
+     "t": -0.462,
+     "p": 0.6776172912428602,
+     "ci95": [
+      -3.598,
+      2.236
+     ],
+     "n": 401,
+     "days": 126,
+     "baseline_pct": -0.38,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 8
+     },
+     "P_pct": -0.681,
+     "ITM0_pct": -1.29,
+     "dir_hit": 49.1,
+     "shuffle_p": 0.6452
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.137,
+     "t": 0.822,
+     "p": 0.2063213470863771,
+     "ci95": [
+      -1.599,
+      3.872
+     ],
+     "n": 401,
+     "days": 136,
+     "baseline_pct": -0.368,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 9
+     },
+     "P_pct": 1.137,
+     "ITM0_pct": 2.204,
+     "dir_hit": 53.1,
+     "shuffle_p": 0.0735
+    }
+   }
+  },
+  {
+   "seed": 214,
+   "fwd_days": 694,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 4053,
+    "signals_generator": 4053,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1020,
+     "priced": 1020,
+     "not_priced": {},
+     "exits_not_at_bid": 53
+    },
+    "U": {
+     "signals": 487,
+     "priced": 487,
+     "not_priced": {},
+     "exits_not_at_bid": 27
+    },
+    "B": {
+     "signals": 467,
+     "priced": 467,
+     "not_priced": {},
+     "exits_not_at_bid": 13
+    },
+    "A_own": {
+     "signals": 1108,
+     "priced": 1108,
+     "not_priced": {},
+     "exits_not_at_bid": 40
+    },
+    "U_own": {
+     "signals": 540,
+     "priced": 540,
+     "not_priced": {},
+     "exits_not_at_bid": 24
+    },
+    "B_own": {
+     "signals": 431,
+     "priced": 431,
+     "not_priced": {},
+     "exits_not_at_bid": 11
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 2.074,
+     "t": 1.648,
+     "p": 0.05117329908750274,
+     "ci95": [
+      -0.421,
+      4.569
+     ],
+     "n": 402,
+     "days": 106,
+     "baseline_pct": -0.861,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 43
+     },
+     "P_pct": 2.074,
+     "ITM0_pct": 4.524,
+     "dir_hit": 55.2,
+     "shuffle_p": 0.081
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -0.867,
+     "t": -0.709,
+     "p": 0.7603015850059565,
+     "ci95": [
+      -3.286,
+      1.552
+     ],
+     "n": 401,
+     "days": 122,
+     "baseline_pct": -0.736,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 23
+     },
+     "P_pct": -0.867,
+     "ITM0_pct": -3.034,
+     "dir_hit": 49.4,
+     "shuffle_p": 0.4853
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.994,
+     "t": 0.666,
+     "p": 0.25325839444728065,
+     "ci95": [
+      -1.959,
+      3.948
+     ],
+     "n": 402,
+     "days": 128,
+     "baseline_pct": -0.813,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 10
+     },
+     "P_pct": 0.994,
+     "ITM0_pct": 3.207,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.2204
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.396,
+     "t": 1.033,
+     "p": 0.1519133677154481,
+     "ci95": [
+      -1.281,
+      4.073
+     ],
+     "n": 400,
+     "days": 113,
+     "baseline_pct": -0.617,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 32
+     },
+     "P_pct": 1.396,
+     "ITM0_pct": 3.706,
+     "dir_hit": 53.8,
+     "shuffle_p": 0.099
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.096,
+     "t": 0.077,
+     "p": 0.4693310482299314,
+     "ci95": [
+      -2.376,
+      2.569
+     ],
+     "n": 403,
+     "days": 117,
+     "baseline_pct": -0.958,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 21
+     },
+     "P_pct": 0.096,
+     "ITM0_pct": -0.866,
+     "dir_hit": 51.1,
+     "shuffle_p": 0.1384
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.734,
+     "t": -0.569,
+     "p": 0.7148416931864865,
+     "ci95": [
+      -3.289,
+      1.82
+     ],
+     "n": 400,
+     "days": 120,
+     "baseline_pct": -0.772,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": -0.734,
+     "ITM0_pct": -1.842,
+     "dir_hit": 47.2,
+     "shuffle_p": 0.3893
+    }
+   }
+  },
+  {
+   "seed": 215,
+   "fwd_days": 728,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3898,
+    "signals_generator": 3898,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 1042,
+     "priced": 1041,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 29
+    },
+    "U": {
+     "signals": 461,
+     "priced": 461,
+     "not_priced": {},
+     "exits_not_at_bid": 12
+    },
+    "B": {
+     "signals": 433,
+     "priced": 433,
+     "not_priced": {},
+     "exits_not_at_bid": 11
+    },
+    "A_own": {
+     "signals": 935,
+     "priced": 935,
+     "not_priced": {},
+     "exits_not_at_bid": 33
+    },
+    "U_own": {
+     "signals": 474,
+     "priced": 474,
+     "not_priced": {},
+     "exits_not_at_bid": 13
+    },
+    "B_own": {
+     "signals": 553,
+     "priced": 552,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 11
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -0.956,
+     "t": -0.747,
+     "p": 0.7716576355882696,
+     "ci95": [
+      -3.49,
+      1.578
+     ],
+     "n": 400,
+     "days": 119,
+     "baseline_pct": -0.745,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": -0.956,
+     "ITM0_pct": -2.519,
+     "dir_hit": 52.8,
+     "shuffle_p": 0.6982
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.071,
+     "t": -0.863,
+     "p": 0.8051053996628829,
+     "ci95": [
+      -3.528,
+      1.386
+     ],
+     "n": 400,
+     "days": 117,
+     "baseline_pct": -0.377,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 10
+     },
+     "P_pct": -1.071,
+     "ITM0_pct": -3.262,
+     "dir_hit": 49.2,
+     "shuffle_p": 0.6977
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -2.272,
+     "t": -1.565,
+     "p": 0.9399280140996193,
+     "ci95": [
+      -5.146,
+      0.601
+     ],
+     "n": 400,
+     "days": 127,
+     "baseline_pct": -0.644,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 11
+     },
+     "P_pct": -2.272,
+     "ITM0_pct": -4.36,
+     "dir_hit": 50.7,
+     "shuffle_p": 0.8461
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.366,
+     "t": -1.721,
+     "p": 0.956091933286052,
+     "ci95": [
+      -5.088,
+      0.356
+     ],
+     "n": 400,
+     "days": 121,
+     "baseline_pct": -0.287,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 7
+     },
+     "P_pct": -2.366,
+     "ITM0_pct": -5.544,
+     "dir_hit": 48.2,
+     "shuffle_p": 0.9365
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.67,
+     "t": -1.262,
+     "p": 0.8951924400373831,
+     "ci95": [
+      -4.292,
+      0.952
+     ],
+     "n": 402,
+     "days": 113,
+     "baseline_pct": -0.33,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 9
+     },
+     "P_pct": -1.67,
+     "ITM0_pct": -4.597,
+     "dir_hit": 49.0,
+     "shuffle_p": 0.8671
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.176,
+     "t": -1.625,
+     "p": 0.9465985204988012,
+     "ci95": [
+      -4.826,
+      0.475
+     ],
+     "n": 402,
+     "days": 119,
+     "baseline_pct": -0.245,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 10
+     },
+     "P_pct": -2.176,
+     "ITM0_pct": -5.301,
+     "dir_hit": 47.5,
+     "shuffle_p": 0.8466
+    }
+   }
+  },
+  {
+   "seed": 216,
+   "fwd_days": 619,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3544,
+    "signals_generator": 3544,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 855,
+     "priced": 855,
+     "not_priced": {},
+     "exits_not_at_bid": 7
+    },
+    "U": {
+     "signals": 444,
+     "priced": 444,
+     "not_priced": {},
+     "exits_not_at_bid": 4
+    },
+    "B": {
+     "signals": 430,
+     "priced": 430,
+     "not_priced": {},
+     "exits_not_at_bid": 7
+    },
+    "A_own": {
+     "signals": 832,
+     "priced": 832,
+     "not_priced": {},
+     "exits_not_at_bid": 11
+    },
+    "U_own": {
+     "signals": 487,
+     "priced": 487,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    },
+    "B_own": {
+     "signals": 496,
+     "priced": 496,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.749,
+     "t": 0.484,
+     "p": 0.3145428006462859,
+     "ci95": [
+      -2.316,
+      3.815
+     ],
+     "n": 401,
+     "days": 114,
+     "baseline_pct": -0.084,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 7
+     },
+     "P_pct": 0.749,
+     "ITM0_pct": 1.72,
+     "dir_hit": 50.6,
+     "shuffle_p": 0.3818
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.279,
+     "t": -0.176,
+     "p": 0.5696247844080832,
+     "ci95": [
+      -3.415,
+      2.858
+     ],
+     "n": 400,
+     "days": 123,
+     "baseline_pct": -0.099,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": -0.279,
+     "ITM0_pct": -0.369,
+     "dir_hit": 49.5,
+     "shuffle_p": 0.7286
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.962,
+     "t": 1.517,
+     "p": 0.06607021428503733,
+     "ci95": [
+      -0.601,
+      4.524
+     ],
+     "n": 400,
+     "days": 114,
+     "baseline_pct": -0.153,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 7
+     },
+     "P_pct": 1.962,
+     "ITM0_pct": 4.376,
+     "dir_hit": 53.8,
+     "shuffle_p": 0.0985
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.463,
+     "t": -0.938,
+     "p": 0.8248716989543471,
+     "ci95": [
+      -4.552,
+      1.627
+     ],
+     "n": 400,
+     "days": 110,
+     "baseline_pct": -0.3,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 9
+     },
+     "P_pct": -1.463,
+     "ITM0_pct": -3.144,
+     "dir_hit": 47.2,
+     "shuffle_p": 0.7856
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -1.101,
+     "t": -0.696,
+     "p": 0.755981145904952,
+     "ci95": [
+      -4.236,
+      2.033
+     ],
+     "n": 403,
+     "days": 119,
+     "baseline_pct": -0.021,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -1.101,
+     "ITM0_pct": -2.758,
+     "dir_hit": 46.7,
+     "shuffle_p": 0.7806
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.392,
+     "t": 0.297,
+     "p": 0.38334401445845817,
+     "ci95": [
+      -2.22,
+      3.005
+     ],
+     "n": 401,
+     "days": 116,
+     "baseline_pct": -0.17,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": 0.392,
+     "ITM0_pct": 0.783,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.4548
+    }
+   }
+  },
+  {
+   "seed": 217,
+   "fwd_days": 704,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3766,
+    "signals_generator": 3766,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 887,
+     "priced": 887,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "U": {
+     "signals": 432,
+     "priced": 432,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 552,
+     "priced": 552,
+     "not_priced": {},
+     "exits_not_at_bid": 4
+    },
+    "A_own": {
+     "signals": 980,
+     "priced": 980,
+     "not_priced": {},
+     "exits_not_at_bid": 6
+    },
+    "U_own": {
+     "signals": 447,
+     "priced": 447,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B_own": {
+     "signals": 468,
+     "priced": 468,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "FAIL",
+     "mean_pct": -0.816,
+     "t": -0.643,
+     "p": 0.7391745228974631,
+     "ci95": [
+      -3.332,
+      1.699
+     ],
+     "n": 404,
+     "days": 112,
+     "baseline_pct": 0.467,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -0.816,
+     "ITM0_pct": -1.844,
+     "dir_hit": 51.0,
+     "shuffle_p": 0.5427
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -1.94,
+     "t": -1.508,
+     "p": 0.9329096308054116,
+     "ci95": [
+      -4.487,
+      0.607
+     ],
+     "n": 401,
+     "days": 126,
+     "baseline_pct": -1.054,
+     "exits_not_at_bid": {},
+     "P_pct": -1.94,
+     "ITM0_pct": -4.142,
+     "dir_hit": 47.9,
+     "shuffle_p": 0.6127
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.066,
+     "t": 0.671,
+     "p": 0.2516895295499181,
+     "ci95": [
+      -2.077,
+      4.21
+     ],
+     "n": 400,
+     "days": 129,
+     "baseline_pct": -1.136,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 1.066,
+     "ITM0_pct": 1.468,
+     "dir_hit": 51.2,
+     "shuffle_p": 0.1104
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.827,
+     "t": -0.594,
+     "p": 0.7230554018583455,
+     "ci95": [
+      -3.587,
+      1.932
+     ],
+     "n": 400,
+     "days": 118,
+     "baseline_pct": 0.179,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 6
+     },
+     "P_pct": -0.827,
+     "ITM0_pct": -1.032,
+     "dir_hit": 50.5,
+     "shuffle_p": 0.3228
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -1.411,
+     "t": -1.073,
+     "p": 0.857420451474669,
+     "ci95": [
+      -4.014,
+      1.191
+     ],
+     "n": 400,
+     "days": 124,
+     "baseline_pct": -0.873,
+     "exits_not_at_bid": {},
+     "P_pct": -1.411,
+     "ITM0_pct": -3.538,
+     "dir_hit": 49.8,
+     "shuffle_p": 0.3493
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.265,
+     "t": 0.824,
+     "p": 0.20563275646419704,
+     "ci95": [
+      -1.772,
+      4.303
+     ],
+     "n": 402,
+     "days": 126,
+     "baseline_pct": -0.845,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": 1.265,
+     "ITM0_pct": 1.621,
+     "dir_hit": 51.7,
+     "shuffle_p": 0.0545
+    }
+   }
+  },
+  {
+   "seed": 218,
+   "fwd_days": 641,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3840,
+    "signals_generator": 3840,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 994,
+     "priced": 994,
+     "not_priced": {},
+     "exits_not_at_bid": 20
+    },
+    "U": {
+     "signals": 512,
+     "priced": 512,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    },
+    "B": {
+     "signals": 434,
+     "priced": 433,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 4
+    },
+    "A_own": {
+     "signals": 943,
+     "priced": 943,
+     "not_priced": {},
+     "exits_not_at_bid": 17
+    },
+    "U_own": {
+     "signals": 492,
+     "priced": 492,
+     "not_priced": {},
+     "exits_not_at_bid": 3
+    },
+    "B_own": {
+     "signals": 465,
+     "priced": 464,
+     "not_priced": {
+      "no exit snapshot": 1
+     },
+     "exits_not_at_bid": 5
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 1.145,
+     "t": 0.828,
+     "p": 0.20473906725126326,
+     "ci95": [
+      -1.597,
+      3.887
+     ],
+     "n": 400,
+     "days": 104,
+     "baseline_pct": -1.645,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 16
+     },
+     "P_pct": 1.145,
+     "ITM0_pct": 1.606,
+     "dir_hit": 52.2,
+     "shuffle_p": 0.0675
+    },
+    "U": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.428,
+     "t": 0.34,
+     "p": 0.36728593673437426,
+     "ci95": [
+      -2.069,
+      2.926
+     ],
+     "n": 405,
+     "days": 115,
+     "baseline_pct": 0.376,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": 0.428,
+     "ITM0_pct": -0.116,
+     "dir_hit": 52.1,
+     "shuffle_p": 0.3563
+    },
+    "B": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.622,
+     "t": 0.453,
+     "p": 0.32557677266448665,
+     "ci95": [
+      -2.097,
+      3.342
+     ],
+     "n": 404,
+     "days": 116,
+     "baseline_pct": -0.222,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 4
+     },
+     "P_pct": 0.622,
+     "ITM0_pct": 1.454,
+     "dir_hit": 52.0,
+     "shuffle_p": 0.3948
+    },
+    "A_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": 0.236,
+     "t": 0.178,
+     "p": 0.42951933888193183,
+     "ci95": [
+      -2.394,
+      2.867
+     ],
+     "n": 404,
+     "days": 114,
+     "baseline_pct": -0.543,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 12
+     },
+     "P_pct": 0.236,
+     "ITM0_pct": 0.495,
+     "dir_hit": 50.7,
+     "shuffle_p": 0.2419
+    },
+    "U_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.015,
+     "t": -0.013,
+     "p": 0.5051199340029324,
+     "ci95": [
+      -2.261,
+      2.231
+     ],
+     "n": 403,
+     "days": 115,
+     "baseline_pct": 0.36,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 3
+     },
+     "P_pct": -0.015,
+     "ITM0_pct": -0.899,
+     "dir_hit": 51.6,
+     "shuffle_p": 0.5807
+    },
+    "B_own": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.102,
+     "t": -0.077,
+     "p": 0.5306350647082467,
+     "ci95": [
+      -2.738,
+      2.533
+     ],
+     "n": 402,
+     "days": 116,
+     "baseline_pct": 0.15,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 5
+     },
+     "P_pct": -0.102,
+     "ITM0_pct": -0.016,
+     "dir_hit": 50.2,
+     "shuffle_p": 0.5527
+    }
+   }
+  },
+  {
+   "seed": 219,
+   "fwd_days": 608,
+   "parity": {
+    "state_mismatch_days": 0,
+    "signals_scorer": 3632,
+    "signals_generator": 3632,
+    "signal_mismatch": 0
+   },
+   "count_totals": {
+    "A": {
+     "signals": 879,
+     "priced": 879,
+     "not_priced": {},
+     "exits_not_at_bid": 5
+    },
+    "U": {
+     "signals": 433,
+     "priced": 433,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    },
+    "B": {
+     "signals": 492,
+     "priced": 492,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "A_own": {
+     "signals": 920,
+     "priced": 920,
+     "not_priced": {},
+     "exits_not_at_bid": 10
+    },
+    "U_own": {
+     "signals": 445,
+     "priced": 445,
+     "not_priced": {},
+     "exits_not_at_bid": 2
+    },
+    "B_own": {
+     "signals": 463,
+     "priced": 463,
+     "not_priced": {},
+     "exits_not_at_bid": 0
+    }
+   },
+   "days_not_scored": {},
+   "slots_missing": {
+    "no entry snapshot": 1
+   },
+   "read": {
+    "A": {
+     "WORD": "NOT RESOLVED",
+     "mean_pct": -0.303,
+     "t": -0.232,
+     "p": 0.5915219761387358,
+     "ci95": [
+      -2.889,
+      2.284
+     ],
+     "n": 405,
+     "days": 107,
+     "baseline_pct": -1.359,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.303,
+     "ITM0_pct": -1.622,
+     "dir_hit": 50.9,
+     "shuffle_p": 0.4173
+    },
+    "U": {
+     "WORD": "FAIL",
+     "mean_pct": -0.772,
+     "t": -0.625,
+     "p": 0.7333178119615904,
+     "ci95": [
+      -3.22,
+      1.676
+     ],
+     "n": 400,
+     "days": 117,
+     "baseline_pct": -1.18,
+     "exits_not_at_bid": {},
+     "P_pct": -0.772,
+     "ITM0_pct": -1.408,
+     "dir_hit": 50.2,
+     "shuffle_p": 0.3103
+    },
+    "B": {
+     "WORD": "FAIL",
+     "mean_pct": -1.733,
+     "t": -1.356,
+     "p": 0.9111289323615605,
+     "ci95": [
+      -4.265,
+      0.798
+     ],
+     "n": 401,
+     "days": 120,
+     "baseline_pct": -1.289,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -1.733,
+     "ITM0_pct": -3.386,
+     "dir_hit": 48.1,
+     "shuffle_p": 0.6062
+    },
+    "A_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.408,
+     "t": -1.787,
+     "p": 0.9616593596800685,
+     "ci95": [
+      -5.078,
+      0.262
+     ],
+     "n": 400,
+     "days": 112,
+     "baseline_pct": -1.116,
+     "exits_not_at_bid": {},
+     "P_pct": -2.408,
+     "ITM0_pct": -6.231,
+     "dir_hit": 47.2,
+     "shuffle_p": 0.9585
+    },
+    "U_own": {
+     "WORD": "FAIL",
+     "mean_pct": -0.914,
+     "t": -0.632,
+     "p": 0.7355532280219834,
+     "ci95": [
+      -3.782,
+      1.953
+     ],
+     "n": 401,
+     "days": 118,
+     "baseline_pct": -1.325,
+     "exits_not_at_bid": {
+      "contract left the window: edge-strike lower bound": 2
+     },
+     "P_pct": -0.914,
+     "ITM0_pct": -1.979,
+     "dir_hit": 50.6,
+     "shuffle_p": 0.5212
+    },
+    "B_own": {
+     "WORD": "FAIL",
+     "mean_pct": -2.654,
+     "t": -2.024,
+     "p": 0.9772821858937948,
+     "ci95": [
+      -5.252,
+      -0.055
+     ],
+     "n": 405,
+     "days": 109,
+     "baseline_pct": -1.325,
+     "exits_not_at_bid": {},
+     "P_pct": -2.654,
+     "ITM0_pct": -6.027,
+     "dir_hit": 47.7,
+     "shuffle_p": 0.8806
+    }
+   }
+  }
+ ],
+ "a_all_pass": true,
+ "a_own_all_pass": true,
+ "b_coin_spread_pass_count": {
+  "A": 0,
+  "U": 0,
+  "B": 0,
+  "A_own": 0,
+  "U_own": 0,
+  "B_own": 0
+ },
+ "b_coin_spread_ok": true,
+ "b_coin_fair_pass_count": {
+  "A": 0,
+  "U": 0,
+  "B": 1,
+  "A_own": 0,
+  "U_own": 0,
+  "B_own": 0
+ },
+ "b_coin_fair_ok": true,
+ "c_guard": {
+  "second read of U at 400 (marker exists)": "REFUSED: rule U already read at 400: /home/replay/mm/ag_work/fgr_v3_rehearsal_33jltvl9/a_planted_1/store/fgr_v3_read_U_400.json",
+  "read of B at 800 (fewer than 800 priced)": "REFUSED: rule B has 430 priced trades, fewer than 800",
+  "read at 500 (not a threshold)": "REFUSED: reading only at (400, 800)",
+  "markers_written": [
+   "fgr_v3_read_A_400.json",
+   "fgr_v3_read_A_own_400.json",
+   "fgr_v3_read_B_400.json",
+   "fgr_v3_read_B_own_400.json",
+   "fgr_v3_read_U_400.json",
+   "fgr_v3_read_U_own_400.json"
+  ],
+  "marker_read_only": true,
+  "read of A at 400 on a 120-day record": "REFUSED: rule A has 128 priced trades, fewer than 400",
+  "small_record_counts": {
+   "A": 128,
+   "U": 53,
+   "B": 121,
+   "A_own": 141,
+   "U_own": 57,
+   "B_own": 111
+  },
+  "markers_after_refusal": [],
+  "count_output_has_no_price_or_pnl_field": true
+ },
+ "c_ok": true,
+ "parity_ok": true
+}

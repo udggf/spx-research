@@ -1,0 +1,2423 @@
+{
+ "cut_frozen_vs_recipe": {
+  "635": [
+   0.004377,
+   0.004377
+  ],
+  "695": [
+   0.003432,
+   0.003432
+  ],
+  "755": [
+   0.002906,
+   0.002906
+  ],
+  "815": [
+   0.002721,
+   0.002721
+  ],
+  "875": [
+   0.002829,
+   0.002829
+  ]
+ },
+ "A": {
+  "baseline_every_busy_slot": {
+   "n": 26574,
+   "days": 852,
+   "after": -9.9,
+   "right": 52,
+   "score": -1.36
+  },
+  "baseline_busy_35": {
+   "n": 2451,
+   "days": 768,
+   "after": -10.7,
+   "right": 51,
+   "score": -1.41
+  },
+  "1 point": {
+   "GRID": "ROBUST",
+   "others_positive": 11,
+   "others_median": 39.3,
+   "filed_35": 58.2,
+   "phase": {
+    "0": {
+     "slots": 4,
+     "n": 289,
+     "days": 208,
+     "after": 21.7,
+     "right": 58,
+     "score": 1.05,
+     "period": {
+      "early": {
+       "n": 79,
+       "days": 56,
+       "after": -11.4,
+       "right": 58,
+       "score": -0.26
+      },
+      "check": {
+       "n": 110,
+       "days": 79,
+       "after": 55.0,
+       "right": 61,
+       "score": 1.57
+      },
+      "build": {
+       "n": 100,
+       "days": 73,
+       "after": 11.2,
+       "right": 56,
+       "score": 0.38
+      }
+     }
+    },
+    "5": {
+     "slots": 4,
+     "n": 275,
+     "days": 181,
+     "after": 57.8,
+     "right": 61,
+     "score": 2.2,
+     "period": {
+      "early": {
+       "n": 66,
+       "days": 44,
+       "after": 29.7,
+       "right": 59,
+       "score": 0.66
+      },
+      "check": {
+       "n": 86,
+       "days": 57,
+       "after": 20.5,
+       "right": 55,
+       "score": 0.42
+      },
+      "build": {
+       "n": 123,
+       "days": 80,
+       "after": 98.9,
+       "right": 67,
+       "score": 2.42
+      }
+     }
+    },
+    "10": {
+     "slots": 4,
+     "n": 303,
+     "days": 207,
+     "after": 39.3,
+     "right": 58,
+     "score": 2.16,
+     "period": {
+      "early": {
+       "n": 70,
+       "days": 49,
+       "after": 51.4,
+       "right": 59,
+       "score": 1.43
+      },
+      "check": {
+       "n": 103,
+       "days": 70,
+       "after": 14.8,
+       "right": 56,
+       "score": 0.41
+      },
+      "build": {
+       "n": 130,
+       "days": 88,
+       "after": 52.2,
+       "right": 59,
+       "score": 2.15
+      }
+     }
+    },
+    "15": {
+     "slots": 4,
+     "n": 316,
+     "days": 216,
+     "after": 31.6,
+     "right": 58,
+     "score": 1.71,
+     "period": {
+      "early": {
+       "n": 75,
+       "days": 49,
+       "after": 5.4,
+       "right": 55,
+       "score": 0.16
+      },
+      "check": {
+       "n": 109,
+       "days": 75,
+       "after": 42.2,
+       "right": 57,
+       "score": 1.14
+      },
+      "build": {
+       "n": 132,
+       "days": 92,
+       "after": 37.7,
+       "right": 61,
+       "score": 1.46
+      }
+     }
+    },
+    "20": {
+     "slots": 4,
+     "n": 312,
+     "days": 221,
+     "after": 60.1,
+     "right": 61,
+     "score": 3.28,
+     "period": {
+      "early": {
+       "n": 67,
+       "days": 47,
+       "after": 123.5,
+       "right": 70,
+       "score": 4.19
+      },
+      "check": {
+       "n": 117,
+       "days": 84,
+       "after": 36.2,
+       "right": 57,
+       "score": 1.02
+      },
+      "build": {
+       "n": 128,
+       "days": 90,
+       "after": 48.8,
+       "right": 59,
+       "score": 1.88
+      }
+     }
+    },
+    "25": {
+     "slots": 4,
+     "n": 278,
+     "days": 195,
+     "after": 54.7,
+     "right": 61,
+     "score": 3.23,
+     "period": {
+      "early": {
+       "n": 73,
+       "days": 48,
+       "after": 15.3,
+       "right": 55,
+       "score": 0.54
+      },
+      "check": {
+       "n": 100,
+       "days": 75,
+       "after": 60.1,
+       "right": 58,
+       "score": 1.79
+      },
+      "build": {
+       "n": 105,
+       "days": 72,
+       "after": 76.9,
+       "right": 68,
+       "score": 3.16
+      }
+     }
+    },
+    "30": {
+     "slots": 5,
+     "n": 369,
+     "days": 239,
+     "after": 31.9,
+     "right": 61,
+     "score": 1.67,
+     "period": {
+      "early": {
+       "n": 86,
+       "days": 53,
+       "after": 7.3,
+       "right": 60,
+       "score": 0.24
+      },
+      "check": {
+       "n": 145,
+       "days": 94,
+       "after": 42.6,
+       "right": 61,
+       "score": 1.07
+      },
+      "build": {
+       "n": 138,
+       "days": 92,
+       "after": 36.0,
+       "right": 62,
+       "score": 1.6
+      }
+     }
+    },
+    "35": {
+     "slots": 5,
+     "n": 380,
+     "days": 237,
+     "after": 58.2,
+     "right": 63,
+     "score": 3.4,
+     "period": {
+      "early": {
+       "n": 91,
+       "days": 54,
+       "after": 24.4,
+       "right": 60,
+       "score": 0.84
+      },
+      "check": {
+       "n": 146,
+       "days": 92,
+       "after": 72.7,
+       "right": 63,
+       "score": 2.19
+      },
+      "build": {
+       "n": 143,
+       "days": 91,
+       "after": 64.9,
+       "right": 64,
+       "score": 2.74
+      }
+     }
+    },
+    "40": {
+     "slots": 5,
+     "n": 373,
+     "days": 238,
+     "after": 57.4,
+     "right": 61,
+     "score": 3.1,
+     "period": {
+      "early": {
+       "n": 95,
+       "days": 59,
+       "after": 33.5,
+       "right": 59,
+       "score": 0.94
+      },
+      "check": {
+       "n": 149,
+       "days": 98,
+       "after": 80.1,
+       "right": 63,
+       "score": 2.44
+      },
+      "build": {
+       "n": 129,
+       "days": 81,
+       "after": 48.7,
+       "right": 60,
+       "score": 1.87
+      }
+     }
+    },
+    "45": {
+     "slots": 5,
+     "n": 374,
+     "days": 239,
+     "after": 26.0,
+     "right": 58,
+     "score": 1.35,
+     "period": {
+      "early": {
+       "n": 98,
+       "days": 61,
+       "after": 41.5,
+       "right": 56,
+       "score": 1.2
+      },
+      "check": {
+       "n": 141,
+       "days": 91,
+       "after": 33.5,
+       "right": 60,
+       "score": 0.86
+      },
+      "build": {
+       "n": 135,
+       "days": 87,
+       "after": 7.0,
+       "right": 57,
+       "score": 0.3
+      }
+     }
+    },
+    "50": {
+     "slots": 5,
+     "n": 367,
+     "days": 233,
+     "after": 28.4,
+     "right": 59,
+     "score": 1.74,
+     "period": {
+      "early": {
+       "n": 92,
+       "days": 53,
+       "after": 39.7,
+       "right": 65,
+       "score": 1.27
+      },
+      "check": {
+       "n": 148,
+       "days": 100,
+       "after": 46.1,
+       "right": 62,
+       "score": 1.54
+      },
+      "build": {
+       "n": 127,
+       "days": 80,
+       "after": -0.3,
+       "right": 52,
+       "score": -0.01
+      }
+     }
+    },
+    "55": {
+     "slots": 5,
+     "n": 361,
+     "days": 226,
+     "after": 45.7,
+     "right": 58,
+     "score": 2.04,
+     "period": {
+      "early": {
+       "n": 93,
+       "days": 54,
+       "after": 64.4,
+       "right": 65,
+       "score": 1.78
+      },
+      "check": {
+       "n": 146,
+       "days": 97,
+       "after": 59.0,
+       "right": 60,
+       "score": 1.59
+      },
+      "build": {
+       "n": 122,
+       "days": 75,
+       "after": 15.6,
+       "right": 52,
+       "score": 0.39
+      }
+     }
+    }
+   },
+   "time": {
+    "630": {
+     "n": 80,
+     "days": 80,
+     "after": 7.3,
+     "right": 56,
+     "score": 0.14
+    },
+    "635": {
+     "n": 79,
+     "days": 79,
+     "after": 27.6,
+     "right": 58,
+     "score": 0.5
+    },
+    "640": {
+     "n": 82,
+     "days": 82,
+     "after": 41.8,
+     "right": 54,
+     "score": 0.73
+    },
+    "645": {
+     "n": 81,
+     "days": 81,
+     "after": -25.7,
+     "right": 48,
+     "score": -0.51
+    },
+    "650": {
+     "n": 68,
+     "days": 68,
+     "after": 24.4,
+     "right": 56,
+     "score": 0.51
+    },
+    "655": {
+     "n": 75,
+     "days": 75,
+     "after": -22.0,
+     "right": 51,
+     "score": -0.45
+    },
+    "660": {
+     "n": 74,
+     "days": 74,
+     "after": 7.9,
+     "right": 50,
+     "score": 0.16
+    },
+    "665": {
+     "n": 62,
+     "days": 62,
+     "after": 11.2,
+     "right": 60,
+     "score": 0.22
+    },
+    "670": {
+     "n": 82,
+     "days": 82,
+     "after": 90.6,
+     "right": 62,
+     "score": 1.99
+    },
+    "675": {
+     "n": 83,
+     "days": 83,
+     "after": 56.7,
+     "right": 57,
+     "score": 1.35
+    },
+    "680": {
+     "n": 77,
+     "days": 77,
+     "after": 51.2,
+     "right": 56,
+     "score": 1.31
+    },
+    "685": {
+     "n": 66,
+     "days": 66,
+     "after": 101.3,
+     "right": 67,
+     "score": 2.99
+    },
+    "690": {
+     "n": 66,
+     "days": 66,
+     "after": 43.8,
+     "right": 61,
+     "score": 1.22
+    },
+    "695": {
+     "n": 75,
+     "days": 75,
+     "after": 85.7,
+     "right": 67,
+     "score": 2.77
+    },
+    "700": {
+     "n": 76,
+     "days": 76,
+     "after": 58.9,
+     "right": 58,
+     "score": 1.53
+    },
+    "705": {
+     "n": 67,
+     "days": 67,
+     "after": 71.2,
+     "right": 67,
+     "score": 2.13
+    },
+    "710": {
+     "n": 74,
+     "days": 74,
+     "after": 45.5,
+     "right": 72,
+     "score": 1.32
+    },
+    "715": {
+     "n": 65,
+     "days": 65,
+     "after": 51.8,
+     "right": 60,
+     "score": 1.39
+    },
+    "720": {
+     "n": 71,
+     "days": 71,
+     "after": 65.1,
+     "right": 56,
+     "score": 1.62
+    },
+    "725": {
+     "n": 66,
+     "days": 66,
+     "after": 87.7,
+     "right": 62,
+     "score": 2.01
+    },
+    "730": {
+     "n": 69,
+     "days": 69,
+     "after": 37.7,
+     "right": 65,
+     "score": 0.77
+    },
+    "735": {
+     "n": 82,
+     "days": 82,
+     "after": 34.2,
+     "right": 56,
+     "score": 0.98
+    },
+    "740": {
+     "n": 85,
+     "days": 85,
+     "after": 46.1,
+     "right": 60,
+     "score": 1.19
+    },
+    "745": {
+     "n": 72,
+     "days": 72,
+     "after": 70.6,
+     "right": 64,
+     "score": 1.89
+    },
+    "750": {
+     "n": 70,
+     "days": 70,
+     "after": 69.1,
+     "right": 69,
+     "score": 1.66
+    },
+    "755": {
+     "n": 72,
+     "days": 72,
+     "after": 82.2,
+     "right": 64,
+     "score": 2.13
+    },
+    "760": {
+     "n": 64,
+     "days": 64,
+     "after": 104.0,
+     "right": 77,
+     "score": 2.97
+    },
+    "765": {
+     "n": 76,
+     "days": 76,
+     "after": 56.6,
+     "right": 68,
+     "score": 1.61
+    },
+    "770": {
+     "n": 70,
+     "days": 70,
+     "after": 57.2,
+     "right": 71,
+     "score": 1.58
+    },
+    "775": {
+     "n": 72,
+     "days": 72,
+     "after": 64.1,
+     "right": 68,
+     "score": 0.96
+    },
+    "780": {
+     "n": 67,
+     "days": 67,
+     "after": -5.3,
+     "right": 63,
+     "score": -0.12
+    },
+    "785": {
+     "n": 64,
+     "days": 64,
+     "after": 29.8,
+     "right": 55,
+     "score": 0.36
+    },
+    "790": {
+     "n": 74,
+     "days": 74,
+     "after": -23.5,
+     "right": 51,
+     "score": -0.66
+    },
+    "795": {
+     "n": 72,
+     "days": 72,
+     "after": -63.4,
+     "right": 53,
+     "score": -1.46
+    },
+    "800": {
+     "n": 69,
+     "days": 69,
+     "after": 71.0,
+     "right": 67,
+     "score": 1.53
+    },
+    "805": {
+     "n": 68,
+     "days": 68,
+     "after": 6.8,
+     "right": 54,
+     "score": 0.16
+    },
+    "810": {
+     "n": 70,
+     "days": 70,
+     "after": -30.5,
+     "right": 54,
+     "score": -0.73
+    },
+    "815": {
+     "n": 66,
+     "days": 66,
+     "after": 50.8,
+     "right": 65,
+     "score": 1.37
+    },
+    "820": {
+     "n": 72,
+     "days": 72,
+     "after": 29.2,
+     "right": 60,
+     "score": 0.74
+    },
+    "825": {
+     "n": 72,
+     "days": 72,
+     "after": 0.8,
+     "right": 51,
+     "score": 0.02
+    },
+    "830": {
+     "n": 73,
+     "days": 73,
+     "after": 11.0,
+     "right": 52,
+     "score": 0.37
+    },
+    "835": {
+     "n": 68,
+     "days": 68,
+     "after": 61.0,
+     "right": 65,
+     "score": 1.95
+    },
+    "840": {
+     "n": 77,
+     "days": 77,
+     "after": 18.5,
+     "right": 65,
+     "score": 0.5
+    },
+    "845": {
+     "n": 83,
+     "days": 83,
+     "after": 90.3,
+     "right": 66,
+     "score": 2.21
+    },
+    "850": {
+     "n": 78,
+     "days": 78,
+     "after": 46.6,
+     "right": 54,
+     "score": 1.14
+    },
+    "855": {
+     "n": 79,
+     "days": 79,
+     "after": 89.2,
+     "right": 66,
+     "score": 2.32
+    },
+    "860": {
+     "n": 81,
+     "days": 81,
+     "after": 74.0,
+     "right": 62,
+     "score": 1.87
+    },
+    "865": {
+     "n": 72,
+     "days": 72,
+     "after": 41.2,
+     "right": 58,
+     "score": 1.23
+    },
+    "870": {
+     "n": 83,
+     "days": 83,
+     "after": 67.2,
+     "right": 66,
+     "score": 1.66
+    },
+    "875": {
+     "n": 88,
+     "days": 88,
+     "after": 48.2,
+     "right": 60,
+     "score": 1.43
+    },
+    "880": {
+     "n": 79,
+     "days": 79,
+     "after": 60.0,
+     "right": 61,
+     "score": 1.21
+    },
+    "885": {
+     "n": 78,
+     "days": 78,
+     "after": 34.4,
+     "right": 55,
+     "score": 0.72
+    },
+    "890": {
+     "n": 82,
+     "days": 82,
+     "after": 7.3,
+     "right": 48,
+     "score": 0.16
+    },
+    "895": {
+     "n": 81,
+     "days": 81,
+     "after": 74.3,
+     "right": 51,
+     "score": 1.33
+    }
+   },
+   "ADDED": "NO",
+   "added": {
+    "n": 450,
+    "days": 290,
+    "after": -35.5,
+    "right": 46,
+    "score": -1.89
+   },
+   "added_period": {
+    "early": {
+     "n": 113,
+     "days": 69,
+     "after": -58.9,
+     "right": 42,
+     "score": -1.73
+    },
+    "check": {
+     "n": 101,
+     "days": 72,
+     "after": -76.7,
+     "right": 50,
+     "score": -1.84
+    },
+    "build": {
+     "n": 236,
+     "days": 149,
+     "after": -6.7,
+     "right": 46,
+     "score": -0.26
+    }
+   },
+   "added_a_year": 57.3,
+   "added_year": {
+    "2017": {
+     "n": 4,
+     "days": 4,
+     "after": -0.1,
+     "right": 50,
+     "score": null
+    },
+    "2018": {
+     "n": 109,
+     "days": 65,
+     "after": -61.1,
+     "right": 42,
+     "score": -1.73
+    },
+    "2019": {
+     "n": 30,
+     "days": 22,
+     "after": 9.9,
+     "right": 53,
+     "score": 0.36
+    },
+    "2020": {
+     "n": 71,
+     "days": 50,
+     "after": -113.3,
+     "right": 48,
+     "score": -1.98
+    },
+    "2022": {
+     "n": 140,
+     "days": 82,
+     "after": -26.4,
+     "right": 41,
+     "score": -1.08
+    },
+    "2023": {
+     "n": 21,
+     "days": 18,
+     "after": -126.8,
+     "right": 38,
+     "score": -1.85
+    },
+    "2024": {
+     "n": 24,
+     "days": 17,
+     "after": 38.0,
+     "right": 67,
+     "score": 0.64
+    },
+    "2025": {
+     "n": 51,
+     "days": 32,
+     "after": 76.1,
+     "right": 51,
+     "score": 0.87
+    }
+   },
+   "added_new_days": {
+    "n": 292,
+    "days": 184,
+    "after": -7.6,
+    "right": 49,
+    "score": -0.34
+   },
+   "added_new_days_a_year": 23.4,
+   "other_times_near_a_35_signal": {
+    "n": 2614,
+    "days": 230,
+    "after": 68.3,
+    "right": 64,
+    "score": 4.55
+   },
+   "other_times_stand_alone": {
+    "n": 1003,
+    "days": 290,
+    "after": -30.5,
+    "right": 48,
+    "score": -1.48
+   },
+   "hourly": {
+    "n": 380,
+    "days": 237,
+    "after": 58.2,
+    "right": 63,
+    "score": 3.4
+   },
+   "hourly_period": {
+    "early": {
+     "n": 91,
+     "days": 54,
+     "after": 24.4,
+     "right": 60,
+     "score": 0.84
+    },
+    "check": {
+     "n": 146,
+     "days": 92,
+     "after": 72.7,
+     "right": 63,
+     "score": 2.19
+    },
+    "build": {
+     "n": 143,
+     "days": 91,
+     "after": 64.9,
+     "right": 64,
+     "score": 2.74
+    }
+   },
+   "hourly_a_year": 48.3,
+   "hourly_money_a_year": 2814,
+   "earliest_first": {
+    "n": 876,
+    "days": 421,
+    "after": 24.1,
+    "right": 55,
+    "score": 1.95
+   },
+   "earliest_first_period": {
+    "early": {
+     "n": 217,
+     "days": 93,
+     "after": 7.2,
+     "right": 54,
+     "score": 0.3
+    },
+    "check": {
+     "n": 263,
+     "days": 130,
+     "after": 19.1,
+     "right": 56,
+     "score": 0.79
+    },
+    "build": {
+     "n": 396,
+     "days": 198,
+     "after": 36.6,
+     "right": 54,
+     "score": 2.06
+    }
+   },
+   "earliest_first_a_year": 111.5,
+   "earliest_first_money_a_year": 2681,
+   "earliest_first_year": {
+    "2017": {
+     "n": 6,
+     "days": 6,
+     "after": 27.8,
+     "right": 67,
+     "score": null
+    },
+    "2018": {
+     "n": 211,
+     "days": 87,
+     "after": 6.6,
+     "right": 54,
+     "score": 0.26
+    },
+    "2019": {
+     "n": 66,
+     "days": 37,
+     "after": 28.5,
+     "right": 56,
+     "score": 1.27
+    },
+    "2020": {
+     "n": 197,
+     "days": 93,
+     "after": 15.9,
+     "right": 56,
+     "score": 0.51
+    },
+    "2022": {
+     "n": 234,
+     "days": 107,
+     "after": 22.6,
+     "right": 51,
+     "score": 1.14
+    },
+    "2023": {
+     "n": 38,
+     "days": 26,
+     "after": 3.5,
+     "right": 53,
+     "score": 0.07
+    },
+    "2024": {
+     "n": 43,
+     "days": 24,
+     "after": 33.6,
+     "right": 60,
+     "score": 1.0
+    },
+    "2025": {
+     "n": 81,
+     "days": 41,
+     "after": 94.2,
+     "right": 59,
+     "score": 1.68
+    }
+   },
+   "earliest_first_days_a_year": 53.6,
+   "hourly_days_a_year": 30.2
+  },
+  "card v3": {
+   "GRID": "MIXED",
+   "others_positive": 11,
+   "others_median": 36.7,
+   "filed_35": 76.1,
+   "phase": {
+    "0": {
+     "slots": 4,
+     "n": 198,
+     "days": 135,
+     "after": 16.5,
+     "right": 60,
+     "score": 0.67,
+     "period": {
+      "early": {
+       "n": 34,
+       "days": 23,
+       "after": -64.9,
+       "right": 59,
+       "score": -0.88
+      },
+      "check": {
+       "n": 49,
+       "days": 33,
+       "after": 67.5,
+       "right": 65,
+       "score": 1.2
+      },
+      "build": {
+       "n": 115,
+       "days": 79,
+       "after": 18.8,
+       "right": 58,
+       "score": 0.68
+      }
+     }
+    },
+    "5": {
+     "slots": 4,
+     "n": 222,
+     "days": 142,
+     "after": 82.3,
+     "right": 64,
+     "score": 2.82,
+     "period": {
+      "early": {
+       "n": 36,
+       "days": 23,
+       "after": 92.3,
+       "right": 67,
+       "score": 1.91
+      },
+      "check": {
+       "n": 58,
+       "days": 36,
+       "after": 29.2,
+       "right": 55,
+       "score": 0.45
+      },
+      "build": {
+       "n": 128,
+       "days": 83,
+       "after": 103.6,
+       "right": 66,
+       "score": 2.64
+      }
+     }
+    },
+    "10": {
+     "slots": 4,
+     "n": 230,
+     "days": 149,
+     "after": 36.7,
+     "right": 57,
+     "score": 1.8,
+     "period": {
+      "early": {
+       "n": 34,
+       "days": 23,
+       "after": 18.2,
+       "right": 56,
+       "score": 0.48
+      },
+      "check": {
+       "n": 61,
+       "days": 37,
+       "after": 3.3,
+       "right": 54,
+       "score": 0.07
+      },
+      "build": {
+       "n": 135,
+       "days": 89,
+       "after": 56.4,
+       "right": 59,
+       "score": 2.31
+      }
+     }
+    },
+    "15": {
+     "slots": 4,
+     "n": 241,
+     "days": 163,
+     "after": 34.0,
+     "right": 59,
+     "score": 1.58,
+     "period": {
+      "early": {
+       "n": 41,
+       "days": 29,
+       "after": -37.7,
+       "right": 51,
+       "score": -0.81
+      },
+      "check": {
+       "n": 66,
+       "days": 43,
+       "after": 71.2,
+       "right": 61,
+       "score": 1.37
+      },
+      "build": {
+       "n": 134,
+       "days": 91,
+       "after": 37.6,
+       "right": 61,
+       "score": 1.49
+      }
+     }
+    },
+    "20": {
+     "slots": 4,
+     "n": 228,
+     "days": 157,
+     "after": 55.6,
+     "right": 60,
+     "score": 2.91,
+     "period": {
+      "early": {
+       "n": 37,
+       "days": 26,
+       "after": 121.0,
+       "right": 73,
+       "score": 2.84
+      },
+      "check": {
+       "n": 66,
+       "days": 45,
+       "after": 24.5,
+       "right": 55,
+       "score": 0.65
+      },
+      "build": {
+       "n": 125,
+       "days": 86,
+       "after": 52.8,
+       "right": 59,
+       "score": 2.06
+      }
+     }
+    },
+    "25": {
+     "slots": 4,
+     "n": 209,
+     "days": 140,
+     "after": 39.3,
+     "right": 59,
+     "score": 2.01,
+     "period": {
+      "early": {
+       "n": 43,
+       "days": 28,
+       "after": -27.4,
+       "right": 44,
+       "score": -0.78
+      },
+      "check": {
+       "n": 57,
+       "days": 38,
+       "after": 54.1,
+       "right": 56,
+       "score": 1.2
+      },
+      "build": {
+       "n": 109,
+       "days": 74,
+       "after": 57.8,
+       "right": 66,
+       "score": 2.26
+      }
+     }
+    },
+    "30": {
+     "slots": 5,
+     "n": 270,
+     "days": 171,
+     "after": 31.2,
+     "right": 61,
+     "score": 1.48,
+     "period": {
+      "early": {
+       "n": 43,
+       "days": 24,
+       "after": -75.8,
+       "right": 47,
+       "score": -1.55
+      },
+      "check": {
+       "n": 69,
+       "days": 45,
+       "after": 59.4,
+       "right": 65,
+       "score": 1.1
+      },
+      "build": {
+       "n": 158,
+       "days": 102,
+       "after": 48.0,
+       "right": 63,
+       "score": 2.07
+      }
+     }
+    },
+    "35": {
+     "slots": 5,
+     "n": 268,
+     "days": 158,
+     "after": 76.1,
+     "right": 65,
+     "score": 4.03,
+     "period": {
+      "early": {
+       "n": 38,
+       "days": 22,
+       "after": 32.3,
+       "right": 61,
+       "score": 0.65
+      },
+      "check": {
+       "n": 72,
+       "days": 41,
+       "after": 122.0,
+       "right": 67,
+       "score": 3.36
+      },
+      "build": {
+       "n": 158,
+       "days": 95,
+       "after": 65.7,
+       "right": 65,
+       "score": 2.71
+      }
+     }
+    },
+    "40": {
+     "slots": 5,
+     "n": 259,
+     "days": 156,
+     "after": 64.7,
+     "right": 65,
+     "score": 3.59,
+     "period": {
+      "early": {
+       "n": 38,
+       "days": 22,
+       "after": 31.7,
+       "right": 63,
+       "score": 0.7
+      },
+      "check": {
+       "n": 71,
+       "days": 42,
+       "after": 123.8,
+       "right": 76,
+       "score": 4.5
+      },
+      "build": {
+       "n": 150,
+       "days": 92,
+       "after": 45.0,
+       "right": 61,
+       "score": 1.8
+      }
+     }
+    },
+    "45": {
+     "slots": 5,
+     "n": 265,
+     "days": 166,
+     "after": 34.8,
+     "right": 59,
+     "score": 1.63,
+     "period": {
+      "early": {
+       "n": 48,
+       "days": 30,
+       "after": 37.5,
+       "right": 50,
+       "score": 0.86
+      },
+      "check": {
+       "n": 70,
+       "days": 43,
+       "after": 67.3,
+       "right": 69,
+       "score": 1.15
+      },
+      "build": {
+       "n": 147,
+       "days": 93,
+       "after": 18.4,
+       "right": 58,
+       "score": 0.83
+      }
+     }
+    },
+    "50": {
+     "slots": 5,
+     "n": 252,
+     "days": 156,
+     "after": 36.6,
+     "right": 60,
+     "score": 2.06,
+     "period": {
+      "early": {
+       "n": 41,
+       "days": 25,
+       "after": 25.1,
+       "right": 66,
+       "score": 0.62
+      },
+      "check": {
+       "n": 70,
+       "days": 44,
+       "after": 71.3,
+       "right": 67,
+       "score": 1.89
+      },
+      "build": {
+       "n": 141,
+       "days": 87,
+       "after": 22.8,
+       "right": 55,
+       "score": 1.0
+      }
+     }
+    },
+    "55": {
+     "slots": 5,
+     "n": 251,
+     "days": 152,
+     "after": 48.5,
+     "right": 61,
+     "score": 1.83,
+     "period": {
+      "early": {
+       "n": 41,
+       "days": 23,
+       "after": 34.0,
+       "right": 68,
+       "score": 0.63
+      },
+      "check": {
+       "n": 73,
+       "days": 46,
+       "after": 96.6,
+       "right": 66,
+       "score": 1.95
+      },
+      "build": {
+       "n": 137,
+       "days": 83,
+       "after": 27.3,
+       "right": 55,
+       "score": 0.74
+      }
+     }
+    }
+   },
+   "time": {
+    "630": {
+     "n": 51,
+     "days": 51,
+     "after": 99.1,
+     "right": 67,
+     "score": 1.93
+    },
+    "635": {
+     "n": 48,
+     "days": 48,
+     "after": 153.4,
+     "right": 69,
+     "score": 2.72
+    },
+    "640": {
+     "n": 49,
+     "days": 49,
+     "after": 117.4,
+     "right": 67,
+     "score": 1.97
+    },
+    "645": {
+     "n": 51,
+     "days": 51,
+     "after": -24.1,
+     "right": 47,
+     "score": -0.39
+    },
+    "650": {
+     "n": 38,
+     "days": 38,
+     "after": 70.1,
+     "right": 66,
+     "score": 1.64
+    },
+    "655": {
+     "n": 50,
+     "days": 50,
+     "after": 22.1,
+     "right": 58,
+     "score": 0.41
+    },
+    "660": {
+     "n": 46,
+     "days": 46,
+     "after": -18.5,
+     "right": 50,
+     "score": -0.42
+    },
+    "665": {
+     "n": 51,
+     "days": 51,
+     "after": 53.0,
+     "right": 61,
+     "score": 1.1
+    },
+    "670": {
+     "n": 58,
+     "days": 58,
+     "after": 29.8,
+     "right": 53,
+     "score": 0.52
+    },
+    "675": {
+     "n": 62,
+     "days": 62,
+     "after": 20.6,
+     "right": 53,
+     "score": 0.44
+    },
+    "680": {
+     "n": 52,
+     "days": 52,
+     "after": 21.1,
+     "right": 50,
+     "score": 0.54
+    },
+    "685": {
+     "n": 44,
+     "days": 44,
+     "after": 68.9,
+     "right": 61,
+     "score": 1.72
+    },
+    "690": {
+     "n": 48,
+     "days": 48,
+     "after": -21.0,
+     "right": 48,
+     "score": -0.48
+    },
+    "695": {
+     "n": 59,
+     "days": 59,
+     "after": 77.8,
+     "right": 64,
+     "score": 2.23
+    },
+    "700": {
+     "n": 55,
+     "days": 55,
+     "after": 30.2,
+     "right": 58,
+     "score": 0.67
+    },
+    "705": {
+     "n": 50,
+     "days": 50,
+     "after": 52.8,
+     "right": 66,
+     "score": 1.71
+    },
+    "710": {
+     "n": 52,
+     "days": 52,
+     "after": 60.3,
+     "right": 71,
+     "score": 1.8
+    },
+    "715": {
+     "n": 43,
+     "days": 43,
+     "after": 76.1,
+     "right": 67,
+     "score": 1.55
+    },
+    "720": {
+     "n": 44,
+     "days": 44,
+     "after": 75.5,
+     "right": 64,
+     "score": 1.41
+    },
+    "725": {
+     "n": 56,
+     "days": 56,
+     "after": 95.4,
+     "right": 59,
+     "score": 2.15
+    },
+    "730": {
+     "n": 57,
+     "days": 57,
+     "after": 45.4,
+     "right": 63,
+     "score": 0.75
+    },
+    "735": {
+     "n": 66,
+     "days": 66,
+     "after": 59.2,
+     "right": 59,
+     "score": 1.48
+    },
+    "740": {
+     "n": 63,
+     "days": 63,
+     "after": 48.6,
+     "right": 60,
+     "score": 1.17
+    },
+    "745": {
+     "n": 53,
+     "days": 53,
+     "after": 35.1,
+     "right": 57,
+     "score": 0.86
+    },
+    "750": {
+     "n": 51,
+     "days": 51,
+     "after": 37.7,
+     "right": 67,
+     "score": 0.79
+    },
+    "755": {
+     "n": 54,
+     "days": 54,
+     "after": 43.9,
+     "right": 61,
+     "score": 1.0
+    },
+    "760": {
+     "n": 49,
+     "days": 49,
+     "after": 58.5,
+     "right": 73,
+     "score": 1.45
+    },
+    "765": {
+     "n": 54,
+     "days": 54,
+     "after": 41.4,
+     "right": 65,
+     "score": 0.92
+    },
+    "770": {
+     "n": 48,
+     "days": 48,
+     "after": 16.3,
+     "right": 65,
+     "score": 0.35
+    },
+    "775": {
+     "n": 51,
+     "days": 51,
+     "after": 78.7,
+     "right": 67,
+     "score": 0.9
+    },
+    "780": {
+     "n": 47,
+     "days": 47,
+     "after": 11.1,
+     "right": 66,
+     "score": 0.21
+    },
+    "785": {
+     "n": 55,
+     "days": 55,
+     "after": 64.7,
+     "right": 62,
+     "score": 0.69
+    },
+    "790": {
+     "n": 63,
+     "days": 63,
+     "after": 9.6,
+     "right": 57,
+     "score": 0.25
+    },
+    "795": {
+     "n": 58,
+     "days": 58,
+     "after": -24.1,
+     "right": 60,
+     "score": -0.49
+    },
+    "800": {
+     "n": 59,
+     "days": 59,
+     "after": 102.2,
+     "right": 71,
+     "score": 2.03
+    },
+    "805": {
+     "n": 60,
+     "days": 60,
+     "after": 28.7,
+     "right": 58,
+     "score": 0.61
+    },
+    "810": {
+     "n": 62,
+     "days": 62,
+     "after": -11.3,
+     "right": 55,
+     "score": -0.25
+    },
+    "815": {
+     "n": 51,
+     "days": 51,
+     "after": 84.7,
+     "right": 69,
+     "score": 1.98
+    },
+    "820": {
+     "n": 55,
+     "days": 55,
+     "after": 83.2,
+     "right": 65,
+     "score": 1.98
+    },
+    "825": {
+     "n": 56,
+     "days": 56,
+     "after": 35.1,
+     "right": 55,
+     "score": 0.86
+    },
+    "830": {
+     "n": 58,
+     "days": 58,
+     "after": 0.0,
+     "right": 50,
+     "score": 0.0
+    },
+    "835": {
+     "n": 53,
+     "days": 53,
+     "after": 39.6,
+     "right": 62,
+     "score": 1.06
+    },
+    "840": {
+     "n": 61,
+     "days": 61,
+     "after": 4.4,
+     "right": 61,
+     "score": 0.1
+    },
+    "845": {
+     "n": 60,
+     "days": 60,
+     "after": 111.3,
+     "right": 72,
+     "score": 2.65
+    },
+    "850": {
+     "n": 52,
+     "days": 52,
+     "after": 67.5,
+     "right": 56,
+     "score": 1.33
+    },
+    "855": {
+     "n": 55,
+     "days": 55,
+     "after": 80.0,
+     "right": 65,
+     "score": 1.79
+    },
+    "860": {
+     "n": 54,
+     "days": 54,
+     "after": 46.4,
+     "right": 57,
+     "score": 1.09
+    },
+    "865": {
+     "n": 52,
+     "days": 52,
+     "after": 30.7,
+     "right": 60,
+     "score": 0.77
+    },
+    "870": {
+     "n": 58,
+     "days": 58,
+     "after": 54.5,
+     "right": 67,
+     "score": 1.06
+    },
+    "875": {
+     "n": 56,
+     "days": 56,
+     "after": 31.1,
+     "right": 61,
+     "score": 0.78
+    },
+    "880": {
+     "n": 51,
+     "days": 51,
+     "after": 37.1,
+     "right": 63,
+     "score": 0.65
+    },
+    "885": {
+     "n": 54,
+     "days": 54,
+     "after": 66.6,
+     "right": 63,
+     "score": 1.18
+    },
+    "890": {
+     "n": 56,
+     "days": 56,
+     "after": 47.3,
+     "right": 54,
+     "score": 0.73
+    },
+    "895": {
+     "n": 54,
+     "days": 54,
+     "after": 31.3,
+     "right": 50,
+     "score": 0.44
+    }
+   },
+   "ADDED": "NO",
+   "added": {
+    "n": 430,
+    "days": 254,
+    "after": -3.0,
+    "right": 49,
+    "score": -0.15
+   },
+   "added_period": {
+    "early": {
+     "n": 87,
+     "days": 49,
+     "after": -54.5,
+     "right": 40,
+     "score": -1.2
+    },
+    "check": {
+     "n": 97,
+     "days": 56,
+     "after": -27.2,
+     "right": 55,
+     "score": -0.56
+    },
+    "build": {
+     "n": 246,
+     "days": 149,
+     "after": 24.7,
+     "right": 49,
+     "score": 0.98
+    }
+   },
+   "added_a_year": 54.7,
+   "added_year": {
+    "2017": {
+     "n": 1,
+     "days": 1,
+     "after": -20.2,
+     "right": 0,
+     "score": null
+    },
+    "2018": {
+     "n": 86,
+     "days": 48,
+     "after": -54.9,
+     "right": 41,
+     "score": -1.2
+    },
+    "2019": {
+     "n": 24,
+     "days": 19,
+     "after": -25.0,
+     "right": 46,
+     "score": -0.69
+    },
+    "2020": {
+     "n": 73,
+     "days": 37,
+     "after": -27.9,
+     "right": 58,
+     "score": -0.44
+    },
+    "2022": {
+     "n": 148,
+     "days": 85,
+     "after": 10.3,
+     "right": 47,
+     "score": 0.4
+    },
+    "2023": {
+     "n": 23,
+     "days": 20,
+     "after": -124.6,
+     "right": 35,
+     "score": -2.01
+    },
+    "2024": {
+     "n": 26,
+     "days": 16,
+     "after": 73.0,
+     "right": 69,
+     "score": 1.71
+    },
+    "2025": {
+     "n": 49,
+     "days": 28,
+     "after": 112.8,
+     "right": 53,
+     "score": 1.26
+    }
+   },
+   "added_new_days": {
+    "n": 319,
+    "days": 181,
+    "after": 21.0,
+    "right": 52,
+    "score": 0.91
+   },
+   "added_new_days_a_year": 23.0,
+   "other_times_near_a_35_signal": {
+    "n": 1744,
+    "days": 148,
+    "after": 67.8,
+    "right": 66,
+    "score": 4.57
+   },
+   "other_times_stand_alone": {
+    "n": 881,
+    "days": 254,
+    "after": -3.9,
+    "right": 49,
+    "score": -0.16
+   },
+   "hourly": {
+    "n": 268,
+    "days": 158,
+    "after": 76.1,
+    "right": 65,
+    "score": 4.03
+   },
+   "hourly_period": {
+    "early": {
+     "n": 38,
+     "days": 22,
+     "after": 32.3,
+     "right": 61,
+     "score": 0.65
+    },
+    "check": {
+     "n": 72,
+     "days": 41,
+     "after": 122.0,
+     "right": 67,
+     "score": 3.36
+    },
+    "build": {
+     "n": 158,
+     "days": 95,
+     "after": 65.7,
+     "right": 65,
+     "score": 2.71
+    }
+   },
+   "hourly_a_year": 34.1,
+   "hourly_money_a_year": 2594,
+   "earliest_first": {
+    "n": 722,
+    "days": 339,
+    "after": 37.3,
+    "right": 55,
+    "score": 2.61
+   },
+   "earliest_first_period": {
+    "early": {
+     "n": 129,
+     "days": 59,
+     "after": -18.5,
+     "right": 48,
+     "score": -0.51
+    },
+    "check": {
+     "n": 175,
+     "days": 82,
+     "after": 32.5,
+     "right": 57,
+     "score": 1.0
+    },
+    "build": {
+     "n": 418,
+     "days": 198,
+     "after": 56.5,
+     "right": 56,
+     "score": 3.29
+    }
+   },
+   "earliest_first_a_year": 91.9,
+   "earliest_first_money_a_year": 3427,
+   "earliest_first_year": {
+    "2017": {
+     "n": 1,
+     "days": 1,
+     "after": -20.2,
+     "right": 0,
+     "score": null
+    },
+    "2018": {
+     "n": 128,
+     "days": 58,
+     "after": -18.5,
+     "right": 48,
+     "score": -0.51
+    },
+    "2019": {
+     "n": 49,
+     "days": 28,
+     "after": 39.8,
+     "right": 55,
+     "score": 1.32
+    },
+    "2020": {
+     "n": 126,
+     "days": 54,
+     "after": 29.6,
+     "right": 58,
+     "score": 0.68
+    },
+    "2022": {
+     "n": 249,
+     "days": 111,
+     "after": 44.9,
+     "right": 53,
+     "score": 2.25
+    },
+    "2023": {
+     "n": 40,
+     "days": 27,
+     "after": 4.7,
+     "right": 50,
+     "score": 0.09
+    },
+    "2024": {
+     "n": 46,
+     "days": 23,
+     "after": 64.1,
+     "right": 65,
+     "score": 2.62
+    },
+    "2025": {
+     "n": 83,
+     "days": 37,
+     "after": 112.3,
+     "right": 63,
+     "score": 2.05
+    }
+   },
+   "earliest_first_days_a_year": 43.1,
+   "hourly_days_a_year": 20.1
+  }
+ },
+ "B": {
+  "coverage": {
+   "rows": 13221,
+   "with_measure": 13221
+  },
+  "cuts": {
+   "585": 0.0032214396707608084,
+   "590": 0.0034772226142096452,
+   "595": 0.0036436935074709866,
+   "600": 0.0037725217724333335,
+   "605": 0.003958095631135409,
+   "610": 0.004050902367299536,
+   "615": 0.004180910326911084,
+   "620": 0.004332928203702754,
+   "625": 0.004413121906290464
+  },
+  "baseline_every_busy_early_slot": {
+   "n": 3580,
+   "days": 489,
+   "after": 6.4,
+   "right": 53,
+   "score": 0.35
+  },
+  "baseline_every_early_slot": {
+   "n": 13221,
+   "days": 1469,
+   "after": -5.6,
+   "right": 53,
+   "score": -0.91
+  },
+  "1 point": {
+   "WORD": "LEANS",
+   "first_signal": {
+    "n": 206,
+    "days": 206,
+    "after": 37.6,
+    "right": 57,
+    "score": 1.17
+   },
+   "period": {
+    "check": {
+     "n": 97,
+     "days": 97,
+     "after": 74.5,
+     "right": 60,
+     "score": 1.35
+    },
+    "build": {
+     "n": 109,
+     "days": 109,
+     "after": 4.8,
+     "right": 54,
+     "score": 0.14
+    }
+   },
+   "a_year": 35.3,
+   "year": {
+    "2019": {
+     "n": 23,
+     "days": 23,
+     "after": 135.1,
+     "right": 74,
+     "score": 2.79
+    },
+    "2020": {
+     "n": 74,
+     "days": 74,
+     "after": 55.6,
+     "right": 55,
+     "score": 0.79
+    },
+    "2022": {
+     "n": 70,
+     "days": 70,
+     "after": 1.1,
+     "right": 51,
+     "score": 0.02
+    },
+    "2023": {
+     "n": 9,
+     "days": 9,
+     "after": -110.4,
+     "right": 33,
+     "score": null
+    },
+    "2024": {
+     "n": 9,
+     "days": 9,
+     "after": 171.6,
+     "right": 78,
+     "score": null
+    },
+    "2025": {
+     "n": 21,
+     "days": 21,
+     "after": -5.0,
+     "right": 62,
+     "score": -0.12
+    }
+   },
+   "slot": {
+    "585": {
+     "n": 69,
+     "days": 69,
+     "after": 73.4,
+     "right": 64,
+     "score": 1.31
+    },
+    "590": {
+     "n": 22,
+     "days": 22,
+     "after": 130.5,
+     "right": 64,
+     "score": 1.06
+    },
+    "595": {
+     "n": 22,
+     "days": 22,
+     "after": -136.3,
+     "right": 36,
+     "score": -1.51
+    },
+    "600": {
+     "n": 18,
+     "days": 18,
+     "after": 108.6,
+     "right": 67,
+     "score": null
+    },
+    "605": {
+     "n": 26,
+     "days": 26,
+     "after": -31.4,
+     "right": 35,
+     "score": -0.31
+    },
+    "610": {
+     "n": 17,
+     "days": 17,
+     "after": 28.4,
+     "right": 71,
+     "score": null
+    },
+    "615": {
+     "n": 17,
+     "days": 17,
+     "after": -9.5,
+     "right": 59,
+     "score": null
+    },
+    "620": {
+     "n": 8,
+     "days": 8,
+     "after": 238.8,
+     "right": 75,
+     "score": null
+    },
+    "625": {
+     "n": 7,
+     "days": 7,
+     "after": -80.3,
+     "right": 29,
+     "score": null
+    }
+   },
+   "all_signals": {
+    "n": 593,
+    "days": 206,
+    "after": 34.2,
+    "right": 58,
+    "score": 0.91
+   },
+   "with_1035_signal": {
+    "n": 61,
+    "days": 61,
+    "after": 211.3,
+    "right": 74,
+    "score": 3.71
+   },
+   "without_1035_signal": {
+    "n": 145,
+    "days": 145,
+    "after": -35.5,
+    "right": 50,
+    "score": -0.95
+   },
+   "no_busy_condition_first_signal": {
+    "n": 537,
+    "days": 537,
+    "after": 14.2,
+    "right": 56,
+    "score": 1.02
+   },
+   "no_busy_period": {
+    "check": {
+     "n": 294,
+     "days": 294,
+     "after": 25.4,
+     "right": 57,
+     "score": 1.25
+    },
+    "build": {
+     "n": 243,
+     "days": 243,
+     "after": 0.6,
+     "right": 55,
+     "score": 0.03
+    }
+   }
+  },
+  "card v3": {
+   "WORD": "LEANS",
+   "first_signal": {
+    "n": 178,
+    "days": 178,
+    "after": 53.1,
+    "right": 58,
+    "score": 1.58
+   },
+   "period": {
+    "check": {
+     "n": 56,
+     "days": 56,
+     "after": 143.4,
+     "right": 66,
+     "score": 1.85
+    },
+    "build": {
+     "n": 122,
+     "days": 122,
+     "after": 11.6,
+     "right": 55,
+     "score": 0.35
+    }
+   },
+   "a_year": 30.5,
+   "year": {
+    "2019": {
+     "n": 15,
+     "days": 15,
+     "after": 164.5,
+     "right": 80,
+     "score": null
+    },
+    "2020": {
+     "n": 41,
+     "days": 41,
+     "after": 135.6,
+     "right": 61,
+     "score": 1.31
+    },
+    "2022": {
+     "n": 80,
+     "days": 80,
+     "after": 1.4,
+     "right": 52,
+     "score": 0.03
+    },
+    "2023": {
+     "n": 11,
+     "days": 11,
+     "after": -65.0,
+     "right": 36,
+     "score": null
+    },
+    "2024": {
+     "n": 9,
+     "days": 9,
+     "after": 197.1,
+     "right": 78,
+     "score": null
+    },
+    "2025": {
+     "n": 22,
+     "days": 22,
+     "after": 11.2,
+     "right": 64,
+     "score": 0.27
+    }
+   },
+   "slot": {
+    "585": {
+     "n": 57,
+     "days": 57,
+     "after": 86.9,
+     "right": 63,
+     "score": 1.5
+    },
+    "590": {
+     "n": 20,
+     "days": 20,
+     "after": 154.8,
+     "right": 70,
+     "score": 1.18
+    },
+    "595": {
+     "n": 21,
+     "days": 21,
+     "after": -100.7,
+     "right": 33,
+     "score": -1.16
+    },
+    "600": {
+     "n": 19,
+     "days": 19,
+     "after": -5.9,
+     "right": 53,
+     "score": null
+    },
+    "605": {
+     "n": 19,
+     "days": 19,
+     "after": 50.2,
+     "right": 47,
+     "score": null
+    },
+    "610": {
+     "n": 12,
+     "days": 12,
+     "after": -33.9,
+     "right": 67,
+     "score": null
+    },
+    "615": {
+     "n": 13,
+     "days": 13,
+     "after": 0.1,
+     "right": 69,
+     "score": null
+    },
+    "620": {
+     "n": 7,
+     "days": 7,
+     "after": 389.6,
+     "right": 86,
+     "score": null
+    },
+    "625": {
+     "n": 10,
+     "days": 10,
+     "after": 35.0,
+     "right": 50,
+     "score": null
+    }
+   },
+   "all_signals": {
+    "n": 482,
+    "days": 178,
+    "after": 42.9,
+    "right": 60,
+    "score": 1.18
+   },
+   "with_1035_signal": {
+    "n": 39,
+    "days": 39,
+    "after": 237.7,
+    "right": 79,
+    "score": 3.98
+   },
+   "without_1035_signal": {
+    "n": 139,
+    "days": 139,
+    "after": 1.3,
+    "right": 53,
+    "score": 0.03
+   },
+   "no_busy_condition_first_signal": {
+    "n": 381,
+    "days": 381,
+    "after": 31.4,
+    "right": 58,
+    "score": 1.8
+   },
+   "no_busy_period": {
+    "check": {
+     "n": 115,
+     "days": 115,
+     "after": 88.6,
+     "right": 65,
+     "score": 2.2
+    },
+    "build": {
+     "n": 266,
+     "days": 266,
+     "after": 6.7,
+     "right": 55,
+     "score": 0.38
+    }
+   }
+  }
+ }
+}

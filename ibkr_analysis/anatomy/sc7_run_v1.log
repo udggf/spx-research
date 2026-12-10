@@ -1,0 +1,38 @@
+06:45:01 spy days 1749 half 13
+06:45:02 es
+06:45:19 moomoo
+06:45:55 opra expiry days 1036
+06:45:55 flow, calendars, gamma
+06:45:57 minute-level done 57
+06:46:08 1m factors 23 68
+06:46:10 5m factors 40 71
+06:46:11 15m factors 37 72
+06:46:15 30m factors 34 75
+06:46:16 60m factors 33 76
+06:46:16 daily factors 77
+06:46:17 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 77
+06:46:17 fs2 build done 1749 days 77
+06:46:18 daily factors 79
+06:46:30 intraday T01-T30 90
+06:46:52 skew days 1036 112
+06:46:56 T34-T40 116
+06:47:15 T41-C55 135
+06:47:19 bar-series factors 139
+06:48:34 table (112840, 673) columns 673 finite share 0.912 214
+06:49:11 A|H60|all NOT RESOLVED 1.6545 [-0.34, 3.649] 0.051983607029732704
+06:49:31 B|H60|all FAIL -1.0589 [-5.337, 3.219] 0.6862116850003807
+06:49:31 summary {'PASS': 0, 'FAIL': 1, 'NOT RESOLVED': 1}
+06:49:34 priced days 50 274
+06:49:36 priced days 100 276
+06:49:40 priced days 150 280
+06:49:42 priced days 200 282
+06:49:45 priced days 250 285
+06:49:48 priced days 300 288
+06:49:52 priced days 350 292
+06:49:56 priced days 400 296
+06:49:58 priced 422 days 8349 times 298
+06:49:58 option look A ATM CLEAR LOSS {'n': 1044, 'days': 360, 'mean_pct': -5.38, 't': -3.11, 'median_pct': -11.12, 'win_pct': 40.9, 'se_pct': 1.728, 'range95_pct': [-8.77, -1.99]} base -8.3 diff {'difference_pct': 2.92, 'se_pct': 1.323, 't': 2.21, 'days': 422}
+06:49:59 option look A ITM1 UNCLEAR {'n': 1044, 'days': 360, 'mean_pct': -1.81, 't': -1.6, 'median_pct': -1.69, 'win_pct': 46.9, 'se_pct': 1.128, 'range95_pct': [-4.02, 0.41]} base -3.06 diff {'difference_pct': 1.26, 'se_pct': 0.853, 't': 1.47, 'days': 422}
+06:49:59 option look B ATM CLEAR LOSS {'n': 668, 'days': 256, 'mean_pct': -6.04, 't': -2.61, 'median_pct': -14.31, 'win_pct': 40.0, 'se_pct': 2.314, 'range95_pct': [-10.57, -1.5]} base -7.24 diff {'difference_pct': 1.21, 'se_pct': 1.9, 't': 0.64, 'days': 319}
+06:49:59 option look B ITM1 CLEAR LOSS {'n': 668, 'days': 256, 'mean_pct': -3.71, 't': -2.37, 'median_pct': -4.61, 'win_pct': 44.3, 'se_pct': 1.564, 'range95_pct': [-6.77, -0.64]} base -3.43 diff {'difference_pct': -0.28, 'se_pct': 1.268, 't': -0.22, 'days': 319}
+06:49:59 option look words {'A|ATM': 'CLEAR LOSS', 'A|ITM1': 'UNCLEAR', 'B|ATM': 'CLEAR LOSS', 'B|ITM1': 'CLEAR LOSS'}

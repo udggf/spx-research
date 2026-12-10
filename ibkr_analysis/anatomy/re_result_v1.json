@@ -1,0 +1,637 @@
+{
+ "spy_reference": {
+  "n": 78,
+  "days": 67,
+  "after": 52.3,
+  "right": 65,
+  "score": 1.35
+ },
+ "funds": {
+  "DIA": {
+   "WORD": "NO",
+   "new_rows": {
+    "n": 41,
+    "days": 36,
+    "after": 4.3,
+    "right": 66,
+    "score": 0.16
+   },
+   "period": {
+    "check": {
+     "n": 23,
+     "days": 20,
+     "after": 12.5,
+     "right": 61,
+     "score": 0.35
+    },
+    "build": {
+     "n": 18,
+     "days": 16,
+     "after": -6.2,
+     "right": 72,
+     "score": null
+    }
+   },
+   "all_rows": {
+    "n": 76,
+    "days": 65,
+    "after": 26.6,
+    "right": 62,
+    "score": 0.88
+   },
+   "shared_rows": {
+    "n": 35,
+    "days": 32,
+    "after": 52.8,
+    "right": 57,
+    "score": 0.91
+   },
+   "morning": {
+    "n": 23,
+    "days": 23,
+    "after": -5.7,
+    "right": 65,
+    "score": -0.14
+   },
+   "afternoon": {
+    "n": 18,
+    "days": 18,
+    "after": 17.0,
+    "right": 67,
+    "score": null
+   },
+   "slot": {
+    "695": {
+     "n": 12,
+     "days": 12,
+     "after": -4.3,
+     "right": 67,
+     "score": null
+    },
+    "755": {
+     "n": 11,
+     "days": 11,
+     "after": -7.2,
+     "right": 64,
+     "score": null
+    },
+    "815": {
+     "n": 5,
+     "days": 5,
+     "after": 26.8,
+     "right": 80,
+     "score": null
+    },
+    "875": {
+     "n": 13,
+     "days": 13,
+     "after": 13.3,
+     "right": 62,
+     "score": null
+    }
+   },
+   "year": {
+    "2019": {
+     "n": 3,
+     "days": 3,
+     "after": 2.3,
+     "right": 33,
+     "score": null
+    },
+    "2020": {
+     "n": 20,
+     "days": 17,
+     "after": 14.1,
+     "right": 65,
+     "score": 0.36
+    },
+    "2022": {
+     "n": 15,
+     "days": 13,
+     "after": -20.1,
+     "right": 67,
+     "score": null
+    },
+    "2023": {
+     "n": 2,
+     "days": 2,
+     "after": 42.0,
+     "right": 100,
+     "score": null
+    },
+    "2025": {
+     "n": 1,
+     "days": 1,
+     "after": 104.5,
+     "right": 100,
+     "score": null
+    }
+   },
+   "fall": {
+    "over 200c": {
+     "n": 14,
+     "days": 13,
+     "after": -32.5,
+     "right": 50,
+     "score": null
+    },
+    "100-200c": {
+     "n": 15,
+     "days": 13,
+     "after": 63.5,
+     "right": 80,
+     "score": null
+    },
+    "50-100c": {
+     "n": 7,
+     "days": 7,
+     "after": -106.0,
+     "right": 57,
+     "score": null
+    },
+    "under 50c": {
+     "n": 5,
+     "days": 5,
+     "after": 84.2,
+     "right": 80,
+     "score": null
+    }
+   },
+   "regime": {
+    "2024-25 (trend not labelled), VIX <= 20": {
+     "n": 1,
+     "days": 1,
+     "after": 104.5,
+     "right": 100,
+     "score": null
+    },
+    "above 200d, VIX <= 20": {
+     "n": 4,
+     "days": 4,
+     "after": 1.8,
+     "right": 50,
+     "score": null
+    },
+    "above 200d, VIX > 20": {
+     "n": 13,
+     "days": 10,
+     "after": 51.3,
+     "right": 69,
+     "score": null
+    },
+    "below 200d, VIX <= 20": {
+     "n": 1,
+     "days": 1,
+     "after": -91.6,
+     "right": 0,
+     "score": null
+    },
+    "below 200d, VIX > 20": {
+     "n": 22,
+     "days": 20,
+     "after": -23.2,
+     "right": 68,
+     "score": -0.56
+    }
+   },
+   "not_already_a_1_point_buy": {
+    "n": 30,
+    "days": 28,
+    "after": -1.0,
+    "right": 67,
+    "score": -0.04
+   },
+   "those_a_year": 5.1,
+   "days_new_to_the_funds_1_point_record_a_year": 0.0,
+   "beside_prev_buy_in_profit_bought_next_hour": {
+    "n": 136,
+    "days": 116,
+    "after": -1.2,
+    "right": 54,
+    "score": -0.04
+   },
+   "beside_every_row_bought": {
+    "n": 7345,
+    "days": 1469,
+    "after": -7.8,
+    "right": 52,
+    "score": -3.05
+   }
+  },
+  "QQQ": {
+   "WORD": "TOO FEW",
+   "new_rows": {
+    "n": 39,
+    "days": 34,
+    "after": -144.1,
+    "right": 38,
+    "score": -2.65
+   },
+   "period": {
+    "check": {
+     "n": 15,
+     "days": 12,
+     "after": -208.7,
+     "right": 40,
+     "score": null
+    },
+    "build": {
+     "n": 24,
+     "days": 22,
+     "after": -103.6,
+     "right": 38,
+     "score": -2.16
+    }
+   },
+   "all_rows": {
+    "n": 73,
+    "days": 62,
+    "after": -58.8,
+    "right": 52,
+    "score": -1.28
+   },
+   "shared_rows": {
+    "n": 34,
+    "days": 32,
+    "after": 38.9,
+    "right": 68,
+    "score": 0.55
+   },
+   "morning": {
+    "n": 23,
+    "days": 23,
+    "after": -110.9,
+    "right": 39,
+    "score": -1.54
+   },
+   "afternoon": {
+    "n": 16,
+    "days": 14,
+    "after": -191.7,
+    "right": 38,
+    "score": null
+   },
+   "slot": {
+    "695": {
+     "n": 12,
+     "days": 12,
+     "after": -143.8,
+     "right": 42,
+     "score": null
+    },
+    "755": {
+     "n": 11,
+     "days": 11,
+     "after": -75.1,
+     "right": 36,
+     "score": null
+    },
+    "815": {
+     "n": 5,
+     "days": 5,
+     "after": -301.0,
+     "right": 20,
+     "score": null
+    },
+    "875": {
+     "n": 11,
+     "days": 11,
+     "after": -142.0,
+     "right": 45,
+     "score": null
+    }
+   },
+   "year": {
+    "2019": {
+     "n": 1,
+     "days": 1,
+     "after": 413.1,
+     "right": 100,
+     "score": null
+    },
+    "2020": {
+     "n": 14,
+     "days": 11,
+     "after": -253.2,
+     "right": 36,
+     "score": null
+    },
+    "2022": {
+     "n": 22,
+     "days": 20,
+     "after": -88.5,
+     "right": 41,
+     "score": -1.77
+    },
+    "2023": {
+     "n": 2,
+     "days": 2,
+     "after": -270.0,
+     "right": 0,
+     "score": null
+    }
+   },
+   "fall": {
+    "over 200c": {
+     "n": 25,
+     "days": 22,
+     "after": -132.3,
+     "right": 40,
+     "score": -1.98
+    },
+    "100-200c": {
+     "n": 5,
+     "days": 5,
+     "after": -72.4,
+     "right": 40,
+     "score": null
+    },
+    "50-100c": {
+     "n": 4,
+     "days": 4,
+     "after": -343.9,
+     "right": 25,
+     "score": null
+    },
+    "under 50c": {
+     "n": 5,
+     "days": 5,
+     "after": -114.7,
+     "right": 40,
+     "score": null
+    }
+   },
+   "regime": {
+    "above 200d, VIX > 20": {
+     "n": 14,
+     "days": 11,
+     "after": -183.8,
+     "right": 36,
+     "score": null
+    },
+    "below 200d, VIX <= 20": {
+     "n": 2,
+     "days": 1,
+     "after": -216.3,
+     "right": 0,
+     "score": null
+    },
+    "below 200d, VIX > 20": {
+     "n": 23,
+     "days": 22,
+     "after": -113.6,
+     "right": 43,
+     "score": -1.89
+    }
+   },
+   "not_already_a_1_point_buy": {
+    "n": 30,
+    "days": 29,
+    "after": -124.5,
+    "right": 47,
+    "score": -1.84
+   },
+   "those_a_year": 5.1,
+   "days_new_to_the_funds_1_point_record_a_year": 0.0,
+   "beside_prev_buy_in_profit_bought_next_hour": {
+    "n": 116,
+    "days": 96,
+    "after": -20.7,
+    "right": 50,
+    "score": -0.62
+   },
+   "beside_every_row_bought": {
+    "n": 7345,
+    "days": 1469,
+    "after": -7.2,
+    "right": 53,
+    "score": -2.17
+   }
+  },
+  "IWM": {
+   "WORD": "NO",
+   "new_rows": {
+    "n": 70,
+    "days": 57,
+    "after": -53.6,
+    "right": 51,
+    "score": -1.49
+   },
+   "period": {
+    "check": {
+     "n": 34,
+     "days": 30,
+     "after": -100.0,
+     "right": 47,
+     "score": -1.64
+    },
+    "build": {
+     "n": 36,
+     "days": 27,
+     "after": -9.8,
+     "right": 56,
+     "score": -0.25
+    }
+   },
+   "all_rows": {
+    "n": 88,
+    "days": 73,
+    "after": -50.5,
+    "right": 48,
+    "score": -1.27
+   },
+   "shared_rows": {
+    "n": 18,
+    "days": 17,
+    "after": -38.5,
+    "right": 33,
+    "score": null
+   },
+   "morning": {
+    "n": 32,
+    "days": 31,
+    "after": -36.8,
+    "right": 50,
+    "score": -0.63
+   },
+   "afternoon": {
+    "n": 38,
+    "days": 35,
+    "after": -67.8,
+    "right": 53,
+    "score": -1.35
+   },
+   "slot": {
+    "695": {
+     "n": 11,
+     "days": 11,
+     "after": -172.5,
+     "right": 45,
+     "score": null
+    },
+    "755": {
+     "n": 21,
+     "days": 21,
+     "after": 34.2,
+     "right": 52,
+     "score": 0.61
+    },
+    "815": {
+     "n": 18,
+     "days": 18,
+     "after": 2.2,
+     "right": 61,
+     "score": null
+    },
+    "875": {
+     "n": 20,
+     "days": 20,
+     "after": -130.7,
+     "right": 45,
+     "score": -1.77
+    }
+   },
+   "year": {
+    "2019": {
+     "n": 7,
+     "days": 7,
+     "after": -49.3,
+     "right": 43,
+     "score": null
+    },
+    "2020": {
+     "n": 27,
+     "days": 23,
+     "after": -113.1,
+     "right": 48,
+     "score": -1.48
+    },
+    "2022": {
+     "n": 13,
+     "days": 9,
+     "after": 25.3,
+     "right": 62,
+     "score": null
+    },
+    "2023": {
+     "n": 7,
+     "days": 7,
+     "after": 98.5,
+     "right": 86,
+     "score": null
+    },
+    "2024": {
+     "n": 6,
+     "days": 4,
+     "after": -118.3,
+     "right": 33,
+     "score": null
+    },
+    "2025": {
+     "n": 10,
+     "days": 7,
+     "after": -66.2,
+     "right": 40,
+     "score": null
+    }
+   },
+   "fall": {
+    "over 200c": {
+     "n": 35,
+     "days": 31,
+     "after": -28.6,
+     "right": 54,
+     "score": -0.6
+    },
+    "100-200c": {
+     "n": 12,
+     "days": 11,
+     "after": -64.0,
+     "right": 50,
+     "score": null
+    },
+    "50-100c": {
+     "n": 11,
+     "days": 10,
+     "after": -63.4,
+     "right": 55,
+     "score": null
+    },
+    "under 50c": {
+     "n": 12,
+     "days": 12,
+     "after": -107.1,
+     "right": 42,
+     "score": null
+    }
+   },
+   "regime": {
+    "2024-25 (trend not labelled), VIX <= 20": {
+     "n": 10,
+     "days": 8,
+     "after": -84.9,
+     "right": 40,
+     "score": null
+    },
+    "2024-25 (trend not labelled), VIX > 20": {
+     "n": 6,
+     "days": 3,
+     "after": -87.0,
+     "right": 33,
+     "score": null
+    },
+    "above 200d, VIX <= 20": {
+     "n": 12,
+     "days": 11,
+     "after": -67.7,
+     "right": 50,
+     "score": null
+    },
+    "above 200d, VIX > 20": {
+     "n": 17,
+     "days": 15,
+     "after": -81.7,
+     "right": 47,
+     "score": null
+    },
+    "below 200d, VIX <= 20": {
+     "n": 1,
+     "days": 1,
+     "after": 5.1,
+     "right": 100,
+     "score": null
+    },
+    "below 200d, VIX > 20": {
+     "n": 24,
+     "days": 19,
+     "after": -7.7,
+     "right": 62,
+     "score": -0.1
+    }
+   },
+   "not_already_a_1_point_buy": {
+    "n": 42,
+    "days": 40,
+    "after": -57.8,
+    "right": 50,
+    "score": -1.29
+   },
+   "those_a_year": 7.2,
+   "days_new_to_the_funds_1_point_record_a_year": 0.0,
+   "beside_prev_buy_in_profit_bought_next_hour": {
+    "n": 134,
+    "days": 106,
+    "after": 9.9,
+    "right": 56,
+    "score": 0.36
+   },
+   "beside_every_row_bought": {
+    "n": 7345,
+    "days": 1469,
+    "after": -9.7,
+    "right": 52,
+    "score": -2.82
+   }
+  }
+ }
+}

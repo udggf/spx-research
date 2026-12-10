@@ -1,0 +1,41 @@
+03:02:20 spy days 1000 half 7
+03:02:21 es
+03:02:32 moomoo
+03:02:52 opra expiry days 614
+03:02:52 flow, calendars, gamma
+03:02:53 minute-level done 33
+03:03:00 1m factors 23 41
+03:03:01 5m factors 40 42
+03:03:02 15m factors 37 42
+03:03:04 30m factors 34 44
+03:03:04 60m factors 33 45
+03:03:05 daily factors 45
+03:03:05 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 46
+03:03:05 fs2 build done 1000 days 46
+03:03:06 daily factors 46
+03:03:12 intraday T01-T30 53
+03:03:26 skew days 614 66
+03:03:28 T34-T40 68
+03:03:38 T41-C55 79
+03:03:40 bar-series factors 81
+03:04:22 table (64545, 673) columns 673 finite share 0.896 123
+03:04:38 rehearsal b A|H30|all 0 PASS of 20
+03:11:46 calibrated A|H30|all strength bp/vote 0.0434 path [[0.3125, 16.9543], [0.07812, 4.4207], [0.04418, 2.5447], [0.0434, 2.4798]] 428
+03:17:24 power A|H30|all {'power': 0.8, 'draws': 500, 'edge_bp': 2.5, 'alpha': 0.0125, 'strength_bp_per_vote': 0.0434, 'median_judged_gap': 2.402, 'median_se': 0.66, 'seconds': 766}
+03:17:41 rehearsal a A|H30|all 15 of 20 path equal True
+03:17:46 rehearsal b A|H30|LOW 0 PASS of 20
+03:17:50 rehearsal b A|H60|all 0 PASS of 20
+03:24:32 calibrated A|H60|all strength bp/vote 0.0628 path [[0.425, 23.2623], [0.10625, 5.6789], [0.06361, 3.4417], [0.06284, 3.3795]] 401
+03:29:51 power A|H60|all {'power': 0.634, 'draws': 500, 'edge_bp': 3.4, 'alpha': 0.0125, 'strength_bp_per_vote': 0.06284, 'median_judged_gap': 3.36, 'median_se': 1.234, 'seconds': 721}
+03:30:09 rehearsal a A|H60|all 13 of 20 path equal True
+03:30:14 rehearsal b A|H60|LOW 0 PASS of 20
+03:30:21 rehearsal b B|H30|all 0 PASS of 20
+03:35:55 calibrated B|H30|all strength bp/vote 0.0444 path [[0.3125, 17.9634], [0.07812, 4.5663], [0.04277, 2.3552], [0.05781, 3.3117], [0.04972, 2.8106], [0.04612, 2.5975], [0.04441, 2.5066]] 334
+03:38:37 power B|H30|all {'power': 0.642, 'draws': 500, 'edge_bp': 2.5, 'alpha': 0.0125, 'strength_bp_per_vote': 0.04441, 'median_judged_gap': 2.498, 'median_se': 0.859, 'seconds': 496}
+03:38:48 rehearsal a B|H30|all 7 of 20 path equal True
+03:38:50 rehearsal b B|H30|LOW 0 PASS of 20
+03:38:53 rehearsal b B|H60|all 0 PASS of 20
+03:45:05 calibrated B|H60|all strength bp/vote 0.063 path [[0.425, 24.9346], [0.10625, 6.0553], [0.05966, 3.222], [0.07962, 4.4604], [0.06892, 3.785], [0.06412, 3.455], [0.06185, 3.3358], [0.06298, 3.418]] 372
+03:47:51 power B|H60|all {'power': 0.468, 'draws': 500, 'edge_bp': 3.4, 'alpha': 0.0125, 'strength_bp_per_vote': 0.06298, 'median_judged_gap': 3.334, 'median_se': 1.569, 'seconds': 538}
+03:47:54 rehearsal b B|H60|LOW 0 PASS of 20
+03:47:54 REHEARSAL {'a_cells': ['A|H30|all', 'A|H60|all', 'B|H30|all'], 'a_draws': 60, 'a_mean_power': 0.6920000000000001, 'a_binomial_2_5pct_quantile': 34, 'a_PASS': 35, 'a_no_cell_zero': True, 'a_path_exact': True, 'a_met': True, 'b_noise_PASS_per_form': {'A': 0, 'B': 0}, 'b_ok_per_form': {'A': True, 'B': True}, 'c': 'not redone (fit, scores, thresholds and the guard are unchanged since v1; v1 (c) met)', 'primary_under_50': ['B|H60|all'], 'primary_ge_50': ['A|H30|all', 'A|H60|all', 'B|H30|all']}

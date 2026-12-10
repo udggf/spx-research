@@ -1,0 +1,26 @@
+{
+ "2026-12-03": {
+  "minutes": 381,
+  "quotes_compared": 16859,
+  "gaps_above_cost": 0,
+  "minutes_with_a_gap": 0,
+  "median_gap_cents": null,
+  "p90_gap_cents": null,
+  "calls": 0,
+  "puts": 0,
+  "median_all_gap_cents": -6.13,
+  "by_hour": {}
+ },
+ "2026-12-04": {
+  "minutes": 381,
+  "quotes_compared": 16704,
+  "gaps_above_cost": 0,
+  "minutes_with_a_gap": 0,
+  "median_gap_cents": null,
+  "p90_gap_cents": null,
+  "calls": 0,
+  "puts": 0,
+  "median_all_gap_cents": -8.1,
+  "by_hour": {}
+ }
+}

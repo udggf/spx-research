@@ -1,0 +1,364 @@
+{
+ "stage": "gate",
+ "arm": "A",
+ "cents_hurdle": false,
+ "entry_actions": [
+  "call_target",
+  "put_target"
+ ],
+ "folds": {
+  "2022": {
+   "info": {
+    "train_rows": 144288,
+    "median_dec_vol_train": 0.012636082246899605,
+    "cap_units": 709.0962270802254,
+    "stage1": {
+     "ridge_penalties": [
+      14428800.0,
+      14428800.0
+     ]
+    },
+    "stage2": {
+     "by_action": {
+      "call_target": {
+       "model": false,
+       "rows_a_leaf": null,
+       "fewest_days_in_a_leaf": null,
+       "trees_median": null,
+       "reason_if_none": "too few rows or days (stop rows 5376 on 92 days; smallest bag 9525 rows)"
+      },
+      "put_target": {
+       "model": false,
+       "rows_a_leaf": null,
+       "fewest_days_in_a_leaf": null,
+       "trees_median": null,
+       "reason_if_none": "too few rows or days (stop rows 2319 on 101 days; smallest bag 5129 rows)"
+      }
+     }
+    },
+    "stage2_rows_by_action": {
+     "call_scalp": 46032,
+     "call_target": 21578,
+     "call_midline": 5329,
+     "call_runner": 58409,
+     "put_scalp": 30552,
+     "put_target": 10698,
+     "put_midline": 3249,
+     "put_runner": 2222
+    }
+   },
+   "with_bar": {
+    "trades": 242,
+    "days_with_a_trade": 143,
+    "mean_c": 29.46,
+    "after_cost_c": 20.46,
+    "se_c": 15.14,
+    "t_before_cost": 1.95,
+    "winners_pct": 47.1,
+    "action_share_pct": {
+     "call_target": 12.8,
+     "put_target": 87.2
+    },
+    "median_u_traded": 1.42
+   },
+   "stage1_alone": {
+    "trades": 242,
+    "days_with_a_trade": 143,
+    "mean_c": 29.46,
+    "after_cost_c": 20.46,
+    "se_c": 15.14,
+    "t_before_cost": 1.95,
+    "winners_pct": 47.1,
+    "action_share_pct": {
+     "call_target": 12.8,
+     "put_target": 87.2
+    },
+    "median_u_traded": 1.42
+   },
+   "counted_sessions": 226,
+   "entry_predictions_changed_by_stage2_pct": 0.0,
+   "mean_stage2_multiplier_on_positive_signals": {
+    "call_target": 1.0,
+    "put_target": 1.0
+   }
+  },
+  "2023": {
+   "info": {
+    "train_rows": 215136,
+    "median_dec_vol_train": 0.015635262243449688,
+    "cap_units": 854.9951986848839,
+    "stage1": {
+     "ridge_penalties": [
+      21513600.0,
+      21513600.0
+     ]
+    },
+    "stage2": {
+     "by_action": {
+      "call_target": {
+       "model": false,
+       "rows_a_leaf": null,
+       "fewest_days_in_a_leaf": null,
+       "trees_median": null,
+       "reason_if_none": "a leaf covers 46 days after 0 raises; then too few rows or days (stop rows 6364 on 109 days; smallest bag 18922 rows)"
+      },
+      "put_target": {
+       "model": false,
+       "rows_a_leaf": null,
+       "fewest_days_in_a_leaf": null,
+       "trees_median": null,
+       "reason_if_none": "too few rows or days (stop rows 3828 on 117 days; smallest bag 13622 rows)"
+      }
+     }
+    },
+    "stage2_rows_by_action": {
+     "call_scalp": 35941,
+     "call_target": 37393,
+     "call_midline": 3412,
+     "call_runner": 69326,
+     "put_scalp": 69969,
+     "put_target": 25571,
+     "put_midline": 6505,
+     "put_runner": 13609
+    }
+   },
+   "with_bar": {
+    "trades": 270,
+    "days_with_a_trade": 158,
+    "mean_c": 5.88,
+    "after_cost_c": -3.12,
+    "se_c": 7.93,
+    "t_before_cost": 0.74,
+    "winners_pct": 47.0,
+    "action_share_pct": {
+     "call_target": 19.3,
+     "put_target": 80.7
+    },
+    "median_u_traded": 0.6
+   },
+   "stage1_alone": {
+    "trades": 270,
+    "days_with_a_trade": 158,
+    "mean_c": 5.88,
+    "after_cost_c": -3.12,
+    "se_c": 7.93,
+    "t_before_cost": 0.74,
+    "winners_pct": 47.0,
+    "action_share_pct": {
+     "call_target": 19.3,
+     "put_target": 80.7
+    },
+    "median_u_traded": 0.6
+   },
+   "counted_sessions": 230,
+   "entry_predictions_changed_by_stage2_pct": 0.0,
+   "mean_stage2_multiplier_on_positive_signals": {
+    "call_target": 1.0,
+    "put_target": 1.0
+   }
+  },
+  "2024": {
+   "info": {
+    "train_rows": 287136,
+    "median_dec_vol_train": 0.014506245031952858,
+    "cap_units": 772.8436230821344,
+    "stage1": {
+     "ridge_penalties": [
+      28713600.0,
+      28713600.0
+     ]
+    },
+    "stage2": {
+     "by_action": {
+      "call_target": {
+       "model": true,
+       "rows_a_leaf": 9000,
+       "fewest_days_in_a_leaf": 68,
+       "trees_median": 109,
+       "reason_if_none": null
+      },
+      "put_target": {
+       "model": true,
+       "rows_a_leaf": 4000,
+       "fewest_days_in_a_leaf": 103,
+       "trees_median": 7,
+       "reason_if_none": null
+      }
+     }
+    },
+    "stage2_rows_by_action": {
+     "call_scalp": 120704,
+     "call_target": 159598,
+     "call_midline": 20582,
+     "call_runner": 184115,
+     "put_scalp": 45919,
+     "put_target": 27754,
+     "put_midline": 5710,
+     "put_runner": 8517
+    }
+   },
+   "with_bar": {
+    "trades": 213,
+    "days_with_a_trade": 124,
+    "mean_c": 11.63,
+    "after_cost_c": 2.63,
+    "se_c": 8.82,
+    "t_before_cost": 1.32,
+    "winners_pct": 51.2,
+    "action_share_pct": {
+     "call_target": 71.8,
+     "put_target": 28.2
+    },
+    "median_u_traded": 0.56
+   },
+   "stage1_alone": {
+    "trades": 205,
+    "days_with_a_trade": 118,
+    "mean_c": 16.78,
+    "after_cost_c": 7.78,
+    "se_c": 9.49,
+    "t_before_cost": 1.77,
+    "winners_pct": 53.2,
+    "action_share_pct": {
+     "call_target": 82.4,
+     "put_target": 17.6
+    },
+    "median_u_traded": 0.56
+   },
+   "counted_sessions": 232,
+   "entry_predictions_changed_by_stage2_pct": 50.0,
+   "mean_stage2_multiplier_on_positive_signals": {
+    "call_target": 0.553,
+    "put_target": 0.793
+   }
+  },
+  "2025": {
+   "info": {
+    "train_rows": 359712,
+    "median_dec_vol_train": 0.013364563696086407,
+    "cap_units": 708.2679138596329,
+    "stage1": {
+     "ridge_penalties": [
+      359712.0,
+      35971200.0
+     ]
+    },
+    "stage2": {
+     "by_action": {
+      "call_target": {
+       "model": true,
+       "rows_a_leaf": 9000,
+       "fewest_days_in_a_leaf": 78,
+       "trees_median": 7,
+       "reason_if_none": null
+      },
+      "put_target": {
+       "model": true,
+       "rows_a_leaf": 4000,
+       "fewest_days_in_a_leaf": 69,
+       "trees_median": 1,
+       "reason_if_none": null
+      }
+     }
+    },
+    "stage2_rows_by_action": {
+     "call_scalp": 69535,
+     "call_target": 166357,
+     "call_midline": 60186,
+     "call_runner": 218130,
+     "put_scalp": 40376,
+     "put_target": 51376,
+     "put_midline": 25937,
+     "put_runner": 24004
+    }
+   },
+   "with_bar": {
+    "trades": 182,
+    "days_with_a_trade": 102,
+    "mean_c": 28.19,
+    "after_cost_c": 19.19,
+    "se_c": 15.59,
+    "t_before_cost": 1.81,
+    "winners_pct": 54.4,
+    "action_share_pct": {
+     "call_target": 64.8,
+     "put_target": 35.2
+    },
+    "median_u_traded": 0.7
+   },
+   "stage1_alone": {
+    "trades": 170,
+    "days_with_a_trade": 98,
+    "mean_c": 17.54,
+    "after_cost_c": 8.54,
+    "se_c": 14.58,
+    "t_before_cost": 1.2,
+    "winners_pct": 50.0,
+    "action_share_pct": {
+     "call_target": 83.5,
+     "put_target": 16.5
+    },
+    "median_u_traded": 0.7
+   },
+   "counted_sessions": 202,
+   "entry_predictions_changed_by_stage2_pct": 50.1,
+   "mean_stage2_multiplier_on_positive_signals": {
+    "call_target": 0.653,
+    "put_target": 0.802
+   }
+  }
+ },
+ "pooled": {
+  "trades": 907,
+  "days_with_a_trade": 527,
+  "mean_c": 18.0,
+  "after_cost_c": 9.0,
+  "se_c": 6.02,
+  "t_before_cost": 2.99,
+  "winners_pct": 49.5,
+  "action_share_pct": {
+   "call_target": 39.0,
+   "put_target": 61.0
+  },
+  "median_u_traded": 0.71
+ },
+ "pooled_2022_2024": {
+  "trades": 725,
+  "days_with_a_trade": 425,
+  "mean_c": 15.44,
+  "after_cost_c": 6.44,
+  "se_c": 6.41,
+  "t_before_cost": 2.41,
+  "winners_pct": 48.3,
+  "action_share_pct": {
+   "call_target": 32.6,
+   "put_target": 67.4
+  },
+  "median_u_traded": 0.73
+ },
+ "ranking": {
+  "strongest5_units": 14.74,
+  "weakest_half_units": 1.72,
+  "p_R1": 0.0037,
+  "strongest5_cents": 14.78,
+  "strongest2_units": 21.95,
+  "strongest2_cents": 22.23,
+  "band_80_95_units": 3.61,
+  "R1": true,
+  "R2": true
+ },
+ "tests": {
+  "weekly_bootstrap_p_after_cost": 0.0842,
+  "day_permutation_p_after_cost": 0.0,
+  "after_cost_total_without_2_best_days_c": 5197.4
+ },
+ "gate": {
+  "trades": true,
+  "mean_and_years": true,
+  "without_2_best_days": true,
+  "bootstrap_and_permutation": false,
+  "R1": true,
+  "R2": true,
+  "pass": false
+ }
+}

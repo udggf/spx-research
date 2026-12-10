@@ -1,0 +1,41 @@
+Loading Colab embeddings from D:\0dte\ibkr_analysis\anatomy\ag_colab_chart_encoder_v1\ag_m2_embeddings_v3.parquet ...
+  Embeddings: 266,596 rows | 64 emb dims + 11 zero-shot heads | 2023-01-03..2026-11-25
+Embedding coverage: Dtr=99/175 | R=640/641 | W=573/573 | GRID=2479/2479
+
+[A100_v3_Emb_Only (27)]
+  Clone : Side AUC=0.303 (acc 39.3%) | Tim PR-AUC=0.408 (1.20x, AUC 0.568) -> FAIL
+  E2_60          : n= 46 mean=+0.0678% win=60.9% t=+2.48 | randT=100.0% randS=100.0% -> PASS
+  E2_15          : n= 70 mean=+0.0065% win=51.4% t=+0.35 | randT= 84.3% randS= 66.1% -> FAIL
+  E2_60_BandTP95 : n= 56 mean=+0.0533% win=64.3% t=+2.56 | randT=100.0% randS=100.0% -> PASS
+  E2_60_BandWalk_EMA5: n= 52 mean=+0.0644% win=63.5% t=+2.39 | randT=100.0% randS=100.0% -> PASS
+
+[A100_v3_Emb_Plus_Sharp36 (63)]
+  Clone : Side AUC=0.539 (acc 57.0%) | Tim PR-AUC=0.540 (1.59x, AUC 0.624) -> FAIL
+  E2_60          : n= 50 mean=-0.0114% win=48.0% t=-0.52 | randT= 65.0% randS= 58.1% -> FAIL
+  E2_15          : n= 72 mean=+0.0019% win=43.1% t=+0.11 | randT= 68.8% randS= 52.2% -> FAIL
+  E2_60_BandTP95 : n= 59 mean=-0.0110% win=54.2% t=-0.50 | randT= 68.8% randS= 53.6% -> FAIL
+  E2_60_BandWalk_EMA5: n= 58 mean=-0.0092% win=50.0% t=-0.36 | randT= 67.3% randS= 59.0% -> FAIL
+
+[A100_v3_Emb_Plus_TP2_Plus_Sharp36 (123)]
+  Clone : Side AUC=0.492 (acc 51.4%) | Tim PR-AUC=0.453 (1.33x, AUC 0.549) -> FAIL
+  E2_60          : n= 51 mean=+0.0216% win=41.2% t=+0.62 | randT= 86.2% randS= 81.8% -> FAIL
+  E2_15          : n= 71 mean=+0.0358% win=53.5% t=+2.06 | randT= 97.8% randS= 95.5% -> PASS
+  E2_60_BandTP95 : n= 63 mean=+0.0064% win=49.2% t=+0.25 | randT= 81.5% randS= 90.1% -> FAIL
+  E2_60_BandWalk_EMA5: n= 56 mean=+0.0234% win=48.2% t=+0.66 | randT= 90.0% randS= 86.7% -> FAIL
+
+Saved D:\0dte\ibkr_analysis\anatomy\ag_colab_chart_encoder_v1\claude_v3_oneshot_rerun_results.json in 48.7s
+
+TRAIN grid points 5628 | rate_tr 0.0631 | threshold 0.6471
+Pool D 141 days | with v3 embeddings 141 (2025-10-22..2026-11-25)
+
+=== v3 one-shot, BandWalk exit: n=188 trades on 71 days | mean +0.0035% | t +0.34 | win 47% | long 49%
+    always-long at the same minutes -0.0145% -> model side minus always-long +0.0179%
+    day-block shift null mean -0.0063% -> p = 0.199
+    without best 2 days: -0.0026% (t -0.27)
+    halves: +0.0098% / -0.0051%
+    [info] exit e2: n=165 mean +0.0144% t +1.08
+    [info] exit tp: n=204 mean +0.0078% t +0.81
+    options lag0: n=172 mean -3.5% median -13.0% win 38% | without best 3 -6.0% | flat $ -13,874
+    options lag1: n=172 mean -3.7% median -15.5% win 37% | without best 3 -6.8% | flat $ -14,773
+
+SPY-side pass conditions met: False (option condition: see lag1 'without best 3' > 0)

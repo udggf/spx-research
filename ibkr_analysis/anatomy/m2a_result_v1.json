@@ -1,0 +1,237 @@
+{
+ "all": {
+  "n": 2364,
+  "days": 394,
+  "realised": 17.54,
+  "market": 17.19,
+  "model": 18.14,
+  "mechanics": 18.92,
+  "mse_market": 239.9,
+  "mse_model": 291.1,
+  "mse_mechanics": 324.4,
+  "paired_score": -3.17,
+  "corr_market": 0.485,
+  "corr_model": 0.313
+ },
+ "year": {
+  "2022": {
+   "n": 876,
+   "days": 146,
+   "realised": 21.48,
+   "market": 22.17,
+   "model": 22.66,
+   "mechanics": 23.98,
+   "mse_market": 365.2,
+   "mse_model": 452.5,
+   "mse_mechanics": 501.6,
+   "paired_score": -2.2,
+   "corr_market": 0.458,
+   "corr_model": 0.241
+  },
+  "2023": {
+   "n": 1488,
+   "days": 248,
+   "realised": 15.21,
+   "market": 14.26,
+   "model": 15.49,
+   "mechanics": 15.94,
+   "mse_market": 166.1,
+   "mse_model": 196.0,
+   "mse_mechanics": 220.1,
+   "paired_score": -2.86,
+   "corr_market": 0.466,
+   "corr_model": 0.306
+  }
+ },
+ "by_time": {
+  "600": {
+   "n": 394,
+   "days": 394,
+   "realised": 25.36,
+   "market": 24.54,
+   "model": 26.21,
+   "mechanics": 33.28,
+   "mse_market": 433.5,
+   "mse_model": 503.1,
+   "mse_mechanics": 632.7,
+   "paired_score": -2.84,
+   "corr_market": 0.354,
+   "corr_model": 0.168
+  },
+  "660": {
+   "n": 394,
+   "days": 394,
+   "realised": 21.12,
+   "market": 20.75,
+   "model": 21.71,
+   "mechanics": 26.7,
+   "mse_market": 329.0,
+   "mse_model": 385.1,
+   "mse_mechanics": 435.0,
+   "paired_score": -2.62,
+   "corr_market": 0.379,
+   "corr_model": 0.173
+  },
+  "720": {
+   "n": 394,
+   "days": 394,
+   "realised": 18.23,
+   "market": 18.16,
+   "model": 19.8,
+   "mechanics": 18.86,
+   "mse_market": 228.4,
+   "mse_model": 295.0,
+   "mse_mechanics": 315.5,
+   "paired_score": -3.24,
+   "corr_market": 0.431,
+   "corr_model": 0.124
+  },
+  "780": {
+   "n": 394,
+   "days": 394,
+   "realised": 16.94,
+   "market": 16.07,
+   "model": 17.18,
+   "mechanics": 14.15,
+   "mse_market": 215.1,
+   "mse_model": 274.4,
+   "mse_mechanics": 286.8,
+   "paired_score": -2.68,
+   "corr_market": 0.451,
+   "corr_model": 0.135
+  },
+  "840": {
+   "n": 394,
+   "days": 394,
+   "realised": 14.12,
+   "market": 13.82,
+   "model": 14.48,
+   "mechanics": 11.4,
+   "mse_market": 149.2,
+   "mse_model": 197.7,
+   "mse_mechanics": 195.6,
+   "paired_score": -1.98,
+   "corr_market": 0.509,
+   "corr_model": 0.214
+  },
+  "900": {
+   "n": 394,
+   "days": 394,
+   "realised": 9.44,
+   "market": 9.79,
+   "model": 9.49,
+   "mechanics": 9.14,
+   "mse_market": 83.9,
+   "mse_model": 91.1,
+   "mse_mechanics": 80.7,
+   "paired_score": -1.35,
+   "corr_market": 0.419,
+   "corr_model": 0.38
+  }
+ },
+ "by_speed": {
+  "(0.0, 0.8]": {
+   "n": 780,
+   "days": 237,
+   "realised": 17.19,
+   "market": 15.25,
+   "model": 16.86,
+   "mechanics": 13.09,
+   "mse_market": 241.9,
+   "mse_model": 361.1,
+   "mse_mechanics": 374.7,
+   "paired_score": -3.19,
+   "corr_market": 0.621,
+   "corr_model": 0.274
+  },
+  "(0.8, 1.25]": {
+   "n": 1057,
+   "days": 336,
+   "realised": 16.75,
+   "market": 16.86,
+   "model": 18.13,
+   "mechanics": 19.18,
+   "mse_market": 216.3,
+   "mse_model": 229.7,
+   "mse_mechanics": 244.6,
+   "paired_score": -0.83,
+   "corr_market": 0.407,
+   "corr_model": 0.36
+  },
+  "(1.25, 99.0]": {
+   "n": 527,
+   "days": 197,
+   "realised": 19.63,
+   "market": 20.73,
+   "model": 20.07,
+   "mechanics": 27.03,
+   "mse_market": 284.0,
+   "mse_model": 310.5,
+   "mse_mechanics": 410.1,
+   "paired_score": -1.7,
+   "corr_market": 0.354,
+   "corr_model": 0.289
+  }
+ },
+ "last_fit_weights_const_speed_daymove_range": {
+  "600": [
+   0.765,
+   0.349,
+   0.085,
+   -0.063
+  ],
+  "660": [
+   0.83,
+   0.504,
+   0.004,
+   -0.124
+  ],
+  "720": [
+   0.961,
+   0.177,
+   0.001,
+   0.069
+  ],
+  "780": [
+   0.883,
+   0.236,
+   0.041,
+   0.01
+  ],
+  "840": [
+   0.637,
+   0.729,
+   -0.029,
+   -0.079
+  ],
+  "900": [
+   0.071,
+   1.005,
+   0.03,
+   0.007
+  ]
+ },
+ "model_minus_market": {
+  "(0.0, 0.7]": [
+   223,
+   1.01
+  ],
+  "(0.7, 0.85]": [
+   299,
+   0.984
+  ],
+  "(0.85, 1.0]": [
+   370,
+   0.985
+  ],
+  "(1.0, 1.15]": [
+   374,
+   1.001
+  ],
+  "(1.15, 9.0]": [
+   1095,
+   1.058
+  ]
+ },
+ "WORD": "STOP"
+}

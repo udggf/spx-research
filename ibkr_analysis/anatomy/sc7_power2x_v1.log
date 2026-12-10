@@ -1,0 +1,26 @@
+06:12:10 spy days 1000 half 7
+06:12:11 es
+06:12:20 moomoo
+06:12:40 opra expiry days 614
+06:12:40 flow, calendars, gamma
+06:12:41 minute-level done 31
+06:12:47 1m factors 23 38
+06:12:48 5m factors 40 39
+06:12:49 15m factors 37 40
+06:12:51 30m factors 34 42
+06:12:52 60m factors 33 42
+06:12:52 daily factors 43
+06:12:52 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 43
+06:12:52 fs2 build done 1000 days 43
+06:12:53 daily factors 44
+06:12:59 intraday T01-T30 50
+06:13:12 skew days 614 63
+06:13:14 T34-T40 65
+06:13:24 T41-C55 75
+06:13:26 bar-series factors 77
+06:14:07 table (64545, 673) columns 673 finite share 0.896 117
+06:21:38 calibrated A|H60|all strength bp/vote 0.09755 path [[0.85, 67.8982], [0.2125, 16.0557], [0.09, 6.3041], [0.13829, 10.1613], [0.11156, 8.003], [0.1002, 7.05], [0.09496, 6.6709], [0.09755, 6.85]] 442
+06:26:23 power 2x A|H60|all {'power': 0.892, 'draws': 500, 'strength_bp_per_vote': 0.09755, 'median_judged_gap': 7.173, 'median_se': 1.228, 'path_check': {'draws': [['PASS', 'PASS', 0.0], ['PASS', 'PASS', 0.0], ['PASS', 'PASS', 0.0], ['PASS', 'PASS', 0.0], ['PASS', 'PASS', 0.0]], 'exact': True}, 'seconds': 728}
+06:31:05 calibrated B|H60|all strength bp/vote 0.10805 path [[0.85, 65.8216], [0.2125, 14.6296], [0.09877, 6.0377], [0.14488, 9.3678], [0.11962, 7.6681], [0.1087, 6.9645], [0.10362, 6.5086], [0.10613, 6.6462], [0.10741, 6.6941], [0.10805, 6.8014]] 276
+06:33:23 power 2x B|H60|all {'power': 0.782, 'draws': 500, 'strength_bp_per_vote': 0.10805, 'median_judged_gap': 6.768, 'median_se': 1.473, 'path_check': {'draws': [['PASS', 'PASS', 0.0], ['PASS', 'PASS', 0.0], ['NOT RESOLVED', 'NOT RESOLVED', 0.0], ['PASS', 'PASS', 0.0], ['PASS', 'PASS', 0.0]], 'exact': True}, 'seconds': 415}
+06:33:23 done {'A|H60|all': 0.892, 'B|H60|all': 0.782}

@@ -1,0 +1,202 @@
+{
+ "all priced 1-point calls": {
+  "all": {
+   "priced": 244,
+   "ITM": 3.92,
+   "win": 57,
+   "median": 5.8,
+   "score": 1.65,
+   "up_hours": 64
+  },
+  "2017-18": {
+   "priced": 48,
+   "ITM": 6.91,
+   "win": 67,
+   "median": 8.0,
+   "score": 1.68,
+   "up_hours": 71
+  },
+  "2019-20": {
+   "priced": 77,
+   "ITM": 0.21,
+   "win": 56,
+   "median": 1.7,
+   "score": 0.05,
+   "up_hours": 64
+  },
+  "2022-23": {
+   "priced": 75,
+   "ITM": 2.82,
+   "win": 55,
+   "median": 4.5,
+   "score": 0.63,
+   "up_hours": 61
+  },
+  "2024-25": {
+   "priced": 44,
+   "ITM": 9.01,
+   "win": 52,
+   "median": 3.0,
+   "score": 1.45,
+   "up_hours": 64
+  }
+ },
+ "also a v3 BUY": {
+  "all": {
+   "priced": 169,
+   "ITM": 4.61,
+   "win": 57,
+   "median": 6.5,
+   "score": 1.62,
+   "up_hours": 64
+  },
+  "2017-18": {
+   "priced": 22,
+   "ITM": -0.94,
+   "win": 64,
+   "median": 6.8,
+   "score": -0.18,
+   "up_hours": 64
+  },
+  "2019-20": {
+   "priced": 32,
+   "ITM": 12.24,
+   "win": 69,
+   "median": 13.9,
+   "score": 2.06,
+   "up_hours": 75
+  },
+  "2022-23": {
+   "priced": 72,
+   "ITM": 0.9,
+   "win": 54,
+   "median": 3.7,
+   "score": 0.19,
+   "up_hours": 61
+  },
+  "2024-25": {
+   "priced": 43,
+   "ITM": 8.0,
+   "win": 51,
+   "median": 0.2,
+   "score": 1.28,
+   "up_hours": 63
+  }
+ },
+ "dropped by v3": {
+  "all": {
+   "priced": 75,
+   "ITM": 2.35,
+   "win": 56,
+   "median": 4.1,
+   "score": 0.53,
+   "up_hours": 64
+  },
+  "2017-18": {
+   "priced": 26,
+   "ITM": 13.55,
+   "win": 69,
+   "median": 9.8,
+   "score": 2.23,
+   "up_hours": 77
+  },
+  "2019-20": {
+   "priced": 45,
+   "ITM": -8.34,
+   "win": 47,
+   "median": -5.4,
+   "score": -1.54,
+   "up_hours": 56
+  },
+  "2022-23": {
+   "priced": 3,
+   "ITM": 48.95,
+   "win": 67,
+   "median": 21.1,
+   "score": null,
+   "up_hours": 67
+  },
+  "2024-25": {
+   "priced": 1,
+   "ITM": 52.5,
+   "win": 100,
+   "median": 52.5,
+   "score": null,
+   "up_hours": 100
+  }
+ },
+ "dropped: a kept down vote objects": {
+  "all": {
+   "priced": 6,
+   "ITM": 39.95,
+   "win": 67,
+   "median": 36.8,
+   "score": null,
+   "up_hours": 83
+  },
+  "2017-18": {
+   "priced": 1,
+   "ITM": -14.0,
+   "win": 0,
+   "median": -14.0,
+   "score": null,
+   "up_hours": 100
+  },
+  "2019-20": {
+   "priced": 1,
+   "ITM": 54.34,
+   "win": 100,
+   "median": 54.3,
+   "score": null,
+   "up_hours": 100
+  },
+  "2022-23": {
+   "priced": 3,
+   "ITM": 48.95,
+   "win": 67,
+   "median": 21.1,
+   "score": null,
+   "up_hours": 67
+  },
+  "2024-25": {
+   "priced": 1,
+   "ITM": 52.5,
+   "win": 100,
+   "median": 52.5,
+   "score": null,
+   "up_hours": 100
+  }
+ },
+ "dropped: no kept up vote": {
+  "all": {
+   "priced": 69,
+   "ITM": -0.92,
+   "win": 55,
+   "median": 3.3,
+   "score": -0.21,
+   "up_hours": 62
+  },
+  "2017-18": {
+   "priced": 25,
+   "ITM": 14.66,
+   "win": 72,
+   "median": 10.8,
+   "score": 2.36,
+   "up_hours": 76
+  },
+  "2019-20": {
+   "priced": 44,
+   "ITM": -9.76,
+   "win": 45,
+   "median": -7.8,
+   "score": -1.82,
+   "up_hours": 55
+  },
+  "2022-23": {
+   "priced": 0
+  },
+  "2024-25": {
+   "priced": 0
+  }
+ }
+}

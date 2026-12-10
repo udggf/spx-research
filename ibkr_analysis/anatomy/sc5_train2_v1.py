@@ -517,8 +517,11 @@ def rehearse():
 
 def run():
     if os.path.exists(RES): raise SystemExit("run already")
+    try: os.close(os.open(RES + ".started", os.O_CREAT | os.O_EXCL | os.O_WRONLY))   # review N1: one start only, even if it dies part-way
+    except FileExistsError: raise SystemExit("run already started once (" + RES + ".started exists)")
+    import hashlib; md5 = hashlib.md5(open(__file__, "rb").read()).hexdigest()   # review N2
     global GROUP; GROUP = "id"
-    t0 = time.time(); tabs, S = F2.build(F2.YEARS, F2.TRAIN); out = dict(amendment="v2", cells={}, rows={}, family_table=family_table(), ids_per_cell=ids_per_cell())
+    t0 = time.time(); tabs, S = F2.build(F2.YEARS, F2.TRAIN); out = dict(amendment="v2 run rules (v3 rehearsal)", script_md5=md5, started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), cells={}, rows={}, family_table=family_table(), ids_per_cell=ids_per_cell())
     for name in BARS:
         T = tabs[name]; HO.refuse(F2.di_of(T["gdate"]), "sc5 rows"); out["rows"][name] = int(len(T["day"]))
         for fm in FORMS:

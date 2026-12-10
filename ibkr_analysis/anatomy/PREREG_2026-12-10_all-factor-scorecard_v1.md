@@ -304,3 +304,8 @@ non-PASS was FAIL.
 **Rehearsal (c): met.** Guard checked every row at the cut, vote and percentile steps and refused a judged row; wild judged outcomes
 moved no sign, kept vote or threshold in any of the 10 tables.
 Not run: `run`. Nothing has been read on judged years.
+
+## Before the run (10 Dec 2026): review GO (`REVIEW_2026-12-10_sc5_v1.md`, no blocking defect). Fixed before the run, no rule changed:
+N1 a start marker (`sc5_result_v2.json.started`, created once; a second `run` refuses even if the first died part-way); N2 the result
+file records the script md5, the rule version and the start time. Run under nohup, output to `sc5_run_v1.log`, HOLDOUT_READ unset.
+Reading note from the review (N5): compare each gap with its luck-check median / 95th percentile and its context split, not with 0.

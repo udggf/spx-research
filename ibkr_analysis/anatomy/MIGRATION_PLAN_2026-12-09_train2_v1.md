@@ -91,6 +91,9 @@ the owner said "Dont set it yet").
   `opt_lab/market_data`: weather side, still open.
 - SPY recorder v1: a one-night backup for 9 Dec, not running, not in crontab. **Not migrated.** The three crontab lines that matter (13:00 UTC
   weekdays, ~/mm/gex_live): opt_snap_recorder_v2, pcv_recorder_v1 (timeout 9h), chain_oi_recorder_v1.
+  Added 10 Dec (0DTE session): a fourth, spx_chain_oi_recorder_v1.py --day (13:00 UTC weekdays, ~13,200 SPX options a day, OpenD quote context
+  only, ~72 s; output rec/chainoi_spx/). Moves with the others and runs in the step-5 overlap night. Crontab before that change:
+  ~/crontab_backup_20261210.txt; step 0 saves the crontab as it is on the copy day.
 - 0DTE side needed on the new machine (0DTE session, 10 Dec): ~/mm/gex_live (135 MB, with rec/); OpenD + the owner's login; ~/mm/venv; ~/mm/ag_work
   scripts fs2/sc5/sc6/sc7/rb*/gmt *_train2_v1.py, holdout_2021.py, fgr_score_v3.py; ~/mm/in lockbox_build (381 MB), es (45 MB), moomoo (1.3 GB),
   opra_0dte (358 MB) and the VIX / GEX / calendar files fs2_train2_v1.py loads. Check: sc6 and its option look rerun on the new machine.

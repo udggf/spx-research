@@ -265,3 +265,42 @@ is not waved away but checked for a bug first:
    Met if the pooled PASS share over these cells is at least 70% AND no cell is below 50%.
 4. **Calibration** on 300 fixed draws instead of 100 (the drift of up to 14% seen in wide cells), then power redone on 500 fresh draws.
 (b), (c) and all run rules as v2.
+
+### Amendment v3: results (before any run)
+`sc5_train2_v1.py` (md5 05a79568...; modes `rehearse` = v3, `pathcheck`, `rehearse_v2`, `rehearse_v1`, `run`). `rehearse` on train2, 10 Dec
+2026 09:24-10:07 Brisbane (2,539 s), `sc5_rehearsal_v3.json`, `sc5_rehearse_v3.log`. Same dry run (train years only, outcomes
+day-shuffled before any use; no real gap computed). [fill] Power draws use a seed apart from the calibration draws (fresh); the v3 (a)
+draws use seeds (cell, k), k = 0..19; the 200-shuffle luck check is off for those draws only.
+**1. Path check: no bug.** The v2 failed draw (form A 15m H1; v2 calibration redone exactly on its 100 draws, strength 0.331612 bp per
+vote; same seed, planted IDs N01, P02, P03, P05, P06, P09, P14, P18, P24, S01, same noise): run path (`cell_report`) 0.670496090 bp, FAIL;
+power-line path (`evaluate` on noise + plant) 0.670496090 bp, FAIL; difference 0.0. A passing draw (form A 5m H1): both paths
+1.973712389 bp, PASS; difference 0.0. No noise value was missing at any planted row (the one place the two paths could differ). v2's
+500 power draws redone give the same power (89%, 80%). No erratum.
+**2. Tail check:** the failed draw's 0.67 bp is at the far low end: 0.8% of v2's 500 draws (v2 strength) and 0.4% of v3's 500 fresh
+draws (v3 strength) have a gap at or below it (v2 draws: 1st percentile 0.76, 5th 1.08, median 2.07 bp). A rare draw, not a path fault.
+**3. Power (calibration on 300 fixed draws, 500 fresh draws):** power; strength s (bp per vote); median judged gap / se over the
+500 fresh draws; implied single-factor gap (bp, share of edge).
+
+| cell | edge | A power | A s | A gap / se | A one factor | B power | B s | B gap / se | B one factor |
+|---|---|---|---|---|---|---|---|---|---|
+| 1m H1 | 1.6 | 55% | 0.43 | 1.59 / 0.03 | 1.14 (0.71) | 60% | 0.43 | 1.60 / 0.04 | 1.04 (0.65) |
+| 1m H4 | 1.7 | 64% | 0.45 | 1.67 / 0.08 | 1.16 (0.68) | 69% | 0.44 | 1.65 / 0.10 | 1.07 (0.63) |
+| 5m H1 | 1.8 | **81%** | 0.30 | 1.82 / 0.13 | 0.74 (0.41) | **82%** | 0.30 | 1.78 / 0.18 | 0.72 (0.40) |
+| 5m H4 | 2.2 | **88%** | 0.35 | 2.15 / 0.38 | 0.92 (0.42) | **89%** | 0.39 | 2.26 / 0.50 | 0.92 (0.42) |
+| 15m H1 | 2.1 | **90%** | 0.34 | 2.20 / 0.38 | 0.78 (0.37) | **85%** | 0.34 | 2.13 / 0.50 | 0.72 (0.35) |
+| 15m H4 | 3.4 | 65% | 0.55 | 3.34 / 1.11 | 1.36 (0.40) | 41% under 50 | 0.54 | 3.33 / 1.42 | 1.40 (0.41) |
+| 30m H1 | 2.5 | 69% | 0.45 | 2.39 / 0.76 | 1.38 (0.55) | 49% under 50 | 0.50 | 2.59 / 1.00 | 1.30 (0.52) |
+| 30m H4 | 5.2 | 48% under 50 | 1.02 | 5.08 / 2.00 | 2.84 (0.55) | 37% under 50 | 1.13 | 5.55 / 2.52 | 3.08 (0.59) |
+| 60m H1 | 3.4 | 40% under 50 | 0.55 | 3.26 / 1.44 | 1.93 (0.57) | 27% under 50 | 0.69 | 3.36 / 1.90 | 1.95 (0.57) |
+| 60m H4 | 8.8 | 50% | 1.41 | 8.64 / 3.41 | 4.42 (0.50) | 31% under 50 | 1.60 | 8.88 / 4.24 | 4.71 (0.54) |
+
+**Under 50%, named before any run (can mostly only say NOT RESOLVED or FAIL):** form A 30m H4, 60m H1; form B 15m H4, 30m H1, 30m H4,
+60m H1, 60m H4. **80% or more:** A and B 5m H1, 5m H4, 15m H1. Calibration drift (median on fresh draws vs the 300-draw target) is now
+within about +/-7% (largest B 30m H4 +7%, A 15m H1 +5%, A 30m H1 -5%); it was up to +/-14% with 100 draws.
+**4. Rehearsal (a): MET.** 20 planted draws per 80%+ cell through `cell_report`: A 5m H1 18/20, A 5m H4 19/20, A 15m H1 18/20, B 5m H1
+15/20, B 5m H4 20/20, B 15m H1 16/20; pooled 106/120 = 88% (rule: at least 70%), lowest cell 75% (rule: no cell below 50%). Every
+non-PASS was FAIL.
+**Rehearsal (b): met.** Form A 0 PASS in 200 cell-seeds; form B 1 (60m H1, seed 17; the same one as v2).
+**Rehearsal (c): met.** Guard checked every row at the cut, vote and percentile steps and refused a judged row; wild judged outcomes
+moved no sign, kept vote or threshold in any of the 10 tables.
+Not run: `run`. Nothing has been read on judged years.

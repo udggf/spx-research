@@ -5,9 +5,12 @@ size screen). v2: one vote per checklist factor ID (P01 ... N10): its sub-number
 60m x H1, H4), contexts pooled. Form A: no (M) factor, train 2016/2018/2020/2023, judged 2017/2019/2022. Form B: all factors, train
 2020/2023, judged 2019/2022. Rows, contexts, outcomes, factors and smallest edges are fs2's (`fs2_train2_v1.build`, `EDGE`).
 Modes:
-  rehearse     v2: dry run on the four train years only (outcomes shuffled by whole days before any use); planted strength calibrated
-               so the method's own median judged gap equals the edge; power line (500 draws per cell and form); rehearsal (a) planted
-               edge through the run path, (b) noise over 20 seeds, (c) judged rows refused by the fitting steps. Writes sc5_rehearsal_v2.json.
+  rehearse     v3 (amendment v3): path and tail check of the v2 failed draw; dry run on the four train years only (outcomes shuffled
+               by whole days before any use); planted strength calibrated on 300 fixed draws so the method's own median judged gap
+               equals the edge; power line (500 fresh draws per cell and form); rehearsal (a) 20 planted draws per 80%+ cell through the
+               run path (luck check off for these draws), (b) noise over 20 seeds, (c) judged rows refused. Writes sc5_rehearsal_v3.json.
+  pathcheck    the path and tail check alone (sc5_pathcheck_v3.json).
+  rehearse_v2  the v2 rehearsal as committed in 422dd3f (100 calibration draws, one planted draw per cell); sc5_rehearsal_v2.json.
   rehearse_v1  the v1 rehearsal (heading families, ideal-scorecard planting) as committed in 8f7ca6e; writes sc5_rehearsal_v1.json.
   run          ONE run (v2 scorecard) on 2016-2020, 2022, 2023. Refuses if sc5_result_v2.json exists; the result is made read-only.
 train2: cd ~/mm/ag_work && nice -n 10 ~/mm/venv/bin/python -I -B -W ignore sc5_train2_v1.py rehearse|run"""
@@ -18,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import holdout_2021 as HO
 import fs2_train2_v1 as F2
 
-RES = os.path.join(HERE, "sc5_result_v2.json"); REH = os.path.join(HERE, "sc5_rehearsal_v2.json"); REH1 = os.path.join(HERE, "sc5_rehearsal_v1.json")
+RES = os.path.join(HERE, "sc5_result_v2.json"); REH = os.path.join(HERE, "sc5_rehearsal_v3.json"); REH2 = os.path.join(HERE, "sc5_rehearsal_v2.json"); REH1 = os.path.join(HERE, "sc5_rehearsal_v1.json")
+PCK = os.path.join(HERE, "sc5_pathcheck_v3.json")
 BARS = ["1m", "5m", "15m", "30m", "60m"]; HS = (1, 4); ALPHA = 0.05 / 10          # ten primary cells
 NSH, SEED, NPOW, NNOISE = 200, 1210, 500, 20
 MIN_YEAR, SGN, LOG = F2.MIN_YEAR, F2.SGN, F2.LOG
@@ -123,7 +127,7 @@ def judged(pre, y, wi, ag, edge):
     jd = pre["jd"]; r = F2.gapread(y[jd], pre["day"][jd], wi[jd], ag[jd])
     if r is None: return dict(WORD="NOT RESOLVED", note="too few judged rows")
     g, se, nw, na = r; w, p, rng = F2.word(g, se, edge, ALPHA)
-    return dict(WORD=w, gap_bp=round(g, 4), se=round(se, 4), p_one_sided=p, range95=rng, n_with=nw, n_against=na, edge_bp=edge)
+    return dict(WORD=w, gap_bp=round(g, 4), gap_raw=float(g), se=round(se, 4), p_one_sided=p, range95=rng, n_with=nw, n_against=na, edge_bp=edge)
 
 
 def evaluate(pre, y, edge):
@@ -293,7 +297,8 @@ def rehearse_v1():
 
 
 # ----------------------------------------------------------------------------------------------------------- v2 power line and rehearsal
-NCAL, CAL_TOL, CAL_MAX = 100, 0.01, 14                     # [fill] calibration draws (common to every step), tolerance, most steps
+NCAL, NCAL2, CAL_TOL, CAL_MAX = 300, 100, 0.01, 14         # calibration draws v3 (v2: 100), common to every step; tolerance; most steps
+NA_DRAWS = 20                                              # v3 rehearsal (a): planted draws per 80%+ cell
 
 
 def plant_draw(pre, rng):
@@ -311,14 +316,14 @@ def alone_gap(pre, Z, pf):
     return float(np.median(a)) if a else np.nan
 
 
-def calibrate(pre, T, h, src, edge, seed):
+def calibrate(pre, T, h, src, edge, seed, ncal=None):
     """strength d (bp per vote) such that the median judged gap of the fitted scorecard over NCAL fixed draws equals the edge.
     The same draws (noise and planted IDs) are used at every step; ratio steps until bracketed, then bisection on log d."""
-    rng = np.random.default_rng(seed); Y, Zs = [], []
-    for _ in range(NCAL):
+    ncal = NCAL if ncal is None else ncal; rng = np.random.default_rng(seed); Y, Zs = [], []
+    for _ in range(ncal):
         Z, _ = plant_draw(pre, rng); Zs.append(Z); Y.append(yof(pre, noise_grid(T, h, src, rng)).astype(np.float32))
     def med(d):
-        g = [evaluate(pre, Y[k] + d * Zs[k], edge).get("gap_bp", np.nan) for k in range(NCAL)]
+        g = [evaluate(pre, Y[k] + d * Zs[k], edge).get("gap_bp", np.nan) for k in range(ncal)]
         return float(np.nanmedian(g))
     path = []; d = edge / 8.0; lo = hi = None
     for _ in range(CAL_MAX):
@@ -331,7 +336,8 @@ def calibrate(pre, T, h, src, edge, seed):
     return d, path
 
 
-def rehearse():
+def rehearse_v2():
+    """v2 rehearsal as committed in 422dd3f (100 calibration draws, one planted draw per cell); kept for reproduction."""
     global GROUP; GROUP = "id"
     t0 = time.time(); rep = dict(written=time.strftime("%Y-%m-%d %H:%M:%S"), amendment="v2", family_table=family_table(), ids_per_cell=ids_per_cell())
     info = F2.year_info(); rep["year_info"] = info; LOG("year info", info)
@@ -347,7 +353,7 @@ def rehearse():
             PT, src = pseudo(tabs[name], fm, info); pre = prep(PT, fm)
             for h in HS:
                 cell = f"{fm}|{name}|H{h}"; edge = F2.EDGE[(name, h)]; cs = SEED * 100 + 10 * ib + h + (0 if fm == "A" else 5000); t1 = time.time()
-                d, path = calibrate(pre, tabs[name], h, src, edge, cs + 777)
+                d, path = calibrate(pre, tabs[name], h, src, edge, cs + 777, NCAL2)
                 LOG("calibrated", cell, "strength bp/vote", round(d, 4), "path", path, round(time.time() - t1))
                 rng = np.random.default_rng(cs); pas, gaps, ses, al, nf = 0, [], [], [], []
                 for k in range(NPOW):
@@ -387,7 +393,7 @@ def rehearse():
         c_ok=bool(neg and all(C_.values())),
         under_50={fm: [c for c, v in POW.items() if c.startswith(fm + "|") and v["power"] < 0.5] for fm in FORMS})
     rep["seconds"] = round(time.time() - t0)
-    json.dump(rep, open(REH, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
+    json.dump(rep, open(REH2, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
 
 
 def ids_per_cell():
@@ -398,6 +404,115 @@ def ids_per_cell():
             nfac = sum(1 for c, (bl, m) in F2.FACTORS.items() if b in bl and (FORMS[fm]["moo"] or not m))
             out[f"{fm}|{b}m"] = dict(ids=len(ids), factor_numbers=nfac, list=ids)
     return out
+
+
+# ----------------------------------------------------------------------------------------------------------- v3 (amendment v3)
+def dry_tables():
+    info = F2.year_info(); LOG("year info", info)
+    tabs, S = F2.build(DRY, F2.TRAIN); tabs = {k: tabs[k] for k in BARS}
+    for T in tabs.values():
+        if not set(np.unique(T["year"])) <= set(DRY): raise SystemExit("sc5: a non-train year in the dry run")
+        HO.refuse(F2.di_of(T["gdate"]), "sc5 dry rows")
+    return info, tabs
+
+
+def cell_seed(fm, ib, h): return SEED * 100 + 10 * ib + h + (0 if fm == "A" else 5000)
+def a_seed(fm, ib, h): return SEED + 7 + 100 * ib + h + (0 if fm == "A" else 50)
+
+
+def path_check(tabs, info, fm, name, h):
+    """v2's rehearsal (a) draw of a cell, redone exactly (v2 calibration on 100 draws, v2 seeds): the run path (cell_report on a grid
+    with the plant added) against the power-line path (evaluate on noise + plant); then v2's 500 power draws for the tail."""
+    global GROUP; GROUP = "id"; ib = BARS.index(name); T = tabs[name]; PT, src = pseudo(T, fm, info); pre = prep(PT, fm); edge = F2.EDGE[(name, h)]
+    cs = cell_seed(fm, ib, h); d, path = calibrate(pre, T, h, src, edge, cs + 777, NCAL2)
+    ra = np.random.default_rng(a_seed(fm, ib, h)); Z, pf = plant_draw(pre, ra); Gn = noise_grid(T, h, src, ra)
+    G = Gn.copy(); G[pre["day"], pre["slot"]] += d * Z * SGN[pre["ctx"]]
+    rr = cell_report(pre, G, PT["gyear"], edge, 0, SEED); rp = evaluate(pre, yof(pre, Gn) + d * Z, edge)
+    nanrows = int(np.isnan(Gn[pre["day"], pre["slot"]]).sum())
+    rng = np.random.default_rng(cs); gaps, pas = [], 0
+    for _ in range(NPOW):
+        Z2, _ = plant_draw(pre, rng); r = evaluate(pre, yof(pre, noise_grid(T, h, src, rng)) + d * Z2, edge)
+        gaps.append(r.get("gap_raw", np.nan)); pas += r["WORD"] == "PASS"
+    g = np.array(gaps); g0 = rr.get("gap_raw", np.nan)
+    out = dict(cell=f"{fm}|{name}|H{h}", strength=d, run_path=dict(WORD=rr["WORD"], gap_raw=g0, range95=rr.get("range95")),
+               power_path=dict(WORD=rp["WORD"], gap_raw=rp.get("gap_raw"), range95=rp.get("range95")), difference=float(g0 - rp.get("gap_raw", np.nan)),
+               equal_to_1e_6=bool(abs(g0 - rp.get("gap_raw", np.nan)) <= 1e-6), noise_nan_at_rows=nanrows,
+               planted_ids=sorted({group(c) for j, c in enumerate(pre["cols"]) if pf[j]}),
+               v2_power_redone=round(pas / NPOW, 3), v2_draws_gap_le_this=round(float(np.mean(g[np.isfinite(g)] <= g0)), 4),
+               v2_draws_gap_quantiles={q: round(float(np.nanquantile(g, q / 100)), 4) for q in (1, 5, 10, 25, 50)})
+    LOG("path check", out); return out
+
+
+def pathcheck():
+    info, tabs = dry_tables(); res = [path_check(tabs, info, "A", "15m", 1), path_check(tabs, info, "A", "5m", 1)]
+    json.dump(res, open(PCK, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); return res
+
+
+def rehearse():
+    global GROUP; GROUP = "id"
+    t0 = time.time(); rep = dict(written=time.strftime("%Y-%m-%d %H:%M:%S"), amendment="v3", ids_per_cell=ids_per_cell(), ncal=NCAL, npow=NPOW, na_draws=NA_DRAWS)
+    info, tabs = dry_tables(); rep["year_info"] = info
+    rep["dry_rows"] = {k: dict(rows=int(len(T["day"])), per_year={y: int((T["year"] == y).sum()) for y in DRY}) for k, T in tabs.items()}
+    rep["path_check"] = [path_check(tabs, info, "A", "15m", 1), path_check(tabs, info, "A", "5m", 1)]
+    if not all(x["equal_to_1e_6"] for x in rep["path_check"]):
+        json.dump(rep, open(REH, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))
+        raise SystemExit("sc5: the run path and the power-line path disagree: a bug, stop")
+    POW, A_, B_, C_ = {}, {}, {}, {}; GAPS = {}
+    for fm in FORMS:
+        for ib, name in enumerate(BARS):
+            PT, src = pseudo(tabs[name], fm, info); pre = prep(PT, fm)
+            for h in HS:
+                cell = f"{fm}|{name}|H{h}"; edge = F2.EDGE[(name, h)]; cs = cell_seed(fm, ib, h); t1 = time.time()
+                d, path = calibrate(pre, tabs[name], h, src, edge, cs + 777)
+                LOG("calibrated", cell, "strength bp/vote", round(d, 4), "path", path, round(time.time() - t1))
+                rng = np.random.default_rng(cs + 333); pas, gaps, ses, al, nf = 0, [], [], [], []      # fresh draws (not the calibration draws)
+                for k in range(NPOW):
+                    Z, pf = plant_draw(pre, rng); r = evaluate(pre, yof(pre, noise_grid(tabs[name], h, src, rng)) + d * Z, edge)
+                    pas += r["WORD"] == "PASS"; gaps.append(r.get("gap_raw", np.nan)); ses.append(r.get("se", np.nan)); nf.append(int(pf.sum()))
+                    if k < 50: al.append(d * alone_gap(pre, Z, pf))
+                GAPS[cell] = [round(float(x), 4) for x in gaps]
+                POW[cell] = dict(power=round(pas / NPOW, 3), draws=NPOW, edge_bp=edge, strength_bp_per_vote=round(d, 5), calibration_path=path,
+                                 median_judged_gap=round(float(np.nanmedian(gaps)), 3), median_se=round(float(np.nanmedian(ses)), 3),
+                                 median_planted_factors=float(np.median(nf)), ids=len(pre["fams"]),
+                                 implied_single_factor_gap_bp=round(float(np.nanmedian(al)), 3), implied_single_factor_share_of_edge=round(float(np.nanmedian(al)) / edge, 3),
+                                 seconds=round(time.time() - t1))
+                LOG("power", cell, {k_: v for k_, v in POW[cell].items() if k_ != "calibration_path"})
+                B_[cell] = [evaluate(pre, yof(pre, noise_grid(tabs[name], h, src, np.random.default_rng(SEED + k))), edge)["WORD"] for k in range(NNOISE)]
+                if POW[cell]["power"] >= 0.8:                                # (a): NA_DRAWS planted draws through the run path, luck check off
+                    ws = []
+                    for k in range(NA_DRAWS):
+                        ra = np.random.default_rng([a_seed(fm, ib, h), k]); Z, pf = plant_draw(pre, ra); G = noise_grid(tabs[name], h, src, ra)
+                        G[pre["day"], pre["slot"]] += d * Z * SGN[pre["ctx"]]; r = cell_report(pre, G, PT["gyear"], edge, 0, SEED)
+                        ws.append([r["WORD"], r.get("gap_bp"), r.get("range95")])
+                    A_[cell] = dict(words=ws, PASS=sum(w[0] == "PASS" for w in ws), share=round(sum(w[0] == "PASS" for w in ws) / NA_DRAWS, 3), power=POW[cell]["power"])
+                    LOG("rehearsal a", cell, A_[cell]["PASS"], "of", NA_DRAWS)
+                LOG("rehearsal b", cell, B_[cell].count("PASS"))
+            y = yof(pre, noise_grid(tabs[name], 1, src, np.random.default_rng(SEED + 9))); y2 = y.copy()
+            y2[pre["jd"]] = np.random.default_rng(1).normal(0, 1e4, len(pre["jd"]))
+            f1, f2 = fit(pre, y), fit(pre, y2); s1, s2 = scores(pre, f1[0], f1[1])[0], scores(pre, f2[0], f2[1])[0]
+            C_[f"{fm}|{name}"] = bool(np.array_equal(f1[0], f2[0]) and np.array_equal(f1[1], f2[1]) and classify(pre, s1)[2] == classify(pre, s2)[2])
+            del pre, PT
+    try:
+        only_train(["2016", "2017"], "A", "cut"); neg = False
+    except AssertionError:
+        neg = True
+    t15 = rep["path_check"][0]["run_path"]["gap_raw"]; g15 = np.array(GAPS["A|15m|H1"], float)
+    rep["tail_check"] = dict(cell="A|15m|H1", failed_draw_gap=t15, v3_draws_gap_le=round(float(np.mean(g15[np.isfinite(g15)] <= t15)), 4),
+                             v2_draws_gap_le=rep["path_check"][0]["v2_draws_gap_le_this"])
+    rep["power"] = POW; rep["power_draw_gaps"] = GAPS; rep["rehearsal_b_words"] = B_; rep["rehearsal_a"] = A_
+    rep["rehearsal_c"] = dict(judged_outcomes_change_nothing=C_, guard_refuses_a_judged_row=neg, rows_checked=dict(GUARD))
+    tot = sum(v["PASS"] for v in A_.values()); n = NA_DRAWS * len(A_)
+    rep["REHEARSAL"] = dict(
+        path_check_equal=all(x["equal_to_1e_6"] for x in rep["path_check"]), tail_share_le_failed_gap=rep["tail_check"]["v3_draws_gap_le"],
+        a_cells=list(A_), a_pooled_PASS_share=round(tot / n, 3) if n else None, a_min_cell_share=min((v["share"] for v in A_.values()), default=None),
+        a_met=bool(n and tot / n >= 0.7 and all(v["share"] >= 0.5 for v in A_.values())),
+        b_noise_PASS_per_form={fm: sum(v.count("PASS") for c, v in B_.items() if c.startswith(fm + "|")) for fm in FORMS},
+        b_ok_per_form={fm: sum(v.count("PASS") for c, v in B_.items() if c.startswith(fm + "|")) <= 1 for fm in FORMS},
+        c_ok=bool(neg and all(C_.values())),
+        power_ge_80={fm: [c for c, v in POW.items() if c.startswith(fm + "|") and v["power"] >= 0.8] for fm in FORMS},
+        under_50={fm: [c for c, v in POW.items() if c.startswith(fm + "|") and v["power"] < 0.5] for fm in FORMS})
+    rep["seconds"] = round(time.time() - t0)
+    json.dump(rep, open(REH, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)); LOG("REHEARSAL", rep["REHEARSAL"])
 
 
 def run():
@@ -420,6 +535,8 @@ def run():
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "rehearse": rehearse()
+    elif mode == "pathcheck": pathcheck()
+    elif mode == "rehearse_v2": rehearse_v2()
     elif mode == "rehearse_v1": rehearse_v1()
     elif mode == "run": run()
-    else: raise SystemExit("mode: rehearse | rehearse_v1 | run")
+    else: raise SystemExit("mode: rehearse | pathcheck | rehearse_v2 | rehearse_v1 | run")

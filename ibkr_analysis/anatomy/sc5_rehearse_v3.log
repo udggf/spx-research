@@ -1,0 +1,83 @@
+23:24:52 year info {'2016': {'days': 251, 'vix': 15.842182159423828}, '2017': {'days': 249, 'vix': 11.102190971374512}, '2018': {'days': 248, 'vix': 16.582550048828125}, '2019': {'days': 249, 'vix': 15.43404769897461}, '2020': {'days': 246, 'vix': 29.37242889404297}, '2022': {'days': 245, 'vix': 25.76918601989746}, '2023': {'days': 248, 'vix': 16.920198440551758}}
+23:24:53 spy days 1000 half 7
+23:24:54 es
+23:25:03 moomoo
+23:25:22 opra expiry days 614
+23:25:22 flow, calendars, gamma
+23:25:23 minute-level done 30
+23:25:29 1m factors 23 36
+23:25:30 5m factors 40 38
+23:25:31 15m factors 37 38
+23:25:32 30m factors 34 40
+23:25:33 60m factors 33 41
+23:25:33 daily factors 41
+23:25:34 tables built {'1m': 381232, '5m': 75388, '15m': 24745, '30m': 11840, '60m': 5886, 'D0935': 909, 'D1555': 902} 42
+23:26:12 path check {'cell': 'A|15m|H1', 'strength': 0.33161209858684804, 'run_path': {'WORD': 'FAIL', 'gap_raw': 0.6704960902871788, 'range95': [0.004, 1.337]}, 'power_path': {'WORD': 'FAIL', 'gap_raw': 0.6704960902871788, 'range95': [0.004, 1.337]}, 'difference': 0.0, 'equal_to_1e_6': True, 'noise_nan_at_rows': 0, 'planted_ids': ['N01', 'P02', 'P03', 'P05', 'P06', 'P09', 'P14', 'P18', 'P24', 'S01'], 'v2_power_redone': 0.888, 'v2_draws_gap_le_this': 0.008, 'v2_draws_gap_quantiles': {1: 0.7595, 5: 1.08, 10: 1.3339, 25: 1.6474, 50: 2.0654}}
+23:27:25 path check {'cell': 'A|5m|H1', 'strength': 0.2948778623175216, 'run_path': {'WORD': 'PASS', 'gap_raw': 1.9737123890638348, 'range95': [1.73, 2.217]}, 'power_path': {'WORD': 'PASS', 'gap_raw': 1.9737123890638348, 'range95': [1.73, 2.217]}, 'difference': 0.0, 'equal_to_1e_6': True, 'noise_nan_at_rows': 0, 'planted_ids': ['N03', 'N04', 'N05', 'N10', 'P01', 'P02', 'P03', 'P09', 'P10', 'P14', 'P17'], 'v2_power_redone': 0.804, 'v2_draws_gap_le_this': 0.638, 'v2_draws_gap_quantiles': {1: 0.9646, 5: 1.2683, 10: 1.3576, 25: 1.6033, 50: 1.8498}}
+23:30:56 calibrated A|1m|H1 strength bp/vote 0.4282 path [[0.2, 0.7472], [0.42824, 1.5955]] 209
+23:34:00 power A|1m|H1 {'power': 0.55, 'draws': 500, 'edge_bp': 1.6, 'strength_bp_per_vote': 0.42824, 'median_judged_gap': 1.586, 'median_se': 0.03, 'median_planted_factors': 11.0, 'ids': 14, 'implied_single_factor_gap_bp': 1.135, 'implied_single_factor_share_of_edge': 0.71, 'seconds': 393}
+23:34:06 rehearsal b A|1m|H1 0
+23:39:07 calibrated A|1m|H4 strength bp/vote 0.4495 path [[0.2125, 0.8216], [0.43972, 1.6629], [0.44953, 1.7048]] 301
+23:42:13 power A|1m|H4 {'power': 0.64, 'draws': 500, 'edge_bp': 1.7, 'strength_bp_per_vote': 0.44953, 'median_judged_gap': 1.672, 'median_se': 0.077, 'median_planted_factors': 11.0, 'ids': 14, 'implied_single_factor_gap_bp': 1.158, 'implied_single_factor_share_of_edge': 0.681, 'seconds': 487}
+23:42:19 rehearsal b A|1m|H4 0
+23:43:16 calibrated A|5m|H1 strength bp/vote 0.2965 path [[0.225, 1.366], [0.29649, 1.8072]] 56
+23:44:10 power A|5m|H1 {'power': 0.806, 'draws': 500, 'edge_bp': 1.8, 'strength_bp_per_vote': 0.29649, 'median_judged_gap': 1.824, 'median_se': 0.133, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 0.744, 'implied_single_factor_share_of_edge': 0.413, 'seconds': 110}
+23:44:15 rehearsal a A|5m|H1 18 of 20
+23:44:15 rehearsal b A|5m|H1 0
+23:46:55 calibrated A|5m|H4 strength bp/vote 0.3529 path [[0.275, 1.6185], [0.37379, 2.3118], [0.32061, 1.9782], [0.34618, 2.1549], [0.35972, 2.242], [0.35289, 2.194]] 160
+23:47:50 power A|5m|H4 {'power': 0.878, 'draws': 500, 'edge_bp': 2.2, 'strength_bp_per_vote': 0.35289, 'median_judged_gap': 2.153, 'median_se': 0.379, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 0.923, 'implied_single_factor_share_of_edge': 0.42, 'seconds': 214}
+23:47:55 rehearsal a A|5m|H4 19 of 20
+23:47:55 rehearsal b A|5m|H4 0
+23:48:42 calibrated A|15m|H1 strength bp/vote 0.3379 path [[0.2625, 1.6042], [0.34363, 2.1406], [0.30034, 1.8378], [0.32125, 1.9775], [0.33225, 2.0741], [0.33789, 2.108]] 47
+23:48:59 power A|15m|H1 {'power': 0.902, 'draws': 500, 'edge_bp': 2.1, 'strength_bp_per_vote': 0.33789, 'median_judged_gap': 2.201, 'median_se': 0.376, 'median_planted_factors': 16.0, 'ids': 20, 'implied_single_factor_gap_bp': 0.783, 'implied_single_factor_share_of_edge': 0.373, 'seconds': 63}
+23:49:00 rehearsal a A|15m|H1 18 of 20
+23:49:00 rehearsal b A|15m|H1 0
+23:49:41 calibrated A|15m|H4 strength bp/vote 0.549 path [[0.425, 2.5377], [0.56942, 3.5467], [0.49194, 3.0128], [0.52927, 3.3054], [0.54898, 3.3808]] 40
+23:49:58 power A|15m|H4 {'power': 0.648, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.54898, 'median_judged_gap': 3.339, 'median_se': 1.111, 'median_planted_factors': 17.0, 'ids': 20, 'implied_single_factor_gap_bp': 1.357, 'implied_single_factor_share_of_edge': 0.399, 'seconds': 57}
+23:49:58 rehearsal b A|15m|H4 0
+23:50:23 calibrated A|30m|H1 strength bp/vote 0.4525 path [[0.3125, 1.5851], [0.49287, 2.7438], [0.39246, 2.1234], [0.43981, 2.4211], [0.46558, 2.5897], [0.45251, 2.5]] 25
+23:50:32 power A|30m|H1 {'power': 0.686, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.45251, 'median_judged_gap': 2.386, 'median_se': 0.759, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 1.38, 'implied_single_factor_share_of_edge': 0.552, 'seconds': 33}
+23:50:32 rehearsal b A|30m|H1 0
+23:50:57 calibrated A|30m|H4 strength bp/vote 1.018 path [[0.65, 2.9939], [1.12898, 5.7709], [0.85664, 4.2931], [0.98343, 4.9825], [1.0537, 5.3952], [1.01796, 5.181]] 24
+23:51:05 power A|30m|H4 {'power': 0.484, 'draws': 500, 'edge_bp': 5.2, 'strength_bp_per_vote': 1.01796, 'median_judged_gap': 5.079, 'median_se': 2.002, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 2.838, 'implied_single_factor_share_of_edge': 0.546, 'seconds': 33}
+23:51:06 rehearsal b A|30m|H4 0
+23:51:22 calibrated A|60m|H1 strength bp/vote 0.5479 path [[0.425, 2.3878], [0.60516, 3.8022], [0.50714, 3.0541], [0.55399, 3.4425], [0.53005, 3.2591], [0.54188, 3.3489], [0.5479, 3.4026]] 16
+23:51:27 power A|60m|H1 {'power': 0.396, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.5479, 'median_judged_gap': 3.257, 'median_se': 1.437, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 1.925, 'implied_single_factor_share_of_edge': 0.566, 'seconds': 21}
+23:51:27 rehearsal b A|60m|H1 0
+23:51:41 calibrated A|60m|H4 strength bp/vote 1.4094 path [[1.1, 6.4861], [1.49242, 9.424], [1.28127, 7.844], [1.38282, 8.6496], [1.43658, 9.0508], [1.40945, 8.8469]] 14
+23:51:46 power A|60m|H4 {'power': 0.502, 'draws': 500, 'edge_bp': 8.8, 'strength_bp_per_vote': 1.40945, 'median_judged_gap': 8.636, 'median_se': 3.41, 'median_planted_factors': 14.0, 'ids': 16, 'implied_single_factor_gap_bp': 4.419, 'implied_single_factor_share_of_edge': 0.502, 'seconds': 19}
+23:51:46 rehearsal b A|60m|H4 0
+23:54:53 calibrated B|1m|H1 strength bp/vote 0.4294 path [[0.2, 0.7543], [0.42423, 1.5806], [0.42944, 1.6018]] 186
+23:56:41 power B|1m|H1 {'power': 0.6, 'draws': 500, 'edge_bp': 1.6, 'strength_bp_per_vote': 0.42944, 'median_judged_gap': 1.596, 'median_se': 0.038, 'median_planted_factors': 10.0, 'ids': 15, 'implied_single_factor_gap_bp': 1.036, 'implied_single_factor_share_of_edge': 0.648, 'seconds': 294}
+23:56:45 rehearsal b B|1m|H1 0
+23:58:52 calibrated B|1m|H4 strength bp/vote 0.4432 path [[0.2125, 0.8151], [0.4432, 1.7017]] 127
+00:00:42 power B|1m|H4 {'power': 0.69, 'draws': 500, 'edge_bp': 1.7, 'strength_bp_per_vote': 0.4432, 'median_judged_gap': 1.647, 'median_se': 0.102, 'median_planted_factors': 11.0, 'ids': 15, 'implied_single_factor_gap_bp': 1.07, 'implied_single_factor_share_of_edge': 0.629, 'seconds': 237}
+00:00:45 rehearsal b B|1m|H4 0
+00:02:17 calibrated B|5m|H1 strength bp/vote 0.2956 path [[0.225, 1.3454], [0.30103, 1.8314], [0.26025, 1.568], [0.2799, 1.7134], [0.29027, 1.7752], [0.2956, 1.7977]] 91
+00:02:48 power B|5m|H1 {'power': 0.818, 'draws': 500, 'edge_bp': 1.8, 'strength_bp_per_vote': 0.2956, 'median_judged_gap': 1.779, 'median_se': 0.178, 'median_planted_factors': 19.0, 'ids': 25, 'implied_single_factor_gap_bp': 0.72, 'implied_single_factor_share_of_edge': 0.4, 'seconds': 123}
+00:02:52 rehearsal a B|5m|H1 15 of 20
+00:02:52 rehearsal b B|5m|H1 0
+00:04:07 calibrated B|5m|H4 strength bp/vote 0.3856 path [[0.275, 1.4949], [0.40472, 2.3509], [0.33361, 1.8554], [0.36745, 2.0823], [0.38564, 2.2084]] 75
+00:04:38 power B|5m|H4 {'power': 0.894, 'draws': 500, 'edge_bp': 2.2, 'strength_bp_per_vote': 0.38564, 'median_judged_gap': 2.263, 'median_se': 0.497, 'median_planted_factors': 19.0, 'ids': 25, 'implied_single_factor_gap_bp': 0.915, 'implied_single_factor_share_of_edge': 0.416, 'seconds': 106}
+00:04:41 rehearsal a B|5m|H4 20 of 20
+00:04:41 rehearsal b B|5m|H4 0
+00:05:12 calibrated B|15m|H1 strength bp/vote 0.3367 path [[0.2625, 1.6105], [0.3423, 2.1225], [0.29975, 1.8725], [0.32032, 2.0131], [0.33113, 2.0423], [0.33666, 2.0904]] 31
+00:05:23 power B|15m|H1 {'power': 0.852, 'draws': 500, 'edge_bp': 2.1, 'strength_bp_per_vote': 0.33666, 'median_judged_gap': 2.13, 'median_se': 0.499, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 0.724, 'implied_single_factor_share_of_edge': 0.345, 'seconds': 42}
+00:05:24 rehearsal a B|15m|H1 16 of 20
+00:05:24 rehearsal b B|15m|H1 0
+00:05:50 calibrated B|15m|H4 strength bp/vote 0.5416 path [[0.425, 2.577], [0.56073, 3.5129], [0.48817, 3.0806], [0.52319, 3.2907], [0.54164, 3.4245]] 25
+00:06:00 power B|15m|H4 {'power': 0.406, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.54164, 'median_judged_gap': 3.334, 'median_se': 1.42, 'median_planted_factors': 18.0, 'ids': 23, 'implied_single_factor_gap_bp': 1.4, 'implied_single_factor_share_of_edge': 0.412, 'seconds': 36}
+00:06:01 rehearsal b B|15m|H4 0
+00:06:13 calibrated B|30m|H1 strength bp/vote 0.5033 path [[0.3125, 1.3243], [0.58991, 3.0414], [0.42936, 2.1204], [0.50327, 2.4969]] 12
+00:06:18 power B|30m|H1 {'power': 0.49, 'draws': 500, 'edge_bp': 2.5, 'strength_bp_per_vote': 0.50327, 'median_judged_gap': 2.586, 'median_se': 1.004, 'median_planted_factors': 16.0, 'ids': 21, 'implied_single_factor_gap_bp': 1.298, 'implied_single_factor_share_of_edge': 0.519, 'seconds': 17}
+00:06:19 rehearsal b B|30m|H1 0
+00:06:37 calibrated B|30m|H4 strength bp/vote 1.1254 path [[0.65, 2.2528], [1.50036, 7.6949], [0.98754, 4.3942], [1.21723, 5.8613], [1.09639, 5.0445], [1.15523, 5.5045], [1.12542, 5.2372]] 18
+00:06:42 power B|30m|H4 {'power': 0.366, 'draws': 500, 'edge_bp': 5.2, 'strength_bp_per_vote': 1.12542, 'median_judged_gap': 5.552, 'median_se': 2.521, 'median_planted_factors': 16.0, 'ids': 21, 'implied_single_factor_gap_bp': 3.081, 'implied_single_factor_share_of_edge': 0.593, 'seconds': 24}
+00:06:43 rehearsal b B|30m|H4 0
+00:06:53 calibrated B|60m|H1 strength bp/vote 0.6851 path [[0.425, 1.7497], [0.82586, 4.2746], [0.59244, 2.8474], [0.69948, 3.4726], [0.64374, 3.1641], [0.67103, 3.3326], [0.68511, 3.3814]] 10
+00:06:57 power B|60m|H1 {'power': 0.268, 'draws': 500, 'edge_bp': 3.4, 'strength_bp_per_vote': 0.68511, 'median_judged_gap': 3.355, 'median_se': 1.898, 'median_planted_factors': 16.0, 'ids': 19, 'implied_single_factor_gap_bp': 1.952, 'implied_single_factor_share_of_edge': 0.574, 'seconds': 14}
+00:06:57 rehearsal b B|60m|H1 1
+00:07:08 calibrated B|60m|H4 strength bp/vote 1.6011 path [[1.1, 5.2197], [1.85451, 11.1986], [1.42827, 7.7074], [1.6275, 9.3553], [1.52464, 8.1163], [1.57523, 8.6162], [1.60115, 8.7593]] 11
+00:07:11 power B|60m|H4 {'power': 0.314, 'draws': 500, 'edge_bp': 8.8, 'strength_bp_per_vote': 1.60115, 'median_judged_gap': 8.881, 'median_se': 4.241, 'median_planted_factors': 16.0, 'ids': 19, 'implied_single_factor_gap_bp': 4.712, 'implied_single_factor_share_of_edge': 0.535, 'seconds': 14}
+00:07:11 rehearsal b B|60m|H4 0
+00:07:11 REHEARSAL {'path_check_equal': True, 'tail_share_le_failed_gap': 0.004, 'a_cells': ['A|5m|H1', 'A|5m|H4', 'A|15m|H1', 'B|5m|H1', 'B|5m|H4', 'B|15m|H1'], 'a_pooled_PASS_share': 0.883, 'a_min_cell_share': 0.75, 'a_met': True, 'b_noise_PASS_per_form': {'A': 0, 'B': 1}, 'b_ok_per_form': {'A': True, 'B': True}, 'c_ok': True, 'power_ge_80': {'A': ['A|5m|H1', 'A|5m|H4', 'A|15m|H1'], 'B': ['B|5m|H1', 'B|5m|H4', 'B|15m|H1']}, 'under_50': {'A': ['A|30m|H4', 'A|60m|H1'], 'B': ['B|15m|H4', 'B|30m|H1', 'B|30m|H4', 'B|60m|H1', 'B|60m|H4']}}

@@ -153,7 +153,7 @@ kurtosis 4.49. Chance the true Sharpe is above 0 with no selection (PSR) 0.981. 
 - Against it: in the 19-day backtest the M2-only trades ADDED about +20 stakes (either +76.2 against S1-base alone +55.9), and S1-base alone had the
   highest Sharpe in only 0.6% of resamples. Forward 10 trades against backtest 19 days: not settled either way.
 
-## ERRATUM to the 14 Dec read script (10 Dec 2026, ~20:45 AEST, before the read; found by the independent review of the M2 switch)
+## ERRATUM to the 14 Dec read script (10 Dec 2026, ~20:25 AEST by the VPS clock, before the read; found by the independent review of the M2 switch)
 `crypto_forward_read_1214_v1.py` did not do what this file says: it never ranked S1-base alone / M2 alone / both clear (only "either"), its A4 label
 counted a trade as "both" only when EVERY model cleared (recorded-only M3 included), and its HOLD would mix days of the old rule with days of v1.16
 (from 10 Dec 19:32 AEST orders go by S1-base alone). `crypto_forward_read_1214_v2.py` (train2; v1 kept unchanged) fixes these three only: the four rules

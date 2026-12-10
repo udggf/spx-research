@@ -30,7 +30,7 @@ month m trained on all history plus development months before m)
 - S+Y: almost no change (2021 - 2022 carry little weight). S+Y24: a small change either way; crypto in 2021 - 2022 behaved differently (bigger moves,
   thinner books). Chance either is a better S1 by the bar: about 10%.
 
-## RESULT (10 Dec 2026, ~20:50 AEST): NOT A BETTER S1 - more years add nothing; a longer memory makes it slightly worse
+## RESULT (10 Dec 2026, 20:28 AEST by the VPS clock): NOT A BETTER S1 - more years add nothing; a longer memory makes it slightly worse
 `crypto_s1_more_data_v1.py` (train2; research/s1more_test_v1.out). History rows 140,338 -> 280,350 (2021 - 22 added, all inputs present). S reproduces
 the filed S1-base exactly (largest difference 0.0).
 1. Mar - Oct 2026 (47,040 windows): S AUC 0.5575, log loss 0.68811 | S+Y 0.5574, -0.0001 [-0.0011, +0.0008], 0.68810 | S+Y24 0.5562,

@@ -208,3 +208,17 @@ the owner decides**. Nothing was changed to make it pass. Two ways open to him, 
 - (a) keep the SHARES-COST word, labelled as failing its rehearsal, and let the read go on the primary rehearsal alone;
 - (b) judge the SHARES-COST word on the stretch alone (stretch mean at 2 cents above 0 AND the stretch's own weekly bootstrap p at most
   0.025). Its power and coin rate would be computed before the read.
+
+## AMENDMENT 2 (10 Dec 2026, Claude; before the read, no stretch score exists)
+1. **SHARES-COST word, redefined (the builder's option b).** Amendment 1 pooled the gate trades re-costed at 2 cents; those alone are
+   already significant (p 0.0053), so the pooled word confirmed a coin stretch 7 times in 20 (rule allows 1). It measured the gate, not the
+   stretch. Replaced by a word on the **stretch alone**: SHARES-COST CONFIRMED when the stretch's mean after 2 cents is above 0 AND its
+   own one-sided weekly bootstrap p is at most 0.05; CONTRADICTED when its whole 95% range is below 0; NOT CONFIRMED otherwise. Its power
+   (true mean +16 and 0) and coin rate (at most 1 CONFIRMED in 20) are computed and rehearsed before the read. Still secondary; the
+   primary word is unchanged.
+2. **Half days.** The moomoo files pad half days to 390 bars. On a half day of the stretch no decision is taken after 12:59 and no trade
+   is held past 13:00 (a trade still open at 13:00 exits at the 12:59 bar's close), the same effect as the forward fix D-S1. Applies to
+   28 Nov 2025 (warm-up) and 24 Dec 2025 (counted) and any other half day in the stretch; logged with the count of trades affected.
+3. **Said plainly, not changed:** the primary word's false-CONFIRMED rate measured by the builder is 6%, not 2.5%, because the pooled rule
+   counts the gate's own result (the double counting Antigravity warned of). The primary rule stays as drafted on 3 Dec and approved; the
+   stretch-alone result is shown beside it and is the cleaner read.

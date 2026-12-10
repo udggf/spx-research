@@ -405,3 +405,28 @@ spread of the power line in every cell; it is not changed here.
 - Known and accepted: T17 on 3 train days reads the sign of the previous judged day's move; 2020-03-23 and 2020-03-31 Fed actions are in
   the FOMC list as if scheduled (train rows only); power figures are upper estimates (dry-run judged years reuse train factor rows).
 - Reading note (as sc5 N5): compare each gap with its luck-check median and 95th percentile, not only with 0.
+
+## RESULT (10 Dec 2026, run 04:24-04:32 UTC on train2, `sc6_result_v1.json` read-only): 0 PASS of 4 primary cells
+Gap = mean R on long rows minus mean R on short rows, judged years, bp; alpha 0.05 / 4 (one-sided p must be <= 0.0125).
+
+| cell | word | gap [95%] | p | edge | judged years (gap) | luck 95th / share >= | long side vs always-up |
+|---|---|---|---|---|---|---|---|
+| A 30m all | FAIL | 0.49 [-0.64, 1.63] | 0.20 | 2.5 | 2017 +0.06, 2019 +1.54, 2022 +0.51 | 1.24 / 0.27 | +0.10 (se 0.40) |
+| A 60m all | NOT RESOLVED | 2.26 [-0.02, 4.53] | 0.026 | 3.4 | 2017 +0.31, 2019 +1.18, 2022 +4.95 | 1.86 / 0.015 | +1.53 (se 0.71) |
+| B 30m all | FAIL | 0.76 [-0.95, 2.46] | 0.19 | 2.5 | 2019 +2.02, 2022 +1.48 | 1.35 / 0.18 | +0.82 (se 0.59) |
+| B 60m all | NOT RESOLVED | 3.34 [0.16, 6.53] | 0.020 | 3.4 | 2019 +4.05, 2022 +8.02 | 2.20 / 0.015 | +1.92 (se 1.11) |
+
+Secondary (gamma-LOW days, same words, not counted): A 30m NR 0.67; A 60m NR 2.22; B 30m NR 3.30 (p 0.056); B 60m NR 6.25 (p 0.052).
+**Reading.**
+- **30 minutes:** nothing above luck; FAIL in both forms.
+- **60 minutes:** both forms above the luck check's 95th percentile (1.5% of shuffles reach the gap), positive in every judged year,
+  B's point gap (3.34) at the edge (3.4). Neither clears p 0.0125, so NOT RESOLVED, not PASS. 2022 carries the larger part in both.
+- **Where the gap comes from:** the long side. When the score says long, the next 60 minutes rose 1.5-1.9 bp more than always-up on the
+  same rows. When it says short, SPY still rose on average (+0.28 / +1.08 bp): the short side adds little. This matches the gamma read on
+  2024-25 (g25: up-moves called right, down-moves not).
+- **Gamma:** in B 60m the gap is similar on LOW and HIGH days (6.2 vs 4.9); the low-gamma lead does not separate here.
+**Mechanism.** About 128 free factors added together hold a real 60-minute upward lean of roughly 2-3 bp on the days they agree, at the
+size of the cost bar, and none at 30 minutes. It is too close to the edge for the judged years to decide.
+**Next test.** (1) Freeze the 60-minute long-side scorecard (form A rule and form B rule, refitted by the same steps on all seven open
+years) and add it to the forward record as its own signal, priced as calls bought at the ask and sold at the bid 60 minutes later, with
+rules written before the first recorded day is scored. (2) Offer the owner one read on calendar 2021 (reserved; his decision only).

@@ -1,0 +1,30 @@
+04:24:03 spy days 1749 half 13
+04:24:04 es
+04:24:22 moomoo
+04:24:58 opra expiry days 1036
+04:24:58 flow, calendars, gamma
+04:24:59 minute-level done 57
+04:25:10 1m factors 23 68
+04:25:12 5m factors 40 70
+04:25:13 15m factors 37 71
+04:25:16 30m factors 34 74
+04:25:18 60m factors 33 76
+04:25:18 daily factors 76
+04:25:19 tables built {'1m': 0, '5m': 0, '15m': 0, '30m': 0, '60m': 0, 'D0935': 0, 'D1555': 0} 77
+04:25:19 fs2 build done 1749 days 77
+04:25:20 daily factors 78
+04:25:31 intraday T01-T30 89
+04:25:53 skew days 1036 111
+04:25:57 T34-T40 114
+04:26:16 T41-C55 133
+04:26:19 bar-series factors 137
+04:27:25 table (112840, 673) columns 673 finite share 0.912 202
+04:28:17 A|H30|all FAIL 0.4936 [-0.639, 1.626]
+04:29:00 A|H30|LOW NOT RESOLVED 0.6744 [-1.472, 2.821]
+04:29:43 A|H60|all NOT RESOLVED 2.2572 [-0.016, 4.531]
+04:30:26 A|H60|LOW NOT RESOLVED 2.2193 [-1.715, 6.154]
+04:30:57 B|H30|all FAIL 0.757 [-0.948, 2.462]
+04:31:22 B|H30|LOW NOT RESOLVED 3.2985 [-0.763, 7.361]
+04:31:48 B|H60|all NOT RESOLVED 3.3433 [0.159, 6.527]
+04:32:14 B|H60|LOW NOT RESOLVED 6.2489 [-1.296, 13.793]
+04:32:14 summary {'A': {'PASS': 0, 'FAIL': 1, 'NOT RESOLVED': 1}, 'B': {'PASS': 0, 'FAIL': 1, 'NOT RESOLVED': 1}}

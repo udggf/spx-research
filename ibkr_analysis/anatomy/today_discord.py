@@ -198,6 +198,14 @@ def today_text(root: Path) -> str:
     acc = [(t, s) for t, s in acc if t > now - 86400]
     used = sum(s for _, s in acc); stake = _f(rows[-1].get("stake"), 3.0) if rows else 3.0; room_now = max(0.0, VAULT_CAP_USD - used)
     L.append(f"Vault 24h: {_bar(used, VAULT_CAP_USD)} ${used:.0f} / ${VAULT_CAP_USD:.0f} · room for **{int(room_now // stake)}** orders now")
+    # owner 10 Dec 2026: show the rolling window, i.e. when each past order drops out of the last 24 h and its room comes back
+    frees, room = [], room_now
+    for t, s in sorted(acc):
+        room += s; frees.append(f"{datetime.fromtimestamp(t + 86400, AEST):%H:%M} → {int(room // stake)}")
+        if len(frees) == 4:
+            break
+    if frees:
+        L.append("Rolling 24h, room goes up to: " + " · ".join(frees) + " orders")
     if dec:
         ws = range(int(math.ceil(now / 900)), int(t_mid1 // 900)); exp = sum(_o_window(by, per, datetime.fromtimestamp(k * 900, AEST).hour) for k in ws)
         allow = int((room_now + sum(s for t, s in acc if t + 86400 <= t_mid1)) // stake)

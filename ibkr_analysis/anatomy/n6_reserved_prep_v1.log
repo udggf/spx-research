@@ -1,8 +1,8 @@
-[n6 reserved prep] 2026-12-10 07:59:09 UTC, script sha256 aac1b596747035da, frozen 357a0660ee412bc8
+[n6 reserved prep] 2026-12-10 08:12:30 UTC, script sha256 7bcbd20c1aae01ff, frozen 357a0660ee412bc8
 GENERATED /home/replay/mm/ag_work/n6_reserved/_n6r_prep_generated_parity.py 
 [N1 Prep SPY] Loading 98 monthly 1m parquets (cutoff < 2999-01-01)...
 [N1 Prep SPY] Extracting 48-context + 4-exit-style trajectories across 8 allowed days (3 fork workers)...
-[N1 Prep SPY] Saved /home/replay/mm/ag_work/n6_reserved/parity_SPY_n1.npz: N_dec=576, days=8, range=20251110..20251119, X1m=(3120, 12), X5m=(3120, 10), Xctx=(576, 48), Y_moves=(576, 8), size=0.21 MB [8.7s]
+[N1 Prep SPY] Saved /home/replay/mm/ag_work/n6_reserved/parity_SPY_n1.npz: N_dec=576, days=8, range=20251110..20251119, X1m=(3120, 12), X5m=(3120, 10), Xctx=(576, 48), Y_moves=(576, 8), size=0.21 MB [9.1s]
 {
  "rows": 576,
  "development_rows_in_the_same_days": 576,
@@ -20,12 +20,13 @@ N6 FORWARD PARITY PASS
 GENERATED /home/replay/mm/ag_work/n6_reserved/_n6r_prep_generated_devcheck.py 
 [N1 Prep SPY] Loading 98 monthly 1m parquets (cutoff < 2999-01-01)...
 [N1 Prep SPY] Extracting 48-context + 4-exit-style trajectories across 78 allowed days (3 fork workers)...
-[N1 Prep SPY] Saved /home/replay/mm/ag_work/n6_reserved/devcheck_SPY_n1.npz: N_dec=5,616, days=78, range=20250801..20251119, X1m=(30420, 12), X5m=(30420, 10), Xctx=(5616, 48), Y_moves=(5616, 8), size=1.96 MB [11.5s]
+[N1 Prep SPY] Saved /home/replay/mm/ag_work/n6_reserved/devcheck_SPY_n1.npz: N_dec=5,616, days=78, range=20250801..20251119, X1m=(30420, 12), X5m=(30420, 10), Xctx=(5616, 48), Y_moves=(5616, 8), size=1.96 MB [13.0s]
 [prep] devcheck build (seen days, for the rehearsal): 5d8a1652919a0e0c
 GENERATED /home/replay/mm/ag_work/n6_reserved/_n6r_prep_generated_inputs.py 
 [N1 Prep SPY] Loading 98 monthly 1m parquets (cutoff < 2999-01-01)...
 [N1 Prep SPY] Extracting 48-context + 4-exit-style trajectories across 259 allowed days (3 fork workers)...
-[N1 Prep SPY] Saved /home/replay/mm/ag_work/n6_reserved/stretch_inputs_SPY_n1.npz: N_dec=18,612, days=259, range=20251120..20261202, X1m=(100816, 12), X5m=(100816, 10), Xctx=(18612, 48), Y_moves=(18612, 8), size=5.87 MB [10.4s]
-[prep] stretch: 259 scorable sessions (255 moomoo, 4 yahoo), 239 counted after the 20 warm-up sessions, first counted 20251219; 18612 decision rows; keys written ['X1m', 'X5m', 'Xctx', 'day_start_rth', 'dec_dt', 'dec_entm', 'dec_gk', 'dec_tm']
-[prep] weekdays without a session: {'2025-11-27': 'NYSE holiday', '2025-12-25': 'NYSE holiday', '2026-01-01': 'NYSE holiday', '2026-01-19': 'NYSE holiday', '2026-02-16': 'NYSE holiday', '2026-04-03': 'NYSE holiday', '2026-05-25': 'NYSE holiday', '2026-06-19': 'NYSE holiday', '2026-07-03': 'NYSE holiday', '2026-09-07': 'NYSE holiday', '2026-11-26': 'NYSE holiday'}; sessions under 390 bars: [(20261127, 196)]
-[prep] PREP DONE [50s]
+[N1 Prep SPY] Saved /home/replay/mm/ag_work/n6_reserved/stretch_inputs_SPY_n1.npz: N_dec=18,546, days=259, range=20251120..20261202, X1m=(100456, 12), X5m=(100456, 10), Xctx=(18546, 48), Y_moves=(18546, 8), size=5.85 MB [11.5s]
+[prep] stretch: 259 scorable sessions (255 moomoo, 4 yahoo), 239 counted after the 20 warm-up sessions, first counted 20251219; 18546 decision rows; keys written ['X1m', 'X5m', 'Xctx', 'day_start_rth', 'dec_dt', 'dec_entm', 'dec_gk', 'dec_tm']
+[prep] weekdays without a session: {'2025-11-27': 'NYSE holiday', '2025-12-25': 'NYSE holiday', '2026-01-01': 'NYSE holiday', '2026-01-19': 'NYSE holiday', '2026-02-16': 'NYSE holiday', '2026-04-03': 'NYSE holiday', '2026-05-25': 'NYSE holiday', '2026-06-19': 'NYSE holiday', '2026-07-03': 'NYSE holiday', '2026-09-07': 'NYSE holiday', '2026-11-26': 'NYSE holiday'}; sessions under 390 bars: [(20251128, 210), (20251224, 210), (20261127, 196)]
+[prep] half days (Amendment 2: no decision after 12:59, bars to 13:00 only): {20251128: {'decisions': 39, 'last_decision_tm': 775, 'bars': 210}, 20251224: {'decisions': 39, 'last_decision_tm': 775, 'bars': 210}, 20261127: {'decisions': 36, 'last_decision_tm': 760, 'bars': 196}}
+[prep] PREP DONE [54s]

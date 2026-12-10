@@ -166,142 +166,141 @@
    "se_day_at_9c": 6.02,
    "t_by_day": 2.66,
    "t_by_week": 2.45,
-   "weekly_bootstrap_p_stretch_alone": 0.0053,
-   "pooled_p_with_empty_stretch": 0.0053,
+   "weekly_bootstrap_p_line": 0.0053,
+   "weekly_bootstrap_p_word": 0.0053,
    "total_after_2c": 14509.1,
    "expected_total": 14509.1,
-   "shares_word_in_analyse": {
-    "word": "CONFIRMED",
-    "cost_c": 2.0,
-    "pooled_trades": 1814
-   },
+   "word": "CONFIRMED",
+   "word_in_analyse": "CONFIRMED",
+   "basis": "stretch alone",
+   "alpha": 0.05,
    "pass": true
   },
   "coin_20_seeds_shares_cost": {
    "runs": [
     {
      "seed": 6001,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 7.52,
-     "pooled_p": 0.0013
+     "stretch_p": 0.0888
     },
     {
      "seed": 6002,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 6.79,
-     "pooled_p": 0.0063
+     "stretch_p": 0.1304
     },
     {
      "seed": 6003,
      "word": "NOT CONFIRMED",
      "stretch_mean": -4.02,
-     "pooled_p": 0.079
+     "stretch_p": 0.7857
     },
     {
      "seed": 6004,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 3.49,
-     "pooled_p": 0.018
+     "stretch_p": 0.2932
     },
     {
      "seed": 6005,
      "word": "NOT CONFIRMED",
      "stretch_mean": -0.35,
-     "pooled_p": 0.0428
+     "stretch_p": 0.5236
     },
     {
      "seed": 6006,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 3.64,
-     "pooled_p": 0.0145
+     "stretch_p": 0.2674
     },
     {
      "seed": 6007,
      "word": "NOT CONFIRMED",
      "stretch_mean": -1.53,
-     "pooled_p": 0.048
+     "stretch_p": 0.598
     },
     {
      "seed": 6008,
      "word": "NOT CONFIRMED",
      "stretch_mean": -0.25,
-     "pooled_p": 0.0442
+     "stretch_p": 0.5168
     },
     {
      "seed": 6009,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 5.7,
-     "pooled_p": 0.0047
+     "stretch_p": 0.1321
     },
     {
      "seed": 6010,
      "word": "NOT CONFIRMED",
      "stretch_mean": -5.88,
-     "pooled_p": 0.0947
+     "stretch_p": 0.8362
     },
     {
      "seed": 6011,
      "word": "NOT CONFIRMED",
      "stretch_mean": 1.53,
-     "pooled_p": 0.0393
+     "stretch_p": 0.4079
     },
     {
      "seed": 6012,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 5.6,
-     "pooled_p": 0.0081
+     "stretch_p": 0.1872
     },
     {
      "seed": 6013,
      "word": "NOT CONFIRMED",
      "stretch_mean": -6.54,
-     "pooled_p": 0.128
+     "stretch_p": 0.8815
     },
     {
      "seed": 6014,
      "word": "NOT CONFIRMED",
      "stretch_mean": 2.66,
-     "pooled_p": 0.0534
+     "stretch_p": 0.3636
     },
     {
      "seed": 6015,
      "word": "NOT CONFIRMED",
      "stretch_mean": -2.41,
-     "pooled_p": 0.0468
+     "stretch_p": 0.6007
     },
     {
      "seed": 6016,
      "word": "NOT CONFIRMED",
      "stretch_mean": -9.23,
-     "pooled_p": 0.1856
+     "stretch_p": 0.947
     },
     {
      "seed": 6017,
      "word": "NOT CONFIRMED",
      "stretch_mean": -0.07,
-     "pooled_p": 0.0632
+     "stretch_p": 0.5102
     },
     {
      "seed": 6018,
      "word": "NOT CONFIRMED",
      "stretch_mean": -9.54,
-     "pooled_p": 0.2122
+     "stretch_p": 0.9593
     },
     {
      "seed": 6019,
      "word": "NOT CONFIRMED",
      "stretch_mean": -3.8,
-     "pooled_p": 0.0418
+     "stretch_p": 0.7683
     },
     {
      "seed": 6020,
-     "word": "CONFIRMED",
+     "word": "NOT CONFIRMED",
      "stretch_mean": 9.8,
-     "pooled_p": 0.0007
+     "stretch_p": 0.052
     }
    ],
-   "confirmed": 7,
-   "pass": false
+   "confirmed": 0,
+   "pass": true
   },
   "marker_and_read_only_result": {
    "first_marker_created": true,
@@ -314,7 +313,7 @@
   },
   "option_code_on_synthetic_chain": {
    "summary": {
-    "chain": "/home/replay/mm/ag_work/n6_reserved/chain_test_3u5fiw2q",
+    "chain": "/home/replay/mm/ag_work/n6_reserved/chain_test_0i4kzz7p",
     "timing_check_corr_by_shift": {
      "0": 0.472,
      "1": 0.007,
@@ -456,6 +455,9 @@
   },
   "words_shares_cost": {
    "word": "CONFIRMED",
+   "cost_c": 2.0,
+   "basis": "stretch alone",
+   "alpha": 0.05,
    "stretch_trades": 907,
    "stretch_mean_after_cost_c": 15.99681123300397,
    "stretch_se_day_c": 6.016014191207919,
@@ -463,12 +465,8 @@
     4.205423418236448,
     27.788199047771492
    ],
-   "pooled_trades": 1814,
-   "pooled_mean_after_cost_c": 15.99681123300397,
-   "pooled_weeks": 184,
-   "pooled_weekly_bootstrap_p": 0.0053,
-   "seed": 20261203,
-   "cost_c": 2.0
+   "stretch_weekly_bootstrap_p": 0.0053,
+   "seed": 20261203
   },
   "shown": {
    "stretch_alone": {
@@ -919,10 +917,10 @@
    }
   }
  },
- "pass": false,
- "script_sha256": "aac1b596747035da0277ac5a933e3798b15302ac3278c873b343801e7784f985",
+ "pass": true,
+ "script_sha256": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d",
  "scripts": {
-  "n6_reserved_read_v1.py": "aac1b596747035da0277ac5a933e3798b15302ac3278c873b343801e7784f985",
+  "n6_reserved_read_v1.py": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d",
   "n6_fwd_prep_train2_v1.py": "ee0b4a5bdfe8738b1b730d6652b82326e5119cb5bb592339dd8cf10ffd0b2c2f",
   "n6_fwd_score_train2_v1.py": "927edaf0a91b3e7cb5f363fbcb81f6f4a54995c35b8b0300123a3f3acfc3b8e9",
   "ag_n1_prep_symbol_train2_v1.py": "f7b8b3562836362bf069f38323e8acaa54c3967b422f4209c49a734e412e5a9f",

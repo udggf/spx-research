@@ -32,6 +32,20 @@
  },
  "short_sessions_under_390_bars": [
   {
+   "date": 20251128,
+   "decisions": 39,
+   "bars": 210,
+   "vendor": "moomoo",
+   "inputs_sha256": "3d2ecdca3d1b1f211acd1ba6a7fec0a328eb51c930a0036e37efa28a0a73289d"
+  },
+  {
+   "date": 20251224,
+   "decisions": 39,
+   "bars": 210,
+   "vendor": "moomoo",
+   "inputs_sha256": "8c24ea1fed8fe4337cf823e085b0ba260991c5eb07736e4f66a4ba41c7ddd65f"
+  },
+  {
    "date": 20261127,
    "decisions": 36,
    "bars": 196,
@@ -39,7 +53,24 @@
    "inputs_sha256": "2f595e8683bce34111cd8856100d3a8c1b58db5db874fae36513087ea8d15ffc"
   }
  ],
- "decisions_total": 18612,
+ "decisions_total": 18546,
+ "half_days_amendment_2": {
+  "20251128": {
+   "decisions": 39,
+   "last_decision_tm": 775,
+   "bars": 210
+  },
+  "20251224": {
+   "decisions": 39,
+   "last_decision_tm": 775,
+   "bars": 210
+  },
+  "20261127": {
+   "decisions": 36,
+   "last_decision_tm": 760,
+   "bars": 196
+  }
+ },
  "weekdays_without_a_session": {
   "2025-11-27": "NYSE holiday",
   "2025-12-25": "NYSE holiday",
@@ -55,7 +86,7 @@
  },
  "days_with_bars_but_under_180": [],
  "u_median_of_decision_rows": 0.696,
- "inputs_npz_sha256": "350542e8d5ac730acf0805615ae8b11be34046d811389bc19d6bca7c9f94f6e9",
+ "inputs_npz_sha256": "e1b54409fb2d29a838f0d29615c7ba4c147a36dc7270de1870087ae3006e6ff2",
  "inputs_npz_keys": [
   "X1m",
   "X5m",
@@ -66,10 +97,10 @@
   "dec_gk",
   "dec_tm"
  ],
- "wrapper_sha256": "63351be234d5743058665f849891ecf8db501d68f523e2739329e1f1bdb19d79",
- "generated_sha256": "2ab814f341aecb51b30771ec39cec8d1e81a4d3be76666664e6d6f375dd81239",
+ "wrapper_sha256": "750e414726d4b2a63e156269f4356e4ad2c08382563e82ca97ec5c2100e36fe7",
+ "generated_sha256": "8a3758a56d5891dc063f978a53f7ef65d245a9af9a8aef00265d7b39f6d254be",
  "devcheck_npz_sha256": "5d8a1652919a0e0c1c3764a838a6dc7e043a266e6c3885b1de01a6a2845c3e53",
- "script_sha256": "aac1b596747035da0277ac5a933e3798b15302ac3278c873b343801e7784f985",
+ "script_sha256": "7bcbd20c1aae01ff498fb84835bc93700056a8126fad30cce0d00bb592d7364d",
  "sessions": [
   {
    "date": 20251120,
@@ -108,276 +139,276 @@
   },
   {
    "date": 20251128,
-   "decisions": 72,
-   "bars": 390,
+   "decisions": 39,
+   "bars": 210,
    "vendor": "moomoo",
-   "inputs_sha256": "e9c121170e5b75350ce63f898c8d299f71573e8147d85a5af9b9e3063cb16bd5"
+   "inputs_sha256": "3d2ecdca3d1b1f211acd1ba6a7fec0a328eb51c930a0036e37efa28a0a73289d"
   },
   {
    "date": 20251201,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "48ea1d7330bc128e9d426f7fa96bf8836ef468c4fdf57fab81521e159705c85a"
+   "inputs_sha256": "a408b2b306c694675121c11bcc765bbc4a1525610394ad59636d155266482705"
   },
   {
    "date": 20251202,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "ac2d2a454bee2a65cdc3066dc268fe1f3e840129719573fad4a711ad813651c5"
+   "inputs_sha256": "5be5f1c1459b29c77047c2291a5f8d2b3cff9357b57589e09695702b60b63782"
   },
   {
    "date": 20251203,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "a78cd06080b668a5f00ad1529cdb2ebfdf736c9bf94cbf26739c7bf705e1595e"
+   "inputs_sha256": "e18a122ad56ebda363bfd9c7cdb54f6475eb88285c8b22d0011f4f8485dffc4e"
   },
   {
    "date": 20251204,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "58185890f4733bd1360f18c5344f3accbab5675a64a1da0d74ee4190b0bd04cc"
+   "inputs_sha256": "aa95a2ac11c04a508a12a5682082a34de3ce3f0393f2bf0e499560e3109778a4"
   },
   {
    "date": 20251205,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "9f65f83bd76e3ae739037bf2dca3a2c52191019b859551616817ec291e562724"
+   "inputs_sha256": "e4e373b6727a1285abd3ae0e791be08beaa210e221cc80339f43ec84b9bd23de"
   },
   {
    "date": 20251208,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "698d50d9bcb66a3dbd2c2bfcd8aecb298c467487171b23fba8f04dfa94d3b3bf"
+   "inputs_sha256": "ae1f217e5f2cfa3c8dd333e30c734dbf5df87e6084fcf7b26bbbd04b4b8378a3"
   },
   {
    "date": 20251209,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "39bad6bed7fd0e18f63bf4226a92cb9f5dbe84950975b5623c90e0ee90e516ed"
+   "inputs_sha256": "497c7961ff7cf1d16503fef7a4bc5380e2f73b679391ef07b18a86a7d8634019"
   },
   {
    "date": 20251210,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "eb9203014aa4374ce36bb36d4eff637e402094cf4da6c8327719dc658bdcc55d"
+   "inputs_sha256": "0bbae889a89e75203d143fbc906d0fb03e46eba8f403f4626911a94ecf7ca6c6"
   },
   {
    "date": 20251211,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "628a89a1369c43cc7c4f7c77dfa7018be2420d17be0305263edce6ac292707c9"
+   "inputs_sha256": "3e8da1f4e1bc65531a54477d7477e61c414e84fbf4c565685db5504f5ba00ffa"
   },
   {
    "date": 20251212,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "e3504d63047df5283eb71c989671b09ab46302d48688c21bb66966afeb91a14d"
+   "inputs_sha256": "0bb92aafe06925f586712fb41db815d6e98ddc84933a73aef5ff167a094b1bc9"
   },
   {
    "date": 20251215,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "ff925716e0ee7ec1a67b81a9d02dbc3c0372f85555882c732475665529d71b3a"
+   "inputs_sha256": "f71a49050ef26841799b32c43cafee507bd8de6a4824140925340012e64fd4d9"
   },
   {
    "date": 20251216,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "9d1b471235fed245a33ec2da122d65ebc25f7af8923c4844ca14e559cfce4062"
+   "inputs_sha256": "53a5aecb82c557a65858943789e2f3b6be9feffc8cde02fc39df4c57aa31f684"
   },
   {
    "date": 20251217,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "f6a10e66d27e348b9071d07a6125a0ba7e89cf2fb9669ff8b55865742b85f9fc"
+   "inputs_sha256": "ceeffd4f9846067deb146593cdcb7c9fc14b0d3f6e4af0c840cbddd9a332e2f5"
   },
   {
    "date": 20251218,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "5ec399d0bf366823ec3bcb5a93c9113e11498235ce8cc780d985e13db6e04b4e"
+   "inputs_sha256": "98343bc84ab914e524598c420f10a30542219b30f1ed40fcbc95d8fd33bf7035"
   },
   {
    "date": 20251219,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "20bbc58685d1ab808ed6bee276bc54328337f3ec67d57f2fd40efef34e58f46c"
+   "inputs_sha256": "ad6ffa6fc2638c187ea587794e5f02a6b9727a0e685173734706db20dd580ef7"
   },
   {
    "date": 20251222,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "258bacf6aee79ad1626dcb4d6e28cb26cbc14ce0d1e9501d015cc36e93455b23"
+   "inputs_sha256": "f117c019ed43ba9a29ab0426076578078cc71c98eb6efdba6c4a450f11c6c913"
   },
   {
    "date": 20251223,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "7ba43d8588d67469373b9d5c876725b4f32a0feddb9c477027c2abcbd2d5586d"
+   "inputs_sha256": "5cd6fb59b72b70137ea1bd5144bb6607cd1a86efd863abe0083a7c712a4abc13"
   },
   {
    "date": 20251224,
-   "decisions": 72,
-   "bars": 390,
+   "decisions": 39,
+   "bars": 210,
    "vendor": "moomoo",
-   "inputs_sha256": "084143aaa2542b068939326e5618f7061a0ff1ed40742cbf0c01ceb4cdb06adc"
+   "inputs_sha256": "8c24ea1fed8fe4337cf823e085b0ba260991c5eb07736e4f66a4ba41c7ddd65f"
   },
   {
    "date": 20251226,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "b0004aa3d90417a73c16c6771920f54ad5d5680acd708d0d19988e981c28d9bc"
+   "inputs_sha256": "777f17c685522ab8d4f67fa6c28b41b2a00632de11ce8487cff68d9659c358ca"
   },
   {
    "date": 20251229,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "1a5ea88ee687d1d883d5cba0ea1ac0a2e7778fc20a783305fd5fce13bd938f3d"
+   "inputs_sha256": "1acef40636b5dc4f59adb00d11593181e2490218be966f7adf2ec80180b8d924"
   },
   {
    "date": 20251230,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "ddd032d9040048629efe6aebabc573126f94e0e8ddde74280b241946225e9e4d"
+   "inputs_sha256": "b9a5fcb9b67bfa956dda705f291e9313ce48971d9a0c845037509b6319d4bfcf"
   },
   {
    "date": 20251231,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "c9f4f9d5ea69e6878af2dc4944d0067915b23a35f4911c3843d00c7ab0e84ffe"
+   "inputs_sha256": "fec3dd7985f2e8d85cef2f99f1edc0a8c3f19df6f917e829dbe146922605412e"
   },
   {
    "date": 20260102,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "fe623fc9e133fc15bfb763100ee978fcd8a7e8d033ca74f56869a0bdf4f56b3a"
+   "inputs_sha256": "156c4586c118c505dba72887ccbce9a8d765ebaab1c59a6bec2428fb42854bd5"
   },
   {
    "date": 20260105,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "38a224859b59c6c3bef0f7a0d045c586e4d4d8e8efd246b5a0752efe7ff9a3ab"
+   "inputs_sha256": "0909e59fc25ad9713e6fd201f34bbea3625427e6dec3b5f3816f95d9f57c74e8"
   },
   {
    "date": 20260106,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "3aada954cc9438d4ed9977f360981c937731303a1afba2a723d9da448f81d7ad"
+   "inputs_sha256": "c6067dd492da3126df4f68e4c4e476da9ca7a49c27c3dd41e2f0d4c898ef9ff2"
   },
   {
    "date": 20260107,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "ed6422c02497e0fc1fa72a04f22a5be68b31f3f6fad54df63db17d15ee3c9f9e"
+   "inputs_sha256": "c98e4e08ebe3c6a571839a17308c1430ca1d7b08ad504ef16b5e77004cfb4156"
   },
   {
    "date": 20260108,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "e7c7f68754418a9f875741a74e6d2701636b11d4ae169ad562317b38bec215c3"
+   "inputs_sha256": "eda587db1c6e06448584091297894f9fb8f8dfb3be56a4c6630a3db6b10a1315"
   },
   {
    "date": 20260109,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "e543bb73b89804fa2705604477d8760994eb24f5833514991db4e5b56d8dfbb5"
+   "inputs_sha256": "9fe1df78011fab9b92c00a974ff676210f4b5e2ea5f9ecd6f19114cdf5f2d9e3"
   },
   {
    "date": 20260112,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "02b4004bb30481c82b09c54bcf756a73a93b34be39b1f5fbf14e4e2ae3935a46"
+   "inputs_sha256": "409731b0c22ee15c46898d13f78cda5f2101e46cd0874fd84c2a26786cb27d76"
   },
   {
    "date": 20260113,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "4f9ed9f80a8fc667d43c1e899d172a6f4f12aec0660ed63a274e057707e96a19"
+   "inputs_sha256": "91fdaa221cd495dd5bb1c96ec5d70cf7b918032f47fc3226a99fa414d5251f31"
   },
   {
    "date": 20260114,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "31b352d06a661cbc5325f5979918f2d1d6b94b55a28acd100393aee4cd0ebeaa"
+   "inputs_sha256": "3cb2dced2a8ef3e26dbf224374050e584384aa63bf4e3bef04d682bcb0acd1e6"
   },
   {
    "date": 20260115,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "bce26bcc9183f236f2aeb22f4690f085016187b5d44f6c68f51a02a9fef18e3e"
+   "inputs_sha256": "c0bd1ea27c7b3f2b0ff190c367eb33716b2a8a57cdcb0616a2ca1aee39e4da6c"
   },
   {
    "date": 20260116,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "2dab6918276274948c97982cd260548bb8ca7e84cfb5268f3fdb9b380b804a05"
+   "inputs_sha256": "7dfdc9e5b17eceadd34369615372da3f890c6b19aff4b26b35ffd018afacdec4"
   },
   {
    "date": 20260120,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "953a9cdf9eaf290a9ff08d02895a21805d6538053fdc6e50590e455ef1a002fe"
+   "inputs_sha256": "875aaad876ede6b0c2480b0e21007e3f4db0aa272a6039510240c809473603f2"
   },
   {
    "date": 20260121,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "c49761771dcdbbcc49083c5e685caae1ead079877286ac812e783dba947bfc18"
+   "inputs_sha256": "a544a453a0c907a81bac02b27baaf4d21c4188254aa97679291eb8239566b960"
   },
   {
    "date": 20260122,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "b34e059efe344c29bc595d646c9c84b8914d576d24482cfe43d75e1f38eecb65"
+   "inputs_sha256": "b617db34ffcef8c648c5d851fb4d794fd724347d9086837e5a9aa7c84c40aa7d"
   },
   {
    "date": 20260123,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "8b7b855e17ceba8dd6145e1e6e8986fc338803af9d993341d4b35baebde281b7"
+   "inputs_sha256": "fabef5e39fdfa0161c13bc9f8741e2337029806058d8cbccafc1d0a336b6f16c"
   },
   {
    "date": 20260126,
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "216698bac886e33d634482a3401756aee92bc381ae5ec013115aaaddd9076134"
+   "inputs_sha256": "f92c7a28137da9cdb2958d5dc334ee504d21ae74f57a15ffe9943bb15d6615d8"
   },
   {
    "date": 20260127,
@@ -391,7 +422,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "31d167241c21acd24ec442d62e405397f39d682e8de2fc008fad46aabfed13d6"
+   "inputs_sha256": "fabb2807894047d5134536039f3d0a81af98e8636f6b87a8088e66e9d22a55a4"
   },
   {
    "date": 20260129,
@@ -727,7 +758,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "fe71b200285e90086e2b10c83a3a2b59fd3db3df35171160089a22d3a0fa7e37"
+   "inputs_sha256": "ff429f6226825c05060fc7b038d9fc33915a176c495f5796db68c0ddc0660d2e"
   },
   {
    "date": 20260409,
@@ -818,7 +849,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "5301fafa01f0fe209eff5b87cfa4a3714c070c20299c14dede08547f8a4d7378"
+   "inputs_sha256": "be0d11935b4a75e4987eedba3c8c272eb26005b56acccc5ddfe122d08637c047"
   },
   {
    "date": 20260428,
@@ -1224,7 +1255,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "5d217cbccc5990f443f4996aca4974a25311a064c72972422418ab411e7a049b"
+   "inputs_sha256": "043ebfcf9bfa2488e748b26e7f5033b3184035b446f58398dc7b94b3c82f9c8c"
   },
   {
    "date": 20260722,
@@ -1504,7 +1535,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "6f67bf0f41a11ad3367b8f67c926fef2591f0327d47ba0ff2f8db7cf70cc4381"
+   "inputs_sha256": "38d0591542577a6dda67d90322fdb158b9dfbc91ef7a1ba240064130ca9c6dcc"
   },
   {
    "date": 20260917,
@@ -1518,7 +1549,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "b691802316c334b2b4d3a18b95d03582be1b9addff8eadd165279c3d1d5d18d0"
+   "inputs_sha256": "da814643ee9e40725d5037cdd2847ac8e3ae0580fe34b459235d5675d6cc7396"
   },
   {
    "date": 20260921,
@@ -1679,7 +1710,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "60ce9a15f3e7b6f2f3efc3ca871a30e4232211121e1a9c70c053d3b50350bac5"
+   "inputs_sha256": "380e3fe9c2f2cae3e12194504657e9e710ca3567675579d80e7c536b868c7099"
   },
   {
    "date": 20261022,
@@ -1714,7 +1745,7 @@
    "decisions": 72,
    "bars": 390,
    "vendor": "moomoo",
-   "inputs_sha256": "009e96f98bf989babfa117c60b322daaee4668ef73687d3151212eaa9fb4877c"
+   "inputs_sha256": "ca014dcbd1e039a71ebcefa080077c6be33ef68ff3d84489d0b186e1f36c51b9"
   },
   {
    "date": 20261029,

@@ -50,7 +50,7 @@ Antigravity had advised against reading it (`AG_REAUDIT_2026-12-03_n6-part2-free
   sessions, scores or trades are used, and both results are shown.
 
 ## Build, power and rehearsal (10 Dec 2026, about 18:00 AEST; builder: Claude). The read itself has NOT been run
-Script `n6_reserved_read_v1.py` (sha256 `aac1b596747035da`, after Amendment 1; the first build was `59fe3c2b0eafc18b`), modes `prep | power | rehearse | read`, on train2 in `~/mm/ag_work/`.
+Script `n6_reserved_read_v1.py` (sha256 `7bcbd20c1aae01ff`, after Amendments 1 and 2; earlier builds `59fe3c2b0eafc18b`, `aac1b596747035da`), modes `prep | power | rehearse | read`, on train2 in `~/mm/ag_work/`.
 Outputs in `~/mm/ag_work/n6_reserved/` only; the forward ledger `n6_fwd/`, the forward scripts and the cron line were not touched
 (checked: file times unchanged). No stretch outcome, trade or P&L was computed or looked at.
 
@@ -222,3 +222,45 @@ the owner decides**. Nothing was changed to make it pass. Two ways open to him, 
 3. **Said plainly, not changed:** the primary word's false-CONFIRMED rate measured by the builder is 6%, not 2.5%, because the pooled rule
    counts the gate's own result (the double counting Antigravity warned of). The primary rule stays as drafted on 3 Dec and approved; the
    stretch-alone result is shown beside it and is the cleaner read.
+
+### Amendment 2 as built (10 Dec 2026, about 18:20 AEST; builder: Claude). The read has NOT been run
+Script sha256 `7bcbd20c1aae01ff`. Prep, rehearse and power were re-run with it; the outputs are in the committed json and log files.
+
+**SHARES-COST word, stretch alone.** `shares_word()`: the stretch's results at 2 cents a trade; CONFIRMED when the mean is above 0
+AND the stretch's own one-sided weekly bootstrap p (the gate's line, seed 20261203) is at most 0.05; CONTRADICTED when mean + 1.96 x
+the day-clustered se is below 0. The gate trades take no part in it. `read` stores it as `words_shares_cost`, beside the primary word.
+
+**Half days.** The forward code's D-S1 does NOT already cover the moomoo half days: it drops bars after 13:00 only on a fixed list of
+Yahoo-era dates (27 Nov 2026, 24 Dec 2026, 26 Nov 2027). The moomoo files pad 28 Nov 2025 and 24 Dec 2025 to 390 bars, so before this
+amendment those days had decisions to 15:40 and holds to 15:54 on bars after the close. The fix adds the two dates to D-S1's own list,
+in the build (wrapper) and in the scorer's `spy_bars`, so it is D-S1's mechanism unchanged. On every half day no bar after the
+13:00 close exists: the last decision is at 12:55 (decisions are on 5-minute marks and need two later bars), and a trade still open exits
+at the close of the last bar, the minute 12:59-13:00 (moomoo stamp 13:00 = m 780, the "12:59 bar" in start-of-minute terms).
+- Decisions: 28 Nov 2025 72 -> 39 (last 12:55); 24 Dec 2025 72 -> 39 (last 12:55); 27 Nov 2026 unchanged at 36 (already cut by D-S1,
+  last 12:40). Total 18,612 -> 18,546 (66 decisions removed). Bars on the two moomoo half days: 210.
+- Because the indicators' windows count bars, the inputs of 47 later sessions changed (the first is 28 Nov 2025 itself); every session
+  before 28 Nov 2025 is unchanged. New inputs file sha256 `e1b54409fb2d29a8`. Parity (10 - 19 Nov 2025) is still exact (identical to
+  the forward parity json).
+- Trades affected: they cannot be counted before the read, because no outcome exists yet. `read` logs, for each half day, its decisions,
+  its last decision minute, its trades, the trades exiting at the 13:00 close and the latest exit. It stops if a half-day decision falls
+  after 12:59 or a hold runs past 13:00. 28 Nov 2025 is a warm-up session; 24 Dec 2025 and 27 Nov 2026 are counted.
+- The half-day dates are NYSE's published 13:00 closes; `exchange_calendars` is not on train2 to cross-check them.
+
+**Power, both words** (`n6_reserved_power_results_v1.json`; 2,000 draws each; the stretch's 239 counted sessions are unchanged):
+
+| word | true mean after cost | P(CONFIRMED) | P(stretch mean > 0) | P(p at most its alpha) | P(CONTRADICTED) | median p |
+|---|---|---|---|---|---|---|
+| primary, 9 cents, pooled with the gate, alpha 0.025 | +9.0 | 21.3% | 78.6% | 21.3% | 0.5% | 0.057 |
+| primary, 9 cents, pooled with the gate, alpha 0.025 | 0 | 6.0% | 50.6% | 6.0% | 4.6% | 0.108 |
+| SHARES-COST, 2 cents, stretch alone, alpha 0.05 | +16.0 | **42.8%** | 92.2% | 42.8% | 0.0% | 0.081 |
+| SHARES-COST, 2 cents, stretch alone, alpha 0.05 | 0 | **5.3%** | 49.4% | 5.3% | 2.9% | 0.509 |
+
+**Rehearsal: PASS on every check** (`n6_reserved_rehearse_results_v1.json`):
+- The six primary checks are unchanged (gate reproduced exactly, p 0.0842; coin 1 of 20).
+- 1b: the gate trades at 2 cents through `shares_word` give +16.00, se 6.02, t 2.66 by day, total +14,509.1, and p 0.0053 by both
+  routes. The word is CONFIRMED, identical between the function and `analyse`.
+- 3b: coin outcomes (seeds 6001-6020, the same coin vectors as for Amendment 1), SHARES-COST word on the stretch alone: **CONFIRMED 0
+  times in 20** (allowed 1).
+
+Amendment 1's blocking note above is superseded: the rehearsal passes, so the read now waits only for the independent review GO
+(`n6_reserved/REVIEW_GO.txt`).

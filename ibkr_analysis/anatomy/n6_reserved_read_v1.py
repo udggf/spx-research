@@ -19,7 +19,10 @@ Everything is written to ~/mm/ag_work/n6_reserved/; the forward ledger ~/mm/ag_w
   rehearse  gate trades as the stretch (the gate's pooled numbers reproduced), coin outcomes (20 seeds), the corrected day permutation
             on the gate trades, the start marker and the read-only result, the option code on a synthetic chain. Reads no stretch data.
   read      ONCE: start marker (exclusive create), the build with outcomes, inputs identical to prep's, the forward scorer's own loop,
-            the words, the shown items, the option re-pricing, a read-only result with hashes. Needs n6_reserved/REVIEW_GO.txt."""
+            the words, the shown items, the option re-pricing, a read-only result with hashes. Needs n6_reserved/REVIEW_GO.txt.
+Amendment 2 (PREREG, commit f814e4d): the secondary SHARES-COST word (2 cents) is judged on the stretch alone (mean > 0 and its own
+weekly bootstrap p <= 0.05); the moomoo half days of the stretch (28 Nov, 24 Dec 2025) join D-S1's list, so no bar after 13:00 exists
+on any half day: no decision after 12:59 and no hold past the 13:00 close."""
 import ast, datetime as dtm, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, textwrap, time
 import numpy as np
 import pandas as pd
@@ -87,6 +90,18 @@ def words(st_net, st_dates, gate_net, gate_dates, seed=SEED, st_weeks=None, st_d
             "pooled_weeks": int(len(np.unique(pw))), "pooled_weekly_bootstrap_p": p, "seed": seed}
 
 
+def shares_word(st_net, st_dates, seed=SEED, st_weeks=None, st_days=None):
+    """AMENDMENT 2, the SHARES-COST word on the stretch ALONE (results at 2 cents a trade): CONFIRMED when the stretch's mean is above 0
+    AND its own one-sided weekly bootstrap p (the gate's line) is at most 0.05; CONTRADICTED when its whole 95% range (mean +- 1.96 x
+    the day-clustered se) is below 0. Secondary: it never changes the primary word."""
+    v = np.asarray(st_net, float); n = len(v); wk = week_of(st_dates) if st_weeks is None else np.asarray(st_weeks); dd = np.asarray(st_dates) if st_days is None else np.asarray(st_days)
+    p = boot_p(v, wk, np.random.default_rng(seed)) if n > 1 and len(np.unique(wk)) > 1 else float("nan")
+    m = float(v.mean()) if n else float("nan"); se = se_cluster(v, dd) if n > 1 else float("nan")
+    conf = bool(n > 0 and m > 0 and p == p and p <= 0.05); contra = bool(n > 1 and se == se and m + 1.96 * se < 0)
+    return {"word": "CONFIRMED" if conf else ("CONTRADICTED" if contra else "NOT CONFIRMED"), "cost_c": SHARES, "basis": "stretch alone", "alpha": 0.05, "stretch_trades": n,
+            "stretch_mean_after_cost_c": m, "stretch_se_day_c": se, "stretch_95_range_c": [m - 1.96 * se, m + 1.96 * se] if se == se else None, "stretch_weekly_bootstrap_p": p, "seed": seed}
+
+
 def line(T, seed=SEED):
     """One shown line on trades with result_c (before cost) and after_cost_c: no word depends on it."""
     if not len(T): return {"trades": 0}
@@ -125,8 +140,8 @@ def ygrid(dt, tm, Y2, days):
 def analyse(ST, GT, blocks, seed=SEED):
     """Words and shown items. ST: stretch trades (date, tm, action, u, result_c, after_cost_c); GT: the 907 gate trades (csv as written)."""
     out = {"words": words(ST["after_cost_c"].to_numpy(float), ST["date"].to_numpy(), GT["result_c"].to_numpy(float) - COST, GT["date"].to_numpy(), seed)}
-    # AMENDMENT 1: the SHARES-COST word, the same rule at 2 cents a trade (stretch and pooled gate trades); never changes the word above
-    out["words_shares_cost"] = {**words(ST["result_c"].to_numpy(float) - SHARES, ST["date"].to_numpy(), GT["result_c"].to_numpy(float) - SHARES, GT["date"].to_numpy(), seed), "cost_c": SHARES}
+    # AMENDMENT 2 (replaces Amendment 1's pooled form): the SHARES-COST word on the stretch alone at 2 cents; never changes the word above
+    out["words_shares_cost"] = shares_word(ST["result_c"].to_numpy(float) - SHARES, ST["date"].to_numpy(), seed)
     sh = {"stretch_alone": line(ST, seed)}
     if len(ST):
         q = pd.to_datetime(ST["date"].astype(str)).dt.to_period("Q").astype(str).to_numpy()
@@ -264,7 +279,10 @@ rep('    H.refuse(dec_dt, f"ag_n1_prep_{SYM}")\n'"""),
     ('os.path.join(MM, "ag_work", "n6_fwd", "%s")', 'os.path.join(MM, "ag_work", "n6_reserved", "%s")'),
     ('gen = os.path.join(HERE, "_n6_fwd_prep_parity_generated.py" if parity else "_n6_fwd_prep_generated.py")', 'gen = os.path.join(FWD, @GEN@)'),
     ('os.execv(sys.executable, [sys.executable, gen] + sys.argv[1:])', 'print("GENERATED", gen, flush=True)'),
+    # AMENDMENT 2: the moomoo half days of the stretch join D-S1's own list (bars after 13:00 dropped, as on the Yahoo half days)
+    (r'isin({\"2026-11-27\", \"2026-12-24\", \"2027-11-26\"})', r'isin({\"2025-11-28\", \"2025-12-24\", \"2026-11-27\", \"2026-12-24\", \"2027-11-26\"})'),
 ]
+HALF_DAYS = [20251128, 20251224, 20261127]   # NYSE 13:00 closes in the stretch, from the published calendar (exchange_calendars is not on train2)
 NO_OUTCOME = [  # targets in the generated N1 code: prep computes and writes no outcome
     ('            j15 = min(int(np.searchsorted(ms, min(ent_m + 15, 955), side="left")), L_d - 1)\n'
      '            mv_15 = float((cs[j15] / ent_px - 1.0) * 68000.0)\n\n'
@@ -277,7 +295,9 @@ NO_OUTCOME = [  # targets in the generated N1 code: prep computes and writes no 
 ]
 SC_HEAD = [('FWD = os.path.join(HERE, "n6_fwd"); os.makedirs(os.path.join(FWD, "scores"), exist_ok=True)', 'FWD = os.path.join(HERE, "n6_reserved"); os.makedirs(os.path.join(FWD, "scores"), exist_ok=True)'),
            ('    return dt, tm, X1, vol, D["Y_moves"].astype(np.float64), D["Y_exm"].astype(np.int64)',
-            '    return dt, tm, X1, vol, (D["Y_moves"].astype(np.float64) if "Y_moves" in D.files else None), (D["Y_exm"].astype(np.int64) if "Y_exm" in D.files else None)')]
+            '    return dt, tm, X1, vol, (D["Y_moves"].astype(np.float64) if "Y_moves" in D.files else None), (D["Y_exm"].astype(np.int64) if "Y_exm" in D.files else None)'),
+           ('raw = raw[~(raw["date"].isin({"2026-11-27", "2026-12-24", "2027-11-26"}) & (raw["m"] > 780))]',          # AMENDMENT 2, the same list as the build
+            'raw = raw[~(raw["date"].isin({"2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24", "2027-11-26"}) & (raw["m"] > 780))]')]
 SC_PARITY = [('inputs_from(os.path.join(FWD, "parity_SPY_n1.npz"), forward=False)', 'inputs_from(os.path.join(FWD, "parity_SPY_n1.npz"), forward=True)'),
              ('"n6_fwd_parity_results_v1.json"', '"n6_reserved_parity_results_v1.json"')]
 SC_FORWARD = [('inputs_from(os.path.join(FWD, "fwd_SPY_n1.npz"), forward=True)', 'inputs_from(os.path.join(FWD, "stretch_full_SPY_n1.npz"), forward=True)'),
@@ -344,6 +364,13 @@ def score_and_analyse(ns, fwd_code, folder, hs_expected, G):
     TT = ST.assign(entm=D["dec_entm"].astype(np.int64)[ix], exm=D["Y_exm"].astype(np.int64)[ix, np.where(ST["action"] == "call_target", 1, 5)])
     TT["spy_in"] = [sc.get((int(d), int(m)), np.nan) for d, m in zip(TT["date"], TT["entm"])]
     assert (TT["entm"] > TT["tm"]).all() and (TT["exm"] > TT["entm"]).all() and np.isfinite(TT["spy_in"]).all(), "entry / exit minutes or SPY at entry wrong"
+    hd = {}                                                                    # AMENDMENT 2: half days, no decision after 12:59, no hold past 13:00
+    for x in HALF_DAYS:
+        if x not in hs: continue
+        t = TT[TT["date"] == x]; hd[x] = {"decisions": int((dt == x).sum()), "last_decision_tm": int(tm[dt == x].max()), "trades": int(len(t)),
+                                          "trades_exiting_at_the_13_00_close": int((t["exm"] == 780).sum()), "latest_exit_m": int(t["exm"].max()) if len(t) else None}
+        assert hd[x]["last_decision_tm"] <= 779 and (t["exm"] <= 780).all(), "a half-day decision after 12:59 or a hold past 13:00"
+    res["half_days"] = hd
     return res, TT, sc
 
 
@@ -361,7 +388,7 @@ def raw_bar_counts(L):
     raw = pd.concat([pd.read_parquet(f, columns=["time_key"]).assign(_y=False) for f in fs] + [pd.read_parquet(os.path.join(AG, "a17_fwd", "yahoo_SPY_1m.parquet"), columns=["time_key"]).assign(_y=True)], ignore_index=True)
     ts = pd.to_datetime(raw["time_key"]); raw["date"] = ts.dt.strftime("%Y-%m-%d"); raw["m"] = (ts.dt.hour * 60 + ts.dt.minute).astype(int)
     raw = raw[(~raw["_y"] & (raw["date"] <= "2026-11-25")) | (raw["_y"] & (raw["date"] > "2026-11-25"))]
-    raw = raw[~(raw["date"].isin({"2026-11-27", "2026-12-24", "2027-11-26"}) & (raw["m"] > 780))]
+    raw = raw[~(raw["date"].isin({"2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24", "2027-11-26"}) & (raw["m"] > 780))]
     raw = raw[(raw["m"] >= 571) & (raw["m"] <= 960) & (raw["date"] >= "2025-11-20") & (raw["date"] <= "2026-12-02")].drop_duplicates(["date", "m"])
     return raw.groupby("date").agg(n=("m", "size"), yahoo=("_y", "max")), fs
 
@@ -437,6 +464,7 @@ if MODE == "prep":
            "bars_source": {"moomoo_monthly_files": [os.path.relpath(f, ns["L"].MM) for f in fs], "moomoo_used_to": "2026-11-25", "yahoo_store": "ag_work/a17_fwd/yahoo_SPY_1m.parquet", "yahoo_used_from": "2026-11-26"},
            "by_vendor": {"moomoo": sum(s["vendor"] == "moomoo" for s in sess), "yahoo": sum(s["vendor"] == "yahoo" for s in sess)},
            "short_sessions_under_390_bars": [s for s in sess if s["bars"] < 390], "decisions_total": int(len(dt)),
+           "half_days_amendment_2": {int(x): {"decisions": int((dt == x).sum()), "last_decision_tm": int(tm[dt == x].max()), "bars": next(s["bars"] for s in sess if s["date"] == x)} for x in HALF_DAYS if (dt == x).any()},
            "weekdays_without_a_session": {d: ("NYSE holiday" if d in HOLIDAYS else "MISSING") for d in wd if d not in have},
            "days_with_bars_but_under_180": [d for d, r in counts.iterrows() if r["n"] < 180], "u_median_of_decision_rows": round(float(np.median(u)), 3),
            "inputs_npz_sha256": sha(npz), "inputs_npz_keys": sorted(np.load(npz).files), "wrapper_sha256": sha(wrap_i), "generated_sha256": sha(gen_i), "devcheck_npz_sha256": sha(npz_d),
@@ -445,6 +473,8 @@ if MODE == "prep":
     P("[prep] stretch: %d scorable sessions (%d moomoo, %d yahoo), %d counted after the %d warm-up sessions, first counted %s; %d decision rows; keys written %s" % (
         len(sess), out["by_vendor"]["moomoo"], out["by_vendor"]["yahoo"], out["counted_after_warm_up"], WARM, out["first_counted_session"], len(dt), out["inputs_npz_keys"]))
     P("[prep] weekdays without a session: %s; sessions under 390 bars: %s" % (out["weekdays_without_a_session"], [(s["date"], s["bars"]) for s in out["short_sessions_under_390_bars"]]))
+    assert set(out["half_days_amendment_2"]) == set(HALF_DAYS) and all(v["last_decision_tm"] <= 779 and v["bars"] <= 210 for v in out["half_days_amendment_2"].values()), "half-day cut not applied"
+    P("[prep] half days (Amendment 2: no decision after 12:59, bars to 13:00 only): %s" % out["half_days_amendment_2"])
     P("[prep] PREP DONE [%.0fs]" % (time.time() - T0))
 
 elif MODE == "power":
@@ -458,19 +488,23 @@ elif MODE == "power":
         dd = days[dweek == w]; m = np.isin(gdates, dd); W.append((len(dd), graw[m], np.searchsorted(dd, gdates[m])))   # before-cost results
     P("[power] stretch counted sessions K = %d (%d scorable - %d); gate: %d counted sessions in %d weeks, %d trades, mean after cost %+.3f" % (K, S["sessions_scorable"], WARM, len(days), len(W), len(gnet), gnet.mean()))
     out = {"K_counted_sessions": K, "gate_weeks": len(W), "gate_counted_sessions": int(len(days)), "draws": 2000, "bootstrap_draws_each": 10000, "scenarios": {}}
-    # primary word at 9 cents (true mean +9.0 and 0); AMENDMENT 1, SHARES-COST word at 2 cents (true mean +16.0 = +18.0 - 2, and 0)
+    # primary word at 9 cents, pooled (true mean +9.0 and 0); AMENDMENT 2, SHARES-COST word at 2 cents on the stretch alone (+16.0 = +18.0 - 2, and 0)
     for cost, true_mean, seed in ((COST, 9.0, 91), (COST, 0.0, 90), (SHARES, 16.0, 93), (SHARES, 0.0, 92)):
         gnet = graw - cost; rng = np.random.default_rng(seed); shift = true_mean - float(gnet.mean()) - cost; rec = []   # stretch after cost = raw - cost + (true_mean - mean(gnet))
         for it in range(2000):                                                 # weeks of the gate drawn with replacement until K counted sessions
             vals, wks, dys, n, k = [], [], [], 0, 0
             while n < K:
                 ns_, v, di = W[rng.integers(len(W))]; n += ns_; vals.append(v + shift); wks += ["S%04d" % k] * len(v); dys.append(k * 10 + di); k += 1
-            v = np.concatenate(vals); w = words(v, None, gnet, gdates, seed=seed * 100000 + it, st_weeks=np.array(wks, dtype=object), st_days=np.concatenate(dys))
-            rec.append((len(v), w["stretch_mean_after_cost_c"], w["pooled_weekly_bootstrap_p"], w["word"] == "CONFIRMED", w["word"] == "CONTRADICTED", n))
-        R = pd.DataFrame(rec, columns=["trades", "mean", "p", "confirmed", "contradicted", "sessions"])
+            v = np.concatenate(vals); sw_, sd_ = np.array(wks, dtype=object), np.concatenate(dys)
+            if cost == COST: w = words(v, None, gnet, gdates, seed=seed * 100000 + it, st_weeks=sw_, st_days=sd_); p = w["pooled_weekly_bootstrap_p"]
+            else: w = shares_word(v, None, seed=seed * 100000 + it, st_weeks=sw_, st_days=sd_); p = w["stretch_weekly_bootstrap_p"]
+            rec.append((len(v), w["stretch_mean_after_cost_c"], p, w["word"] == "CONFIRMED", w["word"] == "CONTRADICTED", n))
+        R = pd.DataFrame(rec, columns=["trades", "mean", "p", "confirmed", "contradicted", "sessions"]); alpha = 0.025 if cost == COST else 0.05
         key = "cost_%dc_true_mean_%+.1f" % (cost, true_mean)
-        out["scenarios"][key] = {"cost_c": cost, "seed": seed, "gate_mean_after_this_cost_c": round(float(gnet.mean()), 3), "P_CONFIRMED": round(float(R["confirmed"].mean()), 4), "P_stretch_mean_above_0": round(float((R["mean"] > 0).mean()), 4),
-            "P_pooled_p_at_most_0.025": round(float((R["p"] <= 0.025).mean()), 4), "P_CONTRADICTED": round(float(R["contradicted"].mean()), 4), "median_pooled_p": round(float(R["p"].median()), 4),
+        out["scenarios"][key] = {"cost_c": cost, "word": "primary (pooled with the gate)" if cost == COST else "SHARES-COST (stretch alone, Amendment 2)", "seed": seed,
+            "gate_mean_after_this_cost_c": round(float(gnet.mean()), 3), "P_CONFIRMED": round(float(R["confirmed"].mean()), 4), "P_stretch_mean_above_0": round(float((R["mean"] > 0).mean()), 4),
+            "P_p_at_most_alpha": round(float((R["p"] <= alpha).mean()), 4), "alpha": alpha, "p_is": "pooled weekly bootstrap" if cost == COST else "stretch-alone weekly bootstrap",
+            "P_CONTRADICTED": round(float(R["contradicted"].mean()), 4), "median_p": round(float(R["p"].median()), 4),
             "mean_trades": round(float(R["trades"].mean()), 1), "trades_5_95": [int(R["trades"].quantile(0.05)), int(R["trades"].quantile(0.95))], "sd_of_stretch_mean_c": round(float(R["mean"].std()), 2),
             "mean_sessions_drawn": round(float(R["sessions"].mean()), 1)}
         P("[power] cost %d cents, true mean %+.1f: %s [%.0fs]" % (cost, true_mean, out["scenarios"][key], time.time() - T0))
@@ -500,21 +534,21 @@ elif MODE == "rehearse":
         w = words(v, ST["date"].to_numpy(), G["result_c"].to_numpy(float) - COST, G["date"].to_numpy()); coin.append({"seed": 5000 + s, "word": w["word"], "stretch_mean": round(w["stretch_mean_after_cost_c"], 2), "pooled_p": w["pooled_weekly_bootstrap_p"]})
     nc = sum(x["word"] == "CONFIRMED" for x in coin); chk["coin_20_seeds"] = {"runs": coin, "confirmed": nc, "pass": nc <= 1}
     P("[rehearse] 3. coin outcomes, 20 seeds: CONFIRMED %d times (allowed 1): %s" % (nc, [(x["word"], x["stretch_mean"], round(x["pooled_p"], 3)) for x in coin]))
-    # AMENDMENT 1. 1b: the gate trades at the 2-cent shares cost, as the stretch; 3b: coin outcomes for the SHARES-COST word
+    # AMENDMENT 2. 1b: the gate trades at the 2-cent shares cost, as the stretch, through the stretch-alone SHARES-COST word; 3b: coin outcomes
     g2 = G["result_c"].to_numpy(float) - SHARES; al2 = line(ST.assign(after_cost_c=ST["result_c"] - SHARES)); ws = A["words_shares_cost"]
-    p2 = words(np.zeros(0), np.zeros(0, np.int64), g2, G["date"].to_numpy())["pooled_weekly_bootstrap_p"]
+    wd = shares_word(g2, G["date"].to_numpy())
     c1b = {"mean_after_2c": al2["mean_after_cost_c"], "expected_gate_before_cost_less_2": round(gj["pooled"]["mean_c"] - SHARES, 2), "se_day_c": al2["se_day_c"], "se_day_at_9c": al["se_day_c"],
-           "t_by_day": al2["t_after_cost_by_day"], "t_by_week": al2["t_after_cost_by_week"], "weekly_bootstrap_p_stretch_alone": al2["weekly_bootstrap_p_after_cost"], "pooled_p_with_empty_stretch": p2,
-           "total_after_2c": al2["total_after_cost_c"], "expected_total": round(float(g2.sum()), 1), "shares_word_in_analyse": {k: ws[k] for k in ("word", "cost_c", "pooled_trades")}}
-    c1b["pass"] = bool(abs(c1b["mean_after_2c"] - c1b["expected_gate_before_cost_less_2"]) <= 0.005 and c1b["se_day_c"] == c1b["se_day_at_9c"] and c1b["weekly_bootstrap_p_stretch_alone"] == p2
-                       and c1b["total_after_2c"] == c1b["expected_total"] and ws["cost_c"] == SHARES and ws["pooled_trades"] == 2 * len(G))
+           "t_by_day": al2["t_after_cost_by_day"], "t_by_week": al2["t_after_cost_by_week"], "weekly_bootstrap_p_line": al2["weekly_bootstrap_p_after_cost"], "weekly_bootstrap_p_word": wd["stretch_weekly_bootstrap_p"],
+           "total_after_2c": al2["total_after_cost_c"], "expected_total": round(float(g2.sum()), 1), "word": wd["word"], "word_in_analyse": ws["word"], "basis": ws["basis"], "alpha": ws["alpha"]}
+    c1b["pass"] = bool(abs(c1b["mean_after_2c"] - c1b["expected_gate_before_cost_less_2"]) <= 0.005 and c1b["se_day_c"] == c1b["se_day_at_9c"] and c1b["weekly_bootstrap_p_line"] == c1b["weekly_bootstrap_p_word"]
+                       and c1b["total_after_2c"] == c1b["expected_total"] and wd == ws and ws["basis"] == "stretch alone" and ws["cost_c"] == SHARES)
     chk["shares_cost_gate_trades_as_stretch"] = c1b; P("[rehearse] 1b. gate trades at the 2-cent shares cost: %s" % c1b)
     coin2 = []
     for s in range(1, 21):
         r = np.random.default_rng(6000 + s); v = np.where(r.random(len(ST)) < 0.5, 1.0, -1.0) * np.abs(ST["result_c"].to_numpy() - SHARES)
-        w = words(v, ST["date"].to_numpy(), g2, G["date"].to_numpy()); coin2.append({"seed": 6000 + s, "word": w["word"], "stretch_mean": round(w["stretch_mean_after_cost_c"], 2), "pooled_p": w["pooled_weekly_bootstrap_p"]})
+        w = shares_word(v, ST["date"].to_numpy()); coin2.append({"seed": 6000 + s, "word": w["word"], "stretch_mean": round(w["stretch_mean_after_cost_c"], 2), "stretch_p": w["stretch_weekly_bootstrap_p"]})
     nc2 = sum(x["word"] == "CONFIRMED" for x in coin2); chk["coin_20_seeds_shares_cost"] = {"runs": coin2, "confirmed": nc2, "pass": nc2 <= 1}
-    P("[rehearse] 3b. coin outcomes at 2 cents, 20 seeds: CONFIRMED %d times (allowed 1): %s" % (nc2, [(x["word"], x["stretch_mean"], round(x["pooled_p"], 3)) for x in coin2]))
+    P("[rehearse] 3b. coin outcomes, SHARES-COST word on the stretch alone, 20 seeds: CONFIRMED %d times (allowed 1): %s" % (nc2, [(x["word"], x["stretch_mean"], round(x["stretch_p"], 3)) for x in coin2]))
     # 4. the start marker and the read-only result, in a temporary folder
     tmp = tempfile.mkdtemp(prefix="marker_test_", dir=RES); mk = os.path.join(tmp, "READ_STARTED"); rs = os.path.join(tmp, "result.json"); m4 = {}
     marker_create(mk); m4["first_marker_created"] = os.path.exists(mk)
@@ -589,7 +623,8 @@ elif MODE == "read":
     ns, par, fwd = scorer(); G = pd.read_csv(GATE_TRADES)
     r_, TT, sc = score_and_analyse(ns, fwd, RES, {s["date"]: s["inputs_sha256"] for s in S["sessions"]}, G)
     res = {"prereg": "PREREG_2026-12-10_n6-reserved-year-read_v1.md", "started_utc": started}; res.update(r_)
-    P("[read] WORD: %s | %s" % (res["words"]["word"], res["words"])); P("[read] SHARES-COST word (2 cents, secondary): %s | %s" % (res["words_shares_cost"]["word"], res["words_shares_cost"]))
+    P("[read] WORD: %s | %s" % (res["words"]["word"], res["words"])); P("[read] SHARES-COST word (2 cents, stretch alone, secondary): %s | %s" % (res["words_shares_cost"]["word"], res["words_shares_cost"]))
+    P("[read] half days (Amendment 2): %s" % res["half_days"])
     dump(res, RESULT + ".partial")
     try:                                                                       # shown, not gated: an error here never changes the word
         summ, R = reprice(TT, sc, CHAIN); R.to_csv(os.path.join(RES, "n6_reserved_option_trades.csv"), index=False); res["options"] = summ

@@ -113,3 +113,11 @@ same power rule (p <= 0.005 and the 95% range reaching 3.4 bp). [fill] seeds: ca
 |---|---|---|---|---|
 | A 60m all days | 89.2% | 0.0976 | 7.17 / 1.23 | exact: same word, gap difference 0.0 |
 | B 60m all days | 78.2% | 0.1081 | 6.77 / 1.47 | exact: same word, gap difference 0.0 |
+
+## Before the run (10 Dec 2026): review GO (`REVIEW_2026-12-10_sc7_v1.md`, 116915c, no blocking defect). Notes, no rule changed:
+- N1: the largest 3-4 lambdas can never be chosen (predictions collapse to the train mean, one side has under 2 rows); costs power only.
+- N2: long / short shares on judged rows can differ from 20% (thresholds from fold fits), as rule 4 asks; already inside the power line.
+- N3: the option look (shown only, written after the gated result) would stop if a form had no eligible lambda; the gated result is
+  unaffected.
+- Restart clause as sc6: a stop before the first cell line in the log may be restarted once by removing the marker; the log is kept.
+- Power at 3.4 bp (48% / 41%) and at 6.8 bp (89% / 78%) are upper estimates.

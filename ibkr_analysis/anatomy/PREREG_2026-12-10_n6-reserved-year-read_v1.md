@@ -48,3 +48,134 @@ Antigravity had advised against reading it (`AG_REAUDIT_2026-12-03_n6-part2-free
 - The forward record continues unchanged. A CONFIRMED word leads to a written plan for real-option paper trading of N6, not to money.
 - Bug clause: a defect found after the read is written here with its effect; the read is redone only if the defect changes which
   sessions, scores or trades are used, and both results are shown.
+
+## Build, power and rehearsal (10 Dec 2026, about 18:00 AEST; builder: Claude). The read itself has NOT been run
+Script `n6_reserved_read_v1.py` (sha256 `59fe3c2b0eafc18b`), modes `prep | power | rehearse | read`, on train2 in `~/mm/ag_work/`.
+Outputs in `~/mm/ag_work/n6_reserved/` only; the forward ledger `n6_fwd/`, the forward scripts and the cron line were not touched
+(checked: file times unchanged). No stretch outcome, trade or P&L was computed or looked at.
+
+**How the forward code is reused, not recoded.** The script applies exact text replacements (each must match exactly once) to the
+audited forward scripts, as `n6_fwd_prep_train2_v1.py` itself does to the N1 builder. Build: the forward prep's bar path (moomoo to 25 Nov
+2026, then the Yahoo store, the early-close and vendor-boundary fixes) is unchanged; only the window (start and end), the guards, the
+output folder and the generated-file name change. Score: the forward scorer's head (frozen-model hash check, `predict_units`,
+`spy_bars`, `inputs_from`) and its own `parity` and `forward` branches run from its text, with the folder, file names and date asserts
+changed. Statistics: `cr1_t`, `week_of`, `stats` and `FOLDS` are taken from `n6_gate_train2_v1.py`; the weekly bootstrap is the gate's
+line. The guard opens only with `N6_RESERVED_READ=1`, only in `prep` and `read`; `power` and `rehearse` refuse to run with it set.
+
+**Sessions found (prep).** 259 SPY sessions of 180+ bars, 20 Nov 2025 - 2 Dec 2026, 18,612 decision rows:
+- 255 from the moomoo monthly files `~/mm/in/moomoo/1m/SPY/2025-11 ... 2026-11.parquet` (used to 25 Nov 2026);
+- 4 from the Yahoo store `~/mm/ag_work/a17_fwd/yahoo_SPY_1m.parquet`: 27 Nov 2026 (196 bars, a half day cut at 13:00, 36 decisions),
+  30 Nov, 1 Dec and 2 Dec 2026.
+- Every weekday without a session is an NYSE holiday (11); no day has bars but fewer than 180.
+- The first 20 sessions (20 Nov - 18 Dec 2025) are warm-up; **239 counted sessions from 19 Dec 2025**.
+- The moomoo half days 28 Nov 2025 and 24 Dec 2025 hold 390 bars (padded after 13:00), as every moomoo half day did in development.
+  24 Dec 2025 is a counted session.
+- `prep` wrote no outcome: the outcome simulation is cut out of the generated code (only the function's definition remains), and the
+  inputs file holds only `X1m, X5m, Xctx, day_start_rth, dec_dt, dec_entm, dec_gk, dec_tm`. Two prep runs gave the same inputs file
+  (sha256 `350542e8d5ac730a`). File: `n6_reserved_sessions_results_v1.json` (each session's date, bars, vendor and inputs hash).
+
+**Parity: PASS, exact.** 10 - 19 Nov 2025 built through the reserved build path (with the flag set, and through the forward bar path
+rather than the development loader the forward parity used): 576 rows on 8 days, largest difference 0 in the 20 inputs, the volatility
+unit and the 8 outcomes; 0 exit minutes differing; 0 on the 360 reference predictions. Identical, key by key, to
+`n6_fwd_parity_results_v1.json`. File: `n6_reserved_parity_results_v1.json`.
+
+**Power of the CONFIRMED rule** (`n6_reserved_power_results_v1.json`). The gate's 890 counted sessions form 186 ISO weeks (weeks
+without a trade included). Weeks are drawn with replacement until they cover the stretch's 239 counted sessions (259 - 20). The trades'
+after-cost results are shifted to the true mean. The rule is then applied with the 907 real gate trades fixed in the pool. 2,000 draws
+each, 10,000 bootstrap draws inside each.
+
+| true mean after cost | P(CONFIRMED) | P(stretch mean > 0) | P(pooled p <= 0.025) | P(CONTRADICTED) | median pooled p | trades (5-95%) | sd of stretch mean |
+|---|---|---|---|---|---|---|---|
+| +9.0 cents | **21.3%** | 78.6% | 21.3% | 0.5% | 0.057 | 246 (215-278) | 12.3 |
+| 0 | **6.0%** | 50.6% | 6.0% | 4.6% | 0.108 | 246 (217-276) | 12.6 |
+
+As written above: the stretch alone has a se of about 12 cents, and power at +9 is about 21%. **With a true mean of 0, the pooled rule
+says CONFIRMED 6.0% of the time, not 2.5%.** The gate's +9.0 (p 0.084) is fixed in the pool and lifts it. This is the double-counting
+Antigravity warned of on 3 Dec. It does not change the rule, which is written above; a CONFIRMED word carries a false-positive rate of
+about 6%, not 2.5%.
+
+**Rehearsal: PASS on all six checks** (`n6_reserved_rehearse_results_v1.json`, `n6_reserved_rehearse_v1.log`; no stretch data read):
+1. The 907 gate trades fed as the stretch reproduce the gate's pooled numbers exactly: the gate's `stats` dict identical; weekly
+   bootstrap p 0.0842 (stretch alone, and pooled with an empty stretch); +9.00 after cost, se 6.02, t 1.50 by day, 1.38 by week;
+   +5,197.4 without the two best days; the ten best days 101.8% of the total.
+2. The corrected day permutation (counted sessions only, no cost on the permuted side) on the gate trades: after-cost p 0.0228 against
+   Antigravity's 0.0257 (10,000 draws each, different random numbers); before cost 0.0001.
+3. Coin outcomes (the gate trades as the stretch, each after-cost result given a random sign, same size), 20 seeds: CONFIRMED once
+   (seed 5016, stretch mean +10.5, pooled p 0.004), CONTRADICTED once, NOT CONFIRMED 18 times. Within the limit of one, but at it;
+   consistent with the 6% above.
+4. Start marker and read-only result, in a temporary folder: the first marker is created, a second is refused; the result is mode 444,
+   writing to it is refused, a second result is refused, the content is unchanged.
+5. The option code on a synthetic chain (made-up prices, no real price read): the timing check finds shift 0; the contract, entry and
+   exit prices and both results equal the hand values; days without data are counted as not covered.
+6. The read's own scoring code, run on seen days 1 Aug - 19 Nov 2025 in a temporary folder: 78 sessions scored, 58 counted, 62 trades,
+   all on counted days, one position at a time, every entry at or above its day's bar and above 0, after cost = result - 9, words and
+   all shown items computed, option inputs (entry and exit minute, SPY at entry) built. These days are in-sample for the frozen fit, so
+   this checks the mechanics only; no result was kept.
+
+**Option data on train2 for the shown re-pricing** (file lists, schemas and date ranges only; no price read):
+- `~/mm/in/owner_spy_chain_20251103_20261030/options/`: OPRA cbbo-1m for every SPY strike and expiry, one row per contract per minute
+  (bid / ask at the minute stamp, plus the last trade's time, price and size). 250 days, 3 Nov 2025 - 30 Oct 2026; 30 Oct ends at 09:26
+  New York.
+  - **It covers the stretch's sessions 20 Nov 2025 - 29 Oct 2026: 236 of 259, and 216 of the 239 counted.**
+  - **Not covered: 30 Oct - 2 Dec 2026 (23 sessions).**
+  - Its README warns that it is not a fresh sample: the old 0DTE bot was tested on these quotes, and SPY minute prices for Nov 2025 -
+    Jul 2026 were opened on 24 Nov 2026 for playbooks B and E.
+- `~/mm/in/hf_spy_options/hf_spy_options_2025.parquet`: one-minute option trade bars (no bid / ask), through 31 Dec 2025. It covers only
+  20 Nov - 31 Dec 2025 of the stretch. Not used: the chain holds those days with both trades and quotes.
+- `~/mm/in/opra_e_holdout/`: OPRA cbbo for a fixed list of overnight contracts (plan E) on 10 days, two of them in the stretch (21 Nov
+  2025, 23 Mar 2026). Not usable for these trades.
+- `~/mm/in/opra_0dte/` ends in 2023.
+
+**[fill] choices made by the builder** (none was tried against any stretch outcome):
+1. *Build window.* The forward prep's window was given an end (2 Dec 2026) as well as a start. Parity runs through the same forward
+   bar path, not through the development loader.
+2. *Vendor.* As the forward code treats it: moomoo to 25 Nov 2026, then Yahoo for the last 4 sessions. Antigravity's 3 Dec note had
+   asked for moomoo only in a confirmation file; this PREREG names the audited forward path, so the forward path is used.
+3. *Seeds.* 20261203 (the gate's) for the pooled bootstrap, the stretch-alone bootstrap and the permutation. The rehearsal reproduces
+   the gate's p exactly with it.
+4. *CONTRADICTED.* The 95% range is the mean after cost +- 1.96 x the day-clustered se. That is the convention of the gate's
+   "+9.0 +- 6.0". The week-clustered se is shown beside it. The word needs at least 2 trades.
+5. *Permutation.* As Antigravity corrected it: counted stretch sessions only, a random permutation of those days, the outcome of the
+   same action at the same minute on the mapped day, a missing minute counted 0 and divided by all trades (as the gate did), no cost on
+   the permuted side. p = share of draws with mean(permuted) >= mean(real) - 9.
+6. *Shown bands.*
+   - calm u < 0.8, normal 0.8 to 1.3, volatile u >= 1.3, as in the 3 Dec option re-pricing;
+   - S1 u >= 1.3, and S2 decision hour 11 or 12, as in `n6_fwd_slices_train2_v1.py`;
+   - quarters are calendar quarters.
+7. *Options.*
+   - Only the owner chain is used, for the days it covers in full (manifest's last stamp at or after 16:00 New York).
+   - **A** (trade prices): the last trade in [m - 4, m) New York before the entry and before the exit minute (rule 3 of the 3 Dec
+     prereg, read from the chain's last-trade fields).
+   - **B**: buy at the ask and sell at the bid, the last quote stamped within the 3 minutes up to the minute. No **C**, since B covers
+     every priced trade.
+   - Contract: the expiry on the trade day if listed, else the nearest later one within a week. The strike nearest SPY at entry among
+     strikes that traded in [entm - 4, entm).
+   - Timing check on the first 40 trade days: the ATM call's mid against SPY. Shift 0 is expected, because the stamps mark the end of
+     the minute like the SPY bars; any other shift stops the option part.
+   - Trades on days not covered are counted and their SPY result is shown. Any error in the option part is recorded, and the word does
+     not depend on it.
+8. *Power resampling* as described above. Gate weeks of counted sessions are drawn whole until they reach 239 sessions, so a draw holds
+   about 241 sessions.
+9. *Coin.* The random sign is put on the after-cost result. This is the harder version: true mean 0 after cost, not -9.
+10. *Before the read.*
+    - The read refuses unless `n6_reserved/REVIEW_GO.txt` exists (the independent reviewer's GO).
+    - Parity, prep, power and the rehearsal must have passed with the same script hash.
+    - No stretch score may be stored yet.
+    - The read rebuilds the stretch with outcomes and stops unless every input array equals prep's and every session's inputs hash
+      equals the one in the session list.
+    - Then the start marker (exclusive create), the forward scorer's own loop, the words, the shown items, the options, and the result
+      `n6_reserved_read_result_v1.json`, mode 444, with the hashes of every script, the frozen model and every output. Outputs are made
+      read-only.
+    - The house guard `holdout_2021.refuse` is not called on this path (the forward prep had already replaced it by window asserts);
+      the reserved guard is `N6_RESERVED_READ`.
+11. *Command for the read, after the GO:*
+    `cd ~/mm/ag_work && N6_RESERVED_READ=1 nohup ~/mm/venv/bin/python -W ignore n6_reserved_read_v1.py read > n6_reserved/read.log 2>&1 &`
+
+## AMENDMENT 1 (10 Dec 2026, Claude; before the read, no stretch score exists): a secondary word at the cost of SPY shares
+**Why.** N6's 9-cent cost was set as an option-like cost. `RESEARCH_2026-12-10_deep-research_small-edge-option-structure_v1.md`
+(outside evidence, unverified figures) and our own `NOTE_2026-12-10_sc6-long-rows-mes-and-shares-look_v1.md` put a SPY share round trip
+at about 1 cent of spread plus commission and fees, about 1.5-2 cents a share. The primary word stays exactly as written (9 cents).
+**Added, secondary, declared now:** the same CONFIRMED / NOT CONFIRMED / CONTRADICTED words computed with a cost of **2 cents** a trade
+instead of 9 (pooled gate trades re-costed at 2 cents as well), reported beside the primary word and named "SHARES-COST word".
+It cannot change the primary word. Trading N6 as SPY shares is outside the workbench's v1 scope (SPY options only, CLAUDE.md) and would
+be a separate owner decision; the secondary word only says whether that route is worth his decision.

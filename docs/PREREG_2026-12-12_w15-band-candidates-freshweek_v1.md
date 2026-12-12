@@ -1,0 +1,13 @@
+# PREREG 2026-12-12 (~06:55 UTC) - w15 price-band candidates for the FRESH WEEK 19-25 Dec (owner: "sure, we just have the XRP one now"), v1
+
+Written before any 19-25 Dec recording exists. Source: per-coin 5c band map (12 Dec; development data = PMData days, OOS = Zenodo Aug + 11 Dec; 20 cells, OOS 2-11 fills each).
+## Live now: w15 v1.5 (since 12 Dec 06:40:43 UTC) = v1.3 + XRP only when ask <= 0.65 (DECISION_2026-12-12_w15-v15-xrp-cap_v1.md). It is the BASELINE here.
+## Candidates (each = v1.5 with one change; nothing else changes)
+- C1 "skip 60-65 on all coins": no entry when 0.60 < ask <= 0.65 (development: every coin negative there, 137 fills; OOS +1.7c (6) BTC, +36.8c (8) ETH - not confirmed).
+- C2 "XRP 55-60 only": XRP only when ask <= 0.60 (development XRP 55-60 +12.9c (30), OOS +5.8c (11); XRP 60-65 -17.2c (22) development).
+## Data / test (once)
+Our ct-bookstream recordings 19-25 Dec (7 full UTC days; 19 Dec at the 100 ms taker hold), the same simulator as the judge (`iw15_imp6_origin_v1.py`, IW15_ORIGIN=market,
+LAT 0.20 from 18 Dec on), model = the live w15 model of that week, the live E2 guard applied (step 3 addendum 7), fees 0.05 BTC / 0.01 others.
+## Reading (fixed now)
+A candidate replaces v1.5 only if its paired day-clustered difference vs v1.5 (c/share, same days) has lower 95% > 0 AND its own day-block lower 95% > 0.
+Two candidates -> Bonferroni (97.5%). Otherwise v1.5 stays. Also reported per coin x 5c band (descriptive; no further band chosen from it).

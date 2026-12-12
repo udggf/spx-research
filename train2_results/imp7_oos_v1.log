@@ -1,0 +1,86 @@
++ G1=iw15/grid_2026-12-11_2026-12-12_model_cut20261201_v1.parquet
++ '[' -f iw15/grid_2026-12-11_2026-12-12_model_cut20261201_v1.parquet ']'
++ IW15_MODEL=model_cut20261201
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_build_v1.py grid 2026-12-11 2026-12-12
+/home/replay/mm/venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/replay/mm/venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/replay/mm/venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/replay/mm/crypto1s/iw15/iw15_feats_v1.py:81: RuntimeWarning: All-NaN slice encountered
+  W = C.M[C.i((n - 1)[:, None] - np.arange(60)[None, :])]; f["range60"] = np.nanmax(W, 1) - np.nanmin(W, 1)
+/home/replay/mm/crypto1s/iw15/iw15_feats_v1.py:81: RuntimeWarning: All-NaN slice encountered
+  W = C.M[C.i((n - 1)[:, None] - np.arange(60)[None, :])]; f["range60"] = np.nanmax(W, 1) - np.nanmin(W, 1)
+/home/replay/mm/crypto1s/iw15/iw15_feats_v1.py:81: RuntimeWarning: All-NaN slice encountered
+  W = C.M[C.i((n - 1)[:, None] - np.arange(60)[None, :])]; f["range60"] = np.nanmax(W, 1) - np.nanmin(W, 1)
+/home/replay/mm/venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+XRP 2026-12-11 rows 79487
+BTC 2026-12-11 rows 79487
+SOL 2026-12-11 rows 79487
+/home/replay/mm/crypto1s/iw15/iw15_feats_v1.py:81: RuntimeWarning: All-NaN slice encountered
+  W = C.M[C.i((n - 1)[:, None] - np.arange(60)[None, :])]; f["range60"] = np.nanmax(W, 1) - np.nanmin(W, 1)
+ETH 2026-12-11 rows 79487
+grid rows 317948
++ echo '=== SET 1: 11 Dec recordings, LAT 0.25, model_cut20261201 ==='
+=== SET 1: 11 Dec recordings, LAT 0.25, model_cut20261201 ===
++ IW15_TRADES_OUT=imp7oos_dec11_A_v1.parquet
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_step3_v1.py sim iw15/grid_2026-12-11_2026-12-12_model_cut20261201_v1.parquet 20261211
+E2 universe: NOT AVAILABLE - all markets treated as 'E2 did not trade' (stated)
+{"cfg": "P_real_A_d2", "n": 77, "per_day": 38.5, "won": 0.7792, "fill": 0.6536, "c_share": 12.11, "usd3": 42.42, "sharpe": 13.51, "boot95": [12.11, 12.11], "unfilled": 5, "unfilled_c": 29.39, "fill_rate": 0.939, "up_share": 0.61, "info_b": [3.083, 3.083, 3.083], "by_coin": {"BTC": [22, 14.62, 0.864], "ETH": [20, 10.57, 0.75], "SOL": [17, 7.77, 0.706], "XRP": [18, 14.82, 0.778]}}
+{"cfg": "P_real_A_d5", "n": 99, "per_day": 49.5, "won": 0.7778, "fill": 0.6509, "c_share": 12.22, "usd3": 54.22, "sharpe": 13.51, "boot95": [12.22, 12.22], "unfilled": 3, "unfilled_c": 33.78, "fill_rate": 0.971, "up_share": 0.596, "info_b": [2.723, 2.723, 2.723], "by_coin": {"BTC": [29, 20.52, 0.897], "ETH": [23, 10.42, 0.739], "SOL": [21, 13.06, 0.762], "XRP": [26, 3.85, 0.692]}}
+{"cfg": "P_real_B_d2", "n": 35, "per_day": 17.5, "won": 0.6857, "fill": 0.5683, "c_share": 11.33, "usd3": 21.48, "sharpe": 13.51, "boot95": [11.33, 11.33], "unfilled": 3, "unfilled_c": -23.25, "fill_rate": 0.921, "up_share": 0.6, "info_b": [3.292, 3.292, 3.292], "by_coin": {"BTC": [6, 8.77, 0.667], "ETH": [11, 15.48, 0.727], "SOL": [8, -7.37, 0.5], "XRP": [10, 23.25, 0.8]}}
+{"cfg": "P_real_B_d5", "n": 45, "per_day": 22.5, "won": 0.7111, "fill": 0.5658, "c_share": 14.09, "usd3": 32.97, "sharpe": 13.51, "boot95": [14.09, 14.09], "unfilled": 2, "unfilled_c": -6.74, "fill_rate": 0.957, "up_share": 0.644, "info_b": [3.199, 3.199, 3.199], "by_coin": {"BTC": [9, 19.88, 0.778], "ETH": [10, 12.66, 0.7], "SOL": [11, 16.75, 0.727], "XRP": [15, 9.62, 0.667]}}
+quote survival through 0.25 s (share of signal seconds still fillable): {'A2': 0.815, 'A5': 0.85, 'B2': 0.81, 'B5': 0.849}
++ IW15_ORIGIN=market
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_imp6_origin_v1.py iw15/grid_2026-12-11_2026-12-12_model_cut20261201_v1.parquet 20261211 iw15/imp7oos_dec11_A_v1.parquet iw15/imp7oos_dec11
+(1) DIAGNOSTIC - cell A d2 fills by origin (77 fills; classified at the entry second)
+month origin  n     c   won  price  info_b
+   12 market 30  7.68 0.733  0.652   1.871
+   12  model 37 14.75 0.811  0.658   4.056
+   12  other 10 15.60 0.800  0.641     NaN
+origin  n     c   won  price  info_b
+market 30  7.68 0.733  0.652   1.871
+ model 37 14.75 0.811  0.658   4.056
+ other 10 15.60 0.800  0.641     NaN
+(2) RULE cell A, market-led only: 49 fills, 4 unfilled
+month  n     c   won  price  info_b
+   12 49 12.29 0.776  0.649   2.143
+all  n     c   won  price  info_b
+ALL 49 12.29 0.776  0.649   2.143
+DECISION (amendment 1): model-led Nov c/share = None (n 0) -> model-led also negative in Nov: read as makers closing the lag
++ echo '=== SET 2: Zenodo 21-24 Aug, LAT 1.0, model_cut20260807 ==='
+=== SET 2: Zenodo 21-24 Aug, LAT 1.0, model_cut20260807 ===
++ G2=iw15/grid_2026-08-21_2026-08-25_model_cut20260807_v1.parquet
++ IW15_LAT=1.0
++ IW15_OUTCOMES=outcomes_zenodo.parquet
++ IW15_TRADES_OUT=imp7oos_zen_A_v1.parquet
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_step3_v1.py sim iw15/grid_2026-08-21_2026-08-25_model_cut20260807_v1.parquet zenodo
+E2 universe: NOT AVAILABLE - all markets treated as 'E2 did not trade' (stated)
+{"cfg": "P_real_A_d2", "n": 84, "per_day": 16.8, "won": 0.631, "fill": 0.6444, "c_share": -1.83, "usd3": -4.87, "sharpe": -7.41, "boot95": [-5.75, 0.41], "unfilled": 1, "unfilled_c": 30.79, "fill_rate": 0.988, "up_share": 0.321, "info_b": [0.375, -0.041, 0.792], "by_coin": {"BTC": [24, -14.76, 0.5], "ETH": [22, -0.14, 0.636], "SOL": [19, 9.77, 0.737], "XRP": [19, 0.94, 0.684]}}
+{"cfg": "P_real_A_d5", "n": 85, "per_day": 17.0, "won": 0.6824, "fill": 0.6439, "c_share": 3.34, "usd3": 14.05, "sharpe": 9.31, "boot95": [-2.38, 7.15], "unfilled": 7, "unfilled_c": 32.67, "fill_rate": 0.924, "up_share": 0.4, "info_b": [1.055, 0.819, 1.291], "by_coin": {"BTC": [26, 1.74, 0.654], "ETH": [23, 0.38, 0.652], "SOL": [17, 11.95, 0.765], "XRP": [19, 1.42, 0.684]}}
+{"cfg": "P_real_B_d2", "n": 43, "per_day": 8.6, "won": 0.5814, "fill": 0.5716, "c_share": 0.35, "usd3": -0.12, "sharpe": -0.08, "boot95": [-14.17, 7.25], "unfilled": 3, "unfilled_c": 8.42, "fill_rate": 0.935, "up_share": 0.326, "info_b": [0.579, -0.074, 1.232], "by_coin": {"BTC": [17, -5.69, 0.529], "ETH": [15, -3.91, 0.533], "SOL": [8, 5.38, 0.625], "XRP": [3, 42.42, 1.0]}}
+{"cfg": "P_real_B_d5", "n": 38, "per_day": 7.6, "won": 0.6579, "fill": 0.5705, "c_share": 8.05, "usd3": 15.21, "sharpe": 7.48, "boot95": [-7.48, 19.36], "unfilled": 5, "unfilled_c": -18.24, "fill_rate": 0.884, "up_share": 0.368, "info_b": [1.659, 0.287, 3.032], "by_coin": {"BTC": [17, 6.25, 0.647], "ETH": [12, -7.0, 0.5], "SOL": [5, 22.16, 0.8], "XRP": [4, 43.25, 1.0]}}
+quote survival through 0.25 s (share of signal seconds still fillable): {'A2': 0.815, 'A5': 0.766, 'B2': 0.794, 'B5': 0.758}
++ IW15_LAT=1.0
++ IW15_OUTCOMES=outcomes_zenodo.parquet
++ IW15_ORIGIN=market
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_imp6_origin_v1.py iw15/grid_2026-08-21_2026-08-25_model_cut20260807_v1.parquet zenodo iw15/imp7oos_zen_A_v1.parquet iw15/imp7oos_zen
+(1) DIAGNOSTIC - cell A d2 fills by origin (84 fills; classified at the entry second)
+month origin  n     c   won  price  info_b
+   08 market 12 -4.42 0.667  0.707     NaN
+   08  model 55 -8.14 0.564  0.640  -0.086
+   08  other 17 20.43 0.824  0.615     NaN
+origin  n     c   won  price  info_b
+market 12 -4.42 0.667  0.707     NaN
+ model 55 -8.14 0.564  0.640  -0.086
+ other 17 20.43 0.824  0.615     NaN
+(2) RULE cell A, market-led only: 35 fills, 1 unfilled
+month  n    c   won  price  info_b
+   08 35 3.66 0.714  0.673   0.307
+all  n    c   won  price  info_b
+ALL 35 3.66 0.714  0.673   0.307
+DECISION (amendment 1): model-led Nov c/share = None (n 0) -> model-led also negative in Nov: read as makers closing the lag
++ echo OOS DONE
+OOS DONE

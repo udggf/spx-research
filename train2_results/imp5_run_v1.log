@@ -1,3 +1,11 @@
 Sat Dec 12 01:56:34 UTC 2026
 features v1
 rows {'BNB': 392832, 'DOGE': 392832}
+saved /home/replay/mm/crypto1s/iw15/model5_v1_cut20260901 rows 2097029
+DOGE {'n': 27179, 'll_model': 0.5198034634268255, 'll_pfair_recal': 0.5216921769551582, 'slope': 1.0797267225328087, 'pass': True}
+BNB {'n': 27241, 'll_model': 0.5297004186737211, 'll_pfair_recal': 0.5327502953999328, 'slope': 0.9595150355275922, 'pass': True}
+4-coin rows {'n': 108850, 'll_6coin': 0.5317394129017002, 'll_4coin': 0.5317641592395976, 'pass_': True}
+label flip {'per_coin': {'BNB': {'n': 1335, 'flip': 0.0127}, 'BTC': {'n': 1335, 'flip': 0.0172}, 'DOGE': {'n': 1335, 'flip': 0.0105}, 'ETH': {'n': 1335, 'flip': 0.0082}, 'SOL': {'n': 1335, 'flip': 0.012}, 'XRP': {'n': 1335, 'flip': 0.015}}, 'four_coin_rate': 0.0131, 'pass': True}
+GATE PASS
+Sat Dec 12 02:08:40 UTC 2026
+IMP5 DONE

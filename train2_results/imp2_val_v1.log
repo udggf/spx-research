@@ -1,0 +1,20 @@
+v1 ens seed 0
+v1 ens seed 1
+v1 ens seed 2
+v1 ens seed 3
+v1 ens seed 4
+v1 ens seed 5
+v1 ens seed 6
+v1 ens seed 7
+v1 ens seed 8
+v1 ens seed 9
+tau 0-900 {'n': 163120, 'll_v1': 0.43415, 'll_v1_ens': 0.43408, 'll_v2_seed0': 0.43412, 'll_v2_ens': 0.43411, 'slope_v1': 0.966, 'slope_v1_ens': 0.966, 'slope_v2_seed0': 0.966, 'slope_v2_ens': 0.966}
+tau 600-871 {'n': 51543, 'll_v1': 0.60684, 'll_v1_ens': 0.60681, 'll_v2_seed0': 0.60683, 'll_v2_ens': 0.60682, 'slope_v1': 0.983, 'slope_v1_ens': 0.984, 'slope_v2_seed0': 0.984, 'slope_v2_ens': 0.986}
+tau 300-600 {'n': 57307, 'll_v1': 0.46424, 'll_v1_ens': 0.46415, 'll_v2_seed0': 0.4642, 'll_v2_ens': 0.46419, 'slope_v1': 0.987, 'slope_v1_ens': 0.988, 'slope_v2_seed0': 0.986, 'slope_v2_ens': 0.987}
+tau 120-300 {'n': 34278, 'll_v1': 0.30495, 'll_v1_ens': 0.30489, 'll_v2_seed0': 0.30493, 'll_v2_ens': 0.30494, 'slope_v1': 0.932, 'slope_v1_ens': 0.931, 'slope_v2_seed0': 0.932, 'slope_v2_ens': 0.931}
+tau 0-120 {'n': 19992, 'll_v1': 0.12418, 'll_v1_ens': 0.12409, 'll_v2_seed0': 0.12408, 'll_v2_ens': 0.12407, 'slope_v1': 0.931, 'slope_v1_ens': 0.93, 'slope_v2_seed0': 0.933, 'slope_v2_ens': 0.93}
+paired diff (v2_ens - v1_ens) logloss, tau 300-871: {'mean': 2.544498255603733e-05, 'lo': -2.732682255279971e-05, 'hi': 7.73097498399648e-05, 'days': 71}
+BTC {'v1': 0.45719, 'v1_ens': 0.45704, 'v2_seed0': 0.45713, 'v2_ens': 0.45706}
+ETH {'v1': 0.43191, 'v1_ens': 0.43185, 'v2_seed0': 0.43193, 'v2_ens': 0.4319}
+SOL {'v1': 0.42701, 'v1_ens': 0.42698, 'v2_seed0': 0.427, 'v2_ens': 0.42702}
+XRP {'v1': 0.42048, 'v1_ens': 0.42046, 'v2_seed0': 0.4204, 'v2_ens': 0.42045}

@@ -1,0 +1,36 @@
+{
+ "gate1": false,
+ "gate1_parts": {
+  "ll_overall": false,
+  "ll_600_871": false,
+  "ll_300_600": false,
+  "paired_upper_lt_0": false,
+  "gain_ge_0.0005": false,
+  "slope_600_871": true,
+  "slope_300_600": true
+ },
+ "gate2": true,
+ "gate2_parts": {
+  "c_ge_v1": true,
+  "info_b_ge_v1": true
+ },
+ "v1_wfm_A_d2": {
+  "c": 1.301,
+  "n": 1166,
+  "info_b": [
+   0.252,
+   -0.517,
+   1.021
+  ]
+ },
+ "v2_wfm_A_d2": {
+  "c": 1.931,
+  "n": 1147,
+  "info_b": [
+   0.329,
+   -0.353,
+   1.01
+  ]
+ },
+ "verdict": "GATE 1 FAIL -> v2 dropped"
+}

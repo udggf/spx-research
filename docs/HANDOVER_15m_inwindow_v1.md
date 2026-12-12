@@ -214,3 +214,8 @@ Expect ~half of v1.1's trades (dip seconds are rarer). Watch: won % vs average p
   HALT, every final order and every settled result (sender "w15 LIVE - real money"). The existing ct-discord notifier (E2) is unchanged.
   Restart if needed: systemd-run --user --unit ct-w15discord /usr/bin/bash -c "cd /home/weatherbot/crypto_lab && exec nice -n 10 venv/bin/python -u pkg_w15/w15_discord.py --root /home/weatherbot/crypto_lab >> logs/w15_discord.log 2>&1"
 - Stop monitor: 10 s markout (PREREG markout-stop), first run in tonight's 12 Dec job; recommend HALT after >= 40 fills if mean <= -1.5c.
+
+## w15 v1.4 staged 12 Dec ~04:55 UTC (owner: ask band 0.55-0.65; DECISION_2026-12-12_w15-v14-band-055-065_v1.md)
+VPS pkg_w15/w15_bot.py = v1.4 (md5 71092ba6...); v1.3 kept as w15_bot_v13_backup.py (a18366ec...). Order-path test 10/10. The running live process is still v1.3 until the
+owner restarts it with ~/crypto_lab/go_live_w15.sh (type GO; expect "w15_v1.4 started ... ask 0.55-0.65" and "order path: LIVE"). Back to v1.3:
+cp ~/crypto_lab/pkg_w15/w15_bot_v13_backup.py ~/crypto_lab/pkg_w15/w15_bot.py, then go_live_w15.sh again.

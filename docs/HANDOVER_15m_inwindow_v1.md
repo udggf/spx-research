@@ -208,3 +208,9 @@ post-hoc rule; confirmatory test = 19 Dec judge (13-17 Dec). 12 Dec check runs ~
 5. Back to v1.1 (if the 12 Dec check is CONTRADICTED or the owner wants it):
    cp ~/crypto_lab/pkg_w15/w15_bot_v11_backup.py ~/crypto_lab/pkg_w15/w15_bot.py && ~/crypto_lab/w15_dry.sh   (then step 3 again if live is wanted)
 Expect ~half of v1.1's trades (dip seconds are rarer). Watch: won % vs average price paid (break-even ~ price + fee), fills vs refusals, the edge alarm.
+
+## LIVE since 12 Dec 02:42:04 UTC: w15 v1.3 (order path LIVE, wallet $64.75 at start, budget $60, $120/24 h)
+- Discord: separate notifier `pkg_w15/w15_discord.py` (unit ct-w15discord, log logs/w15_discord.log, state data/health/w15_discord_state.json) posts w15 ON/OFF,
+  HALT, every final order and every settled result (sender "w15 LIVE - real money"). The existing ct-discord notifier (E2) is unchanged.
+  Restart if needed: systemd-run --user --unit ct-w15discord /usr/bin/bash -c "cd /home/weatherbot/crypto_lab && exec nice -n 10 venv/bin/python -u pkg_w15/w15_discord.py --root /home/weatherbot/crypto_lab >> logs/w15_discord.log 2>&1"
+- Stop monitor: 10 s markout (PREREG markout-stop), first run in tonight's 12 Dec job; recommend HALT after >= 40 fills if mean <= -1.5c.

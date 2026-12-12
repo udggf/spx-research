@@ -228,3 +228,16 @@ cp ~/crypto_lab/pkg_w15/w15_bot_v13_backup.py ~/crypto_lab/pkg_w15/w15_bot.py, t
 - iw15-results-push (owner's task): every 30 min until ~25 Dec, results-only branch iw15-results.
 Results to read on GitHub: branch iw15-results, folder train2_results/ (imp7_dec12_v1.log, imp_markout_v1.log, imp_live_vs_sim_v1.log, imp_w15_shadow_v1.log).
 If the laptop was off at 10:20: run  bash /d/0dte/ibkr_analysis/anatomy/crypto_15m_inwindow/iw15_dec12_local_v1.sh  in Git Bash (it runs at once after 00:20 UTC).
+
+## STATE AT END OF SESSION (12 Dec ~07:05 UTC / 17:05 AEST)
+- w15 LIVE = v1.5 (since 06:40:43 UTC): v1.3 dip rule, BTC/ETH/SOL asks 0.55-0.80, XRP asks <= 0.65. $3 / 5 shares, $120 per 24 h, $60 budget, edge alarm 1.0.
+  Backups on the VPS: pkg_w15/w15_bot_v13_backup.py (v1.3), w15_bot_v14_backup.py (v1.4, band 0.55-0.65).
+- E2 live (unchanged, newrule v1.21). Shared risk guard REMOVED by the owner (live_exec.py = original 974f6ff5...); guard code kept in pkg_nr1/risk_guard.py for later.
+- Discord: ct-w15discord posts w15 orders, provisional + market-decided results (>= 99%) ~5-10 s after the end, writes data/health/wallet_cash.json; !today shows E2 + w15 and the
+  vault at $200 (E2 + w15).
+- Live w15 so far (12 Dec): see Discord / !today. Diagnostics today found no fault (feed 122 ms, decision price fresh 21/21, fills never worse than the ask, settlement source agrees
+  17/18, model not over-optimistic on 705 past fills, Up/Down no difference); 5 of 6 early losses were ahead 70-87% with 5 min left and turned late (one correlated window).
+- Owner sold E2's BNB Down (16:45 window) by hand at 0.999 at 16:59:29 - the ledger books it as held (difference ~$0.005).
+- SCHEDULED (Windows, laptop): iw15-dec12-job 13 Dec 10:20 AEST (all 12 Dec checks incl. live-vs-sim), iw15-results-push every 30 min. Results: GitHub branch iw15-results/train2_results.
+- PREREGISTERED: 19 Dec judge (13-17 Dec, primary v1.3 cell A + S1 dip + S2 band, E2 guard applied); fresh week 19-25 Dec: imp9 early window, C1 skip 60-65, C2 XRP <= 0.60.
+- Owner's research prompt: PROMPT_2026-12-12_high-price-entry-preconditions_v1.md (preconditions for buying 0.70-0.85 favourites).

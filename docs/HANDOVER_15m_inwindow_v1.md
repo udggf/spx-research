@@ -190,3 +190,8 @@ Judge rule unchanged: real recorded asks, 150 ms (100 ms from 18 Dec), >= +1c a 
   (logs `iw15/imp{2,3,5}_run_v1.log`; each waits for "IMPn DONE" of the previous). PREREGs: imp2-features-ensemble, imp3-entry-grid, imp5-doge-bnb (all committed before results).
   Verdicts are computed by code (`iw15_imp2_gates_v1.py`, `iw15_imp3_select_v1.py`, `iw15_build_v5.py val`).
 - Item 4 waits for >= 40 LIVE w15 orders (PREREG imp4-fill-model; `iw15_imp4_fill_v1.py <live intents.csv copy> <trades.parquet>`).
+
+## JUDGE WEEK CHANGED (12 Dec ~02:20 UTC, owner): judge = 13-17 Dec at 150 ms (12 Dec used for the item-7 dip check; step 3 ADDENDUM 5)
+In "THE JUDGE TO RUN" commands: drop 20261212 from the step-3 judge day list (use 20261213 ... 20261217); 18 Dec unchanged.
+12 Dec dip check runs by itself after 13 Dec 00:20 UTC: laptop `crypto_15m_inwindow/iw15_dec12_local_v1.sh` (needs the laptop on) -> train2 `iw15/iw15_dec12_job_v1.sh`
+-> log `iw15/imp7_dec12_v1.log`, pushed to GitHub branch iw15-results (train2_results/). If the laptop was off, run the local script by hand.

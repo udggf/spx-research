@@ -74,3 +74,7 @@ This is a NEW test on NEW data (recordings from 11 Dec 2026 14:00 UTC, never use
 - **Monthly refit rule for any live use (fixed now):** on the 1st UTC day of each month, refit the same recipe on Binance rows through the last day of the previous month
   (no Polymarket data), record sha256, switch the live model only at the next 00:00 UTC; the previous month's model is never refit on the month it trades.
   Reason: on PMData the edge faded with distance from the training cut (Sep +6.9c, Oct +1.8c, Nov -3.0c).
+
+## ADDENDUM 5 (12 Dec 2026 ~02:20 UTC, owner's decision, before 12 Dec is scored): 12 Dec leaves the judge
+The owner chose to use the 12 Dec recordings now for the item-7 dip-rule check (PREREG_2026-12-12_iw15-imp7-dec12-check_v1.md). The single judge of addendum 4 therefore
+becomes **13-17 Dec at 150 ms** (5 days) for every rule (primary and secondaries); 18 Dec stays the separate 100 ms read. Bar and multiplicity rules unchanged.

@@ -32,3 +32,7 @@ Dip pooled > 0 (+8.7c) AND dip >= cell A in each set (+0.2c and +5.5c) -> **SUPP
 49 dip fills; F30/DEPTH median 0.03 (p25 0.00, p75 0.09). flow-driven (r >= 1.0): 2 fills +37.8c; middle: 6, +1.2c; **quote-driven (r < 0.25): 41 fills, +12.7c**.
 Almost every dip on 11 Dec was a maker requote, and those earned money - the opposite of Fable's "skip quote-driven dips". With 2 flow fills the split says nothing yet;
 12 Dec runs tonight in the same job. Not a rule change.
+
+## Dip = real ask drop? (Carbon's concern, diagnostic)
+Dip fills where our token's ASK fell >= 1c over the 30 s: PMData 611 of 621 (+2.55c), 11 Dec 49 of 49 (+12.29c); mean ask move -9.3c, bid move -9.4c.
+"Only the bid fell": 2 fills. The dip is a real drop in the price we pay, not a pulled bid.

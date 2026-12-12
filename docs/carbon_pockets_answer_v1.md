@@ -1,0 +1,8 @@
+**(1) None.**
+88% of your 705 fills (621 in PMD) are in-sample, where the dip rule was found. A binary bet with a ~70% win rate has a ~46c per-share swing, so buckets of 140–190 fills carry ~3.5–4c of random error—and ~5–7c once you count BTC, ETH, SOL, and XRP moving together in the same 15-minute windows (on D11, all four won +10c to +15.6c in one afternoon). Neither XRP (-0.58c overall, +15.6c on D11) nor 00–05 UTC (-5.30c) clears noise, and the 6-hour pattern (-5.3c, +8.1c, -0.8c, +9.2c)—where busy 11–17 UTC loses while quiet 05–11 UTC wins—contradicts an overnight-liquidity story.
+
+**(2) Pool Dec 13–25 behind ONE frozen rule with errors clustered by 15-minute window, dropping the 1-day PnL kill and the two secondaries.**
+With a ~3.3c edge, ~46c outcome swing, and four correlated coins, one day (~35–50 independent windows) has ~7–9c of noise—a coin flip that can easily kill a working rule. Even five days (~3.5–4c noise) cannot reliably separate a 3c edge from zero, especially diluted across three rule variants. Use Dec 12 strictly to check live execution and slippage against recordings, never for a PnL kill.
+
+**(3) Taker fill selection between recordings and live trading (plus zero room to scale past $3).**
+Your +3.3c edge is measured on recordings, not live fills, and you take the ask. Live, when a Polymarket ask is genuinely cheap, faster bots race to lift it—so you miss fills on fleeting bargains while getting 100% filled when quotes linger for bad reasons (informed flow against you, or a pulled *bid* dropping the mid by 0.05 logit/~1.1c without the *ask* you pay getting any cheaper). Missing just 1 in 15 winning fills, or sizing above $3 into thin top-of-book depth, wipes out +3.3c.

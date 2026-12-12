@@ -12,3 +12,7 @@ v1.3 unchanged except: an entry is allowed only if the decision second s is in [
 3. **Confirmatory: fresh week 19-25 Dec, once:** early-window v1.3 >= +2c a share, day-block lower 95% > 0, AND early minus late > 0. Only then a live change is proposed.
 ## Live
 No change to the live v1.3 now (Fable: the high-price bets are fair at their price; loss per order bounded at $4, $120/day cap, markout stop).
+
+## AMENDMENT 1 (12 Dec ~03:40 UTC, before the 12 Dec run): no one-day kill
+Gemini Carbon (reviews/carbon_pockets_answer_v1.md, $0.20): one day carries ~7-9c of noise, so a 1-day P&L kill is a coin flip that can kill a working rule.
+Adopted: the 12 Dec early/late split is REPORTED ONLY (the job still prints it; the word KILL in its line is to be ignored). The confirmatory test stays 19-25 Dec, once.

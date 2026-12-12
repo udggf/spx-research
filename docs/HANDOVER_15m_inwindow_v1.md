@@ -219,3 +219,12 @@ Expect ~half of v1.1's trades (dip seconds are rarer). Watch: won % vs average p
 VPS pkg_w15/w15_bot.py = v1.4 (md5 71092ba6...); v1.3 kept as w15_bot_v13_backup.py (a18366ec...). Order-path test 10/10. The running live process is still v1.3 until the
 owner restarts it with ~/crypto_lab/go_live_w15.sh (type GO; expect "w15_v1.4 started ... ask 0.55-0.65" and "order path: LIVE"). Back to v1.3:
 cp ~/crypto_lab/pkg_w15/w15_bot_v13_backup.py ~/crypto_lab/pkg_w15/w15_bot.py, then go_live_w15.sh again.
+
+## SCHEDULED, no Claude session needed (12 Dec ~05:45 UTC, owner: "rely on program where possible") - laptop Windows Task Scheduler (laptop on + logged in)
+- iw15-shadow-1605: 12 Dec 16:05 AEST - scores the w15 signals blocked by the owner's HALT (crypto_15m_inwindow/iw15_shadow_push_v1.sh -> train2_results/imp_w15_shadow_v1.log) and pushes.
+- iw15-dec12-job: 13 Dec 10:20 AEST - crypto_15m_inwindow/iw15_dec12_local_v1.sh: copies bookstream3/20261212 read-only VPS -> train2 (deletes train2's raw 11 Dec copy first),
+  runs iw15_dec12_job_v1.sh (12 Dec dip check, flow split, imp9 early/late, late take-profit, 5-minute reversal check), the markout + live-fill checks, the live-vs-sim
+  comparison, the paused-signal scoring, then pushes. Logs: crypto_15m_inwindow/train2_results_dec12_local.log; train2 iw15/imp*_v1.log.
+- iw15-results-push (owner's task): every 30 min until ~25 Dec, results-only branch iw15-results.
+Results to read on GitHub: branch iw15-results, folder train2_results/ (imp7_dec12_v1.log, imp_markout_v1.log, imp_live_vs_sim_v1.log, imp_w15_shadow_v1.log).
+If the laptop was off at 10:20: run  bash /d/0dte/ibkr_analysis/anatomy/crypto_15m_inwindow/iw15_dec12_local_v1.sh  in Git Bash (it runs at once after 00:20 UTC).

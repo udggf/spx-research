@@ -89,3 +89,9 @@ On Fable's advice (reviews/fable_enh_review_answer_v1.md) it is NOT relabelled a
 - No further days are taken from the 13-17 Dec judge for any purpose.
 - Commands (19 Dec): band = `iw15_imp3_grid_v1.py <grid 13-17 Dec, model_cut20261201> 20261213,...,20261217 <out>` and read cell (0.70, 0.90, 60, 300) d2/d5;
   dip = `IW15_ORIGIN=market iw15_imp6_origin_v1.py <same grid> <same days> <primary trades> <out>`.
+
+## ADDENDUM 7 (12 Dec 2026 ~04:15 UTC, before any judge day is opened): apply the live E2 guard in the judge (Fable: judge mismatch)
+Live w15 never trades a coin for which E2 has ANY live ledger row in that window. The judge simulator must do the same: before the 19 Dec run, build
+`iw15/rec/e2side_v1.parquet` (coin, t0, e2side = +1 Up / -1 Down / 2 any other live row) from a read-only copy of the VPS E2 ledger `data/newrule_live/intents.csv`
+(`iw15_e2side_build_v1.py`). The simulator already skips markets with e2side != 0. Applies to the primary and every secondary. Reported both with and without the guard
+(the guarded number is the judged one).

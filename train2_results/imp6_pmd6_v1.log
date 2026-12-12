@@ -1,0 +1,24 @@
+(1) DIAGNOSTIC - cell A d2 fills by origin (1166 fills; classified at the entry second)
+month origin   n     c   won  price  info_b
+   09 market 109  4.94 0.697  0.644   1.167
+   09  model 201  4.36 0.701  0.652   1.066
+   09  other  64 11.05 0.750  0.635   1.659
+   10 market 122  7.79 0.730  0.648   1.300
+   10  model 212 -2.93 0.618  0.642  -0.546
+   10  other  79  3.96 0.684  0.639   0.488
+   11 market 137  1.73 0.679  0.657  -0.025
+   11  model 171 -5.88 0.602  0.656  -0.950
+   11  other  71 -6.72 0.577  0.640  -1.073
+origin   n     c   won  price  info_b
+market 368  4.69 0.701  0.650   0.711
+ model 584 -1.29 0.642  0.650  -0.075
+ other 214  2.54 0.668  0.638   0.323
+(2) RULE cell A, model-led only: 834 fills, 23 unfilled
+month   n     c   won  price  info_b
+   09 286  7.34 0.738  0.659   1.541
+   10 295 -0.97 0.644  0.649  -0.073
+   11 253 -3.18 0.636  0.663  -0.426
+all   n    c   won  price  info_b
+ALL 834 1.21 0.674  0.656   0.373
+DECISION (amendment 1): model-led Nov c/share = -5.88 (n 171) -> model-led also negative in Nov: read as makers closing the lag
+IMP6 DONE

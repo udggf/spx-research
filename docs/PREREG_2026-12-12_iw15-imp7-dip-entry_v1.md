@@ -16,3 +16,8 @@ per market) AND at n: dm = logit(mid_n) - logit(mid_{n-30}) <= -0.05 and dq = lo
 3. Consequence: amendment 1 multiplicity rules. Because the rule was found post hoc, even a pass is a hypothesis: live use needs a fresh week (19-25 Dec recordings), judged once.
 Command (19 Dec, after the primary): `IW15_ORIGIN=market nice -n 5 ~/mm/venv/bin/python iw15/iw15_imp6_origin_v1.py iw15/grid_2026-12-12_2026-12-19_model_cut20261201_v1.parquet 20261212,20261213,20261214,20261215,20261216,20261217 iw15/step3_trades_v1.parquet iw15/imp7_judge1217`
 (the third argument = the primary judge's trades file, used only for the descriptive table (1) of that run).
+
+## Descriptive run 1 (spent PMData, WF-M grid) - done 12 Dec ~01:35 UTC; decides nothing
+Log `train2_results/imp7_pmd6_v1.log` (its rule header prints "model-led" - a label bug, fixed after; the run used IW15_ORIGIN=market).
+As an entry rule: **621 fills, +2.60c a share, won 69.4% at 0.663, b 0.60**; by month Sep +9.43 (175), **Oct -0.45 (231), Nov +0.32 (215)**.
+Weaker than the fill classification (+4.69c): almost all of it is September. Stated before the judge: the prior for a +2c pass on 12-18 Dec is low.

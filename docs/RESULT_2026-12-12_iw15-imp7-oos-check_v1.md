@@ -26,3 +26,9 @@ Dip pooled > 0 (+8.7c) AND dip >= cell A in each set (+0.2c and +5.5c) -> **SUPP
   first dip second, not only on cell A's fill) is what was positive in both sets.
 - (The imp6 program's "DECISION" line about November does not apply to these runs: no November rows.)
 - Not a license: the dip rule stays a post-hoc hypothesis. Its confirmatory test is still the 19 Dec judge (12-17 Dec recordings), then a fresh week if it passes as a secondary.
+
+## Improvement 8 (flow vs requote, PREREG imp8) - 11 Dec, diagnostic
+`iw15_imp8_flow_v1.py 20261211 imp7oos_dec11_rule.parquet` (depth rebuilt by `iw15_rec_depth_v1.py`; best-ask parity with the parsed quotes 23,481 / 23,502):
+49 dip fills; F30/DEPTH median 0.03 (p25 0.00, p75 0.09). flow-driven (r >= 1.0): 2 fills +37.8c; middle: 6, +1.2c; **quote-driven (r < 0.25): 41 fills, +12.7c**.
+Almost every dip on 11 Dec was a maker requote, and those earned money - the opposite of Fable's "skip quote-driven dips". With 2 flow fills the split says nothing yet;
+12 Dec runs tonight in the same job. Not a rule change.

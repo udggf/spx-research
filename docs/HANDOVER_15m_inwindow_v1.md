@@ -195,3 +195,16 @@ Judge rule unchanged: real recorded asks, 150 ms (100 ms from 18 Dec), >= +1c a 
 In "THE JUDGE TO RUN" commands: drop 20261212 from the step-3 judge day list (use 20261213 ... 20261217); 18 Dec unchanged.
 12 Dec dip check runs by itself after 13 Dec 00:20 UTC: laptop `crypto_15m_inwindow/iw15_dec12_local_v1.sh` (needs the laptop on) -> train2 `iw15/iw15_dec12_job_v1.sh`
 -> log `iw15/imp7_dec12_v1.log`, pushed to GitHub branch iw15-results (train2_results/). If the laptop was off, run the local script by hand.
+
+## GO LIVE w15 v1.3 (cell A + DIP FILTER, item 7) - owner's steps (12 Dec)
+State: VPS pkg_w15/w15_bot.py = v1.3 (md5 a18366ec2e57f2d33fa83dd960dc58b8); v1.1 kept as pkg_w15/w15_bot_v11_backup.py (md5 949bd226...).
+v1.3 is RUNNING IN DRY RUN (restarted with w15_dry.sh). Steps 1-3 of GO_LIVE_W15_STEPS_2026-12-12.md are DONE (vault cap $200, w15 in CRYPTO_LIVE_STRATEGIES).
+Evidence: spent PMData +2.6c (621 fills, Oct -0.5 / Nov +0.3); out-of-sample 11 Dec +12.3c (49) and Zenodo Aug +3.7c (35) -> SUPPORTED but small;
+post-hoc rule; confirmatory test = 19 Dec judge (13-17 Dec). 12 Dec check runs ~00:20 UTC 13 Dec (log iw15/imp7_dec12_v1.log): if CONTRADICTED, go back to v1.1.
+1. On the VPS as weatherbot:  export XDG_RUNTIME_DIR=/run/user/$(id -u)
+2. Check the dry bot is v1.3:  grep "started" ~/crypto_lab/logs/w15_bot.log | tail -1     (must show w15_v1.3)
+3. Go live:  ~/crypto_lab/go_live_w15.sh   -> type GO -> must end with "unit: active" and "order path: LIVE"
+4. Stop new orders any time:  touch ~/crypto_lab/data/w15_live/HALT      Back to dry run:  ~/crypto_lab/w15_dry.sh
+5. Back to v1.1 (if the 12 Dec check is CONTRADICTED or the owner wants it):
+   cp ~/crypto_lab/pkg_w15/w15_bot_v11_backup.py ~/crypto_lab/pkg_w15/w15_bot.py && ~/crypto_lab/w15_dry.sh   (then step 3 again if live is wanted)
+Expect ~half of v1.1's trades (dip seconds are rarer). Watch: won % vs average price paid (break-even ~ price + fee), fills vs refusals, the edge alarm.

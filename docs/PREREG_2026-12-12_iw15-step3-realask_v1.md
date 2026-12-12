@@ -78,3 +78,14 @@ This is a NEW test on NEW data (recordings from 11 Dec 2026 14:00 UTC, never use
 ## ADDENDUM 5 (12 Dec 2026 ~02:20 UTC, owner's decision, before 12 Dec is scored): 12 Dec leaves the judge
 The owner chose to use the 12 Dec recordings now for the item-7 dip-rule check (PREREG_2026-12-12_iw15-imp7-dec12-check_v1.md). The single judge of addendum 4 therefore
 becomes **13-17 Dec at 150 ms** (5 days) for every rule (primary and secondaries); 18 Dec stays the separate 100 ms read. Bar and multiplicity rules unchanged.
+
+## ADDENDUM 6 (12 Dec 2026 ~02:45 UTC, owner's go, before ANY judge day 13-17 Dec is opened): item-3 band as a named secondary - DEVIATION DISCLOSED
+The item-3 band (ask 0.70-0.90, s 60-300, otherwise cell A) FAILED its own pre-registered Nov check on fill count (122 < 150; RESULT_2026-12-12_iw15-imp3-entry-grid_v1.md).
+On Fable's advice (reviews/fable_enh_review_answer_v1.md) it is NOT relabelled as passed; it is admitted to the 19 Dec judge as a named SECONDARY with this deviation stated.
+- Judge secondaries now: (S1) item-7 dip rule (v1.3), (S2) item-3 band. k = 2 -> info b lower bound at 97.5% (Bonferroni), plus the addendum-4 / amendment-1 bar
+  (>= 50 fills, >= +2c a share, day-block bootstrap lower 95% > 0, d5 > 0). Judge days 13-17 Dec at 150 ms (addendum 5); 18 Dec read separately at 100 ms.
+- The primary (frozen model_cut20261201, cell A) is judged first and unchanged. A secondary replaces a passing primary only if the paired day-clustered
+  difference (secondary - primary) has lower 95% > 0; if the primary fails and a secondary passes, it is a hypothesis needing a fresh week (19-25 Dec), judged once.
+- No further days are taken from the 13-17 Dec judge for any purpose.
+- Commands (19 Dec): band = `iw15_imp3_grid_v1.py <grid 13-17 Dec, model_cut20261201> 20261213,...,20261217 <out>` and read cell (0.70, 0.90, 60, 300) d2/d5;
+  dip = `IW15_ORIGIN=market iw15_imp6_origin_v1.py <same grid> <same days> <primary trades> <out>`.

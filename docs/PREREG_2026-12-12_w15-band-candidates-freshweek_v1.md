@@ -17,3 +17,8 @@ Live w15 since 13 Dec 06:40:42Z = v1.5 with XRP and SOL orders OFF (A_HI_COIN = 
 "dip rule, BTC + ETH, asks 0.55-0.80". C2 (XRP <= 0.60) becomes a question about re-adding XRP: it is judged against "no XRP" (XRP 55-60 fills must have day-block lower 95% > 0).
 C1 (skip 60-65) is judged on BTC + ETH. Also reported, not judged: SOL and XRP at all bands (should they come back), P2 and P6 of improvement 13.
 The 19 Dec judge (13-17 Dec) is unchanged (four coins, as pre-registered); its BTC + ETH subset is reported beside it as description.
+
+## AMENDMENT 2 (13 Dec ~22:50 UTC, before any 19-25 Dec data exists): w15 v1.6 staged (owner, 14 Dec)
+Once restarted, live w15 = BTC + ETH dip rule with no entry at ask >= 0.65 after second 300. Fresh-week comparison (paper, same simulator, once): v1.6 against the same rule
+WITHOUT the cut. The cut is kept only if (uncut cell: ask >= 0.65 and s > 300) has a day-block upper 95% of c/share below the kept trades' mean, i.e. it is clearly worse;
+otherwise the cut is reported as "not shown" and the owner decides. The 5m ask < 0.54 cap is judged the same way on the 5m paper decision records of 19-25 Dec.

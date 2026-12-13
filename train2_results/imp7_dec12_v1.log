@@ -1,0 +1,11 @@
++ ls bookstream3/20261212
++ wc -l
+24
+++ date -u -d 2026-12-11 +%s
+++ date -u -d 2026-12-13 +%s
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_fetch_recent_v1.py 1796947200 1797120000
+BTC 173000 seconds 2026-12-11 2026-12-13
+ETH 173000 seconds 2026-12-11 2026-12-13
+SOL 173000 seconds 2026-12-11 2026-12-13
+XRP 173000 seconds 2026-12-11 2026-12-13
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_rec_parse_v1.py 20261212

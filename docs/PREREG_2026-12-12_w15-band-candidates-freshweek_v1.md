@@ -11,3 +11,9 @@ LAT 0.20 from 18 Dec on), model = the live w15 model of that week, the live E2 g
 ## Reading (fixed now)
 A candidate replaces v1.5 only if its paired day-clustered difference vs v1.5 (c/share, same days) has lower 95% > 0 AND its own day-block lower 95% > 0.
 Two candidates -> Bonferroni (97.5%). Otherwise v1.5 stays. Also reported per coin x 5c band (descriptive; no further band chosen from it).
+
+## AMENDMENT 1 (13 Dec ~22:45 UTC, before any 19-25 Dec data exists): the live bot changed on 13 Dec (owner)
+Live w15 since 13 Dec 06:40:42Z = v1.5 with XRP and SOL orders OFF (A_HI_COIN = {XRP: 0, SOL: 0}; BTC + ETH only), daily cap $400. The fresh-week BASELINE is therefore
+"dip rule, BTC + ETH, asks 0.55-0.80". C2 (XRP <= 0.60) becomes a question about re-adding XRP: it is judged against "no XRP" (XRP 55-60 fills must have day-block lower 95% > 0).
+C1 (skip 60-65) is judged on BTC + ETH. Also reported, not judged: SOL and XRP at all bands (should they come back), P2 and P6 of improvement 13.
+The 19 Dec judge (13-17 Dec) is unchanged (four coins, as pre-registered); its BTC + ETH subset is reported beside it as description.

@@ -1,4 +1,4 @@
-w15 signals blocked by the HALT: 9
+w15 signals blocked by the HALT: 11
   14:30 BTC  UP   ask 0.59  WON  +1.99  (1 same way in window)
   14:45 SOL  UP   ask 0.72  LOST -3.61  (1 same way in window)
   15:00 SOL  UP   ask 0.75  WON  +1.24  (3 same way in window)
@@ -8,6 +8,8 @@ w15 signals blocked by the HALT: 9
   15:30 SOL  DOWN ask 0.61  WON  +1.94  (4 same way in window)
   15:30 XRP  DOWN ask 0.65  WON  +1.74  (4 same way in window)
   15:30 ETH  DOWN ask 0.56  WON  +2.19  (4 same way in window)
-settled 9: won 7 (78%) at avg ask 0.658; paper P&L $+5.22
+  16:00 BTC  UP   ask 0.79  WON  +1.01  (2 same way in window)
+  16:00 ETH  UP   ask 0.75  WON  +1.24  (2 same way in window)
+settled 11: won 9 (82%) at avg ask 0.678; paper P&L $+7.47
   single-coin windows: 2, won 1, $-1.62
-  multi-coin windows: 7, won 6, $+6.84
+  multi-coin windows: 9, won 8, $+9.09

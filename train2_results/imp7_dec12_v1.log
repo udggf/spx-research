@@ -188,3 +188,21 @@ low vol  0.98-0.99   14.0     12.0  0.9900  1.0000        -1.02
          >=0.99     136.0     58.0  0.9990  1.0000        -0.10
 losers (bid >= 0.95 that still lost): coin         t0 tok  bid   vol
  BTC 1797092100   D 0.99 0.565
+== 20261212: tokens priced 0.65-0.85 with 5 minutes left
+n                    117.000
+windows               68.000
+mid                    0.760
+won                    0.769
+mid_minus_won_pts     -0.900
+              n  windows    mid    won  mid_minus_won_pts
+band                                                     
+0.65-0.75  48.0     41.0  0.701  0.667                3.4
+0.75-0.85  69.0     48.0  0.801  0.841               -3.9
+         n  windows    mid    won  mid_minus_won_pts
+coin                                                
+BTC   36.0     36.0  0.768  0.778               -1.0
+ETH   29.0     29.0  0.753  0.759               -0.6
+SOL   20.0     20.0  0.752  0.750                0.2
+XRP   32.0     32.0  0.763  0.781               -1.9
+/dev/root       145G  138G  6.6G  96% /
+DEC12 DONE

@@ -25,3 +25,166 @@ XRP 173000 seconds 2026-12-11 2026-12-13
 20261212 13.jsonl.gz kept quote rows 3663583 trade rows 4789
 20261212 14.jsonl.gz kept quote rows 3451422 trade rows 4969
 20261212 15.jsonl.gz kept quote rows 3086125 trade rows 4008
+20261212 16.jsonl.gz kept quote rows 3005139 trade rows 3296
+20261212 17.jsonl.gz kept quote rows 4051922 trade rows 3939
+20261212 18.jsonl.gz kept quote rows 3605563 trade rows 4422
+20261212 19.jsonl.gz kept quote rows 3420544 trade rows 4114
+20261212 20.jsonl.gz kept quote rows 3244891 trade rows 4415
+20261212 21.jsonl.gz kept quote rows 3386507 trade rows 3881
+20261212 22.jsonl.gz kept quote rows 3290000 trade rows 6111
+20261212 23.jsonl.gz kept quote rows 4029612 trade rows 4210
+20261212 quote rows 91599041 trade rows 99602 markets 392
++ G=iw15/grid_2026-12-12_2026-12-13_model_cut20261201_v1.parquet
++ '[' -f iw15/grid_2026-12-12_2026-12-13_model_cut20261201_v1.parquet ']'
++ nice -n 5 /home/replay/mm/venv/bin/python iw15/iw15_step3_v1.py outcomes 20261212
+outcomes 2844
++ set +x
+=== 12 Dec recordings, LAT 0.25, model_cut20261201 ===
+E2 universe: NOT AVAILABLE - all markets treated as 'E2 did not trade' (stated)
+{"cfg": "P_real_A_d2", "n": 282, "per_day": 141.0, "won": 0.6738, "fill": 0.6492, "c_share": 2.01, "usd3": 25.14, "sharpe": 9.87, "boot95": [-0.82, 6.13], "unfilled": 4, "unfilled_c": 33.53, "fill_rate": 0.986, "up_share": 0.496, "info_b": [0.339, -0.698, 1.376], "by_coin": {"BTC": [71, 7.97, 0.761], "ETH": [71, 9.55, 0.746], "SOL": [68, -7.42, 0.559], "XRP": [72, -2.38, 0.625]}}
+{"cfg": "P_real_A_d5", "n": 314, "per_day": 157.0, "won": 0.6561, "fill": 0.6436, "c_share": 0.8, "usd3": 9.32, "sharpe": 2.01, "boot95": [-3.35, 6.74], "unfilled": 2, "unfilled_c": 34.28, "fill_rate": 0.994, "up_share": 0.506, "info_b": [0.199, -0.844, 1.242], "by_coin": {"BTC": [80, 6.25, 0.725], "ETH": [84, 8.61, 0.738], "SOL": [72, -9.13, 0.542], "XRP": [78, -4.05, 0.603]}}
+{"cfg": "P_real_B_d2", "n": 147, "per_day": 73.5, "won": 0.6463, "fill": 0.5746, "c_share": 6.75, "usd3": 52.11, "sharpe": 2569.86, "boot95": [6.28, 7.34], "unfilled": 4, "unfilled_c": 16.51, "fill_rate": 0.974, "up_share": 0.469, "info_b": [1.238, 1.151, 1.325], "by_coin": {"BTC": [25, 5.18, 0.64], "ETH": [38, 15.86, 0.737], "SOL": [44, -0.86, 0.568], "XRP": [40, 7.46, 0.65]}}
+{"cfg": "P_real_B_d5", "n": 175, "per_day": 87.5, "won": 0.6229, "fill": 0.5706, "c_share": 4.78, "usd3": 44.07, "sharpe": 69.91, "boot95": [4.71, 4.84], "unfilled": 3, "unfilled_c": 42.09, "fill_rate": 0.983, "up_share": 0.446, "info_b": [1.11, 0.744, 1.476], "by_coin": {"BTC": [35, 4.75, 0.629], "ETH": [47, 12.84, 0.702], "SOL": [49, -2.47, 0.551], "XRP": [44, 4.28, 0.614]}}
+quote survival through 0.25 s (share of signal seconds still fillable): {'A2': 0.899, 'A5': 0.893, 'B2': 0.9, 'B5': 0.89}
+(1) DIAGNOSTIC - cell A d2 fills by origin (282 fills; classified at the entry second)
+month origin   n     c   won  price  info_b
+   12 market  69 -0.84 0.652  0.657   0.025
+   12  model 159  6.20 0.717  0.650   1.103
+   12  other  54 -6.66 0.574  0.637  -1.162
+origin   n     c   won  price  info_b
+market  69 -0.84 0.652  0.657   0.025
+ model 159  6.20 0.717  0.650   1.103
+ other  54 -6.66 0.574  0.637  -1.162
+(2) RULE cell A, market-led only: 192 fills, 2 unfilled
+month   n    c   won  price  info_b
+   12 192 2.79 0.698  0.666   0.504
+all   n    c   won  price  info_b
+ALL 192 2.79 0.698  0.666   0.504
+DECISION (amendment 1): model-led Nov c/share = None (n 0) -> model-led also negative in Nov: read as makers closing the lag
+20261212 rows 480654 markets 387
+20261212: 192 dip fills; F30/DEPTH median 0.01, p25 -0.00, p75 0.07
+          n      c    won  price
+cls                             
+flow      1  38.76  1.000  0.610
+middle   15  10.15  0.800  0.694
+quote   176   1.95  0.688  0.664
+IMP9 (PREREG imp9-early-window) 12 Dec dip fills: early s<=300 -1.18c (104) | late s>300 +7.47c (88) | early-late -8.65c -> KILL
+       set  dip_n  dip_c  A_n   A_c
+Zenodo Aug     35   3.66   84 -1.83
+    11 Dec     49  12.29   77 12.11
+    12 Dec    192   2.79  282  2.01
+pooled: dip 4.58 c on 276 | cell A 3.04 c on 443
+READING (PREREG imp7-dec12-check, 12 Dec alone): SUPPORTED
+== 20261212, 300 s before the end: 90 cases
+              n  markets     bid     won  sell_gain_c
+band                                                 
+0.95-0.97  48.0     33.0  0.9589  0.9792        -2.11
+0.97-0.98  16.0     16.0  0.9782  1.0000        -2.21
+0.98-0.99  20.0     14.0  0.9867  1.0000        -1.36
+>=0.99      6.0      4.0  0.9937  1.0000        -0.64
+                       n  markets     bid     won  sell_gain_c
+volgrp   band                                                 
+high vol 0.95-0.97  31.0     27.0  0.9577  1.0000        -4.31
+         0.97-0.98   6.0      6.0  0.9790  1.0000        -2.14
+         0.98-0.99   4.0      3.0  0.9858  1.0000        -1.45
+low vol  0.95-0.97  17.0     13.0  0.9611  0.9412         1.92
+         0.97-0.98  10.0     10.0  0.9777  1.0000        -2.26
+         0.98-0.99  16.0     13.0  0.9869  1.0000        -1.34
+         >=0.99      6.0      4.0  0.9937  1.0000        -0.64
+losers (bid >= 0.95 that still lost): coin         t0 tok  bid  vol
+ ETH 1797037200   U 0.95 0.05
+== 20261212, 240 s before the end: 112 cases
+              n  markets     bid     won  sell_gain_c
+band                                                 
+0.95-0.97  49.0     39.0  0.9608  0.9796        -1.96
+0.97-0.98  24.0     21.0  0.9784  1.0000        -2.20
+0.98-0.99  23.0     19.0  0.9873  1.0000        -1.29
+>=0.99     16.0     12.0  0.9940  1.0000        -0.61
+                       n  markets     bid     won  sell_gain_c
+volgrp   band                                                 
+high vol 0.95-0.97  35.0     26.0  0.9600  1.0000        -4.09
+         0.97-0.98  10.0     10.0  0.9800  1.0000        -2.03
+         0.98-0.99   5.0      4.0  0.9886  1.0000        -1.16
+         >=0.99      1.0      1.0  0.9920  1.0000        -0.81
+low vol  0.95-0.97  14.0     14.0  0.9626  0.9286         3.35
+         0.97-0.98  14.0     12.0  0.9773  1.0000        -2.33
+         0.98-0.99  18.0     15.0  0.9870  1.0000        -1.32
+         >=0.99     15.0     11.0  0.9941  1.0000        -0.59
+losers (bid >= 0.95 that still lost): coin         t0 tok  bid  vol
+ ETH 1797037200   U 0.97 0.03
+== 20261212, 180 s before the end: 145 cases
+              n  markets     bid     won  sell_gain_c
+band                                                 
+0.95-0.97  48.0     38.0  0.9595  0.9792        -2.04
+0.97-0.98  23.0     20.0  0.9792  1.0000        -2.11
+0.98-0.99  36.0     24.0  0.9878  0.9722         1.54
+>=0.99     38.0     24.0  0.9948  1.0000        -0.53
+                       n  markets     bid     won  sell_gain_c
+volgrp   band                                                 
+high vol 0.95-0.97  38.0     32.0  0.9583  0.9737        -1.60
+         0.97-0.98  17.0     15.0  0.9799  1.0000        -2.05
+         0.98-0.99  11.0      9.0  0.9886  1.0000        -1.16
+low vol  0.95-0.97  10.0      9.0  0.9640  1.0000        -3.69
+         0.97-0.98   6.0      6.0  0.9773  1.0000        -2.29
+         0.98-0.99  25.0     17.0  0.9875  0.9600         2.72
+         >=0.99     38.0     24.0  0.9948  1.0000        -0.53
+losers (bid >= 0.95 that still lost): coin         t0 tok  bid   vol
+ ETH 1797037200   U 0.99 0.050
+ SOL 1797062400   U 0.96 0.245
+== 20261212, 120 s before the end: 187 cases
+              n  markets     bid     won  sell_gain_c
+band                                                 
+0.95-0.97  48.0     33.0  0.9592  1.0000        -4.16
+0.97-0.98  16.0     14.0  0.9799  1.0000        -2.05
+0.98-0.99  41.0     34.0  0.9891  0.9756         1.33
+>=0.99     82.0     44.0  0.9960  1.0000        -0.41
+                       n  markets     bid     won  sell_gain_c
+volgrp   band                                                 
+high vol 0.95-0.97  40.0     32.0  0.9603  1.0000        -4.04
+         0.97-0.98  13.0     11.0  0.9798  1.0000        -2.05
+         0.98-0.99  24.0     20.0  0.9892  0.9583         3.07
+         >=0.99      6.0      6.0  0.9955  1.0000        -0.46
+low vol  0.95-0.97   8.0      8.0  0.9536  1.0000        -4.73
+         0.97-0.98   3.0      3.0  0.9800  1.0000        -2.05
+         0.98-0.99  17.0     16.0  0.9890  1.0000        -1.13
+         >=0.99     76.0     41.0  0.9961  1.0000        -0.40
+losers (bid >= 0.95 that still lost): coin         t0 tok  bid   vol
+ SOL 1797062400   U 0.99 0.185
+== 20261212, 60 s before the end: 284 cases
+               n  markets     bid     won  sell_gain_c
+band                                                  
+0.95-0.97   27.0     24.0  0.9627  0.9259         3.61
+0.97-0.98   16.0     14.0  0.9797  0.8750        10.43
+0.98-0.99   96.0     57.0  0.9900  1.0000        -1.02
+>=0.99     145.0     66.0  0.9976  1.0000        -0.25
+                        n  markets     bid     won  sell_gain_c
+volgrp   band                                                  
+high vol 0.95-0.97   26.0     23.0  0.9624  0.9231         3.87
+         0.97-0.98   16.0     14.0  0.9797  0.8750        10.43
+         0.98-0.99   88.0     54.0  0.9900  1.0000        -1.02
+         >=0.99      25.0     22.0  0.9957  1.0000        -0.44
+low vol  0.95-0.97    1.0      1.0  0.9700  1.0000        -3.03
+         0.98-0.99    8.0      7.0  0.9900  1.0000        -1.01
+         >=0.99     120.0     53.0  0.9980  1.0000        -0.21
+losers (bid >= 0.95 that still lost): coin         t0 tok  bid   vol
+ BTC 1797045300   D 0.97 0.460
+ BTC 1797101100   U 0.98 0.530
+ SOL 1797036300   D 0.98 0.235
+ SOL 1797084900   D 0.97 0.295
+== 20261212, 30 s before the end: 348 cases
+               n  markets     bid     won  sell_gain_c
+band                                                  
+0.95-0.97    7.0      7.0  0.9586  1.0000        -4.23
+0.97-0.98    9.0      9.0  0.9800  1.0000        -2.03
+0.98-0.99  153.0     74.0  0.9900  0.9935        -0.37
+>=0.99     179.0     75.0  0.9989  1.0000        -0.11
+                        n  markets     bid     won  sell_gain_c
+volgrp   band                                                  
+high vol 0.95-0.97    7.0      7.0  0.9586  1.0000        -4.23
+         0.97-0.98    9.0      9.0  0.9800  1.0000        -2.03
+         0.98-0.99  139.0     70.0  0.9900  0.9928        -0.30
+         >=0.99      43.0     28.0  0.9987  1.0000        -0.13
+low vol  0.98-0.99   14.0     12.0  0.9900  1.0000        -1.02
+         >=0.99     136.0     58.0  0.9990  1.0000        -0.10
+losers (bid >= 0.95 that still lost): coin         t0 tok  bid   vol
+ BTC 1797092100   D 0.99 0.565

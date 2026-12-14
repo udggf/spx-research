@@ -33,3 +33,6 @@ Judged once, with the other fresh-week candidates. Any live change is the owner'
 
 - 5m, v3.2 trades of 19-25 Dec split by whether the Binance-only model (p_n2) is on the same side as the order. Lead: 4 of the 5 live XRP losers had it on the other side; on the used paper record 11-14 Dec the other-side trades did better (+17.8c on 42 against +3.8c on 89 same side with edge >= 3c), so no rule was made. Reported per coin, not gated; a rule is proposed only if the other-side trades are negative with clustered t <= -2 on at least 40 trades.
 - 5m, BTC + ETH against SOL + XRP under v3.2 (used record: +13.9c on 100 against +1.5c on 62; live XRP 0 of 5). Reported per coin.
+
+## Amendment 5 (14 Dec 2026, before the fresh week): 5m late jump, reported not gated
+5m signals of 19-25 Dec split by z = our-side Binance move from second t0-6 to t0-5, divided by the 30-minute standard deviation scaled to 5 minutes: z <= -0.2 against the rest (`crypto_m5/PREREG_2026-12-14_m5-late-jump-and-engulfing_v1.md`). Also with / against the 4-hour move.

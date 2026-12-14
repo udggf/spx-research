@@ -22,3 +22,9 @@ The 19 Dec judge (13-17 Dec) is unchanged (four coins, as pre-registered); its B
 Once restarted, live w15 = BTC + ETH dip rule with no entry at ask >= 0.65 after second 300. Fresh-week comparison (paper, same simulator, once): v1.6 against the same rule
 WITHOUT the cut. The cut is kept only if (uncut cell: ask >= 0.65 and s > 300) has a day-block upper 95% of c/share below the kept trades' mean, i.e. it is clearly worse;
 otherwise the cut is reported as "not shown" and the owner decides. The 5m ask < 0.54 cap is judged the same way on the 5m paper decision records of 19-25 Dec.
+
+## Amendment 3 (14 Dec 2026, before the fresh week): two more candidates from RESULT_2026-12-14_m5-missing-price-fallback-and-e2-cap-rescore_v1.md
+
+- E2 "limit = cap + 3c": on E2-model rows of 19-25 Dec, the order walks the logged ask levels up to cap + 3c at $4, minimum 5 shares. Gate on the trades the live cap does not take: window-clustered t >= 2, positive on at least 5 of the 7 days, >= 100 trades filling 5+ shares. Named secondaries, reported not gated: Up vs Down; asks 1c / 2c / 3c above the cap.
+- 5m, windows with no VWAP35: Binance-only chance (p_n2) at a 3c margin under the v3.2 caps, paper only. Gate: >= 60 trades, mean > 0 with clustered t >= 2.
+Judged once, with the other fresh-week candidates. Any live change is the owner's switch.

@@ -36,3 +36,8 @@ Judged once, with the other fresh-week candidates. Any live change is the owner'
 
 ## Amendment 5 (14 Dec 2026, before the fresh week): 5m late jump, reported not gated
 5m signals of 19-25 Dec split by z = our-side Binance move from second t0-6 to t0-5, divided by the 30-minute standard deviation scaled to 5 minutes: z <= -0.2 against the rest (`crypto_m5/PREREG_2026-12-14_m5-late-jump-and-engulfing_v1.md`). Also with / against the 4-hour move.
+
+## Amendment 6 (14 Dec 2026, before the fresh week): 5m price caps
+On the 19-25 Dec 5m paper decisions (BTC + ETH, R1 v3, margin 3c, real asks, every window recorded whether or not the bot is paused):
+- **K60:** ask <= 0.60 (the cap before 14 Dec) against the caps of 14 Dec (BTC < 0.54, ETH < 0.50). K60 replaces them if it has >= 100 trades, >= +2c a share with window-clustered one-sided p <= 0.05, and more total dollars at $4 a trade than the 14 Dec caps.
+- Reported: K60 for BTC alone and ETH alone; no cap at all.

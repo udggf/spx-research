@@ -28,3 +28,8 @@ otherwise the cut is reported as "not shown" and the owner decides. The 5m ask <
 - E2 "limit = cap + 3c": on E2-model rows of 19-25 Dec, the order walks the logged ask levels up to cap + 3c at $4, minimum 5 shares. Gate on the trades the live cap does not take: window-clustered t >= 2, positive on at least 5 of the 7 days, >= 100 trades filling 5+ shares. Named secondaries, reported not gated: Up vs Down; asks 1c / 2c / 3c above the cap.
 - 5m, windows with no VWAP35: Binance-only chance (p_n2) at a 3c margin under the v3.2 caps, paper only. Gate: >= 60 trades, mean > 0 with clustered t >= 2.
 Judged once, with the other fresh-week candidates. Any live change is the owner's switch.
+
+## Amendment 4 (14 Dec 2026, before the fresh week): 5m splits to report, from the owner's questions
+
+- 5m, v3.2 trades of 19-25 Dec split by whether the Binance-only model (p_n2) is on the same side as the order. Lead: 4 of the 5 live XRP losers had it on the other side; on the used paper record 11-14 Dec the other-side trades did better (+17.8c on 42 against +3.8c on 89 same side with edge >= 3c), so no rule was made. Reported per coin, not gated; a rule is proposed only if the other-side trades are negative with clustered t <= -2 on at least 40 trades.
+- 5m, BTC + ETH against SOL + XRP under v3.2 (used record: +13.9c on 100 against +1.5c on 62; live XRP 0 of 5). Reported per coin.

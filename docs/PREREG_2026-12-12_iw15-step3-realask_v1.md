@@ -111,3 +111,6 @@ Live w15 never trades a coin for which E2 has ANY live ledger row in that window
 - **18 Dec.** Polymarket now says the hold drops to 100 ms during its 15:00-16:00 UTC maintenance that day, not for the whole day. So windows before 15:00 UTC are read at 0.25 s, windows after the one in which it reopens at 0.20 s, and those between are left out. Still a separate, descriptive read.
 - **Reported, not judged:** every result without the E2 guard and with the 14 Dec windows kept; the live bot's version (BTC and ETH, dip rule, no entry at 0.65 or more after second 300); coins, Up / Down, early / late.
 - The run writes a start marker and refuses a second run.
+
+## ADDENDUM 10 (14 Dec 2026, before any 13-18 Dec price is read): the judge grid ends with 17 Dec
+The grid for the test covers 13-17 Dec only (`grid 2026-12-13 2026-12-18`, end not included); 18 Dec gets its own grid. With one grid for 13-18 Dec, the 18 Dec 00:00 UTC market of each coin would be scored on quotes that stop at midnight. Found by the migration session on moved 12 Dec data; no rule changes.

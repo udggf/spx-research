@@ -48,3 +48,10 @@ w15 bets and paper signals of 19-25 Dec split by "snap" of `crypto_w15/PREREG_20
 ## Amendment 8 (14 Dec 2026, before the fresh week): w15 small BTC leads, and luck-free scoring
 - **C2:** w15 takes no BTC bet when BTC is less than 8 bp ahead of the 60 s start average at the decision second. Judged on w15 bets and paper signals of 19-25 Dec at real asks. C2 passes if the bets it removes (>= 40) average below 0c luck-free with the window-clustered upper 90% bound below +2c, AND their plain result is below 0. Found on live 12-14 Dec and the Oct-Nov calibration; the simulated bets do not support it.
 - Every fresh-week table (w15, 5m, E2) also prints the luck-free result of `crypto_w15/gemini_checks_v1.py` beside the plain one. The plain result stays the judge except where written.
+
+## Note to amendment 8 (14 Dec 2026, before the fresh week)
+C2 failed a larger check on Oct - 15 Nov prints (difference +0.4c, t 0.1). It stays in the fresh week as a reported split only; it can no longer pass into a rule from that week alone. The luck-free column is printed for ETH and the pre-open bots, not used for w15 on BTC.
+
+## Amendment 9 (14 Dec 2026, before the fresh week): E2's limit at today's true fee
+**FEE-MIN:** E2 also bets when its chance is at least the ask + the true fee (0.05 p(1-p) BTC, 0.01 others) + 3c, up to 60c, at the smallest order (5 shares); bets inside the old limit as now. From `crypto_e2/PREREG_2026-12-14_e2-deep-analysis-and-limit_v1.md`. Judged on E2's logged decisions of 19-25 Dec, BTC ETH SOL, real asks, first-level size >= 5 shares.
+Passes if the extra bets number >= 60, average >= +1c, and the total is above NOW's. The week alone is small (about 70 extra bets, error about 6c), so it confirms the two earlier periods and cannot stand by itself. BNB and DOGE reported apart.

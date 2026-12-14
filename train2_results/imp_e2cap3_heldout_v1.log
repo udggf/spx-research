@@ -1,0 +1,50 @@
+CHECK cap + 0: 235 trades, +10.13c
+size known on 100% of rows
+
+=== PRIMARY: extra trades, BTC + ETH + SOL
+extra trades            : 1192 trades, won 54.9% at ask 0.525,  +1.80c  95% [-1.18, +4.76]  (25 days, 15 positive)
+VERDICT: NOT SHOWN
+--- primary set, split
+all                     : 1192 trades, won 54.9% at ask 0.525,  +1.80c  95% [-1.18, +4.76]  (25 days, 15 positive)
+BTC                     :  513 trades, won 52.4% at ask 0.528,  -1.59c  95% [-6.60, +3.29]  (24 days, 13 positive)
+ETH                     :  320 trades, won 56.2% at ask 0.523,  +3.75c  95% [-1.07, +7.97]  (24 days, 17 positive)
+SOL                     :  359 trades, won 57.4% at ask 0.522,  +4.92c  95% [-0.39, +10.28]  (25 days, 14 positive)
+XRP: 0
+Up                      :  575 trades, won 55.8% at ask 0.526,  +2.55c  95% [-2.32, +7.79]  (25 days, 13 positive)
+Down                    :  617 trades, won 54.1% at ask 0.524,  +1.11c  95% [-3.11, +5.64]  (24 days, 11 positive)
+1c above the limit      :  203 trades, won 52.7% at ask 0.516,  +0.41c  95% [-6.03, +6.76]  (23 days, 11 positive)
+2c above the limit      :  365 trades, won 56.7% at ask 0.521,  +3.89c  95% [-2.33, +10.13]  (24 days, 12 positive)
+3c above the limit      :  624 trades, won 54.6% at ask 0.529,  +1.04c  95% [-2.68, +4.47]  (25 days, 15 positive)
+--- all four coins
+all                     : 1505 trades, won 55.0% at ask 0.525,  +1.90c  95% [-1.27, +5.01]  (25 days, 16 positive)
+BTC                     :  513 trades, won 52.4% at ask 0.528,  -1.59c  95% [-6.60, +3.29]  (24 days, 13 positive)
+ETH                     :  320 trades, won 56.2% at ask 0.523,  +3.75c  95% [-1.07, +7.97]  (24 days, 17 positive)
+SOL                     :  359 trades, won 57.4% at ask 0.522,  +4.92c  95% [-0.39, +10.28]  (25 days, 14 positive)
+XRP                     :  313 trades, won 55.0% at ask 0.524,  +2.27c  95% [-3.37, +8.29]  (23 days, 14 positive)
+Up                      :  742 trades, won 55.7% at ask 0.526,  +2.51c  95% [-2.58, +7.87]  (25 days, 17 positive)
+Down                    :  763 trades, won 54.3% at ask 0.524,  +1.31c  95% [-2.81, +5.65]  (24 days, 12 positive)
+1c above the limit      :  255 trades, won 54.1% at ask 0.519,  +1.67c  95% [-3.68, +6.99]  (23 days, 11 positive)
+2c above the limit      :  481 trades, won 55.1% at ask 0.521,  +2.37c  95% [-3.41, +8.54]  (24 days, 12 positive)
+3c above the limit      :  769 trades, won 55.1% at ask 0.529,  +1.68c  95% [-1.70, +4.70]  (25 days, 14 positive)
+part A                  :  960 trades, won 56.1% at ask 0.524,  +3.07c  95% [-0.09, +6.30]  (20 days, 12 positive)
+part B                  :  232 trades, won 50.0% at ask 0.528,  -3.43c  95% [-11.64, +2.57]  (5 days, 3 positive)
+week 1                  :  351 trades, won 57.8% at ask 0.527,  +4.54c  95% [-0.93, +11.35]  (8 days, 5 positive)
+week 2                  :  341 trades, won 57.5% at ask 0.523,  +4.46c  95% [-1.17, +9.04]  (8 days, 6 positive)
+week 3                  :  268 trades, won 52.2% at ask 0.522,  -0.63c  95% [-4.64, +4.95]  (6 days, 2 positive)
+week 4                  :  232 trades, won 50.0% at ask 0.528,  -3.43c  95% [-11.64, +2.57]  (5 days, 3 positive)
+cap + 0, three coins    :  175 trades, won 63.4% at ask 0.504, +12.42c  95% [+4.11, +19.81]  (23 days, 15 positive)
+      at $4: 7.0 trades a day, $+6.83 a day (sd 13.09), daily Sharpe 9.97, worst day $-16.16
+cap + 3c, three coins   : 1367 trades, won 56.0% at ask 0.522,  +3.16c  95% [+0.62, +5.78]  (25 days, 17 positive)
+      at $4: 54.7 trades a day, $+13.37 a day (sd 28.98), daily Sharpe 8.81, worst day $-38.55
+
+=== HISTORY June - Nov walk-forward, ASSUMED asks (BTC, ETH)
+cap + 0                 : 4768 trades, won 55.9% at ask 0.505,  +4.63c  95% [+3.14, +6.08]  (168 days, 116 positive)
+extra trades            : 8562 trades, won 55.0% at ask 0.516,  +2.61c  95% [+1.49, +3.75]  (168 days, 101 positive)
+extra, Up               : 4295 trades, won 53.9% at ask 0.516,  +1.50c  95% [-0.22, +3.17]  (168 days, 87 positive)
+extra, Down             : 4267 trades, won 56.1% at ask 0.516,  +3.74c  95% [+2.30, +5.23]  (168 days, 110 positive)
+2026-06                 : 1495 trades, won 54.8% at ask 0.515,  +2.62c  95% [-0.91, +6.17]  (31 days, 17 positive)
+2026-07                 : 1679 trades, won 54.4% at ask 0.513,  +2.32c  95% [+0.05, +4.63]  (32 days, 20 positive)
+2026-08                 : 1590 trades, won 56.9% at ask 0.514,  +4.78c  95% [+2.21, +7.59]  (32 days, 22 positive)
+2026-09                 : 1616 trades, won 55.5% at ask 0.518,  +2.96c  95% [+0.77, +5.18]  (31 days, 22 positive)
+2026-10                 : 1506 trades, won 53.7% at ask 0.521,  +0.89c  95% [-1.47, +3.15]  (32 days, 18 positive)
+2026-11                 :  676 trades, won 54.1% at ask 0.521,  +1.25c  95% [-2.53, +5.21]  (15 days, 6 positive)

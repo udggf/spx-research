@@ -95,3 +95,9 @@ Live w15 never trades a coin for which E2 has ANY live ledger row in that window
 `iw15/rec/e2side_v1.parquet` (coin, t0, e2side = +1 Up / -1 Down / 2 any other live row) from a read-only copy of the VPS E2 ledger `data/newrule_live/intents.csv`
 (`iw15_e2side_build_v1.py`). The simulator already skips markets with e2side != 0. Applies to the primary and every secondary. Reported both with and without the guard
 (the guarded number is the judged one).
+
+## ADDENDUM 8 (14 Dec 2026 ~06:25 UTC, before any judge day is opened or scored): Polymarket's exchange downtime on 14 Dec is left out
+
+- Fact: status.polymarket.com lists "Scheduled Downtime: Defi Prediction Markets Exchange", in progress from 2026-12-14 06:00:03 UTC, planned 120 minutes. On our recordings the last change of any of the four coins' asks is 06:03:24 to 06:03:26 UTC and the last Polymarket trade is before 06:05 UTC; E2's four orders for the 06:15 window were refused with HTTP 403. Quotes after 06:03 are frozen leftovers: nothing could be bought at them.
+- Rule: in the 13-17 Dec judge, every 15-minute window with t0 from 06:00 UTC on 14 Dec up to and including the window in which the exchange reopened is left out, for the primary and all secondaries. Reopened = the first Polymarket trade recorded after 06:05 UTC; if the status page gives a later end, the later of the two.
+- Reported next to the judged number, not used for the verdict: the same result with those windows kept.

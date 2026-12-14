@@ -41,3 +41,10 @@ Judged once, with the other fresh-week candidates. Any live change is the owner'
 On the 19-25 Dec 5m paper decisions (BTC + ETH, R1 v3, margin 3c, real asks, every window recorded whether or not the bot is paused):
 - **K60:** ask <= 0.60 (the cap before 14 Dec) against the caps of 14 Dec (BTC < 0.54, ETH < 0.50). K60 replaces them if it has >= 100 trades, >= +2c a share with window-clustered one-sided p <= 0.05, and more total dollars at $4 a trade than the 14 Dec caps.
 - Reported: K60 for BTC alone and ETH alone; no cap at all.
+
+## Amendment 7 (14 Dec 2026, before the fresh week): w15 band snap-back, reported not gated
+w15 bets and paper signals of 19-25 Dec split by "snap" of `crypto_w15/PREREG_2026-12-14_w15-entry-quality_v1.md` (one of the last three 1m candles closed beyond the 20/2 band on our side and the price is now back inside) against the rest, and by distance ahead below / above 4.2 bp.
+
+## Amendment 8 (14 Dec 2026, before the fresh week): w15 small BTC leads, and luck-free scoring
+- **C2:** w15 takes no BTC bet when BTC is less than 8 bp ahead of the 60 s start average at the decision second. Judged on w15 bets and paper signals of 19-25 Dec at real asks. C2 passes if the bets it removes (>= 40) average below 0c luck-free with the window-clustered upper 90% bound below +2c, AND their plain result is below 0. Found on live 12-14 Dec and the Oct-Nov calibration; the simulated bets do not support it.
+- Every fresh-week table (w15, 5m, E2) also prints the luck-free result of `crypto_w15/gemini_checks_v1.py` beside the plain one. The plain result stays the judge except where written.
